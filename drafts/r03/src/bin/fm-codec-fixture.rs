@@ -217,6 +217,40 @@ fn run_audio_sequence(codec:&str,rate:u32,channels:u16)->Result<Vec<u8>> {
     Ok(output)
 }
 fn run(args:&[String])->Result<Vec<u8>> {
+    if args.len()==4&&args[0]=="h264-sequence-encode"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad H264 width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad H264 height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad H264 count"))?;
+        let input=read_bound(16*1024*1024)?;
+        return fm_r03_draft::h264_sequence11::fixture_encode(w,h,n,&input);
+    }
+    if args.len()==4&&args[0]=="opus-sequence-encode"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad PTS"))?;
+        let input=read_bound(16*1024*1024)?;
+        return fm_r03_draft::opus_encode11::fixture_encode(rate,channels,pts,&input);
+    }
+    if args==["vp9-superframe-split"]{
+        use fm_core::packet::PacketFlags;
+        let input=read_bound(fm_r03_draft::MAX_CODED_VIDEO_BYTES)?;
+        let budget=MemoryBudget::new(fm_r03_draft::MAX_CODED_VIDEO_BYTES);
+        let tb=TimeBase::new(1,25)?;
+        let p=Packet::new(StreamId(0),Epoch(0),SharedBytes::copy_from_slice(&budget,&input)?,
+            PacketHeader{pts:Some(Timestamp::new(7,tb)),dts:Some(Timestamp::new(6,tb)),duration:Some(Timestamp::new(1,tb)),position:Some(32),flags:PacketFlags{key:true,..Default::default()}},Default::default())?;
+        let mut f=fm_r03_draft::bsf::BsfCatalog::new()?.open_vp9_split("vp9_superframe_split",StreamId(0),Epoch(0))?;
+        let parts=f.transform(&p)?;f.finish()?;
+        let mut out=Vec::new();
+        out.extend_from_slice(&(parts.len() as u32).to_be_bytes());
+        for q in parts {
+            if q.dts()!=p.dts()||q.duration()!=p.duration()||q.position()!=p.position()||q.flags()!=p.flags(){return Err(state("VP9 split timing/flags mismatch"));}
+            out.extend_from_slice(&q.pts().map(|t|t.ticks()).unwrap_or(i64::MIN).to_be_bytes());
+            out.extend_from_slice(&(q.payload().len() as u32).to_be_bytes());
+            out.extend_from_slice(q.payload().as_slice());
+        }
+        return Ok(out);
+    }
+
     if args.len()==4 && matches!(args[0].as_str(),"aac-sequence-encode"|"mp3-sequence-encode"){
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad channels"))?;

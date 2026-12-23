@@ -39,3 +39,18 @@ codec-patent or legal audit.
 - rusty_mp3 1.7.0 retains its Apache-2.0 and `LICENSE-libm.txt` notices. Optional environment tuning is disabled.
 - rust-motion-aacenc and rust-motion-media-core 1.3.0 retain original source notices; the MIT alternative was selected for the non-MPL code, with `RUST_MOTION_LICENSE-MIT.txt` from the exact published source revision. The Symphonia-derived tables remain MPL-2.0 with source and license text retained; the AAC encoder has a separately recorded Rust 1.85 MSRV patch.
 - See `drafts/r03/dependency-provenance/WAVE10_CODECS.md`, exact archive receipts, and strict decoder patches. No claim of independent authorship of reused algorithms, exhaustive provenance audit, or legal/patent clearance.
+
+## AV1 decoder, FFV1, VP8 and Opus (Wave11)
+- fabric_av1 0.1.1 is admitted as exact original MIT/Apache-2.0 Rust
+  source with AOM-derived LICENSE-AV1 and PATENTS-AV1 retained.
+  MSRV and strict entropy-exit changes remain separate documented patches,
+  with pristine upstream retained. Attribution does not establish patent clearance.
+- codec_ffv1 0.1.0 retains MIT source and license. The bounded FFV1
+  profile validation and arithmetic changes are recorded as local patches,
+  not a substitute for complete version/bit-depth/multi-slice conformance.
+- Direct VP8 decoding reuses the already pinned and attributed
+  image-webp 0.2.4 VP8 module; Opus CELT encode and H264 sequence encode
+  reuse the Wave09 Rust engines and their original licenses.
+- See drafts/r03/dependency-provenance/WAVE11_CODECS.md and original
+  archive receipts. No new external native codec runtime, wrapper/ABI
+  claim, unrestricted patent grant or full legal/security clearance.

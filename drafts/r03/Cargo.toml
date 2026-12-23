@@ -9,6 +9,8 @@ rust-version = "1.85.1"
 publish = false
 
 [dependencies]
+fabric_av1 = { version = "=0.1.1", default-features = false }
+codec_ffv1 = { version = "=0.1.0", default-features = false }
 rusty_h265 = { version = "=0.7.3", default-features = false }
 rusty_h265-accel = { version = "=0.7.3", default-features = false }
 rusty_mp3 = { version = "=1.7.0", default-features = false }
@@ -38,3 +40,6 @@ opus-rs = { path = "patches/opus-rs" }
 
 rusty_h265 = { path = "patches/rusty_h265" }
 rust-motion-aacenc = { path = "patches/rust-motion-aacenc" }
+
+fabric_av1 = { path = "patches/fabric_av1" }
+codec_ffv1 = { path = "patches/codec_ffv1" }

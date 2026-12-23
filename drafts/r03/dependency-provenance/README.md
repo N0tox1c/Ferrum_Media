@@ -1,5 +1,7 @@
 # R03 wave 07 dependency evidence (development profile only)
 
+**Current Wave11 graph:** See [AV1 decode and FFV1 admission](WAVE11_CODECS.md). Previous waves below are historical.
+
 **Current Wave10 graph:** See [HEVC, VP9, MP3 and AAC-LC admission](WAVE10_CODECS.md). Previous waves below are historical.
 
 **Current Wave09 graph:** See [H.264, Opus and WebP admission](WAVE09_CODECS.md). Previous waves below are historical.

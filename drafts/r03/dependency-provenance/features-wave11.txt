@@ -1,0 +1,381 @@
+fm-r03-draft v0.0.1 (./drafts/r03)
+├── codec_ffv1 v0.1.0 (./drafts/r03/patches/codec_ffv1)
+├── encoding_rs v0.8.35
+│   └── cfg-if feature "default"
+│       └── cfg-if v1.0.5
+├── fabric_av1 v0.1.1 (./drafts/r03/patches/fabric_av1)
+├── image-webp v0.2.4 (./drafts/r03/patches/image-webp)
+│   ├── byteorder-lite feature "default"
+│   │   ├── byteorder-lite v0.1.0
+│   │   └── byteorder-lite feature "std"
+│   │       └── byteorder-lite v0.1.0
+│   └── quick-error feature "default"
+│       └── quick-error v2.0.1
+├── rav1e v0.8.1
+│   ├── av-scenechange v0.14.1
+│   │   ├── num-rational v0.4.2
+│   │   │   ├── num-bigint v0.4.8
+│   │   │   │   ├── num-integer feature "i128"
+│   │   │   │   │   └── num-integer v0.1.47
+│   │   │   │   │       └── num-traits feature "i128"
+│   │   │   │   │           └── num-traits v0.2.19
+│   │   │   │   │               [build-dependencies]
+│   │   │   │   │               └── autocfg feature "default"
+│   │   │   │   │                   └── autocfg v1.5.2
+│   │   │   │   └── num-traits feature "i128" (*)
+│   │   │   ├── num-integer feature "i128" (*)
+│   │   │   └── num-traits feature "i128" (*)
+│   │   ├── arg_enum_proc_macro feature "default"
+│   │   │   └── arg_enum_proc_macro v0.3.4 (proc-macro)
+│   │   │       ├── proc-macro2 feature "default"
+│   │   │       │   ├── proc-macro2 v1.0.107
+│   │   │       │   │   └── unicode-ident feature "default"
+│   │   │       │   │       └── unicode-ident v1.0.27
+│   │   │       │   └── proc-macro2 feature "proc-macro"
+│   │   │       │       └── proc-macro2 v1.0.107 (*)
+│   │   │       ├── quote feature "default"
+│   │   │       │   ├── quote v1.0.47
+│   │   │       │   │   └── proc-macro2 v1.0.107 (*)
+│   │   │       │   └── quote feature "proc-macro"
+│   │   │       │       ├── quote v1.0.47 (*)
+│   │   │       │       └── proc-macro2 feature "proc-macro" (*)
+│   │   │       ├── syn feature "default"
+│   │   │       │   ├── syn v2.0.119
+│   │   │       │   │   ├── proc-macro2 v1.0.107 (*)
+│   │   │       │   │   ├── quote v1.0.47 (*)
+│   │   │       │   │   └── unicode-ident feature "default" (*)
+│   │   │       │   ├── syn feature "clone-impls"
+│   │   │       │   │   └── syn v2.0.119 (*)
+│   │   │       │   ├── syn feature "derive"
+│   │   │       │   │   └── syn v2.0.119 (*)
+│   │   │       │   ├── syn feature "parsing"
+│   │   │       │   │   └── syn v2.0.119 (*)
+│   │   │       │   ├── syn feature "printing"
+│   │   │       │   │   └── syn v2.0.119 (*)
+│   │   │       │   └── syn feature "proc-macro"
+│   │   │       │       ├── syn v2.0.119 (*)
+│   │   │       │       ├── proc-macro2 feature "proc-macro" (*)
+│   │   │       │       └── quote feature "proc-macro" (*)
+│   │   │       └── syn feature "extra-traits"
+│   │   │           └── syn v2.0.119 (*)
+│   │   ├── arrayvec feature "default"
+│   │   │   ├── arrayvec v0.7.9
+│   │   │   └── arrayvec feature "std"
+│   │   │       └── arrayvec v0.7.9
+│   │   ├── aligned feature "default"
+│   │   │   └── aligned v0.4.3
+│   │   │       └── as-slice feature "default"
+│   │   │           └── as-slice v0.2.1
+│   │   │               └── stable_deref_trait v1.2.1
+│   │   ├── anyhow feature "default"
+│   │   │   ├── anyhow v1.0.105
+│   │   │   └── anyhow feature "std"
+│   │   │       └── anyhow v1.0.105
+│   │   ├── log feature "default"
+│   │   │   └── log v0.4.35
+│   │   ├── num-traits feature "default"
+│   │   │   ├── num-traits v0.2.19 (*)
+│   │   │   └── num-traits feature "std"
+│   │   │       └── num-traits v0.2.19 (*)
+│   │   ├── pastey feature "default"
+│   │   │   └── pastey v0.1.1 (proc-macro)
+│   │   ├── rayon feature "default"
+│   │   │   └── rayon v1.12.0
+│   │   │       ├── either v1.19.0
+│   │   │       └── rayon-core feature "default"
+│   │   │           └── rayon-core v1.13.0
+│   │   │               ├── crossbeam-deque feature "default"
+│   │   │               │   ├── crossbeam-deque v0.8.8
+│   │   │               │   │   ├── crossbeam-epoch v0.9.21
+│   │   │               │   │   │   └── crossbeam-utils v0.8.23
+│   │   │               │   │   └── crossbeam-utils v0.8.23
+│   │   │               │   └── crossbeam-deque feature "std"
+│   │   │               │       ├── crossbeam-deque v0.8.8 (*)
+│   │   │               │       ├── crossbeam-epoch feature "std"
+│   │   │               │       │   ├── crossbeam-epoch v0.9.21 (*)
+│   │   │               │       │   ├── crossbeam-epoch feature "alloc"
+│   │   │               │       │   │   └── crossbeam-epoch v0.9.21 (*)
+│   │   │               │       │   └── crossbeam-utils feature "std"
+│   │   │               │       │       └── crossbeam-utils v0.8.23
+│   │   │               │       └── crossbeam-utils feature "std" (*)
+│   │   │               └── crossbeam-utils feature "default"
+│   │   │                   ├── crossbeam-utils v0.8.23
+│   │   │                   └── crossbeam-utils feature "std" (*)
+│   │   ├── thiserror feature "default"
+│   │   │   ├── thiserror v2.0.24
+│   │   │   │   └── thiserror-impl feature "default"
+│   │   │   │       └── thiserror-impl v2.0.24 (proc-macro)
+│   │   │   │           ├── proc-macro2 feature "default" (*)
+│   │   │   │           ├── quote feature "default" (*)
+│   │   │   │           └── syn feature "default"
+│   │   │   │               ├── syn v3.0.10
+│   │   │   │               │   ├── proc-macro2 v1.0.107 (*)
+│   │   │   │               │   ├── quote v1.0.47 (*)
+│   │   │   │               │   └── unicode-ident feature "default" (*)
+│   │   │   │               ├── syn feature "clone-impls"
+│   │   │   │               │   └── syn v3.0.10 (*)
+│   │   │   │               ├── syn feature "derive"
+│   │   │   │               │   └── syn v3.0.10 (*)
+│   │   │   │               ├── syn feature "parsing"
+│   │   │   │               │   └── syn v3.0.10 (*)
+│   │   │   │               ├── syn feature "printing"
+│   │   │   │               │   └── syn v3.0.10 (*)
+│   │   │   │               └── syn feature "proc-macro"
+│   │   │   │                   ├── syn v3.0.10 (*)
+│   │   │   │                   ├── proc-macro2 feature "proc-macro" (*)
+│   │   │   │                   └── quote feature "proc-macro" (*)
+│   │   │   └── thiserror feature "std"
+│   │   │       └── thiserror v2.0.24 (*)
+│   │   ├── v_frame feature "default"
+│   │   │   └── v_frame v0.3.9
+│   │   │       ├── aligned-vec feature "default"
+│   │   │       │   ├── aligned-vec v0.6.4
+│   │   │       │   │   └── equator feature "default"
+│   │   │       │   │       └── equator v0.4.2
+│   │   │       │   │           └── equator-macro feature "default"
+│   │   │       │   │               └── equator-macro v0.4.2 (proc-macro)
+│   │   │       │   │                   ├── proc-macro2 feature "default" (*)
+│   │   │       │   │                   ├── quote feature "default" (*)
+│   │   │       │   │                   ├── syn feature "default" (*)
+│   │   │       │   │                   └── syn feature "full"
+│   │   │       │   │                       └── syn v2.0.119 (*)
+│   │   │       │   └── aligned-vec feature "std"
+│   │   │       │       └── aligned-vec v0.6.4 (*)
+│   │   │       └── num-traits feature "default" (*)
+│   │   └── y4m feature "default"
+│   │       └── y4m v0.8.0
+│   ├── maybe-rayon v0.1.1
+│   │   └── cfg-if feature "default" (*)
+│   ├── cfg-if feature "default" (*)
+│   ├── aligned-vec feature "default" (*)
+│   ├── arg_enum_proc_macro feature "default" (*)
+│   ├── arrayvec feature "default" (*)
+│   ├── log feature "default" (*)
+│   ├── num-traits feature "default" (*)
+│   ├── thiserror feature "default" (*)
+│   ├── v_frame feature "default" (*)
+│   ├── av1-grain feature "default"
+│   │   ├── av1-grain v0.2.5
+│   │   │   ├── arrayvec feature "default" (*)
+│   │   │   ├── anyhow feature "default" (*)
+│   │   │   ├── log feature "default" (*)
+│   │   │   ├── num-rational feature "default"
+│   │   │   │   ├── num-rational v0.4.2 (*)
+│   │   │   │   ├── num-rational feature "num-bigint"
+│   │   │   │   │   └── num-rational v0.4.2 (*)
+│   │   │   │   └── num-rational feature "std"
+│   │   │   │       ├── num-rational v0.4.2 (*)
+│   │   │   │       ├── num-bigint feature "std"
+│   │   │   │       │   ├── num-bigint v0.4.8 (*)
+│   │   │   │       │   ├── num-integer feature "std"
+│   │   │   │       │   │   ├── num-integer v0.1.47 (*)
+│   │   │   │       │   │   └── num-traits feature "std" (*)
+│   │   │   │       │   └── num-traits feature "std" (*)
+│   │   │   │       ├── num-integer feature "std" (*)
+│   │   │   │       └── num-traits feature "std" (*)
+│   │   │   ├── v_frame feature "default" (*)
+│   │   │   └── nom feature "default"
+│   │   │       ├── nom v8.0.0
+│   │   │       │   └── memchr v2.8.4
+│   │   │       └── nom feature "std"
+│   │   │           ├── nom v8.0.0 (*)
+│   │   │           ├── nom feature "alloc"
+│   │   │           │   └── nom v8.0.0 (*)
+│   │   │           └── memchr feature "std"
+│   │   │               ├── memchr v2.8.4
+│   │   │               └── memchr feature "alloc"
+│   │   │                   └── memchr v2.8.4
+│   │   ├── av1-grain feature "create"
+│   │   │   └── av1-grain v0.2.5 (*)
+│   │   ├── av1-grain feature "diff"
+│   │   │   ├── av1-grain v0.2.5 (*)
+│   │   │   ├── av1-grain feature "num-rational"
+│   │   │   │   └── av1-grain v0.2.5 (*)
+│   │   │   └── av1-grain feature "v_frame"
+│   │   │       └── av1-grain v0.2.5 (*)
+│   │   ├── av1-grain feature "estimate"
+│   │   │   ├── av1-grain v0.2.5 (*)
+│   │   │   └── av1-grain feature "v_frame" (*)
+│   │   └── av1-grain feature "parse"
+│   │       ├── av1-grain v0.2.5 (*)
+│   │       └── av1-grain feature "nom"
+│   │           └── av1-grain v0.2.5 (*)
+│   ├── bitstream-io feature "default"
+│   │   ├── bitstream-io v4.10.0
+│   │   │   └── no_std_io2 feature "default"
+│   │   │       └── no_std_io2 v0.9.4
+│   │   │           └── memchr v2.8.4
+│   │   └── bitstream-io feature "std"
+│   │       ├── bitstream-io v4.10.0 (*)
+│   │       ├── bitstream-io feature "alloc"
+│   │       │   ├── bitstream-io v4.10.0 (*)
+│   │       │   └── no_std_io2 feature "alloc"
+│   │       │       └── no_std_io2 v0.9.4 (*)
+│   │       └── no_std_io2 feature "std"
+│   │           ├── no_std_io2 v0.9.4 (*)
+│   │           └── no_std_io2 feature "alloc" (*)
+│   ├── itertools feature "default"
+│   │   ├── itertools v0.14.0
+│   │   │   └── either v1.19.0
+│   │   └── itertools feature "use_std"
+│   │       ├── itertools v0.14.0 (*)
+│   │       ├── either feature "use_std"
+│   │       │   ├── either v1.19.0
+│   │       │   └── either feature "std"
+│   │       │       └── either v1.19.0
+│   │       └── itertools feature "use_alloc"
+│   │           └── itertools v0.14.0 (*)
+│   ├── libc feature "default"
+│   │   ├── libc v0.2.192
+│   │   └── libc feature "std"
+│   │       └── libc v0.2.192
+│   ├── new_debug_unreachable feature "default"
+│   │   └── new_debug_unreachable v1.0.6
+│   ├── noop_proc_macro feature "default"
+│   │   └── noop_proc_macro v0.3.0 (proc-macro)
+│   ├── num-derive feature "default"
+│   │   └── num-derive v0.4.2 (proc-macro)
+│   │       ├── proc-macro2 feature "default" (*)
+│   │       ├── quote feature "default" (*)
+│   │       └── syn feature "default" (*)
+│   ├── paste feature "default"
+│   │   └── paste v1.0.15 (proc-macro)
+│   ├── profiling feature "default"
+│   │   ├── profiling v1.0.18
+│   │   │   └── profiling-procmacros feature "default"
+│   │   │       └── profiling-procmacros v1.0.18 (proc-macro)
+│   │   │           ├── quote v1.0.47 (*)
+│   │   │           ├── syn feature "default" (*)
+│   │   │           └── syn feature "full" (*)
+│   │   └── profiling feature "procmacros"
+│   │       ├── profiling v1.0.18 (*)
+│   │       └── profiling feature "profiling-procmacros"
+│   │           └── profiling v1.0.18 (*)
+│   └── simd_helpers feature "default"
+│       └── simd_helpers v0.1.1 (proc-macro)
+│   [build-dependencies]
+│   └── built feature "default"
+│       └── built v0.8.0
+├── rust-motion-aacenc v1.3.0 (./drafts/r03/patches/rust-motion-aacenc)
+│   ├── rust-motion-media-core feature "default"
+│   │   └── rust-motion-media-core v1.3.0
+│   │       ├── serde feature "default"
+│   │       │   ├── serde v1.0.230
+│   │       │   │   ├── serde_core feature "result"
+│   │       │   │   │   └── serde_core v1.0.230
+│   │       │   │   └── serde_derive feature "default"
+│   │       │   │       └── serde_derive v1.0.230 (proc-macro)
+│   │       │   │           ├── proc-macro2 feature "proc-macro" (*)
+│   │       │   │           ├── quote feature "proc-macro" (*)
+│   │       │   │           ├── syn feature "clone-impls" (*)
+│   │       │   │           ├── syn feature "derive" (*)
+│   │       │   │           ├── syn feature "parsing" (*)
+│   │       │   │           ├── syn feature "printing" (*)
+│   │       │   │           └── syn feature "proc-macro" (*)
+│   │       │   └── serde feature "std"
+│   │       │       ├── serde v1.0.230 (*)
+│   │       │       └── serde_core feature "std"
+│   │       │           └── serde_core v1.0.230
+│   │       ├── serde feature "derive"
+│   │       │   ├── serde v1.0.230 (*)
+│   │       │   └── serde feature "serde_derive"
+│   │       │       └── serde v1.0.230 (*)
+│   │       ├── serde feature "rc"
+│   │       │   ├── serde v1.0.230 (*)
+│   │       │   └── serde_core feature "rc"
+│   │       │       └── serde_core v1.0.230
+│   │       └── thiserror feature "default"
+│   │           └── thiserror v1.0.69
+│   │               └── thiserror-impl feature "default"
+│   │                   └── thiserror-impl v1.0.69 (proc-macro)
+│   │                       ├── proc-macro2 feature "default" (*)
+│   │                       ├── quote feature "default" (*)
+│   │                       └── syn feature "default" (*)
+│   └── thiserror feature "default" (*)
+├── rust-motion-media-core v1.3.0 (*)
+├── rusty_h264-common v0.17.4
+│   ├── wide v0.7.33
+│   │   ├── bytemuck feature "default"
+│   │   │   └── bytemuck v1.25.2
+│   │   ├── safe_arch feature "bytemuck"
+│   │   │   └── safe_arch v0.7.4
+│   │   │       └── bytemuck feature "default" (*)
+│   │   └── safe_arch feature "default"
+│   │       └── safe_arch v0.7.4 (*)
+│   ├── bytemuck feature "default" (*)
+│   ├── libm feature "default"
+│   │   ├── libm v0.2.16
+│   │   └── libm feature "arch"
+│   │       └── libm v0.2.16
+│   ├── once_cell feature "alloc"
+│   │   ├── once_cell v1.21.4
+│   │   └── once_cell feature "race"
+│   │       └── once_cell v1.21.4
+│   └── once_cell feature "race" (*)
+├── rusty_h264-decoder v0.17.4
+│   └── rusty_h264-common v0.17.4 (*)
+├── rusty_h264-encoder v0.17.4
+│   └── rusty_h264-common v0.17.4 (*)
+├── rusty_h265 v0.7.3 (./drafts/r03/patches/rusty_h265)
+│   └── rusty_h265-accel v0.7.3
+├── rusty_h265-accel v0.7.3
+├── rusty_mp3 v1.7.0
+├── rusty_vp9 v0.4.0
+├── symphonia-codec-aac v0.5.5 (./drafts/r03/patches/symphonia-codec-aac)
+│   ├── log feature "default" (*)
+│   ├── lazy_static feature "default"
+│   │   └── lazy_static v1.5.1
+│   └── symphonia-core feature "default"
+│       └── symphonia-core v0.5.5
+│           ├── arrayvec feature "default" (*)
+│           ├── log feature "default" (*)
+│           ├── bytemuck feature "default" (*)
+│           ├── lazy_static feature "default" (*)
+│           └── bitflags feature "default"
+│               └── bitflags v1.3.2
+├── symphonia-codec-vorbis v0.5.5
+│   ├── log feature "default" (*)
+│   ├── symphonia-core feature "default" (*)
+│   └── symphonia-utils-xiph feature "default"
+│       └── symphonia-utils-xiph v0.5.5
+│           ├── symphonia-core feature "default" (*)
+│           └── symphonia-metadata feature "default"
+│               └── symphonia-metadata v0.5.5
+│                   ├── encoding_rs feature "default"
+│                   │   ├── encoding_rs v0.8.35 (*)
+│                   │   └── encoding_rs feature "alloc"
+│                   │       └── encoding_rs v0.8.35 (*)
+│                   ├── log feature "default" (*)
+│                   ├── lazy_static feature "default" (*)
+│                   └── symphonia-core feature "default" (*)
+├── symphonia-core v0.5.5 (*)
+├── fm-core feature "default"
+│   └── fm-core v0.0.1 (./crates/fm-core)
+├── opus-rs feature "heap"
+│   ├── opus-rs v0.1.42 (./drafts/r03/patches/opus-rs)
+│   └── opus-rs feature "std"
+│       └── opus-rs v0.1.42 (./drafts/r03/patches/opus-rs)
+├── opus-rs feature "std" (*)
+├── rusty_h264 feature "libm"
+│   ├── rusty_h264 v0.17.4
+│   │   ├── rusty_h264-common v0.17.4 (*)
+│   │   ├── rusty_h264-decoder v0.17.4 (*)
+│   │   └── rusty_h264-encoder v0.17.4 (*)
+│   ├── rusty_h264-common feature "libm"
+│   │   └── rusty_h264-common v0.17.4 (*)
+│   ├── rusty_h264-decoder feature "libm"
+│   │   ├── rusty_h264-decoder v0.17.4 (*)
+│   │   └── rusty_h264-common feature "libm" (*)
+│   └── rusty_h264-encoder feature "libm"
+│       ├── rusty_h264-encoder v0.17.4 (*)
+│       └── rusty_h264-common feature "libm" (*)
+├── symphonia-bundle-mp3 feature "mp1"
+│   └── symphonia-bundle-mp3 v0.5.5
+│       ├── log feature "default" (*)
+│       ├── lazy_static feature "default" (*)
+│       ├── symphonia-core feature "default" (*)
+│       └── symphonia-metadata feature "default" (*)
+├── symphonia-bundle-mp3 feature "mp2"
+│   └── symphonia-bundle-mp3 v0.5.5 (*)
+└── symphonia-bundle-mp3 feature "mp3"
+    └── symphonia-bundle-mp3 v0.5.5 (*)

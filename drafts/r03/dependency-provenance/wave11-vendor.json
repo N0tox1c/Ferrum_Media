@@ -1,0 +1,35 @@
+{
+  "lock_sha256": "5c20b8d21f990973f8b7fdf196085daaa3b51a4d30b29af1973c4afca31f2024",
+  "new_registry_packages": [
+    {
+      "archive_sha256": "1b4c79f6d82b0846479d7c652fbf8839266ad2a416f919a6a462ca7227921583",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": null,
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "codec_ffv1-0.1.0",
+      "proc_macro": false,
+      "published_members_verified": 34,
+      "shipped_registry_extras": 0,
+      "shipped_vendor_manifest_sha256": "71f7ad745213f93ed3acf2e2e61b56fb6a9a732de29b5f0f93fae5ed4382874b"
+    },
+    {
+      "archive_sha256": "2f0f43d6e6ac18baa70fdb0272a36ffe374b65198545b6f5f94e71b7182d9366",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": null,
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "fabric_av1-0.1.1",
+      "proc_macro": false,
+      "published_members_verified": 38,
+      "shipped_registry_extras": 0,
+      "shipped_vendor_manifest_sha256": "949c86893ba872db54dcaf2caf7d452469342e62910db67e9856fcbf80a36c08"
+    }
+  ],
+  "omissions": [],
+  "profile": "Linux x86_64 Rust 1.85.1"
+}

@@ -21,9 +21,17 @@ impl BsfCatalog {
         b.register(Capability::new("native.dump_extra".into(),"dump_extra".into(),vec![],
             MediaKind::Video,Operation::BitstreamFilter,Provider::NativeRust,
             env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?)?;
+        b.register(Capability::new("native.vp9_superframe_split".into(),"vp9_superframe_split".into(),vec![],
+            MediaKind::Video,Operation::BitstreamFilter,Provider::NativeRust,
+            env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?)?;
         Ok(Self{registry:b.freeze()})
     }
     pub fn descriptors(&self)->&[Capability]{self.registry.list()}
+    pub fn open_vp9_split(&self,name:&str,stream:StreamId,epoch:Epoch)->Result<crate::vp9_superframe11::Split>{
+        let d=self.registry.select(name,MediaKind::Video,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
+        if d.id()!="native.vp9_superframe_split"{return Err(MediaError::new(ErrorKind::Internal,"no executable VP9 splitter for descriptor"));}
+        Ok(crate::vp9_superframe11::Split::new(stream,epoch))
+    }
     pub fn open_dump_extra(&self,name:&str,extra:&[u8],frequency:crate::mpeg2_extra::Frequency,budget:fm_core::MemoryBudget,stream:StreamId,epoch:Epoch)->Result<crate::mpeg2_extra::DumpExtra>{
         let d=self.registry.select(name,MediaKind::Video,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
         if d.id()!="native.dump_extra"{return Err(MediaError::new(ErrorKind::Internal,"no executable dump_extra BSF for descriptor"));}
@@ -141,7 +149,7 @@ mod tests{
     #[test]
     fn registered_exact_selection_configuration_epoch_and_zero_copy(){
         let c=BsfCatalog::new().unwrap();
-        assert_eq!(c.descriptors().len(),4);
+        assert_eq!(c.descriptors().len(),5);
         assert!(c.open("unknown",StreamId(1),Epoch(0)).is_err());
         let mut f=c.open("aac_adtstoasc",StreamId(1),Epoch(0)).unwrap();
         let p=packet(Epoch(0),3);

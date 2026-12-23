@@ -609,6 +609,30 @@
     "version": "1.0.5"
   },
   {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT",
+    "license_files": [
+      "LICENSE"
+    ],
+    "locked_registry": false,
+    "name": "codec_ffv1",
+    "proc_macro": false,
+    "registry_archive_sha256": "1b4c79f6d82b0846479d7c652fbf8839266ad2a416f919a6a462ca7227921583",
+    "registry_url": "https://crates.io/crates/codec_ffv1/0.1.0",
+    "repository": "https://github.com/crawlingChaos/codec_ffv1",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "71f7ad745213f93ed3acf2e2e61b56fb6a9a732de29b5f0f93fae5ed4382874b",
+    "verified_vendor_files": 34,
+    "version": "0.1.0"
+  },
+  {
     "build_scripts": [
       "build.rs"
     ],
@@ -845,6 +869,33 @@
     "vendor_manifest_sha256": "8eec61e0065e22270bd64a5bf0ddcfe056595ef805ce1995d2b84c5a35616d6f",
     "verified_vendor_files": 5,
     "version": "0.4.2"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-AV1",
+      "LICENSE-MIT",
+      "PATENTS-AV1"
+    ],
+    "locked_registry": false,
+    "name": "fabric_av1",
+    "proc_macro": false,
+    "registry_archive_sha256": "2f0f43d6e6ac18baa70fdb0272a36ffe374b65198545b6f5f94e71b7182d9366",
+    "registry_url": "https://crates.io/crates/fabric_av1/0.1.1",
+    "repository": "https://github.com/Wyrdloom/FabricMedia",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "949c86893ba872db54dcaf2caf7d452469342e62910db67e9856fcbf80a36c08",
+    "verified_vendor_files": 38,
+    "version": "0.1.1"
   },
   {
     "build_scripts": [],

@@ -351,3 +351,13 @@ encoding with explicit priming, and MPEG Audio Layer I/II frame parsing.
 Linux debug/release each 232/232 tests and 257/257 scenario checks
 (250 grouped + seven separately logged fail-closed cases). Full R03 OPEN.
 See [Wave10 report](docs/reports/R03_PREPARATION_10.md).
+
+### R03 mainstream codec wave 11 (isolated)
+
+87 distinct mapped native Rust codec directions / 89 registered profiles.
+Added actual AV1 Main reduced-still decode, persistent H264 Constrained
+Baseline I/P encoding, direct VP8 keyframe decode, legacy FFV1 lossless
+encode/decode, mono/stereo Opus CELT encode and zero-copy VP9 superframe
+splitting. Linux debug/release each 247/247 tests and 313/313 scenario checks
+(299 grouped + 14 separately reported rejections). Full R03 OPEN.
+See [Wave11 report](docs/reports/R03_PREPARATION_11.md).

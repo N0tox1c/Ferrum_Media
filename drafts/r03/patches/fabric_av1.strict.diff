@@ -1,0 +1,132 @@
+--- upstream/src/symbol.rs
++++ patched/src/symbol.rs
+@@ -49,7 +49,18 @@
+ 
+     /// Whether the decoder has read well past its data, which only happens with damaged data.
+     pub fn overrun(&self) -> bool {
+-        self.max_bits < -1024
++        self.max_bits < -14
++    }
++
++    /// §8.2.4: entropy termination requires one bit followed by zero padding.
++    pub fn valid_exit(&self) -> bool {
++        if self.max_bits < -14 { return false; }
++        let rewind = (self.max_bits + 15).min(15) as usize;
++        let Some(trail) = self.pos.checked_sub(rewind) else { return false; };
++        let total = self.data.len() * 8;
++        if trail >= total { return false; }
++        let bit = |p:usize| (self.data[p / 8] >> (7-p%8)) & 1;
++        bit(trail) == 1 && ((trail+1)..total).all(|p| bit(p)==0)
+     }
+ 
+     /// `read_symbol(cdf)`: a symbol from 0 to N - 1, where cdf holds N cumulative values (the last 32768) and a
+--- upstream/src/lib.rs
++++ patched/src/lib.rs
+@@ -174,8 +174,8 @@
+     }
+ 
+     fn obu(&mut self, o: &obu::Obu, pictures: &mut Vec<Picture>) -> Result<(), Av1Error> {
+-        if let Some(seq) = &self.seq
+-            && o.kind != obu::OBU_SEQUENCE_HEADER
++        if let Some(seq) = &self.seq {
++            if o.kind != obu::OBU_SEQUENCE_HEADER
+             && o.kind != obu::OBU_TEMPORAL_DELIMITER
+             && seq.operating_point_idc != 0
+             && o.has_extension
+@@ -184,6 +184,7 @@
+             let in_spatial = (seq.operating_point_idc >> (o.spatial_id + 8)) & 1 == 1;
+             if !in_temporal || !in_spatial {
+                 return Ok(());
++            }
+             }
+         }
+         let ids = ObuIds {
+@@ -450,10 +451,8 @@
+                 &st.segment_ids[row * st.mi_stride..row * st.mi_stride + h.mi_cols],
+             );
+         }
+-        if !h.disable_frame_end_update_cdf
+-            && let Some(saved) = saved_cdfs
+-        {
+-            cdfs = saved;
++        if !h.disable_frame_end_update_cdf {
++            if let Some(saved) = saved_cdfs { cdfs = saved; }
+         }
+         let width = h.upscaled_width as usize;
+         let height = h.frame_height as usize;
+--- upstream/src/tile.rs
++++ patched/src/tile.rs
+@@ -267,6 +267,9 @@
+             }
+             r += sb4;
+         }
++        if !self.sd.valid_exit() {
++            return Err(Av1Error::Corrupt("invalid tile entropy termination"));
++        }
+         Ok(())
+     }
+ 
+@@ -855,10 +858,10 @@
+         for i in 0..step_y {
+             for j in 0..step_x {
+                 let (ry, cx) = ((row >> sy) + i, (col >> sx) + j);
+-                if let Some(v) = self.f.lf_tx_sizes[plane].get_mut(ry * stride + cx)
+-                    && cx < stride
+-                {
+-                    *v = tx_sz;
++                if cx < stride {
++                    if let Some(v) = self.f.lf_tx_sizes[plane].get_mut(ry * stride + cx) {
++                        *v = tx_sz;
++                    }
+                 }
+                 self.set_bd(
+                     plane,
+--- upstream/src/loop_filter.rs
++++ patched/src/loop_filter.rs
+@@ -288,14 +288,14 @@
+     let is_intra = m.ref_frame[0] <= INTRA_FRAME;
+     let prev_tx = st.lf_tx_sizes[plane][(prev_row >> sy) * stride + (prev_col >> sx)];
+     let is_block_edge = if pass == 0 {
+-        xp.is_multiple_of(block_width(plane_size))
+-    } else {
+-        yp.is_multiple_of(block_height(plane_size))
++        xp % block_width(plane_size) == 0
++    } else {
++        yp % block_height(plane_size) == 0
+     };
+     let is_tx_edge = if pass == 0 {
+-        xp.is_multiple_of(tx_width(tx))
+-    } else {
+-        yp.is_multiple_of(tx_height(tx))
++        xp % tx_width(tx) == 0
++    } else {
++        yp % tx_height(tx) == 0
+     };
+     let apply = is_tx_edge && (is_block_edge || !m.skip || is_intra);
+     if !apply {
+--- upstream/src/sequence.rs
++++ patched/src/sequence.rs
+@@ -205,10 +205,10 @@
+         if width > MAX_DIMENSION || height > MAX_DIMENSION {
+             return Err(Av1Error::TooLarge { width, height });
+         }
+-        if let Some((samples, max_w, max_h)) = level_limits(self.level_idx)
+-            && (u64::from(width) * u64::from(height) > samples || width > max_w || height > max_h)
+-        {
+-            return Err(Av1Error::TooLarge { width, height });
++        if let Some((samples, max_w, max_h)) = level_limits(self.level_idx) {
++            if u64::from(width) * u64::from(height) > samples || width > max_w || height > max_h {
++                return Err(Av1Error::TooLarge { width, height });
++            }
+         }
+         Ok(())
+     }
+@@ -299,7 +299,7 @@
+ 
+         pub fn put(&mut self, n: u32, value: u32) {
+             for i in (0..n).rev() {
+-                if self.bits.is_multiple_of(8) {
++                if self.bits % 8 == 0 {
+                     self.bytes.push(0);
+                 }
+                 let bit = ((value >> i) & 1) as u8;

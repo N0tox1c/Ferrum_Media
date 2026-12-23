@@ -1,0 +1,17 @@
+[package]
+name = "codec_ffv1"
+version = "0.1.0"
+edition = "2024"
+description = "Container-agnostic implementation of FFV1 lossless video codec"
+license = "MIT"
+repository = "https://github.com/crawlingChaos/codec_ffv1"
+readme = "README.md"
+
+[features]
+default = []
+# Experimental FFV1 version 4 support.
+v4 = []
+
+[dependencies]
+
+[dev-dependencies]

@@ -1,0 +1,122 @@
+--- upstream/src/params.rs
++++ patched/src/params.rs
+@@ -179,12 +179,18 @@
+     }
+ 
+     pub(crate) fn read(dec: &mut RangeDecoder) -> Result<Self> {
++        Self::read_profile(dec, false)
++    }
++
++    pub(crate) fn read_profile(dec: &mut RangeDecoder, strict_420p8: bool) -> Result<Self> {
+         let mut s = [128u8; CONTEXT_SIZE];
+ 
+         let version = read_u(dec, &mut s);
++        if strict_420p8 && version > 1 { return Err(Error::Unsupported("Ferrum FFV1 v0/v1 only")); }
+         let micro_version = if version >= 3 { read_u(dec, &mut s) } else { 0 };
+ 
+         let coder_type = read_u(dec, &mut s);
++        if strict_420p8 && coder_type != 1 { return Err(Error::Unsupported("Ferrum FFV1 range coder type 1 only")); }
+         let mut state_transition_delta = [0i32; 256];
+         if coder_type > 1 {
+             for delta in state_transition_delta.iter_mut().skip(1) {
+@@ -202,6 +208,10 @@
+         let log2_h_chroma_subsample = read_u(dec, &mut s);
+         let log2_v_chroma_subsample = read_u(dec, &mut s);
+         let extra_plane = dec.get_rac(&mut s[0]);
++        if strict_420p8 && (colorspace_type != 0 || bits_per_raw_sample != 8 || !chroma_planes ||
++            log2_h_chroma_subsample != 1 || log2_v_chroma_subsample != 1 || extra_plane) {
++            return Err(Error::Unsupported("Ferrum FFV1 YUV420p8 only"));
++        }
+ 
+         let (num_h_slices, num_v_slices, quant_table_set_count) = if version >= 3 {
+             let h = read_u(dec, &mut s) + 1;
+--- upstream/src/quant.rs
++++ patched/src/quant.rs
+@@ -50,6 +50,9 @@
+         for table in &mut tables {
+             let len_count = read_table(dec, table, scale)?;
+             scale *= 2 * len_count - 1;
++            if scale > (2 * MAX_CONTEXT_COUNT - 1) as i64 {
++                return Err(Error::InvalidBitstream("quant context_count exceeds 32768"));
++            }
+         }
+         let context_count = ((scale + 1) / 2) as usize;
+         if context_count > MAX_CONTEXT_COUNT {
+@@ -116,7 +119,11 @@
+             ));
+         }
+         for _ in 0..len {
+-            table[i] = (scale * v) as i16;
++            let q = scale * v;
++            if q > i64::from(i16::MAX) {
++                return Err(Error::InvalidBitstream("quant table value overflow"));
++            }
++            table[i] = q as i16;
+             i += 1;
+         }
+         v += 1;
+--- upstream/src/slice.rs
++++ patched/src/slice.rs
+@@ -181,13 +181,13 @@
+     use_16s: bool,
+ ) -> i32 {
+     let (l, t, tl) = pred_inputs;
+-    let diff = if flip { -diff } else { diff };
++    let diff = if flip { diff.wrapping_neg() } else { diff };
+     let pred = if use_16s {
+         predict_16s(l, t, tl)
+     } else {
+         predict(l, t, tl)
+     };
+-    (pred + diff) & mask
++    pred.wrapping_add(diff) & mask
+ }
+ 
+ #[inline]
+--- upstream/src/decoder.rs
++++ patched/src/decoder.rs
+@@ -43,17 +43,28 @@
+         if self.config_record_present {
+             self.decode_configured(data, width, height)
+         } else {
+-            self.decode_embedded(data, width, height)
+-        }
+-    }
+-
+-    fn decode_embedded(&mut self, data: &[u8], width: u32, height: u32) -> Result<Frame> {
++            self.decode_embedded(data, width, height, false)
++        }
++    }
++
++    /// Strict bounded independent legacy keyframe profile used by Ferrum.
++    pub fn decode_embedded_420p8_keyframe(&mut self, data: &[u8], width: u32, height: u32) -> Result<Frame> {
++        geometry::check_dimensions(width,height)?;
++        if u64::from(width)*u64::from(height)>1_048_576 || data.len()>4*1024*1024 || data.len()<2 || self.config_record_present {
++            return Err(Error::InvalidArgument("Ferrum FFV1 frame/packet extent"));
++        }
++        self.decode_embedded(data,width,height,true)
++    }
++
++    fn decode_embedded(&mut self, data: &[u8], width: u32, height: u32, strict: bool) -> Result<Frame> {
+         let mut dec = RangeDecoder::new(data, StateTransition::default_tables());
+         let mut keystate = 128u8;
+         let keyframe = dec.get_rac(&mut keystate);
++        if strict && !keyframe { return Err(Error::Unsupported("Ferrum FFV1 independent keyframes only")); }
+ 
+         if keyframe {
+-            let params = Parameters::read(&mut dec)?;
++            let params = Parameters::read_profile(&mut dec, strict)?;
++            if strict {params.validate()?;}
+             if params.version >= 3 {
+                 return Err(Error::InvalidBitstream(
+                     "version >= 3 requires a Configuration Record",
+@@ -86,6 +97,9 @@
+         } else {
+             slice::decode_content_range(&mut dec, params, &header, width, height)?
+         };
++        if strict && dec.read_pos() > data.len()+1 {
++            return Err(Error::InvalidBitstream("Ferrum FFV1 truncated range-coded frame"));
++        }
+         place_slice(&mut planes, &slice_planes);
+ 
+         Ok(Frame {

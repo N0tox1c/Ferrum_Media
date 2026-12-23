@@ -1,0 +1,156 @@
+{
+  "scope": "AV1 bounded still-picture encode only, no decoder/sequence/codec-wide parity",
+  "reference_decoder": "libdav1d",
+  "sha256": {
+    "candidate": "aef081cbf675b02b9f91b901c56778c064af95175e53ed609222ca597c15dab6",
+    "ffmpeg": "6b3bba63212e6ae3632a617609e80ecb31cea45e617e2f94cf6a50d496f1a662",
+    "ffprobe": "4da69380320160561dc58818162fade986acf1ba6b73a6d91a12e7be37bf4678"
+  },
+  "cases": [
+    {
+      "name": "av1-still:16x16",
+      "result": "PASS",
+      "sample_bytes": 384,
+      "coded_bytes": 70,
+      "sequence_obu_types": [
+        2,
+        1,
+        6
+      ],
+      "planes": [
+        {
+          "samples": 256,
+          "peak": 2,
+          "rms": 0.5694020986965187
+        },
+        {
+          "samples": 64,
+          "peak": 1,
+          "rms": 0.7180703308172536
+        },
+        {
+          "samples": 64,
+          "peak": 1,
+          "rms": 0.5863019699779287
+        }
+      ],
+      "source_sha256": "92ab407d18ccbe42697fcdefb4036531b567ed13d7d2b82eadecf4b54015e099",
+      "av1_sha256": "ac2f2568477c79e72aa39ce7f43be328ed8fc699dd5534c2038b4193ca7d970f",
+      "decoded_sha256": "aed5d4a0669ed2473af26b49c6494ede63d78685385ed9c493441ebe743e3154"
+    },
+    {
+      "name": "av1-still:34x18",
+      "result": "PASS",
+      "sample_bytes": 918,
+      "coded_bytes": 519,
+      "sequence_obu_types": [
+        2,
+        1,
+        6
+      ],
+      "planes": [
+        {
+          "samples": 612,
+          "peak": 7,
+          "rms": 1.8284248015442037
+        },
+        {
+          "samples": 153,
+          "peak": 1,
+          "rms": 0.7276068751089989
+        },
+        {
+          "samples": 153,
+          "peak": 2,
+          "rms": 0.5423261445466404
+        }
+      ],
+      "source_sha256": "ecb5ebb2ea645fbc8cc35b7bf0c0d99373d3704a1f25b1266662e0b1465e5c8e",
+      "av1_sha256": "f952d66dac9f8b4429ea80afd5cf73f10b3a0e4efe33544aa23c79034298c75e",
+      "decoded_sha256": "a8e12684500b37cbcb66ad0765a9b86363f66f9925797c2fd030c46e3ece4faf"
+    },
+    {
+      "name": "av1-still:160x96",
+      "result": "PASS",
+      "sample_bytes": 23040,
+      "coded_bytes": 10858,
+      "sequence_obu_types": [
+        2,
+        1,
+        6
+      ],
+      "planes": [
+        {
+          "samples": 15360,
+          "peak": 9,
+          "rms": 1.8406754025357106
+        },
+        {
+          "samples": 3840,
+          "peak": 10,
+          "rms": 1.8532066803246745
+        },
+        {
+          "samples": 3840,
+          "peak": 5,
+          "rms": 1.3443554837418066
+        }
+      ],
+      "source_sha256": "ddd7e933a7ec5a88c4f4040cb2bd3bfc70352dfbfd5428045d0321aac88bcba7",
+      "av1_sha256": "f9202f34f4da198da23b29b8fbaba400c9480dcb0fc9535d6c99106981e6f2c4",
+      "decoded_sha256": "dad279fba2ece1e0b68b9a0bfb6fc6c3a58c4e9bcaaf85b1fa7e749cd0c5a5d9"
+    },
+    {
+      "name": "av1-still:640x480",
+      "result": "PASS",
+      "sample_bytes": 460800,
+      "coded_bytes": 211958,
+      "sequence_obu_types": [
+        2,
+        1,
+        6
+      ],
+      "planes": [
+        {
+          "samples": 307200,
+          "peak": 9,
+          "rms": 1.8367141531028537
+        },
+        {
+          "samples": 76800,
+          "peak": 10,
+          "rms": 1.840243841406169
+        },
+        {
+          "samples": 76800,
+          "peak": 7,
+          "rms": 1.3129661870487501
+        }
+      ],
+      "source_sha256": "23b533d1a32bd2a4dda5abf3e7bb895926366265ec238cb570e7778415db054c",
+      "av1_sha256": "fb8f36ec72e3983ffd2564e5ef571dc7dcff3737ccc013b903c2dc84df450454",
+      "decoded_sha256": "9eda11a1a0933c64ee5b50c7eb6262c6744ab4eb71e413175f3516cbe3d11c5e"
+    },
+    {
+      "name": "av1-reject:odd",
+      "result": "PASS",
+      "scope": "CLI profile self-regression"
+    },
+    {
+      "name": "av1-reject:over-limit",
+      "result": "PASS",
+      "scope": "CLI profile self-regression"
+    },
+    {
+      "name": "av1-reject:chroma",
+      "result": "PASS",
+      "scope": "CLI profile self-regression"
+    },
+    {
+      "name": "av1-reject:extent",
+      "result": "PASS",
+      "scope": "CLI profile self-regression"
+    }
+  ],
+  "passed": 8
+}
