@@ -1,0 +1,41 @@
+{
+  "result": "PASS_BOUNDED_LINUX_SCOPE",
+  "full_R03": "OPEN",
+  "independent_candidate_sha256": "e519ab9852072d1544add27c96d638b23d7f6f5293f7c3cedf80deb59291107d",
+  "rust": "1.85.1 (locked/offline, Linux x86_64, debug)",
+  "tests": {
+    "passed": 299,
+    "failed": 0,
+    "ignored": 0
+  },
+  "manifest_sha256": "a1c2f98252784fceda0896397f9d93f052cb8a197ebc07b2a47ed9dac30ce3b6",
+  "manifest_paths_verified": 6225,
+  "checker_positive_groups": {
+    "check_av1_high14": 4,
+    "check_av1_sequence_high14": 4,
+    "check_dk4_14": 12,
+    "check_h264_cabac_sequence14": 6,
+    "check_hevc_parser14": 4,
+    "check_jpeg_progressive14": 6,
+    "check_pcm_s64_14": 4,
+    "check_pcm_s8_14": 2,
+    "check_yamaha14": 16
+  },
+  "negative_invocations": {
+    "av1_high": 4,
+    "h264_cabac_sequence": 18,
+    "hevc_parser": 4,
+    "jpeg_progressive": 30
+  },
+  "catalog": {
+    "rows": 134,
+    "unique_name_direction": 126
+  },
+  "provenance": {
+    "locked_registry": 109,
+    "pristine_local_patch_upstreams": 9,
+    "new_archives": 0,
+    "jpeg_patch_replay": "exact zero fuzz; upstream registry extras retained separately"
+  },
+  "open_findings_in_bounded_scope": []
+}

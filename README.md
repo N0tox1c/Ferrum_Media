@@ -380,3 +380,14 @@ lossy WebP, progressive grayscale JPEG, AVC Main/High CABAC IDR and E-AC-3
 framing. Linux debug/release each 288/288 Rust tests and 494/494 scenario
 checks (427 grouped + 67 separate rejections), plus nested negative checks.
 Full R03 OPEN. See [Wave13 report](docs/reports/R03_PREPARATION_13.md).
+
+### R03 mainstream codec wave 14 (isolated)
+
+126 distinct mapped native Rust codec directions / 134 registered profiles.
+Added signed PCM8 and PCM64 LE/BE, Yamaha ADPCM, IMA DK4 decode,
+10-bit AV1 still and persistent I/P decode, persistent H.264 Main/High CABAC,
+progressive color JPEG, and bounded HEVC Annex-B framing.
+Linux debug/release each 299/299 Rust tests and 574/574 scenario checks
+(485 grouped + 89 separate rejections), plus nested negative checks.
+Core and R02 regressions passed separately. Full R03 OPEN.
+See [Wave14 report](docs/reports/R03_PREPARATION_14.md).

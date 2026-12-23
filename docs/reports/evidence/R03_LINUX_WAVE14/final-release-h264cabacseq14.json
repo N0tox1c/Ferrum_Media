@@ -1,0 +1,66 @@
+{
+  "profile": "h264-main-high-cabac-I-P",
+  "binary_sha256": {
+    "candidate": "e73152a62d6ac6fa505684ab2422d2c5bc54e581831d6cf3f84db4c4c2ffc69f",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+    "producer": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+  },
+  "positive_cases": [
+    {
+      "producer": "x264",
+      "profile": "main",
+      "width": 32,
+      "height": 32,
+      "frames": 12,
+      "bitstream_sha": "d0557f6a91cdf2899c9746ddcd7fba98ef40ed7cc1fedb3dcff85f816a07dd50",
+      "planes_sha": "2766eb2118971158db4a8789dee8802e31a85c9d5169907b187404a804c42a37"
+    },
+    {
+      "producer": "x264",
+      "profile": "main",
+      "width": 96,
+      "height": 64,
+      "frames": 18,
+      "bitstream_sha": "d8eab9e8c2c8167d248a004e7d8a5ed6c42a6499236c74f0720517d3f01e2ecb",
+      "planes_sha": "3ec624f9292f785829b369186c66a2881783b45e9473647efe2b95156886388f"
+    },
+    {
+      "producer": "x264",
+      "profile": "main",
+      "width": 320,
+      "height": 240,
+      "frames": 32,
+      "bitstream_sha": "eeb7eb7ab6c172cddd26764219ecaa3c2260566ea003a5a93f26e531c92aac81",
+      "planes_sha": "92b6730ee3c5f44532aa219658d8985ec2076efce37ae78964f8a043c4623a52"
+    },
+    {
+      "producer": "x264",
+      "profile": "high",
+      "width": 32,
+      "height": 32,
+      "frames": 12,
+      "bitstream_sha": "195d5443232fbecad278e0dd57622c9d35ee2d5759f7161a3bb77c5064fec292",
+      "planes_sha": "2766eb2118971158db4a8789dee8802e31a85c9d5169907b187404a804c42a37"
+    },
+    {
+      "producer": "x264",
+      "profile": "high",
+      "width": 96,
+      "height": 64,
+      "frames": 18,
+      "bitstream_sha": "8dfffed46afc459a05caebae5cf9e064e47b35a50787a8cbd453ffa27865555b",
+      "planes_sha": "a07569d1de4fe37dbdc55394df420ad9ba1e38b827343af63442ca25f658fbf3"
+    },
+    {
+      "producer": "x264",
+      "profile": "high",
+      "width": 320,
+      "height": 240,
+      "frames": 32,
+      "bitstream_sha": "2873637e7de990dc66aa542ee12e07aa5408a0feb0575d0132a167ab06b6d891",
+      "planes_sha": "187a7cfb630ade5ac8bd38f9a01bc8daf1d57d14543d405ffe8304e1cda6a2e3"
+    }
+  ],
+  "negative_cases": 18
+}

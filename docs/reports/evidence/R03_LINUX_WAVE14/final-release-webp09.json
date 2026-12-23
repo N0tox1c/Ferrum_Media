@@ -1,0 +1,93 @@
+{
+  "result": "PASS",
+  "profile": "simple-vp8l-rgb24-rgba8",
+  "binaries": {
+    "candidate": "e73152a62d6ac6fa505684ab2422d2c5bc54e581831d6cf3f84db4c4c2ffc69f",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "fixture_libwebp": "1.6.0",
+  "passed": 10,
+  "cases": [
+    {
+      "name": "webp:rgb24:1x1:opaque",
+      "result": "PASS",
+      "samples": 3,
+      "sample_sha256": "6b1ae8f61331e283eb622bfb3108f3841748cbe76c98378bd6af6e0091535c5c",
+      "native_bytes": 36,
+      "reference_fixture_bytes": 32
+    },
+    {
+      "name": "webp:rgb24:13x9:palette",
+      "result": "PASS",
+      "samples": 351,
+      "sample_sha256": "6fe81cfd184a807d16d33ef93333f23a49e40fed02612f7419d45dea847b1efb",
+      "native_bytes": 166,
+      "reference_fixture_bytes": 48
+    },
+    {
+      "name": "webp:rgb24:97x71:random",
+      "result": "PASS",
+      "samples": 20661,
+      "sample_sha256": "ec60239b1e1f158d75ebbd1b287bd1ab698a8dfbaf912a74b6cb024d0e7b0763",
+      "native_bytes": 20818,
+      "reference_fixture_bytes": 20772
+    },
+    {
+      "name": "webp:rgb24:129x33:gradient",
+      "result": "PASS",
+      "samples": 12771,
+      "sample_sha256": "5c29a5115fc92a0b5ebb1dc7d26761bf217a1c45ad3f075bf29b27612d9b9412",
+      "native_bytes": 164,
+      "reference_fixture_bytes": 58
+    },
+    {
+      "name": "webp:rgb24:256x224:blocks",
+      "result": "PASS",
+      "samples": 172032,
+      "sample_sha256": "c3e01f3006bea21aec6946caba80ed0f23884aef6af728c87379c2166f4de2d0",
+      "native_bytes": 268,
+      "reference_fixture_bytes": 126
+    },
+    {
+      "name": "webp:rgba:1x1:opaque",
+      "result": "PASS",
+      "samples": 4,
+      "sample_sha256": "655557e76b668df1e3eb674e003053f56a719213a16c75f3a96349521bc0dd96",
+      "native_bytes": 36,
+      "reference_fixture_bytes": 32
+    },
+    {
+      "name": "webp:rgba:13x9:palette",
+      "result": "PASS",
+      "samples": 468,
+      "sample_sha256": "e42761cc1b9cdcc4d48a7dd058996fed1e01c3fd264dd662379fef700a681088",
+      "native_bytes": 208,
+      "reference_fixture_bytes": 48
+    },
+    {
+      "name": "webp:rgba:97x71:random",
+      "result": "PASS",
+      "samples": 27548,
+      "sample_sha256": "60fb13bf8b9e0f1578fce8282bdf0d6be57c84f4f8e7b4fc006802e4f7984bf5",
+      "native_bytes": 27746,
+      "reference_fixture_bytes": 27684
+    },
+    {
+      "name": "webp:rgba:129x33:gradient",
+      "result": "PASS",
+      "samples": 17028,
+      "sample_sha256": "27db9baebdbc090d62a7745fd662f1360ffdc0c15ae5f1012d1a1788b0a8b894",
+      "native_bytes": 206,
+      "reference_fixture_bytes": 66
+    },
+    {
+      "name": "webp:rgba:256x224:blocks",
+      "result": "PASS",
+      "samples": 229376,
+      "sample_sha256": "d38741e6c316535e9a36e881357e77840a22c0ea8e2fa7551148f28278a1679e",
+      "native_bytes": 6448,
+      "reference_fixture_bytes": 490
+    }
+  ]
+}

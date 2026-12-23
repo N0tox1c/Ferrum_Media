@@ -1,4 +1,4 @@
-//! Bounded Annex-B Constrained Baseline low-delay I/P decoding.
+//! Bounded Annex-B Constrained Baseline/Main/High low-delay I/P decoding.
 use crate::video::{copy_tight, VideoShape};
 use fm_core::codec::{PullOutcome, SubmitStatus};
 use fm_core::layout::PixelId;
@@ -141,15 +141,17 @@ struct Params {
     pb: usize,
     qp: i32,
     filter: bool,
+    cabac: bool,
 }
-fn sps(b: &mut Bits, shape: VideoShape) -> Result<(u32, usize, usize)> {
+fn sps(b: &mut Bits, shape: VideoShape) -> Result<(u32, usize, usize, u32)> {
     let profile = b.read(8)?;
     let constraints = b.read(8)?;
     let level = b.read(8)?;
-    if profile != 66 || constraints & 0x43 != 0x40 || level == 0 || level > 31 {
-        return Err(unsupported("Constrained Baseline level <=3.1 only"));
+    if !matches!(profile,66|77|100) || constraints & 3 != 0 || (profile==66 && constraints&0x40==0) || level == 0 || level > 31 {
+        return Err(unsupported("AVC profile/level unsupported"));
     }
     let id = b.ue()?;
+    if profile==100 && (b.ue()?!=1 || b.ue()?!=0 || b.ue()?!=0 || b.read(1)?!=0 || b.read(1)?!=0){return Err(unsupported("High requires 8-bit 4:2:0 and no custom scaling matrices"));}
     let log_frame = b.ue()?;
     let poc = b.ue()?;
     if id > 31 || log_frame > 12 {
@@ -223,13 +225,13 @@ fn sps(b: &mut Bits, shape: VideoShape) -> Result<(u32, usize, usize)> {
     if b.read(1)? != 1 || b.read((8 - b.n % 8) % 8)? != 0 || b.n != b.raw.len() * 8 {
         return Err(bad("AVC SPS trailing bits"));
     }
-    Ok((id, (log_frame + 4) as usize, pb))
+    Ok((id, (log_frame + 4) as usize, pb, profile))
 }
-fn pps(b: &mut Bits, s: (u32, usize, usize)) -> Result<Params> {
+fn pps(b: &mut Bits, s: (u32, usize, usize, u32)) -> Result<Params> {
     let id = b.ue()?;
     if id > 255
         || b.ue()? != s.0
-        || b.read(1)? != 0
+        || b.read(1)? != u32::from(s.3!=66)
         || b.read(1)? != 0
         || b.ue()? != 0
         || b.ue()? != 0
@@ -238,7 +240,7 @@ fn pps(b: &mut Bits, s: (u32, usize, usize)) -> Result<Params> {
         || b.read(2)? != 0
     {
         return Err(unsupported(
-            "CAVLC, one default reference, no FMO/weighting",
+            "AVC entropy mode, one default reference, no FMO/weighting",
         ));
     }
     let qp = 26 + b.se()?;
@@ -250,6 +252,13 @@ fn pps(b: &mut Bits, s: (u32, usize, usize)) -> Result<Params> {
     if b.read(1)? != 0 {
         return Err(unsupported("redundant slices"));
     }
+    if s.3==100 {
+        let remain=b.raw.len()*8-b.n;
+        if !(remain<=8 && (b.n..b.raw.len()*8).all(|i| ((b.raw[i/8]>>(7-i%8))&1)==u8::from(i==b.n))){
+            b.read(1)?;
+            if b.read(1)?!=0 || !(-12..=12).contains(&b.se()?){return Err(unsupported("High PPS scaling list or offset"));}
+        }
+    }
     b.trailing()?;
     Ok(Params {
         sps: s.0,
@@ -258,6 +267,7 @@ fn pps(b: &mut Bits, s: (u32, usize, usize)) -> Result<Params> {
         pb: s.2,
         qp,
         filter,
+        cabac:s.3!=66,
     })
 }
 #[derive(Copy, Clone)]
@@ -374,6 +384,7 @@ fn inspect(shape: VideoShape, bytes: &[u8], prev: Option<Previous>) -> Result<(b
                         return Err(unsupported("reference reordering or adaptive marking"));
                     }
                 }
+                if params.cabac && !key && b.ue()?>2{return Err(bad("CABAC init idc"));}
                 if !(0..=51).contains(&(params.qp + b.se()?)) {
                     return Err(bad("slice QP"));
                 }
@@ -725,6 +736,22 @@ mod tests {
             Default::default(),
         )
         .unwrap()
+    }
+    #[test]
+    fn persistent_main_high_cabac_profile_and_timing(){
+        // x264 black 32x32 @25fps, reference=1, no B, SEI removed.
+        for (idr,pred) in [("00000001674d401fda25b011000003000100000300320f1832a00000000168ee0f2c80000000016588840bfffef6aefccb2b747e952cd5854f81","00000001419a2215fffe56"),("000000016764001facb44b6022000003000200000300641e3065400000000168ee0f2c8b000000016588840bfffef6aefccb2b747e952cd5854f81","00000001419a2215fffe56")]{
+            let hex=|s:&str| s.as_bytes().chunks_exact(2).map(|p|u8::from_str_radix(std::str::from_utf8(p).unwrap(),16).unwrap()).collect::<Vec<_>>();
+            let a=hex(idr);let p=hex(pred);
+            let (_,prev)=inspect(shape(),&a,None).unwrap();
+            assert!(prev.params.cabac);
+            assert!(inspect(shape(),&p,None).is_err());
+            let mut input=vec![];
+            for au in [a,p]{input.extend_from_slice(&(au.len() as u32).to_be_bytes());input.extend_from_slice(&au);}
+            let raw=fixture_decode(32,32,2,&input).unwrap();
+            assert_eq!(raw.len(),3072);
+            for f in raw.chunks_exact(1536){assert!(f[..1024].iter().all(|&x|x==16));assert!(f[1024..].iter().all(|&x|x==128));}
+        }
     }
     #[test]
     fn persistent_backpressure_retry_drain_reset() {

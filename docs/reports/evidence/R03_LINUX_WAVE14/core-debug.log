@@ -1,0 +1,300 @@
+   Compiling fm-foundation v0.0.1 (/workspace/scratch/1d9c1485472d/ferrum-wave14/crates/fm-foundation)
+   Compiling fm-core v0.0.1 (/workspace/scratch/1d9c1485472d/ferrum-wave14/crates/fm-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 15.84s
+     Running unittests src/lib.rs (/workspace/scratch/1d9c1485472d/core14-target/debug/deps/fm_core-09e138c156a53f7c)
+
+running 217 tests
+test audio_continuity::tests::exact_boundary_negative_origin_and_subsample_offsets ... ok
+test audio_continuity::tests::metadata_conflict_and_rate_change_precede_unknown_pts ... ok
+test audio_continuity::tests::stream_epoch_and_storage_mismatch_precede_unknown_pts ... ok
+test audio_continuity::tests::unknown_pts_and_duration_are_not_invented ... ok
+test audio_continuity::tests::extreme_pts_need_no_i64_endpoint_or_rounded_conversion ... ok
+test audio_join::tests::golden_join_copies_per_plane_for_every_lane_format ... ok
+test bit_cursor::tests::raw_views_are_zero_copy_and_failure_is_atomic ... ok
+test bit_cursor::tests::bounded_windows_never_consume_parent_padding ... ok
+test audio_join::tests::missing_duration_is_not_synthesized_and_mixed_is_refused ... ok
+test audio_join::tests::reject_gaps_missing_pts_storage_changes_and_annotations ... ok
+test bit_cursor::tests::crossing_byte_boundaries_in_both_orders ... ok
+test audio_join::tests::pool_failure_is_atomic_and_does_not_change_input_payloads ... ok
+test bit_cursor::tests::full_width_unaligned_and_invalid_width ... ok
+test buffer::cow_tests::quota_failure_leaves_pointer_range_alias_and_charges_intact ... ok
+test buffer::cow_tests::oversize_pool_and_empty_detachment ... ok
+test buffer::cow_tests::pooled_unique_then_aliased_exhaustion_then_successful_detach ... ok
+test buffer::telemetry_tests::charged_peak_survives_release_and_rejections_are_classified ... ok
+test buffer::telemetry_tests::rejection_counter_saturates_without_changing_quota ... ok
+test buffer::tests::bounds_checked_against_view ... ok
+test buffer::cow_tests::shared_subview_detaches_only_visible_bytes_and_preserves_old_alias ... ok
+test buffer::cow_tests::unique_owned_subview_preserves_address_and_source_charge ... ok
+test buffer::tests::checked_arithmetic_and_reservation_rollback ... ok
+test buffer::tests::full_charge_lives_until_last_subview ... ok
+test cancellation::tests::deadlines_inherit_shorten_and_latch_at_the_exact_boundary ... ok
+test cancellation::tests::racing_deadline_and_manual_cancel_have_one_sticky_outcome ... ok
+test buffer::telemetry_tests::concurrent_charges_record_true_high_water_mark_after_return ... ok
+test caps::tests::scope_and_declared_sets_validated ... ok
+test caps::tests::alternatives_not_cross_product ... ok
+test buffer::tests::zero_cost_empty_allocation_but_empty_subview_retains_owner ... ok
+test cancellation::tests::cancel_flows_down_only_and_survives_handle_drop ... ok
+test caps::tests::sample_and_packing_are_separate_constraints ... ok
+test cancellation::tests::depth_is_bounded_even_if_sources_above_are_dropped ... ok
+test channel_map::tests::exact_sets_only_including_discrete_identity ... ok
+test caps::tests::video_exact_rate_and_known_mismatch_beats_missing ... ok
+test channel_map::tests::mono_identity_and_full_eight_channel_reverse ... ok
+test codec::tests::blocked_input_is_returned_and_retry_requires_progress ... ok
+test buffer::tests::concurrent_users_cannot_exceed_one_shared_limit ... ok
+test codec::tests::drain_delayed_items_then_sticky_eof ... ok
+test codec::tests::no_reciprocal_stall_in_either_direction ... ok
+test channel_map::tests::borrowed_lanes_follow_order_not_packing_or_numeric_value ... ok
+test edit::tests::extrema_and_hard_limit ... ok
+test codec::tests::cancelled_submission_preserves_exact_input_and_never_calls_provider ... ok
+test error::tests::trace_keeps_distinct_sites_and_reports_truncation ... ok
+test format_desc::tests::distinguish_profile_and_transport_seek_from_timeline_seek ... ok
+test format_desc::tests::enforce_declaration_limits_and_identifier_grammar ... ok
+test format_desc::tests::hints_do_not_imply_operations ... ok
+test format_desc::tests::reject_ambiguous_hints_and_invalid_tokens ... ok
+test frame::tests::all_descriptor_layouts_validate_tight_frames ... ok
+test frame::tests::exact_repack_matches_golden_lane_sequence_and_roundtrips_all_formats ... ok
+test frame::tests::failed_repack_retains_original_lease_and_descriptor ... ok
+test frame::tests::frame_annotations_preserve_unknown_zero_and_opaque_payload ... ok
+test edit::tests::cut_boundaries_holes_and_epoch_reuse ... ok
+test codec::tests::discontinuity_rejects_stale_input_and_output ... ok
+test codec::tests::premature_eof_drain_demand_and_provider_failure_are_not_success ... ok
+test edit::tests::invalid_append_is_atomic_and_uses_no_implicit_rescale ... ok
+test frame::tests::invalid_or_wrapping_planes_are_errors ... ok
+test frame::tests::independent_full_resolution_alpha_plane_with_reverse_rows ... ok
+test frame::tests::packed_and_mono_planar_alias_for_all_sample_ids ... ok
+test frame::tests::packed_s24_is_three_bytes_and_sign_extends ... ok
+test frame::tests::partial_slice_never_silently_drops_side_data_or_tags ... ok
+test frame::tests::partial_stereo_planes_are_gathered_only_into_explicit_pool ... ok
+test frame::tests::planar_and_packed_read_exact_signed_samples ... ok
+test frame::tests::presentation_checked_against_validated_frame_storage ... ok
+test frame::tests::pts_shift_and_known_duration_are_exact_or_rejected ... ok
+test frame::tests::repack_identity_degenerate_and_zero_count_contracts ... ok
+test frame::tests::repack_moves_no_metadata_and_preserves_nan_payload_and_signed_zero ... ok
+test frame::tests::semiplanar_10bit_frame_uses_canonical_descriptor ... ok
+test frame::tests::typed_samples_roundtrip_raw_layout_and_reject_wrong_legacy_accessor ... ok
+test geometry::tests::absent_fields_are_not_defaults ... ok
+test geometry::tests::anamorphic_display_then_rotation_in_all_eight_orientations ... ok
+test geometry::tests::maximum_host_extents_do_not_wrap_or_round_to_float ... ok
+test geometry::tests::validated_frame_uses_visible_geometry_without_touching_pixels ... ok
+test hardware::tests::abnormal_drop_hands_off_table_and_preserves_both_retirement_conditions ... ok
+test hardware::tests::both_conditions_in_both_orders_with_distinct_fences ... ok
+test hardware::tests::capacity_owner_and_monotonic_validation_return_original_token ... ok
+test hardware::tests::declared_byte_quota_is_shared_atomic_and_survives_recovery ... ok
+test hardware::tests::fence_cannot_be_reused_before_completion_is_polled ... ok
+test hardware::tests::frame_aliases_hold_opaque_token_after_completion_until_last_reader ... ok
+test hardware::tests::hardware_frame_preserves_validated_presentation_and_unknowns ... ok
+test hardware::tests::hardware_geometry_failure_never_consumes_the_callers_lease ... ok
+test frame::tests::odd_420_chroma_is_ceil_divided_and_disjoint ... ok
+test codec::tests::drain_protocol_and_provider_errors_capture_stage ... ok
+test error::tests::context_preserves_original_location_and_zero_offset ... ok
+test frame::tests::multichannel_order_and_nan_bits_survive ... ok
+test frame::tests::ordered_audio_maps_are_bounded_and_canonical ... ok
+test edit::tests::lookup_equals_linear_point_oracle ... ok
+test hardware::tests::loss_quarantines_even_numeric_progress_and_terminal_still_waits_for_refs ... ok
+test codec::tests::rejected_input_and_backend_failure_preserve_exact_ownership ... ok
+test hardware::tests::loss_of_both_handles_retains_owner_token_and_charge_in_either_order ... ok
+test ids::tests::epoch_increases_and_cannot_wrap ... ok
+test layout::tests::audio_frames_planes_and_endianness ... ok
+test hardware::tests::quarantined_handoff_rejects_numeric_completion_and_preserves_capacity ... ok
+test frame::tests::negative_stride_exposes_only_active_row ... ok
+test metadata_transform::tests::applying_drop_to_packet_preserves_payload_header_and_raw_audit ... ok
+test layout::tests::packed_and_component_order ... ok
+test layout::tests::odd_chroma_and_storage_bits ... ok
+test hardware::tests::regression_stops_admission_until_terminal_proof ... ok
+test layout::tests::extended_layouts_match_independent_odd_size_table ... ok
+test layout::tests::bounds_sum_and_product_overflow ... ok
+test layout::tests::catalog_storage_invariants ... ok
+test metadata_transform::tests::apply_to_actual_frame_unblocks_repacking_without_implicit_loss ... ok
+test metadata_transform::tests::invalid_plans_fail_before_exposing_any_result ... ok
+test metadata_transform::tests::preserve_default_including_shared_opaque_and_duplicate_tags ... ok
+test options::tests::rejects_unknown_required_duplicate_and_coercion ... ok
+test options::tests::exact_ratios_at_integer_limits ... ok
+test options::tests::snapshot_bound_to_schema_contents_and_revision ... ok
+test metadata_transform::tests::editing_subtitle_preserves_clear_semantics_and_unknown_duration ... ok
+test metadata_transform::tests::frame_duration_is_never_an_edit_target ... ok
+test metadata_transform::tests::targeted_drop_audits_each_original_value_and_reason ... ok
+test options::tests::invalid_schemas_and_defaults_rejected ... ok
+test packet::tests::byte_limit_is_shared_between_side_data_and_tags ... ok
+test packet_queue::tests::fifo_and_transient_pressure_return_the_original_input ... ok
+test packet_queue::tests::refuses_excessive_or_empty_slot_reservations ... ok
+test params::tests::geometry_is_atomic_and_storage_aware ... ok
+test packet::tests::unknown_zero_and_reordered_signed_times_are_distinct ... ok
+test packet_queue::tests::close_drains_and_reset_never_discards_or_accepts_a_stale_epoch ... ok
+test packet::tests::exact_header_rescale_preserves_payload_and_ordered_annotations ... ok
+test options::tests::snapshot_detached_sorted_and_origins_preserved ... ok
+test packet::tests::side_item_limit_rejects_even_empty_blocks_without_mutating ... ok
+test packet::tests::rescale_unknown_fields_never_materializes_times_and_accepts_i64_min ... ok
+test params::tests::profile_level_and_rate_validation ... ok
+test packet::tests::late_fraction_and_overflow_never_partially_commit ... ok
+test packet_queue::tests::charges_each_annotation_occurrence_and_rejects_permanent_oversize ... ok
+test params::tests::rational_fps_preserves_ntsc_not_rounded_or_inverted ... ok
+test pool::tests::pool_drop_releases_only_idle_blocks_until_frozen_view_dies ... ok
+test pool::tests::constructor_rollback_limits_and_empty_writer ... ok
+test pool::telemetry_tests::pool_counters_saturate_without_stopping_checkout ... ok
+test pool::tests::precharged_pool_allocation_error_releases_complete_batch ... ok
+test pool::tests::pool_admission_does_not_consume_partial_quota_on_failure ... ok
+test pool::tests::freeze_no_copy_last_reader_returns_same_slot_zeroed ... ok
+test provenance::tests::license_is_opaque_and_features_have_canonical_order ... ok
+test provenance::tests::rejects_duplicate_invalid_and_overlong_declarations ... ok
+test pool::telemetry_tests::stats_count_real_slot_reuse_and_classify_rejections ... ok
+test params::tests::unknown_is_not_zero_or_a_default ... ok
+test provenance::tests::frozen_snapshot_is_sorted_owned_and_does_not_change_availability ... ok
+test provider::tests::catalog_open_returns_guarded_session_not_raw_backend ... ok
+test provider::tests::catalog_registration_atomic ... ok
+test provider::tests::options_are_bound_to_registered_schema_before_probe ... ok
+test provider::tests::hard_probe_and_open_errors_include_exact_stage_and_stream ... ok
+test provider::tests::declared_contradiction_skips_probe_but_unknown_and_match_still_probe ... ok
+test pool::tests::return_from_other_thread_and_abandon_writer ... ok
+test provider::tests::dynamic_listing_continues_after_support_but_not_after_a_hard_failure ... ok
+test pool::telemetry_tests::cross_thread_checkout_and_return_preserve_per_pool_counts ... ok
+test provider::tests::hard_probe_failure_is_not_an_unsupported_probe ... ok
+test provenance::tests::unknown_empty_and_per_direction_seek_are_distinct ... ok
+test registry::tests::operation_discovery_is_name_independent_ordered_and_does_not_probe ... ok
+test registry::tests::no_planned_or_hidden_fallback ... ok
+test provider::tests::report_separates_declarations_from_runtime_without_opening ... ok
+test provider::tests::failed_replacement_keeps_old_and_never_opens_fallback ... ok
+test registry::tests::tie_breaker_and_duplicate_id ... ok
+test resource_telemetry::tests::overflow_preserves_prior_snapshot ... ok
+test resource_telemetry::tests::separate_categories_pool_and_epochs ... ok
+test registry::tests::registry_names_follow_stream_grammar_and_versions_are_printable ... ok
+test session::tests::decoder_returns_exact_payload_until_accepted ... ok
+test session::tests::encoder_drains_once_and_does_not_poll_after_eof ... ok
+test provider::tests::tie_break_config_and_alias ... ok
+test session::tests::real_error_restores_input_and_reset_discards_delayed_output ... ok
+test stream::tests::language_is_explicit_bounded_case_preserving_and_not_guessed ... ok
+test session::tests::encoder_rejects_foreign_epoch_from_backend ... ok
+test side_semantics::tests::foreign_and_unversioned_payloads_are_never_sniffed ... ok
+test side_semantics::tests::list_limit_is_checked_before_interpretation ... ok
+test side_semantics::tests::duplicate_precedes_malformed_and_keeps_both_originals ... ok
+test session::tests::typed_encoder_rejects_wrong_kind_before_provider_and_returns_input ... ok
+test side_semantics::tests::golden_payload_preserves_endian_zero_extremes_and_unknown_reasons ... ok
+test stream::tests::timecode_rate_and_numbering_are_explicit_and_independent_of_timebase ... ok
+test session::tests::typed_decoder_wrong_media_output_poisoned_until_new_epoch ... ok
+test stream::tests::preserves_opaque_bytes_order_and_unknown_timing ... ok
+test stream::tests::track_identity_is_explicit_and_not_inferred_from_stream ... ok
+test stream::tests::typed_params_are_validated_at_stream_ingress ... ok
+test stream::tests::timed_data_binding_does_not_sniff_parse_or_invent_pts ... ok
+test stream_contract::tests::hardware_video_checks_logical_descriptor_without_a_host_mapping ... ok
+test subtitle::tests::checked_bitmap_skips_padding ... ok
+test subtitle::tests::exact_text_and_annotation_roundtrip_without_execution ... ok
+test stream_contract::tests::known_audio_fields_checked_independently_and_count_does_not_imply_stereo ... ok
+test stream_contract::tests::kind_and_origin_checked_without_parameters ... ok
+test stream_contract::tests::video_checks_coded_not_visible_size_and_ignores_nominal_fps ... ok
+test subtitle::tests::ordered_regions_preserve_overlap_padding_and_immutable_pixels ... ok
+test subtitle::tests::utf8_and_limits_reject_without_replacement ... ok
+test stream::tests::names_and_extradata_are_bounded_without_truncation ... ok
+test time::tests::extreme_ticks_and_bases_fail_explicitly ... ok
+test time::tests::four_roundings_on_both_sides_of_zero ... ok
+test subtitle::tests::canvas_and_last_region_fail_atomically ... ok
+test time::tests::compare_without_rescaling_or_treating_ticks_as_seconds ... ok
+test subtitle::tests::visible_and_padded_region_limits_are_distinct ... ok
+test time::tests::positive_and_reduced ... ok
+test timeline::tests::cfr_golden_has_no_cumulative_rounding_and_negative_preroll_is_valid ... ok
+test time_math::tests::single_rounding_unknown_and_signed_differences ... ok
+test time::tests::video_and_audio_clocks_do_not_drift ... ok
+test time_math::tests::extreme_values_cancel_before_narrowing ... ok
+test time_math::tests::final_rounding_controls_i64_overflow ... ok
+test timeline::tests::discontinuity_and_overflow_are_transactional ... ok
+test topology::tests::attachment_metadata_opaque_and_scoped ... ok
+test timeline::tests::cadence_observed_and_unknown_paths_never_reanchor_or_synthesize_silently ... ok
+test timeline::tests::rounds_absolute_negative_and_positive_half_ties ... ok
+test timeline::tests::duration_unknown_zero_negative_epoch_and_bounds ... ok
+test timeline::tests::synthesized_pts_overflow_is_not_clipped ... ok
+test topology::tests::capacity_rejects_without_partial_append ... ok
+test timeline::tests::rational_clock_is_chunk_independent_for_1001_seconds_and_one_year ... ok
+test topology::tests::container_charges_language_bytes_and_preserves_data_descriptor ... ok
+test topology::tests::strict_refs_preserve_order_and_distinct_set_namespaces ... ok
+test topology::tests::exact_chapter_boundaries_and_unknown_duration ... ok
+test trim::tests::arithmetic_limits_and_bad_input ... ok
+test trim::tests::exact_boundaries_timestamps_and_negative_origin ... ok
+test topology::tests::track_links_keep_order_namespaces_and_raw_metadata ... ok
+test topology::tests::track_rejects_bad_relations_atomically ... ok
+test trim::tests::unknown_delay_unknown_padding_and_missing_pts_are_not_zero ... ok
+test video_meta::tests::alpha_and_chroma_are_validated_against_actual_storage ... ok
+test time_math::tests::matches_direct_small_rational_oracle ... ok
+test trim::tests::matches_individually_classified_samples_for_every_small_block ... ok
+test video_meta::tests::aspect_scan_and_orientation_preserve_unknown ... ok
+test video_meta::tests::light_fields_do_not_treat_measured_zero_as_absent ... ok
+test wrap::tests::actual_33bit_pts_wrap_and_backward_reorder ... ok
+test wrap::tests::invalid_config_and_epoch_exhaustion ... ok
+test wrap::tests::max_width_range_overflow_and_failed_resets_are_transactional ... ok
+test wrap::tests::exhaustive_small_width_matches_enumerated_nearest_coordinate ... ok
+test video_meta::tests::chromaticity_triangle_and_luminance_limits ... ok
+test topology::tests::attachment_field_count_and_total_limits_are_distinct ... ok
+
+test result: ok. 217 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+
+     Running tests/core_contract.rs (/workspace/scratch/1d9c1485472d/core14-target/debug/deps/core_contract-66d4754c5b477638)
+
+running 9 tests
+test exact_audio_repack_preserves_timing_boundary_and_pcm ... ok
+test explicit_skip_sample_annotation_preserves_packet_and_foreign_side_data ... ok
+test format_declaration_never_registers_a_muxer_or_demuxer ... ok
+test pooled_packet_and_frame_keep_slot_until_last_reader ... ok
+test packet_frame_backpressure_and_reset_preserve_ownership ... ok
+test subtitle_frame_preserves_stream_epoch_and_shared_text ... ok
+test packet_bit_windows_are_bounded_by_the_visible_shared_payload ... ok
+test trim_plan_and_actual_audio_subview_share_backing_and_exact_pts ... ok
+test pooled_planar_audio_view_preserves_source_storage_and_order ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/r01_vertical.rs (/workspace/scratch/1d9c1485472d/core14-target/debug/deps/r01_vertical-fbcfa2e52ffab112)
+
+running 2 tests
+test failed_paths_neither_commit_header_nor_consume_packet ... ok
+test guarded_stereo_route_preserves_ownership_bytes_and_exact_timing ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/workspace/scratch/1d9c1485472d/core14-target/debug/deps/fm_foundation-0edc72ffde0b6274)
+
+running 5 tests
+test fixture::tests::golden_stereo_header_and_interleaving ... ok
+test tests::normalizes ... ok
+test tests::rejects_bad ... ok
+test fixture::tests::mono_empty_and_sign_transition ... ok
+test fixture::tests::rejects_out_of_bounds_before_allocating ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s
+
+     Running unittests src/main.rs (/workspace/scratch/1d9c1485472d/core14-target/debug/deps/fm_check_reference-9e8fca6b3b1ddf8b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/fm-make-fixture.rs (/workspace/scratch/1d9c1485472d/core14-target/debug/deps/fm_make_fixture-c33bfef1233891b5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/check_reference.rs (/workspace/scratch/1d9c1485472d/core14-target/debug/deps/check_reference-11d62fa06bb50dae)
+
+running 2 tests
+test bad_input_and_read ... ok
+test file_and_mutation ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/make_fixture.rs (/workspace/scratch/1d9c1485472d/core14-target/debug/deps/make_fixture-ff6162dc71d4d616)
+
+running 2 tests
+test emits_only_binary_and_is_repeatable ... ok
+test bad_args_write_no_binary ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Doc-tests fm_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests fm_foundation
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

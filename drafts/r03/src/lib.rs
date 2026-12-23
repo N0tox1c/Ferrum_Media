@@ -13,6 +13,8 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     pcm::register(&mut b,budget)?;
     g711::register(&mut b,budget)?;
     ima::register(&mut b,budget)?;
+    adpcm_dk4_14::register(&mut b,budget)?;
+    adpcm_yamaha14::register(&mut b,budget)?;
     ima_encode::register(&mut b,budget)?;
     flac::register(&mut b,budget)?;
     msadpcm::register(&mut b,budget)?;
@@ -113,3 +115,6 @@ pub mod mpeg_intra_decode13;
 pub mod webp_lossy13;
 pub mod jpeg_progressive13;
 pub mod pam13;
+pub mod adpcm_dk4_14;
+pub mod hevc_parser14;
+pub mod adpcm_yamaha14;

@@ -49,3 +49,5 @@ fabric_av1 = { path = "patches/fabric_av1" }
 codec_ffv1 = { path = "patches/codec_ffv1" }
 
 oxideav-ac3 = { path = "patches/oxideav-ac3" }
+
+jpeg-decoder = { path = "patches/jpeg-decoder" }

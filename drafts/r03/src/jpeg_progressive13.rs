@@ -1,4 +1,4 @@
-//! Wave13: SOF2 grayscale, 8-bit Huffman DCT with complete successive approximation.
+//! SOF2 grayscale or planar YCbCr, 8-bit Huffman DCT, complete precision.
 //! Existing SOF0 path is unchanged. No EXIF/ICC, arithmetic coding or restart intervals.
 use crate::{video::VideoShape, MAX_CODED_VIDEO_BYTES};
 use fm_core::{layout::PixelId, ErrorKind, MediaError, Result};
@@ -42,24 +42,32 @@ pub fn decode_or_baseline(input:&[u8], shape:VideoShape)->Result<Vec<u8>>{
         }
     }
     let extent=shape.bytes()?;
-    if shape.format!=PixelId::Gray8{return Err(unsupported());}
+    let sampling=match shape.format{
+        PixelId::Gray8=>0x11,PixelId::Yuv444p8=>0x11,PixelId::Yuv422p8=>0x21,PixelId::Yuv420p8=>0x22,_=>return Err(unsupported())
+    };
+    let nc=if shape.format==PixelId::Gray8{1}else{3};
     // Bounds coefficient storage (~2 bytes/pixel), padded blocks, scan work and output.
     // 0.3.2 uses a native MPSC worker above 128×128 even with Rayon disabled.
     // Stay below that threshold to honor the single-thread provider contract.
-    if extent>128*128{return Err(limit());}
+    if shape.width>128||shape.height>128||extent>128*128{return Err(limit());}
     s=&input[2..];
-    let mut frame=false;let mut scan=0;let mut coeff=[255u8;64];let mut component=0;
-    let mut qmask=0u8;let mut qsel=0;let mut hmask=0u8;let mut jfif=false;let mut markers=0;
+    let mut frame=false;let mut scan=0;let mut coeff=[[255u8;64];3];let mut component=[0u8;3];
+    let mut qmask=0u8;let mut qsel=[0u8;3];let mut hmask=0u8;let mut jfif=false;let mut markers=0;
     loop{
         markers+=1;if markers>256{return Err(limit());}
         match marker(&mut s)?{
-            0xd9=>{if !frame||!s.is_empty()||coeff!=[0;64]{return Err(bad());}break;}
+            0xd9=>{if !frame||!s.is_empty()||coeff[..nc].iter().any(|c|*c!=[0;64]){return Err(bad());}break;}
             0xc2=>{
                 let p=segment(&mut s)?;
-                if frame || p.len()!=9 || p[0]!=8 || p[5]!=1 || p[7]!=0x11 || p[8]>3{return Err(unsupported());}
+                if frame || p.len()!=6+3*nc || p[0]!=8 || p[5]!=nc as u8{return Err(unsupported());}
+                for k in 0..nc {
+                    let i=6+3*k;
+                    if (nc==3&&p[i]!=k as u8+1)||p[i+1]!=if k==0{sampling}else{0x11}||p[i+2]>3{return Err(unsupported());}
+                    component[k]=p[i];qsel[k]=p[i+2];
+                }
                 if u32::from(u16::from_be_bytes([p[1],p[2]]))!=shape.height ||
                    u32::from(u16::from_be_bytes([p[3],p[4]]))!=shape.width{return Err(bad());}
-                frame=true;component=p[6];qsel=p[8];
+                frame=true;
             }
             0xdb=>{
                 let mut p=segment(&mut s)?;if p.is_empty(){return Err(bad());}
@@ -95,15 +103,25 @@ pub fn decode_or_baseline(input:&[u8], shape:VideoShape)->Result<Vec<u8>>{
             0xda=>{
                 scan+=1;if scan>32{return Err(limit());}
                 let p=segment(&mut s)?;
-                if !frame||qmask&(1<<qsel)==0||p.len()!=6||p[0]!=1||p[1]!=component||p[2]&0xcc!=0{return Err(bad());}
-                let (lo,hi)=(p[3] as usize,p[4] as usize);
-                let (ah,al)=(p[5]>>4,p[5]&15);
-                if lo>hi||hi>63||(lo==0&&hi!=0)||al>13||ah>13||(ah!=0&&ah!=al+1)||(lo>0&&coeff[0]==255){return Err(bad());}
-                if lo==0 {
-                    if p[2]&15!=0||(ah==0&&hmask&(1<<(p[2]>>4))==0){return Err(bad());}
-                } else if p[2]>>4!=0||hmask&(1<<(4+(p[2]&15)))==0{return Err(bad());}
-                for c in &mut coeff[lo..=hi]{
-                    if *c!=if ah==0{255}else{ah}{return Err(bad());}*c=al;
+                if !frame||p.is_empty(){return Err(bad());}
+                let ns=p[0] as usize;
+                if ns==0||ns>nc||p.len()!=4+2*ns{return Err(bad());}
+                let tail=1+2*ns;
+                let (lo,hi)=(p[tail] as usize,p[tail+1] as usize);
+                let (ah,al)=(p[tail+2]>>4,p[tail+2]&15);
+                if lo>hi||hi>63||(lo==0&&hi!=0)||al>13||ah>13||(ah!=0&&ah!=al+1)||(lo>0&&ns!=1){return Err(bad());}
+                let mut seen=0;
+                for i in 0..ns{
+                    let k=component[..nc].iter().position(|&id|id==p[1+2*i]).ok_or_else(bad)?;
+                    let spec=p[2+2*i];
+                    if seen&(1<<k)!=0||qmask&(1<<qsel[k])==0||spec&0xcc!=0||(lo>0&&coeff[k][0]==255){return Err(bad());}
+                    seen|=1<<k;
+                    if lo==0 {
+                        if spec&15!=0||(ah==0&&hmask&(1<<(spec>>4))==0){return Err(bad());}
+                    } else if spec>>4!=0||hmask&(1<<(4+(spec&15)))==0{return Err(bad());}
+                    for c in &mut coeff[k][lo..=hi]{
+                        if *c!=if ah==0{255}else{ah}{return Err(bad());}*c=al;
+                    }
                 }
                 entropy(&mut s)?;
             }
@@ -111,9 +129,10 @@ pub fn decode_or_baseline(input:&[u8], shape:VideoShape)->Result<Vec<u8>>{
         }
     }
     let mut d=jpeg_decoder::Decoder::new(input);
-    d.set_max_decoding_buffer_size(extent);
+    d.set_max_decoding_buffer_size(shape.width as usize*shape.height as usize*nc);
+    if nc==3{d.set_native_planar_ycbcr(true);}
     let bytes=d.decode().map_err(|_|bad())?;
-    if bytes.len()!=extent || d.info().map(|i|i.pixel_format)!=Some(jpeg_decoder::PixelFormat::L8){return Err(bad());}
+    if bytes.len()!=extent || (nc==1&&d.info().map(|i|i.pixel_format)!=Some(jpeg_decoder::PixelFormat::L8)){return Err(bad());}
     Ok(bytes)
 }
 #[cfg(test)]
@@ -132,5 +151,23 @@ mod tests {
     #[test]fn trailing_and_color_rejected(){
         let mut v=JPG.to_vec();v.push(0);assert!(decode_or_baseline(&v,shape()).is_err());
         assert!(decode_or_baseline(JPG,VideoShape{format:PixelId::Yuv420p8,..shape()}).is_err());
+    }
+}
+#[cfg(test)]
+mod color_tests {
+    use super::*;
+    #[test]fn cropped_native_odd_components(){
+        for (format,input,extent) in [
+            (PixelId::Yuv444p8,include_bytes!("../tests/fixtures/jpeg14/color-0.jpg").as_slice(),969),
+            (PixelId::Yuv422p8,include_bytes!("../tests/fixtures/jpeg14/color-1.jpg").as_slice(),665),
+            (PixelId::Yuv420p8,include_bytes!("../tests/fixtures/jpeg14/color-2.jpg").as_slice(),503),
+        ]{
+            let shape=VideoShape{width:17,height:19,format};
+            let result=decode_or_baseline(input,shape).unwrap();assert_eq!(result.len(),extent);
+            assert!(decode_or_baseline(input,VideoShape{format:PixelId::Gray8,..shape}).is_err());
+            assert!(decode_or_baseline(&input[..input.len()-1],shape).is_err());
+            let wrong=if format==PixelId::Yuv420p8{PixelId::Yuv444p8}else{PixelId::Yuv420p8};
+            assert!(decode_or_baseline(input,VideoShape{format:wrong,..shape}).is_err());
+        }
     }
 }

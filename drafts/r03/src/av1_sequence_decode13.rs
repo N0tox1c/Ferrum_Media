@@ -29,7 +29,7 @@ fn clock() -> TimeBase {
     TimeBase::new(1, 25).expect("fixed positive clock")
 }
 fn profile(s: VideoShape) -> bool {
-    s.format == PixelId::Yuv420p8
+    matches!(s.format, PixelId::Yuv420p8 | PixelId::Yuv420p10Le)
         && (16..=320).contains(&s.width)
         && (16..=240).contains(&s.height)
         && s.width % 2 == 0
@@ -143,8 +143,8 @@ fn header(shape: VideoShape, bytes: &[u8]) -> Result<Previous> {
         return Err(unsupported("AV1 superres"));
     }
     b.f(2)?;
-    if b.f(2)? != 0 {
-        return Err(unsupported("AV1 requires 8bit color"));
+    if b.f(1)? != u32::from(shape.format == PixelId::Yuv420p10Le) || b.f(1)? != 0 {
+        return Err(unsupported("AV1 non-monochrome depth must match output"));
     }
     if b.f(1)? != 0 && b.f(24)? != 0x020202 {
         return Err(unsupported("AV1 color metadata"));
@@ -354,7 +354,12 @@ impl CodecBackend<Packet, Frame> for Session {
         let h = shape.height as usize;
         if f.width != w
             || f.height != h
-            || f.bit_depth != 8
+            || f.bit_depth
+                != if shape.format == PixelId::Yuv420p10Le {
+                    10
+                } else {
+                    8
+                }
             || f.monochrome
             || !f.subsampling_x
             || !f.subsampling_y
@@ -369,19 +374,31 @@ impl CodecBackend<Packet, Frame> for Session {
             (f.u, f.uv_stride, w / 2, h / 2),
             (f.v, f.uv_stride, w / 2, h / 2),
         ] {
-            let fabric_av1::Samples::Eight(v) = plane else {
-                return Err(bad("AV1 non-8bit output"));
-            };
             if stride < pw
-                || v.len()
+                || plane.len()
                     != stride
                         .checked_mul(ph)
                         .ok_or_else(|| bad("AV1 plane size overflow"))?
             {
                 return Err(bad("AV1 plane shape"));
             }
-            for r in v.chunks_exact(stride) {
-                out.extend_from_slice(&r[..pw]);
+            match (shape.format, plane) {
+                (PixelId::Yuv420p8, fabric_av1::Samples::Eight(v)) => {
+                    for r in v.chunks_exact(stride) {
+                        out.extend_from_slice(&r[..pw]);
+                    }
+                }
+                (PixelId::Yuv420p10Le, fabric_av1::Samples::High(v)) => {
+                    for r in v.chunks_exact(stride) {
+                        for x in &r[..pw] {
+                            if *x > 1023 {
+                                return Err(bad("AV1 invalid 10-bit sample"));
+                            }
+                            out.extend_from_slice(&x.to_le_bytes());
+                        }
+                    }
+                }
+                _ => return Err(bad("AV1 output storage depth")),
             }
         }
         self.pending = Some(crate::video::canonical_frame(
@@ -474,13 +491,25 @@ fn fixture_config(s: VideoShape, rate: Option<FrameRate>) -> Result<OpenConfig> 
 }
 
 /// Big-endian u32 length plus a low-overhead AV1 AU per packet.
-pub fn fixture_decode(w: u32, h: u32, count: usize, mut input: &[u8]) -> Result<Vec<u8>> {
+pub fn fixture_decode(w: u32, h: u32, count: usize, input: &[u8]) -> Result<Vec<u8>> {
+    fixture_decode_format(w, h, count, input, PixelId::Yuv420p8)
+}
+pub fn fixture_decode_high(w: u32, h: u32, count: usize, input: &[u8]) -> Result<Vec<u8>> {
+    fixture_decode_format(w, h, count, input, PixelId::Yuv420p10Le)
+}
+fn fixture_decode_format(
+    w: u32,
+    h: u32,
+    count: usize,
+    mut input: &[u8],
+    format: PixelId,
+) -> Result<Vec<u8>> {
     use fm_core::codec::{Decoder as _, PushOutcome};
     use fm_core::provider::Instance;
     let s = VideoShape {
         width: w,
         height: h,
-        format: PixelId::Yuv420p8,
+        format,
     };
     if !profile(s) || !(1..=MAX_FRAMES).contains(&count) {
         return Err(unsupported("AV1 fixture shape/count"));
@@ -666,5 +695,24 @@ mod tests {
         d.discard(Epoch(1)).unwrap();
         assert!(d.submit(&pkt(&b, &a[1], 0, false, 1)).is_err());
         assert!(d.submit(&pkt(&b, &a[0], 0, true, 1)).is_ok());
+    }
+
+    #[test]
+    fn ten_bit_sequence_persistent_refs_and_depth_mismatch() {
+        let a = bytes("12000a0a000000019ff9b5f38080320e1000938000020000000057b6d0e9");
+        let b = bytes("1200321230038080000046aa00000240000080007b10");
+        let records = [record(&a), record(&b)].concat();
+        let raw = fixture_decode_high(16, 16, 2, &records).unwrap();
+        assert_eq!(raw.len(), 1536);
+        for f in raw.chunks_exact(768) {
+            assert!(f[..512]
+                .chunks_exact(2)
+                .all(|p| u16::from_le_bytes([p[0], p[1]]) == 65));
+            assert!(f[512..]
+                .chunks_exact(2)
+                .all(|p| u16::from_le_bytes([p[0], p[1]]) == 512));
+        }
+        assert!(fixture_decode(16, 16, 2, &records).is_err());
+        assert!(fixture_decode_high(16, 16, 1, &record(&b)).is_err());
     }
 }

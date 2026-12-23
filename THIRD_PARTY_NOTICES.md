@@ -92,3 +92,13 @@ codec-patent or legal audit.
   separately authored Rust code. External FFmpeg used only for reference.
   See drafts/r03/dependency-provenance/WAVE13_CODECS.md. No comprehensive
   patent/security or full codec conformance qualification is asserted.
+
+## Mainstream color/high-bit and audio profiles (Wave14)
+- jpeg-decoder 0.3.2 now uses a local source patch for opt-in native
+  cropped progressive YCbCr planes. The original MIT/Apache license files
+  and admitted pristine source are retained unchanged; exact patch and
+  provenance in drafts/r03/dependency-provenance/WAVE14_CODECS.md.
+- H264 Main/High persistent CABAC and 10-bit AV1 still/sequence profiles
+  reuse previously attributed pinned Rust backends. PCM S8/S64, Yamaha
+  ADPCM, IMA DK4 and HEVC framing are project-owned Rust implementations.
+  No external codec runtime or broad patent/security clearance is claimed.

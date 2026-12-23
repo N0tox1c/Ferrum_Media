@@ -1276,7 +1276,7 @@
       "LICENSE-APACHE",
       "LICENSE-MIT"
     ],
-    "locked_registry": true,
+    "locked_registry": false,
     "name": "jpeg-decoder",
     "proc_macro": false,
     "registry_archive_sha256": "00810f1d8b74be64b13dbf3db89ac67740615d6c891f0e7b6179326533011a07",

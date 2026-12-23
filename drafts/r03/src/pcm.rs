@@ -17,35 +17,37 @@ fn name(sample: SampleId) -> &'static str {
         SampleId::U8 => "pcm_u8", SampleId::S16Le => "pcm_s16le",
         SampleId::S16Be => "pcm_s16be", SampleId::S24Le => "pcm_s24le",
         SampleId::S32Le => "pcm_s32le", SampleId::F32Le => "pcm_f32le",
-        SampleId::F64Le => "pcm_f64le",
+        SampleId::F64Le => "pcm_f64le", SampleId::S64Le => "pcm_s64le",
     }
 }
 
 #[derive(Clone, Copy)]
-struct Wire { codec: &'static str, sample: SampleId, reverse: bool, unsigned: bool }
+struct Wire { codec: &'static str, sample: SampleId, reverse: bool, flip_sign: bool }
 impl Wire {
-    fn native(sample: SampleId) -> Self { Self { codec:name(sample), sample, reverse:false, unsigned:false } }
+    fn native(sample: SampleId) -> Self { Self { codec:name(sample), sample, reverse:false, flip_sign:false } }
     fn transform(self, bytes:&mut [u8], encode:bool) {
         let n=usize::from(self.sample.lane().bytes);
         for lane in bytes.chunks_exact_mut(n) {
-            // The unsigned profiles all use signed little-endian internal lanes.
-            if encode && self.unsigned { lane[n-1] ^= 0x80; }
+            // Offset binary <-> two's complement toggles precisely the sign bit.
+            if encode && self.flip_sign { lane[n-1] ^= 0x80; }
             if self.reverse { lane.reverse(); }
-            if !encode && self.unsigned { lane[n-1] ^= 0x80; }
+            if !encode && self.flip_sign { lane[n-1] ^= 0x80; }
         }
     }
 }
-const EXTRA: [Wire;10] = [
-    Wire { codec:"pcm_s24be", sample:SampleId::S24Le, reverse:true, unsigned:false },
-    Wire { codec:"pcm_s32be", sample:SampleId::S32Le, reverse:true, unsigned:false },
-    Wire { codec:"pcm_f32be", sample:SampleId::F32Le, reverse:true, unsigned:false },
-    Wire { codec:"pcm_f64be", sample:SampleId::F64Le, reverse:true, unsigned:false },
-    Wire { codec:"pcm_u16le", sample:SampleId::S16Le, reverse:false, unsigned:true },
-    Wire { codec:"pcm_u16be", sample:SampleId::S16Le, reverse:true, unsigned:true },
-    Wire { codec:"pcm_u24le", sample:SampleId::S24Le, reverse:false, unsigned:true },
-    Wire { codec:"pcm_u24be", sample:SampleId::S24Le, reverse:true, unsigned:true },
-    Wire { codec:"pcm_u32le", sample:SampleId::S32Le, reverse:false, unsigned:true },
-    Wire { codec:"pcm_u32be", sample:SampleId::S32Le, reverse:true, unsigned:true },
+const EXTRA: [Wire;12] = [
+    Wire { codec:"pcm_s64be", sample:SampleId::S64Le, reverse:true, flip_sign:false },
+    Wire { codec:"pcm_s8", sample:SampleId::U8, reverse:false, flip_sign:true },
+    Wire { codec:"pcm_s24be", sample:SampleId::S24Le, reverse:true, flip_sign:false },
+    Wire { codec:"pcm_s32be", sample:SampleId::S32Le, reverse:true, flip_sign:false },
+    Wire { codec:"pcm_f32be", sample:SampleId::F32Le, reverse:true, flip_sign:false },
+    Wire { codec:"pcm_f64be", sample:SampleId::F64Le, reverse:true, flip_sign:false },
+    Wire { codec:"pcm_u16le", sample:SampleId::S16Le, reverse:false, flip_sign:true },
+    Wire { codec:"pcm_u16be", sample:SampleId::S16Le, reverse:true, flip_sign:true },
+    Wire { codec:"pcm_u24le", sample:SampleId::S24Le, reverse:false, flip_sign:true },
+    Wire { codec:"pcm_u24be", sample:SampleId::S24Le, reverse:true, flip_sign:true },
+    Wire { codec:"pcm_u32le", sample:SampleId::S32Le, reverse:false, flip_sign:true },
+    Wire { codec:"pcm_u32be", sample:SampleId::S32Le, reverse:true, flip_sign:true },
 ];
 fn invalid(msg: &'static str) -> MediaError { MediaError::new(ErrorKind::InvalidData, msg) }
 fn unsupported(msg: &'static str) -> MediaError { MediaError::new(ErrorKind::Unsupported, msg) }
@@ -117,7 +119,7 @@ impl Format {
         let desc = AudioDesc { rate:self.rate, channels:self.layout, samples_per_channel:samples, packing:PcmLayout::Interleaved };
         let annotation = FrameAnnotations::new(Some(duration),Default::default())?;
         let mut data=p.payload().clone();
-        if self.wire.reverse || self.wire.unsigned { self.wire.transform(data.make_mut_in(budget)?,false); }
+        if self.wire.reverse || self.wire.flip_sign { self.wire.transform(data.make_mut_in(budget)?,false); }
         Ok(Frame::Audio(AudioFrame::with_typed_annotations(p.stream(),p.epoch(),Some(pts),desc,self.sample,data,annotation)?))
     }
 
@@ -134,7 +136,7 @@ impl Format {
         if d.samples_per_channel != samples { return Err(invalid("PCM descriptor sample count mismatch")); }
         let (pts,duration) = self.timing(f.pts(),f.duration(),samples)?;
         let mut payload = SharedBytes::copy_from_slice(budget,a.bytes())?;
-        if self.wire.reverse || self.wire.unsigned { self.wire.transform(payload.make_mut_in(budget)?,true); }
+        if self.wire.reverse || self.wire.flip_sign { self.wire.transform(payload.make_mut_in(budget)?,true); }
         let header = PacketHeader { pts:Some(pts), duration:Some(duration), ..Default::default() };
         Packet::new(f.stream(),f.epoch(),payload,header,Default::default())
     }
@@ -194,7 +196,7 @@ impl EncodeFactory for PcmFactory {
     }
 }
 
-/// Register thirty-four executable, independent rows. The caller should discard
+/// Register forty executable, independent rows. The caller should discard
 /// the unfinished builder on any error. All encoder sessions share this budget.
 pub fn register(builder:&mut CatalogBuilder, budget:&MemoryBudget)->Result<()> {
     for wire in SampleId::ALL.into_iter().map(Wire::native).chain(EXTRA) {
@@ -256,7 +258,7 @@ mod tests {
         match v {
             SampleValue::U8(v)=>u64::from(v), SampleValue::I16(v)=>v as i64 as u64,
             SampleValue::I24(v)|SampleValue::I32(v)=>v as i64 as u64,
-            SampleValue::F32(v)=>u64::from(v.to_bits()),SampleValue::F64(v)=>v.to_bits(),
+            SampleValue::F32(v)=>u64::from(v.to_bits()),SampleValue::F64(v)=>v.to_bits(), SampleValue::I64(v)=>v as u64,
         }
     }
 
@@ -265,8 +267,8 @@ mod tests {
         let c=catalog(&MemoryBudget::new(128));
         let rows=[("pcm_u8",SampleId::U8),("pcm_s16le",SampleId::S16Le),("pcm_s16be",SampleId::S16Be),
             ("pcm_s24le",SampleId::S24Le),("pcm_s32le",SampleId::S32Le),("pcm_f32le",SampleId::F32Le),
-            ("pcm_f64le",SampleId::F64Le)];
-        assert_eq!(c.descriptors().len(),34);
+            ("pcm_f64le",SampleId::F64Le),("pcm_s64le",SampleId::S64Le)];
+        assert_eq!(c.descriptors().len(),40);
         for (codec,sample) in rows.into_iter().chain(EXTRA.map(|w|(w.codec,w.sample))) {
             for (dir,op) in [(Direction::Encode,Operation::Encode),(Direction::Decode,Operation::Decode)] {
                 let cfg=config(dir,codec,options(sample,2));
@@ -322,6 +324,7 @@ mod tests {
             (S24Le,&[0x00,0x00,0x80,0xff,0xff,0x7f],-8388608i64 as u64,8388607),
             (S32Le,&[0x00,0x00,0x00,0x80,0xff,0xff,0xff,0x7f],i64::from(i32::MIN) as u64,i32::MAX as u64),
             (F32Le,&[0x45,0x23,0xa1,0x7f,0x00,0x00,0x00,0x80],0x7fa12345,0x80000000),
+            (S64Le,&[0,0,0,0,0,0,0,128,255,255,255,255,255,255,255,127],i64::MIN as u64,i64::MAX as u64),
             (F64Le,&[0x35,0x00,0x00,0x00,0x00,0x00,0xf8,0xff, 1,0,0,0,0,0,0,0],0xfff8000000000035,1),
         ];
         let budget=MemoryBudget::new(16);let c=catalog(&budget);

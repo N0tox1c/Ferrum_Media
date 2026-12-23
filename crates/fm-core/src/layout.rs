@@ -195,14 +195,14 @@ impl PixelId {
 }
 /// Byte-level storage descriptors, not conversion or DSP support. S24 uses exactly 3 bytes.
 #[derive(Clone,Copy,Debug,Eq,PartialEq)]
-pub enum SampleId { U8, S16Le, S16Be, S24Le, S32Le, F32Le, F64Le }
+pub enum SampleId { U8, S16Le, S16Be, S24Le, S32Le, F32Le, F64Le, S64Le }
 #[derive(Clone,Copy,Debug,Eq,PartialEq)]
 pub enum SamplePacking { Interleaved, Planar }
 #[derive(Clone,Copy,Debug,Eq,PartialEq)]
 pub struct AudioShape { pub planes:usize, pub frame_stride_per_plane:usize, pub bytes_per_plane:usize, pub tight_bytes:usize }
 impl SampleId {
-    pub const ALL:[Self;7]=[Self::U8,Self::S16Le,Self::S16Be,Self::S24Le,Self::S32Le,Self::F32Le,Self::F64Le];
-    pub const fn lane(self)->Lane{use Endian::{Big,Little};use Number::{IeeeFloat,Signed};match self {Self::U8=>U8,Self::S16Le=>lane(2,16,0,Little,Signed),Self::S16Be=>lane(2,16,0,Big,Signed),Self::S24Le=>lane(3,24,0,Little,Signed),Self::S32Le=>lane(4,32,0,Little,Signed),Self::F32Le=>lane(4,32,0,Little,IeeeFloat),Self::F64Le=>lane(8,64,0,Little,IeeeFloat)}}
+    pub const ALL:[Self;8]=[Self::U8,Self::S16Le,Self::S16Be,Self::S24Le,Self::S32Le,Self::F32Le,Self::F64Le,Self::S64Le];
+    pub const fn lane(self)->Lane{use Endian::{Big,Little};use Number::{IeeeFloat,Signed};match self {Self::U8=>U8,Self::S16Le=>lane(2,16,0,Little,Signed),Self::S16Be=>lane(2,16,0,Big,Signed),Self::S24Le=>lane(3,24,0,Little,Signed),Self::S32Le=>lane(4,32,0,Little,Signed),Self::F32Le=>lane(4,32,0,Little,IeeeFloat),Self::F64Le=>lane(8,64,0,Little,IeeeFloat),Self::S64Le=>lane(8,64,0,Little,Signed)}}
     pub fn shape(self,packing:SamplePacking,channels:usize,sample_frames:usize)->Result<AudioShape>{
         if channels==0||sample_frames==0{return Err(bad("zero channels or zero sample frames"))}
         let bytes=usize::from(self.lane().bytes);

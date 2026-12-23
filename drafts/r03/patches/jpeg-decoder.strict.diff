@@ -1,0 +1,51 @@
+--- upstream/src/decoder.rs
++++ patched/src/decoder.rs
+@@ -127,9 +127,17 @@
+ 
+     // Maximum allowed size of decoded image buffer
+     decoding_buffer_size_limit: usize,
++    native_planar_ycbcr: bool,
+ }
+ 
+ impl<R: Read> Decoder<R> {
++    /// Ferrum extension: concatenate tightly cropped native 8-bit Y, Cb and Cr
++    /// planes for a conventional three-component progressive DCT frame.
++    /// No chroma upsampling and no color conversion are performed.
++    pub fn set_native_planar_ycbcr(&mut self, enable: bool) {
++        self.native_planar_ycbcr = enable;
++    }
++
+     /// Creates a new `Decoder` using the reader `reader`.
+     pub fn new(reader: R) -> Decoder<R> {
+         Decoder {
+@@ -150,6 +158,7 @@
+             coefficients: Vec::new(),
+             coefficients_finished: [0; MAX_COMPONENTS],
+             decoding_buffer_size_limit: usize::MAX,
++            native_planar_ycbcr: false,
+         }
+     }
+ 
+@@ -683,6 +692,22 @@
+             }
+         }
+ 
++        if self.native_planar_ycbcr {
++            if frame.coding_process != CodingProcess::DctProgressive ||
++               frame.components.len()!=3 || frame.components.iter().enumerate().any(|(i,c)|c.identifier!=i as u8+1||c.dct_scale!=8) {
++                return Err(Error::Format("native planar mode requires conventional YCbCr SOF2".to_owned()));
++            }
++            let mut out=Vec::new();
++            for (c,p) in frame.components.iter().zip(planes.iter()) {
++                let w=usize::from(c.size.width);let h=usize::from(c.size.height);
++                let stride=usize::from(c.block_size.width)*c.dct_scale;
++                if w>stride||p.len()<stride*h || out.len().saturating_add(w*h)>self.decoding_buffer_size_limit {
++                    return Err(Error::Format("native component extent".to_owned()));
++                }
++                for row in p.chunks_exact(stride).take(h){out.extend_from_slice(&row[..w]);}
++            }
++            return Ok(out);
++        }
+         if frame.coding_process == CodingProcess::Lossless {
+             compute_image_lossless(frame, planes_u16)
+         } else {

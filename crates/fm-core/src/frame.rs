@@ -146,7 +146,7 @@ impl AudioDesc {
 }
 /// Read-only interpretation, never a conversion/mix/normalization. Byte accessor retains exact bit patterns.
 #[derive(Clone,Copy,Debug,PartialEq)]
-pub enum SampleValue { U8(u8), I16(i16), I24(i32), I32(i32), F32(f32), F64(f64) }
+pub enum SampleValue { U8(u8), I16(i16), I24(i32), I32(i32), F32(f32), F64(f64), I64(i64) }
 fn exact_lane<const N:usize>(b:&[u8])->Result<[u8;N]>{b.try_into().map_err(|_|invalid("audio lane width mismatch"))}
 #[derive(Clone,Debug)]
 pub struct AudioFrame { stream:StreamId, epoch:Epoch, pts:Option<Timestamp>, desc:AudioDesc, format:SampleId, data:SharedBytes, annotations:FrameAnnotations }
@@ -183,6 +183,7 @@ impl AudioFrame {
             SampleId::S32Le=>SampleValue::I32(i32::from_le_bytes(exact_lane(b)?)),
             SampleId::F32Le=>SampleValue::F32(f32::from_le_bytes(exact_lane(b)?)),
             SampleId::F64Le=>SampleValue::F64(f64::from_le_bytes(exact_lane(b)?)),
+            SampleId::S64Le=>SampleValue::I64(i64::from_le_bytes(exact_lane(b)?)),
         })
     }
 }
@@ -402,7 +403,7 @@ mod tests {
     }
     #[test]
     fn typed_samples_roundtrip_raw_layout_and_reject_wrong_legacy_accessor(){
-        let cases=[(SampleId::U8,vec![200],SampleValue::U8(200)),(SampleId::S16Le,vec![0,128],SampleValue::I16(i16::MIN)),(SampleId::S16Be,vec![128,0],SampleValue::I16(i16::MIN)),(SampleId::S24Le,vec![0,0,128],SampleValue::I24(-8_388_608)),(SampleId::S32Le,(-123456_i32).to_le_bytes().to_vec(),SampleValue::I32(-123456)),(SampleId::F32Le,1.5_f32.to_le_bytes().to_vec(),SampleValue::F32(1.5)),(SampleId::F64Le,(-2.25_f64).to_le_bytes().to_vec(),SampleValue::F64(-2.25))];
+        let cases=[(SampleId::U8,vec![200],SampleValue::U8(200)),(SampleId::S16Le,vec![0,128],SampleValue::I16(i16::MIN)),(SampleId::S16Be,vec![128,0],SampleValue::I16(i16::MIN)),(SampleId::S24Le,vec![0,0,128],SampleValue::I24(-8_388_608)),(SampleId::S32Le,(-123456_i32).to_le_bytes().to_vec(),SampleValue::I32(-123456)),(SampleId::F32Le,1.5_f32.to_le_bytes().to_vec(),SampleValue::F32(1.5)),(SampleId::F64Le,(-2.25_f64).to_le_bytes().to_vec(),SampleValue::F64(-2.25)),(SampleId::S64Le,(-9223372036854775807_i64).to_le_bytes().to_vec(),SampleValue::I64(-9223372036854775807))];
         for (fmt,v,expected) in cases { for packing in [PcmLayout::Interleaved,PcmLayout::Planar]{
             let z=vec![0;v.len()];let raw=match packing{PcmLayout::Interleaved=>[z.as_slice(),v.as_slice(),z.as_slice(),z.as_slice()].concat(),PcmLayout::Planar=>[z.as_slice(),z.as_slice(),v.as_slice(),z.as_slice()].concat()};
             let d=AudioDesc{rate:48_000,channels:ChannelLayout::ordered(&[Speaker::FrontRight,Speaker::FrontLeft]).unwrap(),samples_per_channel:2,packing};

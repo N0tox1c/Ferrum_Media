@@ -1,0 +1,174 @@
+{
+  "scope": "Wave10 aligned fixed MPEG audio Layer I/II parsing only",
+  "binary_sha256": {
+    "candidate": "e73152a62d6ac6fa505684ab2422d2c5bc54e581831d6cf3f84db4c4c2ffc69f",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "cases": [
+    {
+      "name": "mp1:48000:2",
+      "result": "PASS",
+      "rate": 48000,
+      "channels": 2,
+      "packets": 12,
+      "samples": 4608,
+      "chunk_sizes": [
+        1,
+        3,
+        17,
+        127,
+        4096,
+        65536
+      ],
+      "rejections": 2,
+      "input_sha256": "396cacdc5a5951e21d95ded88ee013685b3c8b1498cc22ffdcac8f82b971f39e"
+    },
+    {
+      "name": "mp1:44100:1",
+      "result": "PASS",
+      "rate": 44100,
+      "channels": 1,
+      "packets": 12,
+      "samples": 4608,
+      "chunk_sizes": [
+        1,
+        3,
+        17,
+        127,
+        4096,
+        65536
+      ],
+      "rejections": 2,
+      "input_sha256": "9a24ce6dbba95cb3a04635d658f42473f1f30330178e2a67be8b17ebfaa2269d"
+    },
+    {
+      "name": "mp1:24000:2",
+      "result": "PASS",
+      "rate": 24000,
+      "channels": 2,
+      "packets": 12,
+      "samples": 4608,
+      "chunk_sizes": [
+        1,
+        3,
+        17,
+        127,
+        4096,
+        65536
+      ],
+      "rejections": 2,
+      "input_sha256": "e8a61406d24efcc176f68170278c007d407f36545acf38f225235e527a2c0327"
+    },
+    {
+      "name": "mp1:16000:1",
+      "result": "PASS",
+      "rate": 16000,
+      "channels": 1,
+      "packets": 12,
+      "samples": 4608,
+      "chunk_sizes": [
+        1,
+        3,
+        17,
+        127,
+        4096,
+        65536
+      ],
+      "rejections": 2,
+      "input_sha256": "3b964294213f61c2ed7b2f19a6d34ed72cc0a71a689d3e6cc8157b77be18463d"
+    },
+    {
+      "name": "mp2:44100:2:192",
+      "result": "PASS",
+      "rate": 44100,
+      "channels": 2,
+      "packets": 13,
+      "samples": 14976,
+      "chunk_sizes": [
+        1,
+        3,
+        17,
+        127,
+        4096,
+        65536
+      ],
+      "rejections": 2,
+      "input_sha256": "ed8f44d3e77d7a7b225a36d0803ea5de45ec4a8c84b0c4abbbb827a2398ce621"
+    },
+    {
+      "name": "mp2:48000:1:96",
+      "result": "PASS",
+      "rate": 48000,
+      "channels": 1,
+      "packets": 13,
+      "samples": 14976,
+      "chunk_sizes": [
+        1,
+        3,
+        17,
+        127,
+        4096,
+        65536
+      ],
+      "rejections": 2,
+      "input_sha256": "eb87ce6bf9c245fb4d22fd0ef9c6ac9c85603785bf51a302b958257a5403920e"
+    },
+    {
+      "name": "mp2:32000:2:384",
+      "result": "PASS",
+      "rate": 32000,
+      "channels": 2,
+      "packets": 13,
+      "samples": 14976,
+      "chunk_sizes": [
+        1,
+        3,
+        17,
+        127,
+        4096,
+        65536
+      ],
+      "rejections": 2,
+      "input_sha256": "0270246b416d7022ee056f2712d75b4c4f7ee307f45950cc4a0d2ff679a177e0"
+    },
+    {
+      "name": "mp2:24000:1:64",
+      "result": "PASS",
+      "rate": 24000,
+      "channels": 1,
+      "packets": 13,
+      "samples": 14976,
+      "chunk_sizes": [
+        1,
+        3,
+        17,
+        127,
+        4096,
+        65536
+      ],
+      "rejections": 2,
+      "input_sha256": "0b71b0a8f0ed09e16aefb19c27d44776d487e40da8bc32f162fb6a6d5935d897"
+    },
+    {
+      "name": "mp2:16000:2:128",
+      "result": "PASS",
+      "rate": 16000,
+      "channels": 2,
+      "packets": 13,
+      "samples": 14976,
+      "chunk_sizes": [
+        1,
+        3,
+        17,
+        127,
+        4096,
+        65536
+      ],
+      "rejections": 2,
+      "input_sha256": "76fe47e930ff43f42521d6c61bc54b3ab2c77165b8656f014d452d8f196aef1e"
+    }
+  ],
+  "passed": 9,
+  "total": 9
+}
