@@ -165,7 +165,7 @@ fn run_video(action:&str,codec:&str,name:&str,w:u32,h:u32)->Result<Vec<u8>>{
     }
 }
 fn run_audio_sequence(codec:&str,rate:u32,channels:u16)->Result<Vec<u8>> {
-    if !matches!(codec,"mp1"|"mp2"|"mp3"|"aac"|"vorbis"|"opus"){return Err(unsupported("unsupported sequence decoder"));}
+    if !matches!(codec,"mp1"|"mp2"|"mp3"|"aac"|"vorbis"|"opus"|"ac3"|"eac3"){return Err(unsupported("unsupported sequence decoder"));}
     layout(channels)?;
     let bytes=read_bound(16*1024*1024)?;
     fn field<'a>(bytes:&'a [u8],p:&mut usize,n:usize)->Result<&'a[u8]>{
@@ -217,6 +217,50 @@ fn run_audio_sequence(codec:&str,rate:u32,channels:u16)->Result<Vec<u8>> {
     Ok(output)
 }
 fn run(args:&[String])->Result<Vec<u8>> {
+    if args.len()==4&&args[0]=="vp9-sequence-encode"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad VP9 width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad VP9 height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad frame count"))?;
+        let input=read_bound(16*1024*1024)?;
+        return fm_r03_draft::vp9_sequence12::fixture_encode(w,h,n,&input);
+    }
+
+    if args.len()==4&&matches!(args[0].as_str(),"h264-sequence-decode"|"vp9-sequence-decode"){
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad frame count"))?;
+        let input=read_bound(16*1024*1024)?;
+        return if args[0]=="h264-sequence-decode"{fm_r03_draft::h264_sequence_decode12::fixture_decode(w,h,n,&input)}
+          else{fm_r03_draft::vp9_sequence12::fixture_decode(w,h,n,&input)};
+    }
+    if args.len()==5&&args[0]=="dolby-encode"{
+        let rate=args[2].parse::<u32>().map_err(|_|invalid("bad rate"))?;
+        let channels=args[3].parse::<u16>().map_err(|_|invalid("bad channels"))?;
+        let pts=args[4].parse::<i64>().map_err(|_|invalid("bad PTS"))?;
+        let input=read_bound(16*1024*1024)?;
+        return fm_r03_draft::dolby12::fixture_encode(&args[1],rate,channels,pts,&input);
+    }
+    if (args.len()==1||args.len()==2)&&args[0]=="h264-parse"{
+        use fm_r03_draft::h264_parser12::{Parser,AccessUnit};
+        use fm_core::cancellation::CancellationSource;
+        let chunk=if args.len()==2{args[1].parse::<usize>().map_err(|_|invalid("bad AVC chunk"))?}else{17};
+        if !(1..=65536).contains(&chunk){return Err(invalid("AVC chunk outside 1..65536"))}
+        let input=read_bound(16*1024*1024)?;let mut pos=0;let mut out=Vec::new();let mut count=0usize;
+        let token=CancellationSource::new(None).token();
+        let mut p=Parser::new(StreamId(0),Epoch(0),MemoryBudget::new(2*1024*1024));
+        let mut record=|a:AccessUnit|->Result<()>{
+            count+=1;if count>8192{return Err(invalid("AVC output count cap"))}
+            let q=a.packet;if q.pts().is_some()||q.dts().is_some()||q.duration().is_some(){return Err(state("AVC parser invented timing"))}
+            out.extend_from_slice(&a.epoch_byte_offset.to_be_bytes());
+            out.extend_from_slice(&(q.payload().len() as u32).to_be_bytes());out.push(u8::from(q.flags().key));out.extend_from_slice(q.payload().as_slice());Ok(())
+        };
+        while pos<input.len(){let end=(pos+chunk).min(input.len());let fed=p.feed(&input[pos..end],&token)?;pos+=fed.consumed;
+            match p.pull(&token)?{PullOutcome::Item(a)=>record(a)?,PullOutcome::NeedInput if fed.consumed>0=>{},_=>return Err(state("AVC parser failed to progress"))}
+        }
+        p.finish(&token)?;loop{match p.pull(&token)?{PullOutcome::Item(a)=>record(a)?,PullOutcome::Eof=>break,PullOutcome::NeedInput=>return Err(state("AVC parser input after finish"))}}
+        return Ok(out);
+    }
+
     if args.len()==4&&args[0]=="h264-sequence-encode"{
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad H264 width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad H264 height"))?;

@@ -361,3 +361,12 @@ encode/decode, mono/stereo Opus CELT encode and zero-copy VP9 superframe
 splitting. Linux debug/release each 247/247 tests and 313/313 scenario checks
 (299 grouped + 14 separately reported rejections). Full R03 OPEN.
 See [Wave11 report](docs/reports/R03_PREPARATION_11.md).
+
+### R03 mainstream codec wave 12 (isolated)
+
+93 distinct mapped native Rust codec directions / 98 registered profiles.
+Added actual persistent AVC I/P decode, VP9 I/P encode/decode, native MPEG-1/2
+independent I-picture encode, AC-3/E-AC-3 decode/encode (AC-3 encoder mono
+only), and aligned AVC AU framing. Linux debug/release each 263/263 Rust
+tests and 393/393 scenario checks (345 grouped + 48 separate rejections).
+Full R03 OPEN. See [Wave12 report](docs/reports/R03_PREPARATION_12.md).

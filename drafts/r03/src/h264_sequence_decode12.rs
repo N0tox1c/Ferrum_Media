@@ -1,0 +1,786 @@
+//! Bounded Annex-B Constrained Baseline low-delay I/P decoding.
+use crate::video::{copy_tight, VideoShape};
+use fm_core::codec::{PullOutcome, SubmitStatus};
+use fm_core::layout::PixelId;
+use fm_core::packet::{PacketFlags, PacketHeader};
+use fm_core::params::{FrameRate, MediaParams};
+use fm_core::provider::{CatalogBuilder, DecodeFactory, Direction, Factory, OpenConfig, Support};
+use fm_core::registry::{Availability, Capability, MediaKind, Operation, Provider};
+use fm_core::session::{CodecBackend, DecodeBackend};
+use fm_core::{
+    Epoch, ErrorKind, Frame, MediaError, MemoryBudget, Packet, Result, SharedBytes, StreamId,
+    TimeBase, Timestamp,
+};
+const MAX_PACKET: usize = 512 * 1024;
+pub const MAX_FRAMES: usize = 32;
+fn unsupported(m: &'static str) -> MediaError {
+    MediaError::new(ErrorKind::Unsupported, m)
+}
+fn internal(m: &'static str) -> MediaError {
+    MediaError::new(ErrorKind::Internal, m)
+}
+fn limit(m: &'static str) -> MediaError {
+    MediaError::new(ErrorKind::ResourceLimit, m)
+}
+fn state(m: &'static str) -> MediaError {
+    MediaError::new(ErrorKind::InvalidState, m)
+}
+fn clock() -> TimeBase {
+    TimeBase::new(1, 25).expect("fixed positive clock")
+}
+fn profile(s: VideoShape) -> bool {
+    s.format == PixelId::Yuv420p8
+        && (16..=320).contains(&s.width)
+        && (16..=240).contains(&s.height)
+        && s.width % 16 == 0
+        && s.height % 16 == 0
+}
+fn shape_for(c: &OpenConfig) -> Option<VideoShape> {
+    let s = c.stream();
+    if c.direction() != Direction::Decode
+        || c.threads() != 1
+        || c.options().is_some()
+        || s.kind() != MediaKind::Video
+        || s.codec_name() != "h264"
+        || s.time_base() != Some(clock())
+        || s.extradata().is_some()
+        || s.codec_tag().is_some()
+        || !s.metadata().is_empty()
+        || !s.side_data().is_empty()
+    {
+        return None;
+    }
+    let p = s.params()?;
+    if p.coding != Default::default() {
+        return None;
+    }
+    let MediaParams::Video(v) = &p.media else {
+        return None;
+    };
+    if v.nominal_fps != FrameRate::new(25, 1).ok() {
+        return None;
+    }
+    let z = v.coded?;
+    let shape = VideoShape {
+        width: z.width,
+        height: z.height,
+        format: v.pixel_id?,
+    };
+    profile(shape).then_some(shape)
+}
+fn bad(s: &'static str) -> MediaError {
+    MediaError::new(ErrorKind::InvalidData, s)
+}
+struct Bits {
+    raw: Vec<u8>,
+    n: usize,
+}
+impl Bits {
+    fn new(nal: &[u8]) -> Result<Self> {
+        let mut raw = Vec::new();
+        let mut zeros = 0;
+        for (i, &v) in nal.iter().enumerate() {
+            if zeros == 2 {
+                if v <= 2 {
+                    return Err(bad("unescaped AVC delimiter"));
+                }
+                if v == 3 {
+                    if nal.get(i + 1).is_none_or(|&b| b > 3) {
+                        return Err(bad("invalid AVC emulation prevention"));
+                    }
+                    zeros = 0;
+                    continue;
+                }
+            }
+            zeros = if v == 0 { zeros + 1 } else { 0 };
+            raw.push(v);
+        }
+        Ok(Self { raw, n: 0 })
+    }
+    fn read(&mut self, n: usize) -> Result<u32> {
+        if n > 32 || self.n + n > self.raw.len() * 8 {
+            return Err(bad("truncated AVC syntax"));
+        }
+        let v = (self.n..self.n + n).fold(0, |v, i| {
+            v << 1 | u32::from((self.raw[i / 8] >> (7 - i % 8)) & 1)
+        });
+        self.n += n;
+        Ok(v)
+    }
+    fn ue(&mut self) -> Result<u32> {
+        let mut z = 0;
+        while self.read(1)? == 0 {
+            z += 1;
+            if z > 20 {
+                return Err(unsupported("AVC syntax prefix exceeds limit"));
+            }
+        }
+        Ok((1 << z) - 1 + self.read(z)?)
+    }
+}
+impl Bits {
+    fn se(&mut self) -> Result<i32> {
+        let v = self.ue()? as i32;
+        Ok(if v % 2 == 1 { (v + 1) / 2 } else { -v / 2 })
+    }
+    fn trailing(&mut self) -> Result<()> {
+        if self.read(1)? != 1
+            || self.read((8 - self.n % 8) % 8)? != 0
+            || self.n != self.raw.len() * 8
+        {
+            return Err(bad("PPS trailing syntax"));
+        }
+        Ok(())
+    }
+}
+#[derive(Copy, Clone, PartialEq, Eq)]
+struct Params {
+    sps: u32,
+    pps: u32,
+    fb: usize,
+    pb: usize,
+    qp: i32,
+    filter: bool,
+}
+fn sps(b: &mut Bits, shape: VideoShape) -> Result<(u32, usize, usize)> {
+    let profile = b.read(8)?;
+    let constraints = b.read(8)?;
+    let level = b.read(8)?;
+    if profile != 66 || constraints & 0x43 != 0x40 || level == 0 || level > 31 {
+        return Err(unsupported("Constrained Baseline level <=3.1 only"));
+    }
+    let id = b.ue()?;
+    let log_frame = b.ue()?;
+    let poc = b.ue()?;
+    if id > 31 || log_frame > 12 {
+        return Err(bad("AVC SPS id/frame bits"));
+    }
+    let pb = if poc == 0 {
+        let n = b.ue()?;
+        if n > 12 {
+            return Err(bad("AVC POC bits"));
+        }
+        (n + 4) as usize
+    } else if poc == 2 {
+        0
+    } else {
+        return Err(unsupported("AVC POC type"));
+    };
+    if b.ue()? != 1 || b.read(1)? != 0 {
+        return Err(unsupported("AVC reference profile"));
+    }
+    let w = b.ue()? + 1;
+    let h = b.ue()? + 1;
+    if w * 16 != shape.width || h * 16 != shape.height || b.read(1)? != 1 {
+        return Err(unsupported("AVC coded geometry or field picture"));
+    }
+    b.read(1)?;
+    if b.read(1)? != 0 {
+        return Err(unsupported("AVC cropped picture"));
+    }
+    // Reject display/colour changes; timing remains caller-owned.
+    if b.read(1)? != 0 {
+        if b.read(1)? != 0 && b.read(8)? != 1 {
+            return Err(unsupported("AVC non-square SAR"));
+        }
+        if b.read(1)? != 0 {
+            return Err(unsupported("AVC overscan"));
+        }
+        if b.read(1)? != 0 {
+            return Err(unsupported("AVC explicit signal/color metadata"));
+        }
+        if b.read(1)? != 0 {
+            return Err(unsupported("AVC explicit chroma locations"));
+        }
+        // VUI clock is not used to invent packet timestamps.
+        if b.read(1)? != 0 {
+            let units = b.read(32)?;
+            let scale = b.read(32)?;
+            if units == 0 || u64::from(units) * 50 != u64::from(scale) {
+                return Err(unsupported("VUI clock not 25fps"));
+            }
+            b.read(1)?;
+        }
+        if b.read(1)? != 0 || b.read(1)? != 0 {
+            return Err(unsupported("AVC HRD timing"));
+        }
+        if b.read(1)? != 0 {
+            return Err(unsupported("AVC picture structure timing"));
+        }
+        if b.read(1)? != 0 {
+            b.read(1)?;
+            for _ in 0..4 {
+                if b.ue()? > 16 {
+                    return Err(unsupported("AVC bitstream restriction"));
+                }
+            }
+            if b.ue()? != 0 || b.ue()? > 1 {
+                return Err(unsupported("AVC reorder or DPB restriction"));
+            }
+        }
+    }
+    // Validate SPS trailing bits, to avoid silently admitting another syntax.
+    if b.read(1)? != 1 || b.read((8 - b.n % 8) % 8)? != 0 || b.n != b.raw.len() * 8 {
+        return Err(bad("AVC SPS trailing bits"));
+    }
+    Ok((id, (log_frame + 4) as usize, pb))
+}
+fn pps(b: &mut Bits, s: (u32, usize, usize)) -> Result<Params> {
+    let id = b.ue()?;
+    if id > 255
+        || b.ue()? != s.0
+        || b.read(1)? != 0
+        || b.read(1)? != 0
+        || b.ue()? != 0
+        || b.ue()? != 0
+        || b.ue()? != 0
+        || b.read(1)? != 0
+        || b.read(2)? != 0
+    {
+        return Err(unsupported(
+            "CAVLC, one default reference, no FMO/weighting",
+        ));
+    }
+    let qp = 26 + b.se()?;
+    if !(0..=51).contains(&qp) || b.se()? != 0 || !(-12..=12).contains(&b.se()?) {
+        return Err(bad("PPS initial QP"));
+    }
+    let filter = b.read(1)? != 0;
+    b.read(1)?;
+    if b.read(1)? != 0 {
+        return Err(unsupported("redundant slices"));
+    }
+    b.trailing()?;
+    Ok(Params {
+        sps: s.0,
+        pps: id,
+        fb: s.1,
+        pb: s.2,
+        qp,
+        filter,
+    })
+}
+#[derive(Copy, Clone)]
+struct Previous {
+    params: Params,
+    frame: u32,
+    poc: u32,
+}
+fn inspect(shape: VideoShape, bytes: &[u8], prev: Option<Previous>) -> Result<(bool, Previous)> {
+    if bytes.is_empty() || bytes.len() > MAX_PACKET {
+        return Err(limit("AVC AU size"));
+    }
+    let (mut at, mut s, mut p, mut sei) = (0, None, None, false);
+    while at < bytes.len() {
+        let n = if bytes[at..].starts_with(&[0, 0, 0, 1]) {
+            4
+        } else if bytes[at..].starts_with(&[0, 0, 1]) {
+            3
+        } else {
+            return Err(bad("AVC NAL alignment"));
+        };
+        let off = at + n;
+        let hdr = *bytes.get(off).ok_or_else(|| bad("empty AVC NAL"))?;
+        let tail = &bytes[off + 1..];
+        let mut end = tail
+            .windows(3)
+            .position(|w| w == [0, 0, 1])
+            .map_or(bytes.len(), |i| off + 1 + i);
+        if end < bytes.len() && end > off + 1 && bytes[end - 1] == 0 {
+            end -= 1
+        }
+        if end <= off + 1 || hdr & 128 != 0 {
+            return Err(bad("illegal AVC NAL"));
+        }
+        let mut b = Bits::new(&bytes[off + 1..end])?;
+        at = end;
+        match hdr & 31 {
+            7 if s.is_none() && p.is_none() && hdr & 96 != 0 => {
+                s = Some(sps(&mut b, shape)?);
+            }
+            8 if s.is_some() && p.is_none() && hdr & 96 != 0 => {
+                p = Some(pps(&mut b, s.unwrap())?);
+            }
+            6 if p.is_some() && !sei && hdr & 96 == 0 => {
+                if b.raw.first() != Some(&5) {
+                    return Err(unsupported("unexpected SEI"));
+                }
+                let mut pos = 1;
+                let mut size = 0;
+                loop {
+                    let v = *b.raw.get(pos).ok_or_else(|| bad("SEI extent"))?;
+                    pos += 1;
+                    size += v as usize;
+                    if v != 255 {
+                        break;
+                    }
+                }
+                if size < 16 || b.raw.get(pos + size..) != Some(&[128][..]) {
+                    return Err(bad("SEI payload"));
+                }
+                sei = true;
+            }
+            k @ (1 | 5) if hdr & 96 != 0 && at == bytes.len() => {
+                let key = k == 5;
+                let params = if key {
+                    p.ok_or_else(|| unsupported("IDR requires SPS/PPS"))?
+                } else {
+                    if s.is_some() {
+                        return Err(unsupported("in-band change outside IDR"));
+                    }
+                    prev.ok_or_else(|| bad("no active reference"))?.params
+                };
+                let ty = if key { 2 } else { 0 };
+                if b.ue()? != 0 || !matches!(b.ue()?,v if v==ty||v==ty+5) || b.ue()? != params.pps {
+                    return Err(unsupported("single I/P slice required"));
+                }
+                let frame = b.read(params.fb)?;
+                if frame
+                    != if key {
+                        0
+                    } else {
+                        (prev.unwrap().frame + 1) % (1 << params.fb)
+                    }
+                {
+                    return Err(bad("AVC frame_num discontinuity"));
+                }
+                if key && b.ue()? > 65535 {
+                    return Err(bad("IDR id"));
+                }
+                let poc = if params.pb == 0 {
+                    0
+                } else {
+                    b.read(params.pb)?
+                };
+                if params.pb != 0
+                    && poc
+                        != if key {
+                            0
+                        } else {
+                            (prev.unwrap().poc + 2) % (1 << params.pb)
+                        }
+                {
+                    return Err(unsupported("nonsequential POC"));
+                }
+                if key {
+                    if b.read(1)? != 0 || b.read(1)? != 0 {
+                        return Err(unsupported("IDR reference marking"));
+                    }
+                } else {
+                    if b.read(1)? != 0 && b.ue()? != 0 {
+                        return Err(unsupported("multiple active references"));
+                    }
+                    if b.read(1)? != 0 || b.read(1)? != 0 {
+                        return Err(unsupported("reference reordering or adaptive marking"));
+                    }
+                }
+                if !(0..=51).contains(&(params.qp + b.se()?)) {
+                    return Err(bad("slice QP"));
+                }
+                if params.filter {
+                    let d = b.ue()?;
+                    if d > 2 {
+                        return Err(bad("deblock idc"));
+                    }
+                    if d != 1 && (!(-6..=6).contains(&b.se()?) || !(-6..=6).contains(&b.se()?)) {
+                        return Err(bad("deblock offsets"));
+                    }
+                }
+                return Ok((key, Previous { params, frame, poc }));
+            }
+            _ => return Err(unsupported("unexpected AVC NAL/order")),
+        }
+    }
+    Err(bad("missing VCL"))
+}
+struct FactoryImpl(MemoryBudget);
+struct Session {
+    shape: VideoShape,
+    budget: MemoryBudget,
+    decoder: rusty_h264::Decoder,
+    prev: Option<Previous>,
+    origin: Option<(StreamId, Epoch, i64)>,
+    sent: usize,
+    pending: Option<Frame>,
+    end: bool,
+    failed: bool,
+}
+impl Session {
+    fn new(shape: VideoShape, budget: MemoryBudget) -> Self {
+        Self {
+            shape,
+            budget,
+            decoder: rusty_h264::Decoder::new(),
+            prev: None,
+            origin: None,
+            sent: 0,
+            pending: None,
+            end: false,
+            failed: false,
+        }
+    }
+}
+impl DecodeFactory for FactoryImpl {
+    fn probe(&self, c: &OpenConfig) -> Result<Support> {
+        Ok(if shape_for(c).is_some() {
+            Support::Supported
+        } else {
+            Support::Unsupported
+        })
+    }
+    fn open(&self, c: &OpenConfig) -> Result<Box<DecodeBackend>> {
+        Ok(Box::new(Session::new(
+            shape_for(c).ok_or_else(|| unsupported("unsupported AVC sequence config"))?,
+            self.0.clone(),
+        )))
+    }
+}
+impl CodecBackend<Packet, Frame> for Session {
+    fn submit(&mut self, p: &Packet) -> Result<SubmitStatus> {
+        if self.end || self.failed {
+            return Err(state("closed or failed AVC decoder"));
+        }
+        if self.pending.is_some() {
+            return Ok(SubmitStatus::NeedOutput);
+        }
+        if self.sent >= MAX_FRAMES {
+            return Err(limit("AVC frame cap"));
+        }
+        let pts = p.pts().ok_or_else(|| unsupported("AVC requires PTS"))?;
+        if p.flags().discard
+            || p.flags().corrupt
+            || !p.metadata().is_empty()
+            || !p.side_data().is_empty()
+            || p.dts() != Some(pts)
+            || pts.base() != clock()
+            || p.duration() != Some(Timestamp::new(1, clock()))
+        {
+            return Err(unsupported("AVC packet timing/metadata"));
+        }
+        let origin = self.origin.unwrap_or((p.stream(), p.epoch(), pts.ticks()));
+        if origin.0 != p.stream()
+            || origin.1 != p.epoch()
+            || origin.2.checked_add(self.sent as i64) != Some(pts.ticks())
+            || pts.ticks() == i64::MAX
+        {
+            return Err(unsupported("AVC discontinuity requires reset"));
+        }
+        let shape = self.shape;
+        let input = p.payload().as_slice();
+        let need = 2 * input.len().min(MAX_PACKET) + 16 * shape.bytes()? + 65536;
+        if need > self.budget.limit().saturating_sub(self.budget.used()) {
+            return Err(limit("AVC decoder scratch/output budget"));
+        }
+        let (key, next) = inspect(shape, input, self.prev)?;
+        if key != p.flags().key {
+            return Err(bad("AVC key flag inconsistent"));
+        }
+        self.failed = true;
+        if key {
+            self.decoder = rusty_h264::Decoder::new()
+        }
+        let f =
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| self.decoder.decode(input)))
+                .map_err(|_| bad("AVC decoder panic"))?
+                .map_err(|_| bad("AVC reconstruction failed"))?
+                .ok_or_else(|| bad("AVC incomplete picture"))?;
+        if f.width as u32 != shape.width || f.height as u32 != shape.height {
+            return Err(bad("AVC reconstructed geometry mismatch"));
+        }
+        let y_size = shape.width as usize * shape.height as usize;
+        if f.y.len() != y_size || f.u.len() != y_size / 4 || f.v.len() != y_size / 4 {
+            return Err(bad("AVC noncanonical plane geometry"));
+        }
+        let mut out = Vec::with_capacity(shape.bytes()?);
+        out.extend_from_slice(&f.y);
+        out.extend_from_slice(&f.u);
+        out.extend_from_slice(&f.v);
+        if out.len() != shape.bytes()? {
+            return Err(bad("AVC reconstructed plane extent mismatch"));
+        }
+
+        self.pending = Some(crate::video::canonical_frame(
+            shape,
+            "h264",
+            p.stream(),
+            p.epoch(),
+            Some(pts),
+            p.duration(),
+            SharedBytes::copy_from_slice(&self.budget, &out)?,
+        )?);
+        self.decoder.recycle_frame(f);
+        self.prev = Some(next);
+        self.origin = Some(origin);
+        self.sent += 1;
+        self.failed = false;
+        Ok(SubmitStatus::Accepted)
+    }
+    fn receive(&mut self) -> Result<PullOutcome<Frame>> {
+        if self.failed {
+            return Err(state("AVC decoder failed"));
+        }
+        Ok(match self.pending.take() {
+            Some(f) => PullOutcome::Item(f),
+            None if self.end => PullOutcome::Eof,
+            None => PullOutcome::NeedInput,
+        })
+    }
+    fn finish(&mut self) -> Result<()> {
+        if self.end || self.failed {
+            return Err(state("AVC decoder closed or failed"));
+        }
+        self.end = true;
+        Ok(())
+    }
+    fn discard(&mut self, _: Epoch) -> Result<()> {
+        *self = Session::new(self.shape, self.budget.clone());
+        Ok(())
+    }
+}
+pub fn register(b: &mut CatalogBuilder, budget: &MemoryBudget) -> Result<()> {
+    b.register(
+        Capability::new(
+            "rusty_h264.h264.sequence.decode".into(),
+            "h264".into(),
+            vec![],
+            MediaKind::Video,
+            Operation::Decode,
+            Provider::NativeRust,
+            "0.17.4".into(),
+            // Prefer this decoder only for its explicit 25 fps bounded format.
+            1,
+            Availability::DeclaredAvailable,
+        )?,
+        Factory::Decode(Box::new(FactoryImpl(budget.clone()))),
+    )?;
+    Ok(())
+}
+
+fn fixture_config(s: VideoShape, rate: Option<FrameRate>) -> Result<OpenConfig> {
+    use fm_core::params::{CodecParams, CodedSize, VideoParams};
+    use fm_core::provider::BackendPolicy;
+    use fm_core::stream::StreamOptions;
+    OpenConfig::new(
+        fm_core::StreamDesc::new(
+            StreamId(0),
+            Epoch(0),
+            MediaKind::Video,
+            "h264",
+            StreamOptions {
+                time_base: Some(clock()),
+                params: Some(CodecParams {
+                    media: MediaParams::Video(VideoParams {
+                        coded: Some(CodedSize {
+                            width: s.width,
+                            height: s.height,
+                        }),
+                        pixel_id: Some(s.format),
+                        nominal_fps: rate,
+                    }),
+                    coding: Default::default(),
+                }),
+                ..Default::default()
+            },
+        )?,
+        Direction::Decode,
+        BackendPolicy::Exact(Provider::NativeRust),
+        1,
+    )
+}
+
+/// Big-endian u32 length plus a full Annex-B AU per packet.
+pub fn fixture_decode(w: u32, h: u32, count: usize, mut input: &[u8]) -> Result<Vec<u8>> {
+    use fm_core::codec::{Decoder as _, PushOutcome};
+    use fm_core::provider::Instance;
+    let s = VideoShape {
+        width: w,
+        height: h,
+        format: PixelId::Yuv420p8,
+    };
+    if !profile(s) || !(1..=MAX_FRAMES).contains(&count) {
+        return Err(unsupported("AVC fixture shape/count"));
+    }
+    let budget = MemoryBudget::new(16 * 1024 * 1024);
+    let cat = crate::catalog(&budget)?;
+    let c = fixture_config(s, FrameRate::new(25, 1).ok())?;
+    let selected = cat.select(&c)?;
+    if selected.capability().id() != "rusty_h264.h264.sequence.decode" {
+        return Err(internal("wrong AVC provider"));
+    }
+    let Instance::Decode(mut dec) = selected.open()?.instance else {
+        return Err(internal("AVC decoder missing"));
+    };
+    let mut out = Vec::new();
+    let mut prev = None;
+    for i in 0..count {
+        let n = u32::from_be_bytes(
+            input
+                .get(..4)
+                .ok_or_else(|| bad("AU length"))?
+                .try_into()
+                .unwrap(),
+        ) as usize;
+        if n > MAX_PACKET {
+            return Err(limit("AU length cap"));
+        }
+        let au = input.get(4..4 + n).ok_or_else(|| bad("AU extent"))?;
+        input = &input[4 + n..];
+        let (key, next) = inspect(s, au, prev)?;
+        prev = Some(next);
+        let pts = Timestamp::new(i as i64, clock());
+        let dur = Timestamp::new(1, clock());
+        let p = Packet::new(
+            StreamId(0),
+            Epoch(0),
+            SharedBytes::copy_from_slice(&budget, au)?,
+            PacketHeader {
+                pts: Some(pts),
+                dts: Some(pts),
+                duration: Some(dur),
+                flags: PacketFlags {
+                    key,
+                    ..Default::default()
+                },
+                ..Default::default()
+            },
+            Default::default(),
+        )?;
+        if !matches!(dec.push(p).map_err(|e| e.error)?, PushOutcome::Accepted) {
+            return Err(internal("unexpected backpressure"));
+        }
+        let PullOutcome::Item(frame) = dec.pull()? else {
+            return Err(bad("no reconstructed picture"));
+        };
+        if frame.pts() != Some(pts) || frame.duration() != Some(dur) {
+            return Err(internal("AVC output timing mismatch"));
+        }
+        let Frame::Video(v) = frame else {
+            return Err(internal("not video"));
+        };
+        out.extend_from_slice(&copy_tight(&v, s)?);
+        if !matches!(dec.pull()?, PullOutcome::NeedInput) {
+            return Err(internal("unexpected extra picture"));
+        }
+    }
+    if !input.is_empty() {
+        return Err(bad("trailing AU records"));
+    }
+    dec.finish()?;
+    if !matches!(dec.pull()?, PullOutcome::Eof) {
+        return Err(internal("AVC drain mismatch"));
+    }
+    Ok(out)
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    fn shape() -> VideoShape {
+        VideoShape {
+            width: 32,
+            height: 32,
+            format: PixelId::Yuv420p8,
+        }
+    }
+    fn aus() -> Vec<Vec<u8>> {
+        let bytes =
+            crate::h264_sequence11::fixture_encode(32, 32, 3, &vec![128; 32 * 32 * 3 / 2 * 3])
+                .unwrap();
+        let mut cuts = vec![0];
+        let mut i = 0;
+        while i < bytes.len() {
+            let n = if bytes[i..].starts_with(&[0, 0, 0, 1]) {
+                4
+            } else if bytes[i..].starts_with(&[0, 0, 1]) {
+                3
+            } else {
+                i += 1;
+                continue;
+            };
+            if bytes[i + n] & 31 == 1 {
+                cuts.push(i)
+            }
+            i += n + 1;
+        }
+        cuts.push(bytes.len());
+        cuts.windows(2)
+            .map(|p| bytes[p[0]..p[1]].to_vec())
+            .collect()
+    }
+    fn pkt(b: &MemoryBudget, au: &[u8], i: i64, key: bool, epoch: u64) -> Packet {
+        let t = Timestamp::new(i, clock());
+        Packet::new(
+            StreamId(0),
+            Epoch(epoch),
+            SharedBytes::copy_from_slice(b, au).unwrap(),
+            PacketHeader {
+                pts: Some(t),
+                dts: Some(t),
+                duration: Some(Timestamp::new(1, clock())),
+                flags: PacketFlags {
+                    key,
+                    ..Default::default()
+                },
+                ..Default::default()
+            },
+            Default::default(),
+        )
+        .unwrap()
+    }
+    #[test]
+    fn persistent_backpressure_retry_drain_reset() {
+        let a = aus();
+        assert_eq!(a.len(), 3);
+        let b = MemoryBudget::new(8 << 20);
+        let mut d = Session::new(shape(), b.clone());
+        assert!(d.submit(&pkt(&b, &a[1], 0, false, 0)).is_err());
+        assert_eq!(
+            d.submit(&pkt(&b, &a[0], -2, true, 0)).unwrap(),
+            SubmitStatus::Accepted
+        );
+        assert_eq!(
+            d.submit(&pkt(&b, &a[1], -1, false, 0)).unwrap(),
+            SubmitStatus::NeedOutput
+        );
+        assert!(matches!(d.receive().unwrap(), PullOutcome::Item(_)));
+        for p in [
+            pkt(&b, &a[1], -1, true, 0),
+            pkt(&b, &a[1], 0, false, 0),
+            pkt(&b, &a[2], -1, false, 0),
+            pkt(&b, &a[1], -1, false, 1),
+        ] {
+            assert!(d.submit(&p).is_err());
+        }
+        assert_eq!(
+            d.submit(&pkt(&b, &a[1], -1, false, 0)).unwrap(),
+            SubmitStatus::Accepted
+        );
+        d.finish().unwrap();
+        assert!(matches!(d.receive().unwrap(), PullOutcome::Item(_)));
+        assert!(matches!(d.receive().unwrap(), PullOutcome::Eof));
+        d.discard(Epoch(1)).unwrap();
+        assert!(d.submit(&pkt(&b, &a[1], 0, false, 1)).is_err());
+        assert!(d.submit(&pkt(&b, &a[0], 0, true, 1)).is_ok());
+    }
+    #[test]
+    fn profile_and_record_extent_fail_closed() {
+        let a = aus();
+        assert!(inspect(
+            VideoShape {
+                width: 16,
+                ..shape()
+            },
+            &a[0],
+            None
+        )
+        .is_err());
+        let mut extra = a[0].clone();
+        extra.extend_from_slice(&a[1]);
+        assert!(inspect(shape(), &extra, None).is_err());
+        let mut unexpected = a[1].clone();
+        let first = unexpected.iter().position(|&x| x == 1).unwrap() + 1;
+        unexpected[first] &= 31;
+        let (_, prev) = inspect(shape(), &a[0], None).unwrap();
+        assert!(inspect(shape(), &unexpected, Some(prev)).is_err());
+        assert!(fixture_decode(32, 32, 1, &u32::MAX.to_be_bytes()).is_err());
+    }
+}

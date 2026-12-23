@@ -38,9 +38,10 @@ def verify():
     wave09 = json.loads((base / "wave09-vendor.json").read_text())
     wave10 = json.loads((base / "wave10-vendor.json").read_text())
     wave11 = json.loads((base / "wave11-vendor.json").read_text())
-    must(h(root / "Cargo.lock") == wave11["lock_sha256"], "wave11 lock digest differs")
-    admission = {"new_registry_packages": wave08["new_registry_packages"] + wave09["new_registry_packages"] + wave10["new_registry_packages"] + wave11["new_registry_packages"],
-                 "omissions": wave08["omissions"] + wave09["omissions"] + wave10["omissions"] + wave11["omissions"]}
+    wave12 = json.loads((base / "wave12-vendor.json").read_text())
+    must(h(root / "Cargo.lock") == wave12["lock_sha256"], "wave12 lock digest differs")
+    admission = {"new_registry_packages": wave08["new_registry_packages"] + wave09["new_registry_packages"] + wave10["new_registry_packages"] + wave11["new_registry_packages"] + wave12["new_registry_packages"],
+                 "omissions": wave08["omissions"] + wave09["omissions"] + wave10["omissions"] + wave11["omissions"] + wave12["omissions"]}
     rows = {r["name"] + "-" + r["version"]: r for r in packages}
     new = {r["package"]: r for r in admission["new_registry_packages"]}
     must(len(new) == len(admission["new_registry_packages"]), "duplicate wave08 package")
@@ -63,7 +64,7 @@ def verify():
         for path in r["intentional_omissions"]:
             must(not (root / "vendor" / name / path).exists() and not (extra / path).exists(),
                  name + " excluded file present")
-    print(f"Verified {len(live)} locked registry packages, 7 pristine upstreams (AAC decode, WebP, Opus, HEVC, AAC encode, AV1 decode, FFV1), registry extras, "
+    print(f"Verified {len(live)} locked registry packages, 8 pristine upstreams (AAC decode, WebP, Opus, HEVC, AAC encode, AV1 decode, FFV1, AC3), registry extras, "
           f"local patch and {len(omitted)} declared non-product exclusions.")
 
 if __name__ == "__main__":

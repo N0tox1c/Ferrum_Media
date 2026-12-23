@@ -54,3 +54,19 @@ codec-patent or legal audit.
 - See drafts/r03/dependency-provenance/WAVE11_CODECS.md and original
   archive receipts. No new external native codec runtime, wrapper/ABI
   claim, unrestricted patent grant or full legal/security clearance.
+
+## AC-3 / E-AC-3 and sequence codecs (Wave12)
+- oxideav-ac3 0.0.11 and oxideav-core 0.1.41 retain original MIT
+  source and license notices, with exact Rust 1.85-compatible dependency
+  pins. The local exponent-anchor correction has an exact patch and
+  provenance receipt; pristine archive and all original source remain.
+  Mono AC-3 encode alone meets the admitted source quality threshold;
+  this is not Dolby certification or patent clearance.
+- The other new published registry packages retain their original
+  MIT/Apache license choices. Five archives are accounted for; upstream
+  test-only fixtures and external-oracle source are not product backends.
+  See drafts/r03/dependency-provenance/WAVE12_CODECS.md.
+- H264 and VP9 sequence profiles reuse the pinned Wave09/Wave10 Rust
+  engines; MPEG-1/2 intra-picture coding and AVC framing are newly authored
+  Rust scope, not external FFmpeg wrappers. No comprehensive conformance,
+  licensing, patent, or security qualification is asserted.

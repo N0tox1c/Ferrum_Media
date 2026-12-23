@@ -1186,6 +1186,33 @@
       "LICENSE-MIT"
     ],
     "locked_registry": true,
+    "name": "itoa",
+    "proc_macro": false,
+    "registry_archive_sha256": "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682",
+    "registry_url": "https://crates.io/crates/itoa/1.0.18",
+    "repository": "https://github.com/dtolnay/itoa",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/lib.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "2dbce7fc7b53f73e2647e036938d32516e5e2199fbaee6c44f3c39d7d72dda4a",
+    "verified_vendor_files": 13,
+    "version": "1.0.18"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
     "name": "jobserver",
     "proc_macro": false,
     "registry_archive_sha256": "a1cd2b3c7d559deea925c21c9ec750b70fccb124d77d9d66bdaad54796a61be2",
@@ -2081,6 +2108,61 @@
     "vendor_manifest_sha256": "2a40343b8ab21b3c7530aee6f6f6c454eddd8cc6d197f78a5f3c22a838219d38",
     "verified_vendor_files": 211,
     "version": "0.1.42"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT",
+    "license_files": [
+      "LICENSE"
+    ],
+    "locked_registry": false,
+    "name": "oxideav-ac3",
+    "proc_macro": false,
+    "registry_archive_sha256": "efb5f931133bf47e30ed9d809ae1cc6b2c95f5643a73b39fc75fffc0329184be",
+    "registry_url": "https://crates.io/crates/oxideav-ac3/0.0.11",
+    "repository": "https://github.com/OxideAV/oxideav-ac3",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/imdct.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "cbd2950edbd9cf8b6e8d488c971415e409b5309b804acbd7f7d02d238ee63d4d",
+    "verified_vendor_files": 69,
+    "version": "0.0.11"
+  },
+  {
+    "build_scripts": [],
+    "features": [
+      "default"
+    ],
+    "license": "MIT",
+    "license_files": [
+      "LICENSE"
+    ],
+    "locked_registry": true,
+    "name": "oxideav-core",
+    "proc_macro": false,
+    "registry_archive_sha256": "3be7e0bb531e2acacae221b386a6a2892a5dce4ef1ce6b58e48888c568e9139f",
+    "registry_url": "https://crates.io/crates/oxideav-core/0.1.41",
+    "repository": "https://github.com/OxideAV/oxideav-core",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/arena/mod.rs",
+        "src/arena/sync.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "dce13a3bf14373843dd50acd99b2f1c7522282a7e530969aa107995dd5ec6d9c",
+    "verified_vendor_files": 43,
+    "version": "0.1.41"
   },
   {
     "build_scripts": [
@@ -3326,6 +3408,42 @@
     "version": "1.0.230"
   },
   {
+    "build_scripts": [
+      "build.rs"
+    ],
+    "features": [
+      "default",
+      "std"
+    ],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "serde_json",
+    "proc_macro": false,
+    "registry_archive_sha256": "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6",
+    "registry_url": "https://crates.io/crates/serde_json/1.0.154",
+    "repository": "https://github.com/serde-rs/json",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/raw.rs",
+        "src/read.rs",
+        "src/ser.rs",
+        "src/value/mod.rs",
+        "tests/test.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "b07fb9c9fbb2e1d49572b74fcc1c49c53308cda09c9e5c5b1b8d3e6cd211799b",
+    "verified_vendor_files": 89,
+    "version": "1.0.154"
+  },
+  {
     "build_scripts": [],
     "features": [],
     "license": "MIT OR Apache-2.0",
@@ -4346,5 +4464,36 @@
     "vendor_manifest_sha256": "d5dae0d3d78f0bd87725ee4cd3268cca299f3cea52a54aeb730be4cdb1d14c8c",
     "verified_vendor_files": 179,
     "version": "0.8.66"
+  },
+  {
+    "build_scripts": [
+      "build.rs"
+    ],
+    "features": [],
+    "license": "MIT",
+    "license_files": [
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "zmij",
+    "proc_macro": false,
+    "registry_archive_sha256": "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b",
+    "registry_url": "https://crates.io/crates/zmij/1.0.23",
+    "repository": "https://github.com/dtolnay/zmij",
+    "source_markers": {
+      "asm": [
+        "src/lib.rs"
+      ],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/lib.rs",
+        "src/stdarch_x86.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "57eb34673ae9995811111673708243644d38f90876ed901681e13703f1e17f9d",
+    "verified_vendor_files": 16,
+    "version": "1.0.23"
   }
 ]

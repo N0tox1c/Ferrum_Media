@@ -9,6 +9,8 @@ rust-version = "1.85.1"
 publish = false
 
 [dependencies]
+oxideav-ac3 = { version = "=0.0.11", default-features = false }
+oxideav-core = { version = "=0.1.41", default-features = false }
 fabric_av1 = { version = "=0.1.1", default-features = false }
 codec_ffv1 = { version = "=0.1.0", default-features = false }
 rusty_h265 = { version = "=0.7.3", default-features = false }
@@ -43,3 +45,5 @@ rust-motion-aacenc = { path = "patches/rust-motion-aacenc" }
 
 fabric_av1 = { path = "patches/fabric_av1" }
 codec_ffv1 = { path = "patches/codec_ffv1" }
+
+oxideav-ac3 = { path = "patches/oxideav-ac3" }
