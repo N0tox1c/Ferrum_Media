@@ -1,6 +1,156 @@
 [
   {
     "build_scripts": [],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "aligned",
+    "proc_macro": false,
+    "registry_archive_sha256": "ee4508988c62edf04abd8d92897fca0c2995d907ce1dfeaf369dac3716a40685",
+    "registry_url": "https://crates.io/crates/aligned/0.4.3",
+    "repository": "https://github.com/rust-embedded-community/aligned",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/lib.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "b2ca62fca811489f8295185701a5f58707340e51f7901bda933c7277221aab63",
+    "verified_vendor_files": 8,
+    "version": "0.4.3"
+  },
+  {
+    "build_scripts": [],
+    "features": [
+      "default",
+      "std"
+    ],
+    "license": "MIT",
+    "license_files": [
+      "LICENSE"
+    ],
+    "locked_registry": true,
+    "name": "aligned-vec",
+    "proc_macro": false,
+    "registry_archive_sha256": "dc890384c8602f339876ded803c97ad529f3842aba97f6392b3dba0dd171769b",
+    "registry_url": "https://crates.io/crates/aligned-vec/0.6.4",
+    "repository": "https://github.com/sarah-ek/aligned-vec/",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/lib.rs",
+        "src/raw.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "39583ed426664ee71c7d3facacde547ca8ea75b8973ae576d364bb648cba7d0f",
+    "verified_vendor_files": 6,
+    "version": "0.6.4"
+  },
+  {
+    "build_scripts": [
+      "build.rs"
+    ],
+    "features": [
+      "default",
+      "std"
+    ],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "anyhow",
+    "proc_macro": false,
+    "registry_archive_sha256": "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902",
+    "registry_url": "https://crates.io/crates/anyhow/1.0.105",
+    "repository": "https://github.com/dtolnay/anyhow",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [
+        "tests/test_ensure.rs",
+        "tests/test_ffi.rs"
+      ],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/context.rs",
+        "src/ensure.rs",
+        "src/error.rs",
+        "src/fmt.rs",
+        "src/ptr.rs",
+        "tests/test_ensure.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "03aaf4a722eebcd12e3cadc71204bfeda65db5e2f1f5c20e7ca28e112830b9d8",
+    "verified_vendor_files": 49,
+    "version": "1.0.105"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "arbitrary",
+    "proc_macro": false,
+    "registry_archive_sha256": "3bc62ac97cc33321f50863d514c3bc38a453947a8f9e781137e47c7401020aed",
+    "registry_url": "https://crates.io/crates/arbitrary/1.5.0",
+    "repository": "https://github.com/rust-fuzz/arbitrary/",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/foreign/alloc/ffi/c_str.rs",
+        "src/foreign/core/array.rs",
+        "src/foreign/core/str.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "d0ebbb6a7f5d4cc91e92cce60d824ee7df3c087e6363203a5e66362f79cce5c5",
+    "verified_vendor_files": 60,
+    "version": "1.5.0"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT",
+    "license_files": [
+      "LICENSE"
+    ],
+    "locked_registry": true,
+    "name": "arg_enum_proc_macro",
+    "proc_macro": true,
+    "registry_archive_sha256": "0ae92a5119aa49cdbcf6b9f893fe4e1d98b04ccbf82ee0584ad948a44a734dea",
+    "registry_url": "https://crates.io/crates/arg_enum_proc_macro/0.3.4",
+    "repository": "https://github.com/lu-zero/arg_enum_proc_macro",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "6c2af1397aac31040671a351b33838d259a36f3b34be68faced59c48e9b5d935",
+    "verified_vendor_files": 9,
+    "version": "0.3.4"
+  },
+  {
+    "build_scripts": [],
     "features": [
       "default",
       "std"
@@ -35,6 +185,171 @@
   },
   {
     "build_scripts": [],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "as-slice",
+    "proc_macro": false,
+    "registry_archive_sha256": "516b6b4f0e40d50dcda9365d53964ec74560ad4284da2e7fc97122cd83174516",
+    "registry_url": "https://crates.io/crates/as-slice/0.2.1",
+    "repository": "https://github.com/japaric/as-slice",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "828fc5d4a0742cffa623c1d2e64227a1d2e6fd463b77b8e672a1cc6ed201ea03",
+    "verified_vendor_files": 6,
+    "version": "0.2.1"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "Apache-2.0 OR MIT",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "autocfg",
+    "proc_macro": false,
+    "registry_archive_sha256": "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c",
+    "registry_url": "https://crates.io/crates/autocfg/1.5.2",
+    "repository": "https://github.com/cuviper/autocfg",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "517cfc32839259cff188a6336ced39675b9fd1fbda905606ce3fc90590dcbb4b",
+    "verified_vendor_files": 20,
+    "version": "1.5.2"
+  },
+  {
+    "build_scripts": [
+      "build.rs"
+    ],
+    "features": [],
+    "license": "MIT",
+    "license_files": [
+      "LICENSE"
+    ],
+    "locked_registry": true,
+    "name": "av-scenechange",
+    "proc_macro": false,
+    "registry_archive_sha256": "0f321d77c20e19b92c39e7471cf986812cbb46659d2af674adc4331ef3f18394",
+    "registry_url": "https://crates.io/crates/av-scenechange/0.14.1",
+    "repository": "https://github.com/rust-av/av-scenechange",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [
+        "src/analyze/intra/simd_x86.rs",
+        "src/data/mc/simd_neon.rs",
+        "src/data/mc/simd_x86.rs",
+        "src/data/sad/simd_x86.rs",
+        "src/data/satd/simd_neon.rs",
+        "src/data/satd/simd_x86.rs"
+      ],
+      "native_link": [],
+      "native_source": [
+        "src/asm/arm/64/ipred.S",
+        "src/asm/arm/64/ipred16.S",
+        "src/asm/arm/64/mc.S",
+        "src/asm/arm/64/mc16.S",
+        "src/asm/arm/64/satd.S",
+        "src/asm/arm/64/util.S",
+        "src/asm/arm/asm.S",
+        "src/asm/arm/tables.S",
+        "src/asm/x86/ipred16_avx2.asm",
+        "src/asm/x86/ipred16_avx512.asm",
+        "src/asm/x86/ipred16_sse.asm",
+        "src/asm/x86/ipred_avx2.asm",
+        "src/asm/x86/ipred_avx512.asm",
+        "src/asm/x86/ipred_sse.asm",
+        "src/asm/x86/mc16_avx2.asm",
+        "src/asm/x86/mc16_avx512.asm",
+        "src/asm/x86/mc16_sse.asm",
+        "src/asm/x86/mc_avx2.asm",
+        "src/asm/x86/mc_avx512.asm",
+        "src/asm/x86/mc_sse.asm",
+        "src/asm/x86/sad_avx.asm",
+        "src/asm/x86/sad_plane.asm",
+        "src/asm/x86/sad_sse2.asm",
+        "src/asm/x86/satd.asm",
+        "src/asm/x86/satd16_avx2.asm",
+        "src/asm/x86/tables.asm",
+        "src/asm/x86/x86inc.asm"
+      ],
+      "unsafe": [
+        "src/analyze/intra.rs",
+        "src/analyze/intra/simd_x86.rs",
+        "src/data/hadamard.rs",
+        "src/data/mc.rs",
+        "src/data/mc/simd_neon.rs",
+        "src/data/mc/simd_x86.rs",
+        "src/data/mod.rs",
+        "src/data/motion.rs",
+        "src/data/plane.rs",
+        "src/data/sad/simd_x86.rs",
+        "src/data/satd.rs",
+        "src/data/satd/simd_neon.rs",
+        "src/data/satd/simd_x86.rs",
+        "src/data/tile.rs",
+        "src/vapoursynth.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "33b11b11f1a76cbe800eb5532fe7f2d61baa7a11629967aff85908243f127ef2",
+    "verified_vendor_files": 66,
+    "version": "0.14.1"
+  },
+  {
+    "build_scripts": [],
+    "features": [
+      "create",
+      "default",
+      "diff",
+      "estimate",
+      "nom",
+      "num-rational",
+      "parse",
+      "v_frame"
+    ],
+    "license": "BSD-2-Clause",
+    "license_files": [
+      "LICENSE"
+    ],
+    "locked_registry": true,
+    "name": "av1-grain",
+    "proc_macro": false,
+    "registry_archive_sha256": "8cfddb07216410377231960af4fcab838eaa12e013417781b78bd95ee22077f8",
+    "registry_url": "https://crates.io/crates/av1-grain/0.2.5",
+    "repository": "https://github.com/rust-av/av1-grain",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/diff/ffmpeg.rs",
+        "src/diff/solver.rs",
+        "src/diff/solver/util.rs",
+        "src/util.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "c14f0953b47ea3780f744d8ec56925c3e119658918bb75598981cf4fd6ae7864",
+    "verified_vendor_files": 16,
+    "version": "0.2.5"
+  },
+  {
+    "build_scripts": [],
     "features": [
       "default"
     ],
@@ -61,6 +376,96 @@
     "vendor_manifest_sha256": "4913c17e1c9b3638ec8c05acd195d2c4398392c73d68c498efdc490bd96eed32",
     "verified_vendor_files": 33,
     "version": "1.3.2"
+  },
+  {
+    "build_scripts": [],
+    "features": [
+      "alloc",
+      "default",
+      "std"
+    ],
+    "license": "MIT/Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "bitstream-io",
+    "proc_macro": false,
+    "registry_archive_sha256": "7eff00be299a18769011411c9def0d827e8f2d7bf0c3dbf53633147a8867fd1f",
+    "registry_url": "https://crates.io/crates/bitstream-io/4.10.0",
+    "repository": "https://github.com/tuffy/bitstream-io",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "6e5c8e1b16c4d75c0d6953d6eb02934ba98db35e37b50cab5be6ae0e634cc554",
+    "verified_vendor_files": 22,
+    "version": "4.10.0"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT",
+    "license_files": [
+      "LICENSE"
+    ],
+    "locked_registry": true,
+    "name": "built",
+    "proc_macro": false,
+    "registry_archive_sha256": "f4ad8f11f288f48ca24471bbd51ac257aaeaaa07adae295591266b792902ae64",
+    "registry_url": "https://crates.io/crates/built/0.8.0",
+    "repository": "https://github.com/lukaslueg/built",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [
+        "tests/testbox_tests.rs"
+      ],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "tests/testbox_tests.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "87a469438dce9d44653148487359311dbed4e548cc1e157f5b1ed09d27b3178a",
+    "verified_vendor_files": 12,
+    "version": "0.8.0"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "bumpalo",
+    "proc_macro": false,
+    "registry_archive_sha256": "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db",
+    "registry_url": "https://crates.io/crates/bumpalo/3.20.4",
+    "repository": "https://github.com/fitzgen/bumpalo",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/alloc.rs",
+        "src/boxed.rs",
+        "src/collections/raw_vec.rs",
+        "src/collections/str/lossy.rs",
+        "src/collections/string.rs",
+        "src/collections/vec.rs",
+        "src/lib.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "716ff99f63ec8577b3913782f3ddaa99e85725312a7d819a41a4449fd5599930",
+    "verified_vendor_files": 17,
+    "version": "3.20.4"
   },
   {
     "build_scripts": [],
@@ -120,6 +525,44 @@
       "LICENSE-MIT"
     ],
     "locked_registry": true,
+    "name": "cc",
+    "proc_macro": false,
+    "registry_archive_sha256": "6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915",
+    "registry_url": "https://crates.io/crates/cc/1.15.0",
+    "repository": "https://github.com/rust-lang/cc-rs",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [
+        "src/lib.rs"
+      ],
+      "native_link": [],
+      "native_source": [
+        "src/detect_compiler_family.c",
+        "src/detect_cpp_stdlib.cpp"
+      ],
+      "unsafe": [
+        "src/lib.rs",
+        "src/parallel/async_executor.rs",
+        "src/parallel/job_token.rs",
+        "src/parallel/reactor/unix.rs",
+        "src/parallel/reactor/windows.rs",
+        "src/parallel/stderr.rs",
+        "src/utilities.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "29fc2f0438295b36337fc6bc6994e8dbb13af5c3badc5820b3d6ab4dfcbbd74a",
+    "verified_vendor_files": 34,
+    "version": "1.15.0"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
     "name": "cfg-if",
     "proc_macro": false,
     "registry_archive_sha256": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
@@ -135,6 +578,149 @@
     "vendor_manifest_sha256": "a87b775da1b539b92828f9bbb6314392cf3ae37694f883504c0542cbe52645db",
     "verified_vendor_files": 8,
     "version": "1.0.5"
+  },
+  {
+    "build_scripts": [
+      "build.rs"
+    ],
+    "features": [
+      "default",
+      "std"
+    ],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "crossbeam-deque",
+    "proc_macro": false,
+    "registry_archive_sha256": "622f3fc73690be383c7214310406f28a90e6edeadc3cea882f9d71e495b9711a",
+    "registry_url": "https://crates.io/crates/crossbeam-deque/0.8.8",
+    "repository": "https://github.com/crossbeam-rs/crossbeam",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/deque.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "a35f4d3847cf7d9f87806bdb7c8dc00143b05bae0f983f92a5d9ad05496d3609",
+    "verified_vendor_files": 13,
+    "version": "0.8.8"
+  },
+  {
+    "build_scripts": [
+      "build.rs"
+    ],
+    "features": [
+      "alloc",
+      "std"
+    ],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "crossbeam-epoch",
+    "proc_macro": false,
+    "registry_archive_sha256": "dc74980687109a3b14c72fd458107bf0baa1da1a1a805e178d15501ba9b86d9d",
+    "registry_url": "https://crates.io/crates/crossbeam-epoch/0.9.21",
+    "repository": "https://github.com/crossbeam-rs/crossbeam",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "benches/defer.rs",
+        "examples/sanitize.rs",
+        "src/atomic.rs",
+        "src/collector.rs",
+        "src/deferred.rs",
+        "src/guard.rs",
+        "src/internal.rs",
+        "src/sync/list.rs",
+        "src/sync/once_lock.rs",
+        "src/sync/queue.rs",
+        "tests/loom.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "1b5cf66c62bba2cf77a8294c42ded487357947cbf5c727acd6d858c582b10492",
+    "verified_vendor_files": 24,
+    "version": "0.9.21"
+  },
+  {
+    "build_scripts": [
+      "build.rs"
+    ],
+    "features": [
+      "default",
+      "std"
+    ],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "crossbeam-utils",
+    "proc_macro": false,
+    "registry_archive_sha256": "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6",
+    "registry_url": "https://crates.io/crates/crossbeam-utils/0.8.23",
+    "repository": "https://github.com/crossbeam-rs/crossbeam",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/atomic/atomic_cell.rs",
+        "src/cache_padded.rs",
+        "src/sync/once_lock.rs",
+        "src/sync/parker.rs",
+        "src/sync/sharded_lock.rs",
+        "src/sync/wait_group.rs",
+        "src/thread.rs",
+        "tests/cache_padded.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "6440ab4b915dff1863e3c3c2f165ddad5c7badfb819658ee637f73757593687a",
+    "verified_vendor_files": 30,
+    "version": "0.8.23"
+  },
+  {
+    "build_scripts": [],
+    "features": [
+      "std",
+      "use_std"
+    ],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "either",
+    "proc_macro": false,
+    "registry_archive_sha256": "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be",
+    "registry_url": "https://crates.io/crates/either/1.19.0",
+    "repository": "https://github.com/rayon-rs/either",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/lib.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "105087fb2be6c02491cbb74b0a1a8297cad25d4480eaf0aa0787d53e49734a03",
+    "verified_vendor_files": 11,
+    "version": "1.19.0"
   },
   {
     "build_scripts": [],
@@ -178,6 +764,355 @@
   {
     "build_scripts": [],
     "features": [],
+    "license": "MIT",
+    "license_files": [
+      "LICENSE"
+    ],
+    "locked_registry": true,
+    "name": "equator",
+    "proc_macro": false,
+    "registry_archive_sha256": "4711b213838dfee0117e3be6ac926007d7f433d7bbe33595975d4190cb07e6fc",
+    "registry_url": "https://crates.io/crates/equator/0.4.2",
+    "repository": "https://github.com/sarah-ek/equator/",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/decompose.rs",
+        "src/spec/by_val.rs",
+        "src/spec/debug.rs",
+        "src/spec/sized.rs",
+        "src/traits.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "732cb42e64ca163f67cf11585816b1599fc3b1bb787e602f5ad62dc7f9755ef8",
+    "verified_vendor_files": 13,
+    "version": "0.4.2"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT",
+    "license_files": [
+      "LICENSE"
+    ],
+    "locked_registry": true,
+    "name": "equator-macro",
+    "proc_macro": true,
+    "registry_archive_sha256": "44f23cf4b44bfce11a86ace86f8a73ffdec849c9fd00a386a53d278bd9e81fb3",
+    "registry_url": "https://crates.io/crates/equator-macro/0.4.2",
+    "repository": "https://github.com/sarah-ek/equator/",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/lib.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "8eec61e0065e22270bd64a5bf0ddcfe056595ef805ce1995d2b84c5a35616d6f",
+    "verified_vendor_files": 5,
+    "version": "0.4.2"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "find-msvc-tools",
+    "proc_macro": false,
+    "registry_archive_sha256": "4bdf85a5bc8b49a7a104626cda0d7687a65acf630529b5486b88f92a0d1160c1",
+    "registry_url": "https://crates.io/crates/find-msvc-tools/0.1.18",
+    "repository": "https://github.com/rust-lang/cc-rs",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [
+        "src/find_tools.rs",
+        "src/setup_config.rs",
+        "src/winapi.rs",
+        "src/windows_sys.rs",
+        "src/windows_sys_bindings.rs"
+      ],
+      "native_link": [
+        "src/windows_link.rs",
+        "src/windows_sys_bindings.rs"
+      ],
+      "native_source": [],
+      "unsafe": [
+        "src/com.rs",
+        "src/find_tools.rs",
+        "src/registry.rs",
+        "src/setup_config.rs",
+        "src/winapi.rs",
+        "src/windows_sys.rs",
+        "src/windows_sys_bindings.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "23630af60368e48ab999e48848cd5c145d7d5d54c9888d88566191f39c0dadc1",
+    "verified_vendor_files": 17,
+    "version": "0.1.18"
+  },
+  {
+    "build_scripts": [
+      "build.rs"
+    ],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "getrandom",
+    "proc_macro": false,
+    "registry_archive_sha256": "899def5c37c4fd7b2664648c28120ecec138e4d395b459e5ca34f9cce2dd77fd",
+    "registry_url": "https://crates.io/crates/getrandom/0.3.4",
+    "repository": "https://github.com/rust-random/getrandom",
+    "source_markers": {
+      "asm": [
+        "src/backends/linux_raw.rs",
+        "src/backends/rndr.rs"
+      ],
+      "explicit_abi": [
+        "src/backends/esp_idf.rs",
+        "src/backends/fuchsia.rs",
+        "src/backends/hermit.rs",
+        "src/backends/linux_android_with_fallback.rs",
+        "src/backends/netbsd.rs",
+        "src/backends/sanitizer.rs",
+        "src/backends/solid.rs",
+        "src/backends/wasi_p1.rs",
+        "src/backends/wasm_js.rs",
+        "src/backends/windows.rs",
+        "src/backends/windows_legacy.rs",
+        "src/lib.rs",
+        "src/util_libc.rs"
+      ],
+      "native_link": [
+        "src/backends/fuchsia.rs",
+        "src/backends/wasi_p1.rs",
+        "src/backends/windows_legacy.rs"
+      ],
+      "native_source": [],
+      "unsafe": [
+        "benches/buffer.rs",
+        "src/backends/apple_other.rs",
+        "src/backends/custom.rs",
+        "src/backends/efi_rng.rs",
+        "src/backends/esp_idf.rs",
+        "src/backends/fuchsia.rs",
+        "src/backends/getentropy.rs",
+        "src/backends/getrandom.rs",
+        "src/backends/hermit.rs",
+        "src/backends/linux_android_with_fallback.rs",
+        "src/backends/linux_raw.rs",
+        "src/backends/netbsd.rs",
+        "src/backends/rdrand.rs",
+        "src/backends/rndr.rs",
+        "src/backends/sanitizer.rs",
+        "src/backends/solaris.rs",
+        "src/backends/solid.rs",
+        "src/backends/use_file.rs",
+        "src/backends/vxworks.rs",
+        "src/backends/wasi_p1.rs",
+        "src/backends/wasi_p2.rs",
+        "src/backends/windows.rs",
+        "src/backends/windows_legacy.rs",
+        "src/error.rs",
+        "src/lib.rs",
+        "src/util.rs",
+        "src/util_libc.rs",
+        "tests/mod.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "14c298cd1a4a21f9f1c596e5003f066a7a3971db79b6065a7d21c8f549798574",
+    "verified_vendor_files": 41,
+    "version": "0.3.4"
+  },
+  {
+    "build_scripts": [
+      "build.rs"
+    ],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "getrandom",
+    "proc_macro": false,
+    "registry_archive_sha256": "5f75376cdd048a779756122d303fbc591883b726d51683b0d6f681990d188f3f",
+    "registry_url": "https://crates.io/crates/getrandom/0.4.4",
+    "repository": "https://github.com/rust-random/getrandom",
+    "source_markers": {
+      "asm": [
+        "src/backends/linux_raw.rs",
+        "src/backends/rndr.rs"
+      ],
+      "explicit_abi": [
+        "src/backends/esp_idf.rs",
+        "src/backends/fuchsia.rs",
+        "src/backends/hermit.rs",
+        "src/backends/linux_android_with_fallback.rs",
+        "src/backends/netbsd.rs",
+        "src/backends/solid.rs",
+        "src/backends/wasi_p1.rs",
+        "src/backends/wasi_p2_3.rs",
+        "src/backends/wasm_js.rs",
+        "src/backends/windows.rs",
+        "src/backends/windows_legacy.rs",
+        "src/lib.rs",
+        "src/utils/get_errno.rs",
+        "src/utils/sanitizer.rs"
+      ],
+      "native_link": [
+        "src/backends/fuchsia.rs",
+        "src/backends/wasi_p1.rs",
+        "src/backends/windows_legacy.rs"
+      ],
+      "native_source": [],
+      "unsafe": [
+        "benches/buffer.rs",
+        "src/backends/apple.rs",
+        "src/backends/custom.rs",
+        "src/backends/efi_rng.rs",
+        "src/backends/esp_idf.rs",
+        "src/backends/fuchsia.rs",
+        "src/backends/getentropy.rs",
+        "src/backends/getrandom.rs",
+        "src/backends/hermit.rs",
+        "src/backends/linux_android_with_fallback.rs",
+        "src/backends/linux_raw.rs",
+        "src/backends/netbsd.rs",
+        "src/backends/rdrand.rs",
+        "src/backends/rndr.rs",
+        "src/backends/solaris.rs",
+        "src/backends/solid.rs",
+        "src/backends/use_file.rs",
+        "src/backends/vxworks.rs",
+        "src/backends/wasi_p1.rs",
+        "src/backends/wasi_p2_3.rs",
+        "src/backends/wasm_js.rs",
+        "src/backends/windows.rs",
+        "src/backends/windows_legacy.rs",
+        "src/error.rs",
+        "src/lib.rs",
+        "src/util.rs",
+        "src/utils/get_errno.rs",
+        "src/utils/sanitizer.rs",
+        "src/utils/sys_fill_exact.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "bc1bf089e60615e9b5d12d6e4758b51caf67bedcd28ff7122d8e5fb3187c4f66",
+    "verified_vendor_files": 46,
+    "version": "0.4.4"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT",
+    "license_files": [
+      "LICENSE"
+    ],
+    "locked_registry": true,
+    "name": "interpolate_name",
+    "proc_macro": true,
+    "registry_archive_sha256": "c34819042dc3d3971c46c2190835914dfbe0c3c13f61449b2997f4e9722dfa60",
+    "registry_url": "https://crates.io/crates/interpolate_name/0.2.4",
+    "repository": "https://github.com/lu-zero/interpolate_name",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "9ed2ffccbf0e175a330394984525a9c27611d23c56a9340d28ef4770ee9c408a",
+    "verified_vendor_files": 8,
+    "version": "0.2.4"
+  },
+  {
+    "build_scripts": [],
+    "features": [
+      "default",
+      "use_alloc",
+      "use_std"
+    ],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "itertools",
+    "proc_macro": false,
+    "registry_archive_sha256": "2b192c782037fadd9cfa75548310488aabdbf3d2da73885b31bd0abd03351285",
+    "registry_url": "https://crates.io/crates/itertools/0.14.0",
+    "repository": "https://github.com/rust-itertools/itertools",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "benches/bench1.rs",
+        "src/either_or_both.rs",
+        "src/next_array.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "11327c7e523375cbbad65b7b3fec7587023a78c00ed680271946b72d80a378d8",
+    "verified_vendor_files": 81,
+    "version": "0.14.0"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "jobserver",
+    "proc_macro": false,
+    "registry_archive_sha256": "a1cd2b3c7d559deea925c21c9ec750b70fccb124d77d9d66bdaad54796a61be2",
+    "registry_url": "https://crates.io/crates/jobserver/0.1.36",
+    "repository": "https://github.com/rust-lang/jobserver-rs",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [
+        "src/unix.rs",
+        "src/windows.rs"
+      ],
+      "native_link": [
+        "src/windows.rs"
+      ],
+      "native_source": [],
+      "unsafe": [
+        "src/lib.rs",
+        "src/unix.rs",
+        "src/wasm.rs",
+        "src/windows.rs",
+        "tests/client-of-myself.rs",
+        "tests/client.rs",
+        "tests/configure-lifetime.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "cea74e30ea4688f6b421681c33e26f81b06582c707dce167746de1bd6eb187ba",
+    "verified_vendor_files": 17,
+    "version": "0.1.36"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
     "license": "MIT OR Apache-2.0",
     "license_files": [
       "LICENSE-APACHE",
@@ -202,6 +1137,349 @@
     "vendor_manifest_sha256": "6bcaa8ac524a401bcb415f6f8418c3529f6641cb74a1e5adf82e3f296a49445d",
     "verified_vendor_files": 18,
     "version": "1.5.1"
+  },
+  {
+    "build_scripts": [
+      "build.rs"
+    ],
+    "features": [
+      "default",
+      "std"
+    ],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "libc",
+    "proc_macro": false,
+    "registry_archive_sha256": "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308",
+    "registry_url": "https://crates.io/crates/libc/0.2.192",
+    "repository": "https://github.com/rust-lang/libc",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [
+        "src/fuchsia/mod.rs",
+        "src/helenos.rs",
+        "src/hermit.rs",
+        "src/lib.rs",
+        "src/macros.rs",
+        "src/new/apple/libpthread/pthread_/introspection.rs",
+        "src/new/apple/libpthread/pthread_/pthread_spis.rs",
+        "src/new/apple/libpthread/pthread_/qos.rs",
+        "src/new/apple/libpthread/pthread_/spawn.rs",
+        "src/new/apple/libpthread/pthread_/stack_np.rs",
+        "src/new/bionic_libc/sys/socket.rs",
+        "src/new/common/linux_like/pthread.rs",
+        "src/new/common/posix/pthread.rs",
+        "src/new/glibc/io/sys/statvfs.rs",
+        "src/new/glibc/signal.rs",
+        "src/new/glibc/sysdeps/unix/linux/bits/sigaction.rs",
+        "src/new/glibc/sysdeps/unix/linux/mips/bits/sigaction.rs",
+        "src/new/glibc/sysdeps/unix/linux/s390/bits/sigaction.rs",
+        "src/new/glibc/sysdeps/unix/linux/sparc/bits/sigaction.rs",
+        "src/new/glibc/sysdeps/unix/linux/sys/mount.rs",
+        "src/new/helenos/dirent_mod.rs",
+        "src/new/helenos/errno.rs",
+        "src/new/helenos/fibril.rs",
+        "src/new/helenos/fibril_synch.rs",
+        "src/new/helenos/inet/dnsr.rs",
+        "src/new/helenos/inet/endpoint.rs",
+        "src/new/helenos/inet/tcp.rs",
+        "src/new/helenos/stdio.rs",
+        "src/new/helenos/stdlib.rs",
+        "src/new/helenos/time.rs",
+        "src/new/helenos/vfs/vfs.rs",
+        "src/new/musl/sys/socket.rs",
+        "src/new/netbsd/sys/mman.rs",
+        "src/new/netbsd/sys/timex.rs",
+        "src/new/netbsd/utmp_.rs",
+        "src/new/netbsd/utmpx_.rs",
+        "src/new/qtee/qsee_error.rs",
+        "src/new/qtee/qsee_heap.rs",
+        "src/new/qtee/qsee_log.rs",
+        "src/new/qtee/qsee_prng.rs",
+        "src/new/qtee/qsee_sfs.rs",
+        "src/new/qtee/qsee_time.rs",
+        "src/new/qtee/qsee_timer.rs",
+        "src/new/qurt/dlfcn.rs",
+        "src/new/qurt/errno.rs",
+        "src/new/qurt/fcntl.rs",
+        "src/new/qurt/mod.rs",
+        "src/new/qurt/mqueue.rs",
+        "src/new/qurt/pthread.rs",
+        "src/new/qurt/semaphore.rs",
+        "src/new/qurt/signal.rs",
+        "src/new/qurt/stdio.rs",
+        "src/new/qurt/stdlib.rs",
+        "src/new/qurt/sys/mman.rs",
+        "src/new/qurt/sys/sched.rs",
+        "src/new/qurt/sys/stat.rs",
+        "src/new/qurt/time.rs",
+        "src/new/qurt/unistd.rs",
+        "src/psp.rs",
+        "src/solid/mod.rs",
+        "src/teeos/mod.rs",
+        "src/trusty.rs",
+        "src/unix/aix/mod.rs",
+        "src/unix/aix/powerpc64.rs",
+        "src/unix/bsd/apple/b32/mod.rs",
+        "src/unix/bsd/apple/b64/mod.rs",
+        "src/unix/bsd/apple/b64/x86_64/mod.rs",
+        "src/unix/bsd/apple/mod.rs",
+        "src/unix/bsd/freebsdlike/dragonfly/mod.rs",
+        "src/unix/bsd/freebsdlike/freebsd/freebsd11/mod.rs",
+        "src/unix/bsd/freebsdlike/freebsd/freebsd12/mod.rs",
+        "src/unix/bsd/freebsdlike/freebsd/freebsd13/mod.rs",
+        "src/unix/bsd/freebsdlike/freebsd/freebsd14/mod.rs",
+        "src/unix/bsd/freebsdlike/freebsd/freebsd15/mod.rs",
+        "src/unix/bsd/freebsdlike/freebsd/mod.rs",
+        "src/unix/bsd/freebsdlike/freebsd/x86_64/mod.rs",
+        "src/unix/bsd/freebsdlike/mod.rs",
+        "src/unix/bsd/mod.rs",
+        "src/unix/bsd/netbsdlike/mod.rs",
+        "src/unix/bsd/netbsdlike/netbsd/mod.rs",
+        "src/unix/bsd/netbsdlike/openbsd/mod.rs",
+        "src/unix/cygwin/mod.rs",
+        "src/unix/haiku/bsd.rs",
+        "src/unix/haiku/mod.rs",
+        "src/unix/haiku/native.rs",
+        "src/unix/hurd/mod.rs",
+        "src/unix/linux_like/android/b32/mod.rs",
+        "src/unix/linux_like/android/b64/mod.rs",
+        "src/unix/linux_like/android/mod.rs",
+        "src/unix/linux_like/emscripten/lfs64.rs",
+        "src/unix/linux_like/emscripten/mod.rs",
+        "src/unix/linux_like/l4re/uclibc/aarch64/mod.rs",
+        "src/unix/linux_like/l4re/uclibc/mod.rs",
+        "src/unix/linux_like/l4re/uclibc/x86_64/mod.rs",
+        "src/unix/linux_like/linux/gnu/b32/mod.rs",
+        "src/unix/linux_like/linux/gnu/b32/x86/mod.rs",
+        "src/unix/linux_like/linux/gnu/b64/aarch64/mod.rs",
+        "src/unix/linux_like/linux/gnu/b64/mips64/mod.rs",
+        "src/unix/linux_like/linux/gnu/b64/powerpc64/mod.rs",
+        "src/unix/linux_like/linux/gnu/b64/s390x.rs",
+        "src/unix/linux_like/linux/gnu/b64/sparc64/mod.rs",
+        "src/unix/linux_like/linux/gnu/b64/x86_64/mod.rs",
+        "src/unix/linux_like/linux/gnu/b64/x86_64/not_x32.rs",
+        "src/unix/linux_like/linux/gnu/mod.rs",
+        "src/unix/linux_like/linux/mod.rs",
+        "src/unix/linux_like/linux/musl/b64/wasm32/wali.rs",
+        "src/unix/linux_like/linux/musl/lfs64.rs",
+        "src/unix/linux_like/linux/musl/mod.rs",
+        "src/unix/linux_like/linux/uclibc/arm/mod.rs",
+        "src/unix/linux_like/linux/uclibc/mips/mips32/mod.rs",
+        "src/unix/linux_like/linux/uclibc/mod.rs",
+        "src/unix/linux_like/linux/uclibc/x86_64/mod.rs",
+        "src/unix/linux_like/linux_l4re_shared.rs",
+        "src/unix/linux_like/mod.rs",
+        "src/unix/mod.rs",
+        "src/unix/newlib/espidf/mod.rs",
+        "src/unix/newlib/horizon/mod.rs",
+        "src/unix/newlib/mod.rs",
+        "src/unix/newlib/rtems/mod.rs",
+        "src/unix/newlib/vita/mod.rs",
+        "src/unix/nto/io_pkt/mod.rs",
+        "src/unix/nto/io_sock/mod.rs",
+        "src/unix/nto/mod.rs",
+        "src/unix/nto/neutrino.rs",
+        "src/unix/nuttx/mod.rs",
+        "src/unix/redox/mod.rs",
+        "src/unix/solarish/illumos.rs",
+        "src/unix/solarish/mod.rs",
+        "src/unix/solarish/solaris.rs",
+        "src/vxworks/mod.rs",
+        "src/wasi/mod.rs",
+        "src/wasi/p2.rs",
+        "src/windows/gnu/mod.rs",
+        "src/windows/mod.rs",
+        "src/windows/msvc/mod.rs"
+      ],
+      "native_link": [
+        "src/fuchsia/mod.rs",
+        "src/new/netbsd/utmp_.rs",
+        "src/new/netbsd/utmpx_.rs",
+        "src/unix/aix/mod.rs",
+        "src/unix/bsd/freebsdlike/dragonfly/mod.rs",
+        "src/unix/bsd/freebsdlike/freebsd/freebsd13/mod.rs",
+        "src/unix/bsd/freebsdlike/freebsd/freebsd14/mod.rs",
+        "src/unix/bsd/freebsdlike/freebsd/freebsd15/mod.rs",
+        "src/unix/bsd/freebsdlike/freebsd/mod.rs",
+        "src/unix/bsd/freebsdlike/mod.rs",
+        "src/unix/bsd/netbsdlike/mod.rs",
+        "src/unix/bsd/netbsdlike/netbsd/mod.rs",
+        "src/unix/bsd/netbsdlike/openbsd/mod.rs",
+        "src/unix/haiku/bsd.rs",
+        "src/unix/haiku/mod.rs",
+        "src/unix/linux_like/linux/musl/b64/wasm32/wali.rs",
+        "src/unix/mod.rs",
+        "src/unix/nto/mod.rs",
+        "src/unix/solarish/mod.rs",
+        "src/windows/mod.rs"
+      ],
+      "native_source": [],
+      "unsafe": [
+        "src/fuchsia/mod.rs",
+        "src/helenos.rs",
+        "src/lib.rs",
+        "src/macros.rs",
+        "src/new/common/posix/pthread.rs",
+        "src/new/glibc/sysdeps/unix/linux/bits/sigaction.rs",
+        "src/new/glibc/sysdeps/unix/linux/bits/types/siginfo_t.rs",
+        "src/new/helenos/fibril.rs",
+        "src/new/helenos/inet/tcp.rs",
+        "src/new/linux_uapi/linux/can.rs",
+        "src/new/linux_uapi/linux/if_packet.rs",
+        "src/new/linux_uapi/linux/netlink.rs",
+        "src/new/linux_uapi/linux/sctp.rs",
+        "src/new/musl/signal.rs",
+        "src/new/nto/net/bpf.rs",
+        "src/new/qurt/errno.rs",
+        "src/new/uclibc/sysdeps/linux/common/bits/siginfo.rs",
+        "src/psp.rs",
+        "src/solid/mod.rs",
+        "src/teeos/mod.rs",
+        "src/types.rs",
+        "src/unix/aix/mod.rs",
+        "src/unix/aix/powerpc64.rs",
+        "src/unix/bsd/apple/b64/x86_64/mod.rs",
+        "src/unix/bsd/apple/mod.rs",
+        "src/unix/bsd/freebsdlike/dragonfly/mod.rs",
+        "src/unix/bsd/freebsdlike/freebsd/freebsd11/mod.rs",
+        "src/unix/bsd/freebsdlike/freebsd/freebsd12/mod.rs",
+        "src/unix/bsd/freebsdlike/freebsd/freebsd13/mod.rs",
+        "src/unix/bsd/freebsdlike/freebsd/freebsd14/mod.rs",
+        "src/unix/bsd/freebsdlike/freebsd/freebsd15/mod.rs",
+        "src/unix/bsd/freebsdlike/freebsd/mod.rs",
+        "src/unix/bsd/freebsdlike/freebsd/x86_64/mod.rs",
+        "src/unix/bsd/freebsdlike/mod.rs",
+        "src/unix/bsd/mod.rs",
+        "src/unix/bsd/netbsdlike/netbsd/aarch64.rs",
+        "src/unix/bsd/netbsdlike/netbsd/mod.rs",
+        "src/unix/bsd/netbsdlike/netbsd/riscv64.rs",
+        "src/unix/bsd/netbsdlike/openbsd/mod.rs",
+        "src/unix/cygwin/mod.rs",
+        "src/unix/haiku/bsd.rs",
+        "src/unix/haiku/mod.rs",
+        "src/unix/haiku/native.rs",
+        "src/unix/hurd/mod.rs",
+        "src/unix/linux_like/android/b32/arm.rs",
+        "src/unix/linux_like/android/b32/x86/mod.rs",
+        "src/unix/linux_like/android/b64/mod.rs",
+        "src/unix/linux_like/android/b64/x86_64/mod.rs",
+        "src/unix/linux_like/android/mod.rs",
+        "src/unix/linux_like/emscripten/lfs64.rs",
+        "src/unix/linux_like/emscripten/mod.rs",
+        "src/unix/linux_like/l4re/uclibc/mod.rs",
+        "src/unix/linux_like/linux/gnu/mod.rs",
+        "src/unix/linux_like/linux/mod.rs",
+        "src/unix/linux_like/linux/musl/lfs64.rs",
+        "src/unix/linux_like/linux_l4re_shared.rs",
+        "src/unix/linux_like/mod.rs",
+        "src/unix/mod.rs",
+        "src/unix/newlib/mod.rs",
+        "src/unix/nto/arch/x86_64.rs",
+        "src/unix/nto/mod.rs",
+        "src/unix/nto/neutrino.rs",
+        "src/unix/redox/mod.rs",
+        "src/unix/solarish/compat.rs",
+        "src/unix/solarish/mod.rs",
+        "src/unix/solarish/x86_64.rs",
+        "src/vxworks/mod.rs",
+        "src/wasi/mod.rs",
+        "src/windows/mod.rs",
+        "tests/const_fn.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "ae1760edec993af8aa1bd66d7e36f44dfb95723c1f1683b842a4d06f01e9e4f8",
+    "verified_vendor_files": 475,
+    "version": "0.2.192"
+  },
+  {
+    "build_scripts": [
+      "build.rs"
+    ],
+    "features": [],
+    "license": "(MIT OR Apache-2.0) AND NCSA",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "libfuzzer-sys",
+    "proc_macro": false,
+    "registry_archive_sha256": "a9fd2f41a1cba099f79a0b6b6c35656cf7c03351a7bae8ff0f28f25270f929d2",
+    "registry_url": "https://crates.io/crates/libfuzzer-sys/0.4.13",
+    "repository": "https://github.com/rust-fuzz/libfuzzer",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [
+        "src/lib.rs"
+      ],
+      "native_link": [],
+      "native_source": [
+        "libfuzzer/FuzzerBuiltins.h",
+        "libfuzzer/FuzzerBuiltinsMsvc.h",
+        "libfuzzer/FuzzerCommand.h",
+        "libfuzzer/FuzzerCorpus.h",
+        "libfuzzer/FuzzerCrossOver.cpp",
+        "libfuzzer/FuzzerDataFlowTrace.cpp",
+        "libfuzzer/FuzzerDataFlowTrace.h",
+        "libfuzzer/FuzzerDefs.h",
+        "libfuzzer/FuzzerDictionary.h",
+        "libfuzzer/FuzzerDriver.cpp",
+        "libfuzzer/FuzzerExtFunctions.h",
+        "libfuzzer/FuzzerExtFunctionsDlsym.cpp",
+        "libfuzzer/FuzzerExtFunctionsWeak.cpp",
+        "libfuzzer/FuzzerExtFunctionsWindows.cpp",
+        "libfuzzer/FuzzerExtraCounters.cpp",
+        "libfuzzer/FuzzerExtraCountersDarwin.cpp",
+        "libfuzzer/FuzzerExtraCountersWindows.cpp",
+        "libfuzzer/FuzzerFork.cpp",
+        "libfuzzer/FuzzerFork.h",
+        "libfuzzer/FuzzerIO.cpp",
+        "libfuzzer/FuzzerIO.h",
+        "libfuzzer/FuzzerIOPosix.cpp",
+        "libfuzzer/FuzzerIOWindows.cpp",
+        "libfuzzer/FuzzerInterceptors.cpp",
+        "libfuzzer/FuzzerInterface.h",
+        "libfuzzer/FuzzerInternal.h",
+        "libfuzzer/FuzzerLoop.cpp",
+        "libfuzzer/FuzzerMain.cpp",
+        "libfuzzer/FuzzerMerge.cpp",
+        "libfuzzer/FuzzerMerge.h",
+        "libfuzzer/FuzzerMutate.cpp",
+        "libfuzzer/FuzzerMutate.h",
+        "libfuzzer/FuzzerOptions.h",
+        "libfuzzer/FuzzerPlatform.h",
+        "libfuzzer/FuzzerRandom.h",
+        "libfuzzer/FuzzerSHA1.cpp",
+        "libfuzzer/FuzzerSHA1.h",
+        "libfuzzer/FuzzerTracePC.cpp",
+        "libfuzzer/FuzzerTracePC.h",
+        "libfuzzer/FuzzerUtil.cpp",
+        "libfuzzer/FuzzerUtil.h",
+        "libfuzzer/FuzzerUtilDarwin.cpp",
+        "libfuzzer/FuzzerUtilFuchsia.cpp",
+        "libfuzzer/FuzzerUtilLinux.cpp",
+        "libfuzzer/FuzzerUtilPosix.cpp",
+        "libfuzzer/FuzzerUtilWindows.cpp",
+        "libfuzzer/FuzzerValueBitMap.h",
+        "libfuzzer/afl/afl_driver.cpp",
+        "libfuzzer/dataflow/DataFlow.cpp",
+        "libfuzzer/dataflow/DataFlow.h",
+        "libfuzzer/dataflow/DataFlowCallbacks.cpp",
+        "libfuzzer/tests/FuzzedDataProviderUnittest.cpp",
+        "libfuzzer/tests/FuzzerUnittest.cpp"
+      ],
+      "unsafe": [
+        "src/lib.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "f6871fde51167dafedab42374da45a1e61e7c05eb7dc8e4ab81cf211b7bc59ff",
+    "verified_vendor_files": 64,
+    "version": "0.4.13"
   },
   {
     "build_scripts": [],
@@ -229,6 +1507,1093 @@
     "vendor_manifest_sha256": "b4548895317493de484bb4cf1ba3ec1b943b48329a101065339dd09252846b2c",
     "verified_vendor_files": 20,
     "version": "0.4.35"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT",
+    "license_files": [
+      "LICENSE"
+    ],
+    "locked_registry": true,
+    "name": "maybe-rayon",
+    "proc_macro": false,
+    "registry_archive_sha256": "8ea1f30cedd69f0a2954655f7188c6a834246d2bcf1e315e2ac40c4b24dc9519",
+    "registry_url": "https://crates.io/crates/maybe-rayon/0.1.1",
+    "repository": "https://github.com/shssoichiro/maybe-rayon",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "17bd8046bcca364e1a539a923b66ba645ee993d30ca0f9f92cd9dc8e7309c9b6",
+    "verified_vendor_files": 5,
+    "version": "0.1.1"
+  },
+  {
+    "build_scripts": [],
+    "features": [
+      "alloc",
+      "std"
+    ],
+    "license": "Unlicense OR MIT",
+    "license_files": [
+      "COPYING",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "memchr",
+    "proc_macro": false,
+    "registry_archive_sha256": "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36",
+    "registry_url": "https://crates.io/crates/memchr/2.8.4",
+    "repository": "https://github.com/BurntSushi/memchr",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/arch/aarch64/memchr.rs",
+        "src/arch/aarch64/neon/memchr.rs",
+        "src/arch/aarch64/neon/packedpair.rs",
+        "src/arch/all/memchr.rs",
+        "src/arch/all/mod.rs",
+        "src/arch/all/rabinkarp.rs",
+        "src/arch/generic/memchr.rs",
+        "src/arch/generic/packedpair.rs",
+        "src/arch/wasm32/memchr.rs",
+        "src/arch/wasm32/simd128/memchr.rs",
+        "src/arch/wasm32/simd128/packedpair.rs",
+        "src/arch/x86_64/avx2/memchr.rs",
+        "src/arch/x86_64/avx2/packedpair.rs",
+        "src/arch/x86_64/memchr.rs",
+        "src/arch/x86_64/sse2/memchr.rs",
+        "src/arch/x86_64/sse2/packedpair.rs",
+        "src/ext.rs",
+        "src/memchr.rs",
+        "src/memmem/searcher.rs",
+        "src/vector.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "0c72f9e1040c61e0e16e4628a92beed2401f2edfea3185e421b5ab0c334a4314",
+    "verified_vendor_files": 54,
+    "version": "2.8.4"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT",
+    "license_files": [
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "new_debug_unreachable",
+    "proc_macro": false,
+    "registry_archive_sha256": "650eef8c711430f1a879fdd01d4745a7deea475becfb90269c06775983bbf086",
+    "registry_url": "https://crates.io/crates/new_debug_unreachable/1.0.6",
+    "repository": "https://github.com/mbrubeck/rust-debug-unreachable",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "examples/simple.rs",
+        "src/lib.rs",
+        "tests/check.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "bf329f67aaad862d8ba71683ef7b29b346e6220cb5b2abb49f268371ac17ef79",
+    "verified_vendor_files": 7,
+    "version": "1.0.6"
+  },
+  {
+    "build_scripts": [],
+    "features": [
+      "alloc",
+      "default",
+      "std"
+    ],
+    "license": "Apache-2.0 OR MIT",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "no_std_io2",
+    "proc_macro": false,
+    "registry_archive_sha256": "418abd1b6d34fbf6cae440dc874771b0525a604428704c76e48b29a5e67b8003",
+    "registry_url": "https://crates.io/crates/no_std_io2/0.9.4",
+    "repository": "https://github.com/wcampbell0x2a/no-std-io2",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/io/cursor.rs",
+        "src/io/traits.rs",
+        "src/io/util.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "418de8a3f5b8f7e5f333395e3020ee628ee584ae12f2991f0546fa227185d851",
+    "verified_vendor_files": 15,
+    "version": "0.9.4"
+  },
+  {
+    "build_scripts": [],
+    "features": [
+      "alloc",
+      "default",
+      "std"
+    ],
+    "license": "MIT",
+    "license_files": [
+      "LICENSE"
+    ],
+    "locked_registry": true,
+    "name": "nom",
+    "proc_macro": false,
+    "registry_archive_sha256": "df9761775871bdef83bee530e60050f7e54b1105350d6884eb0fb4f46c2f9405",
+    "registry_url": "https://crates.io/crates/nom/8.0.0",
+    "repository": "https://github.com/rust-bakery/nom",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/traits.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "9bb9a4ab2e509b07e151377fe8d86e13e385f0ceca45c816b303994821062086",
+    "verified_vendor_files": 50,
+    "version": "8.0.0"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT",
+    "license_files": [
+      "LICENSE"
+    ],
+    "locked_registry": true,
+    "name": "noop_proc_macro",
+    "proc_macro": true,
+    "registry_archive_sha256": "0676bb32a98c1a483ce53e500a81ad9c3d5b3f7c920c28c24e9cb0980d0b5bc8",
+    "registry_url": "https://crates.io/crates/noop_proc_macro/0.3.0",
+    "repository": "https://github.com/lu-zero/noop_proc_macro",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "3024d4ec46e06d2471a1c2447a71053bb0d9bd300d9d7fea86b2d0bdfda7c03c",
+    "verified_vendor_files": 6,
+    "version": "0.3.0"
+  },
+  {
+    "build_scripts": [],
+    "features": [
+      "std"
+    ],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "num-bigint",
+    "proc_macro": false,
+    "registry_archive_sha256": "c89e69e7e0f03bea5ef08013795c25018e101932225a656383bd384495ecc367",
+    "registry_url": "https://crates.io/crates/num-bigint/0.4.8",
+    "repository": "https://github.com/rust-num/num-bigint",
+    "source_markers": {
+      "asm": [
+        "src/biguint/division.rs"
+      ],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/bigint.rs",
+        "src/bigrand.rs",
+        "src/biguint.rs",
+        "src/biguint/addition.rs",
+        "src/biguint/division.rs",
+        "src/biguint/subtraction.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "06a698f9f16b7e43c1713c0e137922a81c520b2f1f2a98ffa9aaf9103ee8062b",
+    "verified_vendor_files": 50,
+    "version": "0.4.8"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "num-derive",
+    "proc_macro": true,
+    "registry_archive_sha256": "ed3955f1a9c7c0c15e092f9c887db08b1fc683305fdf6eb6684f22555355e202",
+    "registry_url": "https://crates.io/crates/num-derive/0.4.2",
+    "repository": "https://github.com/rust-num/num-derive",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "9ad37c0f41494e9f0c0fa8e9980ebb2ed5e4b07580f3dc5f2dd98498e109537f",
+    "verified_vendor_files": 19,
+    "version": "0.4.2"
+  },
+  {
+    "build_scripts": [],
+    "features": [
+      "i128",
+      "std"
+    ],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "num-integer",
+    "proc_macro": false,
+    "registry_archive_sha256": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+    "registry_url": "https://crates.io/crates/num-integer/0.1.47",
+    "repository": "https://github.com/rust-num/num-integer",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "7121b14b45d395f5803bdfcb82044f314f67dda7dd0747ceebd3a814c6e5774e",
+    "verified_vendor_files": 14,
+    "version": "0.1.47"
+  },
+  {
+    "build_scripts": [],
+    "features": [
+      "default",
+      "num-bigint",
+      "std"
+    ],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "num-rational",
+    "proc_macro": false,
+    "registry_archive_sha256": "f83d14da390562dca69fc84082e73e548e1ad308d24accdedd2720017cb37824",
+    "registry_url": "https://crates.io/crates/num-rational/0.4.2",
+    "repository": "https://github.com/rust-num/num-rational",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "34ff0f4d8ac8bb756506386b98e639fe020b4a834ab253a0ba717331709defc1",
+    "verified_vendor_files": 7,
+    "version": "0.4.2"
+  },
+  {
+    "build_scripts": [
+      "build.rs"
+    ],
+    "features": [
+      "default",
+      "i128",
+      "std"
+    ],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "num-traits",
+    "proc_macro": false,
+    "registry_archive_sha256": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+    "registry_url": "https://crates.io/crates/num-traits/0.2.19",
+    "repository": "https://github.com/rust-num/num-traits",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/cast.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "3971cd307038568ad2ee41ad7116497f41d24932e084cc6ccf8f101d1180bc57",
+    "verified_vendor_files": 26,
+    "version": "0.2.19"
+  },
+  {
+    "build_scripts": [
+      "build.rs"
+    ],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "paste",
+    "proc_macro": true,
+    "registry_archive_sha256": "57c0d7b74b563b49d38dae00a0c37d4d6de9b432382b2892f0574ddcae73fd0a",
+    "registry_url": "https://crates.io/crates/paste/1.0.15",
+    "repository": "https://github.com/dtolnay/paste",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "766d7c66ad4b7c4f99d184ca306fc1ec0970e8cf2dda7563aae84d69b2ad4294",
+    "verified_vendor_files": 42,
+    "version": "1.0.15"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "pastey",
+    "proc_macro": true,
+    "registry_archive_sha256": "35fb2e5f958ec131621fdd531e9fc186ed768cbe395337403ae56c17a74c68ec",
+    "registry_url": "https://crates.io/crates/pastey/0.1.1",
+    "repository": "https://github.com/as1100k/pastey",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "cb38ee620fab3dfc9b17633fdc899e86124001ba5e6e2b4c3f472118306d74a9",
+    "verified_vendor_files": 12,
+    "version": "0.1.1"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "ppv-lite86",
+    "proc_macro": false,
+    "registry_archive_sha256": "85eae3c4ed2f50dcfe72643da4befc30deadb458a9b590d720cde2f2b1e97da9",
+    "registry_url": "https://crates.io/crates/ppv-lite86/0.2.21",
+    "repository": "https://github.com/cryptocorrosion/cryptocorrosion",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/generic.rs",
+        "src/soft.rs",
+        "src/types.rs",
+        "src/x86_64/mod.rs",
+        "src/x86_64/sse2.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "47cf566384b7c2ceeb5a53c44ffda060b6555413fae9aaea4bb953e34faa1cba",
+    "verified_vendor_files": 10,
+    "version": "0.2.21"
+  },
+  {
+    "build_scripts": [
+      "build.rs"
+    ],
+    "features": [
+      "default",
+      "proc-macro"
+    ],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "proc-macro2",
+    "proc_macro": false,
+    "registry_archive_sha256": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+    "registry_url": "https://crates.io/crates/proc-macro2/1.0.107",
+    "repository": "https://github.com/dtolnay/proc-macro2",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/fallback.rs",
+        "src/lib.rs",
+        "src/wrapper.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "68cbe555b730d587a5ccb055951ef8585906633ce4743540f7d3949c37fd838e",
+    "verified_vendor_files": 28,
+    "version": "1.0.107"
+  },
+  {
+    "build_scripts": [],
+    "features": [
+      "default",
+      "procmacros",
+      "profiling-procmacros"
+    ],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [],
+    "locked_registry": true,
+    "name": "profiling",
+    "proc_macro": false,
+    "registry_archive_sha256": "3d595e54a326bc53c1c197b32d295e14b169e3cfeaa8dc82b529f947fba6bcf5",
+    "registry_url": "https://crates.io/crates/profiling/1.0.18",
+    "repository": "https://github.com/aclysma/profiling",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "fdf9760373b4193a1494dddc770bb894f229093d174a55d5c7b1f6b7edfda66c",
+    "verified_vendor_files": 11,
+    "version": "1.0.18"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [],
+    "locked_registry": true,
+    "name": "profiling-procmacros",
+    "proc_macro": true,
+    "registry_archive_sha256": "4488a4a36b9a4ba6b9334a32a39971f77c1436ec82c38707bce707699cc3bbcb",
+    "registry_url": "https://crates.io/crates/profiling-procmacros/1.0.18",
+    "repository": "https://github.com/aclysma/profiling",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "d38daf71e1a874505167a58fca95accd11f554fe4cf2162b1163e938dfe6801a",
+    "verified_vendor_files": 4,
+    "version": "1.0.18"
+  },
+  {
+    "build_scripts": [
+      "build.rs"
+    ],
+    "features": [
+      "default",
+      "proc-macro"
+    ],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "quote",
+    "proc_macro": false,
+    "registry_archive_sha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001",
+    "registry_url": "https://crates.io/crates/quote/1.0.47",
+    "repository": "https://github.com/dtolnay/quote",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "ae5655722f4dfc7cf7bf0244963e912c4a29a2daf50214ca58baec9b241de27b",
+    "verified_vendor_files": 30,
+    "version": "1.0.47"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT OR Apache-2.0 OR LGPL-2.1-or-later",
+    "license_files": [],
+    "locked_registry": true,
+    "name": "r-efi",
+    "proc_macro": false,
+    "registry_archive_sha256": "69cdb34c158ceb288df11e18b4bd39de994f6657d83847bdffdbd7f346754b0f",
+    "registry_url": "https://crates.io/crates/r-efi/5.3.0",
+    "repository": "https://github.com/r-efi/r-efi",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [
+        "examples/freestanding.rs",
+        "examples/gop-query.rs",
+        "examples/hello-world.rs",
+        "src/base.rs"
+      ],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "examples/gop-query.rs",
+        "examples/hello-world.rs",
+        "src/base.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "e6e7307128a5e22bf7407c1a6d778292a388d0bf572513d2f7e7eb4457999910",
+    "verified_vendor_files": 64,
+    "version": "5.3.0"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT OR Apache-2.0 OR LGPL-2.1-or-later",
+    "license_files": [],
+    "locked_registry": true,
+    "name": "r-efi",
+    "proc_macro": false,
+    "registry_archive_sha256": "985ede7b27e96936c369ba18787c9178af0ef38d130792fc88e936242a7071c4",
+    "registry_url": "https://crates.io/crates/r-efi/7.2.0",
+    "repository": "https://github.com/r-efi/r-efi",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [
+        "examples/freestanding.rs",
+        "examples/gop-query.rs",
+        "examples/hello-world.rs",
+        "src/base.rs"
+      ],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "examples/gop-query.rs",
+        "examples/hello-world.rs",
+        "src/base.rs",
+        "src/lib.rs",
+        "src/protocols/absolute_pointer.rs",
+        "src/protocols/block_io.rs",
+        "src/protocols/bus_specific_driver_override.rs",
+        "src/protocols/component_name.rs",
+        "src/protocols/component_name2.rs",
+        "src/protocols/debug_support.rs",
+        "src/protocols/debugport.rs",
+        "src/protocols/decompress.rs",
+        "src/protocols/device_path_from_text.rs",
+        "src/protocols/device_path_to_text.rs",
+        "src/protocols/device_path_utilities.rs",
+        "src/protocols/disk_io.rs",
+        "src/protocols/disk_io2.rs",
+        "src/protocols/driver_binding.rs",
+        "src/protocols/driver_diagnostics2.rs",
+        "src/protocols/driver_family_override.rs",
+        "src/protocols/file.rs",
+        "src/protocols/graphics_output.rs",
+        "src/protocols/hii_database.rs",
+        "src/protocols/hii_font.rs",
+        "src/protocols/hii_font_ex.rs",
+        "src/protocols/hii_string.rs",
+        "src/protocols/ip4.rs",
+        "src/protocols/ip6.rs",
+        "src/protocols/load_file.rs",
+        "src/protocols/loaded_image.rs",
+        "src/protocols/managed_network.rs",
+        "src/protocols/memory_attribute.rs",
+        "src/protocols/mp_services.rs",
+        "src/protocols/pci_io.rs",
+        "src/protocols/platform_driver_override.rs",
+        "src/protocols/rng.rs",
+        "src/protocols/service_binding.rs",
+        "src/protocols/shell.rs",
+        "src/protocols/shell_dynamic_command.rs",
+        "src/protocols/simple_file_system.rs",
+        "src/protocols/simple_network.rs",
+        "src/protocols/simple_text_input.rs",
+        "src/protocols/simple_text_input_ex.rs",
+        "src/protocols/simple_text_output.rs",
+        "src/protocols/tcp4.rs",
+        "src/protocols/tcp6.rs",
+        "src/protocols/timestamp.rs",
+        "src/protocols/udp4.rs",
+        "src/protocols/udp6.rs",
+        "src/protocols/usb_io.rs",
+        "src/system.rs",
+        "src/vendor/intel/console_control.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "d43c96dc59d4c46131b2a9f74d55d2b247a8347d0686aa9ef55804d9f267994e",
+    "verified_vendor_files": 74,
+    "version": "7.2.0"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "COPYRIGHT",
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "rand",
+    "proc_macro": false,
+    "registry_archive_sha256": "b9ef1d0d795eb7d84685bca4f72f3649f064e6641543d3a8c415898726a57b41",
+    "registry_url": "https://crates.io/crates/rand/0.9.5",
+    "repository": "https://github.com/rust-random/rand",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/distr/integer.rs",
+        "src/distr/other.rs",
+        "src/distr/slice.rs",
+        "src/distr/uniform_other.rs",
+        "src/distr/utils.rs",
+        "src/rng.rs",
+        "src/rngs/thread.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "36d3a43affb294258f9957d1d412ed6ca44c9c16293cb32b8976b58098be1e8e",
+    "verified_vendor_files": 38,
+    "version": "0.9.5"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "COPYRIGHT",
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "rand_chacha",
+    "proc_macro": false,
+    "registry_archive_sha256": "d3022b5f1df60f26e1ffddd6c66e8aa15de382ae63b3a0c1bfc0e4d3e3f325cb",
+    "registry_url": "https://crates.io/crates/rand_chacha/0.9.0",
+    "repository": "https://github.com/rust-random/rand",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "23e9d08be24550755b7f1069ba6f1bfac6e0eac0144826317381434b894c5531",
+    "verified_vendor_files": 10,
+    "version": "0.9.0"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "COPYRIGHT",
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "rand_core",
+    "proc_macro": false,
+    "registry_archive_sha256": "76afc826de14238e6e8c374ddcc1fa19e374fd8dd986b0d2af0d02377261d83c",
+    "registry_url": "https://crates.io/crates/rand_core/0.9.5",
+    "repository": "https://github.com/rust-random/rand",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "5f52e9702629ee10ebb556366dba5a0d96c0b7481891ed7e2859d4614906bd6f",
+    "verified_vendor_files": 12,
+    "version": "0.9.5"
+  },
+  {
+    "build_scripts": [
+      "build.rs"
+    ],
+    "features": [],
+    "license": "BSD-2-Clause",
+    "license_files": [
+      "LICENSE",
+      "PATENTS"
+    ],
+    "locked_registry": true,
+    "name": "rav1e",
+    "proc_macro": false,
+    "registry_archive_sha256": "43b6dd56e85d9483277cde964fd1bdb0428de4fec5ebba7540995639a21cb32b",
+    "registry_url": "https://crates.io/crates/rav1e/0.8.1",
+    "repository": "https://github.com/xiph/rav1e/",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [
+        "src/arm/32/cdef.S",
+        "src/arm/32/cdef16.S",
+        "src/arm/32/cdef_tmpl.S",
+        "src/arm/32/ipred.S",
+        "src/arm/32/ipred16.S",
+        "src/arm/32/itx.S",
+        "src/arm/32/itx16.S",
+        "src/arm/32/loopfilter.S",
+        "src/arm/32/loopfilter16.S",
+        "src/arm/32/looprestoration.S",
+        "src/arm/32/looprestoration16.S",
+        "src/arm/32/looprestoration_common.S",
+        "src/arm/32/looprestoration_tmpl.S",
+        "src/arm/32/mc.S",
+        "src/arm/32/mc16.S",
+        "src/arm/32/msac.S",
+        "src/arm/32/util.S",
+        "src/arm/64/cdef.S",
+        "src/arm/64/cdef16.S",
+        "src/arm/64/cdef_dist.S",
+        "src/arm/64/cdef_tmpl.S",
+        "src/arm/64/ipred.S",
+        "src/arm/64/ipred16.S",
+        "src/arm/64/itx.S",
+        "src/arm/64/itx16.S",
+        "src/arm/64/loopfilter.S",
+        "src/arm/64/loopfilter16.S",
+        "src/arm/64/looprestoration.S",
+        "src/arm/64/looprestoration16.S",
+        "src/arm/64/looprestoration_common.S",
+        "src/arm/64/looprestoration_tmpl.S",
+        "src/arm/64/mc.S",
+        "src/arm/64/mc16.S",
+        "src/arm/64/msac.S",
+        "src/arm/64/sad.S",
+        "src/arm/64/satd.S",
+        "src/arm/64/sse.S",
+        "src/arm/64/util.S",
+        "src/arm/asm.S",
+        "src/arm/tables.S",
+        "src/ext/x86/x86inc.asm",
+        "src/x86/cdef16_avx2.asm",
+        "src/x86/cdef16_avx512.asm",
+        "src/x86/cdef16_sse.asm",
+        "src/x86/cdef_avx2.asm",
+        "src/x86/cdef_avx512.asm",
+        "src/x86/cdef_dist.asm",
+        "src/x86/cdef_rav1e.asm",
+        "src/x86/cdef_sse.asm",
+        "src/x86/filmgrain16_avx2.asm",
+        "src/x86/filmgrain16_avx512.asm",
+        "src/x86/filmgrain16_sse.asm",
+        "src/x86/filmgrain_avx2.asm",
+        "src/x86/filmgrain_avx512.asm",
+        "src/x86/filmgrain_common.asm",
+        "src/x86/filmgrain_sse.asm",
+        "src/x86/ipred16_avx2.asm",
+        "src/x86/ipred16_avx512.asm",
+        "src/x86/ipred16_sse.asm",
+        "src/x86/ipred_avx2.asm",
+        "src/x86/ipred_avx512.asm",
+        "src/x86/ipred_sse.asm",
+        "src/x86/itx16_avx2.asm",
+        "src/x86/itx16_avx512.asm",
+        "src/x86/itx16_sse.asm",
+        "src/x86/itx_avx2.asm",
+        "src/x86/itx_avx512.asm",
+        "src/x86/itx_sse.asm",
+        "src/x86/loopfilter16_avx2.asm",
+        "src/x86/loopfilter16_avx512.asm",
+        "src/x86/loopfilter16_sse.asm",
+        "src/x86/loopfilter_avx2.asm",
+        "src/x86/loopfilter_avx512.asm",
+        "src/x86/loopfilter_sse.asm",
+        "src/x86/looprestoration16_avx2.asm",
+        "src/x86/looprestoration16_avx512.asm",
+        "src/x86/looprestoration16_sse.asm",
+        "src/x86/looprestoration_avx2.asm",
+        "src/x86/looprestoration_avx512.asm",
+        "src/x86/looprestoration_sse.asm",
+        "src/x86/mc16_avx2.asm",
+        "src/x86/mc16_avx512.asm",
+        "src/x86/mc16_sse.asm",
+        "src/x86/mc_avx2.asm",
+        "src/x86/mc_avx512.asm",
+        "src/x86/mc_sse.asm",
+        "src/x86/me.asm",
+        "src/x86/msac.asm",
+        "src/x86/sad_avx.asm",
+        "src/x86/sad_sse2.asm",
+        "src/x86/satd.asm",
+        "src/x86/satd16_avx2.asm",
+        "src/x86/sse.asm",
+        "src/x86/tables.asm"
+      ],
+      "unsafe": [
+        "src/api/util.rs",
+        "src/asm/aarch64/cdef.rs",
+        "src/asm/aarch64/dist/cdef_dist.rs",
+        "src/asm/aarch64/dist/mod.rs",
+        "src/asm/aarch64/dist/sse.rs",
+        "src/asm/aarch64/mc.rs",
+        "src/asm/aarch64/predict.rs",
+        "src/asm/aarch64/transform/forward.rs",
+        "src/asm/shared/predict.rs",
+        "src/asm/shared/transform/forward.rs",
+        "src/asm/shared/transform/inverse.rs",
+        "src/asm/shared/transform/mod.rs",
+        "src/asm/x86/cdef.rs",
+        "src/asm/x86/dist/cdef_dist.rs",
+        "src/asm/x86/dist/mod.rs",
+        "src/asm/x86/dist/sse.rs",
+        "src/asm/x86/ec.rs",
+        "src/asm/x86/lrf.rs",
+        "src/asm/x86/mc.rs",
+        "src/asm/x86/predict.rs",
+        "src/asm/x86/quantize.rs",
+        "src/asm/x86/transform/forward.rs",
+        "src/bin/muxer/y4m.rs",
+        "src/bin/rav1e-ch.rs",
+        "src/bin/rav1e.rs",
+        "src/capi.rs",
+        "src/cdef.rs",
+        "src/context/cdf_context.rs",
+        "src/context/transform_unit.rs",
+        "src/dist.rs",
+        "src/ec.rs",
+        "src/encoder.rs",
+        "src/lrf.rs",
+        "src/mc.rs",
+        "src/me.rs",
+        "src/partition.rs",
+        "src/predict.rs",
+        "src/quantize/tables.rs",
+        "src/test_encode_decode/aom.rs",
+        "src/test_encode_decode/dav1d.rs",
+        "src/tiling/plane_region.rs",
+        "src/tiling/tile_blocks.rs",
+        "src/tiling/tile_motion_stats.rs",
+        "src/tiling/tile_restoration_state.rs",
+        "src/tiling/tiler.rs",
+        "src/transform/forward.rs",
+        "src/transform/mod.rs",
+        "src/util/align.rs",
+        "src/util/kmeans.rs",
+        "src/util/uninit.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "aec5a48124eb69062657cd9ba1e2eaa8a310e3793bab58b002dca25641d80823",
+    "verified_vendor_files": 220,
+    "version": "0.8.1"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "rayon",
+    "proc_macro": false,
+    "registry_archive_sha256": "fb39b166781f92d482534ef4b4b1b2568f42613b53e5b6c160e24cfbfa30926d",
+    "registry_url": "https://crates.io/crates/rayon/1.12.0",
+    "repository": "https://github.com/rayon-rs/rayon",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/array.rs",
+        "src/compile_fail/no_send_par_iter.rs",
+        "src/iter/collect/consumer.rs",
+        "src/iter/collect/mod.rs",
+        "src/iter/product.rs",
+        "src/iter/sum.rs",
+        "src/lib.rs",
+        "src/range.rs",
+        "src/range_inclusive.rs",
+        "src/slice/sort.rs",
+        "src/vec.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "6bedb474d39b226246df17b9bd3e328ef425ecccfdda2b7a7b5ad1c99be7d161",
+    "verified_vendor_files": 124,
+    "version": "1.12.0"
+  },
+  {
+    "build_scripts": [
+      "build.rs"
+    ],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "rayon-core",
+    "proc_macro": false,
+    "registry_archive_sha256": "22e18b0f0062d30d4230b2e85ff77fdfe4326feb054b9783a3460d8435c8ab91",
+    "registry_url": "https://crates.io/crates/rayon-core/1.13.0",
+    "repository": "https://github.com/rayon-rs/rayon",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/broadcast/mod.rs",
+        "src/job.rs",
+        "src/join/mod.rs",
+        "src/latch.rs",
+        "src/registry.rs",
+        "src/scope/mod.rs",
+        "src/scope/test.rs",
+        "src/spawn/mod.rs",
+        "src/thread_pool/mod.rs",
+        "tests/stack_overflow_crash.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "f245ba098b3bea3f17d82f76dd6bd506d45e5bf7426adf4030e66b4273a82617",
+    "verified_vendor_files": 40,
+    "version": "1.13.0"
+  },
+  {
+    "build_scripts": [
+      "build/build.rs"
+    ],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "rustversion",
+    "proc_macro": true,
+    "registry_archive_sha256": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f",
+    "registry_url": "https://crates.io/crates/rustversion/1.0.23",
+    "repository": "https://github.com/dtolnay/rustversion",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/constfn.rs",
+        "tests/test_const.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "804bfc68298342933775548ad4120f6fee0468b1d0aacd8cba1724f001dd3f0c",
+    "verified_vendor_files": 34,
+    "version": "1.0.23"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "shlex",
+    "proc_macro": false,
+    "registry_archive_sha256": "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba",
+    "registry_url": "https://crates.io/crates/shlex/2.0.1",
+    "repository": "https://github.com/comex/rust-shlex",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/lib.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "c0ce6ea71587c39eea4ffdf9b62e388a95d51f5da4baac21302dd1bc0a3e7657",
+    "verified_vendor_files": 9,
+    "version": "2.0.1"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT",
+    "license_files": [
+      "LICENSE"
+    ],
+    "locked_registry": true,
+    "name": "simd_helpers",
+    "proc_macro": true,
+    "registry_archive_sha256": "f48ea32978b7ad365bd1ecce83827746d5d50dc006a8c85112b7acc3c716e3e7",
+    "registry_url": "https://crates.io/crates/simd_helpers/0.1.1",
+    "repository": "https://github.com/lu-zero/simd_helpers",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "5a0d725ce5ab8b6e6250f833b479ff7f21a31cbe3c200de3c386ce9d3c808eb3",
+    "verified_vendor_files": 9,
+    "version": "0.1.1"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "stable_deref_trait",
+    "proc_macro": false,
+    "registry_archive_sha256": "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596",
+    "registry_url": "https://crates.io/crates/stable_deref_trait/1.2.1",
+    "repository": "https://github.com/storyyeller/stable_deref_trait",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/lib.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "bb14982f4ebbcf689a5343613571591c863cd60f600049a3a4eb33f25646dcc2",
+    "verified_vendor_files": 6,
+    "version": "1.2.1"
   },
   {
     "build_scripts": [],
@@ -369,5 +2734,710 @@
     "vendor_manifest_sha256": "12dd80e717712bc2e840a2b9d047f8098a525027fb15d4b81ca059b5a4a7fab4",
     "verified_vendor_files": 7,
     "version": "0.5.5"
+  },
+  {
+    "build_scripts": [],
+    "features": [
+      "clone-impls",
+      "default",
+      "derive",
+      "extra-traits",
+      "fold",
+      "full",
+      "parsing",
+      "printing",
+      "proc-macro"
+    ],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "syn",
+    "proc_macro": false,
+    "registry_archive_sha256": "872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297",
+    "registry_url": "https://crates.io/crates/syn/2.0.119",
+    "repository": "https://github.com/dtolnay/syn",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [
+        "src/item.rs",
+        "src/ty.rs"
+      ],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/attr.rs",
+        "src/buffer.rs",
+        "src/discouraged.rs",
+        "src/expr.rs",
+        "src/ident.rs",
+        "src/item.rs",
+        "src/parse.rs",
+        "src/scan_expr.rs",
+        "src/stmt.rs",
+        "src/thread.rs",
+        "src/token.rs",
+        "src/ty.rs",
+        "tests/debug/gen.rs",
+        "tests/repo/mod.rs",
+        "tests/test_expr.rs",
+        "tests/test_item.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "ec2cc3ac5022ceb55ef8fe40317a6ee6f3d6d01b3402128414cb01737abdd693",
+    "verified_vendor_files": 103,
+    "version": "2.0.119"
+  },
+  {
+    "build_scripts": [],
+    "features": [
+      "clone-impls",
+      "default",
+      "derive",
+      "extra-traits",
+      "full",
+      "parsing",
+      "printing",
+      "proc-macro",
+      "visit",
+      "visit-mut"
+    ],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "syn",
+    "proc_macro": false,
+    "registry_archive_sha256": "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79",
+    "registry_url": "https://crates.io/crates/syn/3.0.10",
+    "repository": "https://github.com/dtolnay/syn",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [
+        "src/item.rs",
+        "src/ty.rs"
+      ],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/attr.rs",
+        "src/buffer.rs",
+        "src/discouraged.rs",
+        "src/expr.rs",
+        "src/ident.rs",
+        "src/item.rs",
+        "src/parse.rs",
+        "src/scan_expr.rs",
+        "src/stmt.rs",
+        "src/thread.rs",
+        "src/token.rs",
+        "src/ty.rs",
+        "tests/debug/gen.rs",
+        "tests/repo/mod.rs",
+        "tests/test_expr.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "ae1ce4767d4063e4078457d507265bdea0cbd342339dd19b3322d2d32fc70175",
+    "verified_vendor_files": 102,
+    "version": "3.0.10"
+  },
+  {
+    "build_scripts": [
+      "build.rs"
+    ],
+    "features": [
+      "default",
+      "std"
+    ],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "thiserror",
+    "proc_macro": false,
+    "registry_archive_sha256": "c21300cb2a837045128c2d4c73955e9e85128ad08d789c1b41c24ee1b116d8d6",
+    "registry_url": "https://crates.io/crates/thiserror/2.0.24",
+    "repository": "https://github.com/dtolnay/thiserror",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "726c39f55b71d1b2c06c1c1f233bb7781e7e1686416cc39bac496884cc923fd4",
+    "verified_vendor_files": 102,
+    "version": "2.0.24"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "thiserror-impl",
+    "proc_macro": true,
+    "registry_archive_sha256": "a34eeede7ab47a68da2c8682932c532f95f05d48040854615b1abea0beb3f2a1",
+    "registry_url": "https://crates.io/crates/thiserror-impl/2.0.24",
+    "repository": "https://github.com/dtolnay/thiserror",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/scan_expr.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "9bce30f653dcde8fb000204577628a12a12c0588488c017ae0e2557aa3e57dbf",
+    "verified_vendor_files": 15,
+    "version": "2.0.24"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT",
+      "LICENSE-UNICODE"
+    ],
+    "locked_registry": true,
+    "name": "unicode-ident",
+    "proc_macro": false,
+    "registry_archive_sha256": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563",
+    "registry_url": "https://crates.io/crates/unicode-ident/1.0.27",
+    "repository": "https://github.com/dtolnay/unicode-ident",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/lib.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "4cbe1167eeb2520f4ac1c4160be068965477c0a5d51de39a4983d233adc79d16",
+    "verified_vendor_files": 19,
+    "version": "1.0.27"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "BSD-2-Clause",
+    "license_files": [
+      "LICENSE"
+    ],
+    "locked_registry": true,
+    "name": "v_frame",
+    "proc_macro": false,
+    "registry_archive_sha256": "666b7727c8875d6ab5db9533418d7c764233ac9c0cff1d469aec8fa127597be2",
+    "registry_url": "https://crates.io/crates/v_frame/0.3.9",
+    "repository": "https://github.com/rust-av/v_frame",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/plane.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "f6b292c73baedc000ec5f42cd111d673fed60616d86e8763772879b4a69e8813",
+    "verified_vendor_files": 12,
+    "version": "0.3.9"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+    "license_files": [],
+    "locked_registry": true,
+    "name": "wasip2",
+    "proc_macro": false,
+    "registry_archive_sha256": "0562428422c63773dad2c345a1882263bbf4d65cf3f42e90921f787ef5ad58e7",
+    "registry_url": "https://crates.io/crates/wasip2/1.0.1+wasi-0.2.4",
+    "repository": "https://github.com/bytecodealliance/wasi-rs",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [
+        "src/command.rs",
+        "src/imports.rs",
+        "src/proxy.rs"
+      ],
+      "native_link": [
+        "src/imports.rs",
+        "src/proxy.rs"
+      ],
+      "native_source": [],
+      "unsafe": [
+        "src/command.rs",
+        "src/imports.rs",
+        "src/proxy.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "23d031cc95ba8eb887f7c0bfc9cb13b19341f37fd3813bd07c7ff9773cd4aeae",
+    "verified_vendor_files": 49,
+    "version": "1.0.1+wasi-0.2.4"
+  },
+  {
+    "build_scripts": [
+      "build.rs"
+    ],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "wasm-bindgen",
+    "proc_macro": false,
+    "registry_archive_sha256": "a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c",
+    "registry_url": "https://crates.io/crates/wasm-bindgen/0.2.130",
+    "repository": "https://github.com/wasm-bindgen/wasm-bindgen",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [
+        "src/closure.rs",
+        "src/convert/closures.rs",
+        "src/externref.rs",
+        "src/lib.rs",
+        "src/rt/mod.rs",
+        "src/sys.rs"
+      ],
+      "native_link": [
+        "src/externref.rs",
+        "src/lib.rs"
+      ],
+      "native_source": [],
+      "unsafe": [
+        "src/closure.rs",
+        "src/convert/closures.rs",
+        "src/convert/impls.rs",
+        "src/convert/slices.rs",
+        "src/convert/traits.rs",
+        "src/describe.rs",
+        "src/externref.rs",
+        "src/lib.rs",
+        "src/rt/marker.rs",
+        "src/rt/mod.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "5a488ebb6f55c92feece0da0c52ccdc7846fbfd514aadcb002fe998a68c4f5df",
+    "verified_vendor_files": 24,
+    "version": "0.2.130"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "wasm-bindgen-macro",
+    "proc_macro": true,
+    "registry_archive_sha256": "6e931a02a39abdbf66966fc35902b5ed58344750a70885bed4ebb3d8eaf28ed9",
+    "registry_url": "https://crates.io/crates/wasm-bindgen-macro/0.2.130",
+    "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/macro",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "69e48b134144d64f994aa96d4a350ce18379ae752343df1aa6a8bd53ea8ce53e",
+    "verified_vendor_files": 6,
+    "version": "0.2.130"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "wasm-bindgen-macro-support",
+    "proc_macro": false,
+    "registry_archive_sha256": "2ca4b54280e455bd831e33a6b8e734baf432fe63fbc35c42ac14ce67a043a53a",
+    "registry_url": "https://crates.io/crates/wasm-bindgen-macro-support/0.2.130",
+    "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/main/crates/macro-support",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [
+        "src/codegen.rs",
+        "src/parser.rs"
+      ],
+      "native_link": [
+        "src/codegen.rs"
+      ],
+      "native_source": [],
+      "unsafe": [
+        "src/ast.rs",
+        "src/codegen.rs",
+        "src/parser.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "65446dd9e6f33e5d6815d6b778855844d8f9f4a2f358f9a897b909f1b8df21f7",
+    "verified_vendor_files": 12,
+    "version": "0.2.130"
+  },
+  {
+    "build_scripts": [
+      "build.rs"
+    ],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "wasm-bindgen-shared",
+    "proc_macro": false,
+    "registry_archive_sha256": "3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e",
+    "registry_url": "https://crates.io/crates/wasm-bindgen-shared/0.2.130",
+    "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/shared",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "6ddd98d415cbde88b99d1b1f9a8b72ffcc142ea452233ff805ecb27ece0825a7",
+    "verified_vendor_files": 9,
+    "version": "0.2.130"
+  },
+  {
+    "build_scripts": [
+      "build.rs"
+    ],
+    "features": [],
+    "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-Apache-2.0_WITH_LLVM-exception",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "wit-bindgen",
+    "proc_macro": false,
+    "registry_archive_sha256": "f17a85883d4e6d00e8a97c586de764dabcc06133f7f1d55dce5cdc070ad7fe59",
+    "registry_url": "https://crates.io/crates/wit-bindgen/0.46.0",
+    "repository": "https://github.com/bytecodealliance/wit-bindgen",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [
+        "src/rt/async_support.rs",
+        "src/rt/async_support/abi_buffer.rs",
+        "src/rt/async_support/cabi.rs",
+        "src/rt/async_support/error_context.rs",
+        "src/rt/async_support/future_support.rs",
+        "src/rt/async_support/stream_support.rs",
+        "src/rt/async_support/subtask.rs",
+        "src/rt/async_support/waitable.rs",
+        "src/rt/async_support/waitable_set.rs",
+        "src/rt/mod.rs",
+        "src/rt/wit_bindgen_cabi_realloc.rs"
+      ],
+      "native_link": [
+        "src/rt/async_support.rs",
+        "src/rt/async_support/error_context.rs",
+        "src/rt/async_support/subtask.rs",
+        "src/rt/async_support/waitable_set.rs"
+      ],
+      "native_source": [
+        "src/rt/wit_bindgen_cabi.c",
+        "src/rt/wit_bindgen_cabi_realloc.c",
+        "src/rt/wit_bindgen_cabi_wasip3.c"
+      ],
+      "unsafe": [
+        "src/lib.rs",
+        "src/rt/async_support.rs",
+        "src/rt/async_support/abi_buffer.rs",
+        "src/rt/async_support/cabi.rs",
+        "src/rt/async_support/error_context.rs",
+        "src/rt/async_support/future_support.rs",
+        "src/rt/async_support/stream_support.rs",
+        "src/rt/async_support/subtask.rs",
+        "src/rt/async_support/waitable.rs",
+        "src/rt/async_support/waitable_set.rs",
+        "src/rt/mod.rs",
+        "src/rt/wit_bindgen_cabi_realloc.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "3603be0866a1b6227fb8330a16d154ce6511a22e87dd9ae3ea564f4ceb899d13",
+    "verified_vendor_files": 28,
+    "version": "0.46.0"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT",
+    "license_files": [
+      "LICENSE"
+    ],
+    "locked_registry": true,
+    "name": "y4m",
+    "proc_macro": false,
+    "registry_archive_sha256": "7a5a4b21e1a62b67a2970e6831bc091d7b87e119e7f9791aef9702e3bef04448",
+    "registry_url": "https://crates.io/crates/y4m/0.8.0",
+    "repository": "https://github.com/image-rs/y4m.git",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/lib.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "ee2e18ea964d31edc2345641275e230883d97f75f8f85e63bd8886567bdc9010",
+    "verified_vendor_files": 7,
+    "version": "0.8.0"
+  },
+  {
+    "build_scripts": [
+      "build.rs"
+    ],
+    "features": [],
+    "license": "BSD-2-Clause OR Apache-2.0 OR MIT",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-BSD",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "zerocopy",
+    "proc_macro": false,
+    "registry_archive_sha256": "cba8a86aee14fc8cc6c208af60854b3d4ab7185a9a369a12c648faa2716ff42a",
+    "registry_url": "https://crates.io/crates/zerocopy/0.8.66",
+    "repository": "https://github.com/google/zerocopy",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [
+        "src/impls.rs",
+        "src/util/macros.rs"
+      ],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "benches/as_bytes_dynamic_size.rs",
+        "benches/as_bytes_static_size.rs",
+        "benches/extend_vec_zeroed.rs",
+        "benches/insert_vec_zeroed.rs",
+        "benches/new_box_zeroed.rs",
+        "benches/new_box_zeroed_with_elems_dynamic_padding.rs",
+        "benches/new_box_zeroed_with_elems_dynamic_size.rs",
+        "benches/new_vec_zeroed.rs",
+        "benches/new_zeroed.rs",
+        "benches/read_from_bytes.rs",
+        "benches/read_from_prefix.rs",
+        "benches/read_from_suffix.rs",
+        "benches/ref_from_bytes_dynamic_padding.rs",
+        "benches/ref_from_bytes_dynamic_size.rs",
+        "benches/ref_from_bytes_static_size.rs",
+        "benches/ref_from_bytes_with_elems_dynamic_padding.rs",
+        "benches/ref_from_bytes_with_elems_dynamic_size.rs",
+        "benches/ref_from_prefix_dynamic_padding.rs",
+        "benches/ref_from_prefix_dynamic_size.rs",
+        "benches/ref_from_prefix_static_size.rs",
+        "benches/ref_from_prefix_with_elems_dynamic_padding.rs",
+        "benches/ref_from_prefix_with_elems_dynamic_size.rs",
+        "benches/ref_from_suffix_dynamic_padding.rs",
+        "benches/ref_from_suffix_dynamic_size.rs",
+        "benches/ref_from_suffix_static_size.rs",
+        "benches/ref_from_suffix_with_elems_dynamic_padding.rs",
+        "benches/ref_from_suffix_with_elems_dynamic_size.rs",
+        "benches/ref_type_bytes_dynamic_padding.rs",
+        "benches/ref_type_bytes_dynamic_size.rs",
+        "benches/ref_type_bytes_mut_dynamic_padding.rs",
+        "benches/ref_type_bytes_mut_dynamic_size.rs",
+        "benches/ref_type_bytes_mut_static_size.rs",
+        "benches/ref_type_bytes_static_size.rs",
+        "benches/ref_type_deref_dynamic_padding.rs",
+        "benches/ref_type_deref_dynamic_size.rs",
+        "benches/ref_type_deref_mut_dynamic_size.rs",
+        "benches/ref_type_deref_mut_static_size.rs",
+        "benches/ref_type_deref_static_size.rs",
+        "benches/ref_type_from_bytes_dynamic_padding.rs",
+        "benches/ref_type_from_bytes_dynamic_size.rs",
+        "benches/ref_type_from_bytes_static_size.rs",
+        "benches/ref_type_from_bytes_with_elems_dynamic_padding.rs",
+        "benches/ref_type_from_bytes_with_elems_dynamic_size.rs",
+        "benches/ref_type_from_prefix_dynamic_padding.rs",
+        "benches/ref_type_from_prefix_dynamic_size.rs",
+        "benches/ref_type_from_prefix_static_size.rs",
+        "benches/ref_type_from_prefix_with_elems_dynamic_padding.rs",
+        "benches/ref_type_from_prefix_with_elems_dynamic_size.rs",
+        "benches/ref_type_from_suffix_dynamic_padding.rs",
+        "benches/ref_type_from_suffix_dynamic_size.rs",
+        "benches/ref_type_from_suffix_static_size.rs",
+        "benches/ref_type_from_suffix_with_elems_dynamic_padding.rs",
+        "benches/ref_type_from_suffix_with_elems_dynamic_size.rs",
+        "benches/ref_type_into_mut_dynamic_size.rs",
+        "benches/ref_type_into_mut_static_size.rs",
+        "benches/ref_type_into_ref_dynamic_padding.rs",
+        "benches/ref_type_into_ref_dynamic_size.rs",
+        "benches/ref_type_into_ref_static_size.rs",
+        "benches/ref_type_read_static_size.rs",
+        "benches/ref_type_write_static_size.rs",
+        "benches/split_at_dynamic_padding.rs",
+        "benches/split_at_dynamic_size.rs",
+        "benches/split_at_unchecked_dynamic_padding.rs",
+        "benches/split_at_unchecked_dynamic_size.rs",
+        "benches/split_via_immutable_dynamic_padding.rs",
+        "benches/split_via_immutable_dynamic_size.rs",
+        "benches/split_via_runtime_check_dynamic_padding.rs",
+        "benches/split_via_runtime_check_dynamic_size.rs",
+        "benches/split_via_unchecked_dynamic_padding.rs",
+        "benches/split_via_unchecked_dynamic_size.rs",
+        "benches/transmute.rs",
+        "benches/transmute_ref_dynamic_size.rs",
+        "benches/transmute_ref_static_size.rs",
+        "benches/try_read_from_bytes.rs",
+        "benches/try_read_from_prefix.rs",
+        "benches/try_read_from_suffix.rs",
+        "benches/try_ref_from_bytes_dynamic_padding.rs",
+        "benches/try_ref_from_bytes_dynamic_size.rs",
+        "benches/try_ref_from_bytes_static_size.rs",
+        "benches/try_ref_from_bytes_with_elems_dynamic_padding.rs",
+        "benches/try_ref_from_bytes_with_elems_dynamic_size.rs",
+        "benches/try_ref_from_prefix_dynamic_padding.rs",
+        "benches/try_ref_from_prefix_dynamic_size.rs",
+        "benches/try_ref_from_prefix_static_size.rs",
+        "benches/try_ref_from_prefix_with_elems_dynamic_padding.rs",
+        "benches/try_ref_from_prefix_with_elems_dynamic_size.rs",
+        "benches/try_ref_from_suffix_dynamic_padding.rs",
+        "benches/try_ref_from_suffix_dynamic_size.rs",
+        "benches/try_ref_from_suffix_static_size.rs",
+        "benches/try_ref_from_suffix_with_elems_dynamic_padding.rs",
+        "benches/try_ref_from_suffix_with_elems_dynamic_size.rs",
+        "benches/try_transmute.rs",
+        "benches/try_transmute_ref_dynamic_size.rs",
+        "benches/try_transmute_ref_static_size.rs",
+        "benches/write_to_dynamic_size.rs",
+        "benches/write_to_prefix_dynamic_size.rs",
+        "benches/write_to_prefix_static_size.rs",
+        "benches/write_to_static_size.rs",
+        "benches/write_to_suffix_dynamic_size.rs",
+        "benches/write_to_suffix_static_size.rs",
+        "benches/zero_dynamic_padding.rs",
+        "benches/zero_dynamic_size.rs",
+        "benches/zero_static_size.rs",
+        "src/byte_slice.rs",
+        "src/byteorder.rs",
+        "src/doctests.rs",
+        "src/error.rs",
+        "src/impls.rs",
+        "src/layout.rs",
+        "src/lib.rs",
+        "src/macros.rs",
+        "src/pointer/inner.rs",
+        "src/pointer/invariant.rs",
+        "src/pointer/mod.rs",
+        "src/pointer/ptr.rs",
+        "src/pointer/transmute.rs",
+        "src/ref.rs",
+        "src/split_at.rs",
+        "src/util/macro_util.rs",
+        "src/util/macros.rs",
+        "src/util/mod.rs",
+        "src/wrappers.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "f9bd4ab5a16f163a5c1edaa956cea4b08561fa8850d0203fe636b3df93f07485",
+    "verified_vendor_files": 407,
+    "version": "0.8.66"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "BSD-2-Clause OR Apache-2.0 OR MIT",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-BSD",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "zerocopy-derive",
+    "proc_macro": true,
+    "registry_archive_sha256": "f89bca3b96ceb3cfcb4572790402f977442270d252b9a8504ebc258760c55f94",
+    "registry_url": "https://crates.io/crates/zerocopy-derive/0.8.66",
+    "repository": "https://github.com/google/zerocopy",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/derive/known_layout.rs",
+        "src/derive/project.rs",
+        "src/derive/try_from_bytes.rs",
+        "src/output_tests/expected/from_bytes_enum.expected.rs",
+        "src/output_tests/expected/from_bytes_struct.expected.rs",
+        "src/output_tests/expected/from_bytes_union.expected.rs",
+        "src/output_tests/expected/from_zeros.expected.rs",
+        "src/output_tests/expected/immutable.expected.rs",
+        "src/output_tests/expected/into_bytes_enum.repr(C).expected.rs",
+        "src/output_tests/expected/into_bytes_enum.repr(i128).expected.rs",
+        "src/output_tests/expected/into_bytes_enum.repr(i16).expected.rs",
+        "src/output_tests/expected/into_bytes_enum.repr(i32).expected.rs",
+        "src/output_tests/expected/into_bytes_enum.repr(i64).expected.rs",
+        "src/output_tests/expected/into_bytes_enum.repr(i8).expected.rs",
+        "src/output_tests/expected/into_bytes_enum.repr(isize).expected.rs",
+        "src/output_tests/expected/into_bytes_enum.repr(u128).expected.rs",
+        "src/output_tests/expected/into_bytes_enum.repr(u16).expected.rs",
+        "src/output_tests/expected/into_bytes_enum.repr(u32).expected.rs",
+        "src/output_tests/expected/into_bytes_enum.repr(u64).expected.rs",
+        "src/output_tests/expected/into_bytes_enum.repr(u8).expected.rs",
+        "src/output_tests/expected/into_bytes_enum.repr(usize).expected.rs",
+        "src/output_tests/expected/into_bytes_struct_basic.expected.rs",
+        "src/output_tests/expected/into_bytes_struct_empty.expected.rs",
+        "src/output_tests/expected/into_bytes_struct_homogeneous_generic.expected.rs",
+        "src/output_tests/expected/into_bytes_struct_trailing.expected.rs",
+        "src/output_tests/expected/into_bytes_struct_trailing_generic.expected.rs",
+        "src/output_tests/expected/known_layout_repr_c_struct.expected.rs",
+        "src/output_tests/expected/known_layout_struct.expected.rs",
+        "src/output_tests/expected/project_enum_1.expected.rs",
+        "src/output_tests/expected/project_enum_2.expected.rs",
+        "src/output_tests/expected/project_enum_3.expected.rs",
+        "src/output_tests/expected/project_struct.expected.rs",
+        "src/output_tests/expected/project_struct_collision.expected.rs",
+        "src/output_tests/expected/project_union_default_repr.expected.rs",
+        "src/output_tests/expected/project_union_repr_c.expected.rs",
+        "src/output_tests/expected/split_at_repr_c.expected.rs",
+        "src/output_tests/expected/split_at_repr_c_packed.expected.rs",
+        "src/output_tests/expected/split_at_repr_transparent.expected.rs",
+        "src/output_tests/expected/try_from_bytes.expected.rs",
+        "src/output_tests/expected/try_from_bytes_enum_1.expected.rs",
+        "src/output_tests/expected/try_from_bytes_enum_2.expected.rs",
+        "src/output_tests/expected/try_from_bytes_enum_3.expected.rs",
+        "src/output_tests/expected/try_from_bytes_trivial_is_safe_enum.expected.rs",
+        "src/output_tests/expected/unaligned.expected.rs",
+        "src/util.rs",
+        "tests/include.rs",
+        "tests/project.rs",
+        "tests/struct_try_from_bytes.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "d5dae0d3d78f0bd87725ee4cd3268cca299f3cea52a54aeb730be4cdb1d14c8c",
+    "verified_vendor_files": 179,
+    "version": "0.8.66"
   }
 ]

@@ -1,0 +1,79 @@
+   Compiling fm-core v0.0.1 (/workspace/scratch/1d9c1485472d/ferrum-wave08/crates/fm-core)
+   Compiling fm-r02-draft v0.0.1 (/workspace/scratch/1d9c1485472d/ferrum-wave08/drafts/r02)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.94s
+     Running unittests src/lib.rs (/workspace/scratch/1d9c1485472d/ferrum-r03-wave08.qgWdsq9i/baseline-target/debug/deps/fm_r02_draft-213102a74adf7f2a)
+
+running 52 tests
+test cli::tests::non_utf8_paths_are_not_decoded_or_replaced ... ok
+test cli::tests::bounded_timeout_reaches_real_cancellation_token ... ok
+test cli::tests::small_profile_has_scoped_options_and_explicit_metadata_consent ... ok
+test cli::tests::precommit_stop_removes_finished_stage_before_publication ... ok
+test cli::tests::stage_commits_complete_bytes_and_preserves_existing_output ... ok
+test cli::tests::resampler_and_explain_are_explicit_and_never_repeat ... ok
+test cli::tests::stage_does_not_replace_destination_appearing_at_commit ... ok
+test cli::tests::unknown_duplicate_malformed_or_wrong_scope_options_are_errors ... ok
+test dsp::quality_tests::read_ahead_is_bounded_and_cancel_propagates_on_read_or_write ... ok
+test dsp::tests::exact_count_and_invalid_or_overflow_rates ... ok
+test dsp::quality_tests::preflight_ratio_rate_count_and_empty ... ok
+test dsp::tests::identity_downsample_and_discarded_tail ... ok
+test dsp::tests::upsample_stereo_ties_and_endpoint_hold ... ok
+test cli::tests::partial_staging_failure_leaves_neither_output_nor_stage ... ok
+test pcm::tests::catalog_rejects_nonmatching_clock_threads_formats_and_unavailable_backend ... ok
+test pcm::tests::decode_rejects_bad_extents_clock_duration_flags_and_even_empty_side_data ... ok
+test pcm::tests::encode_does_not_drop_annotations_or_reinterpret_planar_audio ... ok
+test pcm::tests::native_round_trip_decodes_shared_bytes_and_encodes_budgeted_exact_pcm ... ok
+test pcm::tests::one_slot_backpressures_without_copy_or_loss_and_resets_to_new_epoch ... ok
+test pipeline::tests::native_empty_source_drains_without_any_packet_or_payload_charge ... ok
+test dsp::tests::cancellation_after_read_prevents_write_and_io_errors_propagate ... ok
+test pipeline::tests::header_only_probe_and_preflight_never_claim_complete_payload ... ok
+test pipeline::tests::output_receipt_includes_partial_header_partial_sample_and_failed_flush ... ok
+test pipeline::tests::sdk_identity_preserves_stereo_and_leaves_next_riff_unconsumed ... ok
+test plan::tests::declared_frame_budgets_cannot_override_riff_extents ... ok
+test plan::tests::each_ceiling_checks_its_own_side_even_for_equal_rates ... ok
+test plan::tests::endpoints_have_distinct_ids_and_exact_sample_clocks ... ok
+test plan::tests::fixed_route_reports_applied_algorithm_and_budget ... ok
+test plan::tests::identity_and_exact_conversion_preserve_channels ... ok
+test plan::tests::invalid_rate_or_unsupported_channels_never_become_defaults ... ok
+test plan::tests::metadata_loss_is_not_silent ... ok
+test plan::tests::unsupported_bandlimited_ratio_is_rejected_not_silently_substituted ... ok
+test wav::tests::aligned_skip_is_counted_bounded_and_not_silently_emitted ... ok
+test wav::tests::block_io_obeys_cap_member_end_and_mixes_with_frame_calls ... ok
+test pipeline::tests::sdk_known_resample_produces_exact_header_and_signed_pairs ... ok
+test pipeline::tests::cancellation_before_work_and_after_short_write_has_exact_receipt ... ok
+test pipeline::tests::cancellation_after_first_native_mux_block_never_publishes_tail ... ok
+test wav::tests::cancellation_after_short_read_stops_without_another_read ... ok
+test wav::tests::golden_stereo_samples_and_canonical_bytes ... ok
+test wav::tests::partial_write_and_flush_errors_are_terminal ... ok
+test wav::tests::rejects_inconsistent_bounds_format_and_trailing_chunks ... ok
+test wav::tests::malformed_blocks_neither_consume_nor_emit_partial_audio ... ok
+test wav::tests::large_block_uses_one_payload_call_when_stream_makes_full_progress ... ok
+test wav::tests::partial_block_error_is_terminal_and_cannot_replay_prefix ... ok
+test pipeline::tests::native_stereo_crosses_decode_and_encode_blocks_with_exact_partial_tail ... ok
+test wav::tests::short_payload_never_mutates_partial_frame_or_allows_retry ... ok
+test wav::tests::writer_preflights_lengths_and_rejects_unfilled_finish ... ok
+test wav::tests::zero_mono_does_not_read_past_member ... ok
+test dsp::quality_tests::normalized_dc_at_both_boundaries_and_extreme_lanes ... ok
+test pipeline::tests::selected_bandlimited_mode_reaches_native_output_and_attenuates_alias ... ok
+test dsp::quality_tests::variable_blocks_and_identity_are_bit_exact ... ok
+test dsp::quality_tests::passband_and_folded_stopband_are_separate ... ok
+
+test result: ok. 52 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
+
+     Running unittests src/bin/rffmpeg.rs (/workspace/scratch/1d9c1485472d/ferrum-r03-wave08.qgWdsq9i/baseline-target/debug/deps/rffmpeg-82bd07e010b623a5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/rffprobe.rs (/workspace/scratch/1d9c1485472d/ferrum-r03-wave08.qgWdsq9i/baseline-target/debug/deps/rffprobe-f9ce33946071c8d2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests fm_r02_draft
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

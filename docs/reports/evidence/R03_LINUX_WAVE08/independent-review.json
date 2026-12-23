@@ -1,0 +1,21 @@
+{
+  "scope": "bounded Wave08 software profiles only",
+  "independent_debug_locked_offline_tests": {"passed": 202, "failed": 0, "ignored": 0, "toolchain": "Rust 1.85.1"},
+  "severity_open": {"P0": 0, "P1": 0, "P2": 0},
+  "source_sha256": {
+    "av1_encode.rs": "55708a2200efe56bfe73ae4a8435cd6e77df6c5824c675aad5a268ddc2464938",
+    "packed_video.rs": "8d5a692e76f103e19141905eea575a5b86e11489bd158302a4b9b2a8983a17cc",
+    "lossless_video08.rs": "f789fe275fb23affc3b44859154d9b84823baad87472708813e341c827ebd3dc",
+    "mpeg_video_parser08.rs": "3754a2bc52cf6c901ccc108bbb6f263f4844de82b85aab7ba3be8ca58f8c8a63"
+  },
+  "extra_independent_crossread": {
+    "packed_video_raw_bytes_each_direction": 143944,
+    "qtrle_raw_bytes_each_direction": 33792,
+    "mpeg2_packet_checks": 168,
+    "av1_sample_values": 69120,
+    "av1_peak_max_tested": 12,
+    "av1_rms_max_tested": 1.4963
+  },
+  "provenance": "84 locked registry packages, 1 pristine AAC upstream, 72 new crate archives, 3526 regular files accounted for, 6 declared non-product exclusions, exact root AOM PATENTS",
+  "limitations": "Independent intermediate worker binaries and independently built debug suite; root final exact binary check is separate. Not whole R03, whole-engine memory or legal clearance."
+}

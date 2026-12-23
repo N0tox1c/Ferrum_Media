@@ -25,6 +25,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     vorbis_decode::register(&mut b,budget)?;
     rawvideo::register(&mut b,budget)?;
     video::register_images(&mut b,budget)?;
+    av1_encode::register(&mut b,budget)?;
     Ok(b.freeze())
 }
 
@@ -64,3 +65,7 @@ pub mod mpeg_audio_decode;
 pub mod aac_decode;
 pub mod vorbis_decode;
 pub mod ac3_parser;
+pub mod lossless_video08;
+pub mod packed_video;
+pub mod mpeg_video_parser08;
+pub mod av1_encode;

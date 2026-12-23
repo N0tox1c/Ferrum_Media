@@ -1,0 +1,25 @@
+FFmpeg 9.1 AV1 qualification-only CPU decoder profile, dav1d 1.5.1
+FFmpeg signed source archive SHA256: 1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
+Source signature and archive qualification: prior R00 verified receipt; this wave rechecked exact archive SHA.
+Debian package URLs: https://deb.debian.org/debian/pool/main/d/dav1d/
+Official SHA256 pages: https://packages.debian.org/trixie/amd64/libdav1d-dev/download and https://packages.debian.org/trixie/amd64/libdav1d7/download
+8c64de4465a8ae1ca23e1dada1dfc73d7b431540fd5ae18f21430928576d5b05  libdav1d7_1.5.1-1_amd64.deb
+c5d3cdd44e9ad4680d24c404f7b686759d29e9030d4f5d0deabb8792ec30a8ed  libdav1d-dev_1.5.1-1_amd64.deb
+Local imported runtime SHA256: 1d7a4182344230d5f4cf9f58bf4485da2801c411e9c9fd6d8471460c75ae8fbf
+ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers
+built with gcc 14 (Debian 14.2.0-19)
+configuration: --arch=x86_64 --cpu=x86-64 --target-os=linux --cc=gcc --disable-autodetect --disable-asm --disable-x86asm --disable-network --disable-debug --disable-doc --disable-ffplay --disable-shared --enable-static --disable-everything --enable-libdav1d --enable-decoder=libdav1d --enable-demuxer='obu,ivf' --enable-muxer='rawvideo,null' --enable-encoder=rawvideo --enable-parser=av1 --enable-protocol='file,pipe' --enable-filter='format,scale,null' --extra-ldflags='-Wl,-rpath,QUALIFICATION_ROOT/dav1d-1.5.1-local/usr/lib/x86_64-linux-gnu'
+libavutil      61. 19.100 / 61. 19.100
+libavcodec     63. 24.100 / 63. 24.100
+libavformat    63. 16.100 / 63. 16.100
+libavdevice    63.  5.100 / 63.  5.100
+libavfilter    12.  8.100 / 12.  8.100
+libswscale     10.  5.100 / 10.  5.100
+libswresample   7.  6.100 /  7.  6.100
+
+Exiting with exit code 0
+6b3bba63212e6ae3632a617609e80ecb31cea45e617e2f94cf6a50d496f1a662  ffmpeg
+4da69380320160561dc58818162fade986acf1ba6b73a6d91a12e7be37bf4678  ffprobe
+Smoke: libaom-produced 64x64 AV1 OBU, FFmpeg9.1/libdav1d decoded exactly 6144 output bytes. System FFmpeg is fixture generator only.
+7cae57e71a0e2f6de110ccdb962c09beb8125011a18cd3207df4434e1031324a  av1-oracle-smoke.obu
+248a0f95eef354765aa9efa6599c16c06182d5b7011a00fcfd67e14d0af8c503  av1-oracle-smoke.raw

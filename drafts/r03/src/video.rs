@@ -26,6 +26,7 @@ fn invalid(m:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidData,m)
 fn unsupported(m:&'static str)->MediaError{MediaError::new(ErrorKind::Unsupported,m)}
 fn resource(m:&'static str)->MediaError{MediaError::new(ErrorKind::ResourceLimit,m)}
 pub fn color_for(codec:&str)->ColorInfo {
+    if codec=="av1" {return crate::av1_encode::color();}
     if codec=="mjpeg" {ColorInfo{matrix:Matrix::Unspecified,range:ColorRange::Full,primaries:Primaries::Unspecified,transfer:Transfer::Unspecified}}
     else if codec=="qoi" {ColorInfo{matrix:Matrix::Rgb,range:ColorRange::Full,primaries:Primaries::Bt709,transfer:Transfer::Srgb}}
     else{ColorInfo{matrix:Matrix::Unspecified,range:ColorRange::Unspecified,primaries:Primaries::Unspecified,transfer:Transfer::Unspecified}}
@@ -77,7 +78,8 @@ impl ImageCodec{
             "mjpeg"=>matches!(format,PixelId::Gray8|PixelId::Yuv444p8|PixelId::Yuv422p8|PixelId::Yuv420p8),
             "ppm"=>format==PixelId::Rgb24,
             "bmp"=>format==PixelId::Bgr24,
-            "qoi"=>matches!(format,PixelId::Rgb24|PixelId::Rgba8),
+            "qoi"|"qtrle"=>matches!(format,PixelId::Rgb24|PixelId::Rgba8),
+            "v210"|"yuv4"=>crate::packed_video::supports(self.name,VideoShape{width:sz.width,height:sz.height,format}),
             "png"=>matches!(format,PixelId::Gray8|PixelId::Rgb24|PixelId::Rgba8),
             "targa"=>matches!(format,PixelId::Gray8|PixelId::Bgr24|PixelId::Bgra8),
             "gif"=>matches!(format,PixelId::Rgb24|PixelId::Rgba8),
@@ -89,10 +91,10 @@ impl ImageCodec{
     }
     fn decode(self,shape:VideoShape,input:&[u8])->Result<Vec<u8>>{
         if input.len()>crate::MAX_CODED_VIDEO_BYTES{return Err(resource("coded image limit"));}
-        match self.name{"pgm"|"ppm"=>crate::pnm::decode(self.name,input,shape),"bmp"=>crate::bmp::decode(input,shape),"qoi"=>crate::qoi::decode(input,shape),"png"=>crate::png::decode(input,shape),"targa"=>crate::tga::decode(input,shape),"gif"=>crate::gif::decode(input,shape),"tiff"=>crate::tiff::decode(input,shape),"sgi"=>crate::sgi::decode(input,shape),"pcx"=>crate::pcx::decode(input,shape),"mjpeg"=>crate::jpeg_decode::decode(input,shape),_=>Err(unsupported("image provider unavailable"))}
+        match self.name{"pgm"|"ppm"=>crate::pnm::decode(self.name,input,shape),"bmp"=>crate::bmp::decode(input,shape),"qoi"=>crate::qoi::decode(input,shape),"png"=>crate::png::decode(input,shape),"targa"=>crate::tga::decode(input,shape),"gif"=>crate::gif::decode(input,shape),"tiff"=>crate::tiff::decode(input,shape),"sgi"=>crate::sgi::decode(input,shape),"pcx"=>crate::pcx::decode(input,shape),"mjpeg"=>crate::jpeg_decode::decode(input,shape),"qtrle"=>crate::lossless_video08::decode(input,shape),"v210"|"yuv4"=>crate::packed_video::decode(self.name,input,shape),_=>Err(unsupported("image provider unavailable"))}
     }
     fn encode(self,shape:VideoShape,input:&[u8])->Result<Vec<u8>>{
-        let output=match self.name{"pgm"|"ppm"=>crate::pnm::encode(self.name,shape,input),"bmp"=>crate::bmp::encode(shape,input),"qoi"=>crate::qoi::encode(shape,input),"png"=>crate::png::encode(shape,input),"targa"=>crate::tga::encode(shape,input),"gif"=>crate::gif::encode(shape,input),"tiff"=>crate::tiff::encode(shape,input),"sgi"=>crate::sgi::encode(shape,input),"pcx"=>crate::pcx::encode(shape,input),"mjpeg"=>crate::jpeg_encode::encode(shape,input),_=>Err(unsupported("image provider unavailable"))}?;
+        let output=match self.name{"pgm"|"ppm"=>crate::pnm::encode(self.name,shape,input),"bmp"=>crate::bmp::encode(shape,input),"qoi"=>crate::qoi::encode(shape,input),"png"=>crate::png::encode(shape,input),"targa"=>crate::tga::encode(shape,input),"gif"=>crate::gif::encode(shape,input),"tiff"=>crate::tiff::encode(shape,input),"sgi"=>crate::sgi::encode(shape,input),"pcx"=>crate::pcx::encode(shape,input),"mjpeg"=>crate::jpeg_encode::encode(shape,input),"qtrle"=>crate::lossless_video08::encode(shape,input),"v210"|"yuv4"=>crate::packed_video::encode(self.name,shape,input),_=>Err(unsupported("image provider unavailable"))}?;
         if output.len()>crate::MAX_CODED_VIDEO_BYTES{return Err(resource("coded image limit"));}
         Ok(output)
     }
@@ -150,7 +152,7 @@ impl EncodeFactory for ImageFactory{
 }
 /// Fixed native image profiles. No hardware/native OS wrapper.
 pub fn register_images(builder:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{
-    for name in ["pgm","ppm","bmp","qoi","png","targa","gif","tiff","sgi","pcx","mjpeg"]{
+    for name in ["pgm","ppm","bmp","qoi","png","targa","gif","tiff","sgi","pcx","mjpeg","qtrle","v210","yuv4"]{
         let f=ImageFactory{codec:ImageCodec{name},budget:budget.clone()};
         for (op,label,factory) in [(Operation::Decode,"decode",Factory::Decode(Box::new(f.clone()))),(Operation::Encode,"encode",Factory::Encode(Box::new(f)))]{
             builder.register(Capability::new(format!("native.{name}.{label}"),name.into(),vec![],MediaKind::Video,op,Provider::NativeRust,env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?,factory)?;

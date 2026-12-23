@@ -1,0 +1,1199 @@
+{
+  "lock_sha256": "d77614de33b9e56216f736f824edd05167f42254aa08057bac77e37e4c117465",
+  "new_registry_packages": [
+    {
+      "archive_sha256": "ee4508988c62edf04abd8d92897fca0c2995d907ce1dfeaf369dac3716a40685",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "b2ca62fca811489f8295185701a5f58707340e51f7901bda933c7277221aab63",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "aligned-0.4.3",
+      "proc_macro": false,
+      "published_members_verified": 12,
+      "shipped_registry_extras": 4,
+      "shipped_vendor_manifest_sha256": "b2ca62fca811489f8295185701a5f58707340e51f7901bda933c7277221aab63"
+    },
+    {
+      "archive_sha256": "dc890384c8602f339876ded803c97ad529f3842aba97f6392b3dba0dd171769b",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "39583ed426664ee71c7d3facacde547ca8ea75b8973ae576d364bb648cba7d0f",
+      "features_linux": [
+        "default",
+        "std"
+      ],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "aligned-vec-0.6.4",
+      "proc_macro": false,
+      "published_members_verified": 9,
+      "shipped_registry_extras": 3,
+      "shipped_vendor_manifest_sha256": "39583ed426664ee71c7d3facacde547ca8ea75b8973ae576d364bb648cba7d0f"
+    },
+    {
+      "archive_sha256": "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902",
+      "build_scripts": [
+        "build.rs"
+      ],
+      "canonical_cargo_vendor_manifest_sha256": "03aaf4a722eebcd12e3cadc71204bfeda65db5e2f1f5c20e7ca28e112830b9d8",
+      "features_linux": [
+        "default",
+        "std"
+      ],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "anyhow-1.0.105",
+      "proc_macro": false,
+      "published_members_verified": 54,
+      "shipped_registry_extras": 5,
+      "shipped_vendor_manifest_sha256": "03aaf4a722eebcd12e3cadc71204bfeda65db5e2f1f5c20e7ca28e112830b9d8"
+    },
+    {
+      "archive_sha256": "3bc62ac97cc33321f50863d514c3bc38a453947a8f9e781137e47c7401020aed",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "d0ebbb6a7f5d4cc91e92cce60d824ee7df3c087e6363203a5e66362f79cce5c5",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": false,
+      "package": "arbitrary-1.5.0",
+      "proc_macro": false,
+      "published_members_verified": 62,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "d0ebbb6a7f5d4cc91e92cce60d824ee7df3c087e6363203a5e66362f79cce5c5"
+    },
+    {
+      "archive_sha256": "0ae92a5119aa49cdbcf6b9f893fe4e1d98b04ccbf82ee0584ad948a44a734dea",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "6c2af1397aac31040671a351b33838d259a36f3b34be68faced59c48e9b5d935",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "arg_enum_proc_macro-0.3.4",
+      "proc_macro": true,
+      "published_members_verified": 12,
+      "shipped_registry_extras": 3,
+      "shipped_vendor_manifest_sha256": "6c2af1397aac31040671a351b33838d259a36f3b34be68faced59c48e9b5d935"
+    },
+    {
+      "archive_sha256": "516b6b4f0e40d50dcda9365d53964ec74560ad4284da2e7fc97122cd83174516",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "828fc5d4a0742cffa623c1d2e64227a1d2e6fd463b77b8e672a1cc6ed201ea03",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "as-slice-0.2.1",
+      "proc_macro": false,
+      "published_members_verified": 10,
+      "shipped_registry_extras": 4,
+      "shipped_vendor_manifest_sha256": "828fc5d4a0742cffa623c1d2e64227a1d2e6fd463b77b8e672a1cc6ed201ea03"
+    },
+    {
+      "archive_sha256": "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "517cfc32839259cff188a6336ced39675b9fd1fbda905606ce3fc90590dcbb4b",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "autocfg-1.5.2",
+      "proc_macro": false,
+      "published_members_verified": 23,
+      "shipped_registry_extras": 3,
+      "shipped_vendor_manifest_sha256": "517cfc32839259cff188a6336ced39675b9fd1fbda905606ce3fc90590dcbb4b"
+    },
+    {
+      "archive_sha256": "0f321d77c20e19b92c39e7471cf986812cbb46659d2af674adc4331ef3f18394",
+      "build_scripts": [
+        "build.rs"
+      ],
+      "canonical_cargo_vendor_manifest_sha256": "33b11b11f1a76cbe800eb5532fe7f2d61baa7a11629967aff85908243f127ef2",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "av-scenechange-0.14.1",
+      "proc_macro": false,
+      "published_members_verified": 72,
+      "shipped_registry_extras": 6,
+      "shipped_vendor_manifest_sha256": "33b11b11f1a76cbe800eb5532fe7f2d61baa7a11629967aff85908243f127ef2"
+    },
+    {
+      "archive_sha256": "8cfddb07216410377231960af4fcab838eaa12e013417781b78bd95ee22077f8",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "c14f0953b47ea3780f744d8ec56925c3e119658918bb75598981cf4fd6ae7864",
+      "features_linux": [
+        "create",
+        "default",
+        "diff",
+        "estimate",
+        "nom",
+        "num-rational",
+        "parse",
+        "v_frame"
+      ],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "av1-grain-0.2.5",
+      "proc_macro": false,
+      "published_members_verified": 24,
+      "shipped_registry_extras": 8,
+      "shipped_vendor_manifest_sha256": "c14f0953b47ea3780f744d8ec56925c3e119658918bb75598981cf4fd6ae7864"
+    },
+    {
+      "archive_sha256": "7eff00be299a18769011411c9def0d827e8f2d7bf0c3dbf53633147a8867fd1f",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "6e5c8e1b16c4d75c0d6953d6eb02934ba98db35e37b50cab5be6ae0e634cc554",
+      "features_linux": [
+        "alloc",
+        "default",
+        "std"
+      ],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "bitstream-io-4.10.0",
+      "proc_macro": false,
+      "published_members_verified": 26,
+      "shipped_registry_extras": 4,
+      "shipped_vendor_manifest_sha256": "6e5c8e1b16c4d75c0d6953d6eb02934ba98db35e37b50cab5be6ae0e634cc554"
+    },
+    {
+      "archive_sha256": "f4ad8f11f288f48ca24471bbd51ac257aaeaaa07adae295591266b792902ae64",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "87a469438dce9d44653148487359311dbed4e548cc1e157f5b1ed09d27b3178a",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "built-0.8.0",
+      "proc_macro": false,
+      "published_members_verified": 17,
+      "shipped_registry_extras": 5,
+      "shipped_vendor_manifest_sha256": "87a469438dce9d44653148487359311dbed4e548cc1e157f5b1ed09d27b3178a"
+    },
+    {
+      "archive_sha256": "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "716ff99f63ec8577b3913782f3ddaa99e85725312a7d819a41a4449fd5599930",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": false,
+      "package": "bumpalo-3.20.4",
+      "proc_macro": false,
+      "published_members_verified": 20,
+      "shipped_registry_extras": 3,
+      "shipped_vendor_manifest_sha256": "716ff99f63ec8577b3913782f3ddaa99e85725312a7d819a41a4449fd5599930"
+    },
+    {
+      "archive_sha256": "6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "29fc2f0438295b36337fc6bc6994e8dbb13af5c3badc5820b3d6ab4dfcbbd74a",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": false,
+      "package": "cc-1.15.0",
+      "proc_macro": false,
+      "published_members_verified": 39,
+      "shipped_registry_extras": 5,
+      "shipped_vendor_manifest_sha256": "29fc2f0438295b36337fc6bc6994e8dbb13af5c3badc5820b3d6ab4dfcbbd74a"
+    },
+    {
+      "archive_sha256": "622f3fc73690be383c7214310406f28a90e6edeadc3cea882f9d71e495b9711a",
+      "build_scripts": [
+        "build.rs"
+      ],
+      "canonical_cargo_vendor_manifest_sha256": "a35f4d3847cf7d9f87806bdb7c8dc00143b05bae0f983f92a5d9ad05496d3609",
+      "features_linux": [
+        "default",
+        "std"
+      ],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "crossbeam-deque-0.8.8",
+      "proc_macro": false,
+      "published_members_verified": 15,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "a35f4d3847cf7d9f87806bdb7c8dc00143b05bae0f983f92a5d9ad05496d3609"
+    },
+    {
+      "archive_sha256": "dc74980687109a3b14c72fd458107bf0baa1da1a1a805e178d15501ba9b86d9d",
+      "build_scripts": [
+        "build.rs"
+      ],
+      "canonical_cargo_vendor_manifest_sha256": "1b5cf66c62bba2cf77a8294c42ded487357947cbf5c727acd6d858c582b10492",
+      "features_linux": [
+        "alloc",
+        "std"
+      ],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "crossbeam-epoch-0.9.21",
+      "proc_macro": false,
+      "published_members_verified": 26,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "1b5cf66c62bba2cf77a8294c42ded487357947cbf5c727acd6d858c582b10492"
+    },
+    {
+      "archive_sha256": "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6",
+      "build_scripts": [
+        "build.rs"
+      ],
+      "canonical_cargo_vendor_manifest_sha256": "6440ab4b915dff1863e3c3c2f165ddad5c7badfb819658ee637f73757593687a",
+      "features_linux": [
+        "default",
+        "std"
+      ],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "crossbeam-utils-0.8.23",
+      "proc_macro": false,
+      "published_members_verified": 32,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "6440ab4b915dff1863e3c3c2f165ddad5c7badfb819658ee637f73757593687a"
+    },
+    {
+      "archive_sha256": "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "105087fb2be6c02491cbb74b0a1a8297cad25d4480eaf0aa0787d53e49734a03",
+      "features_linux": [
+        "std",
+        "use_std"
+      ],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "either-1.19.0",
+      "proc_macro": false,
+      "published_members_verified": 15,
+      "shipped_registry_extras": 4,
+      "shipped_vendor_manifest_sha256": "105087fb2be6c02491cbb74b0a1a8297cad25d4480eaf0aa0787d53e49734a03"
+    },
+    {
+      "archive_sha256": "4711b213838dfee0117e3be6ac926007d7f433d7bbe33595975d4190cb07e6fc",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "732cb42e64ca163f67cf11585816b1599fc3b1bb787e602f5ad62dc7f9755ef8",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "equator-0.4.2",
+      "proc_macro": false,
+      "published_members_verified": 15,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "732cb42e64ca163f67cf11585816b1599fc3b1bb787e602f5ad62dc7f9755ef8"
+    },
+    {
+      "archive_sha256": "44f23cf4b44bfce11a86ace86f8a73ffdec849c9fd00a386a53d278bd9e81fb3",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "8eec61e0065e22270bd64a5bf0ddcfe056595ef805ce1995d2b84c5a35616d6f",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "equator-macro-0.4.2",
+      "proc_macro": true,
+      "published_members_verified": 7,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "8eec61e0065e22270bd64a5bf0ddcfe056595ef805ce1995d2b84c5a35616d6f"
+    },
+    {
+      "archive_sha256": "4bdf85a5bc8b49a7a104626cda0d7687a65acf630529b5486b88f92a0d1160c1",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "23630af60368e48ab999e48848cd5c145d7d5d54c9888d88566191f39c0dadc1",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": false,
+      "package": "find-msvc-tools-0.1.18",
+      "proc_macro": false,
+      "published_members_verified": 19,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "23630af60368e48ab999e48848cd5c145d7d5d54c9888d88566191f39c0dadc1"
+    },
+    {
+      "archive_sha256": "899def5c37c4fd7b2664648c28120ecec138e4d395b459e5ca34f9cce2dd77fd",
+      "build_scripts": [
+        "build.rs"
+      ],
+      "canonical_cargo_vendor_manifest_sha256": "14c298cd1a4a21f9f1c596e5003f066a7a3971db79b6065a7d21c8f549798574",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": false,
+      "package": "getrandom-0.3.4",
+      "proc_macro": false,
+      "published_members_verified": 43,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "14c298cd1a4a21f9f1c596e5003f066a7a3971db79b6065a7d21c8f549798574"
+    },
+    {
+      "archive_sha256": "5f75376cdd048a779756122d303fbc591883b726d51683b0d6f681990d188f3f",
+      "build_scripts": [
+        "build.rs"
+      ],
+      "canonical_cargo_vendor_manifest_sha256": "bc1bf089e60615e9b5d12d6e4758b51caf67bedcd28ff7122d8e5fb3187c4f66",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": false,
+      "package": "getrandom-0.4.4",
+      "proc_macro": false,
+      "published_members_verified": 48,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "bc1bf089e60615e9b5d12d6e4758b51caf67bedcd28ff7122d8e5fb3187c4f66"
+    },
+    {
+      "archive_sha256": "c34819042dc3d3971c46c2190835914dfbe0c3c13f61449b2997f4e9722dfa60",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "9ed2ffccbf0e175a330394984525a9c27611d23c56a9340d28ef4770ee9c408a",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": false,
+      "package": "interpolate_name-0.2.4",
+      "proc_macro": true,
+      "published_members_verified": 11,
+      "shipped_registry_extras": 3,
+      "shipped_vendor_manifest_sha256": "9ed2ffccbf0e175a330394984525a9c27611d23c56a9340d28ef4770ee9c408a"
+    },
+    {
+      "archive_sha256": "2b192c782037fadd9cfa75548310488aabdbf3d2da73885b31bd0abd03351285",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "11327c7e523375cbbad65b7b3fec7587023a78c00ed680271946b72d80a378d8",
+      "features_linux": [
+        "default",
+        "use_alloc",
+        "use_std"
+      ],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "itertools-0.14.0",
+      "proc_macro": false,
+      "published_members_verified": 88,
+      "shipped_registry_extras": 7,
+      "shipped_vendor_manifest_sha256": "11327c7e523375cbbad65b7b3fec7587023a78c00ed680271946b72d80a378d8"
+    },
+    {
+      "archive_sha256": "a1cd2b3c7d559deea925c21c9ec750b70fccb124d77d9d66bdaad54796a61be2",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "cea74e30ea4688f6b421681c33e26f81b06582c707dce167746de1bd6eb187ba",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": false,
+      "package": "jobserver-0.1.36",
+      "proc_macro": false,
+      "published_members_verified": 23,
+      "shipped_registry_extras": 6,
+      "shipped_vendor_manifest_sha256": "cea74e30ea4688f6b421681c33e26f81b06582c707dce167746de1bd6eb187ba"
+    },
+    {
+      "archive_sha256": "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308",
+      "build_scripts": [
+        "build.rs"
+      ],
+      "canonical_cargo_vendor_manifest_sha256": "ae1760edec993af8aa1bd66d7e36f44dfb95723c1f1683b842a4d06f01e9e4f8",
+      "features_linux": [
+        "default",
+        "std"
+      ],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "libc-0.2.192",
+      "proc_macro": false,
+      "published_members_verified": 477,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "ae1760edec993af8aa1bd66d7e36f44dfb95723c1f1683b842a4d06f01e9e4f8"
+    },
+    {
+      "archive_sha256": "a9fd2f41a1cba099f79a0b6b6c35656cf7c03351a7bae8ff0f28f25270f929d2",
+      "build_scripts": [
+        "build.rs"
+      ],
+      "canonical_cargo_vendor_manifest_sha256": "f6871fde51167dafedab42374da45a1e61e7c05eb7dc8e4ab81cf211b7bc59ff",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": false,
+      "package": "libfuzzer-sys-0.4.13",
+      "proc_macro": false,
+      "published_members_verified": 67,
+      "shipped_registry_extras": 3,
+      "shipped_vendor_manifest_sha256": "f6871fde51167dafedab42374da45a1e61e7c05eb7dc8e4ab81cf211b7bc59ff"
+    },
+    {
+      "archive_sha256": "8ea1f30cedd69f0a2954655f7188c6a834246d2bcf1e315e2ac40c4b24dc9519",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "17bd8046bcca364e1a539a923b66ba645ee993d30ca0f9f92cd9dc8e7309c9b6",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "maybe-rayon-0.1.1",
+      "proc_macro": false,
+      "published_members_verified": 8,
+      "shipped_registry_extras": 3,
+      "shipped_vendor_manifest_sha256": "17bd8046bcca364e1a539a923b66ba645ee993d30ca0f9f92cd9dc8e7309c9b6"
+    },
+    {
+      "archive_sha256": "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "0c72f9e1040c61e0e16e4628a92beed2401f2edfea3185e421b5ab0c334a4314",
+      "features_linux": [
+        "alloc",
+        "std"
+      ],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "memchr-2.8.4",
+      "proc_macro": false,
+      "published_members_verified": 59,
+      "shipped_registry_extras": 5,
+      "shipped_vendor_manifest_sha256": "0c72f9e1040c61e0e16e4628a92beed2401f2edfea3185e421b5ab0c334a4314"
+    },
+    {
+      "archive_sha256": "650eef8c711430f1a879fdd01d4745a7deea475becfb90269c06775983bbf086",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "bf329f67aaad862d8ba71683ef7b29b346e6220cb5b2abb49f268371ac17ef79",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "new_debug_unreachable-1.0.6",
+      "proc_macro": false,
+      "published_members_verified": 11,
+      "shipped_registry_extras": 4,
+      "shipped_vendor_manifest_sha256": "bf329f67aaad862d8ba71683ef7b29b346e6220cb5b2abb49f268371ac17ef79"
+    },
+    {
+      "archive_sha256": "418abd1b6d34fbf6cae440dc874771b0525a604428704c76e48b29a5e67b8003",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "418de8a3f5b8f7e5f333395e3020ee628ee584ae12f2991f0546fa227185d851",
+      "features_linux": [
+        "alloc",
+        "default",
+        "std"
+      ],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "no_std_io2-0.9.4",
+      "proc_macro": false,
+      "published_members_verified": 19,
+      "shipped_registry_extras": 4,
+      "shipped_vendor_manifest_sha256": "418de8a3f5b8f7e5f333395e3020ee628ee584ae12f2991f0546fa227185d851"
+    },
+    {
+      "archive_sha256": "df9761775871bdef83bee530e60050f7e54b1105350d6884eb0fb4f46c2f9405",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "9bb9a4ab2e509b07e151377fe8d86e13e385f0ceca45c816b303994821062086",
+      "features_linux": [
+        "alloc",
+        "default",
+        "std"
+      ],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "nom-8.0.0",
+      "proc_macro": false,
+      "published_members_verified": 53,
+      "shipped_registry_extras": 3,
+      "shipped_vendor_manifest_sha256": "9bb9a4ab2e509b07e151377fe8d86e13e385f0ceca45c816b303994821062086"
+    },
+    {
+      "archive_sha256": "0676bb32a98c1a483ce53e500a81ad9c3d5b3f7c920c28c24e9cb0980d0b5bc8",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "3024d4ec46e06d2471a1c2447a71053bb0d9bd300d9d7fea86b2d0bdfda7c03c",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "noop_proc_macro-0.3.0",
+      "proc_macro": true,
+      "published_members_verified": 9,
+      "shipped_registry_extras": 3,
+      "shipped_vendor_manifest_sha256": "3024d4ec46e06d2471a1c2447a71053bb0d9bd300d9d7fea86b2d0bdfda7c03c"
+    },
+    {
+      "archive_sha256": "c89e69e7e0f03bea5ef08013795c25018e101932225a656383bd384495ecc367",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "06a698f9f16b7e43c1713c0e137922a81c520b2f1f2a98ffa9aaf9103ee8062b",
+      "features_linux": [
+        "std"
+      ],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "num-bigint-0.4.8",
+      "proc_macro": false,
+      "published_members_verified": 53,
+      "shipped_registry_extras": 3,
+      "shipped_vendor_manifest_sha256": "06a698f9f16b7e43c1713c0e137922a81c520b2f1f2a98ffa9aaf9103ee8062b"
+    },
+    {
+      "archive_sha256": "ed3955f1a9c7c0c15e092f9c887db08b1fc683305fdf6eb6684f22555355e202",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "9ad37c0f41494e9f0c0fa8e9980ebb2ed5e4b07580f3dc5f2dd98498e109537f",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "num-derive-0.4.2",
+      "proc_macro": true,
+      "published_members_verified": 22,
+      "shipped_registry_extras": 3,
+      "shipped_vendor_manifest_sha256": "9ad37c0f41494e9f0c0fa8e9980ebb2ed5e4b07580f3dc5f2dd98498e109537f"
+    },
+    {
+      "archive_sha256": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "7121b14b45d395f5803bdfcb82044f314f67dda7dd0747ceebd3a814c6e5774e",
+      "features_linux": [
+        "i128",
+        "std"
+      ],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "num-integer-0.1.47",
+      "proc_macro": false,
+      "published_members_verified": 17,
+      "shipped_registry_extras": 3,
+      "shipped_vendor_manifest_sha256": "7121b14b45d395f5803bdfcb82044f314f67dda7dd0747ceebd3a814c6e5774e"
+    },
+    {
+      "archive_sha256": "f83d14da390562dca69fc84082e73e548e1ad308d24accdedd2720017cb37824",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "34ff0f4d8ac8bb756506386b98e639fe020b4a834ab253a0ba717331709defc1",
+      "features_linux": [
+        "default",
+        "num-bigint",
+        "std"
+      ],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "num-rational-0.4.2",
+      "proc_macro": false,
+      "published_members_verified": 10,
+      "shipped_registry_extras": 3,
+      "shipped_vendor_manifest_sha256": "34ff0f4d8ac8bb756506386b98e639fe020b4a834ab253a0ba717331709defc1"
+    },
+    {
+      "archive_sha256": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+      "build_scripts": [
+        "build.rs"
+      ],
+      "canonical_cargo_vendor_manifest_sha256": "3971cd307038568ad2ee41ad7116497f41d24932e084cc6ccf8f101d1180bc57",
+      "features_linux": [
+        "default",
+        "i128",
+        "std"
+      ],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "num-traits-0.2.19",
+      "proc_macro": false,
+      "published_members_verified": 29,
+      "shipped_registry_extras": 3,
+      "shipped_vendor_manifest_sha256": "3971cd307038568ad2ee41ad7116497f41d24932e084cc6ccf8f101d1180bc57"
+    },
+    {
+      "archive_sha256": "57c0d7b74b563b49d38dae00a0c37d4d6de9b432382b2892f0574ddcae73fd0a",
+      "build_scripts": [
+        "build.rs"
+      ],
+      "canonical_cargo_vendor_manifest_sha256": "766d7c66ad4b7c4f99d184ca306fc1ec0970e8cf2dda7563aae84d69b2ad4294",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "paste-1.0.15",
+      "proc_macro": true,
+      "published_members_verified": 47,
+      "shipped_registry_extras": 5,
+      "shipped_vendor_manifest_sha256": "766d7c66ad4b7c4f99d184ca306fc1ec0970e8cf2dda7563aae84d69b2ad4294"
+    },
+    {
+      "archive_sha256": "35fb2e5f958ec131621fdd531e9fc186ed768cbe395337403ae56c17a74c68ec",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "cb38ee620fab3dfc9b17633fdc899e86124001ba5e6e2b4c3f472118306d74a9",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "pastey-0.1.1",
+      "proc_macro": true,
+      "published_members_verified": 21,
+      "shipped_registry_extras": 9,
+      "shipped_vendor_manifest_sha256": "cb38ee620fab3dfc9b17633fdc899e86124001ba5e6e2b4c3f472118306d74a9"
+    },
+    {
+      "archive_sha256": "85eae3c4ed2f50dcfe72643da4befc30deadb458a9b590d720cde2f2b1e97da9",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "47cf566384b7c2ceeb5a53c44ffda060b6555413fae9aaea4bb953e34faa1cba",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": false,
+      "package": "ppv-lite86-0.2.21",
+      "proc_macro": false,
+      "published_members_verified": 12,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "47cf566384b7c2ceeb5a53c44ffda060b6555413fae9aaea4bb953e34faa1cba"
+    },
+    {
+      "archive_sha256": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+      "build_scripts": [
+        "build.rs"
+      ],
+      "canonical_cargo_vendor_manifest_sha256": "68cbe555b730d587a5ccb055951ef8585906633ce4743540f7d3949c37fd838e",
+      "features_linux": [
+        "default",
+        "proc-macro"
+      ],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "proc-macro2-1.0.107",
+      "proc_macro": false,
+      "published_members_verified": 33,
+      "shipped_registry_extras": 5,
+      "shipped_vendor_manifest_sha256": "68cbe555b730d587a5ccb055951ef8585906633ce4743540f7d3949c37fd838e"
+    },
+    {
+      "archive_sha256": "3d595e54a326bc53c1c197b32d295e14b169e3cfeaa8dc82b529f947fba6bcf5",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "fdf9760373b4193a1494dddc770bb894f229093d174a55d5c7b1f6b7edfda66c",
+      "features_linux": [
+        "default",
+        "procmacros",
+        "profiling-procmacros"
+      ],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "profiling-1.0.18",
+      "proc_macro": false,
+      "published_members_verified": 13,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "fdf9760373b4193a1494dddc770bb894f229093d174a55d5c7b1f6b7edfda66c"
+    },
+    {
+      "archive_sha256": "4488a4a36b9a4ba6b9334a32a39971f77c1436ec82c38707bce707699cc3bbcb",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "d38daf71e1a874505167a58fca95accd11f554fe4cf2162b1163e938dfe6801a",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "profiling-procmacros-1.0.18",
+      "proc_macro": true,
+      "published_members_verified": 6,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "d38daf71e1a874505167a58fca95accd11f554fe4cf2162b1163e938dfe6801a"
+    },
+    {
+      "archive_sha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001",
+      "build_scripts": [
+        "build.rs"
+      ],
+      "canonical_cargo_vendor_manifest_sha256": "ae5655722f4dfc7cf7bf0244963e912c4a29a2daf50214ca58baec9b241de27b",
+      "features_linux": [
+        "default",
+        "proc-macro"
+      ],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "quote-1.0.47",
+      "proc_macro": false,
+      "published_members_verified": 35,
+      "shipped_registry_extras": 5,
+      "shipped_vendor_manifest_sha256": "ae5655722f4dfc7cf7bf0244963e912c4a29a2daf50214ca58baec9b241de27b"
+    },
+    {
+      "archive_sha256": "69cdb34c158ceb288df11e18b4bd39de994f6657d83847bdffdbd7f346754b0f",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "e6e7307128a5e22bf7407c1a6d778292a388d0bf572513d2f7e7eb4457999910",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": false,
+      "package": "r-efi-5.3.0",
+      "proc_macro": false,
+      "published_members_verified": 69,
+      "shipped_registry_extras": 5,
+      "shipped_vendor_manifest_sha256": "e6e7307128a5e22bf7407c1a6d778292a388d0bf572513d2f7e7eb4457999910"
+    },
+    {
+      "archive_sha256": "985ede7b27e96936c369ba18787c9178af0ef38d130792fc88e936242a7071c4",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "d43c96dc59d4c46131b2a9f74d55d2b247a8347d0686aa9ef55804d9f267994e",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": false,
+      "package": "r-efi-7.2.0",
+      "proc_macro": false,
+      "published_members_verified": 79,
+      "shipped_registry_extras": 5,
+      "shipped_vendor_manifest_sha256": "d43c96dc59d4c46131b2a9f74d55d2b247a8347d0686aa9ef55804d9f267994e"
+    },
+    {
+      "archive_sha256": "b9ef1d0d795eb7d84685bca4f72f3649f064e6641543d3a8c415898726a57b41",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "36d3a43affb294258f9957d1d412ed6ca44c9c16293cb32b8976b58098be1e8e",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": false,
+      "package": "rand-0.9.5",
+      "proc_macro": false,
+      "published_members_verified": 40,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "36d3a43affb294258f9957d1d412ed6ca44c9c16293cb32b8976b58098be1e8e"
+    },
+    {
+      "archive_sha256": "d3022b5f1df60f26e1ffddd6c66e8aa15de382ae63b3a0c1bfc0e4d3e3f325cb",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "23e9d08be24550755b7f1069ba6f1bfac6e0eac0144826317381434b894c5531",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": false,
+      "package": "rand_chacha-0.9.0",
+      "proc_macro": false,
+      "published_members_verified": 12,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "23e9d08be24550755b7f1069ba6f1bfac6e0eac0144826317381434b894c5531"
+    },
+    {
+      "archive_sha256": "76afc826de14238e6e8c374ddcc1fa19e374fd8dd986b0d2af0d02377261d83c",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "5f52e9702629ee10ebb556366dba5a0d96c0b7481891ed7e2859d4614906bd6f",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": false,
+      "package": "rand_core-0.9.5",
+      "proc_macro": false,
+      "published_members_verified": 14,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "5f52e9702629ee10ebb556366dba5a0d96c0b7481891ed7e2859d4614906bd6f"
+    },
+    {
+      "archive_sha256": "43b6dd56e85d9483277cde964fd1bdb0428de4fec5ebba7540995639a21cb32b",
+      "build_scripts": [
+        "build.rs"
+      ],
+      "canonical_cargo_vendor_manifest_sha256": "aec5a48124eb69062657cd9ba1e2eaa8a310e3793bab58b002dca25641d80823",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "rav1e-0.8.1",
+      "proc_macro": false,
+      "published_members_verified": 222,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "aec5a48124eb69062657cd9ba1e2eaa8a310e3793bab58b002dca25641d80823"
+    },
+    {
+      "archive_sha256": "fb39b166781f92d482534ef4b4b1b2568f42613b53e5b6c160e24cfbfa30926d",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "6bedb474d39b226246df17b9bd3e328ef425ecccfdda2b7a7b5ad1c99be7d161",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "rayon-1.12.0",
+      "proc_macro": false,
+      "published_members_verified": 127,
+      "shipped_registry_extras": 3,
+      "shipped_vendor_manifest_sha256": "6bedb474d39b226246df17b9bd3e328ef425ecccfdda2b7a7b5ad1c99be7d161"
+    },
+    {
+      "archive_sha256": "22e18b0f0062d30d4230b2e85ff77fdfe4326feb054b9783a3460d8435c8ab91",
+      "build_scripts": [
+        "build.rs"
+      ],
+      "canonical_cargo_vendor_manifest_sha256": "f245ba098b3bea3f17d82f76dd6bd506d45e5bf7426adf4030e66b4273a82617",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": "rayon-core",
+      "linux_resolved": true,
+      "package": "rayon-core-1.13.0",
+      "proc_macro": false,
+      "published_members_verified": 42,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "f245ba098b3bea3f17d82f76dd6bd506d45e5bf7426adf4030e66b4273a82617"
+    },
+    {
+      "archive_sha256": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f",
+      "build_scripts": [
+        "build/build.rs"
+      ],
+      "canonical_cargo_vendor_manifest_sha256": "804bfc68298342933775548ad4120f6fee0468b1d0aacd8cba1724f001dd3f0c",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": false,
+      "package": "rustversion-1.0.23",
+      "proc_macro": true,
+      "published_members_verified": 39,
+      "shipped_registry_extras": 5,
+      "shipped_vendor_manifest_sha256": "804bfc68298342933775548ad4120f6fee0468b1d0aacd8cba1724f001dd3f0c"
+    },
+    {
+      "archive_sha256": "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "c0ce6ea71587c39eea4ffdf9b62e388a95d51f5da4baac21302dd1bc0a3e7657",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": false,
+      "package": "shlex-2.0.1",
+      "proc_macro": false,
+      "published_members_verified": 13,
+      "shipped_registry_extras": 4,
+      "shipped_vendor_manifest_sha256": "c0ce6ea71587c39eea4ffdf9b62e388a95d51f5da4baac21302dd1bc0a3e7657"
+    },
+    {
+      "archive_sha256": "f48ea32978b7ad365bd1ecce83827746d5d50dc006a8c85112b7acc3c716e3e7",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "5a0d725ce5ab8b6e6250f833b479ff7f21a31cbe3c200de3c386ce9d3c808eb3",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "simd_helpers-0.1.1",
+      "proc_macro": true,
+      "published_members_verified": 13,
+      "shipped_registry_extras": 4,
+      "shipped_vendor_manifest_sha256": "5a0d725ce5ab8b6e6250f833b479ff7f21a31cbe3c200de3c386ce9d3c808eb3"
+    },
+    {
+      "archive_sha256": "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "bb14982f4ebbcf689a5343613571591c863cd60f600049a3a4eb33f25646dcc2",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "stable_deref_trait-1.2.1",
+      "proc_macro": false,
+      "published_members_verified": 9,
+      "shipped_registry_extras": 3,
+      "shipped_vendor_manifest_sha256": "bb14982f4ebbcf689a5343613571591c863cd60f600049a3a4eb33f25646dcc2"
+    },
+    {
+      "archive_sha256": "872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "ec2cc3ac5022ceb55ef8fe40317a6ee6f3d6d01b3402128414cb01737abdd693",
+      "features_linux": [
+        "clone-impls",
+        "default",
+        "derive",
+        "extra-traits",
+        "fold",
+        "full",
+        "parsing",
+        "printing",
+        "proc-macro"
+      ],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "syn-2.0.119",
+      "proc_macro": false,
+      "published_members_verified": 105,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "ec2cc3ac5022ceb55ef8fe40317a6ee6f3d6d01b3402128414cb01737abdd693"
+    },
+    {
+      "archive_sha256": "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "ae1ce4767d4063e4078457d507265bdea0cbd342339dd19b3322d2d32fc70175",
+      "features_linux": [
+        "clone-impls",
+        "default",
+        "derive",
+        "extra-traits",
+        "full",
+        "parsing",
+        "printing",
+        "proc-macro",
+        "visit",
+        "visit-mut"
+      ],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "syn-3.0.10",
+      "proc_macro": false,
+      "published_members_verified": 104,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "ae1ce4767d4063e4078457d507265bdea0cbd342339dd19b3322d2d32fc70175"
+    },
+    {
+      "archive_sha256": "c21300cb2a837045128c2d4c73955e9e85128ad08d789c1b41c24ee1b116d8d6",
+      "build_scripts": [
+        "build.rs"
+      ],
+      "canonical_cargo_vendor_manifest_sha256": "726c39f55b71d1b2c06c1c1f233bb7781e7e1686416cc39bac496884cc923fd4",
+      "features_linux": [
+        "default",
+        "std"
+      ],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "thiserror-2.0.24",
+      "proc_macro": false,
+      "published_members_verified": 107,
+      "shipped_registry_extras": 5,
+      "shipped_vendor_manifest_sha256": "726c39f55b71d1b2c06c1c1f233bb7781e7e1686416cc39bac496884cc923fd4"
+    },
+    {
+      "archive_sha256": "a34eeede7ab47a68da2c8682932c532f95f05d48040854615b1abea0beb3f2a1",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "9bce30f653dcde8fb000204577628a12a12c0588488c017ae0e2557aa3e57dbf",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "thiserror-impl-2.0.24",
+      "proc_macro": true,
+      "published_members_verified": 17,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "9bce30f653dcde8fb000204577628a12a12c0588488c017ae0e2557aa3e57dbf"
+    },
+    {
+      "archive_sha256": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "4cbe1167eeb2520f4ac1c4160be068965477c0a5d51de39a4983d233adc79d16",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "unicode-ident-1.0.27",
+      "proc_macro": false,
+      "published_members_verified": 26,
+      "shipped_registry_extras": 7,
+      "shipped_vendor_manifest_sha256": "4cbe1167eeb2520f4ac1c4160be068965477c0a5d51de39a4983d233adc79d16"
+    },
+    {
+      "archive_sha256": "666b7727c8875d6ab5db9533418d7c764233ac9c0cff1d469aec8fa127597be2",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "f6b292c73baedc000ec5f42cd111d673fed60616d86e8763772879b4a69e8813",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "v_frame-0.3.9",
+      "proc_macro": false,
+      "published_members_verified": 16,
+      "shipped_registry_extras": 4,
+      "shipped_vendor_manifest_sha256": "f6b292c73baedc000ec5f42cd111d673fed60616d86e8763772879b4a69e8813"
+    },
+    {
+      "archive_sha256": "0562428422c63773dad2c345a1882263bbf4d65cf3f42e90921f787ef5ad58e7",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "23d031cc95ba8eb887f7c0bfc9cb13b19341f37fd3813bd07c7ff9773cd4aeae",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": false,
+      "package": "wasip2-1.0.1+wasi-0.2.4",
+      "proc_macro": false,
+      "published_members_verified": 51,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "23d031cc95ba8eb887f7c0bfc9cb13b19341f37fd3813bd07c7ff9773cd4aeae"
+    },
+    {
+      "archive_sha256": "a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c",
+      "build_scripts": [
+        "build.rs"
+      ],
+      "canonical_cargo_vendor_manifest_sha256": "5a488ebb6f55c92feece0da0c52ccdc7846fbfd514aadcb002fe998a68c4f5df",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": false,
+      "package": "wasm-bindgen-0.2.130",
+      "proc_macro": false,
+      "published_members_verified": 27,
+      "shipped_registry_extras": 3,
+      "shipped_vendor_manifest_sha256": "5a488ebb6f55c92feece0da0c52ccdc7846fbfd514aadcb002fe998a68c4f5df"
+    },
+    {
+      "archive_sha256": "6e931a02a39abdbf66966fc35902b5ed58344750a70885bed4ebb3d8eaf28ed9",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "69e48b134144d64f994aa96d4a350ce18379ae752343df1aa6a8bd53ea8ce53e",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": false,
+      "package": "wasm-bindgen-macro-0.2.130",
+      "proc_macro": true,
+      "published_members_verified": 9,
+      "shipped_registry_extras": 3,
+      "shipped_vendor_manifest_sha256": "69e48b134144d64f994aa96d4a350ce18379ae752343df1aa6a8bd53ea8ce53e"
+    },
+    {
+      "archive_sha256": "2ca4b54280e455bd831e33a6b8e734baf432fe63fbc35c42ac14ce67a043a53a",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "65446dd9e6f33e5d6815d6b778855844d8f9f4a2f358f9a897b909f1b8df21f7",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": false,
+      "package": "wasm-bindgen-macro-support-0.2.130",
+      "proc_macro": false,
+      "published_members_verified": 14,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "65446dd9e6f33e5d6815d6b778855844d8f9f4a2f358f9a897b909f1b8df21f7"
+    },
+    {
+      "archive_sha256": "3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e",
+      "build_scripts": [
+        "build.rs"
+      ],
+      "canonical_cargo_vendor_manifest_sha256": "6ddd98d415cbde88b99d1b1f9a8b72ffcc142ea452233ff805ecb27ece0825a7",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": "wasm_bindgen",
+      "linux_resolved": false,
+      "package": "wasm-bindgen-shared-0.2.130",
+      "proc_macro": false,
+      "published_members_verified": 11,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "6ddd98d415cbde88b99d1b1f9a8b72ffcc142ea452233ff805ecb27ece0825a7"
+    },
+    {
+      "archive_sha256": "f17a85883d4e6d00e8a97c586de764dabcc06133f7f1d55dce5cdc070ad7fe59",
+      "build_scripts": [
+        "build.rs"
+      ],
+      "canonical_cargo_vendor_manifest_sha256": "77eafe01ce54bf688329f3f3d29141744679c265716c1df53418822b36fa9c20",
+      "features_linux": [],
+      "intentional_omissions": [
+        "src/rt/libwit_bindgen_cabi.a",
+        "src/rt/wit_bindgen_cabi.o",
+        "src/rt/wit_bindgen_cabi_realloc.o",
+        "src/rt/wit_bindgen_cabi_wasip3.o",
+        "wasi-cli@0.2.0.wasm"
+      ],
+      "links_metadata": null,
+      "linux_resolved": false,
+      "package": "wit-bindgen-0.46.0",
+      "proc_macro": false,
+      "published_members_verified": 35,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "3603be0866a1b6227fb8330a16d154ce6511a22e87dd9ae3ea564f4ceb899d13"
+    },
+    {
+      "archive_sha256": "7a5a4b21e1a62b67a2970e6831bc091d7b87e119e7f9791aef9702e3bef04448",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "16b785a088b013c16e93dd121b290acf7f6fb9c7b67a27ba16b6ff0731288109",
+      "features_linux": [],
+      "intentional_omissions": [
+        "scripts/id_rsa.enc"
+      ],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "y4m-0.8.0",
+      "proc_macro": false,
+      "published_members_verified": 12,
+      "shipped_registry_extras": 4,
+      "shipped_vendor_manifest_sha256": "ee2e18ea964d31edc2345641275e230883d97f75f8f85e63bd8886567bdc9010"
+    },
+    {
+      "archive_sha256": "cba8a86aee14fc8cc6c208af60854b3d4ab7185a9a369a12c648faa2716ff42a",
+      "build_scripts": [
+        "build.rs"
+      ],
+      "canonical_cargo_vendor_manifest_sha256": "f9bd4ab5a16f163a5c1edaa956cea4b08561fa8850d0203fe636b3df93f07485",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": false,
+      "package": "zerocopy-0.8.66",
+      "proc_macro": false,
+      "published_members_verified": 409,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "f9bd4ab5a16f163a5c1edaa956cea4b08561fa8850d0203fe636b3df93f07485"
+    },
+    {
+      "archive_sha256": "f89bca3b96ceb3cfcb4572790402f977442270d252b9a8504ebc258760c55f94",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": "d5dae0d3d78f0bd87725ee4cd3268cca299f3cea52a54aeb730be4cdb1d14c8c",
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": false,
+      "package": "zerocopy-derive-0.8.66",
+      "proc_macro": true,
+      "published_members_verified": 181,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "d5dae0d3d78f0bd87725ee4cd3268cca299f3cea52a54aeb730be4cdb1d14c8c"
+    }
+  ],
+  "omissions": [
+    {
+      "package": "wit-bindgen-0.46.0",
+      "path": "src/rt/libwit_bindgen_cabi.a",
+      "reason": "Unused prebuilt WASI artifact; this draft verifies Linux only.",
+      "sha256": "4ac348f17776441d20db02cf6e0fb40ff5f31c0cb326eb53b289974219dbebf2"
+    },
+    {
+      "package": "wit-bindgen-0.46.0",
+      "path": "src/rt/wit_bindgen_cabi.o",
+      "reason": "Unused prebuilt WASI artifact; this draft verifies Linux only.",
+      "sha256": "aa94fc26a2829b9da6ca20b14eb5a14cf8c195a615fcaeb7ed47db3c2e0bdbeb"
+    },
+    {
+      "package": "wit-bindgen-0.46.0",
+      "path": "src/rt/wit_bindgen_cabi_realloc.o",
+      "reason": "Unused prebuilt WASI artifact; this draft verifies Linux only.",
+      "sha256": "029c7cc5104b17890d248767b3d9057bcd99e82427c00992dd660e725a867c93"
+    },
+    {
+      "package": "wit-bindgen-0.46.0",
+      "path": "src/rt/wit_bindgen_cabi_wasip3.o",
+      "reason": "Unused prebuilt WASI artifact; this draft verifies Linux only.",
+      "sha256": "a5f701492faa0c6f27e21c33572123bcfeadab2c9f41d6e5c8f896535824e617"
+    },
+    {
+      "package": "wit-bindgen-0.46.0",
+      "path": "wasi-cli@0.2.0.wasm",
+      "reason": "Unused prebuilt WASI artifact; this draft verifies Linux only.",
+      "sha256": "60b274319c9dce183269a0e3ad922b8ee4ead915f34d171de9da23a390863119"
+    },
+    {
+      "package": "y4m-0.8.0",
+      "path": "scripts/id_rsa.enc",
+      "reason": "Unused upstream encrypted CI documentation deployment credential, not shipped.",
+      "sha256": "0d9a526c3c2a27c2e579f6b53b222f4b14e642482802dbccd685bd19263a4897"
+    }
+  ],
+  "profile": "Linux x86_64 Rust 1.85.1; dependency source review, not distribution clearance",
+  "resolution_source": "crates.io Cargo sparse index and published .crate bytes"
+}

@@ -9,6 +9,7 @@ rust-version = "1.85.1"
 publish = false
 
 [dependencies]
+rav1e = { version = "=0.8.1", default-features = false }
 fm-core = { path = "../../crates/fm-core" }
 symphonia-core = { version = "=0.5.5", default-features = false }
 symphonia-bundle-mp3 = { version = "=0.5.5", default-features = false, features = ["mp1", "mp2", "mp3"] }

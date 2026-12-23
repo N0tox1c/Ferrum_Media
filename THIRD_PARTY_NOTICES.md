@@ -21,3 +21,8 @@ It does not relicense third-party materials.
 This snapshot is engineering work in progress, not an authorized product
 release. This notice does not establish a completed provenance, distribution,
 codec-patent or legal audit.
+
+## AV1 encoder (Wave08)
+- rav1e 0.8.1 is distributed under BSD-2-Clause and retains its upstream LICENSE and PATENTS files. The AOM Patent License 1.0 is reproduced verbatim in `PATENTS-AV1.txt`. Preserve the applicable license and patent notices in source and binary distributions.
+- The AV1 encoder is a bounded Rust software profile using the pinned rav1e crate, not an original implementation of the entire AV1 specification, not an FFmpeg wrapper, and not a patent-clearance determination.
+- External dav1d used by a separately configured FFmpeg reference binary is only a qualification oracle, not a Ferrum runtime dependency. See the exact profile and provenance in the Wave08 report.

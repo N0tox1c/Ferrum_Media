@@ -321,3 +321,13 @@ AAC-LC, Vorbis I. AC-3 parser added. See docs/reports/R03_PREPARATION_07.md.
 Use offline Cargo from drafts/r03 because its .cargo/config.toml
 defines the vendored registry. Full R03 OPEN.
 Linux debug/release each 186/186 tests and 129/129 scenario checks.
+
+### R03 video codec wave 08 (isolated)
+
+72 mapped native Rust codec operations, including the first actual AV1 Main
+still-picture encoder via pinned rav1e 0.8.1 and bidirectional qtrle, v210,
+yuv4, plus progressive MPEG-2 packet framing. No FFmpeg runtime dependency.
+Linux debug/release: each 202/202 tests and 164/164 scenario checks.
+AV1 inter-frame encoding/decoding and the full R03 gate remain OPEN.
+See [R03 Wave08 report](docs/reports/R03_PREPARATION_08.md), reference profiles
+and exact candidate evidence in docs/reports/evidence/R03_LINUX_WAVE08.

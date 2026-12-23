@@ -220,6 +220,47 @@ fn run(args:&[String])->Result<Vec<u8>> {
     if args.len()==4&&args[0]=="audio-sequence-decode" {
         return run_audio_sequence(&args[1],args[2].parse().map_err(|_|invalid("bad rate"))?,args[3].parse().map_err(|_|invalid("bad channels"))?)
     }
+    if (args.len()==1||args.len()==2)&&args[0]=="mpeg2-parse" {
+        use fm_r03_draft::mpeg_video_parser08::{Mpeg2VideoParser,Mpeg2AccessUnit};
+        use fm_core::cancellation::CancellationSource;
+        let chunk=if args.len()==2 {args[1].parse::<usize>().map_err(|_|invalid("bad MPEG-2 fixture chunk"))?}else{17};
+        if !(1..=65536).contains(&chunk){return Err(invalid("MPEG-2 fixture chunk outside 1..65536"));}
+        let input=read_bound(16*1024*1024)?;
+        let token=CancellationSource::new(None).token();
+        let mut parser=Mpeg2VideoParser::new(StreamId(0),Epoch(0),MemoryBudget::new(2*1024*1024));
+        let mut pos=0;let mut output=Vec::new();let mut count=0usize;
+        let mut record=|au:Mpeg2AccessUnit|->Result<()>{
+            count+=1;if count>8192{return Err(invalid("MPEG-2 fixture access-unit count limit"));}
+            let pkt=au.packet;
+            if pkt.pts().is_some()||pkt.dts().is_some(){return Err(state("MPEG-2 parser synthesized timestamps"));}
+            let d=pkt.duration().ok_or_else(||state("missing MPEG-2 duration"))?;
+            if d.ticks()!=1{return Err(state("unexpected MPEG-2 duration"));}
+            let len=u32::try_from(pkt.payload().len()).map_err(|_|state("MPEG-2 fixture payload length"))?;
+            output.extend_from_slice(&au.epoch_byte_offset.to_be_bytes());
+            output.extend_from_slice(&len.to_be_bytes());
+            output.push(au.picture_type);output.push(u8::from(pkt.flags().key));
+            output.extend_from_slice(&au.temporal_reference.to_be_bytes());
+            output.extend_from_slice(&au.width.to_be_bytes());output.extend_from_slice(&au.height.to_be_bytes());
+            output.extend_from_slice(&d.base().num().to_be_bytes());output.extend_from_slice(&d.base().den().to_be_bytes());
+            output.extend_from_slice(pkt.payload().as_slice());Ok(())
+        };
+        while pos<input.len(){
+            let end=(pos+chunk).min(input.len());
+            let fed=parser.feed(&input[pos..end],&token)?;pos+=fed.consumed;
+            match parser.pull(&token)? {
+                PullOutcome::Item(au)=>record(au)?,
+                PullOutcome::NeedInput if fed.consumed>0=>{},
+                _=>return Err(state("MPEG-2 parser failed to progress")),
+            }
+        }
+        parser.finish(&token)?;
+        loop { match parser.pull(&token)? {
+            PullOutcome::Item(au)=>record(au)?,
+            PullOutcome::Eof=>break,
+            PullOutcome::NeedInput=>return Err(state("MPEG-2 parser requested input after finish")),
+        }}
+        return Ok(output)
+    }
     if args==["ac3-parse"] {
         use fm_r03_draft::ac3_parser::Ac3Parser;
         use fm_core::cancellation::CancellationSource;

@@ -34,7 +34,32 @@ def verify():
         d = root / directory
         actual = {f.relative_to(d).as_posix(): h(f) for f in d.rglob("*") if f.is_file()}
         must(actual == json.loads((base / manifest).read_text()), directory + " differs")
-    print("Verified 12 locked registry packages, 1 pristine AAC upstream, registry extras and local patch")
+    admission = json.loads((base / "wave08-vendor.json").read_text())
+    must(h(root / "Cargo.lock") == admission["lock_sha256"], "wave08 lock digest differs")
+    rows = {r["name"] + "-" + r["version"]: r for r in packages}
+    new = {r["package"]: r for r in admission["new_registry_packages"]}
+    must(len(new) == len(admission["new_registry_packages"]), "duplicate wave08 package")
+    omitted = {(r["package"], r["path"]) for r in admission["omissions"]}
+    must(len(omitted) == len(admission["omissions"]), "duplicate omission")
+    must(omitted == {(name, p) for name, r in new.items() for p in r["intentional_omissions"]},
+         "omission manifest differs")
+    for name, r in new.items():
+        p = rows[name]
+        extra = root / "dependency-provenance" / "registry-extras" / name
+        extra_count = sum(f.is_file() for f in extra.rglob("*"))
+        must(extra_count == r["shipped_registry_extras"], name + " extras count")
+        must(r["archive_sha256"] == p["registry_archive_sha256"], name + " archive digest")
+        must(r["shipped_vendor_manifest_sha256"] == p["vendor_manifest_sha256"], name + " manifest digest")
+        must(p["verified_vendor_files"] + extra_count + len(r["intentional_omissions"])
+             == r["published_members_verified"], name + " archive member coverage")
+        if not r["intentional_omissions"]:
+            must(r["canonical_cargo_vendor_manifest_sha256"] == r["shipped_vendor_manifest_sha256"],
+                 name + " unnecessary repack")
+        for path in r["intentional_omissions"]:
+            must(not (root / "vendor" / name / path).exists() and not (extra / path).exists(),
+                 name + " excluded file present")
+    print(f"Verified {len(live)} locked registry packages, 1 pristine AAC upstream, registry extras, "
+          f"local patch and {len(omitted)} declared non-product exclusions.")
 
 if __name__ == "__main__":
     verify()
