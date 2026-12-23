@@ -1,0 +1,5 @@
+Decoder iff [IFF ACBM/ANIM/DEEP/ILBM/PBM/RGB8/RGBN]:
+    General capabilities: dr1 
+    Threading capabilities: none
+
+Exiting with exit code 0

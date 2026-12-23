@@ -1,0 +1,16 @@
+Filter ainterleave
+  Temporally interleave audio inputs.
+    Inputs:
+        dynamic (depending on the options)
+    Outputs:
+       #0: default (audio)
+ainterleave AVOptions:
+   nb_inputs         <int>        ..F.A...... set number of inputs (from 1 to INT_MAX) (default 2)
+   n                 <int>        ..F.A...... set number of inputs (from 1 to INT_MAX) (default 2)
+   duration          <int>        ..F.A...... how to determine the end-of-stream (from 0 to 2) (default longest)
+     longest         0            ..F.A...... Duration of longest input
+     shortest        1            ..F.A...... Duration of shortest input
+     first           2            ..F.A...... Duration of first input
+
+
+Exiting with exit code 0

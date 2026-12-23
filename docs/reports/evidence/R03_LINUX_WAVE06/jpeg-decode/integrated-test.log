@@ -1,0 +1,14 @@
+   Compiling fm-core v0.0.1 (/workspace/scratch/1d9c1485472d/ferrum-media/crates/fm-core)
+   Compiling fm-r03-draft v0.0.1 (/workspace/scratch/1d9c1485472d/ferrum-media/drafts/r03)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 29.66s
+     Running unittests src/lib.rs (/tmp/jpg06.FsGFOpH2/target/debug/deps/fm_r03_draft-bb34c10ea4fe54a8)
+
+running 5 tests
+test jpeg_decode::tests::interleaved_mcu_clips_odd_geometry_and_requires_matching_subsampling ... ok
+test jpeg_decode::tests::truncated_stream_metadata_and_redefined_tables_are_not_ignored ... ok
+test jpeg_decode::tests::handwritten_constant_and_horizontal_ac_are_distinct ... ok
+test jpeg_decode::tests::invalid_huffman_codes_and_runs_fail_before_output ... ok
+test jpeg_decode::tests::restart_sequence_wraparound_and_padding_are_strict ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 158 filtered out; finished in 0.04s
+

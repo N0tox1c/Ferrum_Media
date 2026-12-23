@@ -1,0 +1,7 @@
+Bit stream filter extract_extradata
+    Supported codecs: av1 avs2 avs3 cavs h264 hevc lcevc mpeg1video mpeg2video mpeg4 vc1 vvc
+extract_extradata AVOptions:
+  -remove            <int>        ...V....B.. remove the extradata from the bitstream (from 0 to 1) (default 0)
+
+
+Exiting with exit code 0

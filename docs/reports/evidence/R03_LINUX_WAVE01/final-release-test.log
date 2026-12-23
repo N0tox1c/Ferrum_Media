@@ -1,0 +1,52 @@
+   Compiling fm-r03-draft v0.0.1 (/workspace/scratch/1d9c1485472d/ferrum-media/drafts/r03)
+    Finished `release` profile [optimized] target(s) in 3.01s
+     Running unittests src/lib.rs (/workspace/scratch/1d9c1485472d/ferrum-r03-wave01.BtjQDyiL/target/release/deps/fm_r03_draft-e6fb9ee3051081ce)
+
+running 32 tests
+test adts::tests::all_single_split_points_and_bytewise_multiframe ... ok
+test adts::tests::bounded_8191_backpressure_and_final_drain ... ok
+test adts::tests::eof_changes_and_bad_sync_never_conceal_partial_or_bad_frames ... ok
+test adts::tests::field_checks_and_all_rates ... ok
+test adts::tests::known_44100_stereo_frame_and_exact_one_frame_requirement ... ok
+test adts::tests::packet_bsf_preserves_provenance_timing_flags_tags_and_refuses_side_data ... ok
+test bsf::tests::registered_exact_selection_configuration_epoch_and_zero_copy ... ok
+test g711::tests::catalog_exercises_native_backpressure_timing_and_both_laws ... ok
+test g711::tests::invalid_or_unbudgeted_packet_returns_original_input ... ok
+test g711::tests::published_wire_layout_extrema_silences_and_segments ... ok
+test g711::tests::rejects_missing_or_inconsistent_timing_without_retaining_samples ... ok
+test ima::tests::metadata_timestamps_and_count_never_silently_disappear ... ok
+test ima::tests::invalid_headers_partial_groups_and_packet_limit ... ok
+test ima::tests::registry_decode_only_explicit_format_and_fixed_block_validation ... ok
+test ima::tests::mono_nibble_order_rounding_and_predicted_first_frame ... ok
+test ima::tests::provider_returns_timed_budgeted_frame_backpressure_drain_reset ... ok
+test ima::tests::saturation_and_step_index_limits_hold_on_both_channels ... ok
+test ima::tests::stereo_channel_groups_are_not_interleaved_nibbles ... ok
+test g711::tests::exhaustive_codewords_and_monotonic_pcm16_quantization ... ok
+test parser::tests::backpressure_and_quota_retries_do_not_replace_staged_bytes ... ok
+test parser::tests::cancellation_and_empty_input_do_not_seal_or_consume ... ok
+test parser::tests::configuration_boundaries_and_sample_clock_overflow ... ok
+test parser::tests::every_byte_split_preserves_stereo_s24_samples_pts_and_tail ... ok
+test parser::tests::malformed_partial_frame_is_not_eof_reset_discards_only_explicitly ... ok
+test parser::tests::one_byte_feeds_drive_real_native_s24_decoder_through_partial_last_packet ... ok
+test pcm::tests::byte_ceiling_alignment_and_exact_duration_do_not_consume_bad_inputs ... ok
+test pcm::tests::exactly_one_pending_item_and_budget_tracks_outstanding_packets ... ok
+test pcm::tests::reject_empty_side_data_and_type_mismatch_before_output_allocation ... ok
+test pcm::tests::seven_formats_interpret_golden_lanes_and_preserve_every_encoded_bit ... ok
+test pcm::tests::separate_public_directions_and_exact_codec_sample_matching ... ok
+test pcm::tests::exhaustive_u8_and_signed_16bit_lane_values_through_both_directions ... ok
+test g711::tests::reference_policy_matches_exhaustive_nearest_decoder_oracle ... ok
+
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running unittests src/bin/fm-codec-fixture.rs (/workspace/scratch/1d9c1485472d/ferrum-r03-wave01.BtjQDyiL/target/release/deps/fm_codec_fixture-e7e243a1ee9d35db)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests fm_r03_draft
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

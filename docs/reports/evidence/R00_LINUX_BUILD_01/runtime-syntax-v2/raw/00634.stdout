@@ -1,0 +1,8 @@
+Demuxer dfpwm [raw DFPWM1a]:
+    Common extensions: dfpwm.
+dfpwm demuxer AVOptions:
+  -sample_rate       <int>        .D.........  (from 0 to INT_MAX) (default 48000)
+  -ch_layout         <channel_layout> .D.........  (default "mono")
+
+
+Exiting with exit code 0

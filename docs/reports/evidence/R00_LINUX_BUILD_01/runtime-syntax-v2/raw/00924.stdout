@@ -1,0 +1,6 @@
+Encoder adpcm_adx [SEGA CRI ADX ADPCM]:
+    General capabilities: dr1 delay reorderedopaque 
+    Threading capabilities: none
+    Supported sample formats: s16
+
+Exiting with exit code 0

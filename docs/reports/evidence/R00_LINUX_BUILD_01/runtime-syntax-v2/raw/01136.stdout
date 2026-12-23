@@ -1,0 +1,14 @@
+Filter aloop
+  Loop audio samples.
+    Inputs:
+       #0: default (audio)
+    Outputs:
+       #0: default (audio)
+aloop AVOptions:
+   loop              <int>        ..F.A...... number of loops (from -1 to INT_MAX) (default 0)
+   size              <int64>      ..F.A...... max number of samples to loop (from 0 to INT_MAX) (default 0)
+   start             <int64>      ..F.A...... set the loop start sample (from -1 to I64_MAX) (default 0)
+   time              <duration>   ..F.A...... set the loop start time (default INT64_MAX)
+
+
+Exiting with exit code 0

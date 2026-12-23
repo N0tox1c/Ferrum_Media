@@ -1,0 +1,18 @@
+Decoder aac [AAC (Advanced Audio Coding)]:
+    General capabilities: dr1 chconf 
+    Threading capabilities: none
+    Supported sample formats: fltp
+    Supported channel layouts: mono stereo 3.0 4.0 5.0 5.1 7.1(wide) 6.1(back) 7.1 22.2 5.1.2(back)
+AAC decoder AVOptions:
+  -dual_mono_mode    <int>        .D..A...... Select the channel to decode for dual mono (from -1 to 2) (default auto)
+     auto            -1           .D..A...... autoselection
+     main            1            .D..A...... Select Main/Left channel
+     sub             2            .D..A...... Select Sub/Right channel
+     both            0            .D..A...... Select both channels
+  -channel_order     <int>        .D..A...... Order in which the channels are to be exported (from 0 to 1) (default default)
+     default         0            .D..A...... normal libavcodec channel order
+     coded           1            .D..A...... order in which the channels are coded in the bitstream
+  -target_level      <int>        .D..A...... Target output loudness in dBFS for xHE-AAC normalization (0 = disabled) (from -70 to 0) (default 0)
+
+
+Exiting with exit code 0

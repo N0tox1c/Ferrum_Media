@@ -1,0 +1,7 @@
+Encoder s302m [SMPTE 302M]:
+    General capabilities: dr1 exp variable reorderedopaque 
+    Threading capabilities: none
+    Supported sample rates: 48000
+    Supported sample formats: s32 s16
+
+Exiting with exit code 0

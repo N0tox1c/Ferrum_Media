@@ -1,0 +1,17 @@
+Filter feedback
+  Apply feedback video filter.
+    Inputs:
+       #0: default (video)
+       #1: feedin (video)
+    Outputs:
+       #0: default (video)
+       #1: feedout (video)
+feedback AVOptions:
+   x                 <int>        ..FV.....T. set top left crop position (from 0 to INT_MAX) (default 0)
+   y                 <int>        ..FV.....T. set top left crop position (from 0 to INT_MAX) (default 0)
+   w                 <int>        ..FV....... set crop size (from 0 to INT_MAX) (default 0)
+   h                 <int>        ..FV....... set crop size (from 0 to INT_MAX) (default 0)
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

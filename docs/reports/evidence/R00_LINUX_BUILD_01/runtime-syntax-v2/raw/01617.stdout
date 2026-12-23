@@ -1,0 +1,10 @@
+Muxer iterm2 [iTerm2 inline image protocol]:
+    Default video codec: mjpeg.
+iTerm2 muxer AVOptions:
+  -display_width     <string>     E.......... on-screen width (auto, N cells, Npx, N%%)
+  -display_height    <string>     E.......... on-screen height (auto, N cells, Npx, N%%)
+  -keep_aspect       <boolean>    E.......... preserve aspect ratio when scaling (default true)
+  -tmux              <boolean>    E.......... wrap image in tmux DCS passthrough, requires tmux set -g allow-passthrough on (default false)
+
+
+Exiting with exit code 0

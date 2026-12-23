@@ -1,0 +1,12 @@
+Filter astreamselect
+  Select audio streams
+    Inputs:
+        dynamic (depending on the options)
+    Outputs:
+        dynamic (depending on the options)
+(a)streamselect AVOptions:
+   inputs            <int>        ..FVA...... number of input streams (from 2 to INT_MAX) (default 2)
+   map               <string>     ..FVA....T. input indexes to remap to outputs
+
+
+Exiting with exit code 0

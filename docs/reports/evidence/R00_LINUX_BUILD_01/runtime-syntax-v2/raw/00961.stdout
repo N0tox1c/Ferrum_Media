@@ -1,0 +1,10 @@
+Encoder dxv [Resolume DXV]:
+    General capabilities: dr1 threads 
+    Threading capabilities: frame and slice
+    Supported pixel formats: rgba
+DXV encoder AVOptions:
+  -format            <int>        E..V....... (from 1.14664e+09 to 1.14664e+09) (default dxt1)
+     dxt1            1146639409   E..V....... DXT1 (Normal Quality, No Alpha)
+
+
+Exiting with exit code 0

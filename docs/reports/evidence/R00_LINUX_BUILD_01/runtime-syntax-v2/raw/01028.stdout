@@ -1,0 +1,6 @@
+Encoder pcm_vidc [PCM Archimedes VIDC]:
+    General capabilities: dr1 variable reorderedopaque 
+    Threading capabilities: none
+    Supported sample formats: s16
+
+Exiting with exit code 0

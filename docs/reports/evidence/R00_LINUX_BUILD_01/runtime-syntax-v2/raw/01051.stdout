@@ -1,0 +1,9 @@
+Encoder sgi [SGI image]:
+    General capabilities: dr1 reorderedopaque 
+    Threading capabilities: none
+    Supported pixel formats: rgb24 rgba rgb48le rgb48be rgba64le rgba64be gray16le gray16be gray
+sgi AVOptions:
+  -rle               <int>        E..V....... Use run-length compression (from 0 to 1) (default 1)
+
+
+Exiting with exit code 0

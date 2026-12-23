@@ -1,0 +1,10 @@
+Bit stream filter dump_extra
+dump_extradata bsf AVOptions:
+  -freq              <int>        ...V....B.. When to dump extradata (from 0 to 1) (default k)
+     k               0            ...V....B..
+     keyframe        0            ...V....B..
+     e               1            ...V....B..
+     all             1            ...V....B..
+
+
+Exiting with exit code 0

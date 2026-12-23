@@ -1,0 +1,50 @@
+[
+  {
+    "rate": 44100,
+    "mode": "linear",
+    "frames": 2000,
+    "interior_frames": 1936,
+    "passband_max_abs_error_lsb": 41,
+    "alias_max_abs_lsb": 15886
+  },
+  {
+    "rate": 44100,
+    "mode": "bandlimited",
+    "frames": 2000,
+    "interior_frames": 1936,
+    "passband_max_abs_error_lsb": 0,
+    "alias_max_abs_lsb": 0
+  },
+  {
+    "rate": 48000,
+    "mode": "linear",
+    "frames": 2000,
+    "interior_frames": 1936,
+    "passband_max_abs_error_lsb": 0,
+    "alias_max_abs_lsb": 16000
+  },
+  {
+    "rate": 48000,
+    "mode": "bandlimited",
+    "frames": 2000,
+    "interior_frames": 1936,
+    "passband_max_abs_error_lsb": 0,
+    "alias_max_abs_lsb": 0
+  },
+  {
+    "rate": 256000,
+    "mode": "linear",
+    "frames": 2000,
+    "interior_frames": 1936,
+    "passband_max_abs_error_lsb": 0,
+    "alias_max_abs_lsb": 16000
+  },
+  {
+    "rate": 256000,
+    "mode": "bandlimited",
+    "frames": 2000,
+    "interior_frames": 1936,
+    "passband_max_abs_error_lsb": 0,
+    "alias_max_abs_lsb": 0
+  }
+]

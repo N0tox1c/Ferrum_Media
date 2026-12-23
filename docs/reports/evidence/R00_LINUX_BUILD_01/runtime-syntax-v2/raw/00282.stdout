@@ -1,0 +1,5 @@
+Decoder imm6 [Infinity IMM6]:
+    General capabilities: delay threads 
+    Threading capabilities: other
+
+Exiting with exit code 0

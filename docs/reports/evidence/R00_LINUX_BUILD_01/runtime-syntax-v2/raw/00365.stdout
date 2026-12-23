@@ -1,0 +1,5 @@
+Decoder pcm_f16le [PCM 16.8 floating point little-endian]:
+    General capabilities: dr1 paramchange 
+    Threading capabilities: none
+
+Exiting with exit code 0

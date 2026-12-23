@@ -1,0 +1,12 @@
+Filter arealtime
+  Slow down filtering to match realtime.
+    Inputs:
+       #0: default (audio)
+    Outputs:
+       #0: default (audio)
+(a)realtime AVOptions:
+   limit             <duration>   ..FVA....T. sleep time limit (default 2)
+   speed             <double>     ..FVA....T. speed factor (from DBL_MIN to DBL_MAX) (default 1)
+
+
+Exiting with exit code 0

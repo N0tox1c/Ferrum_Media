@@ -1,0 +1,26 @@
+Filter asoftclip
+  Audio Soft Clipper.
+    slice threading supported
+    Inputs:
+       #0: default (audio)
+    Outputs:
+       #0: default (audio)
+asoftclip AVOptions:
+   type              <int>        ..F.A....T. set softclip type (from -1 to 7) (default tanh)
+     hard            -1           ..F.A....T.
+     tanh            0            ..F.A....T.
+     atan            1            ..F.A....T.
+     cubic           2            ..F.A....T.
+     exp             3            ..F.A....T.
+     alg             4            ..F.A....T.
+     quintic         5            ..F.A....T.
+     sin             6            ..F.A....T.
+     erf             7            ..F.A....T.
+   threshold         <double>     ..F.A....T. set softclip threshold (from 1e-06 to 1) (default 1)
+   output            <double>     ..F.A....T. set softclip output gain (from 1e-06 to 16) (default 1)
+   param             <double>     ..F.A....T. set softclip parameter (from 0.01 to 3) (default 1)
+   oversample        <int>        ..F.A....T. set oversample factor (from 1 to 64) (default 1)
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

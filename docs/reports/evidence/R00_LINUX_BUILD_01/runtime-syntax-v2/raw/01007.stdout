@@ -1,0 +1,6 @@
+Encoder pcm_s16be_planar [PCM signed 16-bit big-endian planar]:
+    General capabilities: dr1 variable reorderedopaque 
+    Threading capabilities: none
+    Supported sample formats: s16p
+
+Exiting with exit code 0

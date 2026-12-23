@@ -1,0 +1,8 @@
+Demuxer jpeg_mpf [JPEG Multi-Picture Format]:
+    Common extensions: mpo.
+jpeg_mpf demuxer AVOptions:
+  -framerate         <video_rate> .D......... set the video framerate (default "25")
+  -loop              <boolean>    .D......... loop over the images in the file (default false)
+
+
+Exiting with exit code 0

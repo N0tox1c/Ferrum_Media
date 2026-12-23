@@ -1,0 +1,11 @@
+Bit stream filter setts
+setts_bsf AVOptions:
+  -ts                <string>     ...VAS..B.. set expression for packet PTS and DTS (default "TS")
+  -pts               <string>     ...VAS..B.. set expression for packet PTS
+  -dts               <string>     ...VAS..B.. set expression for packet DTS
+  -duration          <string>     ...VAS..B.. set expression for packet duration (default "DURATION")
+  -time_base         <rational>   ...VAS..B.. set output timebase (from 0 to INT_MAX) (default 0/1)
+  -prescale          <boolean>    ...VAS..B.. convert to output timebase before evaluation (default false)
+
+
+Exiting with exit code 0

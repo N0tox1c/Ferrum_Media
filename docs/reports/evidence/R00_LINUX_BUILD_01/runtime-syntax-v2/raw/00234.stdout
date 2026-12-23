@@ -1,0 +1,8 @@
+Decoder evrc [EVRC (Enhanced Variable Rate Codec)]:
+    General capabilities: dr1 chconf 
+    Threading capabilities: none
+evrc AVOptions:
+  -postfilter        <boolean>    .D..A...... enable postfilter (default true)
+
+
+Exiting with exit code 0

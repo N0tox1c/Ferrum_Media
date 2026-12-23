@@ -1,0 +1,350 @@
+{
+  "scope": "native little-endian RIFF/WAV PCM16 identity, no resample, no gate acceptance",
+  "result": "PASS",
+  "binaries": {
+    "ffmpeg": {
+      "path": "/workspace/scratch/1d9c1485472d/ferrum-qualification-downloads/linux-build.prwfetsI/build/ffmpeg",
+      "sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+      "version": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers"
+    },
+    "ffprobe": {
+      "path": "/workspace/scratch/1d9c1485472d/ferrum-qualification-downloads/linux-build.prwfetsI/build/ffprobe",
+      "sha256": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+      "version": "ffprobe version 9.1 Copyright (c) 2007-2026 the FFmpeg developers"
+    },
+    "rffmpeg": {
+      "path": "/workspace/scratch/1d9c1485472d/ferrum-r02-offline-ktnXkdtF/target/debug/rffmpeg",
+      "sha256": "85db3fefe8abcdfd6528572cbf5dafc9e6194acf87644acd415ed3b8e8c32803"
+    },
+    "rffprobe": {
+      "path": "/workspace/scratch/1d9c1485472d/ferrum-r02-offline-ktnXkdtF/target/debug/rffprobe",
+      "sha256": "e56faa9998ffd1a952e7b32bfcd3827d1479035d6975bc8bac91706e025381d9"
+    }
+  },
+  "cases": {
+    "1ch-44100": {
+      "channels": 1,
+      "sample_rate": 44100,
+      "frames": 73,
+      "pcm_sha256": "3bc4a8138caaa726348ab9d007170a7f54af73c348f48a0714795bf82f8ed0b7",
+      "reference_chunks": [
+        [
+          "fmt ",
+          16
+        ],
+        [
+          "LIST",
+          62
+        ],
+        [
+          "data",
+          146
+        ]
+      ],
+      "rust_wav_sha256": "f013eface436c751c6259eb23bd656537e576150514dd411fde550f8b372cb9d",
+      "reference_wav_sha256": "c949ba70a0565740ccca846bb97615a5e07a2e5ba5d5784e7572a5dcd6f70c7a",
+      "roundtrip_wav_sha256": "f013eface436c751c6259eb23bd656537e576150514dd411fde550f8b372cb9d",
+      "reference_decoded_raw_sha256": "3bc4a8138caaa726348ab9d007170a7f54af73c348f48a0714795bf82f8ed0b7",
+      "reference_probe": {
+        "codec_name": "pcm_s16le",
+        "codec_type": "audio",
+        "sample_fmt": "s16",
+        "sample_rate": "44100",
+        "channels": 1,
+        "bits_per_sample": 16,
+        "time_base": "1/44100",
+        "duration_ts": 73
+      },
+      "draft_probe": {
+        "format": "wav",
+        "codec": "pcm_s16le",
+        "header_only": true,
+        "sample_rate": 44100,
+        "channels": 1,
+        "frames": 73,
+        "skipped_chunks": 1
+      },
+      "result": "PASS"
+    },
+    "2ch-48000": {
+      "channels": 2,
+      "sample_rate": 48000,
+      "frames": 211,
+      "pcm_sha256": "923bc2bff0cf9eb41819e3bdeb402817b3f50fa2eb61d66dc7b24c29af01a858",
+      "reference_chunks": [
+        [
+          "fmt ",
+          16
+        ],
+        [
+          "LIST",
+          62
+        ],
+        [
+          "data",
+          844
+        ]
+      ],
+      "rust_wav_sha256": "c728467f276a81f0d98dbb3779ee6c343a281a5d24c757623aafd4afe767592e",
+      "reference_wav_sha256": "07f85b716e4a530edb51ac5aa6b1a768d0ad6801e98958843d77fef8b0a85fef",
+      "roundtrip_wav_sha256": "c728467f276a81f0d98dbb3779ee6c343a281a5d24c757623aafd4afe767592e",
+      "reference_decoded_raw_sha256": "923bc2bff0cf9eb41819e3bdeb402817b3f50fa2eb61d66dc7b24c29af01a858",
+      "reference_probe": {
+        "codec_name": "pcm_s16le",
+        "codec_type": "audio",
+        "sample_fmt": "s16",
+        "sample_rate": "48000",
+        "channels": 2,
+        "bits_per_sample": 16,
+        "time_base": "1/48000",
+        "duration_ts": 211
+      },
+      "draft_probe": {
+        "format": "wav",
+        "codec": "pcm_s16le",
+        "header_only": true,
+        "sample_rate": 48000,
+        "channels": 2,
+        "frames": 211,
+        "skipped_chunks": 1
+      },
+      "result": "PASS"
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/1d9c1485472d/ferrum-qualification-downloads/linux-build.prwfetsI/build/ffmpeg",
+        "-version"
+      ],
+      "exit": 0,
+      "stdout": "01.stdout",
+      "stderr": "01.stderr"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/1d9c1485472d/ferrum-qualification-downloads/linux-build.prwfetsI/build/ffprobe",
+        "-version"
+      ],
+      "exit": 0,
+      "stdout": "02.stdout",
+      "stderr": "02.stderr"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/1d9c1485472d/ferrum-r02-offline-ktnXkdtF/target/debug/rffmpeg",
+        "-i",
+        "/workspace/scratch/1d9c1485472d/ferrum-r02-crossread-8HpsgrJA/run01/1ch-44100-source.wav",
+        "/workspace/scratch/1d9c1485472d/ferrum-r02-crossread-8HpsgrJA/run01/1ch-44100-rust.wav"
+      ],
+      "exit": 0,
+      "stdout": "03.stdout",
+      "stderr": "03.stderr"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/1d9c1485472d/ferrum-qualification-downloads/linux-build.prwfetsI/build/ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "a:0",
+        "-show_entries",
+        "stream=codec_name,codec_type,sample_fmt,sample_rate,channels,bits_per_sample,time_base,duration_ts",
+        "-of",
+        "json",
+        "/workspace/scratch/1d9c1485472d/ferrum-r02-crossread-8HpsgrJA/run01/1ch-44100-rust.wav"
+      ],
+      "exit": 0,
+      "stdout": "04.stdout",
+      "stderr": "04.stderr"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/1d9c1485472d/ferrum-qualification-downloads/linux-build.prwfetsI/build/ffmpeg",
+        "-nostdin",
+        "-v",
+        "error",
+        "-i",
+        "/workspace/scratch/1d9c1485472d/ferrum-r02-crossread-8HpsgrJA/run01/1ch-44100-rust.wav",
+        "-map",
+        "0:a:0",
+        "-c:a",
+        "pcm_s16le",
+        "-f",
+        "s16le",
+        "/workspace/scratch/1d9c1485472d/ferrum-r02-crossread-8HpsgrJA/run01/1ch-44100-reference-decoded.raw"
+      ],
+      "exit": 0,
+      "stdout": "05.stdout",
+      "stderr": "05.stderr"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/1d9c1485472d/ferrum-qualification-downloads/linux-build.prwfetsI/build/ffmpeg",
+        "-nostdin",
+        "-v",
+        "error",
+        "-f",
+        "s16le",
+        "-ar",
+        "44100",
+        "-ac",
+        "1",
+        "-i",
+        "/workspace/scratch/1d9c1485472d/ferrum-r02-crossread-8HpsgrJA/run01/1ch-44100-source.raw",
+        "-map",
+        "0:a:0",
+        "-c:a",
+        "pcm_s16le",
+        "-metadata",
+        "title=Ferrum PCM identity fixture",
+        "-f",
+        "wav",
+        "/workspace/scratch/1d9c1485472d/ferrum-r02-crossread-8HpsgrJA/run01/1ch-44100-reference.wav"
+      ],
+      "exit": 0,
+      "stdout": "06.stdout",
+      "stderr": "06.stderr"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/1d9c1485472d/ferrum-r02-offline-ktnXkdtF/target/debug/rffprobe",
+        "/workspace/scratch/1d9c1485472d/ferrum-r02-crossread-8HpsgrJA/run01/1ch-44100-reference.wav"
+      ],
+      "exit": 0,
+      "stdout": "07.stdout",
+      "stderr": "07.stderr"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/1d9c1485472d/ferrum-r02-offline-ktnXkdtF/target/debug/rffmpeg",
+        "-i",
+        "/workspace/scratch/1d9c1485472d/ferrum-r02-crossread-8HpsgrJA/run01/1ch-44100-reference.wav",
+        "/workspace/scratch/1d9c1485472d/ferrum-r02-crossread-8HpsgrJA/run01/1ch-44100-must-not-exist.wav"
+      ],
+      "exit": 1,
+      "stdout": "08.stdout",
+      "stderr": "08.stderr"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/1d9c1485472d/ferrum-r02-offline-ktnXkdtF/target/debug/rffmpeg",
+        "-i",
+        "/workspace/scratch/1d9c1485472d/ferrum-r02-crossread-8HpsgrJA/run01/1ch-44100-reference.wav",
+        "--allow-metadata-loss",
+        "/workspace/scratch/1d9c1485472d/ferrum-r02-crossread-8HpsgrJA/run01/1ch-44100-returned.wav"
+      ],
+      "exit": 0,
+      "stdout": "09.stdout",
+      "stderr": "09.stderr"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/1d9c1485472d/ferrum-r02-offline-ktnXkdtF/target/debug/rffmpeg",
+        "-i",
+        "/workspace/scratch/1d9c1485472d/ferrum-r02-crossread-8HpsgrJA/run01/2ch-48000-source.wav",
+        "/workspace/scratch/1d9c1485472d/ferrum-r02-crossread-8HpsgrJA/run01/2ch-48000-rust.wav"
+      ],
+      "exit": 0,
+      "stdout": "10.stdout",
+      "stderr": "10.stderr"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/1d9c1485472d/ferrum-qualification-downloads/linux-build.prwfetsI/build/ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "a:0",
+        "-show_entries",
+        "stream=codec_name,codec_type,sample_fmt,sample_rate,channels,bits_per_sample,time_base,duration_ts",
+        "-of",
+        "json",
+        "/workspace/scratch/1d9c1485472d/ferrum-r02-crossread-8HpsgrJA/run01/2ch-48000-rust.wav"
+      ],
+      "exit": 0,
+      "stdout": "11.stdout",
+      "stderr": "11.stderr"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/1d9c1485472d/ferrum-qualification-downloads/linux-build.prwfetsI/build/ffmpeg",
+        "-nostdin",
+        "-v",
+        "error",
+        "-i",
+        "/workspace/scratch/1d9c1485472d/ferrum-r02-crossread-8HpsgrJA/run01/2ch-48000-rust.wav",
+        "-map",
+        "0:a:0",
+        "-c:a",
+        "pcm_s16le",
+        "-f",
+        "s16le",
+        "/workspace/scratch/1d9c1485472d/ferrum-r02-crossread-8HpsgrJA/run01/2ch-48000-reference-decoded.raw"
+      ],
+      "exit": 0,
+      "stdout": "12.stdout",
+      "stderr": "12.stderr"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/1d9c1485472d/ferrum-qualification-downloads/linux-build.prwfetsI/build/ffmpeg",
+        "-nostdin",
+        "-v",
+        "error",
+        "-f",
+        "s16le",
+        "-ar",
+        "48000",
+        "-ac",
+        "2",
+        "-i",
+        "/workspace/scratch/1d9c1485472d/ferrum-r02-crossread-8HpsgrJA/run01/2ch-48000-source.raw",
+        "-map",
+        "0:a:0",
+        "-c:a",
+        "pcm_s16le",
+        "-metadata",
+        "title=Ferrum PCM identity fixture",
+        "-f",
+        "wav",
+        "/workspace/scratch/1d9c1485472d/ferrum-r02-crossread-8HpsgrJA/run01/2ch-48000-reference.wav"
+      ],
+      "exit": 0,
+      "stdout": "13.stdout",
+      "stderr": "13.stderr"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/1d9c1485472d/ferrum-r02-offline-ktnXkdtF/target/debug/rffprobe",
+        "/workspace/scratch/1d9c1485472d/ferrum-r02-crossread-8HpsgrJA/run01/2ch-48000-reference.wav"
+      ],
+      "exit": 0,
+      "stdout": "14.stdout",
+      "stderr": "14.stderr"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/1d9c1485472d/ferrum-r02-offline-ktnXkdtF/target/debug/rffmpeg",
+        "-i",
+        "/workspace/scratch/1d9c1485472d/ferrum-r02-crossread-8HpsgrJA/run01/2ch-48000-reference.wav",
+        "/workspace/scratch/1d9c1485472d/ferrum-r02-crossread-8HpsgrJA/run01/2ch-48000-must-not-exist.wav"
+      ],
+      "exit": 1,
+      "stdout": "15.stdout",
+      "stderr": "15.stderr"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/1d9c1485472d/ferrum-r02-offline-ktnXkdtF/target/debug/rffmpeg",
+        "-i",
+        "/workspace/scratch/1d9c1485472d/ferrum-r02-crossread-8HpsgrJA/run01/2ch-48000-reference.wav",
+        "--allow-metadata-loss",
+        "/workspace/scratch/1d9c1485472d/ferrum-r02-crossread-8HpsgrJA/run01/2ch-48000-returned.wav"
+      ],
+      "exit": 0,
+      "stdout": "16.stdout",
+      "stderr": "16.stderr"
+    }
+  ]
+}

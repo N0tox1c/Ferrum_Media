@@ -1,0 +1,1414 @@
+{
+  "cases": [
+    {
+      "tag": "Pillow {'quality': 31}",
+      "dims": [
+        1,
+        1
+      ],
+      "format": "gray",
+      "bytes": 1,
+      "max_error": 0,
+      "rms": 0.0,
+      "reference_sha256": "2d3193691934124461809fb9bc7e671215099fc7d961bfbe31943d40d477c890",
+      "coded_sha256": "04f923f31274f6fa6ad40c9d90fc5fbc419e004e6e2678ad2b11266d05bfa1a8"
+    },
+    {
+      "tag": "Pillow {'quality': 96, 'optimize': True}",
+      "dims": [
+        1,
+        1
+      ],
+      "format": "gray",
+      "bytes": 1,
+      "max_error": 0,
+      "rms": 0.0,
+      "reference_sha256": "3ebe1b59762a1c8020c1efe3747dd07f0e30617ed60b4e6a5bee16b6ea421dd0",
+      "coded_sha256": "d4a1e5840884eacfc0216ff74b795b115a5475d139995b411479b4e8cdca1bd1"
+    },
+    {
+      "tag": "Pillow {'quality': 78, 'restart_marker_blocks': 2}",
+      "dims": [
+        1,
+        1
+      ],
+      "format": "gray",
+      "bytes": 1,
+      "max_error": 0,
+      "rms": 0.0,
+      "reference_sha256": "3ebe1b59762a1c8020c1efe3747dd07f0e30617ed60b4e6a5bee16b6ea421dd0",
+      "coded_sha256": "cc803c67a2b5d7f6b245ffda8f298b9d1179e9bd7ca87976c6f35edc16da8ada"
+    },
+    {
+      "tag": "Pillow {'quality': 31}",
+      "dims": [
+        1,
+        1
+      ],
+      "format": "444",
+      "bytes": 3,
+      "max_error": 1,
+      "rms": 0.5773502691896257,
+      "reference_sha256": "09151678324444c9c8f44804529dd8df9e5dd978cad3795dfa04d4dd63597699",
+      "coded_sha256": "af039893bec61cb742b4875038656e21919267ada4ece0ae9c47fc0d961c009e"
+    },
+    {
+      "tag": "Pillow {'quality': 96, 'optimize': True}",
+      "dims": [
+        1,
+        1
+      ],
+      "format": "444",
+      "bytes": 3,
+      "max_error": 0,
+      "rms": 0.0,
+      "reference_sha256": "779cef30d669f62149355d92b3e8874d1a8d8a7e3c1e2950c8ea16e472329a98",
+      "coded_sha256": "31749096bd50e6699409572378e8b5657da54d53b21774e4d99620c7b92f4f74"
+    },
+    {
+      "tag": "Pillow {'quality': 78, 'restart_marker_blocks': 2}",
+      "dims": [
+        1,
+        1
+      ],
+      "format": "444",
+      "bytes": 3,
+      "max_error": 0,
+      "rms": 0.0,
+      "reference_sha256": "779cef30d669f62149355d92b3e8874d1a8d8a7e3c1e2950c8ea16e472329a98",
+      "coded_sha256": "a8a86e29f6a5758f47f2b84fda673ae4bad8f00abdcb2c474428d5037de4bf17"
+    },
+    {
+      "tag": "FFmpeg9.1 default",
+      "dims": [
+        1,
+        1
+      ],
+      "format": "444",
+      "bytes": 3,
+      "max_error": 0,
+      "rms": 0.0,
+      "reference_sha256": "bf1f8810ac328da040fdeeef255a08bdfb7d30a197e6f8f4e403115a9d526466",
+      "coded_sha256": "648be95cd50dd3b5a70140a30c01813c355ec57894e8dffcdb9305e1c38ca18a"
+    },
+    {
+      "tag": "FFmpeg9.1 optimal",
+      "dims": [
+        1,
+        1
+      ],
+      "format": "444",
+      "bytes": 3,
+      "max_error": 0,
+      "rms": 0.0,
+      "reference_sha256": "bf1f8810ac328da040fdeeef255a08bdfb7d30a197e6f8f4e403115a9d526466",
+      "coded_sha256": "43ba75606f6ce0f9df5b5acb5dcf6e31a74a14435a8293d55cb9f6735ab2291d"
+    },
+    {
+      "tag": "Pillow {'quality': 31}",
+      "dims": [
+        1,
+        1
+      ],
+      "format": "422",
+      "bytes": 3,
+      "max_error": 1,
+      "rms": 0.5773502691896257,
+      "reference_sha256": "09151678324444c9c8f44804529dd8df9e5dd978cad3795dfa04d4dd63597699",
+      "coded_sha256": "65db4336888ae057fad34d6ede2ff35d3e0883190fb5cc48b37a143ae0136272"
+    },
+    {
+      "tag": "Pillow {'quality': 96, 'optimize': True}",
+      "dims": [
+        1,
+        1
+      ],
+      "format": "422",
+      "bytes": 3,
+      "max_error": 0,
+      "rms": 0.0,
+      "reference_sha256": "779cef30d669f62149355d92b3e8874d1a8d8a7e3c1e2950c8ea16e472329a98",
+      "coded_sha256": "57a93f9a7e75cca89b80a0fe07f59cdc9d499697045b7d7565ca1695649a6ce6"
+    },
+    {
+      "tag": "Pillow {'quality': 78, 'restart_marker_blocks': 2}",
+      "dims": [
+        1,
+        1
+      ],
+      "format": "422",
+      "bytes": 3,
+      "max_error": 0,
+      "rms": 0.0,
+      "reference_sha256": "779cef30d669f62149355d92b3e8874d1a8d8a7e3c1e2950c8ea16e472329a98",
+      "coded_sha256": "08dc7a181ffcd915b94c61c2ad44b62eb65499b095701dbedb274a483d2a24a1"
+    },
+    {
+      "tag": "FFmpeg9.1 default",
+      "dims": [
+        1,
+        1
+      ],
+      "format": "422",
+      "bytes": 3,
+      "max_error": 0,
+      "rms": 0.0,
+      "reference_sha256": "a838d6ea26a231127cb8abee5fa9466add6655a58ee786def3e98077e3b4d410",
+      "coded_sha256": "e4e7cc246d600981a6ad499594322d54645fdda10e98b051fd06826757eece1e"
+    },
+    {
+      "tag": "FFmpeg9.1 optimal",
+      "dims": [
+        1,
+        1
+      ],
+      "format": "422",
+      "bytes": 3,
+      "max_error": 0,
+      "rms": 0.0,
+      "reference_sha256": "a838d6ea26a231127cb8abee5fa9466add6655a58ee786def3e98077e3b4d410",
+      "coded_sha256": "03d876a3adc9cebdf19f0d4ae660407ccb694c2c06798745505d685210f1ec3f"
+    },
+    {
+      "tag": "Pillow {'quality': 31}",
+      "dims": [
+        1,
+        1
+      ],
+      "format": "420",
+      "bytes": 3,
+      "max_error": 1,
+      "rms": 0.5773502691896257,
+      "reference_sha256": "09151678324444c9c8f44804529dd8df9e5dd978cad3795dfa04d4dd63597699",
+      "coded_sha256": "d3002fff451ae38a614f8cd733fb1104bdf0ec95a3613111c05ab947c590d086"
+    },
+    {
+      "tag": "Pillow {'quality': 96, 'optimize': True}",
+      "dims": [
+        1,
+        1
+      ],
+      "format": "420",
+      "bytes": 3,
+      "max_error": 0,
+      "rms": 0.0,
+      "reference_sha256": "779cef30d669f62149355d92b3e8874d1a8d8a7e3c1e2950c8ea16e472329a98",
+      "coded_sha256": "79aa0802c4913cdf85b2f4fbeb8657ac7c9c04f4b09410ef5f3aac75465ec5b3"
+    },
+    {
+      "tag": "Pillow {'quality': 78, 'restart_marker_blocks': 2}",
+      "dims": [
+        1,
+        1
+      ],
+      "format": "420",
+      "bytes": 3,
+      "max_error": 0,
+      "rms": 0.0,
+      "reference_sha256": "779cef30d669f62149355d92b3e8874d1a8d8a7e3c1e2950c8ea16e472329a98",
+      "coded_sha256": "92a610e9989dff1314c8edf63dbabb3a98fae0042e1291c5ef2cef349b99eca8"
+    },
+    {
+      "tag": "FFmpeg9.1 default",
+      "dims": [
+        1,
+        1
+      ],
+      "format": "420",
+      "bytes": 3,
+      "max_error": 0,
+      "rms": 0.0,
+      "reference_sha256": "26e5167ed6b0dc27dcb51f6a7ecd23f42da87607b0ab1707b56d0eed60ae6086",
+      "coded_sha256": "94bcc06bb6b6d03464745e40003bad5fb361922775a7dcce528709c7cf2d16bd"
+    },
+    {
+      "tag": "FFmpeg9.1 optimal",
+      "dims": [
+        1,
+        1
+      ],
+      "format": "420",
+      "bytes": 3,
+      "max_error": 0,
+      "rms": 0.0,
+      "reference_sha256": "26e5167ed6b0dc27dcb51f6a7ecd23f42da87607b0ab1707b56d0eed60ae6086",
+      "coded_sha256": "c63143e6249700832a2957295121f0f5563392510b91001e1bef0c4156e134ec"
+    },
+    {
+      "tag": "Pillow {'quality': 31}",
+      "dims": [
+        9,
+        17
+      ],
+      "format": "gray",
+      "bytes": 153,
+      "max_error": 1,
+      "rms": 0.08084520834544433,
+      "reference_sha256": "5aa7ae39dd7ae3ff493bf211bf9f8201fe794cf1ebafecf0f97ffb3a50c1eae6",
+      "coded_sha256": "7c1e5ef0abf75ded30fefa01508f2a95644cf1f6b6972df00135e7d198c6ad1a"
+    },
+    {
+      "tag": "Pillow {'quality': 96, 'optimize': True}",
+      "dims": [
+        9,
+        17
+      ],
+      "format": "gray",
+      "bytes": 153,
+      "max_error": 1,
+      "rms": 0.14002800840280097,
+      "reference_sha256": "3dbdb7028983a8d9ec602e52e31c7a1944a446d6f633bf5b65754d73d9500020",
+      "coded_sha256": "0a666306b26110118112882daaa7aec8424d71ad3efeec20935e500d277e6102"
+    },
+    {
+      "tag": "Pillow {'quality': 78, 'restart_marker_blocks': 2}",
+      "dims": [
+        9,
+        17
+      ],
+      "format": "gray",
+      "bytes": 153,
+      "max_error": 1,
+      "rms": 0.1143323900950059,
+      "reference_sha256": "5f35193268558231f7b14b211d33e6c88c03f19577c7307ca176a195b935e4da",
+      "coded_sha256": "5517b57f53d45fae87a0eab54d25e6dd9ebaf9776c9787be59556f6402cc030d"
+    },
+    {
+      "tag": "Pillow {'quality': 31}",
+      "dims": [
+        9,
+        17
+      ],
+      "format": "444",
+      "bytes": 459,
+      "max_error": 1,
+      "rms": 0.12349309560582473,
+      "reference_sha256": "88e8d468028a4f5df794c1383b3f4e52b12098eac400b8b63f3fe8ee10d2d77b",
+      "coded_sha256": "480a35d3206c7e45c658f545447d6d3836963c2f8a654e85ad4f07a5b10ac5c3"
+    },
+    {
+      "tag": "Pillow {'quality': 96, 'optimize': True}",
+      "dims": [
+        9,
+        17
+      ],
+      "format": "444",
+      "bytes": 459,
+      "max_error": 1,
+      "rms": 0.1143323900950059,
+      "reference_sha256": "6d6481f87e89a9eaa5a859e7df62ff7b63df4178f608e30f5235ecdc0d45a796",
+      "coded_sha256": "26d956b9d09a07cc73687f3a8faa467977ab6f67dff0584c350f2517155f584b"
+    },
+    {
+      "tag": "Pillow {'quality': 78, 'restart_marker_blocks': 2}",
+      "dims": [
+        9,
+        17
+      ],
+      "format": "444",
+      "bytes": 459,
+      "max_error": 1,
+      "rms": 0.10437071518085825,
+      "reference_sha256": "b7d7a0a2cfc65a1a11dfbda7e658f9e1e424649df40be97cb386618ddc164973",
+      "coded_sha256": "c8d4c0fa1dd3a633b4459114ba520ba71e6e01c629a07a38a8eac560100951f6"
+    },
+    {
+      "tag": "FFmpeg9.1 default",
+      "dims": [
+        9,
+        17
+      ],
+      "format": "444",
+      "bytes": 459,
+      "max_error": 1,
+      "rms": 0.14002800840280097,
+      "reference_sha256": "b444d326a6ada9e5e21407a12438a956a436dfb3b65bfb9ed512f2527b8cee9f",
+      "coded_sha256": "0b8b6a680480dedb686e751420429090e28849a673bea4bde04f22a0fc1c4ed2"
+    },
+    {
+      "tag": "FFmpeg9.1 optimal",
+      "dims": [
+        9,
+        17
+      ],
+      "format": "444",
+      "bytes": 459,
+      "max_error": 1,
+      "rms": 0.14002800840280097,
+      "reference_sha256": "b444d326a6ada9e5e21407a12438a956a436dfb3b65bfb9ed512f2527b8cee9f",
+      "coded_sha256": "225e6edfd58dfc883af270d26d41dd864dc2d6b92471eb9bee032179f0b5a6a0"
+    },
+    {
+      "tag": "Pillow {'quality': 31}",
+      "dims": [
+        9,
+        17
+      ],
+      "format": "422",
+      "bytes": 323,
+      "max_error": 1,
+      "rms": 0.14721354090363767,
+      "reference_sha256": "1b59aad3d43fd0df6dfa98e5d00a0d17baee848905fed0bc7acdbfe8d7daa8ca",
+      "coded_sha256": "9ff5a03123c4c9e52d95a0d5d2d4fb1355eaefa27a63bff8a46a16b2cadeb5f0"
+    },
+    {
+      "tag": "Pillow {'quality': 96, 'optimize': True}",
+      "dims": [
+        9,
+        17
+      ],
+      "format": "422",
+      "bytes": 323,
+      "max_error": 1,
+      "rms": 0.14721354090363767,
+      "reference_sha256": "9a16af46c970d6e4a8af400c1842190cd6ce1d4e24adc890beb574542a5ed12d",
+      "coded_sha256": "08617a060e107ea016882b5196f1b351c0b120839df4c22ed7472a241f174941"
+    },
+    {
+      "tag": "Pillow {'quality': 78, 'restart_marker_blocks': 2}",
+      "dims": [
+        9,
+        17
+      ],
+      "format": "422",
+      "bytes": 323,
+      "max_error": 1,
+      "rms": 0.09637388493048533,
+      "reference_sha256": "e275d694575033f7f79f7077f96b403b23d7926666eb711643ef5ed6166cd83c",
+      "coded_sha256": "5dedd89832da80580d65b95e91b5f415639ff52134a9d2a961efac4b1bb34165"
+    },
+    {
+      "tag": "FFmpeg9.1 default",
+      "dims": [
+        9,
+        17
+      ],
+      "format": "422",
+      "bytes": 323,
+      "max_error": 1,
+      "rms": 0.13629325512727639,
+      "reference_sha256": "779bd08899fefbffb10a785f5f471d2c6b9758f97f7980ebff9e691af22881b6",
+      "coded_sha256": "f1abd3bdb3e76cf9559559d94ac61b5f393b3e9c657b1b07400697222040e5fa"
+    },
+    {
+      "tag": "FFmpeg9.1 optimal",
+      "dims": [
+        9,
+        17
+      ],
+      "format": "422",
+      "bytes": 323,
+      "max_error": 1,
+      "rms": 0.13629325512727639,
+      "reference_sha256": "779bd08899fefbffb10a785f5f471d2c6b9758f97f7980ebff9e691af22881b6",
+      "coded_sha256": "2a77b43fbd274135f76758f1d4ad40b82e91d71d1ddbcf8588800e3c2967f718"
+    },
+    {
+      "tag": "Pillow {'quality': 31}",
+      "dims": [
+        9,
+        17
+      ],
+      "format": "420",
+      "bytes": 243,
+      "max_error": 1,
+      "rms": 0.1111111111111111,
+      "reference_sha256": "cdc898eae96dab66403bfdda2e10ad0b056b4807597c73e6f059d764b90367e6",
+      "coded_sha256": "60612b1840c34ba37e346b4398668d4c5348fa4687bd6cfc69212b95ba1eba62"
+    },
+    {
+      "tag": "Pillow {'quality': 96, 'optimize': True}",
+      "dims": [
+        9,
+        17
+      ],
+      "format": "420",
+      "bytes": 243,
+      "max_error": 1,
+      "rms": 0.1111111111111111,
+      "reference_sha256": "6ade873ef021cb281653b4503bfc2a46bf12ea7c8c4275711bbc08a3fd4fecf7",
+      "coded_sha256": "7f0544dcab3dc21bc6d186d5ab9662cdd337720304457fcbca8168e6518b53af"
+    },
+    {
+      "tag": "Pillow {'quality': 78, 'restart_marker_blocks': 2}",
+      "dims": [
+        9,
+        17
+      ],
+      "format": "420",
+      "bytes": 243,
+      "max_error": 1,
+      "rms": 0.14344382763731173,
+      "reference_sha256": "588d74678c1ec3dc9480a80db5d092085e9f4c13516b62e64a2fc9c2404297e4",
+      "coded_sha256": "b5703606a9453afec554372920dfc65a94063c8d6209cabfe0fbbcf20bf321be"
+    },
+    {
+      "tag": "FFmpeg9.1 default",
+      "dims": [
+        9,
+        17
+      ],
+      "format": "420",
+      "bytes": 243,
+      "max_error": 1,
+      "rms": 0.15713484026367722,
+      "reference_sha256": "4c45ee58f72bf8d49df18f024b124d7f0d6758e3baccb1444a087c64ba5ea6b7",
+      "coded_sha256": "f9542202e93a9d9751d2addbed54d13b76fc8f589b58fc90703824a4b0cce0a9"
+    },
+    {
+      "tag": "FFmpeg9.1 optimal",
+      "dims": [
+        9,
+        17
+      ],
+      "format": "420",
+      "bytes": 243,
+      "max_error": 1,
+      "rms": 0.15713484026367722,
+      "reference_sha256": "4c45ee58f72bf8d49df18f024b124d7f0d6758e3baccb1444a087c64ba5ea6b7",
+      "coded_sha256": "b5d9da86058b857dcd78e8194243f00f5c0f119bd07f9078391d558612296107"
+    },
+    {
+      "tag": "Pillow {'quality': 31}",
+      "dims": [
+        17,
+        31
+      ],
+      "format": "gray",
+      "bytes": 527,
+      "max_error": 1,
+      "rms": 0.12320822072673948,
+      "reference_sha256": "7c0f23970af25b297c0badf604699a7ed4a022055bf6e28ee8711d3f464cae42",
+      "coded_sha256": "8ea63fb8b2206b6e2edd73a7f81d1a659ebfdbf4ff60b8f86323e6eaf3285dc4"
+    },
+    {
+      "tag": "Pillow {'quality': 96, 'optimize': True}",
+      "dims": [
+        17,
+        31
+      ],
+      "format": "gray",
+      "bytes": 527,
+      "max_error": 1,
+      "rms": 0.13068205256070964,
+      "reference_sha256": "45ecc573d1788233a3de7617899ced9ac414adb837240e9361149508c0f52334",
+      "coded_sha256": "4ce71b8b9e9ebb33102fa83b996cfa3ee22cdf3938815d4187a45288f1d9f618"
+    },
+    {
+      "tag": "Pillow {'quality': 78, 'restart_marker_blocks': 2}",
+      "dims": [
+        17,
+        31
+      ],
+      "format": "gray",
+      "bytes": 527,
+      "max_error": 1,
+      "rms": 0.12320822072673948,
+      "reference_sha256": "dfea8057c7f200da63371488549aee03a6b8398ff23448646bb210530cda172c",
+      "coded_sha256": "eb53da2e1a26071aca498a847d7787c12e52bc7eead964d6d679d4ebd1e52ea0"
+    },
+    {
+      "tag": "Pillow {'quality': 31}",
+      "dims": [
+        17,
+        31
+      ],
+      "format": "444",
+      "bytes": 1581,
+      "max_error": 1,
+      "rms": 0.10369516947304253,
+      "reference_sha256": "6ea76b3b1ae7a7ec76d55b2abd9aa006c8e4cfeb695d78d3898da04d28698390",
+      "coded_sha256": "6a9cf04e8be413cfc634be9fdd9a45d0a6682afa071631f8df6eb04038e7ec74"
+    },
+    {
+      "tag": "Pillow {'quality': 96, 'optimize': True}",
+      "dims": [
+        17,
+        31
+      ],
+      "format": "444",
+      "bytes": 1581,
+      "max_error": 1,
+      "rms": 0.1354356710743794,
+      "reference_sha256": "2334b71bede430f73c8c37ad3a4b3af99418024e7b33129d43710a3a7ab530df",
+      "coded_sha256": "c0335b540dd63ef725af4ccb0b07739b7993b7532fc8b2e259296821f9eefe69"
+    },
+    {
+      "tag": "Pillow {'quality': 78, 'restart_marker_blocks': 2}",
+      "dims": [
+        17,
+        31
+      ],
+      "format": "444",
+      "bytes": 1581,
+      "max_error": 1,
+      "rms": 0.1179628904222067,
+      "reference_sha256": "5a60f9315bffc1cab6582dbceace1ef07e3dfd9b8bf605a7018824be4582a534",
+      "coded_sha256": "5fbddcba1483c9eddfd16ab3bf8b182dc48b05a563bbff7c03cbc07f2cd4fca4"
+    },
+    {
+      "tag": "FFmpeg9.1 default",
+      "dims": [
+        17,
+        31
+      ],
+      "format": "444",
+      "bytes": 1581,
+      "max_error": 1,
+      "rms": 0.14226859880591575,
+      "reference_sha256": "d51951d290a440e02234ee62d4f4260dddfa7cd292941b71cdceda74eddea28a",
+      "coded_sha256": "80551c7644e2aa192db9371280d0661bcde8f7492cf5b17d95ba18d765446156"
+    },
+    {
+      "tag": "FFmpeg9.1 optimal",
+      "dims": [
+        17,
+        31
+      ],
+      "format": "444",
+      "bytes": 1581,
+      "max_error": 1,
+      "rms": 0.14226859880591575,
+      "reference_sha256": "d51951d290a440e02234ee62d4f4260dddfa7cd292941b71cdceda74eddea28a",
+      "coded_sha256": "6765ff8021ae2414767dd5d1eac6b56bdd4238cd1d23c75b5e85143e428b99ae"
+    },
+    {
+      "tag": "Pillow {'quality': 31}",
+      "dims": [
+        17,
+        31
+      ],
+      "format": "422",
+      "bytes": 1085,
+      "max_error": 1,
+      "rms": 0.09107651110783745,
+      "reference_sha256": "3aadc41a4b3ce2eca06733d28852d600345afdad2a1a68f77c52bc88a8507184",
+      "coded_sha256": "032b6020e342b223b31c8dfbd2cbd64c464ac79697b28b8db5e35a9dbf3c22b4"
+    },
+    {
+      "tag": "Pillow {'quality': 96, 'optimize': True}",
+      "dims": [
+        17,
+        31
+      ],
+      "format": "422",
+      "bytes": 1085,
+      "max_error": 1,
+      "rms": 0.12880163722232757,
+      "reference_sha256": "0e8e0c60a399325b1e4bea09141acb8f9947216de63bc967e57e55c5a742a908",
+      "coded_sha256": "4eb561b87a9fce0638b581e2d91d95e81a13b498ef3b846b2d7083714dfdf8d1"
+    },
+    {
+      "tag": "Pillow {'quality': 78, 'restart_marker_blocks': 2}",
+      "dims": [
+        17,
+        31
+      ],
+      "format": "422",
+      "bytes": 1085,
+      "max_error": 1,
+      "rms": 0.10946034359655783,
+      "reference_sha256": "645030ff20ea1afcb6e291ab9ffb446e25632cfcd15a3f81020f6ee16eea27d6",
+      "coded_sha256": "4de64f806048ab1009176a6c889b860836f267b063d307aa129dd93993e346df"
+    },
+    {
+      "tag": "FFmpeg9.1 default",
+      "dims": [
+        17,
+        31
+      ],
+      "format": "422",
+      "bytes": 1085,
+      "max_error": 1,
+      "rms": 0.14239556768331146,
+      "reference_sha256": "d32cd875b6f2f3f434a1acc90c2916b0ad29e4650f86f7261cc6e5c418477fe8",
+      "coded_sha256": "6b2789d2c344a04c542f58c559f332638afce1b34e70ac68c64b6d4953f36959"
+    },
+    {
+      "tag": "FFmpeg9.1 optimal",
+      "dims": [
+        17,
+        31
+      ],
+      "format": "422",
+      "bytes": 1085,
+      "max_error": 1,
+      "rms": 0.14239556768331146,
+      "reference_sha256": "d32cd875b6f2f3f434a1acc90c2916b0ad29e4650f86f7261cc6e5c418477fe8",
+      "coded_sha256": "5cc72658a4f53d5ba25f2db1b37ec4f03f5ec514fbf82a9734d44dc72245d56a"
+    },
+    {
+      "tag": "Pillow {'quality': 31}",
+      "dims": [
+        17,
+        31
+      ],
+      "format": "420",
+      "bytes": 815,
+      "max_error": 1,
+      "rms": 0.09267662626150525,
+      "reference_sha256": "79ea2e3f37c2ca806d74170176d908b7d91268698250f9ebcab5a220240c5905",
+      "coded_sha256": "572cb3b62738b53379ce7d701f76814e40281c6c05a32c8f23eeda2a4a852e1c"
+    },
+    {
+      "tag": "Pillow {'quality': 96, 'optimize': True}",
+      "dims": [
+        17,
+        31
+      ],
+      "format": "420",
+      "bytes": 815,
+      "max_error": 1,
+      "rms": 0.1356646894938404,
+      "reference_sha256": "c948e3987bf161aa8456566ac67d680996f87c6dc084afde4914f4e2f1a468ff",
+      "coded_sha256": "16e67ccaa1ad1d6462e5775177790ce7e992a1507878594cb6b3dfdcc046642c"
+    },
+    {
+      "tag": "Pillow {'quality': 78, 'restart_marker_blocks': 2}",
+      "dims": [
+        17,
+        31
+      ],
+      "format": "420",
+      "bytes": 815,
+      "max_error": 1,
+      "rms": 0.11617629928405115,
+      "reference_sha256": "6ebaf32c804f50508768ce852b3598287f53466cc71759ce8b1dfbf02bccaeb9",
+      "coded_sha256": "c8de278260055af02dd51e214c60d8a2b3210c00d7534b6ee1a54ac59505b8e3"
+    },
+    {
+      "tag": "FFmpeg9.1 default",
+      "dims": [
+        17,
+        31
+      ],
+      "format": "420",
+      "bytes": 815,
+      "max_error": 1,
+      "rms": 0.19503027922851088,
+      "reference_sha256": "b843bc5d6df062453eff8c8f2d4f9ccfda90d37c06d735a87986c7bd325aaf02",
+      "coded_sha256": "2441b72d39f47d406779a3f9ca6936cd548253a84e40a36f6f8f49e8ceb5d2e9"
+    },
+    {
+      "tag": "FFmpeg9.1 optimal",
+      "dims": [
+        17,
+        31
+      ],
+      "format": "420",
+      "bytes": 815,
+      "max_error": 1,
+      "rms": 0.19503027922851088,
+      "reference_sha256": "b843bc5d6df062453eff8c8f2d4f9ccfda90d37c06d735a87986c7bd325aaf02",
+      "coded_sha256": "755004cebb0779b6f20750ae074aa668e4c6f91b4bf901c033118842d381fa96"
+    },
+    {
+      "tag": "Pillow {'quality': 31}",
+      "dims": [
+        47,
+        35
+      ],
+      "format": "gray",
+      "bytes": 1645,
+      "max_error": 1,
+      "rms": 0.12811469025908923,
+      "reference_sha256": "6a78edbbba94e95c5e02e7ed9a12d615589cd461604633246e3e11b48f4ce6d5",
+      "coded_sha256": "fa8fb49bcae61175564a2f47f8d5ba2af98022012ef0cf0ffe2157b69355ef7f"
+    },
+    {
+      "tag": "Pillow {'quality': 96, 'optimize': True}",
+      "dims": [
+        47,
+        35
+      ],
+      "format": "gray",
+      "bytes": 1645,
+      "max_error": 1,
+      "rms": 0.11824450481072316,
+      "reference_sha256": "ec9c1dea80fafca92be62309ab551b8cd2ea7c4c79f7fa7447cc3f5c95888660",
+      "coded_sha256": "926446d0c5f4f1d3a79d4146af27004b4c4db6fcc91ec9a9215cfb3b8a61b309"
+    },
+    {
+      "tag": "Pillow {'quality': 78, 'restart_marker_blocks': 2}",
+      "dims": [
+        47,
+        35
+      ],
+      "format": "gray",
+      "bytes": 1645,
+      "max_error": 1,
+      "rms": 0.12327841818038449,
+      "reference_sha256": "8cb57b08d02536812bd927092694d5bf09441cb1dbfb464b2d5a49b4f64f1f93",
+      "coded_sha256": "79fd075e53f2157f38d54d468e2c367680ee69369d12a2502ae47bc6fe39c3b6"
+    },
+    {
+      "tag": "Pillow {'quality': 31}",
+      "dims": [
+        47,
+        35
+      ],
+      "format": "444",
+      "bytes": 4935,
+      "max_error": 1,
+      "rms": 0.11387972467474597,
+      "reference_sha256": "c3fc0fc6c1c1a23ae1f2c46efa65e90dd3eb1aefcba3c0037b618ede67a0eced",
+      "coded_sha256": "61033797b5e9950951ac1ec0e21ae0896e71b23d3ad99237470289b281cf4f42"
+    },
+    {
+      "tag": "Pillow {'quality': 96, 'optimize': True}",
+      "dims": [
+        47,
+        35
+      ],
+      "format": "444",
+      "bytes": 4935,
+      "max_error": 1,
+      "rms": 0.12811469025908923,
+      "reference_sha256": "2db36cd557824eba96ed88f3336f55ec0eb4067927c4922da93bc1056ed3e1d5",
+      "coded_sha256": "ff4120f9cf5d5d58322fc7617ec4fef826c91b139865a120fe008097d6392326"
+    },
+    {
+      "tag": "Pillow {'quality': 78, 'restart_marker_blocks': 2}",
+      "dims": [
+        47,
+        35
+      ],
+      "format": "444",
+      "bytes": 4935,
+      "max_error": 1,
+      "rms": 0.12811469025908923,
+      "reference_sha256": "94c2fce48653639b97cd4cd03f7805147039f7b15ef20414e764b9a290a3a3d5",
+      "coded_sha256": "51ff1131aa38ea67ef82b0fe35a79add786035cc65e394702379b990e753cdfc"
+    },
+    {
+      "tag": "FFmpeg9.1 default",
+      "dims": [
+        47,
+        35
+      ],
+      "format": "444",
+      "bytes": 4935,
+      "max_error": 1,
+      "rms": 0.1312398980528868,
+      "reference_sha256": "312309346bfc201b6db09e979bb766a0e0f97afb9e81d4f5d895e85d2b32a9d0",
+      "coded_sha256": "03b3cf3f0b2a2122f26d14f680bbec7fa8a29657a19fbcbefd62014ac6a0ba68"
+    },
+    {
+      "tag": "FFmpeg9.1 optimal",
+      "dims": [
+        47,
+        35
+      ],
+      "format": "444",
+      "bytes": 4935,
+      "max_error": 1,
+      "rms": 0.1312398980528868,
+      "reference_sha256": "312309346bfc201b6db09e979bb766a0e0f97afb9e81d4f5d895e85d2b32a9d0",
+      "coded_sha256": "10ab52703263989da57bfe3caab231f478ff35da83e2fd35c1a5b3094cbc9d16"
+    },
+    {
+      "tag": "Pillow {'quality': 31}",
+      "dims": [
+        47,
+        35
+      ],
+      "format": "422",
+      "bytes": 3325,
+      "max_error": 1,
+      "rms": 0.1387375951238592,
+      "reference_sha256": "02fcb608917abc64ed711f46002a1e0c03f5d7d65f50ef14824b59fbbc8f277b",
+      "coded_sha256": "a6e581faf9fb77b1e3c2dd235f7c4a86ac428f8b195544990e192188e4c885e8"
+    },
+    {
+      "tag": "Pillow {'quality': 96, 'optimize': True}",
+      "dims": [
+        47,
+        35
+      ],
+      "format": "422",
+      "bytes": 3325,
+      "max_error": 1,
+      "rms": 0.1387375951238592,
+      "reference_sha256": "707a2d80d89b6df5c5fc5ac3deb1394dd6c2f14a290d5fd2c5c2d756a59be4db",
+      "coded_sha256": "1ac450cf84632122584a616b849ed7df03c4e1af66cbb5bf57799804ea2f77d6"
+    },
+    {
+      "tag": "Pillow {'quality': 78, 'restart_marker_blocks': 2}",
+      "dims": [
+        47,
+        35
+      ],
+      "format": "422",
+      "bytes": 3325,
+      "max_error": 1,
+      "rms": 0.12625311728452548,
+      "reference_sha256": "dfad8e35cc74c70860ce030f05a0d1781ec4783eeffb907768620097aa4feada",
+      "coded_sha256": "c5ddd740a76744c2b10ea167552eba9fdcff1abfb4c479e131855ec5bf53acfd"
+    },
+    {
+      "tag": "FFmpeg9.1 default",
+      "dims": [
+        47,
+        35
+      ],
+      "format": "422",
+      "bytes": 3325,
+      "max_error": 1,
+      "rms": 0.13981728140845512,
+      "reference_sha256": "636323d212014d330c8c3693d16922a3373adff32064640070a8a79eaeddcf16",
+      "coded_sha256": "e32815486042f9995687461d727595d527f7fdaba0c1a4f8b2a6222db3e722e4"
+    },
+    {
+      "tag": "FFmpeg9.1 optimal",
+      "dims": [
+        47,
+        35
+      ],
+      "format": "422",
+      "bytes": 3325,
+      "max_error": 1,
+      "rms": 0.13981728140845512,
+      "reference_sha256": "636323d212014d330c8c3693d16922a3373adff32064640070a8a79eaeddcf16",
+      "coded_sha256": "0831419dec33f274f309e05a5378250badb0b378bc929303961cda338d0297ad"
+    },
+    {
+      "tag": "Pillow {'quality': 31}",
+      "dims": [
+        47,
+        35
+      ],
+      "format": "420",
+      "bytes": 2509,
+      "max_error": 1,
+      "rms": 0.1246757452385074,
+      "reference_sha256": "5f602f24738bafc2032f3f6f1fc5382e38498015b0d1eb00635f73d5a11121d9",
+      "coded_sha256": "4b7af0a556bf581eb15064d0fdd10c53303ad951f0144200c1b4806f29dbe00d"
+    },
+    {
+      "tag": "Pillow {'quality': 96, 'optimize': True}",
+      "dims": [
+        47,
+        35
+      ],
+      "format": "420",
+      "bytes": 2509,
+      "max_error": 1,
+      "rms": 0.12626403532353045,
+      "reference_sha256": "938c849916b01e84962a1f8cb658fa26d13a87e7f37e5696f7e4935e1b42d4b0",
+      "coded_sha256": "8dfabb98ddd7f35eff13971cb79a84a1419815e67cfa9d5b2a624580ccec3834"
+    },
+    {
+      "tag": "Pillow {'quality': 78, 'restart_marker_blocks': 2}",
+      "dims": [
+        47,
+        35
+      ],
+      "format": "420",
+      "bytes": 2509,
+      "max_error": 1,
+      "rms": 0.11978458145589344,
+      "reference_sha256": "1608f5e208d683a0af30dfd39f67cb096bae57279afa8e99f452fe391c75c7d4",
+      "coded_sha256": "aa0344cb64d85ee781307ebb4c76650d18c501050065b3a8de0f4d17b94911d2"
+    },
+    {
+      "tag": "FFmpeg9.1 default",
+      "dims": [
+        47,
+        35
+      ],
+      "format": "420",
+      "bytes": 2509,
+      "max_error": 1,
+      "rms": 0.13831532069665345,
+      "reference_sha256": "30dfd31aa79a15cfb13104ab99760cb4be8f3b15a0394e1166a9249b5604351d",
+      "coded_sha256": "e9b0e729d4704b474fccce46875156bef9978510f4114fd615f93eb91ff8c950"
+    },
+    {
+      "tag": "FFmpeg9.1 optimal",
+      "dims": [
+        47,
+        35
+      ],
+      "format": "420",
+      "bytes": 2509,
+      "max_error": 1,
+      "rms": 0.13831532069665345,
+      "reference_sha256": "30dfd31aa79a15cfb13104ab99760cb4be8f3b15a0394e1166a9249b5604351d",
+      "coded_sha256": "7bfdd3cefd64b6d1deb3adc5e62f81ca5f57a93cf77e0cc4426f51bc60970a82"
+    },
+    {
+      "tag": "Pillow {'quality': 31}",
+      "dims": [
+        65,
+        67
+      ],
+      "format": "gray",
+      "bytes": 4355,
+      "max_error": 1,
+      "rms": 0.11931684608175754,
+      "reference_sha256": "4064e0c1fd5a2d58f21b8241c6b8631c14adccdff1fc29102a1f789ecfdf032e",
+      "coded_sha256": "89f1e8f7849b76e4429cb1d31cc3f512bbe08b276895225a1822ff7546ee6ecb"
+    },
+    {
+      "tag": "Pillow {'quality': 96, 'optimize': True}",
+      "dims": [
+        65,
+        67
+      ],
+      "format": "gray",
+      "bytes": 4355,
+      "max_error": 1,
+      "rms": 0.12857962906437764,
+      "reference_sha256": "206865517d4b8dcdb0ee3ed1c9593f6fa71b3ff3449569356228dd2f228544bb",
+      "coded_sha256": "4d16f258532a221d091fdb44abc8eb1d0e84c39e7a18dd1e71aacf49f1490438"
+    },
+    {
+      "tag": "Pillow {'quality': 78, 'restart_marker_blocks': 2}",
+      "dims": [
+        65,
+        67
+      ],
+      "format": "gray",
+      "bytes": 4355,
+      "max_error": 1,
+      "rms": 0.13296926951762394,
+      "reference_sha256": "0787131c1a4c5ce586feae52a3a1c526f9de779783b3d642e3bc2c326368f4a3",
+      "coded_sha256": "5c467fdd7fff444b29efec231e4445fe5bda02a20e1060283577a1bd1ab6f004"
+    },
+    {
+      "tag": "Pillow {'quality': 31}",
+      "dims": [
+        65,
+        67
+      ],
+      "format": "444",
+      "bytes": 13065,
+      "max_error": 1,
+      "rms": 0.13181299304643365,
+      "reference_sha256": "6a4785f45e7ca5b19b7090221529309c1421886f595a6113fb65a5ea5c9542f7",
+      "coded_sha256": "b23906fbb8ec422d6eaa17d4866ccde09eedf390fba9c5abd8e97abd137964fa"
+    },
+    {
+      "tag": "Pillow {'quality': 96, 'optimize': True}",
+      "dims": [
+        65,
+        67
+      ],
+      "format": "444",
+      "bytes": 13065,
+      "max_error": 1,
+      "rms": 0.12768359285824252,
+      "reference_sha256": "dffac36a32ad7e850121f9705f684ee0877c4df09d94c48d60268d2b704587d3",
+      "coded_sha256": "9c0c75a4323abf835a0c2bc052edb77c68981733f5c635783c7cb152892e5824"
+    },
+    {
+      "tag": "Pillow {'quality': 78, 'restart_marker_blocks': 2}",
+      "dims": [
+        65,
+        67
+      ],
+      "format": "444",
+      "bytes": 13065,
+      "max_error": 1,
+      "rms": 0.12857962906437764,
+      "reference_sha256": "8e5ce25e4fc267f519f671fb26b1cbcc9897bf48e83dd46dbec224329e49ce9a",
+      "coded_sha256": "04a4f3546b969837340d759937ec0bf7754cbe698212ca74886b30582279bb37"
+    },
+    {
+      "tag": "FFmpeg9.1 default",
+      "dims": [
+        65,
+        67
+      ],
+      "format": "444",
+      "bytes": 13065,
+      "max_error": 1,
+      "rms": 0.12738351349425717,
+      "reference_sha256": "abee216f4d509fc9a6df49c1b6a62ba39eda9c9e43780a7d56ada6218f08f1fe",
+      "coded_sha256": "fa2c1badf9a207cef482cf42c52a65427cf485c9b28cab6c6f39a645d4e05a23"
+    },
+    {
+      "tag": "FFmpeg9.1 optimal",
+      "dims": [
+        65,
+        67
+      ],
+      "format": "444",
+      "bytes": 13065,
+      "max_error": 1,
+      "rms": 0.12738351349425717,
+      "reference_sha256": "abee216f4d509fc9a6df49c1b6a62ba39eda9c9e43780a7d56ada6218f08f1fe",
+      "coded_sha256": "a37ee06d4b7c75f0330aeddcd17efdb52008a22cb1737029911839e7d216d97a"
+    },
+    {
+      "tag": "Pillow {'quality': 31}",
+      "dims": [
+        65,
+        67
+      ],
+      "format": "422",
+      "bytes": 8777,
+      "max_error": 1,
+      "rms": 0.1358577626133273,
+      "reference_sha256": "fffb7f800dcc825394c16e00bcc98c83ad1fcfa6783600a11de36f9fa0947dd2",
+      "coded_sha256": "7d359738da710b78f196279cdba1d605ca9a53a8e16d917c8873e3e21aa72d9a"
+    },
+    {
+      "tag": "Pillow {'quality': 96, 'optimize': True}",
+      "dims": [
+        65,
+        67
+      ],
+      "format": "422",
+      "bytes": 8777,
+      "max_error": 1,
+      "rms": 0.12985474045027828,
+      "reference_sha256": "7b9f1fc2bb8cf0baf0148a0b954e1485967b1f43aac62f74675a7b11797f3229",
+      "coded_sha256": "3c00daddf5ed54fde371591c398bccddad2c28d0e5865cb25b64f2808469ec5b"
+    },
+    {
+      "tag": "Pillow {'quality': 78, 'restart_marker_blocks': 2}",
+      "dims": [
+        65,
+        67
+      ],
+      "format": "422",
+      "bytes": 8777,
+      "max_error": 1,
+      "rms": 0.12941529844398444,
+      "reference_sha256": "ee90a1359ca31d4b8547c7aaf75172b014496669556960cb942abe008bee3d02",
+      "coded_sha256": "f6e91b51f59d9903b84b6630cdf02466a56cf000b0f7743cc0b42d432eb1804d"
+    },
+    {
+      "tag": "FFmpeg9.1 default",
+      "dims": [
+        65,
+        67
+      ],
+      "format": "422",
+      "bytes": 8777,
+      "max_error": 1,
+      "rms": 0.1244790900699641,
+      "reference_sha256": "6bc577099d0ed039f0abd0020fb4ee5dfa66eec9edbc1596514f32cf53c14716",
+      "coded_sha256": "f44b009912029ad5d4b5c8d383ead081e186ab200f31b84b2c564e88cebb8e9c"
+    },
+    {
+      "tag": "FFmpeg9.1 optimal",
+      "dims": [
+        65,
+        67
+      ],
+      "format": "422",
+      "bytes": 8777,
+      "max_error": 1,
+      "rms": 0.1244790900699641,
+      "reference_sha256": "6bc577099d0ed039f0abd0020fb4ee5dfa66eec9edbc1596514f32cf53c14716",
+      "coded_sha256": "555fb1fb01227df56c9ce8ecd4961da7ef143d2b623a749c72ab51b83adc44f9"
+    },
+    {
+      "tag": "Pillow {'quality': 31}",
+      "dims": [
+        65,
+        67
+      ],
+      "format": "420",
+      "bytes": 6599,
+      "max_error": 1,
+      "rms": 0.12733647539632365,
+      "reference_sha256": "476e2690116c7b53a8f7f6a950e28370b94a214d2a25c708599b3254f1f7b4f2",
+      "coded_sha256": "49a59da2250772da8353167991edd198f34f956d8f1ab82d589314e6076e452b"
+    },
+    {
+      "tag": "Pillow {'quality': 96, 'optimize': True}",
+      "dims": [
+        65,
+        67
+      ],
+      "format": "420",
+      "bytes": 6599,
+      "max_error": 1,
+      "rms": 0.13027765934930735,
+      "reference_sha256": "e7f521bf7d96f5f147181d514dc24d9db0b487f6f0d153f80880ffbe52f20215",
+      "coded_sha256": "f6683fd57e91f99101d2c88b63e3bc0e96d85ca0c0cb3fb725b641fdc7d57173"
+    },
+    {
+      "tag": "Pillow {'quality': 78, 'restart_marker_blocks': 2}",
+      "dims": [
+        65,
+        67
+      ],
+      "format": "420",
+      "bytes": 6599,
+      "max_error": 1,
+      "rms": 0.12733647539632365,
+      "reference_sha256": "ef8ec5b6e1d6530bcdafc1a7cdb4b03ecfeb1769b93ad48e10fe079ab113e808",
+      "coded_sha256": "0b20abfc56d0277dca84ddc963cfd579502fc31b5d1115bae7f773818af35621"
+    },
+    {
+      "tag": "FFmpeg9.1 default",
+      "dims": [
+        65,
+        67
+      ],
+      "format": "420",
+      "bytes": 6599,
+      "max_error": 1,
+      "rms": 0.1320109194765325,
+      "reference_sha256": "7b20c18cda46f5b96307d56737ad14d91491cebcb91a950c400f6714b39a57ff",
+      "coded_sha256": "ab9b4ebc472dcd3d0330d88c3dbee5447c373e563d7151a855d1a5c4d4d9ffc2"
+    },
+    {
+      "tag": "FFmpeg9.1 optimal",
+      "dims": [
+        65,
+        67
+      ],
+      "format": "420",
+      "bytes": 6599,
+      "max_error": 1,
+      "rms": 0.1320109194765325,
+      "reference_sha256": "7b20c18cda46f5b96307d56737ad14d91491cebcb91a950c400f6714b39a57ff",
+      "coded_sha256": "718109d89346ca30cf1e8529e1927b9ddb408c75d0de6303465546eec280442f"
+    },
+    {
+      "tag": "Pillow {'quality': 31}",
+      "dims": [
+        257,
+        19
+      ],
+      "format": "gray",
+      "bytes": 4883,
+      "max_error": 1,
+      "rms": 0.11084912340167016,
+      "reference_sha256": "a921a14a14aa62244c62bf16a8f9c3bac10fc50b6cefec4a98c78e3e35bde8f8",
+      "coded_sha256": "cb8161624e64b8354ae978506ebb35ab4223c0dd0fd7bcd96c35fe3efee5d915"
+    },
+    {
+      "tag": "Pillow {'quality': 96, 'optimize': True}",
+      "dims": [
+        257,
+        19
+      ],
+      "format": "gray",
+      "bytes": 4883,
+      "max_error": 1,
+      "rms": 0.11887244164547349,
+      "reference_sha256": "e091368197d2966601156fbaa946e3d1a8ad8d9ef68c376fd67fe8101f43387f",
+      "coded_sha256": "d02602908761b20b58bca4c625b99ee12a5551d258304524c6e9e836c69f688b"
+    },
+    {
+      "tag": "Pillow {'quality': 78, 'restart_marker_blocks': 2}",
+      "dims": [
+        257,
+        19
+      ],
+      "format": "gray",
+      "bytes": 4883,
+      "max_error": 1,
+      "rms": 0.1372620723664844,
+      "reference_sha256": "35bd28e78c39cd15b235b9e250dce288aac08ad3b7307f97243fbb8cdcf553d3",
+      "coded_sha256": "1907e6364bfa32ee419e6d7484f23a7d8ff28481b7fe536835d3929a910f6951"
+    },
+    {
+      "tag": "Pillow {'quality': 31}",
+      "dims": [
+        257,
+        19
+      ],
+      "format": "444",
+      "bytes": 14649,
+      "max_error": 1,
+      "rms": 0.1285297590801948,
+      "reference_sha256": "32a02e805d4d2acde9c32dd0fce3053a0a735f531984803b669be636e2431be7",
+      "coded_sha256": "495ec53a14f795635e0dacc79e9ef9fd2db04e2e0bbc4e285d35047c00f06680"
+    },
+    {
+      "tag": "Pillow {'quality': 96, 'optimize': True}",
+      "dims": [
+        257,
+        19
+      ],
+      "format": "444",
+      "bytes": 14649,
+      "max_error": 1,
+      "rms": 0.1290597809538958,
+      "reference_sha256": "c07fbef769319c09d748bb51009a80468e54f0995f6beada6cd4ebe6bb677be8",
+      "coded_sha256": "129d9145529d6db216c60c1d30fa086c6861493c997771ba6a28613a7f4770fa"
+    },
+    {
+      "tag": "Pillow {'quality': 78, 'restart_marker_blocks': 2}",
+      "dims": [
+        257,
+        19
+      ],
+      "format": "444",
+      "bytes": 14649,
+      "max_error": 1,
+      "rms": 0.13751051070979747,
+      "reference_sha256": "11180716853a05e2cc6b0f200c60c4b52b870d3030ab77c0d237633ad7090eca",
+      "coded_sha256": "68182782bd15b72db59936798fbc31cef97f4cd7aad279fa7950d04e293d7991"
+    },
+    {
+      "tag": "FFmpeg9.1 default",
+      "dims": [
+        257,
+        19
+      ],
+      "format": "444",
+      "bytes": 14649,
+      "max_error": 1,
+      "rms": 0.1253025555417167,
+      "reference_sha256": "c8633f73339aaf5c04ebb509f022ce15e985e73d488d665ab3e5a2628294773f",
+      "coded_sha256": "fcf7f462877023b986184050fdaaaca83fa1789c8e5d17ca3dfbdc504cfb63b1"
+    },
+    {
+      "tag": "FFmpeg9.1 optimal",
+      "dims": [
+        257,
+        19
+      ],
+      "format": "444",
+      "bytes": 14649,
+      "max_error": 1,
+      "rms": 0.1253025555417167,
+      "reference_sha256": "c8633f73339aaf5c04ebb509f022ce15e985e73d488d665ab3e5a2628294773f",
+      "coded_sha256": "9c07dd486bbdadc9dd3dd96f28674506242d1ba52d3c33cdded078539d4285fb"
+    },
+    {
+      "tag": "Pillow {'quality': 31}",
+      "dims": [
+        257,
+        19
+      ],
+      "format": "422",
+      "bytes": 9785,
+      "max_error": 1,
+      "rms": 0.13024876948350528,
+      "reference_sha256": "11349843e11d18ec921295f23d8da70ac6a4b9040ea5e54d24748939f85b8e82",
+      "coded_sha256": "d52cc08f74da61bc0c119bac31229557bd6084a8c7db6b8300f4d872dd68e270"
+    },
+    {
+      "tag": "Pillow {'quality': 96, 'optimize': True}",
+      "dims": [
+        257,
+        19
+      ],
+      "format": "422",
+      "bytes": 9785,
+      "max_error": 1,
+      "rms": 0.13024876948350528,
+      "reference_sha256": "1c27467b1e69c99f9506ebfcb1c4350e33b5b9a187fc5921f6a174648b3d49e8",
+      "coded_sha256": "27385f3c110fe3762220d4b513897cda7572f41afca5c11d7e5847083b6c5e83"
+    },
+    {
+      "tag": "Pillow {'quality': 78, 'restart_marker_blocks': 2}",
+      "dims": [
+        257,
+        19
+      ],
+      "format": "422",
+      "bytes": 9785,
+      "max_error": 1,
+      "rms": 0.12256832535019707,
+      "reference_sha256": "05cffb04d0df3d254b6a2728a3c36e74ca6915bb68bb65ae54363aac22a8ff6c",
+      "coded_sha256": "4e754be87f1a7060c9d7458333df4b829b2046bc9d1b8145199adc848c92d5f7"
+    },
+    {
+      "tag": "FFmpeg9.1 default",
+      "dims": [
+        257,
+        19
+      ],
+      "format": "422",
+      "bytes": 9785,
+      "max_error": 1,
+      "rms": 0.12906645664131247,
+      "reference_sha256": "37970cfe335552dcaa5ab13fd7d616947b21eea4004b1e6a2b2265c4fc83779c",
+      "coded_sha256": "eebd11df3b7aa63ae19e737cfd2a6a455f7b74782671b9302f9607b91a1bc58e"
+    },
+    {
+      "tag": "FFmpeg9.1 optimal",
+      "dims": [
+        257,
+        19
+      ],
+      "format": "422",
+      "bytes": 9785,
+      "max_error": 1,
+      "rms": 0.12906645664131247,
+      "reference_sha256": "37970cfe335552dcaa5ab13fd7d616947b21eea4004b1e6a2b2265c4fc83779c",
+      "coded_sha256": "8796479b71e13df32079a7bd4aea7018ed9b2500045f7d3001cd7261af205a7a"
+    },
+    {
+      "tag": "Pillow {'quality': 31}",
+      "dims": [
+        257,
+        19
+      ],
+      "format": "420",
+      "bytes": 7463,
+      "max_error": 1,
+      "rms": 0.13045031726300435,
+      "reference_sha256": "73a37b9e193dea90ce3030b5cc1372b67b12df99817c8e1d5f8d629095127112",
+      "coded_sha256": "6c4176d835ba14f06fb026771b2c1e137648bc9e37b75dcab09eb3933e2e8259"
+    },
+    {
+      "tag": "Pillow {'quality': 96, 'optimize': True}",
+      "dims": [
+        257,
+        19
+      ],
+      "format": "420",
+      "bytes": 7463,
+      "max_error": 1,
+      "rms": 0.1283795458204812,
+      "reference_sha256": "cc21b8f35807e3b472cb70274cd2e6ccf3bcc3d031ba2d3ae1bbc5bc70eab916",
+      "coded_sha256": "b42c1ff76defec35cd782e0f406026659f094e101e8ca67b00cbe4704a735c24"
+    },
+    {
+      "tag": "Pillow {'quality': 78, 'restart_marker_blocks': 2}",
+      "dims": [
+        257,
+        19
+      ],
+      "format": "420",
+      "bytes": 7463,
+      "max_error": 1,
+      "rms": 0.1329934477152928,
+      "reference_sha256": "0d9b694e17aa3dab3ec56a3a8eca5f905c8f4aacfa1114a00c91de20133fa922",
+      "coded_sha256": "c0df1a36fb07376234a9800e14510f31a0c843dc125b985174ef4fe37170c29a"
+    },
+    {
+      "tag": "FFmpeg9.1 default",
+      "dims": [
+        257,
+        19
+      ],
+      "format": "420",
+      "bytes": 7463,
+      "max_error": 1,
+      "rms": 0.1294190732834452,
+      "reference_sha256": "c73716fa63b09ed23605d477578a1964b816a232def3f14a14ad2ace68e055b8",
+      "coded_sha256": "a276f6e5c36bad5a0525ded63c210ab707077eb02c012c2138374dfda3278e6e"
+    },
+    {
+      "tag": "FFmpeg9.1 optimal",
+      "dims": [
+        257,
+        19
+      ],
+      "format": "420",
+      "bytes": 7463,
+      "max_error": 1,
+      "rms": 0.1294190732834452,
+      "reference_sha256": "c73716fa63b09ed23605d477578a1964b816a232def3f14a14ad2ace68e055b8",
+      "coded_sha256": "19951a775495d2920158459d766f7b6a0c461efa7629c4aa6322c7a32093c944"
+    }
+  ],
+  "total": 108,
+  "total_samples": 412802,
+  "max_error": 1,
+  "worst_case_rms": 0.5773502691896257,
+  "ffmpeg_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "candidate_sha256": "96728e520e76b4079392efcf8e369043df69cb2079aa98105e94ef38c222161f"
+}

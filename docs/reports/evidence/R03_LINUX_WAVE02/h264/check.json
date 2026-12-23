@@ -1,0 +1,47 @@
+{
+  "profile": "Constrained Baseline",
+  "configuration_bytes": 39,
+  "sample_bytes": [
+    2076,
+    590,
+    1672,
+    491
+  ],
+  "NAL_types": [
+    6,
+    7,
+    8,
+    5,
+    5,
+    1,
+    1,
+    7,
+    8,
+    5,
+    5,
+    1,
+    1
+  ],
+  "NAL_lengths": [
+    629,
+    23,
+    5,
+    945,
+    490,
+    261,
+    321,
+    23,
+    5,
+    964,
+    700,
+    131,
+    352
+  ],
+  "normalized_identical": 13,
+  "pixel_bytes": 24576,
+  "pixel_sha256": "7fd8d638b71a3a22eef63284992518aecaf9f01a62d6c5a0092237c23b27277e",
+  "reference_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "candidate_sha256": "003ba8019cfa50125f39bfb7a247c3b1ad9ab75643ffe85f7f7a89cda9aa8ff6",
+  "fixture_sha256": "6e67e3782dcdaade762c568cda7178d838fc6d5e58b162afecd359032803ff11",
+  "source": "4 frames, 2 slices per frame, 2 IDRs, baseline x264 fixture; authenticated FFmpeg 9.1 oracle."
+}

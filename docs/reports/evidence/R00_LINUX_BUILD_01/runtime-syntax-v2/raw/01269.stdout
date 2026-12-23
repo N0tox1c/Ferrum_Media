@@ -1,0 +1,19 @@
+Filter displace
+  Displace pixels.
+    slice threading supported
+    Inputs:
+       #0: source (video)
+       #1: xmap (video)
+       #2: ymap (video)
+    Outputs:
+       #0: default (video)
+displace AVOptions:
+   edge              <int>        ..FV.....T. set edge mode (from 0 to 3) (default smear)
+     blank           0            ..FV.....T. 
+     smear           1            ..FV.....T. 
+     wrap            2            ..FV.....T. 
+     mirror          3            ..FV.....T. 
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

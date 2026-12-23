@@ -1,0 +1,5 @@
+Encoder wrapped_avframe [AVFrame to AVPacket passthrough]:
+    General capabilities: paramchange reorderedopaque 
+    Threading capabilities: none
+
+Exiting with exit code 0

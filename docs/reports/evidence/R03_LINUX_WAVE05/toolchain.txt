@@ -1,0 +1,8 @@
+rustc 1.85.1 (4eb161250 2025-03-15)
+cargo 1.85.1 (d73d2caf9 2024-12-31)
+rustdoc 1.85.1 (4eb161250 2025-03-15)
+Linux x86_64
+fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651  /workspace/scratch/1d9c1485472d/ferrum-qualification-downloads/reference-rebuilt/ffmpeg
+4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154  /workspace/scratch/1d9c1485472d/ferrum-qualification-downloads/reference-rebuilt/ffprobe
+5669c5ca7d6a3143a68f44ea261c2f0e5c19a1d2cb6d9484f28df5c5901b491a  /workspace/scratch/1d9c1485472d/ferrum-qualification-downloads/reference-png/ffmpeg
+8da96b2bfceb4b7790556f69f60a61f9ba4ec4e4c8be724c761857879fb2fe6a  /workspace/scratch/1d9c1485472d/ferrum-qualification-downloads/reference-png/ffprobe

@@ -1,0 +1,21 @@
+[workspace]
+resolver = "2"
+
+[package]
+name = "fm-r03-draft"
+version = "0.0.1"
+edition = "2021"
+rust-version = "1.85.1"
+publish = false
+
+[dependencies]
+fm-core = { path = "../../crates/fm-core" }
+symphonia-core = { version = "=0.5.5", default-features = false }
+symphonia-bundle-mp3 = { version = "=0.5.5", default-features = false, features = ["mp1", "mp2", "mp3"] }
+symphonia-codec-aac = { version = "=0.5.5", default-features = false }
+symphonia-codec-vorbis = { version = "=0.5.5", default-features = false }
+# Last qualified metadata transitive for the pinned Rust 1.85.1 toolchain.
+encoding_rs = { version = "=0.8.35", default-features = false }
+
+[patch.crates-io]
+symphonia-codec-aac = { path = "patches/symphonia-codec-aac" }

@@ -1,0 +1,6 @@
+Decoder mp3 [MP3 (MPEG audio layer 3)]:
+    General capabilities: dr1 chconf 
+    Threading capabilities: none
+    Supported sample formats: s16p s16
+
+Exiting with exit code 0

@@ -1,0 +1,45 @@
+{
+  "schema": "ferrum-mpeg-audio-secondary-oracle-v1",
+  "reference_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "reference": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "source": "3d24521581759eda6cd0468e063eace5230dbb98ef013d440f75351f657db96b",
+  "samples_are": "interleaved stereo f32le values",
+  "test_cases": [
+    {
+      "codec": "mp1float",
+      "rate": 44100,
+      "frames": 10,
+      "backrefs": null,
+      "compressed_sha256": "bab6be7894a34c0565c3072cf6c1e96e8d6453ca8fad8991417b298943e88c8e",
+      "reference_sha256": "9fc7c065d5c3ddee9aae1e6867a6d3614806129368e5fa6bde696dc085470c82",
+      "rust_pcm_sha256": "20df4ce778f82571899d97debfb27e7f099a477a1f623cc3a98ba26ada1e1c59",
+      "scalar_samples": 7680,
+      "peak": 1.4901161193847656e-07,
+      "rms": 4.291013114958294e-08
+    },
+    {
+      "codec": "mp3float",
+      "rate": 22050,
+      "frames": 52,
+      "backrefs": 51,
+      "compressed_sha256": "686864fa344a0e5a0a49d1c3214316c66c57e10c632831cf535867b43c488ac5",
+      "reference_sha256": "763250d0cebe68c795d8c51f0f30eb02cf6d356cfa94b33bf3de29763cea2c64",
+      "rust_pcm_sha256": "88d79f9517dd502e14da95de8b731c59bf3b5bff4dac10d74eb7997521314e23",
+      "scalar_samples": 59904,
+      "peak": 1.1175870895385742e-07,
+      "rms": 2.2982315857743756e-08
+    },
+    {
+      "codec": "mp3float",
+      "rate": 8000,
+      "frames": 21,
+      "backrefs": 19,
+      "compressed_sha256": "b9484de0441d3c476f04d96e76f5a06df78801b21112a13182923d5c89d4ecd6",
+      "reference_sha256": "3723acdaa3c605210e95cd245f69dcff90328fcc049e8d5f479b940c88a9f9c1",
+      "rust_pcm_sha256": "1bc073e0dbe4b4adc1958b307c107fa9476337a460e3ddda1a22645669cc345b",
+      "scalar_samples": 24192,
+      "peak": 1.4901161193847656e-07,
+      "rms": 2.8053166391847175e-08
+    }
+  ]
+}

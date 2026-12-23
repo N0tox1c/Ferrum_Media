@@ -1,0 +1,18 @@
+Filter pixscope
+  Pixel data analysis.
+    Inputs:
+       #0: default (video)
+    Outputs:
+       #0: default (video)
+pixscope AVOptions:
+   x                 <float>      ..FV.....T. set scope x offset (from 0 to 1) (default 0.5)
+   y                 <float>      ..FV.....T. set scope y offset (from 0 to 1) (default 0.5)
+   w                 <int>        ..FV.....T. set scope width (from 1 to 80) (default 7)
+   h                 <int>        ..FV.....T. set scope height (from 1 to 80) (default 7)
+   o                 <float>      ..FV.....T. set window opacity (from 0 to 1) (default 0.5)
+   wx                <float>      ..FV.....T. set window x offset (from -1 to 1) (default -1)
+   wy                <float>      ..FV.....T. set window y offset (from -1 to 1) (default -1)
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

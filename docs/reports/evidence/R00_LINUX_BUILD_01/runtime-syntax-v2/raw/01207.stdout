@@ -1,0 +1,17 @@
+Filter blurdetect
+  Blurdetect filter.
+    Inputs:
+       #0: default (video)
+    Outputs:
+       #0: default (video)
+blurdetect AVOptions:
+   high              <float>      ..FV....... set high threshold (from 0 to 1) (default 0.117647)
+   low               <float>      ..FV....... set low threshold (from 0 to 1) (default 0.0588235)
+   radius            <int>        ..FV....... search radius for maxima detection (from 1 to 100) (default 50)
+   block_pct         <int>        ..FV....... block pooling threshold when calculating blurriness (from 1 to 100) (default 80)
+   block_width       <int>        ..FV....... block size for block-based abbreviation of blurriness (from -1 to INT_MAX) (default -1)
+   block_height      <int>        ..FV....... block size for block-based abbreviation of blurriness (from -1 to INT_MAX) (default -1)
+   planes            <int>        ..FV....... set planes to filter (from 0 to 15) (default 1)
+
+
+Exiting with exit code 0

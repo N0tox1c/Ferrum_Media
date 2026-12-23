@@ -1,0 +1,8 @@
+Demuxer vvc [raw H.266/VVC video]:
+    Common extensions: h266,266,vvc.
+generic raw video demuxer AVOptions:
+  -framerate         <video_rate> .D.........  (default "25")
+  -raw_packet_size   <int>        .D.........  (from 1 to INT_MAX) (default 1024)
+
+
+Exiting with exit code 0

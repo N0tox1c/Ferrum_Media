@@ -1,0 +1,2189 @@
+{
+ "python_zlib": "1.4",
+ "cases": [
+  {
+   "dir": "native-to-python",
+   "size": 0,
+   "typ": "random",
+   "sha": "09d469dfeeaf4c436fd3f80ba7e168bcc34e5050993b5da3c8416fbae680f18f"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 0,
+   "typ": "random",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "c621ff4918f99ff941bd43108dcc6c5f50e6259575d12c40f92caba4a9ccd27a"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 0,
+   "typ": "random",
+   "strategy": "fixed",
+   "level": 3,
+   "window": 10,
+   "sha": "da39e9b818b1f3555ecc8ec1bfaa8dd96b937963bc6e83df63a206b2f1e36fbb"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 0,
+   "typ": "random",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "b010eec0c206706f38e47437c4ec38e50902018d823f5d660200018ade08c036"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 0,
+   "typ": "random",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "acba001a4ea84d654afa58f5580318807c6bdfdc817922de098f69a5f58037bd"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 0,
+   "typ": "random",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "ea7f49d0579fadcae0405b8ec8025f45b464fd05793e27c66fcefb335c49e3a8"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 0,
+   "typ": "substr",
+   "sha": "09d469dfeeaf4c436fd3f80ba7e168bcc34e5050993b5da3c8416fbae680f18f"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 0,
+   "typ": "substr",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "c621ff4918f99ff941bd43108dcc6c5f50e6259575d12c40f92caba4a9ccd27a"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 0,
+   "typ": "substr",
+   "strategy": "fixed",
+   "level": 3,
+   "window": 10,
+   "sha": "da39e9b818b1f3555ecc8ec1bfaa8dd96b937963bc6e83df63a206b2f1e36fbb"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 0,
+   "typ": "substr",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "b010eec0c206706f38e47437c4ec38e50902018d823f5d660200018ade08c036"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 0,
+   "typ": "substr",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "acba001a4ea84d654afa58f5580318807c6bdfdc817922de098f69a5f58037bd"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 0,
+   "typ": "substr",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "ea7f49d0579fadcae0405b8ec8025f45b464fd05793e27c66fcefb335c49e3a8"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 0,
+   "typ": "tiled",
+   "sha": "09d469dfeeaf4c436fd3f80ba7e168bcc34e5050993b5da3c8416fbae680f18f"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 0,
+   "typ": "tiled",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "c621ff4918f99ff941bd43108dcc6c5f50e6259575d12c40f92caba4a9ccd27a"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 0,
+   "typ": "tiled",
+   "strategy": "fixed",
+   "level": 3,
+   "window": 10,
+   "sha": "da39e9b818b1f3555ecc8ec1bfaa8dd96b937963bc6e83df63a206b2f1e36fbb"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 0,
+   "typ": "tiled",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "b010eec0c206706f38e47437c4ec38e50902018d823f5d660200018ade08c036"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 0,
+   "typ": "tiled",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "acba001a4ea84d654afa58f5580318807c6bdfdc817922de098f69a5f58037bd"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 0,
+   "typ": "tiled",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "ea7f49d0579fadcae0405b8ec8025f45b464fd05793e27c66fcefb335c49e3a8"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 1,
+   "typ": "random",
+   "sha": "8e658a9993464359247e893ee83260a32885e7812a3a222fab2ddfc5c044ecac"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 1,
+   "typ": "random",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "8c91165dd502cae3e21fb2d7040791080cf16ab2b931a09426b6a2233f2faf34"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 1,
+   "typ": "random",
+   "strategy": "fixed",
+   "level": 0,
+   "window": 10,
+   "sha": "48bf0065fecdacd895c2b0744c925a4b5200545cbb64fa8134e41752be8e94c4"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 1,
+   "typ": "random",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "54ffe215cc30544f47f44f72fd89d38d65a7544680d3446c04432220ca761736"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 1,
+   "typ": "random",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "2239981eb30412bed312da822c8c509674f348e7c0dc6a35f505c702b8e9a508"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 1,
+   "typ": "random",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "12dc5e0b70a7abdd9d105fe34e91aa19bcdb3400c9a4c4e0e4b001a43c816593"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 1,
+   "typ": "substr",
+   "sha": "1b918af97f7e98801cf144f09333edfe2628bad87ac14cb519a9ceafdf476d81"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 1,
+   "typ": "substr",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "49c5aea40a8adfcad0acf77dba0d053b82c8cd5b51869277501dbd47f0736833"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 1,
+   "typ": "substr",
+   "strategy": "fixed",
+   "level": 0,
+   "window": 10,
+   "sha": "59ba58cb9bb06b79cccc8d9d0cbe68dde429b8d806827e286f39cd8c0decab10"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 1,
+   "typ": "substr",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "71e32ceba384706a0f11573c4bc37c55a778bb46db1509e5082cbf9ca737d774"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 1,
+   "typ": "substr",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "e20b542fad68989a8df6c890cac462d98f24073bb7ed5de131af3ae5e5586a0b"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 1,
+   "typ": "substr",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "fb5c0e2a498923ad7c91e0a092503bd059ecf0ae35e67241d7f98a4c54618793"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 1,
+   "typ": "tiled",
+   "sha": "94b176b91437ca9041d4081d518e88e36c71ffc4bc598800b2bccd6d9a080f03"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 1,
+   "typ": "tiled",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "fb84b578f127bdff777ac0c5e3205aec0536beb1b472a801bffe72b0dbacfc99"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 1,
+   "typ": "tiled",
+   "strategy": "fixed",
+   "level": 0,
+   "window": 10,
+   "sha": "e70a233cfe68bb3a9fced87d9f827c1e90aec5547af3edd468f05bf638055241"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 1,
+   "typ": "tiled",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "405e75d558d0b9e748c2ef740c473f247ebd7b64c0be443e12971bdb45b5e8a0"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 1,
+   "typ": "tiled",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "504a5feee51986d35a72ab14b1116f2accb5d2553e6c4e9450db3a23c95ae27a"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 1,
+   "typ": "tiled",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "23c16658d97389231170eaea465470d68cbcb21b80b7b5e2a289fdb76b10818e"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 2,
+   "typ": "random",
+   "sha": "020036db07a66b2f3126a89c7cd97d23dc60e802ec68177623e0e34b8723e84f"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 2,
+   "typ": "random",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "2bf4d29c275f790275f36bc5eeb95ce7eab9204df851b564efebae591ded4e8d"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 2,
+   "typ": "random",
+   "strategy": "fixed",
+   "level": 3,
+   "window": 10,
+   "sha": "334f31ce9c5e8f1f51ad911d33f69322f737bbd4abecf0e6a098f6d74db03291"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 2,
+   "typ": "random",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "0bf7026fbc130f2cd688405b0f373614602a721cb9183bbac93e251ba181c9a4"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 2,
+   "typ": "random",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "eec9375998f9bc458255abfff162373eabcb98235a2836d9bd880f886a6f451d"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 2,
+   "typ": "random",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "3521fb7ab7b10c9e496b74e63d0837df3acd012c7342ec6a1ccaab2ec5bc7101"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 2,
+   "typ": "substr",
+   "sha": "55698bd806604e4cc33d2023c2ffef67d31dc83bc6717a2df5ced9bf27c74f3c"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 2,
+   "typ": "substr",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "af10e7f1cf445806481367a5484e3f2ac320f6684ea428966d20b47cd9dfc0ec"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 2,
+   "typ": "substr",
+   "strategy": "fixed",
+   "level": 3,
+   "window": 10,
+   "sha": "a4cbbdd7aba0f4aa58f278557056967a78101d9911c35c22a155c014f3990a01"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 2,
+   "typ": "substr",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "f5a95f931bfe311592a63908bd906a176c1f9aae1e4d15d489ece24900209df2"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 2,
+   "typ": "substr",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "45cbb61c4d39ff7b4eb01812c7e0bf1b14e5564c091d05efdb6189a96c7222ac"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 2,
+   "typ": "substr",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "612258381d7539cb851ba0dc41b656d7bed5ef14c7a29da768af5a8640d09989"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 2,
+   "typ": "tiled",
+   "sha": "21d5791d1f05c3c69dfcf6483f928568075f50cfd65549fb7a81a2acc4b7f5bc"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 2,
+   "typ": "tiled",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "7ad1e7d2bbb39e7f3c3654dadfad8453bce4600283315da44c0190ebdb8a0d21"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 2,
+   "typ": "tiled",
+   "strategy": "fixed",
+   "level": 3,
+   "window": 10,
+   "sha": "6468d16abe196c4408ddaf202c67b75effd90df24dd18d8fe0e657ac1b95057a"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 2,
+   "typ": "tiled",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "76252031e7c4684942a10423c708095bf235516e8831a10b2f2b7bb38faffabd"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 2,
+   "typ": "tiled",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "0c9a280cded354ba3805429b7e7417bf62a1d763a2572159a464737f81bfa40f"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 2,
+   "typ": "tiled",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "98aea8a6bd75777d852f4367907a21afc3e6e778734fe01117f547b74313cd44"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 3,
+   "typ": "random",
+   "sha": "18bbeb32878a4f11e2eab24a8905426bd96bdfdc281c2a7eafd605bdc95fda42"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 3,
+   "typ": "random",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "bf94304ee4bf82284bea82bbeac53006daf32054fd498af6578f2583ca461f6b"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 3,
+   "typ": "random",
+   "strategy": "fixed",
+   "level": 0,
+   "window": 10,
+   "sha": "7d040ee8e75eb405a0db78c90653fe6a5c974671806fc18eacf6b03e495839e0"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 3,
+   "typ": "random",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "531636cd1804ee5951dde9aec4c654009839d67dffddfad8435274da9e7454b9"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 3,
+   "typ": "random",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "7018c6afb5ac506e3ef865a38f7e7f5571907ce1c9f1df98e59b2f93eb0c33c4"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 3,
+   "typ": "random",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "923ade9e2c19f1d240a7380067bfce0a240c94f1fe09472f2b19ce5154967211"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 3,
+   "typ": "substr",
+   "sha": "a3b4181e265b6cf9805249d8cc15650bb78b935933b2e8e627e9038c2996a5cf"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 3,
+   "typ": "substr",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "763eb8efc48e87ff2f2fa2660d62aabb6a520e640c73230ac8cd5bb95c8da45f"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 3,
+   "typ": "substr",
+   "strategy": "fixed",
+   "level": 0,
+   "window": 10,
+   "sha": "3a6d3f9400f90accf3c8d2ef7c81dbb046bfbd3fa2c65fdfc9c11ff166aafc17"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 3,
+   "typ": "substr",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "eada51e33aa9153a9738e0d0295674f1e9a413f9b5fd38073d4ea75940eb2a37"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 3,
+   "typ": "substr",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "42ceee521891d0d39c99e918cd6418bee4ca7695cc46309080d75a82f108b39e"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 3,
+   "typ": "substr",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "e02f48f3f1cebea718a58fba25a3627902d0c7498aae2c6a8648458055d4f505"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 3,
+   "typ": "tiled",
+   "sha": "b0149f84729c835706f84e81bed7a7e8de2b661d56ebfe99bf8740f708b97b7b"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 3,
+   "typ": "tiled",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "322ef4526035126935fafdbfa1880267051a5b2f8b4e97969bb2cc44b969a63e"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 3,
+   "typ": "tiled",
+   "strategy": "fixed",
+   "level": 0,
+   "window": 10,
+   "sha": "377a44ee31fff4b1bc0e9ca1ab603e3965643962d954485e288861a5cfc3407d"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 3,
+   "typ": "tiled",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "d8dfced96bd6285e971ec472b6c8fd9a98318629daa5786917975a371759d8d6"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 3,
+   "typ": "tiled",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "b81b44b49b67574bdc995d80d517a46947d02a6b594d694d91d8f4f6d16d3609"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 3,
+   "typ": "tiled",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "f71bece7a6ba8b97518673824a01172252bd1f773569e68c26a1ca8211847754"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 7,
+   "typ": "random",
+   "sha": "267815aeeb6358165de5fb8a3192534b84b38f4357cab672f73f6e13af8b7d41"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 7,
+   "typ": "random",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "fb28d097cc1cb7f66cf28e52be230a346ab81b9523f2ed7d2b714f9d479d2faf"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 7,
+   "typ": "random",
+   "strategy": "fixed",
+   "level": 0,
+   "window": 10,
+   "sha": "a470ddf8dd0c8c965977c41d2258e6b9fc8ab483dfdbc6b52ad3867faa3a4d87"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 7,
+   "typ": "random",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "b8142976c984c29131aeb6072941e67cb010632140b1a1608dc070bebdc71ee2"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 7,
+   "typ": "random",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "bc67853188ae64246d9a75720612429c762a27d1ffb8ae965ab700943039505c"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 7,
+   "typ": "random",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "2c7a53c45648ccfbb33156a68297607d12de56acdbbebca37c358474f2ed7738"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 7,
+   "typ": "substr",
+   "sha": "73d341063a205d0e2db8d891ca501ca9b46ba1d54089fe8c2a06ecf373cc8a7f"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 7,
+   "typ": "substr",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "8f0979d487cf8fce6ee64f145ee7ce786496167e53c9e48d2c34fa4ff97cfc34"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 7,
+   "typ": "substr",
+   "strategy": "fixed",
+   "level": 0,
+   "window": 10,
+   "sha": "98e3804aaaf733cd717d112f8a30dca60537c9a253f63397bfdba76f9aff6058"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 7,
+   "typ": "substr",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "3ece6f77020d7854c8cbd1831d8e4ca7d13554819fe36aba7796d215bddadf5a"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 7,
+   "typ": "substr",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "cc4ed34c6bfd69f0cc278744a683532d64f6045e011d98f62e0f143578217841"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 7,
+   "typ": "substr",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "4f61bc90348c4f58c735cd559d837f5acf973a9a85638f2e49917fb0fe1c3520"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 7,
+   "typ": "tiled",
+   "sha": "f88882932e3bc6fc45c970669b44fe740925636d6f36bee5a09150726fd045a2"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 7,
+   "typ": "tiled",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "fb16be9873fbffb9bbdd3a2e0ad12f3282a3d41a5335e1d48eae0e9007646e1b"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 7,
+   "typ": "tiled",
+   "strategy": "fixed",
+   "level": 0,
+   "window": 10,
+   "sha": "b55c7cee9171c24603e4aece360d40522f0d2f0f395f62d1e5fc103568b80770"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 7,
+   "typ": "tiled",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "8e670ab8223f0af443b8213636c383a5bf27175e33f267a84e02eec27e3e4d2c"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 7,
+   "typ": "tiled",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "6d85eafbc5d6a10b6b74133c3bd625d1c8997253be05e23026d124e1aa58c98d"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 7,
+   "typ": "tiled",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "7b30502173bb774c2f33a544970050aae16010fd1d7581792d59d166f63031b0"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 19,
+   "typ": "random",
+   "sha": "646a667fdcc8b54eb2ae09acd5c11573983cbb981e496f14bc171b4cf2068762"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 19,
+   "typ": "random",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "4c267272adfe3f479fb8d996585089751060037cc519684ef214d3129546916b"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 19,
+   "typ": "random",
+   "strategy": "fixed",
+   "level": 0,
+   "window": 10,
+   "sha": "e61da07cece448233e8fa8b098a2576e5f1103e732c89a33792ba59c603e0542"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 19,
+   "typ": "random",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "acbc4c33e3ffc350c95eea32a2dcff700513497ea8a717a6ebdefaabf64e7ba4"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 19,
+   "typ": "random",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "68911501c483228e56638a2ee62d1dcbd57d01d57e1a34586e615a7f8d4747d2"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 19,
+   "typ": "random",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "c90e66d460b2797f2b44c093f1dc5cd55920a8f4616ca90a5b6777dfe10c7644"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 19,
+   "typ": "substr",
+   "sha": "a1283de80554782a9717f242c33e9081bec3601d2101051295d7085af8110c8b"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 19,
+   "typ": "substr",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "335b9f4c0fd1616ff23400a0cbdfe28bcd30cb5ad742a1b75ac25202971741c9"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 19,
+   "typ": "substr",
+   "strategy": "fixed",
+   "level": 0,
+   "window": 10,
+   "sha": "c93f6c26b2c112e396fd97e4a68591bd2c0dd340802aaeb61fcab3437983d6df"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 19,
+   "typ": "substr",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "340b8c9a245f25756402c9784e6f4269f2452af8bf38e09d722882d7f67e7888"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 19,
+   "typ": "substr",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "d7322fe7a9bdf9cdf6cbf09f716b83b32854e1cc257a20a6ba7a47438cdbcc41"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 19,
+   "typ": "substr",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "1ba9ca989c4d30acaa5b2bf24165072e275483206c2477ef96bd6c66048dca2c"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 19,
+   "typ": "tiled",
+   "sha": "e79adf30ede0f05487307af9e186baab2306845a26966b37d5587b1ba91bd224"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 19,
+   "typ": "tiled",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "7886bfa078736869e40d154fcbd2c3dea84b719894e25304321ac2f5b991e056"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 19,
+   "typ": "tiled",
+   "strategy": "fixed",
+   "level": 0,
+   "window": 10,
+   "sha": "5a8018999a1b9ac44ea78aaed3152fcb7b1339f0b85dd9195aa32cf50fc0e753"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 19,
+   "typ": "tiled",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "73e18667b4109163d38fef21cfceaf0feed6e2c267b9c2432a1b4345320d3f7c"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 19,
+   "typ": "tiled",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "941bd45f9b8b9221c68de1cd3875abb3056e3ce285759868368c52baecaf07db"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 19,
+   "typ": "tiled",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "75c5cce8752bcdb1639d05d427adbe15403b830f0af0f610bf96eeca1ec4e3ea"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 65,
+   "typ": "random",
+   "sha": "f43be5a626117852e5983e333f2409c914bdbeaac9bcf754ea67fe74955c6046"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65,
+   "typ": "random",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "a4364d5eb566b8441b1db59313ea118a51ecd1cb68a590a37e07836db7f204e0"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65,
+   "typ": "random",
+   "strategy": "fixed",
+   "level": 0,
+   "window": 10,
+   "sha": "4315db81a756af3d1d888175cb4b7c94f5cdffe5b861cbf46b515d18daa897ff"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65,
+   "typ": "random",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "34553f70a83144cdb2749eeaaa0227f7e3c221f7fed6764d1538e56ce52787f4"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65,
+   "typ": "random",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "4a02239fb05d19bbd772e08d0acb3117b52d681e5c8505ddca0ad608656ab8fc"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65,
+   "typ": "random",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "bdec458dbf9dc461e0815128ae951725bebdfadbfbbc00995ede57bcc881c56f"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 65,
+   "typ": "substr",
+   "sha": "96cceec5ab39a2e640429542c839addd2f9e3199b3be75aed9495d44a330c27a"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65,
+   "typ": "substr",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "43b2fd93ea7bfe59f7a4cc22a9810999a148635aed443dc7ae9be11a598b184b"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65,
+   "typ": "substr",
+   "strategy": "fixed",
+   "level": 0,
+   "window": 10,
+   "sha": "3a669d6333b17371c2936171e2607f9bec0d44e64e8d5b78d981d638331fd14d"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65,
+   "typ": "substr",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "4ff60c8a43440c20c668a148030d4c6a87a188f258d75aaf2b548c9d323b1cff"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65,
+   "typ": "substr",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "da4677206285f347e88cbb86b98f757af28b33d8c539d691f65cdd041f9119c7"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65,
+   "typ": "substr",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "9412c177cce92cc70975fd80c33b33d25361da29aad4de370b2e7775b3bcc2f1"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 65,
+   "typ": "tiled",
+   "sha": "e083576c2661ad996d3563e36b782988d93e8f2df79d8304796bc98819a581bf"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65,
+   "typ": "tiled",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "7b20167a3b9767708841e37e2a1c4ce48a5ab6994797c3776bb0ab6e290e8149"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65,
+   "typ": "tiled",
+   "strategy": "fixed",
+   "level": 0,
+   "window": 10,
+   "sha": "2b4385fb457221ff241000664c4c1baa4ce10c913bed1659d696a0369f78baf4"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65,
+   "typ": "tiled",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "27bc1441f1d2cc15816da956db64a13c4af1ad5cdc0fb19ed3c64f95d398c4e0"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65,
+   "typ": "tiled",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "55d1f800dbd45baf320214fadbcc2f2c56bab2021f2c17c523c6875e65a7a220"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65,
+   "typ": "tiled",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "fbabc7a0680834bbae24d124b59a9856ef509ce342164b62c0655178503de9fe"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 257,
+   "typ": "random",
+   "sha": "a59054f7cb70bc4e19d84e6541cf7dfa1260b689fe8ff012c07ff278efffdb1d"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 257,
+   "typ": "random",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "e166d851a6e14dccc69382e2463e177151cf6503deed536b9e1bf46f4bb89801"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 257,
+   "typ": "random",
+   "strategy": "fixed",
+   "level": 0,
+   "window": 10,
+   "sha": "68fc11e35dd773102ccd9d9c042e8e90bdaf54ae144b230a0951686e719e1104"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 257,
+   "typ": "random",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "d541829701fdb50cd8bec7703456a4daec30c62e5f2f4149db7cdff5b3f9548d"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 257,
+   "typ": "random",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "257791a47105dda3d857abe1a0b90f78e9109f9dafeacb899883ad88138892d1"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 257,
+   "typ": "random",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "674a826d15d89323b93c00f1ee3c303cf17854a80b0b9a1c2e55b90780f22994"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 257,
+   "typ": "substr",
+   "sha": "b3bde468479dcf12b38ae24f13f3c0f46de5b356c1598ecd1d15e9121e176a95"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 257,
+   "typ": "substr",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "6fc91b7a21d2366c6699016b0b0f4861f801037989d6321e47ccf21dd8889bf9"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 257,
+   "typ": "substr",
+   "strategy": "fixed",
+   "level": 0,
+   "window": 10,
+   "sha": "6bfb16c557e001ee39e515dede1cc2f58e89682e230cb32f9ae13d1f941b42ac"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 257,
+   "typ": "substr",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "f97a3e386f4448da1146a76ce6de0e55b1a449855392403c2809818f7b75be84"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 257,
+   "typ": "substr",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "4bf68208209942d9947a49e01c11e6d8bdb2bc153875bfc25925102177f294af"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 257,
+   "typ": "substr",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "1bd983e7d05ffc2d557cac6228ef2e5c75004dbd817b510694b69aceab1c5bc3"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 257,
+   "typ": "tiled",
+   "sha": "94731923fa1c48e696620bfe3380afd7c6c9c0d9003eaa1d59b5de8513f2d968"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 257,
+   "typ": "tiled",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "9ee26dc48b02114be70010be7b12d5eee98ee28a768a9d5a8636caad8f245d40"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 257,
+   "typ": "tiled",
+   "strategy": "fixed",
+   "level": 0,
+   "window": 10,
+   "sha": "54b4c4b1f09be46cf21e8bfa47521f5f51c0f40c78467fb12daf0d8893045a8c"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 257,
+   "typ": "tiled",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "c97f38f67381f11ee3edfb9be0aa55b6edb6750359f9c2db31780e7e4a0bdaf9"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 257,
+   "typ": "tiled",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "ac678ba128011137cf05cbcacc7154c302e1806f11ec86454b46cffa5997af76"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 257,
+   "typ": "tiled",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "b8b4a747b8e413fb3b1a4251ea93092f3a9da9dcb315fd8a0098bdabb6796eb9"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 511,
+   "typ": "random",
+   "sha": "cd6ec25aa49a2b3559bbf4e06a68b14b78ae8566ea238c45bdf1b3bf58212430"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 511,
+   "typ": "random",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "d6dc8269fb3f3041bb53222b161787d9d96da456663d6997984abd9668d271f5"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 511,
+   "typ": "random",
+   "strategy": "fixed",
+   "level": 0,
+   "window": 10,
+   "sha": "3102d7ec539e863f8a8cafdb2e112b81a9a7e7159a5b9317988244e9ab76a913"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 511,
+   "typ": "random",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "2a862b1b2a1b68879ed72561dd8375aeebda068bc0c201d8cf1c21236e215982"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 511,
+   "typ": "random",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "c35daed3377ecccf47054b982eea53a8f716292e1a9f706bdbff085b1759b958"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 511,
+   "typ": "random",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "d0e8a77891639061d8a4125c4743c8456f0bf1ff042b88302dcc7da080c1610b"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 511,
+   "typ": "substr",
+   "sha": "0d87b0ea7728f19e9373d77c797e7583e11c8c27efeab77eddbf3ce8997362d0"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 511,
+   "typ": "substr",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "6be1ad7aa21b76b3aa3588710d6317d25d4e1341f53de1555a81011cbe201c22"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 511,
+   "typ": "substr",
+   "strategy": "fixed",
+   "level": 0,
+   "window": 10,
+   "sha": "525c20e8e72911e827db89ff3304457aca05dec816eda0b688348508f9989bad"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 511,
+   "typ": "substr",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "2661f2fd706611869ed6933eb0e2b4b5a61b6c5fc73f6ab2eebbce08e7102126"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 511,
+   "typ": "substr",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "4e0f7bd7e1e3c46216fe333d376c87d49f81409ca98ce35c972279946b82f5af"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 511,
+   "typ": "substr",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "835e9a86075af1a22bc0bc29a1ecd0c2dfdef2aa56dc92a2288d9afb5c11c95a"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 511,
+   "typ": "tiled",
+   "sha": "ef6e05d91bab017d930c48b198399dfa4ce451fb110471812c4d571d9bbe1929"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 511,
+   "typ": "tiled",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "7700905a0dcc773a15ef78c106546c738d205610af6409ba9f42885ed0f6b462"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 511,
+   "typ": "tiled",
+   "strategy": "fixed",
+   "level": 0,
+   "window": 10,
+   "sha": "454460dda90e29a77b13f18f9f9fce15b734db45501aea07339fdd4f92f91b3a"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 511,
+   "typ": "tiled",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "2c3bc96e7d76ff53ca0dddb49e2fe42545993e5b24f6b076eaad83e88f268a6a"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 511,
+   "typ": "tiled",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "70d3d4af07e4040c1538a8e694ca11f59573a064deddc12a70972d7fddffb26f"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 511,
+   "typ": "tiled",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "eab708a4c9e76687db2b2af3aac4181ddeb4f83efa5d822f21fadeb751a3fe8b"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 4097,
+   "typ": "random",
+   "sha": "1f2c973685a02b9814077b88e56ffe892c1a9c8188145ce243fba4733e706153"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 4097,
+   "typ": "random",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "ba9b9440d7686ffd907f03ba777aa7f5953c5b56cf45167855d7231228c433d3"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 4097,
+   "typ": "random",
+   "strategy": "fixed",
+   "level": 0,
+   "window": 10,
+   "sha": "f3cf6e7ad70f2c6f643e183f1aa2a5f44ea58b1c10f765958b473a87bbc17ec1"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 4097,
+   "typ": "random",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "7cbe5be4a59930149434f99e2e047dc83aa64c75602a009c842eb12f15056604"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 4097,
+   "typ": "random",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "901f74070b8ddad26e8d6c9f1023f969eba2f61f911b5d4db01169a617e2c1ab"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 4097,
+   "typ": "random",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "61ec62b157e8308a1e99c5d3fbe685f714925ec4286de23f139e77431f21683c"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 4097,
+   "typ": "substr",
+   "sha": "f8c6fb62e0b6e8de29096ba3da627ddc609895607f166a9e6930344abd32de9d"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 4097,
+   "typ": "substr",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "02c08864d47f8570405c5674f37fbd8f5b3a4caa7fc26cb19d0001e4e1d5bdd5"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 4097,
+   "typ": "substr",
+   "strategy": "fixed",
+   "level": 0,
+   "window": 10,
+   "sha": "0fb7b49f82bc681de1c1b869298610345bf530d10932611ebbd7e38b70db34ea"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 4097,
+   "typ": "substr",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "a9e53283053149371f61104d2ba8c45ba825bd2be997bc7338e2cc065afe59ad"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 4097,
+   "typ": "substr",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "6f66ef0734dc24663107391c18e2b6b06919dd2c2dcc54240fb645f2d79371bc"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 4097,
+   "typ": "substr",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "b4b5e4b810a436107c48c4c5c3e694381724e0f5aca8584f3671e7c0d39875eb"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 4097,
+   "typ": "tiled",
+   "sha": "2b02474e3b473411947844a611eb719d9ed2f429d8e011c90c31f4db42311183"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 4097,
+   "typ": "tiled",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "accaa5d7ada1e15d4416bf41e64a59b4abb6410f35c8eeb98ee43b2b337e08d3"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 4097,
+   "typ": "tiled",
+   "strategy": "fixed",
+   "level": 0,
+   "window": 10,
+   "sha": "e82ffbd6255ca9d6ccbe5d06ad4e3b0e95a6cd33e2c2932e80d08ed81b4279c2"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 4097,
+   "typ": "tiled",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "9d333cf19254da28bbbb4cf4a32c962cb71b64071e1dee991a77f53f80a2b8dd"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 4097,
+   "typ": "tiled",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "57e330a98949b15506baf8ab5fe70786bf73e22e5e8ad906b9f4bb6ef4682d1f"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 4097,
+   "typ": "tiled",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "4759b2bc8cec5e436058683a2f3764867e23fffa5cc2d5a9d3fb2df88d71bcc8"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 32768,
+   "typ": "random",
+   "sha": "74a44b130b5c37b2a425395bf50d615f1930e993594dcdea008099381847a20a"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 32768,
+   "typ": "random",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "99fb99b86d9740827e18d69bbdf1a90dd217ac449fc6a43a26f05afa1748803e"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 32768,
+   "typ": "random",
+   "strategy": "fixed",
+   "level": 3,
+   "window": 10,
+   "sha": "b577f1eadfb4805c09d340eda0eed240c0f2367090e0cebc0d2a9dbeca44f55b"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 32768,
+   "typ": "random",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "112326de30e76e7a2115b3907be7e46c4919e5e4bf8344184eccd782a920fc99"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 32768,
+   "typ": "random",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "0ec924798dbfb6d09133888088a3e3d8a71b6946067da33bd86ae6c8c6f117fb"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 32768,
+   "typ": "random",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "17b8116357059ef531f451b069905d0d041795ecffa319d2d17133a67a5e0b61"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 32768,
+   "typ": "substr",
+   "sha": "00fb26ab9b4299fc49cb0e6be02edb976264fe5785363279a89c2f52810290b2"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 32768,
+   "typ": "substr",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "ad79c45bf2d7934a60b1de3a0d4c2d6365e1eaa73fdf412772370064ee70cfb8"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 32768,
+   "typ": "substr",
+   "strategy": "fixed",
+   "level": 3,
+   "window": 10,
+   "sha": "fb16ac61c24b3624bcdfe1c467b17f498c2041c551f9e132f7009d0e79c7621e"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 32768,
+   "typ": "substr",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "fb634c5f641efe9767ee57d7b6711e57340de1d837dd4c9f6de6e69f376c7b6d"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 32768,
+   "typ": "substr",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "272f524cf4a0902527c3f6d5e33e1735a1ce13553263f98a97f04c2457c11d20"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 32768,
+   "typ": "substr",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "e4b3eef3cd0f0f2f101d57961b243e308eba8f2934531ed6a77fe6e2c539cc0a"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 32768,
+   "typ": "tiled",
+   "sha": "ca6ff64f88423528b17399b89c23bf46f5b9cd81689b4ba1941042cf71c687f6"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 32768,
+   "typ": "tiled",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "3155514fcea3b06c3b80e9ff6d01bd1cea7b29507c71012832c4cbbcc58131d4"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 32768,
+   "typ": "tiled",
+   "strategy": "fixed",
+   "level": 3,
+   "window": 10,
+   "sha": "ea147890a5ab5f32326bd3735f13562075bbce0125d59b688bc8a8af6c10a2ab"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 32768,
+   "typ": "tiled",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "2b4124090f494e047d47b3cdaf6264ee71384c681b939468e74860666ae25962"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 32768,
+   "typ": "tiled",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "bd7c1fbb450172bd8e158055f2ce30d984bc3654393264e1380aa4db33dd7f48"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 32768,
+   "typ": "tiled",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "c7ddca6e15f63b15a87d0829ee392b23388ff1882efb0d82b2e0471454efeb1b"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 65535,
+   "typ": "random",
+   "sha": "8127d7ec0e36304eff68da00b7b44fa1676c1675d129cd48a73893b98f9688c7"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65535,
+   "typ": "random",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "61b6313d768a7f8d63496f5addbf56a41276a4416a19d85863129a716ecee8b6"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65535,
+   "typ": "random",
+   "strategy": "fixed",
+   "level": 0,
+   "window": 10,
+   "sha": "e3addd924f5c926965729a4ac411a0f0aebf3505e27fe7012e70369414c2053a"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65535,
+   "typ": "random",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "9455a0154e30460188fde4395d9315f73a25af28d4f15649891ebfd4d6abff06"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65535,
+   "typ": "random",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "51e766f70e5787cc498a0145337b09e61e9aa6b33a7e509a7fe2c27925920ebf"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65535,
+   "typ": "random",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "a215e79c9146254ffb7230db5303bceff52bd2242c3824a92412ac03abbbfab0"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 65535,
+   "typ": "substr",
+   "sha": "82888ededb1b777221bdaa2d77624f53cd76e6370944d0fb0a7fe4fc01956407"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65535,
+   "typ": "substr",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "dfd04d13d10cf68fca3276fc175f4e5482f0a7ba0d5310039bea045c68e8d818"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65535,
+   "typ": "substr",
+   "strategy": "fixed",
+   "level": 0,
+   "window": 10,
+   "sha": "1afb39caf261642acf70f2126d25348ac544bcdd17d925971617e915737233e5"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65535,
+   "typ": "substr",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "496999643cf356444a0ce5370efddd60c0d0fd72c75e4654eb8caf128260f607"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65535,
+   "typ": "substr",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "be003eb71d7983ec55e0df0ccdcfe87bde60ef1683a9de3e29adf6127c907e3d"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65535,
+   "typ": "substr",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "d283aef46fb13531edbe096f224b62c4741350a753e619558cf8899b1d5b300c"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 65535,
+   "typ": "tiled",
+   "sha": "c02c2a10874715cc2ced976affcc31ccd884cbbf8aeb599da8e1e947a70d5d5d"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65535,
+   "typ": "tiled",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "8a0894d27cbc750c07208984194066ea31da0f270b56b9064e425a9e192fb685"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65535,
+   "typ": "tiled",
+   "strategy": "fixed",
+   "level": 0,
+   "window": 10,
+   "sha": "c2338641f39fac3fc83c57a32a32a0d89f34569251e1ec4200efbbd021b39854"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65535,
+   "typ": "tiled",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "1865393794ba6e99fa971493a2c4b606906889c6ee7f987a3aecb9fbfa3eb804"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65535,
+   "typ": "tiled",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "ce8876a9b8a69c135bc13080ecce2b7621f4898d70ad07b37f79900b8f5f92f9"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65535,
+   "typ": "tiled",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "3bfa6145bed67ceeddad4bf7cd79bd17e0f024c9ec292eef24f9eaac741a1c7a"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 65536,
+   "typ": "random",
+   "sha": "3b09f3c1018f437f3c49764008d040adbb41634d89ddbfa8c6c81e55bcc92d08"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65536,
+   "typ": "random",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "e80b9923ac4f56b0c81872ae17b4657135097ce1e033ea68d6b9b6264764fff1"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65536,
+   "typ": "random",
+   "strategy": "fixed",
+   "level": 3,
+   "window": 10,
+   "sha": "97f4a647a19d0ab376bbf2cdaa6258fc91320e035d1113dac4498a072d21b3a7"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65536,
+   "typ": "random",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "36620f1a8a2a059514dbeb2b93a90e307266b4c2aa98ce0c663830c039fc2b65"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65536,
+   "typ": "random",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "ea8a3e4f76bf78b87392bc25a0dc85eeab459213eb44b5e7cb2502eb0b88d174"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65536,
+   "typ": "random",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "ebe61c87963211e2cbc5118459e3a29b55dc251894c2bd49a564723dc2271508"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 65536,
+   "typ": "substr",
+   "sha": "98cd2b07569c873f6ffca2f4a649ac730c1d76ee308f66141e0a7c93420c1f08"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65536,
+   "typ": "substr",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "693da0aec35856ee4a2e447954e6fdb019e3e1b17adcc76dc60229c9dc56dabf"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65536,
+   "typ": "substr",
+   "strategy": "fixed",
+   "level": 3,
+   "window": 10,
+   "sha": "e3e2d0496cd2c95e6c5d0ad409b05292ee04151d1cb5a9ae91c3b300a5f9b2f5"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65536,
+   "typ": "substr",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "a2b99fc3051f4fbaf17f38e234211b85e08c6af0b3b2e6ba1d0af2d82440e5b3"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65536,
+   "typ": "substr",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "bc2aac09dbf824fcf22993fc2ab348f99197dffa8eb30d9fefa313c62812750e"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65536,
+   "typ": "substr",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "655ffb9ce98fb319b4663344e7fe0d9edf0e554a35a47a158b473ac2841cef30"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 65536,
+   "typ": "tiled",
+   "sha": "6a473403782e93fafb1d6c89a27e23ed6c2b0cb2a68c53626db293fd33c26eae"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65536,
+   "typ": "tiled",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "dde6bba324f12e09e2f2cbafa56f5f82e971512122c66e03157db8565159cf7a"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65536,
+   "typ": "tiled",
+   "strategy": "fixed",
+   "level": 3,
+   "window": 10,
+   "sha": "2777241bbac33e2d34016786a429ff58b60d7896739e9d95da74920d3fdf71b1"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65536,
+   "typ": "tiled",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "651e93f238ede209f7ee3c33fb4c22842f69ea1b8d7548a5e763e6e1cea79a14"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65536,
+   "typ": "tiled",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "484f77bd2f9264bf5a3030fd96d7d1901cc417a0b5b5cf2d8a7bfd20f39f27c9"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 65536,
+   "typ": "tiled",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "012bce4f22cc03625018986a2de94a1eea3ec13b0d8be14fe8c4a2c819371871"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 131073,
+   "typ": "random",
+   "sha": "c3213fe0b4d15b11835db2e98820153bfd43fac681200439eedc3b62cfffb7a3"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 131073,
+   "typ": "random",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "6e339e97e520e0d96ba2f7401f798d5f70f139379b38409a6204844c3155c5c4"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 131073,
+   "typ": "random",
+   "strategy": "fixed",
+   "level": 0,
+   "window": 10,
+   "sha": "6d222c3fa48a32c65472e1d5230e6add9992c73b3848430545b79ec40b8084e9"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 131073,
+   "typ": "random",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "55c7d3fd3d9bca532fd89e767469c0fb1ce191ac78f744967c557dd4c6ea0dc0"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 131073,
+   "typ": "random",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "ce8850b76b1b80b8717d9728791fa5ee95e2cbcd2147970d5379980e29947242"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 131073,
+   "typ": "random",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "ac090d7ba5b3da18a2f4466f4ef4d8be04120ccc96c44c3e9eaef7b40116a2be"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 131073,
+   "typ": "substr",
+   "sha": "378fec666a406a07bd06840d7da592974b407ea81668e78e63b43a6409e12bf9"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 131073,
+   "typ": "substr",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "ec2e6432cf8625ac8a0caca7c502106b826a57f82d768e8f725449fc6b481673"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 131073,
+   "typ": "substr",
+   "strategy": "fixed",
+   "level": 0,
+   "window": 10,
+   "sha": "a03d1246bfda338d2c976f0957241ac8db63ba3d3266fffedbb819d532945904"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 131073,
+   "typ": "substr",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "d2c263d585ce1d81ac4b88cc4a961583be586fa77fd47ab06dc84f8e1108b636"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 131073,
+   "typ": "substr",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "4d45fb884e575134045d80d8c21b4c1df7bcf0f2af0f4d50b60520ac9f40cdf4"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 131073,
+   "typ": "substr",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "97e83479d56b9ea3a2e177a5dfbe1773341810517612c4ccd81195f30040837b"
+  },
+  {
+   "dir": "native-to-python",
+   "size": 131073,
+   "typ": "tiled",
+   "sha": "50b28ef42ea2f6f3e4e8d834620b871873aade79186e73c8d15da9313df9d965"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 131073,
+   "typ": "tiled",
+   "strategy": "auto",
+   "level": 1,
+   "window": 9,
+   "sha": "62b2ea85d057eda7adc9f40577b0d216f0697d09ba75b56682b53c0b4dec77b8"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 131073,
+   "typ": "tiled",
+   "strategy": "fixed",
+   "level": 0,
+   "window": 10,
+   "sha": "0999d3c07aed89f125ecd00123b2ced0166152ae0b60e68a4c529ad2181125cc"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 131073,
+   "typ": "tiled",
+   "strategy": "huffman",
+   "level": 5,
+   "window": 11,
+   "sha": "2b1fcf0f5aaf2606db284bf131fc05e242402cd7128a16e62c35612ee069e097"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 131073,
+   "typ": "tiled",
+   "strategy": "rle",
+   "level": 7,
+   "window": 12,
+   "sha": "a7bd9b7a34525d1e198f209bee9e14cd58c1bc4640bdddee4c0e2c8e01c3ee68"
+  },
+  {
+   "dir": "python-to-native",
+   "size": 131073,
+   "typ": "tiled",
+   "strategy": "filtered",
+   "level": 9,
+   "window": 13,
+   "sha": "bc62c5b2dfc0f5072ccd71c68b5ffc72f03f21b165f1747b47f98b2c91d81d78"
+  },
+  {
+   "dir": "both-PNG-CLI",
+   "pixel": "rgb24",
+   "width": 7,
+   "height": 3,
+   "input": "a2d4603534ef67316046015157356f9ab64363f94e01ac033cb8f89b4b715b8c"
+  },
+  {
+   "dir": "both-PNG-CLI",
+   "pixel": "rgb24",
+   "width": 128,
+   "height": 73,
+   "input": "4ccf267f7dfd6ad9fda9cabc17714ccaac695f3110094f980d01a4fe3c9df09d"
+  },
+  {
+   "dir": "both-PNG-CLI",
+   "pixel": "rgba",
+   "width": 7,
+   "height": 3,
+   "input": "a77125443ccb09bc44c2890987860c8dd04e42760bdeca5f58a56e90298dfde6"
+  },
+  {
+   "dir": "both-PNG-CLI",
+   "pixel": "rgba",
+   "width": 128,
+   "height": 73,
+   "input": "0837c788472a9e5770f1060bb12f88025d5eac6f96c497164013657623283bee"
+  },
+  {
+   "dir": "both-PNG-CLI",
+   "pixel": "gray",
+   "width": 7,
+   "height": 3,
+   "input": "46f17f6583bf216adfc30d44520e4c100619339a1da81db82c8fa9af156f801b"
+  },
+  {
+   "dir": "both-PNG-CLI",
+   "pixel": "gray",
+   "width": 128,
+   "height": 73,
+   "input": "de7ae24c6fe6a1fc82cecbc97e30e7962f0ec6cbba9b96c74c75a0bbbe7e924a"
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+{
+  "scope": "signed_archive_vs_fetched_official_tag",
+  "tag_object": "9d106a4c5a139fac2a62c349817017191217a9d8",
+  "commit": "74e4393595cf2b5857f0da925c4e0dd74ea306e5",
+  "tree": "eed36c7cb77a542a4dcbda4805fafeec0ade05e7",
+  "matching_files": 11024,
+  "git_only": [
+    {
+      "path": ".gitattributes",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "doc/.gitignore",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "doc/doxy/.gitignore",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "doc/examples/.gitignore",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "ffbuild/.gitignore",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "fftools/resources/.gitignore",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "libavcodec/.gitignore",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "libavcodec/tests/.gitignore",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "libavdevice/.gitignore",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "libavdevice/tests/.gitignore",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "libavfilter/.gitignore",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "libavfilter/opencl/.gitignore",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "libavfilter/tests/.gitignore",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "libavfilter/vulkan/.gitignore",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "libavformat/.gitignore",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "libavformat/tests/.gitignore",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "libavutil/.gitignore",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "libavutil/tests/.gitignore",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "libswresample/tests/.gitignore",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "libswscale/.gitignore",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "libswscale/aarch64/.gitignore",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "libswscale/tests/.gitignore",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/.gitignore",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/api/.gitignore",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/checkasm/.gitignore",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tools/.gitignore",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "different": [],
+  "archive_only": [
+    "FF_VERSION"
+  ],
+  "matched_manifest_sha256": "4c8002e59844c242734c2109ff4d4e1245cc398ff9a297497206225a150d7804"
+}

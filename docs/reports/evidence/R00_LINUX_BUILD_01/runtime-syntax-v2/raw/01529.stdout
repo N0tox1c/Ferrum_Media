@@ -1,0 +1,34 @@
+Filter zoneplate
+  Generate zone-plate.
+    slice threading supported
+    Inputs:
+        none (source filter)
+    Outputs:
+       #0: default (video)
+zoneplate AVOptions:
+   size              <image_size> ..FV....... set video size (default "320x240")
+   s                 <image_size> ..FV....... set video size (default "320x240")
+   rate              <video_rate> ..FV....... set video rate (default "25")
+   r                 <video_rate> ..FV....... set video rate (default "25")
+   duration          <duration>   ..FV....... set video duration (default -0.000001)
+   d                 <duration>   ..FV....... set video duration (default -0.000001)
+   sar               <rational>   ..FV....... set video sample aspect ratio (from 0 to INT_MAX) (default 1/1)
+   precision         <int>        ..FV....... set LUT precision (from 4 to 16) (default 10)
+   xo                <int>        ..FV.....T. set X-axis offset (from INT_MIN to INT_MAX) (default 0)
+   yo                <int>        ..FV.....T. set Y-axis offset (from INT_MIN to INT_MAX) (default 0)
+   to                <int>        ..FV.....T. set T-axis offset (from INT_MIN to INT_MAX) (default 0)
+   k0                <int>        ..FV.....T. set 0-order phase (from INT_MIN to INT_MAX) (default 0)
+   kx                <int>        ..FV.....T. set 1-order X-axis phase (from INT_MIN to INT_MAX) (default 0)
+   ky                <int>        ..FV.....T. set 1-order Y-axis phase (from INT_MIN to INT_MAX) (default 0)
+   kt                <int>        ..FV.....T. set 1-order T-axis phase (from INT_MIN to INT_MAX) (default 0)
+   kxt               <int>        ..FV.....T. set X-axis*T-axis product phase (from INT_MIN to INT_MAX) (default 0)
+   kyt               <int>        ..FV.....T. set Y-axis*T-axis product phase (from INT_MIN to INT_MAX) (default 0)
+   kxy               <int>        ..FV.....T. set X-axis*Y-axis product phase (from INT_MIN to INT_MAX) (default 0)
+   kx2               <int>        ..FV.....T. set 2-order X-axis phase (from INT_MIN to INT_MAX) (default 0)
+   ky2               <int>        ..FV.....T. set 2-order Y-axis phase (from INT_MIN to INT_MAX) (default 0)
+   kt2               <int>        ..FV.....T. set 2-order T-axis phase (from INT_MIN to INT_MAX) (default 0)
+   ku                <int>        ..FV.....T. set 0-order U-color phase (from INT_MIN to INT_MAX) (default 0)
+   kv                <int>        ..FV.....T. set 0-order V-color phase (from INT_MIN to INT_MAX) (default 0)
+
+
+Exiting with exit code 0

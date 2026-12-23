@@ -1,0 +1,14 @@
+   Compiling fm-r03-draft v0.0.1 (/workspace/scratch/1d9c1485472d/ferrum-media/drafts/r03)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.12s
+     Running unittests src/lib.rs (/workspace/scratch/1d9c1485472d/r03-rawvideo-test.0VmN042j/target/debug/deps/fm_r03_draft-bb34c10ea4fe54a8)
+
+running 6 tests
+test rawvideo::tests::profile_requires_declared_bounded_shape_without_container_tags ... ok
+test rawvideo::tests::decode_rejects_bad_packet_and_preserves_opaque_input_on_error ... ok
+test rawvideo::tests::encode_rejects_unrepresentable_frame_semantics_before_allocation ... ok
+test rawvideo::tests::encode_canonicalizes_negative_stride_plane_order_and_padding_without_emitting_padding ... ok
+test rawvideo::tests::odd_subsampling_golden_planes_and_raw_high_depth_endianness ... ok
+test rawvideo::tests::all_36_tight_layouts_share_decode_storage_and_preserve_every_row_and_bit ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 47 filtered out; finished in 0.00s
+

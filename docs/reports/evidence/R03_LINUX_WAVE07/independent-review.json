@@ -1,0 +1,23 @@
+{
+  "review": "Independent Astra 6.2 scoped review",
+  "result": "PASS_BOUNDED_LINUX_SCOPE",
+  "sources": 505,
+  "source_manifest_sha256": "814e67a0f3e935ade90728abbd1c73b8902ce24e955342ba1ad6f44eed360547",
+  "candidate_sha256": {
+    "debug": "4889bfc352c0042665b271bcf943b7ae26bb651c9d0a4a431afb4ff58ddfcd1b",
+    "release": "3fb2b236aceb52d65367180b9cddecf70c17bee37e0d86c5976d9c8415c4ceac"
+  },
+  "test_counts": {
+    "debug": 186,
+    "release": 186
+  },
+  "scenario_counts_each": 129,
+  "reviewer_reran_both_test_binaries": true,
+  "reviewer_reran_wave07_debug_oracle": 15,
+  "dependency_integrity_verified": true,
+  "findings_closed": [
+    "AAC overlap across PTS discontinuity",
+    "Vorbis missing initial primer anchor"
+  ],
+  "scope": "Linux bounded profiles, no full R03 qualification"
+}

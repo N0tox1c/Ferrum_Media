@@ -1,0 +1,5 @@
+Decoder pcm_s24daud [PCM D-Cinema audio signed 24-bit]:
+    General capabilities: dr1 paramchange 
+    Threading capabilities: none
+
+Exiting with exit code 0

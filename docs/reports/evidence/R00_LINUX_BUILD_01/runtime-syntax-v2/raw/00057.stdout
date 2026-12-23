@@ -1,0 +1,10 @@
+Bit stream filter remove_extra
+remove_extradata AVOptions:
+  -freq              <int>        ...V....B.. (from 0 to 2) (default keyframe)
+     k               2            ...V....B..
+     keyframe        0            ...V....B..
+     e               1            ...V....B..
+     all             1            ...V....B..
+
+
+Exiting with exit code 0

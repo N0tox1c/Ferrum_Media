@@ -1,0 +1,38 @@
+Filter curves
+  Adjust components curves.
+    slice threading supported
+    Inputs:
+       #0: default (video)
+    Outputs:
+       #0: default (video)
+curves AVOptions:
+   preset            <int>        ..FV.....T. select a color curves preset (from 0 to 10) (default none)
+     none            0            ..FV.....T.
+     color_negative  1            ..FV.....T.
+     cross_process   2            ..FV.....T.
+     darker          3            ..FV.....T.
+     increase_contrast 4            ..FV.....T.
+     lighter         5            ..FV.....T.
+     linear_contrast 6            ..FV.....T.
+     medium_contrast 7            ..FV.....T.
+     negative        8            ..FV.....T.
+     strong_contrast 9            ..FV.....T.
+     vintage         10           ..FV.....T.
+   master            <string>     ..FV.....T. set master points coordinates
+   m                 <string>     ..FV.....T. set master points coordinates
+   red               <string>     ..FV.....T. set red points coordinates
+   r                 <string>     ..FV.....T. set red points coordinates
+   green             <string>     ..FV.....T. set green points coordinates
+   g                 <string>     ..FV.....T. set green points coordinates
+   blue              <string>     ..FV.....T. set blue points coordinates
+   b                 <string>     ..FV.....T. set blue points coordinates
+   all               <string>     ..FV.....T. set points coordinates for all components
+   psfile            <string>     ..FV.....T. set Photoshop curves file name
+   plot              <string>     ..FV.....T. save Gnuplot script of the curves in specified file
+   interp            <int>        ..FV.....T. specify the kind of interpolation (from 0 to 1) (default natural)
+     natural         0            ..FV.....T. natural cubic spline
+     pchip           1            ..FV.....T. monotonically cubic interpolation
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

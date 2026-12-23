@@ -1,0 +1,8 @@
+Decoder mjpeg [MJPEG (Motion JPEG)]:
+    General capabilities: dr1 
+    Threading capabilities: none
+MJPEG decoder AVOptions:
+  -extern_huff       <boolean>    .D.V......P Use external huffman table. (default false)
+
+
+Exiting with exit code 0

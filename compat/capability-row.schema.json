@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ferrum Media capability row (design seed)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "reference",
+    "reference_revision",
+    "reference_build_profile",
+    "family",
+    "name",
+    "operation",
+    "variant",
+    "target",
+    "provider",
+    "required",
+    "comparator",
+    "case_ids",
+    "gate",
+    "status",
+    "evidence"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reference": {
+      "const": "FFmpeg-9.1"
+    },
+    "reference_revision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reference_build_profile": {
+      "type": "string"
+    },
+    "family": {
+      "enum": [
+        "utility",
+        "codec",
+        "parser",
+        "bsf",
+        "format",
+        "io",
+        "protocol",
+        "filter",
+        "dsp",
+        "device",
+        "hw",
+        "cli",
+        "probe",
+        "play",
+        "sdk",
+        "abi",
+        "platform"
+      ]
+    },
+    "name": {
+      "type": "string"
+    },
+    "operation": {
+      "type": "string"
+    },
+    "variant": {
+      "type": "string"
+    },
+    "target": {
+      "type": "string"
+    },
+    "provider": {
+      "enum": [
+        "native-rust",
+        "os",
+        "external",
+        "unimplemented"
+      ]
+    },
+    "required": {
+      "type": "boolean"
+    },
+    "comparator": {
+      "type": "string"
+    },
+    "case_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "gate": {
+      "pattern": "^R(0[0-9]|1[0-2])$",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "OPEN",
+        "IN_PROGRESS",
+        "PARTIAL",
+        "BLOCKED",
+        "DONE",
+        "VERIFIED",
+        "N/A"
+      ]
+    },
+    "evidence": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "candidate_sha": {
+          "type": "string"
+        },
+        "report_sha": {
+          "type": "string"
+        },
+        "check_result": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN",
+            "UNKNOWN",
+            "N/A"
+          ]
+        },
+        "platform": {
+          "type": "string"
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "required_checks_pass": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "candidate_sha",
+        "report_sha",
+        "check_result",
+        "platform",
+        "reviewer",
+        "required_checks_pass"
+      ],
+      "additionalProperties": false
+    },
+    "exclusion_reason": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "VERIFIED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "reference_revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "object",
+            "properties": {
+              "check_result": {
+                "const": "PASS"
+              },
+              "required_checks_pass": {
+                "const": true
+              }
+            }
+          },
+          "case_ids": {
+            "minItems": 1
+          },
+          "provider": {
+            "not": {
+              "const": "unimplemented"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "N/A",
+              "BLOCKED"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "exclusion_reason"
+        ],
+        "properties": {
+          "exclusion_reason": {
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
+}

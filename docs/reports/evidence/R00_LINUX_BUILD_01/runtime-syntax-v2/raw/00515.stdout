@@ -1,0 +1,5 @@
+Decoder vp9 [Google VP9]:
+    General capabilities: dr1 threads 
+    Threading capabilities: frame and slice
+
+Exiting with exit code 0

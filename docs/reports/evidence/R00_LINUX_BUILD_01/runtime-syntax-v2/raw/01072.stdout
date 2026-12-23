@@ -1,0 +1,10 @@
+Encoder wavpack [WavPack]:
+    General capabilities: dr1 small reorderedopaque 
+    Threading capabilities: none
+    Supported sample formats: u8p s16p s32p fltp
+WavPack encoder AVOptions:
+  -joint_stereo      <boolean>    E...A......  (default auto)
+  -optimize_mono     <boolean>    E...A......  (default false)
+
+
+Exiting with exit code 0

@@ -1,0 +1,9 @@
+Bit stream filter hapqa_extract
+    Supported codecs: hap
+hapqa_extract_bsf AVOptions:
+  -texture           <int>        ...V....B.. texture to keep (from 0 to 1) (default color)
+     color           0            ...V....B.. keep HapQ texture
+     alpha           1            ...V....B.. keep HapAlphaOnly texture
+
+
+Exiting with exit code 0

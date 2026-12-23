@@ -1,0 +1,8 @@
+Decoder opus [Opus]:
+    General capabilities: dr1 delay chconf 
+    Threading capabilities: none
+Opus Decoder AVOptions:
+  -apply_phase_inv   <boolean>    .D..A...... Apply intensity stereo phase inversion (default true)
+
+
+Exiting with exit code 0

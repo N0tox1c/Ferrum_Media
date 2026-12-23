@@ -1,0 +1,13 @@
+object 74e4393595cf2b5857f0da925c4e0dd74ea306e5
+type commit
+tag n9.1
+tagger Michael Niedermayer <michael@niedermayer.cc> 1795133016 +0100
+
+FFmpeg 9.1 release
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQTdHsno3ghcYps+GEaxjokos5SNZAUCav+OXAAKCRCxjokos5SN
+ZB8ZAQDlz0dwUXA7AMWRsNha4mCeSKZ1KaINIPJGwhw4lpWOBAD/VmvXe4uL7Fvq
+7e4o+hZU/gQXd3pQupUM8P2ooa026wo=
+=rYVI
+-----END PGP SIGNATURE-----

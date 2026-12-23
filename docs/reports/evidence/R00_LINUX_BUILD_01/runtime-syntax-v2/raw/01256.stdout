@@ -1,0 +1,20 @@
+Filter deblock
+  Deblock video.
+    Inputs:
+       #0: default (video)
+    Outputs:
+       #0: default (video)
+deblock AVOptions:
+   filter            <int>        ..FV.....T. set type of filter (from 0 to 1) (default strong)
+     weak            0            ..FV.....T.
+     strong          1            ..FV.....T.
+   block             <int>        ..FV.....T. set size of block (from 4 to 512) (default 8)
+   alpha             <float>      ..FV.....T. set 1st detection threshold (from 0 to 1) (default 0.098)
+   beta              <float>      ..FV.....T. set 2nd detection threshold (from 0 to 1) (default 0.05)
+   gamma             <float>      ..FV.....T. set 3rd detection threshold (from 0 to 1) (default 0.05)
+   delta             <float>      ..FV.....T. set 4th detection threshold (from 0 to 1) (default 0.05)
+   planes            <int>        ..FV.....T. set planes to filter (from 0 to 15) (default 15)
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

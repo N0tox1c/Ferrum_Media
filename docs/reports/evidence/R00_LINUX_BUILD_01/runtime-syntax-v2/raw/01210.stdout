@@ -1,0 +1,15 @@
+Filter buffersink
+  Buffer video frames, and make them available to the end of the filter graph.
+    Inputs:
+       #0: default (video)
+    Outputs:
+        none (sink filter)
+buffersink AVOptions:
+   pixel_formats     [<pix_fmt> ]..FV....... array of supported pixel formats
+   colorspaces       [<int>     ]..FV....... array of supported color spaces
+   colorranges       [<int>     ]..FV....... array of supported color ranges
+   chromalocations   [<int>     ]..FV....... array of supported chroma locations
+   alphamodes        [<int>     ]..FV....... array of supported color ranges
+
+
+Exiting with exit code 0

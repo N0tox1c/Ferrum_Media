@@ -1,0 +1,19 @@
+Filter apsyclip
+  Audio Psychoacoustic Clipper.
+    slice threading supported
+    Inputs:
+       #0: default (audio)
+    Outputs:
+       #0: default (audio)
+apsyclip AVOptions:
+   level_in          <double>     ..F.A....T. set input level (from 0.015625 to 64) (default 1)
+   level_out         <double>     ..F.A....T. set output level (from 0.015625 to 64) (default 1)
+   clip              <double>     ..F.A....T. set clip level (from 0.015625 to 1) (default 1)
+   diff              <boolean>    ..F.A....T. enable difference (default false)
+   adaptive          <double>     ..F.A....T. set adaptive distortion (from 0 to 1) (default 0.5)
+   iterations        <int>        ..F.A....T. set iterations (from 1 to 20) (default 10)
+   level             <boolean>    ..F.A....T. set auto level (default false)
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

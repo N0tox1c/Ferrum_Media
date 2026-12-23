@@ -1,0 +1,5 @@
+Decoder g726le [G.726 ADPCM little-endian]:
+    General capabilities: dr1 chconf 
+    Threading capabilities: none
+
+Exiting with exit code 0

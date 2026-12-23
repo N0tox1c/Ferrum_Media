@@ -1,0 +1,46 @@
+Filter adynamicequalizer
+  Apply Dynamic Equalization of input audio.
+    slice threading supported
+    Inputs:
+       #0: default (audio)
+    Outputs:
+       #0: default (audio)
+adynamicequalizer AVOptions:
+   threshold         <double>     ..F.A....T. set detection threshold (from 0 to 100) (default 0)
+   dfrequency        <double>     ..F.A....T. set detection frequency (from 2 to 1e+06) (default 1000)
+   dqfactor          <double>     ..F.A....T. set detection Q factor (from 0.001 to 1000) (default 1)
+   tfrequency        <double>     ..F.A....T. set target frequency (from 2 to 1e+06) (default 1000)
+   tqfactor          <double>     ..F.A....T. set target Q factor (from 0.001 to 1000) (default 1)
+   attack            <double>     ..F.A....T. set detection attack duration (from 0.01 to 2000) (default 20)
+   release           <double>     ..F.A....T. set detection release duration (from 0.01 to 2000) (default 200)
+   ratio             <double>     ..F.A....T. set ratio factor (from 0 to 30) (default 1)
+   makeup            <double>     ..F.A....T. set makeup gain (from 0 to 1000) (default 0)
+   range             <double>     ..F.A....T. set max gain (from 1 to 2000) (default 50)
+   mode              <int>        ..F.A....T. set mode (from -1 to 3) (default cutbelow)
+     listen          -1           ..F.A....T.
+     cutbelow        0            ..F.A....T.
+     cutabove        1            ..F.A....T.
+     boostbelow      2            ..F.A....T.
+     boostabove      3            ..F.A....T.
+   dftype            <int>        ..F.A....T. set detection filter type (from 0 to 3) (default bandpass)
+     bandpass        0            ..F.A....T.
+     lowpass         1            ..F.A....T.
+     highpass        2            ..F.A....T.
+     peak            3            ..F.A....T.
+   tftype            <int>        ..F.A....T. set target filter type (from 0 to 2) (default bell)
+     bell            0            ..F.A....T.
+     lowshelf        1            ..F.A....T.
+     highshelf       2            ..F.A....T.
+   auto              <int>        ..F.A....T. set auto threshold (from 1 to 4) (default off)
+     disabled        1            ..F.A....T.
+     off             2            ..F.A....T.
+     on              3            ..F.A....T.
+     adaptive        4            ..F.A....T.
+   precision         <int>        ..F.A...... set processing precision (from 0 to 2) (default auto)
+     auto            0            ..F.A...... set auto processing precision
+     float           1            ..F.A...... set single-floating point processing precision
+     double          2            ..F.A...... set double-floating point processing precision
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

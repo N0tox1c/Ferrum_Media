@@ -1,0 +1,7 @@
+Bit stream filter opus_metadata
+    Supported codecs: opus
+opus_metadata_bsf AVOptions:
+  -gain              <int>        ....A...B.. Gain, actual amplification is pow(10, gain/(20.0*256)) (from -32768 to 32767) (default 0)
+
+
+Exiting with exit code 0

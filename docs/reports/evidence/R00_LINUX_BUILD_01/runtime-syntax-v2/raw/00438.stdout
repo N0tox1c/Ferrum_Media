@@ -1,0 +1,5 @@
+Decoder rv40 [RealVideo 4.0]:
+    General capabilities: dr1 delay threads 
+    Threading capabilities: frame
+
+Exiting with exit code 0

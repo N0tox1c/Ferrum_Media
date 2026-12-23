@@ -1,0 +1,68 @@
+Filter agraphmonitor
+  Show various filtergraph stats.
+    Inputs:
+       #0: default (audio)
+    Outputs:
+       #0: default (video)
+(a)graphmonitor AVOptions:
+   size              <image_size> ..FV....... set monitor size (default "hd720")
+   s                 <image_size> ..FV....... set monitor size (default "hd720")
+   opacity           <float>      ..FV.....T. set video opacity (from 0 to 1) (default 0.9)
+   o                 <float>      ..FV.....T. set video opacity (from 0 to 1) (default 0.9)
+   mode              <flags>      ..FV.....T. set mode (default 0)
+     full                         ..FV.....T.
+     compact                      ..FV.....T.
+     nozero                       ..FV.....T.
+     noeof                        ..FV.....T.
+     nodisabled                   ..FV.....T.
+   m                 <flags>      ..FV.....T. set mode (default 0)
+     full                         ..FV.....T.
+     compact                      ..FV.....T.
+     nozero                       ..FV.....T.
+     noeof                        ..FV.....T.
+     nodisabled                   ..FV.....T.
+   flags             <flags>      ..FV.....T. set flags (default all+queue)
+     none                         ..FV.....T.
+     all                          ..FV.....T.
+     queue                        ..FV.....T.
+     frame_count_in               ..FV.....T.
+     frame_count_out              ..FV.....T.
+     frame_count_delta              ..FV.....T.
+     pts                          ..FV.....T.
+     pts_delta                    ..FV.....T.
+     time                         ..FV.....T.
+     time_delta                   ..FV.....T.
+     timebase                     ..FV.....T.
+     format                       ..FV.....T.
+     size                         ..FV.....T.
+     rate                         ..FV.....T.
+     eof                          ..FV.....T.
+     sample_count_in              ..FV.....T.
+     sample_count_out              ..FV.....T.
+     sample_count_delta              ..FV.....T.
+     disabled                     ..FV.....T.
+   f                 <flags>      ..FV.....T. set flags (default all+queue)
+     none                         ..FV.....T.
+     all                          ..FV.....T.
+     queue                        ..FV.....T.
+     frame_count_in               ..FV.....T.
+     frame_count_out              ..FV.....T.
+     frame_count_delta              ..FV.....T.
+     pts                          ..FV.....T.
+     pts_delta                    ..FV.....T.
+     time                         ..FV.....T.
+     time_delta                   ..FV.....T.
+     timebase                     ..FV.....T.
+     format                       ..FV.....T.
+     size                         ..FV.....T.
+     rate                         ..FV.....T.
+     eof                          ..FV.....T.
+     sample_count_in              ..FV.....T.
+     sample_count_out              ..FV.....T.
+     sample_count_delta              ..FV.....T.
+     disabled                     ..FV.....T.
+   rate              <video_rate> ..FV....... set video rate (default "25")
+   r                 <video_rate> ..FV....... set video rate (default "25")
+
+
+Exiting with exit code 0

@@ -1,0 +1,12 @@
+Encoder vbn [Vizrt Binary Image]:
+    General capabilities: dr1 threads reorderedopaque 
+    Threading capabilities: slice
+    Supported pixel formats: rgba rgb24
+VBN encoder AVOptions:
+  -format            <int>        E..V....... Texture format (from 0 to 3) (default dxt5)
+     raw             0            E..V....... RAW texture
+     dxt1            2            E..V....... DXT1 texture
+     dxt5            3            E..V....... DXT5 texture
+
+
+Exiting with exit code 0

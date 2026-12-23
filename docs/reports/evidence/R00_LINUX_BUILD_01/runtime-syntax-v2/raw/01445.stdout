@@ -1,0 +1,11 @@
+Filter showpalette
+  Display frame palette.
+    Inputs:
+       #0: default (video)
+    Outputs:
+       #0: default (video)
+showpalette AVOptions:
+   s                 <int>        ..FV....... set pixel box size (from 1 to 100) (default 30)
+
+
+Exiting with exit code 0

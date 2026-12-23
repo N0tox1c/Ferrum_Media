@@ -1,0 +1,15 @@
+Filter afreqshift
+  Apply frequency shifting to input audio.
+    slice threading supported
+    Inputs:
+       #0: default (audio)
+    Outputs:
+       #0: default (audio)
+afreqshift AVOptions:
+   shift             <double>     ..F.A....T. set frequency shift (from -2.14748e+09 to INT_MAX) (default 0)
+   level             <double>     ..F.A....T. set output level (from 0 to 1) (default 1)
+   order             <int>        ..F.A....T. set filter order (from 1 to 16) (default 8)
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

@@ -1,0 +1,393 @@
+//! Seven native packed PCM profiles. The coded sample lane is also the decoded
+//! storage representation: signedness and endianness are specified by SampleId.
+//! IEEE-754 lanes are never parsed and reserialized here (in particular, NaN
+//! payloads and negative zero survive). No resampling, numeric conversion, or
+//! metadata projection. A bounded packet is exactly one complete sample block.
+use crate::MAX_PACKET_BYTES;
+use fm_core::codec::{PullOutcome, SubmitStatus};
+use fm_core::frame::{AudioDesc, AudioFrame, ChannelLayout, FrameAnnotations, PcmLayout};
+use fm_core::layout::{SampleId, SamplePacking};
+use fm_core::packet::PacketHeader;
+use fm_core::params::MediaParams;
+use fm_core::provider::{
+    CatalogBuilder, DecodeFactory, Direction, EncodeFactory, Factory, OpenConfig, Support,
+};
+use fm_core::registry::{Availability, Capability, MediaKind, Operation, Provider};
+use fm_core::session::{CodecBackend, DecodeBackend, EncodeBackend};
+use fm_core::{Epoch, ErrorKind, Frame, MediaError, MemoryBudget, Packet, Result, SharedBytes, TimeBase, Timestamp};
+
+fn name(sample: SampleId) -> &'static str {
+    match sample {
+        SampleId::U8 => "pcm_u8", SampleId::S16Le => "pcm_s16le",
+        SampleId::S16Be => "pcm_s16be", SampleId::S24Le => "pcm_s24le",
+        SampleId::S32Le => "pcm_s32le", SampleId::F32Le => "pcm_f32le",
+        SampleId::F64Le => "pcm_f64le",
+    }
+}
+
+fn invalid(msg: &'static str) -> MediaError { MediaError::new(ErrorKind::InvalidData, msg) }
+fn unsupported(msg: &'static str) -> MediaError { MediaError::new(ErrorKind::Unsupported, msg) }
+
+#[derive(Clone, Copy)]
+struct Format { sample: SampleId, rate: u32, layout: ChannelLayout, clock: TimeBase }
+
+impl Format {
+    fn probe(cfg: &OpenConfig, direction: Direction, sample: SampleId) -> Option<Self> {
+        let s = cfg.stream();
+        if cfg.direction() != direction || cfg.threads() != 1 || cfg.options().is_some()
+            || s.kind() != MediaKind::Audio || s.codec_name() != name(sample)
+            || s.extradata().is_some() || !s.side_data().is_empty()
+            || !s.metadata().is_empty() || s.codec_tag().is_some()
+        { return None; }
+        let params = s.params()?;
+        let MediaParams::Audio(a) = &params.media else { return None };
+        let rate = a.sample_rate_hz.filter(|v| (1..=384_000).contains(v))?;
+        let clock = s.time_base()?;
+        let layout = match a.channels? {
+            1 => ChannelLayout::Mono, 2 => ChannelLayout::Stereo, _ => return None,
+        };
+        let bits_per_second = u64::from(rate) * layout.channels() as u64 * u64::from(sample.lane().bytes) * 8;
+        if a.sample_id != Some(sample) || a.packing != Some(SamplePacking::Interleaved)
+            || (clock.num(), clock.den()) != (1,rate)
+            || params.coding.profile.is_some() || params.coding.level.is_some()
+            || params.coding.bitrate_bps.is_some_and(|b| b != bits_per_second)
+        { return None; }
+        Some(Self { sample, rate, layout, clock })
+    }
+
+    fn count(self, bytes: usize) -> Result<usize> {
+        if bytes > MAX_PACKET_BYTES {
+            return Err(MediaError::new(ErrorKind::ResourceLimit, "PCM block exceeds byte limit"));
+        }
+        let stride = usize::from(self.sample.lane().bytes) * self.layout.channels();
+        if bytes == 0 || bytes % stride != 0 { return Err(invalid("empty or incomplete PCM sample frame")); }
+        Ok(bytes / stride)
+    }
+
+    fn timing(self, pts: Option<Timestamp>, duration: Option<Timestamp>, samples: usize)
+        -> Result<(Timestamp, Timestamp)>
+    {
+        let pts = pts.ok_or_else(|| unsupported("PCM block requires explicit PTS"))?;
+        let duration = duration.ok_or_else(|| unsupported("PCM block requires explicit duration"))?;
+        if pts.base() != self.clock || duration.base() != self.clock {
+            return Err(invalid("PCM timestamp outside selected sample clock"));
+        }
+        if duration.ticks() != samples as i64 {
+            return Err(invalid("PCM duration does not match the sample count"));
+        }
+        Ok((pts,duration))
+    }
+
+    fn decode(self, p: &Packet) -> Result<Frame> {
+        if !p.side_data().is_empty() || !p.metadata().is_empty() {
+            return Err(unsupported("PCM decoder does not project packet annotations"));
+        }
+        let flags = p.flags();
+        if flags.corrupt || flags.discard { return Err(unsupported("marked corrupt/discard PCM block")); }
+        let samples = self.count(p.payload().len())?;
+        let (pts,duration) = self.timing(p.pts(),p.duration(),samples)?;
+        if p.dts().is_some_and(|d| d != pts) {
+            return Err(unsupported("PCM decode and presentation timestamps must coincide"));
+        }
+        // Position and the key flag are packet/container properties, not
+        // decoded-frame metadata. PCM has no inter-packet decode dependency.
+        let desc = AudioDesc { rate:self.rate, channels:self.layout, samples_per_channel:samples, packing:PcmLayout::Interleaved };
+        let annotation = FrameAnnotations::new(Some(duration),Default::default())?;
+        Ok(Frame::Audio(AudioFrame::with_typed_annotations(p.stream(),p.epoch(),Some(pts),desc,self.sample,p.payload().clone(),annotation)?))
+    }
+
+    fn encode(self, f:&Frame, budget: &MemoryBudget) -> Result<Packet> {
+        let Frame::Audio(a) = f else { return Err(unsupported("PCM encoder requires audio")); };
+        let d = a.desc();
+        if d.rate != self.rate || d.channels != self.layout || d.packing != PcmLayout::Interleaved || a.format() != self.sample {
+            return Err(unsupported("audio frame does not match selected packed PCM profile"));
+        }
+        if !f.annotations().side_data().is_empty() || !f.annotations().metadata().is_empty() {
+            return Err(unsupported("PCM encoder does not project frame annotations"));
+        }
+        let samples = self.count(a.bytes().len())?;
+        if d.samples_per_channel != samples { return Err(invalid("PCM descriptor sample count mismatch")); }
+        let (pts,duration) = self.timing(f.pts(),f.duration(),samples)?;
+        let payload = SharedBytes::copy_from_slice(budget,a.bytes())?;
+        let header = PacketHeader { pts:Some(pts), duration:Some(duration), ..Default::default() };
+        Packet::new(f.stream(),f.epoch(),payload,header,Default::default())
+    }
+}
+
+/// A single output slot: admission and transformation are atomic. No temporary
+/// output is allocated, and no input referenced, while the slot is occupied.
+struct Slot<T,F> { pending:Option<T>, ended:bool, transform:F }
+impl<T,F> Slot<T,F> {
+    fn new(transform:F) -> Self { Self {pending:None, ended:false, transform} }
+}
+impl<I,O,F:Fn(&I)->Result<O>> CodecBackend<I,O> for Slot<O,F> {
+    fn submit(&mut self, input:&I) -> Result<SubmitStatus> {
+        if self.ended { return Err(MediaError::new(ErrorKind::InvalidState,"PCM session is sealed")); }
+        if self.pending.is_some() { return Ok(SubmitStatus::NeedOutput); }
+        self.pending = Some((self.transform)(input)?);
+        Ok(SubmitStatus::Accepted)
+    }
+    fn receive(&mut self) -> Result<PullOutcome<O>> {
+        Ok(match self.pending.take() {
+            Some(o) => PullOutcome::Item(o), None if self.ended => PullOutcome::Eof, None => PullOutcome::NeedInput,
+        })
+    }
+    fn finish(&mut self) -> Result<()> { self.ended = true; Ok(()) }
+    fn discard(&mut self, _:Epoch) -> Result<()> {
+        self.pending = None; self.ended = false; Ok(())
+    }
+}
+
+
+struct PcmFactory { sample: SampleId, budget: MemoryBudget }
+impl PcmFactory {
+    fn support(&self, cfg: &OpenConfig, direction: Direction) -> Result<Support> {
+        Ok(if Format::probe(cfg, direction, self.sample).is_some() {
+            Support::Supported
+        } else {
+            Support::Unsupported
+        })
+    }
+}
+impl DecodeFactory for PcmFactory {
+    fn probe(&self,cfg:&OpenConfig)->Result<Support> { self.support(cfg,Direction::Decode) }
+    fn open(&self,cfg:&OpenConfig)->Result<Box<DecodeBackend>> {
+        let f=Format::probe(cfg,Direction::Decode,self.sample)
+            .ok_or_else(||unsupported("unsupported PCM decode configuration"))?;
+        Ok(Box::new(Slot::new(move |p:&Packet| f.decode(p))))
+    }
+}
+impl EncodeFactory for PcmFactory {
+    fn probe(&self,cfg:&OpenConfig)->Result<Support> { self.support(cfg,Direction::Encode) }
+    fn open(&self,cfg:&OpenConfig)->Result<Box<EncodeBackend>> {
+        let f=Format::probe(cfg,Direction::Encode,self.sample)
+            .ok_or_else(||unsupported("unsupported PCM encode configuration"))?;
+        let budget=self.budget.clone();
+        Ok(Box::new(Slot::new(move |input:&Frame| f.encode(input,&budget))))
+    }
+}
+
+/// Register fourteen executable, independent rows. The caller should discard
+/// the unfinished builder on any error. All encoder sessions share this budget.
+pub fn register(builder:&mut CatalogBuilder, budget:&MemoryBudget)->Result<()> {
+    for sample in SampleId::ALL {
+        let codec=name(sample);
+        for (dir,op) in [("decode",Operation::Decode),("encode",Operation::Encode)] {
+            let f=PcmFactory{sample,budget:budget.clone()};
+            let factory=if op==Operation::Decode {Factory::Decode(Box::new(f))} else {Factory::Encode(Box::new(f))};
+            let cap=Capability::new(format!("native.{codec}.{dir}"),codec.into(),Vec::new(),
+                MediaKind::Audio,op,Provider::NativeRust,env!("CARGO_PKG_VERSION").into(),
+                0,Availability::DeclaredAvailable)?;
+            builder.register(cap,factory)?;
+        }
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use fm_core::codec::{Decoder,Encoder,PushOutcome};
+    use fm_core::frame::SampleValue;
+    use fm_core::packet::{PacketAnnotations,SideData,SideDataKind};
+    use fm_core::params::{AudioParams,CodecParams};
+    use fm_core::provider::{BackendPolicy,Catalog,Instance};
+    use fm_core::session::{GuardedDecoder,GuardedEncoder};
+    use fm_core::stream::StreamOptions;
+    use fm_core::{StreamDesc,StreamId};
+
+    const ID: StreamId=StreamId(2);
+    const RATE:u32=48_000;
+    fn base()->TimeBase { TimeBase::new(1,RATE).unwrap() }
+    fn t(n:i64)->Timestamp { Timestamp::new(n,base()) }
+    fn bytes(data:&[u8])->SharedBytes {SharedBytes::copy_from_slice(&MemoryBudget::new(data.len()),data).unwrap()}
+    fn catalog(budget:&MemoryBudget)->Catalog {
+        let mut b=CatalogBuilder::new();register(&mut b,budget).unwrap();b.freeze()
+    }
+    fn options(sample:SampleId, ch:u16)->StreamOptions {
+        StreamOptions {time_base:Some(base()),params:Some(CodecParams {
+            media:MediaParams::Audio(AudioParams {sample_rate_hz:Some(RATE),channels:Some(ch),
+                sample_id:Some(sample),packing:Some(SamplePacking::Interleaved)}),coding:Default::default()
+        }),..Default::default()}
+    }
+    fn config(direction:Direction, name:&str, options:StreamOptions)->OpenConfig {
+        OpenConfig::new(StreamDesc::new(ID,Epoch(0),MediaKind::Audio,name,options).unwrap(),direction,
+            BackendPolicy::Exact(Provider::NativeRust),1).unwrap()
+    }
+    fn decoder(c:&Catalog, sample:SampleId, ch:u16)->GuardedDecoder {
+        let cfg=config(Direction::Decode,name(sample),options(sample,ch));
+        let Instance::Decode(d)=c.select(&cfg).unwrap().open().unwrap().instance else { panic!("no decoder") }; d
+    }
+    fn encoder(c:&Catalog, sample:SampleId, ch:u16)->GuardedEncoder {
+        let cfg=config(Direction::Encode,name(sample),options(sample,ch));
+        let Instance::Encode(e)=c.select(&cfg).unwrap().open().unwrap().instance else { panic!("no encoder") }; e
+    }
+    fn packet(epoch:u64,data:&[u8],n:i64)->Packet {
+        Packet::new(ID,Epoch(epoch),bytes(data),PacketHeader{pts:Some(t(-90)),duration:Some(t(n)),..Default::default()},Default::default()).unwrap()
+    }
+    fn bits(v:SampleValue)->u64 {
+        match v {
+            SampleValue::U8(v)=>u64::from(v), SampleValue::I16(v)=>v as i64 as u64,
+            SampleValue::I24(v)|SampleValue::I32(v)=>v as i64 as u64,
+            SampleValue::F32(v)=>u64::from(v.to_bits()),SampleValue::F64(v)=>v.to_bits(),
+        }
+    }
+
+    #[test]
+    fn separate_public_directions_and_exact_codec_sample_matching() {
+        let c=catalog(&MemoryBudget::new(128));
+        let rows=[("pcm_u8",SampleId::U8),("pcm_s16le",SampleId::S16Le),("pcm_s16be",SampleId::S16Be),
+            ("pcm_s24le",SampleId::S24Le),("pcm_s32le",SampleId::S32Le),("pcm_f32le",SampleId::F32Le),
+            ("pcm_f64le",SampleId::F64Le)];
+        assert_eq!(c.descriptors().len(),14);
+        for (codec,sample) in rows {
+            for (dir,op) in [(Direction::Encode,Operation::Encode),(Direction::Decode,Operation::Decode)] {
+                let cfg=config(dir,codec,options(sample,2));
+                let sel=c.select(&cfg).unwrap();
+                assert_eq!((sel.capability().operation(),sel.capability().provider()),(op,Provider::NativeRust));
+                let wrong=if sample==SampleId::U8 { SampleId::S16Le } else { SampleId::U8 };
+                let cfg=config(dir,codec,options(wrong,2));
+                assert_eq!(c.select(&cfg).err().unwrap().kind,ErrorKind::Unsupported);
+                let mut opts=options(sample,1);opts.time_base=None;
+                assert_eq!(c.select(&config(dir,codec,opts)).err().unwrap().kind,ErrorKind::Unsupported);
+            }
+        }
+    }
+
+    #[test]
+    fn seven_formats_interpret_golden_lanes_and_preserve_every_encoded_bit() {
+        use SampleId::*;
+        let cases:&[(SampleId,&[u8],u64,u64)]=&[
+            (U8,&[0x00,0xff],0,255),
+            (S16Le,&[0x00,0x80,0xff,0x7f],-32768i64 as u64,32767),
+            (S16Be,&[0x80,0x00,0x7f,0xff],-32768i64 as u64,32767),
+            (S24Le,&[0x00,0x00,0x80,0xff,0xff,0x7f],-8388608i64 as u64,8388607),
+            (S32Le,&[0x00,0x00,0x00,0x80,0xff,0xff,0xff,0x7f],i64::from(i32::MIN) as u64,i32::MAX as u64),
+            (F32Le,&[0x45,0x23,0xa1,0x7f,0x00,0x00,0x00,0x80],0x7fa12345,0x80000000),
+            (F64Le,&[0x35,0x00,0x00,0x00,0x00,0x00,0xf8,0xff, 1,0,0,0,0,0,0,0],0xfff8000000000035,1),
+        ];
+        let budget=MemoryBudget::new(16);let c=catalog(&budget);
+        for &(sample,v,first,second) in cases {
+            for ch in [1,2] {
+                let count=2/ch as i64;
+                let mut d=decoder(&c,sample,ch);let mut e=encoder(&c,sample,ch);
+                let p=packet(0,v,count);let ptr=p.payload().as_slice().as_ptr();
+                assert!(matches!(d.push(p),Ok(PushOutcome::Accepted)));
+                d.finish().unwrap();
+                let PullOutcome::Item(frame)=d.pull().unwrap() else {panic!("missing frame")};
+                assert!(matches!(d.pull(),Ok(PullOutcome::Eof)));
+                let Frame::Audio(a)=&frame else {panic!("not audio")};
+                assert_eq!(a.format(),sample);
+                assert_eq!(a.bytes().as_ptr(),ptr);
+                assert_eq!(bits(a.sample_value(0,0).unwrap()),first);
+                let (channel,index)=if ch==2{(1,0)}else{(0,1)};
+                assert_eq!(bits(a.sample_value(channel,index).unwrap()),second);
+                assert_eq!(a.desc().samples_per_channel,count as usize);
+                assert_eq!((frame.pts(),frame.duration()),(Some(t(-90)),Some(t(count))));
+                assert_eq!(budget.used(),0);
+                assert!(matches!(e.push(frame.clone()),Ok(PushOutcome::Accepted)));
+                e.finish().unwrap();
+                let PullOutcome::Item(out)=e.pull().unwrap() else {panic!("missing packet")};
+                assert_ne!(out.payload().as_slice().as_ptr(),ptr);
+                assert_eq!(out.payload().as_slice(),v);
+                assert_eq!((out.pts(),out.duration()),(Some(t(-90)),Some(t(count))));
+                assert_eq!(budget.used(),v.len());
+                assert!(matches!(e.pull(),Ok(PullOutcome::Eof)));
+                drop(out); assert_eq!(budget.used(),0);
+            }
+        }
+    }
+
+    #[test]
+    fn exhaustive_u8_and_signed_16bit_lane_values_through_both_directions() {
+        let c=catalog(&MemoryBudget::new(MAX_PACKET_BYTES));
+        for sample in [SampleId::U8,SampleId::S16Le,SampleId::S16Be] {
+            let limit=if sample==SampleId::U8 {256u32} else {65536u32};
+            let mut d=decoder(&c,sample,1);
+            let mut e=encoder(&c,sample,1);
+            // Deliberately awkward packet length also exercises the final short tail.
+            for begin in (0..limit).step_by(333) {
+                let end=(begin+333).min(limit);let mut v=Vec::new();
+                for n in begin..end {
+                    match sample {
+                        SampleId::U8=>v.push(n as u8),
+                        SampleId::S16Le=>v.extend_from_slice(&(n as u16).to_le_bytes()),
+                        SampleId::S16Be=>v.extend_from_slice(&(n as u16).to_be_bytes()),
+                        _=>unreachable!(),
+                    }
+                }
+                assert!(matches!(d.push(packet(0,&v,i64::from(end-begin))),Ok(PushOutcome::Accepted)));
+                let PullOutcome::Item(frame)=d.pull().unwrap() else {panic!("missing frame")};
+                let Frame::Audio(a)=&frame else {panic!("not audio")};
+                for (idx,n) in (begin..end).enumerate() {
+                    let expected=if sample==SampleId::U8 {SampleValue::U8(n as u8)}
+                                 else {SampleValue::I16(n as u16 as i16)};
+                    assert_eq!(a.sample_value(0,idx).unwrap(),expected);
+                }
+                assert!(matches!(e.push(frame),Ok(PushOutcome::Accepted)));
+                let PullOutcome::Item(out)=e.pull().unwrap() else {panic!("missing packet")};
+                assert_eq!(out.payload().as_slice(),&v);
+            }
+            d.finish().unwrap();e.finish().unwrap();
+            assert!(matches!(d.pull(),Ok(PullOutcome::Eof)));
+            assert!(matches!(e.pull(),Ok(PullOutcome::Eof)));
+        }
+    }
+
+    #[test]
+    fn byte_ceiling_alignment_and_exact_duration_do_not_consume_bad_inputs() {
+        let c=catalog(&MemoryBudget::new(0));
+        for sample in SampleId::ALL {
+            for ch in [1,2] {
+                let stride=usize::from(sample.lane().bytes)*usize::from(ch);
+                let max=MAX_PACKET_BYTES/stride*stride;
+                let mut d=decoder(&c,sample,ch);
+                assert!(matches!(d.push(packet(0,&vec![0;max],(max/stride) as i64)),Ok(PushOutcome::Accepted)));
+                for (n,duration,kind) in [(0,0,ErrorKind::InvalidData),(max+stride,(max/stride + 1) as i64,ErrorKind::ResourceLimit),
+                    (stride,2,ErrorKind::InvalidData),(stride-1,1,ErrorKind::InvalidData)]
+                {
+                    let p=packet(1,&vec![0;n],duration);
+                    let ptr=p.payload().as_slice().as_ptr();
+                    let mut d=decoder(&c,sample,ch); d.reset(Epoch(1)).unwrap();
+                    let e=d.push(p).unwrap_err();assert_eq!(e.error.kind,kind);
+                    assert_eq!(e.input.payload().as_slice().as_ptr(),ptr);
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn exactly_one_pending_item_and_budget_tracks_outstanding_packets() {
+        let budget=MemoryBudget::new(16);let c=catalog(&budget);
+        let sample=SampleId::F64Le;
+        let mut d=decoder(&c,sample,2);let mut e=encoder(&c,sample,2);
+        let p=packet(0,&[0xfd;16],1);let ptr=p.payload().as_slice().as_ptr();
+        assert!(matches!(d.push(p.clone()),Ok(PushOutcome::Accepted)));
+        let Ok(PushOutcome::NeedOutput(retry))=d.push(p) else {panic!("packet consumed")};
+        assert_eq!(retry.payload().as_slice().as_ptr(),ptr);
+        let PullOutcome::Item(f)=d.pull().unwrap() else {panic!("missing frame")};
+        assert!(matches!(e.push(f.clone()),Ok(PushOutcome::Accepted)));
+        let Ok(PushOutcome::NeedOutput(retry_frame))=e.push(f) else {panic!("frame consumed")};
+        let PullOutcome::Item(held)=e.pull().unwrap() else {panic!("missing packet")};
+        let e2=e.push(retry_frame).unwrap_err();assert_eq!(e2.error.kind,ErrorKind::ResourceLimit);
+        let Frame::Audio(a)=e2.input else {panic!("wrong frame")};assert_eq!(a.bytes().as_ptr(),ptr);
+        assert_eq!(budget.used(),16);drop(held);assert_eq!(budget.used(),0);
+        e.reset(Epoch(1)).unwrap(); assert!(matches!(e.pull(),Ok(PullOutcome::NeedInput)));
+        d.reset(Epoch(1)).unwrap();assert_eq!(d.push(retry).unwrap_err().error.kind,ErrorKind::InvalidState);
+    }
+
+    #[test]
+    fn reject_empty_side_data_and_type_mismatch_before_output_allocation() {
+        let budget=MemoryBudget::new(32);let c=catalog(&budget);
+        let mut ann=PacketAnnotations::default();
+        ann.push_side(SideData{kind:SideDataKind::SkipSamples,data:bytes(&[])}).unwrap();
+        let p=Packet::new(ID,Epoch(0),bytes(&[0;2]),PacketHeader{pts:Some(t(0)),duration:Some(t(2)),..Default::default()},ann).unwrap();
+        assert_eq!(decoder(&c,SampleId::U8,1).push(p).unwrap_err().error.kind,ErrorKind::Unsupported);
+        let mut d=decoder(&c,SampleId::S16Be,1);
+        assert!(matches!(d.push(packet(0,&[1,2],1)),Ok(PushOutcome::Accepted)));
+        let PullOutcome::Item(f)=d.pull().unwrap() else {panic!("missing frame")};
+        let mut e=encoder(&c,SampleId::S16Le,1);
+        assert_eq!(e.push(f).unwrap_err().error.kind,ErrorKind::Unsupported);
+        assert_eq!(budget.used(),0);
+    }
+}

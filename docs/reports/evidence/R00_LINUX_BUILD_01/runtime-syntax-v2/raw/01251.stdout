@@ -1,0 +1,25 @@
+Filter datascope
+  Video data analysis.
+    slice threading supported
+    Inputs:
+       #0: default (video)
+    Outputs:
+       #0: default (video)
+datascope AVOptions:
+   size              <image_size> ..FV....... set output size (default "hd720")
+   s                 <image_size> ..FV....... set output size (default "hd720")
+   x                 <int>        ..FV.....T. set x offset (from 0 to INT_MAX) (default 0)
+   y                 <int>        ..FV.....T. set y offset (from 0 to INT_MAX) (default 0)
+   mode              <int>        ..FV.....T. set scope mode (from 0 to 2) (default mono)
+     mono            0            ..FV.....T.
+     color           1            ..FV.....T.
+     color2          2            ..FV.....T.
+   axis              <boolean>    ..FV.....T. draw column/row numbers (default false)
+   opacity           <float>      ..FV.....T. set background opacity (from 0 to 1) (default 0.75)
+   format            <int>        ..FV.....T. set display number format (from 0 to 1) (default hex)
+     hex             0            ..FV.....T.
+     dec             1            ..FV.....T.
+   components        <int>        ..FV.....T. set components to display (from 1 to 15) (default 15)
+
+
+Exiting with exit code 0

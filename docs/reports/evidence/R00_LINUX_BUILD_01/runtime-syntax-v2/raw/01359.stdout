@@ -1,0 +1,22 @@
+Filter lut3d
+  Adjust colors using a 3D LUT.
+    slice threading supported
+    Inputs:
+       #0: default (video)
+    Outputs:
+       #0: default (video)
+lut3d AVOptions:
+   file              <string>     ..FV....... set 3D LUT file name
+   clut              <int>        ..FV.....T. when to process CLUT (from 0 to 1) (default all)
+     first           0            ..FV.....T. process only first CLUT, ignore rest
+     all             1            ..FV.....T. process all CLUTs
+   interp            <int>        ..FV.....T. select interpolation mode (from 0 to 4) (default tetrahedral)
+     nearest         0            ..FV.....T. use values from the nearest defined points
+     trilinear       1            ..FV.....T. interpolate values using the 8 points defining a cube
+     tetrahedral     2            ..FV.....T. interpolate values using a tetrahedron
+     pyramid         3            ..FV.....T. interpolate values using a pyramid
+     prism           4            ..FV.....T. interpolate values using a prism
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

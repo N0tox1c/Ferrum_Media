@@ -1,0 +1,7 @@
+Encoder g722 [G.722 ADPCM]:
+    General capabilities: dr1 small reorderedopaque 
+    Threading capabilities: none
+    Supported sample formats: s16
+    Supported channel layouts: mono
+
+Exiting with exit code 0

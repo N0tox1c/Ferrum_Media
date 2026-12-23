@@ -1,0 +1,7 @@
+Demuxer apv [APV raw bitstream]:
+    Common extensions: apv.
+apv demuxer AVOptions:
+  -framerate         <video_rate> .D......... set frame rate (default "30")
+
+
+Exiting with exit code 0

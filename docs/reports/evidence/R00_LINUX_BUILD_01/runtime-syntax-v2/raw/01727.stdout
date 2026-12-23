@@ -1,0 +1,6 @@
+pipe AVOptions:
+  -blocksize         <int>        E.......... set I/O operation maximum block size (from 1 to INT_MAX) (default INT_MAX)
+  -fd                <int>        E.......... set file descriptor (from -1 to INT_MAX) (default -1)
+
+
+Exiting with exit code 0

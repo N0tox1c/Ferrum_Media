@@ -1,0 +1,5 @@
+Decoder wmavoice [Windows Media Audio Voice]:
+    General capabilities: dr1 delay 
+    Threading capabilities: none
+
+Exiting with exit code 0

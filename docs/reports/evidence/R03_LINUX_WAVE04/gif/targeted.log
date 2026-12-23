@@ -1,0 +1,14 @@
+   Compiling fm-r03-draft v0.0.1 (/workspace/scratch/1d9c1485472d/ferrum-media/drafts/r03)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.32s
+     Running unittests src/lib.rs (/workspace/scratch/1d9c1485472d/r03-gif-test.WPLImFue/target/debug/deps/fm_r03_draft-bb34c10ea4fe54a8)
+
+running 6 tests
+test gif::tests::kwkwk_and_interlace_local_table_match_independent_rasters ... ok
+test gif::tests::exact_extent_eoi_and_subblock_completeness_are_required ... ok
+test gif::tests::aligned_high_width_eoi_accepts_only_one_inert_zero_octet ... ok
+test gif::tests::size_limits_checked_before_allocation ... ok
+test gif::tests::reject_timing_transparency_metadata_and_multiple_frames ... ok
+test gif::tests::no_palette_or_alpha_loss_and_deterministic_at_all_code_widths ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.19s
+

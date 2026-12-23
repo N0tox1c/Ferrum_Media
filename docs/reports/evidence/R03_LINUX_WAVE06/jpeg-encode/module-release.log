@@ -1,0 +1,19 @@
+   Compiling fm-core v0.0.1 (/workspace/scratch/1d9c1485472d/ferrum-media/crates/fm-core)
+   Compiling fm-r03-draft v0.0.1 (/workspace/scratch/1d9c1485472d/ferrum-media/drafts/r03)
+    Finished `release` profile [optimized] target(s) in 21.30s
+     Running unittests src/lib.rs (/workspace/scratch/1d9c1485472d/r03-jpeg-encode.c5b2mvYS/project-target/release/deps/fm_r03_draft-e6fb9ee3051081ce)
+
+running 4 tests
+test jpeg_encode::tests::dc_and_zigzag_tables ... ok
+test jpeg_encode::tests::entropy_padding_and_byte_stuffing ... ok
+test jpeg_encode::tests::geometry_markers_and_exact_flat_scan ... ok
+test jpeg_encode::tests::odd_subsampled_geometry_and_frame_headers ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 159 filtered out; finished in 0.00s
+
+     Running unittests src/bin/fm-codec-fixture.rs (/workspace/scratch/1d9c1485472d/r03-jpeg-encode.c5b2mvYS/project-target/release/deps/fm_codec_fixture-e7e243a1ee9d35db)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

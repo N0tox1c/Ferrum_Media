@@ -1,0 +1,18 @@
+Filter anullsrc
+  Null audio source, return empty audio frames.
+    Inputs:
+        none (source filter)
+    Outputs:
+       #0: default (audio)
+anullsrc AVOptions:
+   channel_layout    <channel_layout> ..F.A...... set channel_layout (default "stereo")
+   cl                <channel_layout> ..F.A...... set channel_layout (default "stereo")
+   sample_rate       <int>        ..F.A...... set sample rate (from 1 to INT_MAX) (default 44100)
+   r                 <int>        ..F.A...... set sample rate (from 1 to INT_MAX) (default 44100)
+   nb_samples        <int>        ..F.A...... set the number of samples per requested frame (from 1 to 65535) (default 1024)
+   n                 <int>        ..F.A...... set the number of samples per requested frame (from 1 to 65535) (default 1024)
+   duration          <duration>   ..F.A...... set the audio duration (default -0.000001)
+   d                 <duration>   ..F.A...... set the audio duration (default -0.000001)
+
+
+Exiting with exit code 0

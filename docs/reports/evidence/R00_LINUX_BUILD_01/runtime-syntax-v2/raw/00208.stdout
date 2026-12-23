@@ -1,0 +1,5 @@
+Decoder dirac [BBC Dirac VC-2]:
+    General capabilities: dr1 delay threads 
+    Threading capabilities: slice
+
+Exiting with exit code 0

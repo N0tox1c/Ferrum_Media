@@ -1,0 +1,5 @@
+Decoder adpcm_ima_citrix [ADPCM IMA Citrix]:
+    General capabilities: dr1 
+    Threading capabilities: none
+
+Exiting with exit code 0

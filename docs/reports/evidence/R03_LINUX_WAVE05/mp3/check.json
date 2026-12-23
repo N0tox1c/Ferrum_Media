@@ -1,0 +1,69 @@
+{
+  "tool_sha256": "0e9b6a4197f796650b66bbe8e6cd3b52ee98b764898a6540533c847d67d68cfd",
+  "candidate_sha256": "31b287bde946d029af03e341af04872d05bda177ab7807cbc89889049a5fc178",
+  "reference_ffprobe_sha256": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "reference_ffmpeg_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "total_packets": 206,
+  "preserved_bytes": 47201,
+  "timed_samples_per_channel_total": 194112,
+  "cases": [
+    {
+      "fixture": "cbr-24000.mp3",
+      "mpeg": "Mpeg2",
+      "rate_hz": 24000,
+      "channels": 1,
+      "kbps": [
+        32
+      ],
+      "packets": 55,
+      "coded_samples_per_channel": 31680,
+      "encoded_bytes": 5280,
+      "sha256": "4da04ed804161f79f0c9aa48f347bd90ac9a9a7585fd71f0e68008a26971a4f7"
+    },
+    {
+      "fixture": "cbr-44100.mp3",
+      "mpeg": "Mpeg1",
+      "rate_hz": 44100,
+      "channels": 2,
+      "kbps": [
+        128
+      ],
+      "packets": 50,
+      "coded_samples_per_channel": 57600,
+      "encoded_bytes": 20897,
+      "sha256": "2a0e0d491911a2857cba53ff2c9cf8e423cf53bc967ea4343caf845f86dc0044"
+    },
+    {
+      "fixture": "cbr-8000.mp3",
+      "mpeg": "Mpeg25",
+      "rate_hz": 8000,
+      "channels": 1,
+      "kbps": [
+        16
+      ],
+      "packets": 20,
+      "coded_samples_per_channel": 11520,
+      "encoded_bytes": 2880,
+      "sha256": "186518a9eecadaf9c02ac7c5ff3822c169b5d817ddcb987b9d84c78b04503996"
+    },
+    {
+      "fixture": "vbr.mp3",
+      "mpeg": "Mpeg1",
+      "rate_hz": 48000,
+      "channels": 2,
+      "kbps": [
+        32,
+        56,
+        64,
+        80,
+        96,
+        256,
+        320
+      ],
+      "packets": 81,
+      "coded_samples_per_channel": 93312,
+      "encoded_bytes": 18144,
+      "sha256": "79c4c61a546fbc86b1a3eb696bd25b2b208238a792170caf57a6f51b183688a8"
+    }
+  ]
+}

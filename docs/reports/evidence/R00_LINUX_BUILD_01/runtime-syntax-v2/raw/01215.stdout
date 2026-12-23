@@ -1,0 +1,12 @@
+Filter channelmap
+  Remap audio channels.
+    Inputs:
+       #0: default (audio)
+    Outputs:
+       #0: default (audio)
+channelmap AVOptions:
+   map               <string>     ..F.A...... A comma-separated list of input channel numbers in output order.
+   channel_layout    <channel_layout> ..F.A...... Output channel layout.
+
+
+Exiting with exit code 0

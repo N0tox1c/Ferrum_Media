@@ -1,0 +1,13 @@
+Filter virtualbass
+  Audio Virtual Bass.
+    Inputs:
+       #0: default (audio)
+    Outputs:
+       #0: default (audio)
+virtualbass AVOptions:
+   cutoff            <double>     ..F.A...... set virtual bass cutoff (from 100 to 500) (default 250)
+   strength          <double>     ..F.A....T. set virtual bass strength (from 0.5 to 3) (default 3)
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

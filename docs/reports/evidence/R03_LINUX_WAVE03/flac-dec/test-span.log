@@ -1,0 +1,21 @@
+   Compiling fm-r03-draft v0.0.1 (/workspace/scratch/1d9c1485472d/ferrum-media/drafts/r03)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.93s
+     Running unittests src/lib.rs (ferrum-r03-flac-dec-1Dcwf3mf/target/debug/deps/fm_r03_draft-bb34c10ea4fe54a8)
+
+running 7 tests
+test flac_decode::tests::assignments_and_odd_side_include_both_pcm_extremes ... ok
+test flac_decode::tests::rejects_trailing_reserved_nonzero_padding_oversize_and_prediction_overflow ... ok
+test flac_decode::tests::variable_sample_span_checks_its_last_position_but_not_a_fixed_frame_index ... ok
+test flac_decode::tests::published_one_sample_vector_including_wasted_bits_and_both_crcs ... ok
+test flac_decode::tests::extended_number_and_explicit_sample_rates_validate_before_decode ... ok
+test flac_decode::tests::fixed_orders_zero_through_four_and_lpc_order32 ... ok
+test flac_decode::tests::rice4_rice5_two_partitions_and_signed_unfolding ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 83 filtered out; finished in 0.00s
+
+     Running unittests src/bin/fm-codec-fixture.rs (ferrum-r03-flac-dec-1Dcwf3mf/target/debug/deps/fm_codec_fixture-3c200522fe88c396)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

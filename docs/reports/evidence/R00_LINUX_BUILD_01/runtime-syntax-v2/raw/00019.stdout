@@ -1,0 +1,13 @@
+Bit stream filter apv_metadata
+    Supported codecs: apv
+apv_metadata_bsf AVOptions:
+  -color_primaries   <int>        ...V....B.. Set color primaries (section 5.3.5) (from -1 to 255) (default -1)
+  -transfer_characteristics <int>        ...V....B.. Set transfer characteristics (section 5.3.5) (from -1 to 255) (default -1)
+  -matrix_coefficients <int>        ...V....B.. Set matrix coefficients (section 5.3.5) (from -1 to 255) (default -1)
+  -full_range_flag   <int>        ...V....B.. Set full range flag flag (section 5.3.5) (from -1 to 1) (default -1)
+     tv              0            ...V....B.. TV (limited) range
+     pc              1            ...V....B.. PC (full) range
+  -delete_filler     <int>        ...V....B.. Delete all filler in the stream (from 0 to 1) (default 0)
+
+
+Exiting with exit code 0

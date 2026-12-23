@@ -1,0 +1,6 @@
+Encoder wmav1 [Windows Media Audio 1]:
+    General capabilities: dr1 reorderedopaque 
+    Threading capabilities: none
+    Supported sample formats: fltp
+
+Exiting with exit code 0

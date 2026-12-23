@@ -1,0 +1,22 @@
+Filter colorcorrect
+  Adjust color white balance selectively for blacks and whites.
+    slice threading supported
+    Inputs:
+       #0: default (video)
+    Outputs:
+       #0: default (video)
+colorcorrect AVOptions:
+   rl                <float>      ..FV.....T. set the red shadow spot (from -1 to 1) (default 0)
+   bl                <float>      ..FV.....T. set the blue shadow spot (from -1 to 1) (default 0)
+   rh                <float>      ..FV.....T. set the red highlight spot (from -1 to 1) (default 0)
+   bh                <float>      ..FV.....T. set the blue highlight spot (from -1 to 1) (default 0)
+   saturation        <float>      ..FV.....T. set the amount of saturation (from -3 to 3) (default 1)
+   analyze           <int>        ..FV.....T. set the analyze mode (from 0 to 3) (default manual)
+     manual          0            ..FV.....T. manually set options
+     average         1            ..FV.....T. use average pixels
+     minmax          2            ..FV.....T. use minmax pixels
+     median          3            ..FV.....T. use median pixels
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

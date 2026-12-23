@@ -1,0 +1,41 @@
+Bit stream filter hevc_metadata
+    Supported codecs: hevc
+h265_metadata_bsf AVOptions:
+  -aud               <int>        ...V....B.. Access Unit Delimiter NAL units (from 0 to 2) (default pass)
+     pass            0            ...V....B..
+     insert          1            ...V....B..
+     remove          2            ...V....B..
+  -sample_aspect_ratio <rational>   ...V....B.. Set sample aspect ratio (table E-1) (from 0 to 65535) (default 0/1)
+  -video_format      <int>        ...V....B.. Set video format (table E-2) (from -1 to 7) (default -1)
+  -video_full_range_flag <int>        ...V....B.. Set video full range flag (from -1 to 1) (default -1)
+  -colour_primaries  <int>        ...V....B.. Set colour primaries (table E-3) (from -1 to 255) (default -1)
+  -transfer_characteristics <int>        ...V....B.. Set transfer characteristics (table E-4) (from -1 to 255) (default -1)
+  -matrix_coefficients <int>        ...V....B.. Set matrix coefficients (table E-5) (from -1 to 255) (default -1)
+  -chroma_sample_loc_type <int>        ...V....B.. Set chroma sample location type (figure E-1) (from -1 to 5) (default -1)
+  -tick_rate         <rational>   ...V....B.. Set VPS and VUI tick rate (time_scale / num_units_in_tick) (from 0 to UINT32_MAX) (default 0/1)
+  -num_ticks_poc_diff_one <int>        ...V....B.. Set VPS and VUI number of ticks per POC increment (from -1 to INT_MAX) (default -1)
+  -crop_left         <int>        ...V....B.. Set left border crop offset (from -1 to 16888) (default -1)
+  -crop_right        <int>        ...V....B.. Set right border crop offset (from -1 to 16888) (default -1)
+  -crop_top          <int>        ...V....B.. Set top border crop offset (from -1 to 16888) (default -1)
+  -crop_bottom       <int>        ...V....B.. Set bottom border crop offset (from -1 to 16888) (default -1)
+  -width             <int>        ...V....B.. Set width after crop (from -1 to 16888) (default -1)
+  -height            <int>        ...V....B.. Set height after crop (from -1 to 16888) (default -1)
+  -level             <int>        ...V....B.. Set level (tables A.6 and A.7) (from -2 to 255) (default -2)
+     auto            -1           ...V....B.. Attempt to guess level from stream properties
+     1               30           ...V....B..
+     2               60           ...V....B..
+     2.1             63           ...V....B..
+     3               90           ...V....B..
+     3.1             93           ...V....B..
+     4               120          ...V....B..
+     4.1             123          ...V....B..
+     5               150          ...V....B..
+     5.1             153          ...V....B..
+     5.2             156          ...V....B..
+     6               180          ...V....B..
+     6.1             183          ...V....B..
+     6.2             186          ...V....B..
+     8.5             255          ...V....B..
+
+
+Exiting with exit code 0

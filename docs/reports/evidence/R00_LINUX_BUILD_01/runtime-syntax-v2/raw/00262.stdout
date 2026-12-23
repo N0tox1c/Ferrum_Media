@@ -1,0 +1,5 @@
+Decoder h263p [H.263 / H.263-1996, H.263+ / H.263-1998 / H.263 version 2]:
+    General capabilities: horizband dr1 delay 
+    Threading capabilities: none
+
+Exiting with exit code 0

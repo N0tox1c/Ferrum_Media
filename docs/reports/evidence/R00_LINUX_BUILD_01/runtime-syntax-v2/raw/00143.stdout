@@ -1,0 +1,8 @@
+Decoder als [MPEG-4 Audio Lossless Coding (ALS)]:
+    General capabilities: dr1 chconf 
+    Threading capabilities: none
+als AVOptions:
+  -max_order         <int>        .D..A...... Sets the maximum order (ALS simple profile allows max 15) (from 0 to 1023) (default 1023)
+
+
+Exiting with exit code 0

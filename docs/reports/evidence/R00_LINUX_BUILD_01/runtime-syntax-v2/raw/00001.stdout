@@ -1,0 +1,17 @@
+
+  configuration:
+    --arch=x86_64
+    --cpu=x86-64
+    --target-os=linux
+    --cc=gcc
+    --disable-autodetect
+    --disable-asm
+    --disable-x86asm
+    --disable-network
+    --disable-debug
+    --disable-doc
+    --disable-ffplay
+    --disable-shared
+    --enable-static
+
+Exiting with exit code 0

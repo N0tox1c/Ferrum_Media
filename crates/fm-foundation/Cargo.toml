@@ -1,0 +1,10 @@
+[package]
+name = "fm-foundation"
+version.workspace = true
+rust-version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "fm-check-reference"
+path = "src/main.rs"

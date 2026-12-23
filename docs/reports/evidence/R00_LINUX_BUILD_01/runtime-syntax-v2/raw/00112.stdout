@@ -1,0 +1,5 @@
+Decoder adpcm_ima_iss [ADPCM IMA Funcom ISS]:
+    General capabilities: dr1 
+    Threading capabilities: none
+
+Exiting with exit code 0

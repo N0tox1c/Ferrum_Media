@@ -1,0 +1,6 @@
+Encoder pcm_s64le [PCM signed 64-bit little-endian]:
+    General capabilities: dr1 variable reorderedopaque 
+    Threading capabilities: none
+    Supported sample formats: s64
+
+Exiting with exit code 0

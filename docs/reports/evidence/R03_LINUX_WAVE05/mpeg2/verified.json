@@ -1,0 +1,165 @@
+{
+  "cases": [
+    {
+      "frequency": "keyframe",
+      "index": 0,
+      "input": "82826b952964038cb04d50ea05fa0ffbe0af8c341858a256151a29678cbcfb46",
+      "length": 159,
+      "output": "82826b952964038cb04d50ea05fa0ffbe0af8c341858a256151a29678cbcfb46",
+      "source": "in"
+    },
+    {
+      "frequency": "keyframe",
+      "index": 1,
+      "input": "b0aaa6b81da3ec42bfd057e8e4da5889ed0df15aadae91c183e8f66ce6d9c484",
+      "length": 100,
+      "output": "b0aaa6b81da3ec42bfd057e8e4da5889ed0df15aadae91c183e8f66ce6d9c484",
+      "source": "in"
+    },
+    {
+      "frequency": "keyframe",
+      "index": 2,
+      "input": "b06a661c0385011039fc3bf0ac4447e27bc3aad81b09f4cab70c76f1bab43a1b",
+      "length": 159,
+      "output": "b06a661c0385011039fc3bf0ac4447e27bc3aad81b09f4cab70c76f1bab43a1b",
+      "source": "in"
+    },
+    {
+      "frequency": "keyframe",
+      "index": 3,
+      "input": "3cb3775eb7cc87ef14cc4a65550e948c68dac66f945ab93df16a5dc12e9b6315",
+      "length": 101,
+      "output": "3cb3775eb7cc87ef14cc4a65550e948c68dac66f945ab93df16a5dc12e9b6315",
+      "source": "in"
+    },
+    {
+      "frequency": "keyframe",
+      "index": 4,
+      "input": "e7d31a4a23e687ecede02a464a54cf16ed625321bb3fd32e2cb4a04b5e4f19f4",
+      "length": 160,
+      "output": "e7d31a4a23e687ecede02a464a54cf16ed625321bb3fd32e2cb4a04b5e4f19f4",
+      "source": "in"
+    },
+    {
+      "frequency": "all",
+      "index": 0,
+      "input": "82826b952964038cb04d50ea05fa0ffbe0af8c341858a256151a29678cbcfb46",
+      "length": 159,
+      "output": "82826b952964038cb04d50ea05fa0ffbe0af8c341858a256151a29678cbcfb46",
+      "source": "in"
+    },
+    {
+      "frequency": "all",
+      "index": 1,
+      "input": "b0aaa6b81da3ec42bfd057e8e4da5889ed0df15aadae91c183e8f66ce6d9c484",
+      "length": 122,
+      "output": "0cd6d4798940a6fb163eb6188dbd781476e2433a360f003535ac767d4a6878c2",
+      "source": "in"
+    },
+    {
+      "frequency": "all",
+      "index": 2,
+      "input": "b06a661c0385011039fc3bf0ac4447e27bc3aad81b09f4cab70c76f1bab43a1b",
+      "length": 159,
+      "output": "b06a661c0385011039fc3bf0ac4447e27bc3aad81b09f4cab70c76f1bab43a1b",
+      "source": "in"
+    },
+    {
+      "frequency": "all",
+      "index": 3,
+      "input": "3cb3775eb7cc87ef14cc4a65550e948c68dac66f945ab93df16a5dc12e9b6315",
+      "length": 123,
+      "output": "2834b8afeea8198045cb59159d54e3ac9987b9a2569c9259c6ce886c2b8d4d2d",
+      "source": "in"
+    },
+    {
+      "frequency": "all",
+      "index": 4,
+      "input": "e7d31a4a23e687ecede02a464a54cf16ed625321bb3fd32e2cb4a04b5e4f19f4",
+      "length": 160,
+      "output": "e7d31a4a23e687ecede02a464a54cf16ed625321bb3fd32e2cb4a04b5e4f19f4",
+      "source": "in"
+    },
+    {
+      "frequency": "keyframe",
+      "index": 0,
+      "input": "d568e7486fa7a3f61c1caa6398011fa92b74e32a50928fdfd00a24c9c5f43f28",
+      "length": 159,
+      "output": "82826b952964038cb04d50ea05fa0ffbe0af8c341858a256151a29678cbcfb46",
+      "source": "stripped"
+    },
+    {
+      "frequency": "keyframe",
+      "index": 1,
+      "input": "b0aaa6b81da3ec42bfd057e8e4da5889ed0df15aadae91c183e8f66ce6d9c484",
+      "length": 100,
+      "output": "b0aaa6b81da3ec42bfd057e8e4da5889ed0df15aadae91c183e8f66ce6d9c484",
+      "source": "stripped"
+    },
+    {
+      "frequency": "keyframe",
+      "index": 2,
+      "input": "a0d9c9f7d80e14721089fd1144f11f7696edaced6f4692b846a96a32aa6096df",
+      "length": 159,
+      "output": "b06a661c0385011039fc3bf0ac4447e27bc3aad81b09f4cab70c76f1bab43a1b",
+      "source": "stripped"
+    },
+    {
+      "frequency": "keyframe",
+      "index": 3,
+      "input": "3cb3775eb7cc87ef14cc4a65550e948c68dac66f945ab93df16a5dc12e9b6315",
+      "length": 101,
+      "output": "3cb3775eb7cc87ef14cc4a65550e948c68dac66f945ab93df16a5dc12e9b6315",
+      "source": "stripped"
+    },
+    {
+      "frequency": "keyframe",
+      "index": 4,
+      "input": "e4ab9312bf5a619bb623f03ff683ef8ce4d29f3dca06abf0b094529bb49eccc8",
+      "length": 160,
+      "output": "e7d31a4a23e687ecede02a464a54cf16ed625321bb3fd32e2cb4a04b5e4f19f4",
+      "source": "stripped"
+    },
+    {
+      "frequency": "all",
+      "index": 0,
+      "input": "d568e7486fa7a3f61c1caa6398011fa92b74e32a50928fdfd00a24c9c5f43f28",
+      "length": 159,
+      "output": "82826b952964038cb04d50ea05fa0ffbe0af8c341858a256151a29678cbcfb46",
+      "source": "stripped"
+    },
+    {
+      "frequency": "all",
+      "index": 1,
+      "input": "b0aaa6b81da3ec42bfd057e8e4da5889ed0df15aadae91c183e8f66ce6d9c484",
+      "length": 122,
+      "output": "0cd6d4798940a6fb163eb6188dbd781476e2433a360f003535ac767d4a6878c2",
+      "source": "stripped"
+    },
+    {
+      "frequency": "all",
+      "index": 2,
+      "input": "a0d9c9f7d80e14721089fd1144f11f7696edaced6f4692b846a96a32aa6096df",
+      "length": 159,
+      "output": "b06a661c0385011039fc3bf0ac4447e27bc3aad81b09f4cab70c76f1bab43a1b",
+      "source": "stripped"
+    },
+    {
+      "frequency": "all",
+      "index": 3,
+      "input": "3cb3775eb7cc87ef14cc4a65550e948c68dac66f945ab93df16a5dc12e9b6315",
+      "length": 123,
+      "output": "2834b8afeea8198045cb59159d54e3ac9987b9a2569c9259c6ce886c2b8d4d2d",
+      "source": "stripped"
+    },
+    {
+      "frequency": "all",
+      "index": 4,
+      "input": "e4ab9312bf5a619bb623f03ff683ef8ce4d29f3dca06abf0b094529bb49eccc8",
+      "length": 160,
+      "output": "e7d31a4a23e687ecede02a464a54cf16ed625321bb3fd32e2cb4a04b5e4f19f4",
+      "source": "stripped"
+    }
+  ],
+  "profile": "mpeg2video dump_extra MPEG2 Main@Main, 5-packet 32x32 yuv420p; source in/stripped Matroska; only payload comparison"
+}

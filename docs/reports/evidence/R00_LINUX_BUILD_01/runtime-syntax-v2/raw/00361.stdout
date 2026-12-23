@@ -1,0 +1,5 @@
+Decoder pcm_alaw [PCM A-law / G.711 A-law]:
+    General capabilities: dr1 paramchange 
+    Threading capabilities: none
+
+Exiting with exit code 0

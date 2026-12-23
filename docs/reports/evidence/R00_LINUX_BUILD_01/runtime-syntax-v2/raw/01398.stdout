@@ -1,0 +1,25 @@
+Filter perlin
+  Generate Perlin noise
+    Inputs:
+        none (source filter)
+    Outputs:
+       #0: default (video)
+perlin AVOptions:
+   size              <image_size> ..FV....... set video size (default "320x240")
+   s                 <image_size> ..FV....... set video size (default "320x240")
+   rate              <video_rate> ..FV....... set video rate (default "25")
+   r                 <video_rate> ..FV....... set video rate (default "25")
+   octaves           <int>        ..FV....... set the number of components to use to generate the noise (from 1 to INT_MAX) (default 1)
+   persistence       <double>     ..FV....... set the octaves persistence (from 0 to DBL_MAX) (default 1)
+   xscale            <double>     ..FV....... set x-scale factor (from 0 to DBL_MAX) (default 1)
+   yscale            <double>     ..FV....... set y-scale factor (from 0 to DBL_MAX) (default 1)
+   tscale            <double>     ..FV....... set t-scale factor (from 0 to DBL_MAX) (default 1)
+   random_mode       <int>        ..FV....... set random mode used to compute initial pattern (from 0 to 2) (default random)
+     random          0            ..FV....... compute and use random seed
+     ken             1            ..FV....... use the predefined initial pattern defined by Ken Perlin in the original article
+     seed            2            ..FV....... use the value specified by random_seed
+   random_seed       <unsigned>   ..FV....... set the seed for filling the initial pattern (from 0 to UINT32_MAX) (default 0)
+   seed              <unsigned>   ..FV....... set the seed for filling the initial pattern (from 0 to UINT32_MAX) (default 0)
+
+
+Exiting with exit code 0

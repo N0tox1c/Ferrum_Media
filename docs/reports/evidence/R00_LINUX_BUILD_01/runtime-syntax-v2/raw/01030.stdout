@@ -1,0 +1,6 @@
+Encoder pfm [PFM (Portable FloatMap) image]:
+    General capabilities: dr1 reorderedopaque 
+    Threading capabilities: none
+    Supported pixel formats: gbrpf32le grayf32le gbrpf32be grayf32be
+
+Exiting with exit code 0

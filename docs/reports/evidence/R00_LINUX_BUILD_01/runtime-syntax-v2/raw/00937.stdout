@@ -1,0 +1,6 @@
+Encoder alias_pix [Alias/Wavefront PIX image]:
+    General capabilities: dr1 reorderedopaque 
+    Threading capabilities: none
+    Supported pixel formats: bgr24 gray
+
+Exiting with exit code 0

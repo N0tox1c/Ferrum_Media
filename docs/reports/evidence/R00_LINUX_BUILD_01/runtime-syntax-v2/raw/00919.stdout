@@ -1,0 +1,6 @@
+Encoder a64multi [Multicolor charset for Commodore 64]:
+    General capabilities: dr1 delay 
+    Threading capabilities: none
+    Supported pixel formats: gray
+
+Exiting with exit code 0

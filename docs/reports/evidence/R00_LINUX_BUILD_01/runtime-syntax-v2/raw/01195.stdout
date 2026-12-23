@@ -1,0 +1,15 @@
+Filter backgroundkey
+  Turns a static background into transparency.
+    slice threading supported
+    Inputs:
+       #0: default (video)
+    Outputs:
+       #0: default (video)
+backgroundkey AVOptions:
+   threshold         <float>      ..FV.....T. set the scene change threshold (from 0 to 1) (default 0.08)
+   similarity        <float>      ..FV.....T. set the similarity (from 0 to 1) (default 0.1)
+   blend             <float>      ..FV.....T. set the blend value (from 0 to 1) (default 0)
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

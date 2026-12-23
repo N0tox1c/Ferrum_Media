@@ -1,0 +1,12 @@
+Bit stream filter mpeg2_metadata
+    Supported codecs: mpeg2video
+mpeg2_metadata_bsf AVOptions:
+  -display_aspect_ratio <rational>   ...V....B.. Set display aspect ratio (table 6-3) (from 0 to 65535) (default 0/1)
+  -frame_rate        <rational>   ...V....B.. Set frame rate (from 0 to UINT32_MAX) (default 0/1)
+  -video_format      <int>        ...V....B.. Set video format (table 6-6) (from -1 to 7) (default -1)
+  -colour_primaries  <int>        ...V....B.. Set colour primaries (table 6-7) (from -1 to 255) (default -1)
+  -transfer_characteristics <int>        ...V....B.. Set transfer characteristics (table 6-8) (from -1 to 255) (default -1)
+  -matrix_coefficients <int>        ...V....B.. Set matrix coefficients (table 6-9) (from -1 to 255) (default -1)
+
+
+Exiting with exit code 0

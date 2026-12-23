@@ -1,0 +1,26 @@
+Filter pixelize
+  Pixelize video.
+    slice threading supported
+    Inputs:
+       #0: default (video)
+    Outputs:
+       #0: default (video)
+pixelize AVOptions:
+   width             <int>        ..FV.....T. set block width (from 1 to 1024) (default 16)
+   w                 <int>        ..FV.....T. set block width (from 1 to 1024) (default 16)
+   height            <int>        ..FV.....T. set block height (from 1 to 1024) (default 16)
+   h                 <int>        ..FV.....T. set block height (from 1 to 1024) (default 16)
+   mode              <int>        ..FV.....T. set the pixelize mode (from 0 to 2) (default avg)
+     avg             0            ..FV.....T. average
+     min             1            ..FV.....T. minimum
+     max             2            ..FV.....T. maximum
+   m                 <int>        ..FV.....T. set the pixelize mode (from 0 to 2) (default avg)
+     avg             0            ..FV.....T. average
+     min             1            ..FV.....T. minimum
+     max             2            ..FV.....T. maximum
+   planes            <flags>      ..FV.....T. set what planes to filter (default F)
+   p                 <flags>      ..FV.....T. set what planes to filter (default F)
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

@@ -1,0 +1,12 @@
+Bit stream filter pcm_rechunk
+    Supported codecs: pcm_alaw pcm_f16le pcm_f24le pcm_f32be pcm_f32le pcm_f64be pcm_f64le pcm_mulaw pcm_s16be pcm_s16le pcm_s24be pcm_s24daud pcm_s24le pcm_s32be pcm_s32le pcm_s64be pcm_s64le pcm_s8 pcm_sga pcm_u8 pcm_vidc
+pcm_rechunk_bsf AVOptions:
+  -nb_out_samples    <int>        ....A...B.. set the number of per-packet output samples (from 1 to INT_MAX) (default 1024)
+  -n                 <int>        ....A...B.. set the number of per-packet output samples (from 1 to INT_MAX) (default 1024)
+  -pad               <boolean>    ....A...B.. pad last packet with zeros (default true)
+  -p                 <boolean>    ....A...B.. pad last packet with zeros (default true)
+  -frame_rate        <rational>   ....A...B.. set number of packets per second (from 0 to INT_MAX) (default 0/1)
+  -r                 <rational>   ....A...B.. set number of packets per second (from 0 to INT_MAX) (default 0/1)
+
+
+Exiting with exit code 0

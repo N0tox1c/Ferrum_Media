@@ -1,0 +1,7 @@
+Demuxer s24be [PCM signed 24-bit big-endian]:
+pcm demuxer AVOptions:
+  -sample_rate       <int>        .D.........  (from 0 to INT_MAX) (default 44100)
+  -ch_layout         <channel_layout> .D.........  (default "mono")
+
+
+Exiting with exit code 0

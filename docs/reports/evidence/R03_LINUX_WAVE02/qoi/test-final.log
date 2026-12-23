@@ -1,0 +1,20 @@
+   Compiling fm-r03-draft v0.0.1 (/workspace/scratch/1d9c1485472d/ferrum-media/drafts/r03)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.68s
+     Running unittests src/lib.rs (ferrum-r03-qoi-4IGRTHdS/target/debug/deps/fm_r03_draft-bb34c10ea4fe54a8)
+
+running 6 tests
+test qoi::tests::golden_opcode_families_signed_wrap_and_alpha_retention ... ok
+test qoi::tests::initial_index_transparency_and_run_indexes_are_defined ... ok
+test qoi::tests::malformed_profiles_sizes_truncations_and_trailers_fail_without_conversion ... ok
+test qoi::tests::golden_rgb_black_run_and_literal_header ... ok
+test qoi::tests::runs_split_at_62_and_may_cross_rows ... ok
+test qoi::tests::deterministic_roundtrip_handles_hash_collision_and_mixed_alpha ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 47 filtered out; finished in 0.00s
+
+     Running unittests src/bin/fm-codec-fixture.rs (ferrum-r03-qoi-4IGRTHdS/target/debug/deps/fm_codec_fixture-3c200522fe88c396)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

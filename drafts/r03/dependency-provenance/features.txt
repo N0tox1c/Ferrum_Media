@@ -1,0 +1,49 @@
+fm-r03-draft v0.0.1 (drafts/r03)
+├── encoding_rs v0.8.35
+│   └── cfg-if feature "default"
+│       └── cfg-if v1.0.5
+├── symphonia-codec-aac v0.5.5 (drafts/r03/patches/symphonia-codec-aac)
+│   ├── lazy_static feature "default"
+│   │   └── lazy_static v1.5.1
+│   ├── log feature "default"
+│   │   └── log v0.4.35
+│   └── symphonia-core feature "default"
+│       └── symphonia-core v0.5.5
+│           ├── lazy_static feature "default" (*)
+│           ├── log feature "default" (*)
+│           ├── arrayvec feature "default"
+│           │   ├── arrayvec v0.7.9
+│           │   └── arrayvec feature "std"
+│           │       └── arrayvec v0.7.9
+│           ├── bitflags feature "default"
+│           │   └── bitflags v1.3.2
+│           └── bytemuck feature "default"
+│               └── bytemuck v1.25.2
+├── symphonia-codec-vorbis v0.5.5
+│   ├── log feature "default" (*)
+│   ├── symphonia-core feature "default" (*)
+│   └── symphonia-utils-xiph feature "default"
+│       └── symphonia-utils-xiph v0.5.5
+│           ├── symphonia-core feature "default" (*)
+│           └── symphonia-metadata feature "default"
+│               └── symphonia-metadata v0.5.5
+│                   ├── encoding_rs feature "default"
+│                   │   ├── encoding_rs v0.8.35 (*)
+│                   │   └── encoding_rs feature "alloc"
+│                   │       └── encoding_rs v0.8.35 (*)
+│                   ├── lazy_static feature "default" (*)
+│                   ├── log feature "default" (*)
+│                   └── symphonia-core feature "default" (*)
+├── symphonia-core v0.5.5 (*)
+├── fm-core feature "default"
+│   └── fm-core v0.0.1 (crates/fm-core)
+├── symphonia-bundle-mp3 feature "mp1"
+│   └── symphonia-bundle-mp3 v0.5.5
+│       ├── lazy_static feature "default" (*)
+│       ├── log feature "default" (*)
+│       ├── symphonia-core feature "default" (*)
+│       └── symphonia-metadata feature "default" (*)
+├── symphonia-bundle-mp3 feature "mp2"
+│   └── symphonia-bundle-mp3 v0.5.5 (*)
+└── symphonia-bundle-mp3 feature "mp3"
+    └── symphonia-bundle-mp3 v0.5.5 (*)

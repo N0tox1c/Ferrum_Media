@@ -1,0 +1,10 @@
+   Compiling fm-r03-draft v0.0.1 (/workspace/scratch/1d9c1485472d/ferrum-media/drafts/r03)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.88s
+     Running unittests src/lib.rs (/tmp/fm-aac-build/debug/deps/fm_r03_draft-093f055ab8edcf53)
+
+running 1 test
+AAC-LC AUs=5 samples_per_channel=5120 max_abs=2.980232238769531e-7 rms=6.092618275536393e-8
+test aac_decode::tests::differential_44100_stereo ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 180 filtered out; finished in 0.01s
+

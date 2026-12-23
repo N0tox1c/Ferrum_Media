@@ -1,0 +1,9 @@
+Demuxer concat [Virtual concatenation script]:
+concat demuxer AVOptions:
+  -safe              <boolean>    .D......... enable safe mode (default true)
+  -auto_convert      <boolean>    .D......... automatically convert bitstream format (default true)
+  -segment_time_metadata <boolean>    .D......... output file segment start time and duration as packet metadata (default false)
+  -chapter_per_file  <boolean>    .D......... add a chapter for each file, opening them all up front to learn their durations (default false)
+
+
+Exiting with exit code 0

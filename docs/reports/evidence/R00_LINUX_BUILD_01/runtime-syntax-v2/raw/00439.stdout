@@ -1,0 +1,5 @@
+Decoder rv60 [RealVideo 6.0]:
+    General capabilities: dr1 delay threads 
+    Threading capabilities: slice
+
+Exiting with exit code 0

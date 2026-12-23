@@ -1,0 +1,19 @@
+Filter colorchart
+  Generate color checker chart.
+    Inputs:
+        none (source filter)
+    Outputs:
+       #0: default (video)
+colorchart AVOptions:
+   rate              <video_rate> ..FV....... set video rate (default "25")
+   r                 <video_rate> ..FV....... set video rate (default "25")
+   duration          <duration>   ..FV....... set video duration (default -0.000001)
+   d                 <duration>   ..FV....... set video duration (default -0.000001)
+   sar               <rational>   ..FV....... set video sample aspect ratio (from 0 to INT_MAX) (default 1/1)
+   patch_size        <image_size> ..FV....... set the single patch size (default "64x64")
+   preset            <int>        ..FV....... set the color checker chart preset (from 0 to 1) (default reference)
+     reference       0            ..FV....... reference
+     skintones       1            ..FV....... skintones
+
+
+Exiting with exit code 0

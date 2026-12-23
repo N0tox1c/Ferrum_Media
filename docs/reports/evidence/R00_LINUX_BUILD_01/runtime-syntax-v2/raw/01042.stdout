@@ -1,0 +1,5 @@
+Encoder rawvideo [raw video]:
+    General capabilities: dr1 paramchange threads reorderedopaque 
+    Threading capabilities: frame
+
+Exiting with exit code 0

@@ -1,0 +1,65 @@
+Filter pseudocolor
+  Make pseudocolored video frames.
+    slice threading supported
+    Inputs:
+       #0: default (video)
+    Outputs:
+       #0: default (video)
+pseudocolor AVOptions:
+   c0                <string>     ..FV.....T. set component #0 expression (default "val")
+   c1                <string>     ..FV.....T. set component #1 expression (default "val")
+   c2                <string>     ..FV.....T. set component #2 expression (default "val")
+   c3                <string>     ..FV.....T. set component #3 expression (default "val")
+   index             <int>        ..FV.....T. set component as base (from 0 to 3) (default 0)
+   i                 <int>        ..FV.....T. set component as base (from 0 to 3) (default 0)
+   preset            <int>        ..FV.....T. set preset (from -1 to 20) (default none)
+     none            -1           ..FV.....T.
+     magma           0            ..FV.....T.
+     inferno         1            ..FV.....T.
+     plasma          2            ..FV.....T.
+     viridis         3            ..FV.....T.
+     turbo           4            ..FV.....T.
+     cividis         5            ..FV.....T.
+     range1          6            ..FV.....T.
+     range2          7            ..FV.....T.
+     shadows         8            ..FV.....T.
+     highlights      9            ..FV.....T.
+     solar           10           ..FV.....T.
+     nominal         11           ..FV.....T.
+     preferred       12           ..FV.....T.
+     total           13           ..FV.....T.
+     spectral        14           ..FV.....T.
+     cool            15           ..FV.....T.
+     heat            16           ..FV.....T.
+     fiery           17           ..FV.....T.
+     blues           18           ..FV.....T.
+     green           19           ..FV.....T.
+     helix           20           ..FV.....T.
+   p                 <int>        ..FV.....T. set preset (from -1 to 20) (default none)
+     none            -1           ..FV.....T.
+     magma           0            ..FV.....T.
+     inferno         1            ..FV.....T.
+     plasma          2            ..FV.....T.
+     viridis         3            ..FV.....T.
+     turbo           4            ..FV.....T.
+     cividis         5            ..FV.....T.
+     range1          6            ..FV.....T.
+     range2          7            ..FV.....T.
+     shadows         8            ..FV.....T.
+     highlights      9            ..FV.....T.
+     solar           10           ..FV.....T.
+     nominal         11           ..FV.....T.
+     preferred       12           ..FV.....T.
+     total           13           ..FV.....T.
+     spectral        14           ..FV.....T.
+     cool            15           ..FV.....T.
+     heat            16           ..FV.....T.
+     fiery           17           ..FV.....T.
+     blues           18           ..FV.....T.
+     green           19           ..FV.....T.
+     helix           20           ..FV.....T.
+   opacity           <float>      ..FV.....T. set pseudocolor opacity (from 0 to 1) (default 1)
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

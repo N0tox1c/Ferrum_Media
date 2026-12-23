@@ -1,0 +1,10 @@
+Decoder dolby_e [Dolby E]:
+    General capabilities: dr1 chconf 
+    Threading capabilities: none
+Dolby E decoder AVOptions:
+  -channel_order     <int>        .D..A...... Order in which the channels are to be exported (from 0 to 1) (default default)
+     default         0            .D..A...... normal libavcodec channel order
+     coded           1            .D..A...... order in which the channels are coded in the bitstream
+
+
+Exiting with exit code 0

@@ -1,0 +1,88 @@
+{
+  "result": "PASS",
+  "reference": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "reference_sha": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "fixture_sha": "84cee609cd14f0d0a6d66c7d150bb8faacb5b4d4df28e5d1a191f4971b17fb3e",
+  "cases": [
+    {
+      "channels": 1,
+      "rate": 44100,
+      "profile": 0,
+      "frames": 2059,
+      "packets": 3,
+      "pcm_bytes": 4118,
+      "pcm_sha": "5afbbc1fdd8c149a511c44772a7b3203a2a1ca3050106890f98d6cd8a24d1ad9",
+      "flac_sha": "87559d068a0920d4f496f38b0429af58240568b4d33e471957f62edbf3340c28"
+    },
+    {
+      "channels": 1,
+      "rate": 44100,
+      "profile": 1,
+      "frames": 2076,
+      "packets": 3,
+      "pcm_bytes": 4152,
+      "pcm_sha": "846c79e0ef9690335d3b3f9bb05451baf5161f88cccf4f380843aeb03218ddc8",
+      "flac_sha": "a53fa545bc9b9c6ed0b36d876a5950ecaff9e2cb7d008d4751165ad5508ddbff"
+    },
+    {
+      "channels": 1,
+      "rate": 44100,
+      "profile": 2,
+      "frames": 2093,
+      "packets": 3,
+      "pcm_bytes": 4186,
+      "pcm_sha": "f2195c9afd2dc238769ed70fbcb02c9aa54a2bc10a52d30e70414fd485b12dba",
+      "flac_sha": "03e3a1d45ee9907a4b2183fb959fc4fa8187650bef26b63aae80450d1fd3e866"
+    },
+    {
+      "channels": 1,
+      "rate": 44100,
+      "profile": 3,
+      "frames": 2110,
+      "packets": 3,
+      "pcm_bytes": 4220,
+      "pcm_sha": "311e8009623a01bc2355c46b16bd4aa87e07e1432617561d4cde63a041a370e3",
+      "flac_sha": "cd2a399d8b1fb54ecaa3127f2ee7b21d73677cf8dbec1c99c6a0d46472a3ccbc"
+    },
+    {
+      "channels": 2,
+      "rate": 48000,
+      "profile": 0,
+      "frames": 2059,
+      "packets": 3,
+      "pcm_bytes": 8236,
+      "pcm_sha": "a8f630213f0363e22f1d39ae13749b5a9317ae1e6e4e9f6d23ee3ed6f0aac9aa",
+      "flac_sha": "aac5c13030671731f85caa898a1de2ed3aac68e4aed862065ba2712e6966779c"
+    },
+    {
+      "channels": 2,
+      "rate": 48000,
+      "profile": 1,
+      "frames": 2076,
+      "packets": 3,
+      "pcm_bytes": 8304,
+      "pcm_sha": "f64cdbb4d1f65b759c4614e71c3d321c12d5e78975854175162d183c8d6dc10b",
+      "flac_sha": "892fcdc70ad6be9ca6a3528705e983298edd6b69d21bc84e6defd9234cdca233"
+    },
+    {
+      "channels": 2,
+      "rate": 48000,
+      "profile": 2,
+      "frames": 2093,
+      "packets": 3,
+      "pcm_bytes": 8372,
+      "pcm_sha": "6859ea58a61d44f7fa278c4652917bd5c8df98f5c41b5886f630eef97e12c29a",
+      "flac_sha": "4d682870e7d85a76e60728c53348712f9931e97d8bc967891725dce37bb9e97d"
+    },
+    {
+      "channels": 2,
+      "rate": 48000,
+      "profile": 3,
+      "frames": 2110,
+      "packets": 3,
+      "pcm_bytes": 8440,
+      "pcm_sha": "21aad3b778504a24a6559cd51f1cc40e9196cd5ffd6ab1c67222641444dfca75",
+      "flac_sha": "cf3e446ec4fc943c4dc97c1a034820c046eed45cc55a9aead0361c4074f69062"
+    }
+  ]
+}

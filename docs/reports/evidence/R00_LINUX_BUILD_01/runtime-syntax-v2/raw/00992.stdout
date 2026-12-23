@@ -1,0 +1,6 @@
+Encoder msrle [Microsoft RLE]:
+    General capabilities: dr1 
+    Threading capabilities: none
+    Supported pixel formats: pal8
+
+Exiting with exit code 0

@@ -1,0 +1,312 @@
+//! Byte-preserving framing of a caller-described, packed PCM elementary stream.
+//! Not a demuxer: no format sniffing, header stripping, endian conversion or
+//! resynchronization is possible. A sample frame contains one lane per channel.
+//! Source chunk boundaries need not coincide with a lane, sample frame or packet.
+use crate::MAX_PACKET_BYTES;
+use fm_core::cancellation::CancellationToken;
+use fm_core::codec::PullOutcome;
+use fm_core::packet::{PacketFlags, PacketHeader};
+use fm_core::{Epoch, ErrorKind, MediaError, MemoryBudget, Packet, Result, SharedBytes,
+              StreamId, TimeBase, Timestamp};
+
+/// Width is the stored lane width (e.g. 3 for packed 24-bit; 4 for
+/// 24-in-32). Bytes from different source formats are never reinterpreted.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct PcmFraming {
+    pub sample_rate: u32,
+    pub channels: u16,
+    pub bytes_per_sample: u8,
+    /// Target samples per channel. An aligned final packet may be shorter.
+    pub frames_per_packet: u16,
+}
+
+/// Only this prefix was copied. The caller retains the suffix and can retry
+/// it after pull. An empty chunk is not an end-of-input signal.
+#[must_use]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct Feed { pub consumed: usize, pub packet_ready: bool }
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+enum State { Open, Draining, Eof, Failed }
+
+pub struct PcmParser {
+    stream: StreamId,
+    epoch: Epoch,
+    base: TimeBase,
+    anchor: Option<i64>,
+    emitted_frames: u64,
+    stride: usize,
+    capacity: usize,
+    // At most one packet is staged here. Outstanding output packets instead
+    // own immutable payloads charged to the supplied (possibly shared) budget.
+    staging: [u8; MAX_PACKET_BYTES],
+    len: usize,
+    budget: MemoryBudget,
+    state: State,
+}
+
+fn error(kind: ErrorKind, msg: &'static str) -> MediaError { MediaError::new(kind, msg) }
+
+impl PcmParser {
+    /// anchor_ticks is the first sample PTS in units of 1/sample_rate. None
+    /// keeps PTS unknown throughout this epoch (never substituted with zero).
+    pub fn new(stream: StreamId, epoch: Epoch, format: PcmFraming, anchor_ticks: Option<i64>,
+               budget: MemoryBudget) -> Result<Self> {
+        if format.sample_rate == 0 || format.channels == 0 || format.frames_per_packet == 0 {
+            return Err(error(ErrorKind::InvalidData, "empty PCM framing dimension"));
+        }
+        if format.channels > fm_core::params::MAX_CHANNELS || format.sample_rate > fm_core::params::MAX_SAMPLE_RATE {
+            return Err(error(ErrorKind::ResourceLimit, "PCM framing exceeds core audio limits"));
+        }
+        if !matches!(format.bytes_per_sample, 1|2|3|4|8) {
+            return Err(error(ErrorKind::Unsupported, "unsupported packed PCM storage width"));
+        }
+        let stride = usize::from(format.channels) * usize::from(format.bytes_per_sample);
+        let capacity = stride.checked_mul(usize::from(format.frames_per_packet))
+            .ok_or_else(|| error(ErrorKind::Overflow, "PCM packet size overflow"))?;
+        if capacity > MAX_PACKET_BYTES || capacity > budget.limit() {
+            return Err(error(ErrorKind::ResourceLimit, "PCM packet exceeds staging or payload limit"));
+        }
+        Ok(Self {
+            stream, epoch, base: TimeBase::new(1, format.sample_rate)?, anchor: anchor_ticks,
+            emitted_frames: 0, stride, capacity, staging: [0; MAX_PACKET_BYTES], len: 0,
+            budget, state: State::Open,
+        })
+    }
+
+    /// Does not allocate, even when filling a packet. Resource accounting for
+    /// the detached packet starts on successful pull. An error consumes zero.
+    pub fn feed(&mut self, input: &[u8], token: &CancellationToken) -> Result<Feed> {
+        token.check()?;
+        if self.state != State::Open { return Err(error(ErrorKind::InvalidState, "PCM parser input sealed")); }
+        let n = input.len().min(self.capacity - self.len);
+        self.staging[self.len..self.len+n].copy_from_slice(&input[..n]);
+        self.len += n;
+        Ok(Feed { consumed: n, packet_ready: self.len == self.capacity })
+    }
+
+    /// NeedInput is nonterminal. In draining mode the final aligned block is
+    /// emitted before sticky Eof. On quota pressure or cancellation, nothing
+    /// advances; release old packets or supply a live token to retry the pull.
+    pub fn pull(&mut self, token: &CancellationToken) -> Result<PullOutcome<Packet>> {
+        token.check()?;
+        match self.state {
+            State::Failed => return Err(error(ErrorKind::InvalidState, "PCM parser epoch failed")),
+            State::Eof => return Ok(PullOutcome::Eof),
+            State::Open if self.len < self.capacity => return Ok(PullOutcome::NeedInput),
+            State::Draining if self.len == 0 => { self.state = State::Eof; return Ok(PullOutcome::Eof); }
+            _ => {}
+        }
+        let frames = (self.len / self.stride) as u64;
+        let Some(next) = self.emitted_frames.checked_add(frames) else {
+            self.state = State::Failed;
+            return Err(error(ErrorKind::Overflow, "PCM sample counter overflow"));
+        };
+        let pts = if let Some(origin) = self.anchor {
+            // Wide addition supports a negative origin with a positive count
+            // larger than i64::MAX. Do not silently wrap even the exclusive end.
+            let start = i128::from(origin) + i128::from(self.emitted_frames);
+            let end = i128::from(origin) + i128::from(next);
+            if end > i128::from(i64::MAX) {
+                self.state = State::Failed;
+                return Err(error(ErrorKind::Overflow, "PCM sample timeline overflow"));
+            }
+            Some(Timestamp::new(start as i64, self.base))
+        } else { None };
+        let header = PacketHeader {
+            pts, duration: Some(Timestamp::new(frames as i64, self.base)),
+            flags: PacketFlags { key: true, ..Default::default() }, ..Default::default()
+        };
+        let bytes = SharedBytes::copy_from_slice(&self.budget, &self.staging[..self.len])?;
+        let p = Packet::new(self.stream, self.epoch, bytes, header, Default::default())?;
+        self.emitted_frames = next;
+        self.len = 0;
+        Ok(PullOutcome::Item(p))
+    }
+
+    /// Seal ingress. A truncated channel frame is malformed, not padding or
+    /// EOF. The buffered suffix is retained in the failed epoch until reset.
+    pub fn finish(&mut self, token: &CancellationToken) -> Result<()> {
+        token.check()?;
+        if self.state != State::Open { return Err(error(ErrorKind::InvalidState, "PCM parser already sealed")); }
+        if self.len % self.stride != 0 {
+            self.state = State::Failed;
+            return Err(error(ErrorKind::InvalidData, "incomplete packed PCM sample frame at EOF"));
+        }
+        self.state = State::Draining;
+        Ok(())
+    }
+
+    /// Explicit discontinuity discards staged bytes (reported to caller).
+    /// Previously returned packets are independent and retain their old epoch.
+    pub fn reset(&mut self, new_epoch: Epoch, anchor_ticks: Option<i64>) -> Result<usize> {
+        if new_epoch <= self.epoch { return Err(error(ErrorKind::InvalidState, "newer PCM epoch required")); }
+        let discarded = self.len;
+        self.epoch = new_epoch;
+        self.anchor = anchor_ticks;
+        self.len = 0;
+        self.emitted_frames = 0;
+        self.state = State::Open;
+        Ok(discarded)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use fm_core::cancellation::CancellationSource;
+    const S:StreamId=StreamId(23);
+    const E:Epoch=Epoch(8);
+    fn token()->CancellationToken { CancellationSource::new(None).token() }
+    fn fmt()->PcmFraming { PcmFraming {sample_rate:44100,channels:2,bytes_per_sample:3,frames_per_packet:2} }
+    fn parser(anchor:Option<i64>,budget:&MemoryBudget)->PcmParser {
+        PcmParser::new(S,E,fmt(),anchor,budget.clone()).unwrap()
+    }
+    fn packet(p:&mut PcmParser,t:&CancellationToken)->Packet {
+        let PullOutcome::Item(x)=p.pull(t).unwrap() else {panic!("expected packet")}; x
+    }
+
+    #[test]
+    fn every_byte_split_preserves_stereo_s24_samples_pts_and_tail() {
+        let t=token();
+        let data:Vec<_>=(0..42).collect(); // 7 stereo frames, 3 full packets + short final
+        for split in 0..=data.len() {
+            let b=MemoryBudget::new(12); let mut p=parser(Some(-5),&b);
+            let mut out=Vec::new();
+            for mut x in [&data[..split],&data[split..]] {
+                while !x.is_empty() {
+                    let f=p.feed(x,&t).unwrap(); x=&x[f.consumed..];
+                    if f.packet_ready {
+                        let pk=packet(&mut p,&t);
+                        assert_eq!(pk.pts(),Some(Timestamp::new(-5+(out.len()/6) as i64,TimeBase::new(1,44100).unwrap())));
+                        assert_eq!(pk.duration().unwrap().ticks(),2);
+                        assert_eq!((pk.stream(),pk.epoch()),(S,E)); assert!(pk.flags().key);
+                        out.extend_from_slice(pk.payload().as_slice());
+                    }
+                }
+            }
+            assert!(matches!(p.pull(&t).unwrap(),PullOutcome::NeedInput));
+            p.finish(&t).unwrap(); let last=packet(&mut p,&t);
+            assert_eq!(last.duration().unwrap().ticks(),1); assert_eq!(last.pts().unwrap().ticks(),1);
+            out.extend_from_slice(last.payload().as_slice()); assert_eq!(out,data);
+            for _ in 0..2 { assert!(matches!(p.pull(&t).unwrap(),PullOutcome::Eof)); }
+        }
+    }
+
+    #[test]
+    fn backpressure_and_quota_retries_do_not_replace_staged_bytes() {
+        let t=token(); let b=MemoryBudget::new(12); let mut p=parser(None,&b);
+        let mut bytes=[7;24];
+        assert_eq!(p.feed(&bytes,&t).unwrap(),Feed{consumed:12,packet_ready:true});
+        bytes[..12].fill(8);
+        assert_eq!(p.feed(&bytes[12..],&t).unwrap(),Feed{consumed:0,packet_ready:true});
+        let first=packet(&mut p,&t); assert_eq!(first.payload().as_slice(),&[7;12]); assert!(first.pts().is_none());
+        assert_eq!(p.feed(&bytes[..12],&t).unwrap().consumed,12);
+        p.finish(&t).unwrap();
+        assert_eq!(p.pull(&t).unwrap_err().kind,ErrorKind::ResourceLimit);
+        assert_eq!(b.used(),12); drop(first);
+        let second=packet(&mut p,&t); assert!(second.pts().is_none()); assert_eq!(second.duration().unwrap().ticks(),2);
+        assert_eq!(second.payload().as_slice(),&[8;12]);
+        assert!(matches!(p.pull(&t).unwrap(),PullOutcome::Eof));drop(second);assert_eq!(b.used(),0);
+    }
+
+    #[test]
+    fn malformed_partial_frame_is_not_eof_reset_discards_only_explicitly() {
+        let t=token(); let b=MemoryBudget::new(24);
+        for n in [1,2,3,4,5,7,8,9,10,11] {
+            let mut p=parser(Some(101),&b);
+            assert_eq!(p.feed(&[3;12],&t).unwrap().consumed,12); let first=packet(&mut p,&t);
+            assert_eq!(p.feed(&[4;12][..n],&t).unwrap().consumed,n);
+            assert_eq!(p.finish(&t).unwrap_err().kind,ErrorKind::InvalidData);
+            assert_eq!(p.pull(&t).unwrap_err().kind,ErrorKind::InvalidState);
+            assert!(p.reset(E,None).is_err());
+            assert_eq!(p.reset(Epoch(9),Some(20)).unwrap(),n);
+            assert_eq!(p.feed(&[5;6],&t).unwrap().consumed,6); p.finish(&t).unwrap();
+            let next=packet(&mut p,&t);
+            assert_eq!((next.epoch(),next.pts().unwrap().ticks()),(Epoch(9),20));
+            assert_eq!(first.epoch(),E); assert_eq!(first.payload().as_slice(),&[3;12]);
+        }
+    }
+
+    #[test]
+    fn cancellation_and_empty_input_do_not_seal_or_consume() {
+        let t=token(); let stopped=CancellationSource::new(None); stopped.cancel(); let cancel=stopped.token();
+        let mut p=parser(Some(0),&MemoryBudget::new(12));
+        assert_eq!(p.feed(&[],&t).unwrap(),Feed{consumed:0,packet_ready:false});
+        assert_eq!(p.feed(&[8;7],&cancel).unwrap_err().kind,ErrorKind::Cancelled);
+        assert_eq!(p.feed(&[3;6],&t).unwrap().consumed,6);
+        assert_eq!(p.finish(&cancel).unwrap_err().kind,ErrorKind::Cancelled); p.finish(&t).unwrap();
+        assert_eq!(p.pull(&cancel).unwrap_err().kind,ErrorKind::Cancelled);
+        assert_eq!(packet(&mut p,&t).payload().as_slice(),&[3;6]);
+        assert_eq!(p.feed(&[],&t).unwrap_err().kind,ErrorKind::InvalidState);
+        assert!(matches!(p.pull(&t).unwrap(),PullOutcome::Eof));
+        assert_eq!(p.reset(Epoch(55),None).unwrap(),0);p.finish(&t).unwrap();
+        assert!(matches!(p.pull(&t).unwrap(),PullOutcome::Eof));
+    }
+
+    #[test]
+    fn configuration_boundaries_and_sample_clock_overflow() {
+        let b=MemoryBudget::new(MAX_PACKET_BYTES);
+        let make=|params|PcmParser::new(S,E,params,Some(0),b.clone());
+        for width in [1,2,3,4,8] {assert!(make(PcmFraming{bytes_per_sample:width,..fmt()}).is_ok());}
+        for width in [0,5,6,7,9] {assert!(make(PcmFraming{bytes_per_sample:width,..fmt()}).is_err());}
+        for bad in [PcmFraming{sample_rate:0,..fmt()},PcmFraming{channels:0,..fmt()},PcmFraming{frames_per_packet:0,..fmt()},
+                    PcmFraming{channels:257,..fmt()},PcmFraming{sample_rate:fm_core::params::MAX_SAMPLE_RATE+1,..fmt()}] {assert!(make(bad).is_err());}
+        let full=PcmFraming{sample_rate:48000,channels:2,bytes_per_sample:2,frames_per_packet:1024};
+        assert!(make(full).is_ok());assert!(make(PcmFraming{frames_per_packet:1025,..full}).is_err());
+        assert!(PcmParser::new(S,E,full,None,MemoryBudget::new(4095)).is_err());
+        let t=token();let mut p=parser(Some(i64::MAX-1),&b);
+        assert_eq!(p.feed(&[6;12],&t).unwrap().consumed,12);assert_eq!(p.pull(&t).unwrap_err().kind,ErrorKind::Overflow);
+        assert_eq!(p.reset(Epoch(12),Some(i64::MIN)).unwrap(),12);
+        assert_eq!(p.feed(&[6;12],&t).unwrap().consumed,12);let x=packet(&mut p,&t);
+        assert_eq!(x.pts().unwrap().ticks(),i64::MIN); assert_eq!(x.duration().unwrap().ticks(),2);
+    }
+
+    #[test]
+    fn one_byte_feeds_drive_real_native_s24_decoder_through_partial_last_packet() {
+        use fm_core::{Frame, StreamDesc};
+        use fm_core::codec::{Decoder, PushOutcome};
+        use fm_core::frame::SampleValue;
+        use fm_core::layout::{SampleId, SamplePacking};
+        use fm_core::params::{AudioParams, CodecParams, MediaParams};
+        use fm_core::provider::{BackendPolicy, Direction, Instance, OpenConfig};
+        use fm_core::registry::{MediaKind, Provider};
+        use fm_core::stream::StreamOptions;
+
+        let budget=MemoryBudget::new(24);
+        let t=token();
+        let base=TimeBase::new(1,44100).unwrap();
+        let mut p=parser(Some(100),&budget);
+        let cfg=OpenConfig::new(StreamDesc::new(S,E,MediaKind::Audio,"pcm_s24le",StreamOptions {
+            time_base:Some(base), params:Some(CodecParams {media:MediaParams::Audio(AudioParams{
+                sample_rate_hz:Some(44100),channels:Some(2),sample_id:Some(SampleId::S24Le),
+                packing:Some(SamplePacking::Interleaved)}),coding:Default::default()}), ..Default::default()
+        }).unwrap(),Direction::Decode,BackendPolicy::Exact(Provider::NativeRust),1).unwrap();
+        let catalog=crate::catalog(&budget).unwrap();
+        let Instance::Decode(mut decoder)=catalog.select(&cfg).unwrap().open().unwrap().instance else {panic!("expected decoder")};
+        let raw=[0,0,128,255,255,127,255,255,255,0,0,0,0x56,0x34,0x12,0xaa,0xcb,0xed];
+        let mut received=Vec::new();
+        let mut receive=|p:&mut PcmParser,decoder:&mut fm_core::session::GuardedDecoder| {
+            let item=packet(p,&t);
+            let pts=item.pts(); let duration=item.duration();
+            assert!(matches!(decoder.push(item).unwrap(),PushOutcome::Accepted));
+            let PullOutcome::Item(frame)=decoder.pull().unwrap() else {panic!("expected decoded packet")};
+            assert_eq!(frame.pts(),pts); assert_eq!(frame.duration(),duration);
+            let Frame::Audio(a)=frame else {panic!("expected audio")};
+            for i in 0..a.desc().samples_per_channel { for ch in 0..2 {
+                let SampleValue::I24(v)=a.sample_value(ch,i).unwrap() else {panic!("not packed signed 24-bit")};
+                received.push(v);
+            }}
+        };
+        for byte in &raw {
+            let f=p.feed(std::slice::from_ref(byte),&t).unwrap();
+            assert_eq!(f.consumed,1);
+            if f.packet_ready {receive(&mut p,&mut decoder);}
+        }
+        p.finish(&t).unwrap();receive(&mut p,&mut decoder);
+        assert!(matches!(p.pull(&t).unwrap(),PullOutcome::Eof));
+        decoder.finish().unwrap();assert!(matches!(decoder.pull().unwrap(),PullOutcome::Eof));
+        assert_eq!(received,[-8388608,8388607,-1,0,0x123456,-0x123456]);
+        assert_eq!(budget.used(),0);
+    }
+}

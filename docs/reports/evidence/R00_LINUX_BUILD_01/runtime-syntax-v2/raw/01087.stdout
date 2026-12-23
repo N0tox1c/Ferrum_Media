@@ -1,0 +1,27 @@
+Filter aap
+  Apply Affine Projection algorithm to first audio stream.
+    slice threading supported
+    Inputs:
+       #0: input (audio)
+       #1: desired (audio)
+    Outputs:
+       #0: default (audio)
+aap AVOptions:
+   order             <int>        ..F.A...... set the filter order (from 1 to 32767) (default 16)
+   projection        <int>        ..F.A...... set the filter projection (from 1 to 256) (default 2)
+   mu                <float>      ..F.A....T. set the filter mu (from 0 to 1) (default 0.0001)
+   delta             <float>      ..F.A....T. set the filter delta (from 0 to 1) (default 0.001)
+   out_mode          <int>        ..F.A....T. set output mode (from 0 to 4) (default o)
+     i               0            ..F.A....T. input
+     d               1            ..F.A....T. desired
+     o               2            ..F.A....T. output
+     n               3            ..F.A....T. noise
+     e               4            ..F.A....T. error
+   precision         <int>        ..F.A...... set processing precision (from 0 to 2) (default auto)
+     auto            0            ..F.A...... set auto processing precision
+     float           1            ..F.A...... set single-floating point processing precision
+     double          2            ..F.A...... set double-floating point processing precision
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

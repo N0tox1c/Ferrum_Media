@@ -1,0 +1,6 @@
+Encoder qoi [QOI (Quite OK Image format) image]:
+    General capabilities: dr1 threads reorderedopaque 
+    Threading capabilities: frame
+    Supported pixel formats: rgba rgb24
+
+Exiting with exit code 0

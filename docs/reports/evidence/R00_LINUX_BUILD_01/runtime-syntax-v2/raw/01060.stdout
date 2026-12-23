@@ -1,0 +1,9 @@
+Encoder targa [Truevision Targa image]:
+    General capabilities: dr1 reorderedopaque 
+    Threading capabilities: none
+    Supported pixel formats: bgr24 bgra rgb555le gray pal8
+targa AVOptions:
+  -rle               <int>        E..V....... Use run-length compression (from 0 to 1) (default 1)
+
+
+Exiting with exit code 0

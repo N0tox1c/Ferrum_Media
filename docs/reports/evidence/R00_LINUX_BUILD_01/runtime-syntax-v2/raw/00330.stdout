@@ -1,0 +1,13 @@
+Decoder mpeg2video [MPEG-2 video]:
+    General capabilities: horizband dr1 delay threads 
+    Threading capabilities: slice
+MPEG-2 video AVOptions:
+  -cc_format         <int>        .D.V....... extract a specific Closed Captions format (from 0 to 4) (default auto)
+     auto            0            .D.V....... pick first seen CC substream
+     a53             1            .D.V....... pick A/53 Part 4 CC substream
+     scte20          2            .D.V....... pick SCTE-20 CC substream
+     dvd             3            .D.V....... pick DVD CC substream
+     dish            4            .D.V....... pick Dish Network CC substream
+
+
+Exiting with exit code 0

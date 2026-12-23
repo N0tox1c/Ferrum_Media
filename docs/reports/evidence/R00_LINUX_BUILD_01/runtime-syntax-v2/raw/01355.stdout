@@ -1,0 +1,15 @@
+Filter lumakey
+  Turns a certain luma into transparency.
+    slice threading supported
+    Inputs:
+       #0: default (video)
+    Outputs:
+       #0: default (video)
+lumakey AVOptions:
+   threshold         <double>     ..FV.....T. set the threshold value (from 0 to 1) (default 0)
+   tolerance         <double>     ..FV.....T. set the tolerance value (from 0 to 1) (default 0.01)
+   softness          <double>     ..FV.....T. set the softness value (from 0 to 1) (default 0)
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

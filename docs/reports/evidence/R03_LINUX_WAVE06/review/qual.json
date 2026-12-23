@@ -1,0 +1,56 @@
+{
+  "source_manifest_sha256": "8dfca66f28c21831e06809b0ce6e5d18bb1d24fcc325371f52ab1fef7e464f8c",
+  "sources": 86,
+  "profile": {
+    "debug": {
+      "tests": 170,
+      "passes": [
+        21,
+        42,
+        12,
+        10,
+        13,
+        16
+      ],
+      "sha": "818e3de32dc4349e12389c8142cd4315e04f4369109b96256c0b639f876993fa",
+      "extra_alac_pcm_bytes": 198600,
+      "limits": [
+        [
+          "mov_text",
+          65535,
+          65537
+        ],
+        [
+          "webvtt",
+          36000,
+          180000
+        ]
+      ]
+    },
+    "release": {
+      "tests": 170,
+      "passes": [
+        21,
+        42,
+        12,
+        10,
+        13,
+        16
+      ],
+      "sha": "8da6d8897f137015df971b521eadec35a14f33d9dacbd8356acfd30d71e2f782",
+      "extra_alac_pcm_bytes": 198600,
+      "limits": [
+        [
+          "mov_text",
+          65535,
+          65537
+        ],
+        [
+          "webvtt",
+          36000,
+          180000
+        ]
+      ]
+    }
+  }
+}

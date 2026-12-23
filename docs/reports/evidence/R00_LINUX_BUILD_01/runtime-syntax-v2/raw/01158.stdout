@@ -1,0 +1,11 @@
+Filter apsnr
+  Measure Audio Peak Signal-to-Noise Ratio.
+    slice threading supported
+    Inputs:
+       #0: input0 (audio)
+       #1: input1 (audio)
+    Outputs:
+       #0: default (audio)
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

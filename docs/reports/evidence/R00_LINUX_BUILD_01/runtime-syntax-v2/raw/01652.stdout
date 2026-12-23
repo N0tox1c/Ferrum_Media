@@ -1,0 +1,11 @@
+Muxer ogg [Ogg]:
+    Common extensions: ogg.
+    Mime type: application/ogg.
+    Default video codec: theora.
+    Default audio codec: flac.
+Ogg (audio/video/Speex/Opus) muxer AVOptions:
+  -serial_offset     <int>        E.......... serial number offset, -1 to derive it from the stream headers (from -1 to INT_MAX) (default -1)
+  -page_duration     <int64>      E.......... preferred page duration, in microseconds (from 0 to I64_MAX) (default 1000000)
+
+
+Exiting with exit code 0

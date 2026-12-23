@@ -1,0 +1,8 @@
+Encoder adpcm_swf [ADPCM Shockwave Flash]:
+    General capabilities: dr1 reorderedopaque 
+    Threading capabilities: none
+    Supported sample rates: 11025 22050 44100
+    Supported sample formats: s16
+    Supported channel layouts: mono stereo
+
+Exiting with exit code 0

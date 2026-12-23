@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "release": "9.1",
+  "status": "SOURCE_VERIFIED",
+  "archive_url": "https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz",
+  "signature_url": "https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz.asc",
+  "key_url": "https://ffmpeg.org/ffmpeg-devel.asc",
+  "primary_fingerprint": "FCF986EA15E6E293A5644F10B4322F04D67658D8",
+  "signing_fingerprint": "FCF986EA15E6E293A5644F10B4322F04D67658D8",
+  "source_sha256": "1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433",
+  "signature_sha256": "8c0bf6017492434e11766c6cc841b30e4a6b31e896eaf813de0acd05757fd50e",
+  "key_sha256": "397b3becedcd5a98769967ff1ff8501ddc89f8368b8f766e4701377d7dbaabe5",
+  "git_revision": "74e4393595cf2b5857f0da925c4e0dd74ea306e5",
+  "inventory_locked": false
+}

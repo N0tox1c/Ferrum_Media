@@ -1,0 +1,8 @@
+Bit stream filter noise
+noise AVOptions:
+  -amount            <string>     ...VA...B..
+  -drop              <string>     ...VA...B..
+  -dropamount        <int>        ...VA...B.. (from 0 to INT_MAX) (default 0)
+
+
+Exiting with exit code 0

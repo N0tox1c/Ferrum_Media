@@ -1,0 +1,5 @@
+Decoder wmav2 [Windows Media Audio 2]:
+    General capabilities: dr1 delay 
+    Threading capabilities: none
+
+Exiting with exit code 0

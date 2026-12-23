@@ -1,0 +1,8 @@
+Filter separatefields
+  Split input video frames into fields.
+    Inputs:
+       #0: default (video)
+    Outputs:
+       #0: default (video)
+
+Exiting with exit code 0

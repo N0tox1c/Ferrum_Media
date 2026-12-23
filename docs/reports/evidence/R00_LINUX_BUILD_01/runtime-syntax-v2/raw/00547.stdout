@@ -1,0 +1,5 @@
+Decoder xma1 [Xbox Media Audio 1]:
+    General capabilities: dr1 delay 
+    Threading capabilities: none
+
+Exiting with exit code 0

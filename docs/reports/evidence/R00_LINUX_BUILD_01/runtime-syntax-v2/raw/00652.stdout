@@ -1,0 +1,7 @@
+Demuxer evc [EVC Annex B]:
+    Common extensions: evc.
+EVC Annex B demuxer AVOptions:
+  -framerate         <video_rate> .D.........  (default "25")
+
+
+Exiting with exit code 0

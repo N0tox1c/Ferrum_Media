@@ -1,1 +1,323 @@
-# Ferrum_Media
+# Ferrum Media — R00 foundation
+
+Самостоятельный аналог FFmpeg 9.1 на Rust. Это первый инженерный срез, а не работающий транскодер. Оригинальный FFmpeg — только независимый reference/oracle; в поставляемом runtime его не будет.
+
+## Архитектура
+
+- `docs/architecture/FERRUM_MEDIA_1.0_ARCHITECTURE.md` — спецификация 1.0.
+- `docs/architecture/REQUIREMENTS.md` — 106 проектных требований.
+- `compat/release-gates.json` — 13 шлюзов R00–R12, design seed.
+- `compat/capability-example.json` — пример схемы, не каталог готовых возможностей.
+
+## Первый цикл R00
+
+Python 3 и GnuPG нужны только для инженерных reference/qualification инструментов, не для будущего runtime.
+
+1. Подготовить офлайн оригинальные файлы `ffmpeg-9.1.tar.xz`, `ffmpeg-9.1.tar.xz.asc`, `ffmpeg-devel.asc` с официальной страницы `https://ffmpeg.org/download.html` и указанного там ключа. Не использовать непроверенный архив.
+2. Проверить подпись, fingerprint и хеши, извлечь только подтверждённый архив в новый каталог:
+   `python3 tools/reference_fetch.py --inputs /path/to/official-inputs --out /path/to/new-reference-dir`
+3. Извлечь наблюдаемые регистрации из проверенного архива:
+   `python3 tools/source_inventory.py --source /path/to/ffmpeg-9.1.tar.xz --expect-version 9.1 --expected-sha256 <verified-digest> > static-observations.json`
+4. Снять независимые фактические runtime-списки сборок эталона и объединить наблюдения с исходными регистрациями, опциями, профилями, системными и правовыми ограничениями. Полный каталог замораживается только после сверки, не автоматически по одному списку.
+5. Проверить текущий проектный статус: `python3 tools/check_release.py --mode inspect`. Код завершения inspect означает валидность структуры отчёта, а не готовность. Полный режим (`--mode full`) должен блокировать выпуск, пока нет всех обязательных доказательств.
+
+## Проверки
+
+`bash ci/check-foundation.sh` — тесты собственных инженерных инструментов и Rust crates, если доступен закреплённый toolchain. Отсутствие компилятора выводится как NOT_RUN и не превращается в успех. Не запускать эталонный код на недоверенном медиа и не считать системный FFmpeg 7.x эталоном 9.1. Смотрите фактические отчёты в `docs/reports/`.
+
+R01 (ядро времени, памяти, packet/frame и SPI) начинается после закрытия R00 согласно AGENTS.md. Сборка, наличие инструментов или тестов не доказывают совместимость FFmpeg.
+
+### Каталог установленной сборки эталона
+
+```bash
+python3 tools/reference_snapshot.py --binary /abs/to/ffmpeg --output snapshot-dir --profile linux-reference --expected-binary-sha256 "$APPROVED_BINARY_SHA256" --all-help
+```
+
+Код 3 означает неполное наблюдение либо несоответствие версии; 0 означает только полноту запрошенных CLI-списков, а не полный паритет. См. R00_SNAPSHOT.md и R00_GATES.md для форматов отчётов. 
+
+## R00 continuation: offline collection, evidence and reference baseline
+
+Фактические входы: три официальных файла эталона и независимо одобренный SHA **локального** исполняемого FFmpeg 9.1 (другая сущность, чем SHA исходного архива). Работать только с выбранными пользователем, стабильными локальными путями. Автоматический сбор не закрывает gate.
+
+```bash
+python3 tools/r00_collect.py --inputs /path/to/official-inputs \
+  --binary /abs/to/ffmpeg --binary-sha256 "$APPROVED_BINARY_SHA256" \
+  --profile linux-reference --output /path/to/new-collection
+```
+
+Сначала проверяет подпись; без неё эталонный executable не запускается. Затем static observations, CLI snapshot и диагностическая сверка, content-addressed staging. `collection.json` всегда PARTIAL (код 3 при STAGED, 2 при BLOCKED): отдельное независимое согласование реестра, происхождения сборки и freeze обязательно. Сохранённые draft и raw captures не являются frozen denominator. Отказ до подписи прекращает зависимые этапы.
+
+Раздельная строгая черновая сверка двух уже одобренных по SHA отчётов:
+
+```bash
+python3 tools/reconcile_catalog.py --source static.json --runtime snapshot.json \
+  --expected-source-sha256 "$ARCHIVE_SHA256" --expected-binary-sha256 "$BINARY_SHA256" \
+  --expected-source-report-sha256 "$STATIC_REPORT_SHA256" \
+  --expected-runtime-report-sha256 "$RUNTIME_REPORT_SHA256" > draft.json
+```
+
+Для неполных либо несовместимых входов только `--diagnostic`, с явными gaps. Вывод никогда не фиксирует denominator. Опциональный JSON `--overrides` задаёт reviewed имя регистрации по независимому сопоставлению runtime ID → {source_id,reason}; cross-operation mapping отвергается.
+
+Content-addressed store (local POSIX, приватные доверенные directories):
+
+```bash
+mkdir -m 700 private-objects
+python3 tools/evidence_store.py --store private-objects \
+  --add reference-archive "$APPROVED_ARCHIVE_SHA256" "$ARCHIVE" \
+  --add raw-log "$APPROVED_LOG_SHA256" "$LOG"
+```
+
+1–32 объекта каждой партии, каждый ≤256 MiB, суммарно ≤1 GiB. Пустой raw-log допустим, другие роли непустые. Повтор совпавшего объекта не переписывает файл, конфликт отклоняется. Commit marker — manifest, публикуется последним; после сбоя возможны orphan files без manifest. Не считать их квалифицированным набором. Хранение не подтверждает подпись, semantic validity, identity of reviewer/owner or platform. Не использовать недоверенные общие каталоги, где другой процесс с тем же UID может менять данные.
+
+### Первый Rust fixture и независимая baseline проверка
+
+```bash
+cargo run --quiet --locked --offline -p fm-foundation --bin fm-make-fixture -- 48000 2 48000 > fixture.wav
+python3 tools/reference_bench.py --binary /abs/to/ffmpeg \
+  --expected-binary-sha256 "$APPROVED_BINARY_SHA256" --output /path/to/new-bench \
+  --fixture-tool /abs/to/fm-make-fixture --fixture-tool-sha256 "$APPROVED_FIXTURE_BINARY_SHA256"
+```
+
+Если Rust ещё не собран, benchmark может использовать только отдельный Python-оракул (в отчёте будет помечено). WAV ровно 48 000 stereo sample frames 48 kHz, PCM16LE; конвертация reference в PCM8, все отсчёты сверяются с независимой формулой. Ожидаемые SHA: fixture 62118c276b6cad3f8d192b47ea3dbf837031708e288d5a17885acc29f6625bbd; output decoded PCM8 d315bf2173f376744ff01ddfe2a58f544df15f167767061c5e538f2aa98d89b3. Это тестовый fixture, не production WAV encoder/decoder. 1 предварительный + 10 измеренных запусков, процесс+I/O, не pure DSP. Только smoke на чужой версии с `--allow-mismatch-smoke`, без эталонного результата.
+
+Тесты новых модулей: `python3 -m unittest discover -s tests -p 'test_*.py' -v`. Реальная квалификация FFmpeg 9.1, Rust и GnuPG остаётся блокером.
+
+## R01 preparation — independent native core draft
+
+User requested progress while the development computer is not connected. See ADR-011: limited implementation of source-only, reference-independent core contracts without changing release prerequisites. R00 is still PARTIAL, R01 remains OPEN as a gate, R02 remains OPEN; this is **not** release acceptance.
+
+New `crates/fm-core`, no dependencies and `#![forbid(unsafe_code)]`:
+- checked rational media time, timestamp/epoch/stream IDs;
+- immutable shared host byte payload and payload-budget accounting;
+- encoded packet, stream descriptor, raw/typed metadata with bounded annotation size;
+- host RGB24/RGBA/YUV420p8 and PCM16LE mono/stereo frame contract with checked row/sample addressing and nullable PTS;
+- codec SPI (no real codec) and lifecycle guard: original ownership preserved on backpressure and rejection; accepted input is the only consumed input; drain versus reset;
+- deterministic capability descriptor registry (no built-in implementations or automatically advertised capabilities).
+
+Run on the connected Rust 1.85.1 environment:
+```bash
+cargo test --workspace --locked --offline
+cargo test -p fm-core --locked --offline
+```
+No claim of compiled Rust or test pass in the current environment. See docs/reports/R01_PREPARATION.md.
+
+### R01 second preparation slice
+
+Added bounded fixed-size BufferPool/BufferWriter, frozen immutable payloads shared with packets and frames, 14 CPU pixel layout descriptors (now used by VideoFrame), 7 sample layout descriptors (not yet generic audio frame conversion), optional frame duration and bounded raw side metadata, epoch-aware sample clock, stream groups/programs/chapters, explicit in-process codec provider factory discovery. No factory is automatically registered, and no new actual codec/converter was implemented. See docs/reports/R01_PREPARATION_02.md. Gate dependencies unchanged; Rust execution remains NOT_RUN until a toolchain is available.
+
+### R01 third preparation slice
+
+AudioFrame now supports raw typed access to seven CPU sample formats in both
+planar/interleaved layouts, up to eight explicitly ordered channel positions.
+Legacy constructors still use S16LE; no resampling, mixing or decoding is implied.
+StreamDesc validates optional typed CodecParams at ingestion; declared stream facts
+may exceed the currently implemented host-frame channel count. ContainerDesc
+has bounded opaque in-memory attachments. SharedBytes supports budgeted COW and
+pool-based COW with no hidden fallback. CodecGuard provides cooperative checked
+push/pull and bounded error context, not asynchronous interruption. See
+docs/reports/R01_PREPARATION_03.md for current scope and evidence.
+
+### R01 fourth preparation slice
+
+Core now models subtitle text/bitmap/clear cues in Frame, explicit TrackId and
+video presentation/HDR metadata; an exact, bounded unit-rate edit list maps
+between source and output epochs. Typed provider options are resolved against
+immutable per-provider registered schemas before probe/open. The hardware
+module is an ownership retirement ledger only: mock-provider tests authored (NOT_RUN),
+no real driver is connected. Abnormal owner drop deliberately retains pending
+tokens rather than freeing possibly in-use objects; production still requires
+bounded recoverable quarantine and verified provider shutdown. See
+docs/reports/R01_PREPARATION_04.md.
+
+### R01 fifth preparation slice / connected computer handoff
+
+Added explicit codec intake profiles, aspect geometry, modular timestamp
+unwrapping, metadata projection with explicit loss audit, and supervised
+hardware retirement recovery. No real GPU/codec provider is registered.
+For actual local Rust tests, first select a trusted, already installed
+Rust 1.85.1 toolchain (not rustup shims). From the source directory:
+
+```powershell
+$bin = "C:\path\to\installed\1.85.1-toolchain\bin"
+python tools/qualify_core.py --cargo "$bin\cargo.exe" --rustc "$bin\rustc.exe" --rustdoc "$bin\rustdoc.exe" --out "C:\path\to\new-evidence"
+```
+
+Choose a new directory outside the source tree, with an existing parent and
+no ancestor Cargo config. The collector uses a fresh Cargo home and an
+allowlisted system/linker environment, captures command logs, tool/source hashes,
+and checks the aggregate test harness count. Test evidence only; not release
+acceptance, and no attempt to install tools or download dependencies. If toolchain
+unavailable, no test execution claim. TIMEOUT logs are explicitly unsealed.
+Rust source qualification can start before obtaining the exact FFmpeg reference;
+formal R00/R01 acceptance remains dependent on the verified signed reference.
+See docs/reports/R01_PREPARATION_05.md.
+
+### R01 sixth preparation slice
+
+Expanded CPU video frame storage to 36 layouts (including big-endian,
+high-depth YUV/RGB and planar alpha); ordered multi-region RGBA subtitles;
+sample-accurate priming/padding trim plans; Catalog now constructs owning
+guarded codec sessions using borrowed backend submissions. No real codec,
+color transform, or renderer is included.
+
+A source-only handoff is available even without a Rust compiler:
+```bash
+python3 tools/qualify_core.py --source-plan linux
+python3 tools/qualify_core.py --source-plan windows
+```
+This produces a test suite/name/source-hash plan with NOT_RUN status, not
+evidence of a compiled or passing test. See docs/reports/R01_PREPARATION_06.md.
+
+### R01 seventh preparation slice
+
+Added exact signed rational timestamp arithmetic (single final rounding),
+audio sample subviews (packed/mono zero-copy; multichannel planar copy only
+into explicit pool), explicit track associations, bounded provider declarations,
+and local memory budget/pool telemetry. Audio slice refuses ambiguous PTS or
+range-dependent side-data transformations. Integration contract now ties trim
+plans to actual audio bytes and timestamps. No actual decoder, resampler, muxer,
+GPU runtime or global memory telemetry. See docs/reports/R01_PREPARATION_07.md.
+
+### R01 eighth preparation slice
+
+Bounded, allocation-free bit windows over immutable packet payload, with
+explicit bit order and zero-copy aligned byte access. Exact channel
+permutation creates a borrowed logical audio view; it never rewrites PCM,
+mixes speakers or presents a reordered contiguous buffer. New integration
+tests bind both contracts to shared and pooled payloads. Compiler and
+runtime verification still required; see docs/reports/R01_PREPARATION_08.md.
+
+### R01 ninth preparation slice
+
+Opt-in, versioned Ferrum skip-samples side-data interpretation preserves
+raw bytes and unknown reason codes, rejects duplicate or malformed records,
+and never trims automatically. Immutable borrowed format declarations
+distinguish read, write, transport-seek and timeline-seek, with bounded
+canonical suffix/media-type hints. Hints do not probe inputs or register
+providers. See docs/reports/R01_PREPARATION_09.md.
+
+### R01 tenth preparation slice
+
+Exact audio PCM storage transpose (planar/interleaved) is now implemented
+with an explicit pool, transactional failure, bit-preserving lanes and
+no implicit metadata copies. The pairwise continuity classifier checks
+stream identity, epoch, sample/storage layout and duration against the
+sample span and compares exact rational endpoints, distinguishing gap,
+overlap, contiguous and unknown. This prepares reblocking; it is not a
+resampler, audio codec, muxer or scheduler.
+See docs/reports/R01_PREPARATION_10.md.
+
+### R01 eleventh preparation slice — vertical ownership/SPI contract
+
+The first integrated core-contract route connects bounded packet holding,
+exact header timebase conversion, guarded decoder output, stream contract
+checks, exact audio join and repack, guarded encoder and bounded output.
+Two dedicated integration tests use a small test-only byte transform backend
+and verify backpressure, bytes, negative PTS, duration, drain, reset and
+error ownership. This is not a production codec or container. The offline
+qualification collector now explicitly requires the new integration harness.
+See docs/reports/R01_PREPARATION_11.md.
+
+### R01 twelfth preparation slice — all CORE requirements audited
+
+See docs/reports/R01_COMPLETION_MATRIX.md for the source coverage and
+remaining gate blockers. Device frames and shared declared-byte budgets,
+atomic CPU pool admission, explicit data-track roles, transactional
+metadata loss reporting, explicit cadence synthesis, per-node reported
+resource events, typed codec guard checks, bounded error chains, and static
+versus runtime provider reports are present. No actual provider,
+hardware interop, or test run is inferred. R00 PARTIAL and R01 OPEN.
+
+### R01 stabilization checkpoint 13
+
+Corrected the static provider declaration query and added explicit regression
+coverage and integration obligations for terminal hardware executor loss.
+See docs/reports/R01_PREPARATION_13.md. R01 is not DONE: actual core
+qualification and the R00 reference freeze remain pending.
+
+### Isolated R02 preparation (not accepted)
+
+The user-requested first native WAV/PCM vertical slice is developed under
+`drafts/r02/` as a separate workspace. See ADR-012,
+`drafts/r02/README.md` and `docs/reports/R02_PREPARATION_01.md`. This is
+source preparation only; production workspace and gate dependency graph
+are unchanged. R00 PARTIAL, R01 OPEN, R02 OPEN.
+
+### First real Linux qualification (supersedes prior Linux NOT_RUN notes)
+
+Rust 1.85.1 obtained from official source and checksum verified. Actual
+R01 debug and release tests each passed 237/237 on Linux x86_64 GNU.
+The isolated R02 draft passed 30/30 Rust tests and 34 binary CLI checks.
+Official signed FFmpeg 9.1 source + content-correlated exact n9.1 commit
+are now pinned. Full inventory/profile freeze remains outstanding; no
+gate prerequisites or release criteria are changed.
+See docs/reports/R01_LINUX_QUALIFICATION_01.md for current evidence.
+
+### R02 typed vertical route checkpoint 02
+
+R02 isolated draft now routes actual native PCM through shared R01
+Packet/Frame, registry-selected encode/decode sessions, bounded queues and
+exact sample clocks. Optional bandlimited DSP, explicit plan JSON and
+aligned block IO are integrated. Actual Linux debug and release each passed
+52 tests and 43 CLI checks; final release candidate cross-read 8251 PCM16
+sample values in each direction with the built FFmpeg 9.1 profile.
+See docs/reports/R02_PREPARATION_02.md. Formal gate statuses unchanged.
+
+### R03 native codec wave 01 (isolated)
+
+`drafts/r03` contains 19 executable native audio codec directions, PCM
+stream framing, AAC-LC ADTS parser and executable ASC BSF. The first
+Linux wave passed 32 Rust tests and 21 actual FFmpeg 9.1 differential
+checks in each debug/release build; exhaustive G.711 comparison and IMA
+block-transition checks are retained as evidence. See
+docs/reports/R03_PREPARATION_01.md. R03 remains OPEN; all unimplemented
+reference rows and prerequisites are unchanged.
+
+### R03 native video/image wave 02 (isolated)
+
+29 executable audio and video/image codec directions now in the draft:
+added rawvideo (36 host layouts), PGM, PPM, BMP24, QOI, plus narrow H264
+AVCC→Annex B BSF. Current actual Linux debug and release each passed
+63 tests and 63 reference checks (21 previous + 42 wave02). Neither
+H264 decoding nor full R03 is claimed. See docs/reports/R03_PREPARATION_02.md.
+
+### R03 compressed image/audio wave 03 (isolated)
+
+34 executable codec directions now in the draft: added native PNG/
+DEFLATE, FLAC PCM16 frames D/E and IMA WAV encoder. Actual Linux debug
+and release each pass 90 Rust tests and 75 differential cases including
+previous waves. PNG uses a separately scoped signed-source reference
+profile with zlib; no external runtime dependencies in Ferrum.
+See docs/reports/R03_PREPARATION_03.md. Full R03 is still open.
+
+### R03 legacy image/audio wave 04 (isolated)
+
+42 executable native codec directions, added MS ADPCM, Targa, opaque
+still GIF/LZW, baseline TIFF/PackBits and narrow HEVC BSF. Current Linux
+debug/release each pass 117 tests and 85 differential cases against pinned
+reference profiles. See docs/reports/R03_PREPARATION_04.md. Full R03 OPEN.
+
+### R03 lossless audio and MPEG/legacy images wave 05 (isolated)
+
+48 native codec directions. Added TTA1 PCM16 mono/stereo D/E, SGI and PCX
+Gray8/RGB24 D/E, MPEG Layer III frame parser and scoped MPEG2 dump_extra BSF.
+Linux debug/release each 144/144 tests, 98/98 reference cases.
+See docs/reports/R03_PREPARATION_05.md and actual evidence. Full R03 OPEN.
+
+### R03 baseline JPEG, lossless ALAC, IMA QT and text subtitles wave 06
+
+60 native codec directions, added JPEG/MJPEG Gray8 and YCbCr
+444/422/420, ALAC PCM16 lossless D/E, IMA QuickTime, SubRip/WebVTT and
+MOV_TEXT plain timed text. See docs/reports/R03_PREPARATION_06.md.
+Full R03 OPEN. No FFmpeg runtime dependency.
+Linux debug/release each 170/170 Rust tests, 114/114 scenario checks
+(113 prior/reference groups + 1 CLI extent regression).
+
+### R03 mainstream audio decode wave 07 (isolated)
+
+65 native Rust codec operations, including five bounded decoder
+directions via exact-pinned vendored Symphonia 0.5.5: MP1/MP2/MP3,
+AAC-LC, Vorbis I. AC-3 parser added. See docs/reports/R03_PREPARATION_07.md.
+Use offline Cargo from drafts/r03 because its .cargo/config.toml
+defines the vendored registry. Full R03 OPEN.
+Linux debug/release each 186/186 tests and 129/129 scenario checks.

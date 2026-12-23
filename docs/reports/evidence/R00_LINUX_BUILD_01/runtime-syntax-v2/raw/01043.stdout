@@ -1,0 +1,8 @@
+Encoder real_144 [RealAudio 1.0 (14.4K)]:
+    General capabilities: dr1 delay small 
+    Threading capabilities: none
+    Supported sample rates: 8000
+    Supported sample formats: s16
+    Supported channel layouts: mono
+
+Exiting with exit code 0

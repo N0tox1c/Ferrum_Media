@@ -1,0 +1,11 @@
+Filter siti
+  Calculate spatial information (SI) and temporal information (TI).
+    Inputs:
+       #0: default (video)
+    Outputs:
+       #0: default (video)
+siti AVOptions:
+   print_summary     <boolean>    ..FV....... Print summary showing average values (default false)
+
+
+Exiting with exit code 0

@@ -1,0 +1,5 @@
+Decoder huffyuv [Huffyuv / HuffYUV]:
+    General capabilities: horizband dr1 threads 
+    Threading capabilities: frame
+
+Exiting with exit code 0

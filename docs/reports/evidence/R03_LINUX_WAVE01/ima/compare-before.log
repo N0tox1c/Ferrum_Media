@@ -1,0 +1,2 @@
+channels 1 scalars 1010 first diff (1, 13, 11) max delta 17 match False reference sha256 b3080e15675a7792dd4b8c092cf481bf0326410f76a625e233e187de93b764a3
+channels 2 scalars 996 first diff (2, 13, 11) max delta 12 match False reference sha256 1b9fa18ba90c005329fee9bc3c964bb4ad12669af49056338e741fe3769fdc82

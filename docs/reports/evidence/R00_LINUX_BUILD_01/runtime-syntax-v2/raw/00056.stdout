@@ -1,0 +1,27 @@
+Bit stream filter prores_metadata
+    Supported codecs: prores
+prores_metadata_bsf AVOptions:
+  -color_primaries   <int>        ...V....B.. select color primaries (from -1 to 12) (default auto)
+     auto            -1           ...V....B.. keep the same color primaries
+     unknown         0            ...V....B..
+     bt709           1            ...V....B..
+     bt470bg         5            ...V....B..
+     smpte170m       6            ...V....B..
+     bt2020          9            ...V....B..
+     smpte431        11           ...V....B..
+     smpte432        12           ...V....B..
+  -color_trc         <int>        ...V....B.. select color transfer (from -1 to 18) (default auto)
+     auto            -1           ...V....B.. keep the same color transfer
+     unknown         0            ...V....B..
+     bt709           1            ...V....B..
+     smpte2084       16           ...V....B..
+     arib-std-b67    18           ...V....B..
+  -colorspace        <int>        ...V....B.. select colorspace (from -1 to 9) (default auto)
+     auto            -1           ...V....B.. keep the same colorspace
+     unknown         0            ...V....B..
+     bt709           1            ...V....B..
+     smpte170m       6            ...V....B..
+     bt2020nc        9            ...V....B..
+
+
+Exiting with exit code 0

@@ -1,0 +1,26 @@
+Bit stream filter dv_error_marker
+    Supported codecs: dvvideo
+dv_error_marker AVOptions:
+  -color             <color>      ...V....B.. set color (default "yellow")
+  -sta               <flags>      ...V....B.. specify which error status value to match (default Aa+Ba+Ca+erri+erru+err+Ab+Bb+Cb+A+B+C+a+b+res+notok+notres)
+     ok                           ...V....B.. No error, no concealment
+     Aa                           ...V....B.. No error, concealment from previous frame type a
+     Ba                           ...V....B.. No error, concealment from next frame type a
+     Ca                           ...V....B.. No error, unspecified concealment type a
+     erri                         ...V....B.. Error with inserted code, No concealment
+     erru                         ...V....B.. Error with unidentified pos, No concealment
+     err                          ...V....B.. Error, No concealment
+     Ab                           ...V....B.. No error, concealment from previous frame type b
+     Bb                           ...V....B.. No error, concealment from next frame type b
+     Cb                           ...V....B.. No error, unspecified concealment type b
+     A                            ...V....B.. No error, concealment from previous frame
+     B                            ...V....B.. No error, concealment from next frame
+     C                            ...V....B.. No error, unspecified concealment
+     a                            ...V....B.. No error, concealment type a
+     b                            ...V....B.. No error, concealment type b
+     res                          ...V....B.. Reserved
+     notok                        ...V....B.. Error or concealment
+     notres                       ...V....B.. Not reserved
+
+
+Exiting with exit code 0

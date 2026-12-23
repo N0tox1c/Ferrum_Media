@@ -1,0 +1,5 @@
+Decoder pcm_f64le [PCM 64-bit floating point little-endian]:
+    General capabilities: dr1 paramchange 
+    Threading capabilities: none
+
+Exiting with exit code 0

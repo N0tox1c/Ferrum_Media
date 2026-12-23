@@ -1,0 +1,12 @@
+Decoder cc_dec [Closed Captions (EIA-608 / CEA-708)]:
+    General capabilities: delay 
+Closed Captions Decoder AVOptions:
+  -real_time         <boolean>    .D...S..... emit subtitle events as they are decoded for real-time display (default false)
+  -real_time_latency_msec <int>        .D...S..... minimum elapsed time between emitting real-time subtitle events (from 0 to 500) (default 200)
+  -data_field        <int>        .D...S..... select data field (from -1 to 1) (default auto)
+     auto            -1           .D...S..... pick first one that appears
+     first           0            .D...S.....
+     second          1            .D...S.....
+
+
+Exiting with exit code 0

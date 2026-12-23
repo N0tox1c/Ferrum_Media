@@ -1,0 +1,16 @@
+Filter multiply
+  Multiply first video stream with second video stream.
+    slice threading supported
+    Inputs:
+       #0: source (video)
+       #1: factor (video)
+    Outputs:
+       #0: default (video)
+multiply AVOptions:
+   scale             <float>      ..FV.....T. set scale (from 0 to 9) (default 1)
+   offset            <float>      ..FV.....T. set offset (from -1 to 1) (default 0.5)
+   planes            <flags>      ..FV.....T. set planes (default F)
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

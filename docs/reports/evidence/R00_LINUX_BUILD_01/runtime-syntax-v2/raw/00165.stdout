@@ -1,0 +1,5 @@
+Decoder atrac9 [ATRAC9 (Adaptive TRansform Acoustic Coding 9)]:
+    General capabilities: dr1 chconf 
+    Threading capabilities: none
+
+Exiting with exit code 0

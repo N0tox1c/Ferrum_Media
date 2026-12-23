@@ -1,0 +1,5 @@
+Decoder ylc [YUY2 Lossless Codec]:
+    General capabilities: dr1 threads 
+    Threading capabilities: frame
+
+Exiting with exit code 0

@@ -1,0 +1,5 @@
+Decoder webp_anim [Animated WebP image]:
+    General capabilities: dr1 threads 
+    Threading capabilities: slice
+
+Exiting with exit code 0

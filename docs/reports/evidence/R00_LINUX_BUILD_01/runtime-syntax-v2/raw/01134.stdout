@@ -1,0 +1,15 @@
+Filter allrgb
+  Generate all RGB colors.
+    Inputs:
+        none (source filter)
+    Outputs:
+       #0: default (video)
+allyuv/allrgb AVOptions:
+   rate              <video_rate> ..FV....... set video rate (default "25")
+   r                 <video_rate> ..FV....... set video rate (default "25")
+   duration          <duration>   ..FV....... set video duration (default -0.000001)
+   d                 <duration>   ..FV....... set video duration (default -0.000001)
+   sar               <rational>   ..FV....... set video sample aspect ratio (from 0 to INT_MAX) (default 1/1)
+
+
+Exiting with exit code 0

@@ -1,0 +1,13 @@
+Filter abuffersink
+  Buffer audio frames, and make them available to the end of the filter graph.
+    Inputs:
+       #0: default (audio)
+    Outputs:
+        none (sink filter)
+abuffersink AVOptions:
+   sample_formats    [<sample_fmt>]..F.A...... array of supported sample formats
+   samplerates       [<int>     ]..F.A...... array of supported sample formats
+   channel_layouts   [<channel_layout>]..F.A...... array of supported channel layouts
+
+
+Exiting with exit code 0

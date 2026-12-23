@@ -1,0 +1,10 @@
+Encoder adpcm_ima_alp [ADPCM IMA High Voltage Software ALP]:
+    General capabilities: dr1 small reorderedopaque 
+    Threading capabilities: none
+    Supported sample formats: s16
+    Supported channel layouts: mono stereo
+ADPCM encoder AVOptions:
+  -block_size        <int>        E...A...... set the block size (from 32 to 8192) (default 1024)
+
+
+Exiting with exit code 0

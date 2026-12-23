@@ -1,0 +1,12 @@
+Filter fsync
+  Synchronize video frames from external source.
+    Inputs:
+       #0: default (video)
+    Outputs:
+       #0: default (video)
+fsync AVOptions:
+   file              <string>     ..FV....... set the file name to use for frame sync (default "")
+   f                 <string>     ..FV....... set the file name to use for frame sync (default "")
+
+
+Exiting with exit code 0

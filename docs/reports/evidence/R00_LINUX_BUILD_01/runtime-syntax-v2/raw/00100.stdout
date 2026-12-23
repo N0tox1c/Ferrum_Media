@@ -1,0 +1,5 @@
+Decoder adpcm_ima_acorn [ADPCM IMA Acorn Replay]:
+    General capabilities: dr1 
+    Threading capabilities: none
+
+Exiting with exit code 0

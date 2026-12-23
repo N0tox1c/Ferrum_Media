@@ -1,0 +1,4 @@
+Bit stream filter trace_headers
+    Supported codecs: apv av1 h264 hevc vvc lcevc mpeg2video vp8 vp9
+
+Exiting with exit code 0

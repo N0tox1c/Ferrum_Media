@@ -1,0 +1,12 @@
+Filter replaygain
+  ReplayGain scanner.
+    Inputs:
+       #0: default (audio)
+    Outputs:
+       #0: default (audio)
+replaygain AVOptions:
+   track_gain        <float>      ..F.A.XR... track gain (dB) (from -FLT_MAX to FLT_MAX) (default 0)
+   track_peak        <float>      ..F.A.XR... track peak (from -FLT_MAX to FLT_MAX) (default 0)
+
+
+Exiting with exit code 0

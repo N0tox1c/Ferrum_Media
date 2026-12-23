@@ -1,0 +1,109 @@
+{
+  "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "ffmpeg_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "driver_sha256": "75f5563e9626f74dd88f3637d3a9cab7bb52c95ca82793d4f75f0c1207e5bb4b",
+  "module_sha256": "0cdf5d2fae85145cab29827d979296a1e5161283eefbb9fd195c62daf9d08d68",
+  "result": "PASS",
+  "rows": [
+    {
+      "test": "silence",
+      "channels": 1,
+      "blocks": 3,
+      "samples_count": 192,
+      "native_reconstruction": "a1a4f5721c1c4610af7f71078f3a68c330536d679803b0e0507ee8dc10c5dfca",
+      "reference_reconstruction": "a1a4f5721c1c4610af7f71078f3a68c330536d679803b0e0507ee8dc10c5dfca",
+      "native_encoder_rms_lsb": 0.0
+    },
+    {
+      "test": "ramp-sine",
+      "channels": 1,
+      "blocks": 9,
+      "samples_count": 576,
+      "native_reconstruction": "6dfe6120737286ce795f1a62a9a2454839c19b189ac560ce46d1e872159b2b93",
+      "reference_reconstruction": "9c39b2d367c2591f4def8d471a17b2fb34fb0af620033e5cf8bbd1d7e8fe8974",
+      "native_encoder_rms_lsb": 84.3797
+    },
+    {
+      "test": "noise",
+      "channels": 1,
+      "blocks": 15,
+      "samples_count": 960,
+      "native_reconstruction": "9169222fa7c81ef06899e7f3fc4cf8baf60dde29fe57eb21ba06638679701b47",
+      "reference_reconstruction": "a1887df49f004ac6b121abd88715e2fe358a1a81e6af9f87cb8fcbb643163146",
+      "native_encoder_rms_lsb": 2865.9874
+    },
+    {
+      "test": "extremes",
+      "channels": 1,
+      "blocks": 8,
+      "samples_count": 512,
+      "native_reconstruction": "5daffb882fd20ff8a91af8a212a1c7f1776f10c423410b2cbacd3df742803dc8",
+      "reference_reconstruction": "ab9b87f68a4ff3960f46b1c29f0121eeb27b24cbbccf10436d9ff99aeb2e8554",
+      "native_encoder_rms_lsb": 10797.8132
+    },
+    {
+      "test": "idx-sweep",
+      "channels": 1,
+      "blocks": 89,
+      "samples_count": 5696,
+      "pcm_sha256": "653c1e2eb5a1dd036e1baa259942c479497de56f7aa5fa9c5641a6c57dc6458f"
+    },
+    {
+      "test": "carry-both-signs-and-boundary",
+      "channels": 1,
+      "blocks": 9,
+      "samples_count": 576,
+      "pcm_sha256": "5cf42d610c1a9377493c8215fbbf28eb6fbc7a57006fa37d1943645a94471265"
+    },
+    {
+      "test": "silence",
+      "channels": 2,
+      "blocks": 3,
+      "samples_count": 384,
+      "native_reconstruction": "ef115a0e0c15cdc41958ca46b5b14b456115f4baec5e3ca68599d2a8f435e3b8",
+      "reference_reconstruction": "ef115a0e0c15cdc41958ca46b5b14b456115f4baec5e3ca68599d2a8f435e3b8",
+      "native_encoder_rms_lsb": 0.0
+    },
+    {
+      "test": "ramp-sine",
+      "channels": 2,
+      "blocks": 9,
+      "samples_count": 1152,
+      "native_reconstruction": "c7b4eb7bb35f7d5df846d13180a688ccb421573b9bcd6f6252ac1c59a2a0bff2",
+      "reference_reconstruction": "5e22d72ccd184d0b0a233d23cae7d84b011351b90661d1105aac63bccd3e8c5e",
+      "native_encoder_rms_lsb": 84.5935
+    },
+    {
+      "test": "noise",
+      "channels": 2,
+      "blocks": 15,
+      "samples_count": 1920,
+      "native_reconstruction": "0edaaaf8e82b1f3b3246c8fe68db8331f75ca18a32f13bce73912c6c84ea08d1",
+      "reference_reconstruction": "01f13a22aa0ff57fd4e6d681151732fa120f44346c4a8730800995106800eccd",
+      "native_encoder_rms_lsb": 2802.8934
+    },
+    {
+      "test": "extremes",
+      "channels": 2,
+      "blocks": 8,
+      "samples_count": 1024,
+      "native_reconstruction": "49717233a9dc1876f8d6b881b311f8124eb862e12bc00719676bdb492138d9f4",
+      "reference_reconstruction": "fd08d136fd2fdac32dd7b289b20f6dcade272e2bab012b047a346857ebd610ef",
+      "native_encoder_rms_lsb": 10797.8132
+    },
+    {
+      "test": "idx-sweep",
+      "channels": 2,
+      "blocks": 89,
+      "samples_count": 11392,
+      "pcm_sha256": "d99701bd95385a6409bb649628394244a2d668494b2f48520fd51beed443ef50"
+    },
+    {
+      "test": "carry-both-signs-and-boundary",
+      "channels": 2,
+      "blocks": 9,
+      "samples_count": 1152,
+      "pcm_sha256": "4658ee99f68d7e093e39844c958b76b88a3dc6c1a7e6b102401a39213f28629e"
+    }
+  ]
+}

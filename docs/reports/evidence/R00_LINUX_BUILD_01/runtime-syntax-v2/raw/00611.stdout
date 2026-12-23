@@ -1,0 +1,9 @@
+Demuxer bitpacked [Bitpacked]:
+    Common extensions: bitpacked.
+bitpacked demuxer AVOptions:
+  -pixel_format      <pix_fmt>    .D......... set pixel format (default yuv420p)
+  -video_size        <image_size> .D......... set frame size
+  -framerate         <video_rate> .D......... set frame rate (default "25")
+
+
+Exiting with exit code 0

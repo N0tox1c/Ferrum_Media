@@ -1,0 +1,22 @@
+Encoder snow [Snow]:
+    General capabilities: dr1 reorderedopaque reconframe 
+    Threading capabilities: none
+    Supported pixel formats: yuv420p yuv410p yuv444p gray
+snow encoder AVOptions:
+  -motion_est        <int>        E..V....... motion estimation algorithm (from 0 to 3) (default epzs)
+     zero            0            E..V.......
+     epzs            1            E..V.......
+     xone            2            E..V.......
+     iter            3            E..V.......
+  -memc_only         <boolean>    E..V....... Only do ME/MC (I frames -> ref, P frame -> ME+MC). (default false)
+  -no_bitstream      <boolean>    E..V....... Skip final bitstream writeout. (default false)
+  -intra_penalty     <int>        E..V....... Penalty for intra blocks in block decision (from 0 to INT_MAX) (default 0)
+  -iterative_dia_size <int>        E..V....... Dia size for the iterative ME (from 0 to INT_MAX) (default 0)
+  -sc_threshold      <int>        E..V....... Scene change threshold (from INT_MIN to INT_MAX) (default 0)
+  -pred              <int>        E..V....... Spatial decomposition type (from 0 to 1) (default dwt97)
+     dwt97           0            E..V.......
+     dwt53           1            E..V.......
+  -rc_eq             <string>     E..V....... Set rate control equation. When computing the expression, besides the standard functions defined in the section 'Expression Evaluation', the following functions are available: bits2qp(bits), qp2bits(qp). Also the following constants are available: iTex pTex tex mv fCode iCount mcVar var isI isP isB avgQP qComp avgIITex avgPITex avgPPTex avgBPTex avgTex.
+
+
+Exiting with exit code 0

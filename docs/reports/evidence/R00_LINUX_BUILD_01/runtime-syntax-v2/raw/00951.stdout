@@ -1,0 +1,9 @@
+Encoder cljr [Cirrus Logic AccuPak]:
+    General capabilities: dr1 reorderedopaque 
+    Threading capabilities: none
+    Supported pixel formats: yuv411p
+cljr encoder AVOptions:
+  -dither_type       <int>        E..V....... Dither type (from 0 to 2) (default 1)
+
+
+Exiting with exit code 0

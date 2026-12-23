@@ -1,0 +1,21 @@
+Encoder mlp [MLP (Meridian Lossless Packing)]:
+    General capabilities: dr1 delay exp 
+    Threading capabilities: none
+    Supported sample rates: 44100 48000 88200 96000 176400 192000
+    Supported sample formats: s16p s32p
+    Supported channel layouts: mono stereo 3.0(back) quad 2.1 3.0 4.0 5.0 3.1 4.1 5.1
+mlpenc AVOptions:
+  -max_interval      <int>        E...A...... Max number of frames between each new header (from 8 to 128) (default 16)
+  -lpc_coeff_precision <int>        E...A...... LPC coefficient precision (from 0 to 15) (default 15)
+  -lpc_type          <int>        E...A...... LPC algorithm (from 2 to 3) (default levinson)
+     levinson        2            E...A......
+     cholesky        3            E...A......
+  -lpc_passes        <int>        E...A...... Number of passes to use for Cholesky factorization during LPC analysis (from 1 to INT_MAX) (default 2)
+  -codebook_search   <int>        E...A...... Max number of codebook searches (from 1 to 100) (default 3)
+  -prediction_order  <int>        E...A...... Search method for selecting prediction order (from 0 to 4) (default estimation)
+     estimation      0            E...A......
+     search          4            E...A......
+  -rematrix_precision <int>        E...A...... Rematrix coefficient precision (from 0 to 14) (default 1)
+
+
+Exiting with exit code 0

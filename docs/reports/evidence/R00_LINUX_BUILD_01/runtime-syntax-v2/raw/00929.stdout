@@ -1,0 +1,7 @@
+Encoder adpcm_ima_qt [ADPCM IMA QuickTime]:
+    General capabilities: dr1 reorderedopaque 
+    Threading capabilities: none
+    Supported sample formats: s16p
+    Supported channel layouts: mono stereo
+
+Exiting with exit code 0

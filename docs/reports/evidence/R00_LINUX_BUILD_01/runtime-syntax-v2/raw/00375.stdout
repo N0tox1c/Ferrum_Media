@@ -1,0 +1,5 @@
+Decoder pcm_s16le [PCM signed 16-bit little-endian]:
+    General capabilities: dr1 paramchange 
+    Threading capabilities: none
+
+Exiting with exit code 0

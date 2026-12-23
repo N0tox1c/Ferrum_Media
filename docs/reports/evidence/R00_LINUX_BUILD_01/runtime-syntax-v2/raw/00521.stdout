@@ -1,0 +1,6 @@
+Decoder wavarc [Waveform Archiver]:
+    General capabilities: dr1 delay 
+    Threading capabilities: none
+    Supported sample formats: u8p s16p
+
+Exiting with exit code 0

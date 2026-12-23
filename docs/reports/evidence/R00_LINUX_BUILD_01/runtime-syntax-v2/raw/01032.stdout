@@ -1,0 +1,6 @@
+Encoder pgmyuv [PGMYUV (Portable GrayMap YUV) image]:
+    General capabilities: dr1 reorderedopaque 
+    Threading capabilities: none
+    Supported pixel formats: yuv420p yuv420p16be
+
+Exiting with exit code 0

@@ -1,0 +1,8 @@
+Filter areverse
+  Reverse an audio clip.
+    Inputs:
+       #0: default (audio)
+    Outputs:
+       #0: default (audio)
+
+Exiting with exit code 0

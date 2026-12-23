@@ -1,0 +1,40 @@
+{
+  "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "ffmpeg_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "cases": {
+    "alaw": {
+      "quant_error_at_differences": {
+        "own_lower_error": 0,
+        "ref_lower_error": 0,
+        "equal_abs_error": 0
+      },
+      "decoded_max_level_distance": 0,
+      "decode_total": 256,
+      "decode_equal": 256,
+      "enc_total": 65536,
+      "enc_equal": 65536,
+      "enc_differ": 0,
+      "mismatch_examples": [],
+      "decoded_max_abs_difference": 0,
+      "ferrum_sha256": "de19ff5b8d6a1950aa98385b61c7f7740a2ca88926fa86afd5986341f343a82c",
+      "ffmpeg_sha256": "de19ff5b8d6a1950aa98385b61c7f7740a2ca88926fa86afd5986341f343a82c"
+    },
+    "mulaw": {
+      "quant_error_at_differences": {
+        "own_lower_error": 0,
+        "ref_lower_error": 0,
+        "equal_abs_error": 0
+      },
+      "decoded_max_level_distance": 0,
+      "decode_total": 256,
+      "decode_equal": 256,
+      "enc_total": 65536,
+      "enc_equal": 65536,
+      "enc_differ": 0,
+      "mismatch_examples": [],
+      "decoded_max_abs_difference": 0,
+      "ferrum_sha256": "e0be5288dc67592c7281f521cafb4d38cdee27e7d1aced826a99b07b0a557b78",
+      "ffmpeg_sha256": "e0be5288dc67592c7281f521cafb4d38cdee27e7d1aced826a99b07b0a557b78"
+    }
+  }
+}

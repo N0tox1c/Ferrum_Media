@@ -1,0 +1,11 @@
+Filter aintegral
+  Compute integral of input audio.
+    Inputs:
+       #0: default (audio)
+    Outputs:
+       #0: default (audio)
+aderivative/aintegral AVOptions:
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

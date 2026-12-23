@@ -1,0 +1,14 @@
+   Compiling fm-core v0.0.1 (/workspace/scratch/1d9c1485472d/ferrum-media/crates/fm-core)
+   Compiling fm-r03-draft v0.0.1 (/workspace/scratch/1d9c1485472d/ferrum-media/drafts/r03)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.08s
+     Running unittests src/lib.rs (/workspace/scratch/1d9c1485472d/r03-zlib-test.yMFz51EL/target/debug/deps/fm_r03_draft-bb34c10ea4fe54a8)
+
+running 5 tests
+test zlib::tests::singleton_absent_distance_and_bad_huffman_trees ... ok
+test zlib::tests::respects_declared_history_window_and_rejects_reserved_codes ... ok
+test zlib::tests::known_stored_fixed_dynamic_and_empty_members ... ok
+test zlib::tests::strict_wrapper_lengths_checksum_and_block_ceiling ... ok
+test zlib::tests::deterministic_fixed_and_multiblock_stored_round_trips ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 82 filtered out; finished in 0.14s
+

@@ -1,0 +1,370 @@
+{
+  "kind": "r03-wave02-diagnostic-source-coverage",
+  "reference_source_sha256": "1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433",
+  "source_registration_counts": {
+    "bsf.transform": 57,
+    "codec.decode": 609,
+    "codec.encode": 273,
+    "parser.parse": 69
+  },
+  "inventory_locked": false,
+  "release_authorized": false,
+  "mapped_codec_directions": 29,
+  "partial_parser_bsf_rows": 3,
+  "rows": [
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ima_wav",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:695",
+        "symbol": "ff_adpcm_ima_wav_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific verified draft profile only; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "bmp",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:70",
+        "symbol": "ff_bmp_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific verified draft profile only; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "bmp",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:69",
+        "symbol": "ff_bmp_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific verified draft profile only; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_alaw",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:561",
+        "symbol": "ff_pcm_alaw_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific verified draft profile only; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_alaw",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:560",
+        "symbol": "ff_pcm_alaw_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific verified draft profile only; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_f32le",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:572",
+        "symbol": "ff_pcm_f32le_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific verified draft profile only; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_f32le",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:571",
+        "symbol": "ff_pcm_f32le_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific verified draft profile only; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_f64le",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:576",
+        "symbol": "ff_pcm_f64le_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific verified draft profile only; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_f64le",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:575",
+        "symbol": "ff_pcm_f64le_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific verified draft profile only; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_mulaw",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:579",
+        "symbol": "ff_pcm_mulaw_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific verified draft profile only; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_mulaw",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:578",
+        "symbol": "ff_pcm_mulaw_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific verified draft profile only; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s16be",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:585",
+        "symbol": "ff_pcm_s16be_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific verified draft profile only; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s16be",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:584",
+        "symbol": "ff_pcm_s16be_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific verified draft profile only; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s16le",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:589",
+        "symbol": "ff_pcm_s16le_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific verified draft profile only; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s16le",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:588",
+        "symbol": "ff_pcm_s16le_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific verified draft profile only; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s24le",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:597",
+        "symbol": "ff_pcm_s24le_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific verified draft profile only; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s24le",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:596",
+        "symbol": "ff_pcm_s24le_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific verified draft profile only; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s32le",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:603",
+        "symbol": "ff_pcm_s32le_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific verified draft profile only; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s32le",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:602",
+        "symbol": "ff_pcm_s32le_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific verified draft profile only; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_u8",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:612",
+        "symbol": "ff_pcm_u8_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific verified draft profile only; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_u8",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:611",
+        "symbol": "ff_pcm_u8_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific verified draft profile only; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pgm",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:258",
+        "symbol": "ff_pgm_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific verified draft profile only; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pgm",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:257",
+        "symbol": "ff_pgm_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific verified draft profile only; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "ppm",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:270",
+        "symbol": "ff_ppm_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific verified draft profile only; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "ppm",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:269",
+        "symbol": "ff_ppm_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific verified draft profile only; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "qoi",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:282",
+        "symbol": "ff_qoi_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific verified draft profile only; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "qoi",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:281",
+        "symbol": "ff_qoi_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific verified draft profile only; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "rawvideo",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:292",
+        "symbol": "ff_rawvideo_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific verified draft profile only; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "rawvideo",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:291",
+        "symbol": "ff_rawvideo_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific verified draft profile only; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "parser",
+        "name": "aac",
+        "operation": "parse",
+        "source": "libavcodec/parsers.c:24",
+        "symbol": "ff_aac_parser"
+      },
+      "native_status": "IMPLEMENTED_SUBSET",
+      "note": "ADTS MPEG4 AAC-LC no CRC one raw block explicit 1/2 channels only; no AAC decode"
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "aac_adtstoasc",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:27",
+        "symbol": "ff_aac_adtstoasc_bsf"
+      },
+      "native_status": "IMPLEMENTED_SUBSET",
+      "note": "Narrow executable ADTS header stripping/ASC; no all upstream variants"
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "h264_mp4toannexb",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:46",
+        "symbol": "ff_h264_mp4toannexb_bsf"
+      },
+      "native_status": "IMPLEMENTED_SUBSET",
+      "note": "Narrow executable AVCC/Annex B, immutable configuration, ordinary ordered complete access units, no H264 codec or all variants"
+    }
+  ],
+  "extra_sdk_framing": "Fixed packed PCM parser is native SDK work, not an asserted FFmpeg parser registration",
+  "remaining": "All unlisted directions and profiles are OPEN, never implied N/A or VERIFIED"
+}

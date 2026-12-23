@@ -1,0 +1,5 @@
+Decoder hqx [Canopus HQX]:
+    General capabilities: dr1 threads 
+    Threading capabilities: frame and slice
+
+Exiting with exit code 0

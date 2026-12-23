@@ -1,0 +1,6 @@
+Encoder pcm_alaw [PCM A-law / G.711 A-law]:
+    General capabilities: dr1 variable reorderedopaque 
+    Threading capabilities: none
+    Supported sample formats: s16
+
+Exiting with exit code 0

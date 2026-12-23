@@ -1,0 +1,16 @@
+Filter axcorrelate
+  Cross-correlate two audio streams.
+    Inputs:
+       #0: axcorrelate0 (audio)
+       #1: axcorrelate1 (audio)
+    Outputs:
+       #0: default (audio)
+axcorrelate AVOptions:
+   size              <int>        ..F.A...... set the segment size (from 2 to 131072) (default 256)
+   algo              <int>        ..F.A...... set the algorithm (from 0 to 2) (default best)
+     slow            0            ..F.A...... slow algorithm
+     fast            1            ..F.A...... fast algorithm
+     best            2            ..F.A...... best algorithm
+
+
+Exiting with exit code 0

@@ -1,0 +1,6 @@
+Encoder pcm_s24daud [PCM D-Cinema audio signed 24-bit]:
+    General capabilities: dr1 variable reorderedopaque 
+    Threading capabilities: none
+    Supported sample formats: s16
+
+Exiting with exit code 0

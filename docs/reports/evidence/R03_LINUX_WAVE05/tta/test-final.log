@@ -1,0 +1,77 @@
+   Compiling fm-r03-draft v0.0.1 (/workspace/scratch/1d9c1485472d/ferrum-media/drafts/r03)
+warning: unused `parser::Feed` that must be used
+   --> src/mpeg_audio.rs:269:41
+    |
+269 |             let mut p=parser(None,4096);p.feed(&x[..n],&t).unwrap();assert!(p.finish(&t).is_err());
+    |                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_must_use)]` on by default
+help: use `let _ = ...` to ignore the resulting value
+    |
+269 |             let mut p=parser(None,4096);let _ = p.feed(&x[..n],&t).unwrap();assert!(p.finish(&t).is_err());
+    |                                         +++++++
+
+warning: unused `parser::Feed` that must be used
+   --> src/mpeg_audio.rs:278:58
+    |
+278 |         assert_eq!(p.reset(Epoch(5),Some(8)).unwrap(),2);p.feed(&y,&t).unwrap();p.finish(&t).unwrap();
+    |                                                          ^^^^^^^^^^^^^^^^^^^^^^
+    |
+help: use `let _ = ...` to ignore the resulting value
+    |
+278 |         assert_eq!(p.reset(Epoch(5),Some(8)).unwrap(),2);let _ = p.feed(&y,&t).unwrap();p.finish(&t).unwrap();
+    |                                                          +++++++
+
+warning: unused `parser::Feed` that must be used
+   --> src/mpeg_audio.rs:287:9
+    |
+287 |         p.feed(&x,&t).unwrap();let held=take(&mut p,&t);p.feed(&x,&t).unwrap();
+    |         ^^^^^^^^^^^^^^^^^^^^^^
+    |
+help: use `let _ = ...` to ignore the resulting value
+    |
+287 |         let _ = p.feed(&x,&t).unwrap();let held=take(&mut p,&t);p.feed(&x,&t).unwrap();
+    |         +++++++
+
+warning: unused `parser::Feed` that must be used
+   --> src/mpeg_audio.rs:287:57
+    |
+287 |         p.feed(&x,&t).unwrap();let held=take(&mut p,&t);p.feed(&x,&t).unwrap();
+    |                                                         ^^^^^^^^^^^^^^^^^^^^^^
+    |
+help: use `let _ = ...` to ignore the resulting value
+    |
+287 |         p.feed(&x,&t).unwrap();let held=take(&mut p,&t);let _ = p.feed(&x,&t).unwrap();
+    |                                                         +++++++
+
+warning: unused `parser::Feed` that must be used
+   --> src/mpeg_audio.rs:293:50
+    |
+293 |         let mut p=parser(Some(i64::MAX-100),len);p.feed(&x,&t).unwrap();
+    |                                                  ^^^^^^^^^^^^^^^^^^^^^^
+    |
+help: use `let _ = ...` to ignore the resulting value
+    |
+293 |         let mut p=parser(Some(i64::MAX-100),len);let _ = p.feed(&x,&t).unwrap();
+    |                                                  +++++++
+
+warning: `fm-r03-draft` (lib test) generated 5 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.36s
+     Running unittests src/lib.rs (ferrum-r03-tta-zdXzPhmm/target/debug/deps/fm_r03_draft-bb34c10ea4fe54a8)
+
+running 6 tests
+test tta::tests::header_with_impossible_nominal_frame_is_not_advertised ... ok
+test tta::tests::golden_single_samples_map_zero_positive_negative_and_crc ... ok
+test tta::tests::catalog_backpressure_drain_reset_timing_and_budget_admission ... ok
+test tta::tests::crc_wrong_count_padding_truncated_unary_and_caps_reject ... ok
+test tta::tests::whole_stream_header_rejects_encrypted_mismatches_and_wrong_frame_position ... ok
+test tta::tests::roundtrip_rice_thresholds_stereo_extremes_and_midpoint_sign ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 138 filtered out; finished in 0.10s
+
+     Running unittests src/bin/fm-codec-fixture.rs (ferrum-r03-tta-zdXzPhmm/target/debug/deps/fm_codec_fixture-3c200522fe88c396)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

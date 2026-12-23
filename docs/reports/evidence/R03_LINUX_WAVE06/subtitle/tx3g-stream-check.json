@@ -1,0 +1,32 @@
+{
+  "stream_tb": "1/1000000",
+  "extradata_size": 68,
+  "extradata_sha256": "44194b5aaa6d71b681f9e818580b3c1bb9c0d2a72458d983b5d82fdd6747eef6",
+  "codec_tag": "tx3g",
+  "real_packet_roundtrips": [
+    {
+      "pts_us": 0,
+      "duration_us": 125000,
+      "payload_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "clear": true
+    },
+    {
+      "pts_us": 125000,
+      "duration_us": 1625000,
+      "payload_sha256": "76c4a9999414c66b89cb8102fb74422fd0ceb931d7e5a83e14fd54de8b0fc0b1",
+      "clear": false
+    },
+    {
+      "pts_us": 1750000,
+      "duration_us": 250000,
+      "payload_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "clear": true
+    },
+    {
+      "pts_us": 2000000,
+      "duration_us": 1000000,
+      "payload_sha256": "51e372acfbc3107be8bd659ff75b7a1156d8332580f2f3a0555933c63df8a1be",
+      "clear": false
+    }
+  ]
+}

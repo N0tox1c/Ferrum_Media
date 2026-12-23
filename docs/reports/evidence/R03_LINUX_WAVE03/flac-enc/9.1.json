@@ -1,0 +1,130 @@
+{
+  "profile": "native FLAC frame encoder, independent metadata + MD5 + CRC-checked decode",
+  "reference": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "reference_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "candidate_sha256": "be1570b55df25e67498ba28521d976c3f8421dc56be7e83b45c8ca100937a41e",
+  "byte_exact_samples": 99450,
+  "blocks": 96,
+  "cases": [
+    {
+      "rate": 8000,
+      "channels": 1,
+      "blocks": 8,
+      "per_channel": 5525,
+      "byte_exact_samples": 5525,
+      "bytes": 11050,
+      "coded_frame_bytes": 2318,
+      "pcm_sha256": "82030b9d2ccaf8cc4bd464e980b62ad0a0e3561aebc11c8ce02249da85837ba3"
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "blocks": 8,
+      "per_channel": 5525,
+      "byte_exact_samples": 11050,
+      "bytes": 22100,
+      "coded_frame_bytes": 11681,
+      "pcm_sha256": "eb7bca9bd7e1972ac1514e52a1c8b904395071650a0a0caf14dc58b859289841"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "blocks": 8,
+      "per_channel": 5525,
+      "byte_exact_samples": 5525,
+      "bytes": 11050,
+      "coded_frame_bytes": 2318,
+      "pcm_sha256": "82030b9d2ccaf8cc4bd464e980b62ad0a0e3561aebc11c8ce02249da85837ba3"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "blocks": 8,
+      "per_channel": 5525,
+      "byte_exact_samples": 11050,
+      "bytes": 22100,
+      "coded_frame_bytes": 11681,
+      "pcm_sha256": "eb7bca9bd7e1972ac1514e52a1c8b904395071650a0a0caf14dc58b859289841"
+    },
+    {
+      "rate": 111000,
+      "channels": 1,
+      "blocks": 8,
+      "per_channel": 5525,
+      "byte_exact_samples": 5525,
+      "bytes": 11050,
+      "coded_frame_bytes": 2326,
+      "pcm_sha256": "82030b9d2ccaf8cc4bd464e980b62ad0a0e3561aebc11c8ce02249da85837ba3"
+    },
+    {
+      "rate": 111000,
+      "channels": 2,
+      "blocks": 8,
+      "per_channel": 5525,
+      "byte_exact_samples": 11050,
+      "bytes": 22100,
+      "coded_frame_bytes": 11689,
+      "pcm_sha256": "eb7bca9bd7e1972ac1514e52a1c8b904395071650a0a0caf14dc58b859289841"
+    },
+    {
+      "rate": 12345,
+      "channels": 1,
+      "blocks": 8,
+      "per_channel": 5525,
+      "byte_exact_samples": 5525,
+      "bytes": 11050,
+      "coded_frame_bytes": 2334,
+      "pcm_sha256": "82030b9d2ccaf8cc4bd464e980b62ad0a0e3561aebc11c8ce02249da85837ba3"
+    },
+    {
+      "rate": 12345,
+      "channels": 2,
+      "blocks": 8,
+      "per_channel": 5525,
+      "byte_exact_samples": 11050,
+      "bytes": 22100,
+      "coded_frame_bytes": 11697,
+      "pcm_sha256": "eb7bca9bd7e1972ac1514e52a1c8b904395071650a0a0caf14dc58b859289841"
+    },
+    {
+      "rate": 384000,
+      "channels": 1,
+      "blocks": 8,
+      "per_channel": 5525,
+      "byte_exact_samples": 5525,
+      "bytes": 11050,
+      "coded_frame_bytes": 2334,
+      "pcm_sha256": "82030b9d2ccaf8cc4bd464e980b62ad0a0e3561aebc11c8ce02249da85837ba3"
+    },
+    {
+      "rate": 384000,
+      "channels": 2,
+      "blocks": 8,
+      "per_channel": 5525,
+      "byte_exact_samples": 11050,
+      "bytes": 22100,
+      "coded_frame_bytes": 11697,
+      "pcm_sha256": "eb7bca9bd7e1972ac1514e52a1c8b904395071650a0a0caf14dc58b859289841"
+    },
+    {
+      "rate": 123457,
+      "channels": 1,
+      "blocks": 8,
+      "per_channel": 5525,
+      "byte_exact_samples": 5525,
+      "bytes": 11050,
+      "coded_frame_bytes": 2318,
+      "pcm_sha256": "82030b9d2ccaf8cc4bd464e980b62ad0a0e3561aebc11c8ce02249da85837ba3"
+    },
+    {
+      "rate": 123457,
+      "channels": 2,
+      "blocks": 8,
+      "per_channel": 5525,
+      "byte_exact_samples": 11050,
+      "bytes": 22100,
+      "coded_frame_bytes": 11681,
+      "pcm_sha256": "eb7bca9bd7e1972ac1514e52a1c8b904395071650a0a0caf14dc58b859289841"
+    }
+  ]
+}

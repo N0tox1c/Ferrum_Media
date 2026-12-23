@@ -1,0 +1,6 @@
+Encoder roq_dpcm [id RoQ DPCM]:
+    General capabilities: dr1 delay 
+    Threading capabilities: none
+    Supported sample formats: s16
+
+Exiting with exit code 0

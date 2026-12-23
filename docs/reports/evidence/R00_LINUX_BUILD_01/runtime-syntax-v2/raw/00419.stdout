@@ -1,0 +1,5 @@
+Decoder qoi [QOI (Quite OK Image format) image]:
+    General capabilities: dr1 threads 
+    Threading capabilities: frame
+
+Exiting with exit code 0

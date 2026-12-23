@@ -1,0 +1,6 @@
+Encoder vorbis [Vorbis]:
+    General capabilities: dr1 delay exp 
+    Threading capabilities: none
+    Supported sample formats: fltp
+
+Exiting with exit code 0

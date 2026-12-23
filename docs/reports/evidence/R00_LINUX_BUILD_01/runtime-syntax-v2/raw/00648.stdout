@@ -1,0 +1,6 @@
+Demuxer ea [Electronic Arts Multimedia]:
+ea demuxer AVOptions:
+  -merge_alpha       <boolean>    .D.V....... return VP6 alpha in the main video stream (default false)
+
+
+Exiting with exit code 0

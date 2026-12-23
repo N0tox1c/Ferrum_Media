@@ -1,0 +1,20 @@
+Filter vibrance
+  Boost or alter saturation.
+    slice threading supported
+    Inputs:
+       #0: default (video)
+    Outputs:
+       #0: default (video)
+vibrance AVOptions:
+   intensity         <float>      ..FV.....T. set the intensity value (from -2 to 2) (default 0)
+   rbal              <float>      ..FV.....T. set the red balance value (from -10 to 10) (default 1)
+   gbal              <float>      ..FV.....T. set the green balance value (from -10 to 10) (default 1)
+   bbal              <float>      ..FV.....T. set the blue balance value (from -10 to 10) (default 1)
+   rlum              <float>      ..FV.....T. set the red luma coefficient (from 0 to 1) (default 0.212656)
+   glum              <float>      ..FV.....T. set the green luma coefficient (from 0 to 1) (default 0.715158)
+   blum              <float>      ..FV.....T. set the blue luma coefficient (from 0 to 1) (default 0.072186)
+   alternate         <boolean>    ..FV.....T. use alternate colors (default false)
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

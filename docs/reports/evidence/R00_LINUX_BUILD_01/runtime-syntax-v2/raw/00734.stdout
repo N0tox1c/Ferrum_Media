@@ -1,0 +1,7 @@
+Demuxer mcc [MacCaption]:
+    Common extensions: mcc.
+mcc demuxer AVOptions:
+  -eia608_extract    <boolean>    .D...S..... extract EIA-608/708 captions from VANC packets (default true)
+
+
+Exiting with exit code 0

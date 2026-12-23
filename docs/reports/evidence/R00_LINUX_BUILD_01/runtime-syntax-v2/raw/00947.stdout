@@ -1,0 +1,6 @@
+Encoder bitpacked [Bitpacked]:
+    General capabilities: dr1 threads reorderedopaque 
+    Threading capabilities: frame
+    Supported pixel formats: yuv422p10le
+
+Exiting with exit code 0

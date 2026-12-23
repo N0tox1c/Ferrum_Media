@@ -1,0 +1,12 @@
+Filter asegment
+  Segment audio stream.
+    Inputs:
+       #0: default (audio)
+    Outputs:
+        dynamic (depending on the options)
+asegment AVOptions:
+   timestamps        <string>     ..F.A...... timestamps of input at which to split input
+   samples           <string>     ..F.A...... samples at which to split input
+
+
+Exiting with exit code 0

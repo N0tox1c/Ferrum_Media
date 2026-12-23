@@ -1,0 +1,20 @@
+Filter mix
+  Mix video inputs.
+    slice threading supported
+    Inputs:
+        dynamic (depending on the options)
+    Outputs:
+       #0: default (video)
+mix AVOptions:
+   inputs            <int>        ..FV....... set number of inputs (from 2 to 32767) (default 2)
+   weights           <string>     ..FV.....T. set weight for each input (default "1 1")
+   scale             <float>      ..FV.....T. set scale (from 0 to 32767) (default 0)
+   planes            <flags>      ..FV.....T. set what planes to filter (default F)
+   duration          <int>        ..FV....... how to determine end of stream (from 0 to 2) (default longest)
+     longest         0            ..FV....... Duration of longest input
+     shortest        1            ..FV....... Duration of shortest input
+     first           2            ..FV....... Duration of first input
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

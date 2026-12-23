@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "document_status": "DESIGN_SEED",
+  "project_version": "1.0",
+  "reference": {
+    "release": "FFmpeg 9.1",
+    "release_date": "2026-11-20",
+    "source_sha256": "1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433",
+    "revision": "74e4393595cf2b5857f0da925c4e0dd74ea306e5",
+    "inventory_locked": false
+  },
+  "runtime_ffmpeg_dependency_allowed": false,
+  "profiles": {
+    "full": "All mandatory applicable reference rows in locked profiles",
+    "native_rust": "CPU algorithms implemented in Rust; OS/driver FFI recorded separately",
+    "libav_abi": "Optional separate compatibility track; not implied by own C ABI"
+  },
+  "statuses": [
+    "OPEN",
+    "IN_PROGRESS",
+    "PARTIAL",
+    "BLOCKED",
+    "DONE",
+    "VERIFIED",
+    "N/A"
+  ],
+  "check_results": [
+    "PASS",
+    "FAIL",
+    "NOT_RUN",
+    "UNKNOWN",
+    "N/A"
+  ],
+  "gates": [
+    {
+      "id": "R00",
+      "title": "Reference & inventory",
+      "depends_on": [],
+      "requirement_ids": [
+        "COMPAT-01",
+        "LEGAL-01",
+        "PLAT-01"
+      ],
+      "acceptance": "Verified reference digest, complete frozen inventory and build profiles",
+      "status": "PARTIAL",
+      "evidence": null
+    },
+    {
+      "id": "R01",
+      "title": "Core and SPI",
+      "depends_on": [
+        "R00"
+      ],
+      "requirement_ids": [
+        "CORE-01",
+        "CORE-02",
+        "CORE-03",
+        "CORE-04",
+        "CORE-05",
+        "CORE-06",
+        "CORE-07"
+      ],
+      "acceptance": "Typed time, ownership, checked frame layout and deterministic state machine",
+      "status": "OPEN",
+      "evidence": null
+    },
+    {
+      "id": "R02",
+      "title": "Vertical media pipeline",
+      "depends_on": [
+        "R01"
+      ],
+      "requirement_ids": [
+        "IO-01",
+        "GRAPH-01",
+        "RT-01",
+        "DSP-01",
+        "CLI-01",
+        "SDK-01"
+      ],
+      "acceptance": "Actual WAV PCM through shared CLI/SDK, resample, mux and probe, pipe/cancel",
+      "status": "OPEN",
+      "evidence": null
+    },
+    {
+      "id": "R03",
+      "title": "All codecs, parsers and BSF",
+      "depends_on": [
+        "R02"
+      ],
+      "requirement_ids": [
+        "CODEC-01",
+        "CODEC-02",
+        "CODEC-03",
+        "CODEC-04",
+        "CODEC-05",
+        "CODEC-06",
+        "CODEC-07",
+        "CODEC-08"
+      ],
+      "acceptance": "Every required codec direction/profile, parser and packet-filter row",
+      "status": "OPEN",
+      "evidence": null
+    },
+    {
+      "id": "R04",
+      "title": "Containers and metadata",
+      "depends_on": [
+        "R02"
+      ],
+      "requirement_ids": [
+        "FMT-01",
+        "FMT-02",
+        "FMT-03",
+        "FMT-04",
+        "FMT-05",
+        "FMT-06"
+      ],
+      "acceptance": "Every required container operation, two-way interop, provenance and timing",
+      "status": "OPEN",
+      "evidence": null
+    },
+    {
+      "id": "R05",
+      "title": "Filter graph and DSP",
+      "depends_on": [
+        "R02"
+      ],
+      "requirement_ids": [
+        "FILTER-01",
+        "FILTER-02",
+        "FILTER-03",
+        "FILTER-04",
+        "FILTER-05",
+        "GRAPH-02",
+        "GRAPH-03",
+        "GRAPH-04",
+        "GRAPH-05",
+        "DSP-02",
+        "DSP-03",
+        "DSP-04",
+        "DSP-05"
+      ],
+      "acceptance": "Every required filter and transform, negotiation, framesync, scalar/SIMD",
+      "status": "OPEN",
+      "evidence": null
+    },
+    {
+      "id": "R06",
+      "title": "I/O protocols and live",
+      "depends_on": [
+        "R02",
+        "R04"
+      ],
+      "requirement_ids": [
+        "IO-02",
+        "IO-03",
+        "NET-01",
+        "NET-02",
+        "NET-03",
+        "NET-04",
+        "NET-05",
+        "RT-02",
+        "RT-03",
+        "RT-04",
+        "RT-05"
+      ],
+      "acceptance": "Required transports and streaming, deadline, bounded queues and continuity",
+      "status": "OPEN",
+      "evidence": null
+    },
+    {
+      "id": "R07",
+      "title": "Hardware acceleration",
+      "depends_on": [
+        "R03",
+        "R05"
+      ],
+      "requirement_ids": [
+        "HW-01",
+        "HW-02",
+        "HW-03",
+        "HW-04",
+        "HW-05",
+        "PERF-01"
+      ],
+      "acceptance": "Actual devices/driver evidence, transfers, hardware and CPU paths",
+      "status": "OPEN",
+      "evidence": null
+    },
+    {
+      "id": "R08",
+      "title": "Devices and player",
+      "depends_on": [
+        "R03",
+        "R04",
+        "R05"
+      ],
+      "requirement_ids": [
+        "DEV-01",
+        "DEV-02",
+        "DEV-03",
+        "PLAY-01",
+        "PLAY-02",
+        "PLAY-03",
+        "PLAY-04"
+      ],
+      "acceptance": "Real capture/playback platforms, fake-clock regression, native device checks",
+      "status": "OPEN",
+      "evidence": null
+    },
+    {
+      "id": "R09",
+      "title": "CLI parity, SDK and ABI",
+      "depends_on": [
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R08"
+      ],
+      "requirement_ids": [
+        "CLI-02",
+        "CLI-03",
+        "CLI-04",
+        "CLI-05",
+        "CLI-06",
+        "SDK-02",
+        "SDK-03",
+        "SDK-04",
+        "SDK-05",
+        "ABI-01",
+        "ABI-02",
+        "ABI-03"
+      ],
+      "acceptance": "Behavior of tools, stable SDK, own C ABI, mobile bindings; libav ABI separately profiled",
+      "status": "OPEN",
+      "evidence": null
+    },
+    {
+      "id": "R10",
+      "title": "Platform packages",
+      "depends_on": [
+        "R07",
+        "R09"
+      ],
+      "requirement_ids": [
+        "PLAT-02",
+        "PLAT-03",
+        "PLAT-04",
+        "PLAT-05",
+        "PLAT-06",
+        "LEGAL-02"
+      ],
+      "acceptance": "Clean-host installed package tests, manifest and checksums, mobile devices",
+      "status": "OPEN",
+      "evidence": null
+    },
+    {
+      "id": "R11",
+      "title": "Independent full candidate qualification",
+      "depends_on": [
+        "R00",
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10"
+      ],
+      "requirement_ids": [
+        "QA-01",
+        "QA-02",
+        "QA-03",
+        "QA-04",
+        "QA-05",
+        "QA-06",
+        "QA-07",
+        "QA-08",
+        "SAFE-01",
+        "SAFE-02",
+        "SAFE-03",
+        "SAFE-04",
+        "SAFE-05",
+        "PERF-02",
+        "PERF-03",
+        "PERF-04",
+        "PERF-05",
+        "COMPAT-02",
+        "COMPAT-03",
+        "COMPAT-04",
+        "LEGAL-03"
+      ],
+      "acceptance": "All mandatory rows VERIFIED for exact candidate, independent evidence",
+      "status": "OPEN",
+      "evidence": null
+    },
+    {
+      "id": "R12",
+      "title": "Final approved FULL-1.0",
+      "depends_on": [
+        "R11"
+      ],
+      "requirement_ids": [],
+      "acceptance": "All R00\u2013R11 VERIFIED for candidate; no unresolved mandatory gaps; owner approval",
+      "status": "OPEN",
+      "evidence": null
+    }
+  ],
+  "release_requires": {
+    "inventory_locked": true,
+    "all_applicable_required_rows_verified": true,
+    "all_gates_r00_r11_verified_on_candidate": true,
+    "required_checks_pass": true,
+    "legal_distribution_review": true,
+    "independent_review": true,
+    "owner_approval": true
+  }
+}

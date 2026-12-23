@@ -1,0 +1,5 @@
+Decoder wbmp [WBMP (Wireless Application Protocol Bitmap) image]:
+    General capabilities: dr1 threads 
+    Threading capabilities: frame
+
+Exiting with exit code 0

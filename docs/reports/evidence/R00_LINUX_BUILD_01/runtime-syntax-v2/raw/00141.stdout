@@ -1,0 +1,8 @@
+Decoder alac [ALAC (Apple Lossless Audio Codec)]:
+    General capabilities: dr1 chconf threads 
+    Threading capabilities: frame
+alac AVOptions:
+  -extra_bits_bug    <boolean>    .D..A...... Force non-standard decoding process (default false)
+
+
+Exiting with exit code 0

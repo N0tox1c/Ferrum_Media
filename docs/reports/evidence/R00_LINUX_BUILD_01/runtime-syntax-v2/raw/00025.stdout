@@ -1,0 +1,11 @@
+Bit stream filter dovi_rpu
+    Supported codecs: hevc av1
+dovi_rpu_bsf AVOptions:
+  -strip             <boolean>    ...V....B.. Strip Dolby Vision metadata (default false)
+  -compression       <int>        ...V....B.. DV metadata compression mode (from 0 to 3) (default limited)
+     none            0            ...V....B.. Don't compress metadata
+     limited         1            ...V....B.. Limited metadata compression
+     extended        3            ...V....B.. Extended metadata compression
+
+
+Exiting with exit code 0

@@ -1,0 +1,5 @@
+Decoder adpcm_xmd [ADPCM Konami XMD]:
+    General capabilities: dr1 
+    Threading capabilities: none
+
+Exiting with exit code 0

@@ -1,0 +1,5 @@
+Decoder pcm_dvd [PCM signed 16|20|24-bit big-endian for DVD-Video media]:
+    General capabilities: dr1 chconf 
+    Threading capabilities: none
+
+Exiting with exit code 0

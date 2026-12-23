@@ -1,0 +1,225 @@
+//! Bounded CPU image carrier and shared native image codec wrapper.
+use fm_core::{ErrorKind,MediaError,Result};
+use fm_core::layout::PixelId;
+#[derive(Clone,Copy,Debug,Eq,PartialEq)]
+pub struct VideoShape { pub width:u32,pub height:u32,pub format:PixelId }
+impl VideoShape {
+    pub fn bytes(self)->Result<usize>{
+        if self.width==0||self.height==0||self.width>4096||self.height>4096 {
+            return Err(MediaError::new(ErrorKind::ResourceLimit,"video draft dimensions outside 1..4096"));
+        }
+        let bytes=self.format.tight_bytes(self.width as usize,self.height as usize)?;
+        if bytes>crate::MAX_VIDEO_BYTES {return Err(MediaError::new(ErrorKind::ResourceLimit,"video payload limit"));}
+        Ok(bytes)
+    }
+}
+
+use fm_core::{Epoch,Frame,MemoryBudget,Packet,SharedBytes,StreamId,TimeBase,Timestamp};
+use fm_core::codec::{PullOutcome,SubmitStatus};
+use fm_core::frame::{ColorInfo,ColorRange,FrameAnnotations,Matrix,PlaneLayout,Primaries,Rect,Transfer,VideoDesc,VideoFrame};
+use fm_core::packet::{PacketFlags,PacketHeader};
+use fm_core::params::MediaParams;
+use fm_core::provider::{CatalogBuilder,DecodeFactory,Direction,EncodeFactory,Factory,OpenConfig,Support};
+use fm_core::registry::{Availability,Capability,MediaKind,Operation,Provider};
+use fm_core::session::{CodecBackend,DecodeBackend,EncodeBackend};
+fn invalid(m:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidData,m)}
+fn unsupported(m:&'static str)->MediaError{MediaError::new(ErrorKind::Unsupported,m)}
+fn resource(m:&'static str)->MediaError{MediaError::new(ErrorKind::ResourceLimit,m)}
+pub fn color_for(codec:&str)->ColorInfo {
+    if codec=="mjpeg" {ColorInfo{matrix:Matrix::Unspecified,range:ColorRange::Full,primaries:Primaries::Unspecified,transfer:Transfer::Unspecified}}
+    else if codec=="qoi" {ColorInfo{matrix:Matrix::Rgb,range:ColorRange::Full,primaries:Primaries::Bt709,transfer:Transfer::Srgb}}
+    else{ColorInfo{matrix:Matrix::Unspecified,range:ColorRange::Unspecified,primaries:Primaries::Unspecified,transfer:Transfer::Unspecified}}
+}
+fn image_color(codec:&str,format:PixelId)->ColorInfo {
+    let c=color_for(codec);
+    if codec=="mjpeg" && format!=PixelId::Gray8{ColorInfo{matrix:Matrix::Bt601,..c}}else{c}
+}
+pub fn canonical_frame(shape:VideoShape,codec:&str,stream:StreamId,epoch:Epoch,pts:Option<Timestamp>,duration:Option<Timestamp>,payload:SharedBytes)->Result<Frame>{
+    let bytes=shape.bytes()?;
+    if payload.len()!=bytes{return Err(invalid("noncanonical video payload extent"));}
+    let (w,h)=(shape.width as usize,shape.height as usize);
+    let mut planes=Vec::new();planes.try_reserve_exact(shape.format.planes().len()).map_err(|_|resource("video plane allocation"))?;
+    let mut offset=0;
+    for i in 0..shape.format.planes().len(){
+        let s=shape.format.plane_shape(i,w,h)?;
+        planes.push(PlaneLayout{offset,stride:isize::try_from(s.row_bytes).map_err(|_|resource("row stride limit"))?,row_bytes:s.row_bytes,rows:s.rows});
+        offset+=s.tight_bytes;
+    }
+    let desc=VideoDesc{width:w,height:h,visible:Rect{x:0,y:0,width:w,height:h},format:shape.format,color:image_color(codec,shape.format)};
+    Ok(Frame::Video(VideoFrame::with_annotations(stream,epoch,pts,desc,planes,payload,FrameAnnotations::new(duration,Default::default())?)?))
+}
+pub fn copy_tight(frame:&VideoFrame,shape:VideoShape)->Result<Vec<u8>> {
+    let n=shape.bytes()?;
+    let d=frame.desc();
+    let (w,h)=(shape.width as usize,shape.height as usize);
+    if d.width!=w||d.height!=h||d.format!=shape.format||d.visible!= (Rect{x:0,y:0,width:w,height:h}) {
+        return Err(invalid("video frame geometry differs from selected full coded shape"));
+    }
+    let mut bytes=Vec::new();bytes.try_reserve_exact(n).map_err(|_|resource("video scratch allocation"))?;
+    for (plane,p) in frame.planes().iter().enumerate(){for row in 0..p.rows{bytes.extend_from_slice(frame.row(plane,row)?);}}
+    if bytes.len()!=n{return Err(invalid("unexpected tight video extent"));}
+    Ok(bytes)
+}
+#[derive(Clone,Copy)]
+struct ImageCodec {name:&'static str}
+impl ImageCodec{
+    fn shape(self,cfg:&OpenConfig,direction:Direction)->Option<VideoShape>{
+        let s=cfg.stream();
+        if s.kind()!=MediaKind::Video||s.codec_name()!=self.name||cfg.direction()!=direction||cfg.threads()!=1
+            ||cfg.options().is_some()||s.extradata().is_some()||s.codec_tag().is_some()
+            ||!s.metadata().is_empty()||!s.side_data().is_empty(){return None;}
+        let p=s.params()?;
+        if p.coding!=Default::default(){return None;}
+        let MediaParams::Video(v)=&p.media else{return None;};
+        let sz=v.coded?;let format=v.pixel_id?;
+        let valid=match self.name{
+            "pgm"=>format==PixelId::Gray8,
+            "mjpeg"=>matches!(format,PixelId::Gray8|PixelId::Yuv444p8|PixelId::Yuv422p8|PixelId::Yuv420p8),
+            "ppm"=>format==PixelId::Rgb24,
+            "bmp"=>format==PixelId::Bgr24,
+            "qoi"=>matches!(format,PixelId::Rgb24|PixelId::Rgba8),
+            "png"=>matches!(format,PixelId::Gray8|PixelId::Rgb24|PixelId::Rgba8),
+            "targa"=>matches!(format,PixelId::Gray8|PixelId::Bgr24|PixelId::Bgra8),
+            "gif"=>matches!(format,PixelId::Rgb24|PixelId::Rgba8),
+            "tiff"|"sgi"|"pcx"=>matches!(format,PixelId::Gray8|PixelId::Rgb24),
+            _=>false
+        };
+        let shape=VideoShape{width:sz.width,height:sz.height,format};
+        (valid&&shape.bytes().is_ok()).then_some(shape)
+    }
+    fn decode(self,shape:VideoShape,input:&[u8])->Result<Vec<u8>>{
+        if input.len()>crate::MAX_CODED_VIDEO_BYTES{return Err(resource("coded image limit"));}
+        match self.name{"pgm"|"ppm"=>crate::pnm::decode(self.name,input,shape),"bmp"=>crate::bmp::decode(input,shape),"qoi"=>crate::qoi::decode(input,shape),"png"=>crate::png::decode(input,shape),"targa"=>crate::tga::decode(input,shape),"gif"=>crate::gif::decode(input,shape),"tiff"=>crate::tiff::decode(input,shape),"sgi"=>crate::sgi::decode(input,shape),"pcx"=>crate::pcx::decode(input,shape),"mjpeg"=>crate::jpeg_decode::decode(input,shape),_=>Err(unsupported("image provider unavailable"))}
+    }
+    fn encode(self,shape:VideoShape,input:&[u8])->Result<Vec<u8>>{
+        let output=match self.name{"pgm"|"ppm"=>crate::pnm::encode(self.name,shape,input),"bmp"=>crate::bmp::encode(shape,input),"qoi"=>crate::qoi::encode(shape,input),"png"=>crate::png::encode(shape,input),"targa"=>crate::tga::encode(shape,input),"gif"=>crate::gif::encode(shape,input),"tiff"=>crate::tiff::encode(shape,input),"sgi"=>crate::sgi::encode(shape,input),"pcx"=>crate::pcx::encode(shape,input),"mjpeg"=>crate::jpeg_encode::encode(shape,input),_=>Err(unsupported("image provider unavailable"))}?;
+        if output.len()>crate::MAX_CODED_VIDEO_BYTES{return Err(resource("coded image limit"));}
+        Ok(output)
+    }
+}
+#[derive(Clone)]
+struct ImageFactory {codec:ImageCodec,budget:MemoryBudget}
+struct Slot<O,F>{pending:Option<O>,ended:bool,map:F}
+impl<I,O,F:Fn(&I)->Result<O>> CodecBackend<I,O> for Slot<O,F>{
+    fn submit(&mut self, input:&I)->Result<SubmitStatus>{
+        if self.ended{return Err(MediaError::new(ErrorKind::InvalidState,"closed image session"));}
+        if self.pending.is_some(){return Ok(SubmitStatus::NeedOutput);}
+        self.pending=Some((self.map)(input)?);Ok(SubmitStatus::Accepted)
+    }
+    fn receive(&mut self)->Result<PullOutcome<O>>{Ok(match self.pending.take(){Some(o)=>PullOutcome::Item(o),None if self.ended=>PullOutcome::Eof,None=>PullOutcome::NeedInput})}
+    fn finish(&mut self)->Result<()>{self.ended=true;Ok(())}
+    fn discard(&mut self,_:Epoch)->Result<()>{self.ended=false;self.pending=None;Ok(())}
+}
+fn timing(pts:Option<Timestamp>,duration:Option<Timestamp>,clock:Option<TimeBase>)->Result<()>{
+    if [pts,duration].into_iter().flatten().any(|t|Some(t.base())!=clock){return Err(unsupported("image timing outside selected time base"));}
+    Ok(())
+}
+impl DecodeFactory for ImageFactory{
+    fn probe(&self,cfg:&OpenConfig)->Result<Support>{Ok(if self.codec.shape(cfg,Direction::Decode).is_some(){Support::Supported}else{Support::Unsupported})}
+    fn open(&self,cfg:&OpenConfig)->Result<Box<DecodeBackend>>{
+        let shape=self.codec.shape(cfg,Direction::Decode).ok_or_else(||unsupported("unsupported image decode shape"))?;
+        let c=self.codec;let budget=self.budget.clone();let clock=cfg.stream().time_base();
+        Ok(Box::new(Slot{pending:None,ended:false,map:move|packet:&Packet|{
+            if packet.flags().corrupt||packet.flags().discard||!packet.metadata().is_empty()||!packet.side_data().is_empty(){return Err(unsupported("unsupported image packet flags or annotations"));}
+            if packet.dts().is_some_and(|x|Some(x)!=packet.pts()){return Err(unsupported("image decode/presentation timestamps differ"));}
+            timing(packet.pts(),packet.duration(),clock)?;
+            // Scratch allocation is explicitly bounded by shape and codec limits.
+            // Admission of immutable output backing is charged to shared core budget.
+            if shape.bytes()?>budget.limit().saturating_sub(budget.used()){return Err(resource("decoded image exceeds remaining payload quota"));}
+            let out=c.decode(shape,packet.payload().as_slice())?;
+            if out.len()!=shape.bytes()?{return Err(invalid("image decoder returned unexpected extent"));}
+            canonical_frame(shape,c.name,packet.stream(),packet.epoch(),packet.pts(),packet.duration(),SharedBytes::copy_from_slice(&budget,&out)?)
+        }}))
+    }
+}
+impl EncodeFactory for ImageFactory{
+    fn probe(&self,cfg:&OpenConfig)->Result<Support>{Ok(if self.codec.shape(cfg,Direction::Encode).is_some(){Support::Supported}else{Support::Unsupported})}
+    fn open(&self,cfg:&OpenConfig)->Result<Box<EncodeBackend>>{
+        let shape=self.codec.shape(cfg,Direction::Encode).ok_or_else(||unsupported("unsupported image encode shape"))?;
+        let c=self.codec;let budget=self.budget.clone();let clock=cfg.stream().time_base();
+        Ok(Box::new(Slot{pending:None,ended:false,map:move|frame:&Frame|{
+            let Frame::Video(video)=frame else{return Err(unsupported("image encoder requires CPU video"));};
+            if video.presentation().is_some()||video.desc().color!=image_color(c.name,shape.format)||!frame.annotations().metadata().is_empty()||!frame.annotations().side_data().is_empty(){return Err(unsupported("image encoder cannot preserve presentation/color/metadata")); }
+            timing(frame.pts(),frame.duration(),clock)?;
+            let raw=copy_tight(video,shape)?;
+            let out=c.encode(shape,&raw)?;
+            Packet::new(frame.stream(),frame.epoch(),SharedBytes::copy_from_slice(&budget,&out)?,
+                PacketHeader{pts:frame.pts(),duration:frame.duration(),flags:PacketFlags{key:true,..Default::default()},..Default::default()},Default::default())
+        }}))
+    }
+}
+/// Fixed native image profiles. No hardware/native OS wrapper.
+pub fn register_images(builder:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{
+    for name in ["pgm","ppm","bmp","qoi","png","targa","gif","tiff","sgi","pcx","mjpeg"]{
+        let f=ImageFactory{codec:ImageCodec{name},budget:budget.clone()};
+        for (op,label,factory) in [(Operation::Decode,"decode",Factory::Decode(Box::new(f.clone()))),(Operation::Encode,"encode",Factory::Encode(Box::new(f)))]{
+            builder.register(Capability::new(format!("native.{name}.{label}"),name.into(),vec![],MediaKind::Video,op,Provider::NativeRust,env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?,factory)?;
+        }
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests{
+    use super::*;
+    use fm_core::{codec::{Decoder,Encoder,PushOutcome},params::{CodecParams,CodedSize,VideoParams},provider::{BackendPolicy,Instance},stream::StreamOptions};
+    fn cfg(codec:&str,shape:VideoShape,direction:Direction)->OpenConfig{
+        OpenConfig::new(fm_core::StreamDesc::new(StreamId(3),Epoch(1),MediaKind::Video,codec,StreamOptions{
+            time_base:Some(TimeBase::new(1,25).unwrap()),params:Some(CodecParams{
+                media:MediaParams::Video(VideoParams{coded:Some(CodedSize{width:shape.width,height:shape.height}),pixel_id:Some(shape.format),nominal_fps:None}),
+                coding:Default::default()}),..Default::default()}).unwrap(),direction,BackendPolicy::Exact(Provider::NativeRust),1).unwrap()
+    }
+    #[test]
+    fn actual_image_catalog_all_nineteen_profiles_and_unknown_timestamps(){
+        for (codec,format) in [("pgm",PixelId::Gray8),("ppm",PixelId::Rgb24),("bmp",PixelId::Bgr24),("qoi",PixelId::Rgb24),("qoi",PixelId::Rgba8),("png",PixelId::Gray8),("png",PixelId::Rgb24),("png",PixelId::Rgba8),("targa",PixelId::Gray8),("targa",PixelId::Bgr24),("targa",PixelId::Bgra8),("gif",PixelId::Rgb24),("gif",PixelId::Rgba8),("tiff",PixelId::Gray8),("tiff",PixelId::Rgb24),("sgi",PixelId::Gray8),("sgi",PixelId::Rgb24),("pcx",PixelId::Gray8),("pcx",PixelId::Rgb24)]{
+            let shape=VideoShape{width:5,height:3,format};
+            let mut raw:Vec<u8>=(0..shape.bytes().unwrap()).map(|i|(i*73+11) as u8).collect();
+            if codec=="gif"&&format==PixelId::Rgba8 {for px in raw.chunks_exact_mut(4){px[3]=255;}}
+            let budget=MemoryBudget::new(16384);
+            let catalog=crate::catalog(&budget).unwrap();
+            let ec=cfg(codec,shape,Direction::Encode);let dc=cfg(codec,shape,Direction::Decode);
+            let Instance::Encode(mut enc)=catalog.select(&ec).unwrap().open().unwrap().instance else{panic!("encoder")};
+            let Instance::Decode(mut dec)=catalog.select(&dc).unwrap().open().unwrap().instance else{panic!("decoder")};
+            let f=canonical_frame(shape,codec,StreamId(3),Epoch(1),None,None,SharedBytes::copy_from_slice(&budget,&raw).unwrap()).unwrap();
+            assert!(matches!(enc.push(f.clone()).unwrap(),PushOutcome::Accepted));
+            assert!(matches!(enc.push(f).unwrap(),PushOutcome::NeedOutput(_)));
+            let PullOutcome::Item(p)=enc.pull().unwrap() else{panic!("packet")};
+            assert!(p.flags().key);assert_eq!((p.pts(),p.duration()),(None,None));
+            enc.finish().unwrap();assert!(matches!(enc.pull().unwrap(),PullOutcome::Eof));
+            assert!(matches!(dec.push(p).unwrap(),PushOutcome::Accepted));dec.finish().unwrap();
+            let PullOutcome::Item(Frame::Video(v))=dec.pull().unwrap() else{panic!("frame")};
+            assert_eq!(v.desc().color,color_for(codec));assert_eq!(copy_tight(&v,shape).unwrap(),raw);
+            assert!(matches!(dec.pull().unwrap(),PullOutcome::Eof));drop(v);
+            assert_eq!(budget.used(),0);
+        }
+    }
+    #[test]
+    fn qoi_srgb_metadata_is_explicit_and_unrepresentable_primaries_are_rejected(){
+        let shape=VideoShape{width:1,height:1,format:PixelId::Rgb24};
+        let raw=[7;3];let budget=MemoryBudget::new(1024);
+        let c=color_for("qoi");
+        assert_eq!((c.matrix,c.range,c.primaries,c.transfer),(Matrix::Rgb,ColorRange::Full,Primaries::Bt709,Transfer::Srgb));
+        let bad=VideoDesc{width:1,height:1,visible:Rect{x:0,y:0,width:1,height:1},format:PixelId::Rgb24,color:ColorInfo{primaries:Primaries::Bt2020,..c}};
+        let f=Frame::Video(VideoFrame::new(StreamId(3),Epoch(1),None,bad,vec![PlaneLayout{offset:0,stride:3,row_bytes:3,rows:1}],SharedBytes::copy_from_slice(&budget,&raw).unwrap()).unwrap());
+        let registry=crate::catalog(&budget).unwrap();
+        let ec=cfg("qoi",shape,Direction::Encode);
+        let Instance::Encode(mut enc)=registry.select(&ec).unwrap().open().unwrap().instance else{panic!("encoder")};
+        let rejected=enc.push(f).unwrap_err();assert_eq!(rejected.error.kind,ErrorKind::Unsupported);drop(rejected);
+        assert_eq!(budget.used(),0);
+    }
+    #[test]
+    fn image_provider_rejects_color_loss_and_insufficient_quota(){
+        let shape=VideoShape{width:2,height:2,format:PixelId::Rgb24};
+        let raw=[7;12];let budget=MemoryBudget::new(13);
+        let catalog=crate::catalog(&budget).unwrap();
+        let ec=cfg("qoi",shape,Direction::Encode);
+        let Instance::Encode(mut enc)=catalog.select(&ec).unwrap().open().unwrap().instance else{panic!("encoder")};
+        let wrong=canonical_frame(shape,"ppm",StreamId(3),Epoch(1),None,None,SharedBytes::copy_from_slice(&budget,&raw).unwrap()).unwrap();
+        let error=enc.push(wrong).unwrap_err();assert_eq!(error.error.kind,ErrorKind::Unsupported);drop(error);
+        assert_eq!(budget.used(),0);
+        let mut enc=match catalog.select(&ec).unwrap().open().unwrap().instance{Instance::Encode(e)=>e,_=>panic!("encoder")};
+        let f=canonical_frame(shape,"qoi",StreamId(3),Epoch(1),None,None,SharedBytes::copy_from_slice(&budget,&raw).unwrap()).unwrap();
+        let error=enc.push(f).unwrap_err();assert_eq!(error.error.kind,ErrorKind::ResourceLimit);
+        drop(error);assert_eq!(budget.used(),0);
+    }
+}

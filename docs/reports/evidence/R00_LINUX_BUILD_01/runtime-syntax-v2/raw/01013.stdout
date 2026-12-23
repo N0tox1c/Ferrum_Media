@@ -1,0 +1,6 @@
+Encoder pcm_s24le_planar [PCM signed 24-bit little-endian planar]:
+    General capabilities: dr1 variable reorderedopaque 
+    Threading capabilities: none
+    Supported sample formats: s32p
+
+Exiting with exit code 0

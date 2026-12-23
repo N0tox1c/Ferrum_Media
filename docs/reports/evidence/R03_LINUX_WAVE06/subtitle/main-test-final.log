@@ -1,0 +1,20 @@
+   Compiling fm-r03-draft v0.0.1 (/workspace/scratch/1d9c1485472d/ferrum-media/drafts/r03)
+    Finished `release` profile [optimized] target(s) in 11.68s
+     Running unittests src/lib.rs (/tmp/r03-subtitles-qsnaxs/main-target/release/deps/fm_r03_draft-e6fb9ee3051081ce)
+
+running 6 tests
+test text_subtitle::tests::rejects_metadata_timing_changes_and_non_plain_bodies ... ok
+test text_subtitle::tests::registry_backpressure_reset_budget_and_epoch ... ok
+test text_subtitle::tests::unicode_multiline_and_negative_anchor_via_catalog ... ok
+test text_subtitle::tests::webvtt_entities_escape_once_and_do_not_create_markup ... ok
+test text_subtitle::tests::tx3g_config_prefix_clears_and_timebase ... ok
+test text_subtitle::tests::rejects_invalid_text_controls_blank_lines_and_overflow ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 163 filtered out; finished in 0.01s
+
+     Running unittests src/bin/fm-codec-fixture.rs (/tmp/r03-subtitles-qsnaxs/main-target/release/deps/fm_codec_fixture-e7e243a1ee9d35db)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

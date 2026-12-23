@@ -1,0 +1,16 @@
+Filter silencedetect
+  Detect silence.
+    Inputs:
+       #0: default (audio)
+    Outputs:
+       #0: default (audio)
+silencedetect AVOptions:
+   n                 <double>     ..F.A...... set noise tolerance (from 0 to DBL_MAX) (default 0.001)
+   noise             <double>     ..F.A...... set noise tolerance (from 0 to DBL_MAX) (default 0.001)
+   d                 <duration>   ..F.A...... set minimum duration in seconds (default 2)
+   duration          <duration>   ..F.A...... set minimum duration in seconds (default 2)
+   mono              <boolean>    ..F.A...... check each channel separately (default false)
+   m                 <boolean>    ..F.A...... check each channel separately (default false)
+
+
+Exiting with exit code 0

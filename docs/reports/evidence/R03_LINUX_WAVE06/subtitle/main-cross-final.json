@@ -1,0 +1,66 @@
+{
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "candidate": "96728e520e76b4079392efcf8e369043df69cb2079aa98105e94ef38c222161f",
+  "mode": "main",
+  "plain_bidirectional": [
+    {
+      "codec": "webvtt",
+      "cue_count": 4,
+      "directions": 2,
+      "input_utf8_bytes": 335,
+      "rows": [
+        [
+          125,
+          1625,
+          "65b02369c0a09de1a6d2c41ff644b3dc2ce8cba59410f33e6794ad6f532ccca7"
+        ],
+        [
+          2000,
+          333,
+          "d296b1101a03b48a36e6bb6fd11cdd4013463d0c400caa5497e1c8b07953e7d8"
+        ],
+        [
+          2666,
+          1400,
+          "e6274b846ac835641bbeaa19d052154636b355246da8c1d10b75544e813b7a83"
+        ],
+        [
+          4066,
+          500,
+          "d22609da3ae3956ca4877056a8e580eed744a6f7d7cfa5b19dd88d52fcc0d435"
+        ]
+      ]
+    },
+    {
+      "codec": "subrip",
+      "cue_count": 4,
+      "directions": 2,
+      "input_utf8_bytes": 335,
+      "rows": [
+        [
+          125,
+          1625,
+          "65b02369c0a09de1a6d2c41ff644b3dc2ce8cba59410f33e6794ad6f532ccca7"
+        ],
+        [
+          2000,
+          333,
+          "d296b1101a03b48a36e6bb6fd11cdd4013463d0c400caa5497e1c8b07953e7d8"
+        ],
+        [
+          2666,
+          1400,
+          "e6274b846ac835641bbeaa19d052154636b355246da8c1d10b75544e813b7a83"
+        ],
+        [
+          4066,
+          500,
+          "d22609da3ae3956ca4877056a8e580eed744a6f7d7cfa5b19dd88d52fcc0d435"
+        ]
+      ]
+    }
+  ],
+  "entity_bidirectional": 2,
+  "profile": "nonempty plain UTF-8 demuxed payload, ms timing. No demuxer/rendering/styles"
+}

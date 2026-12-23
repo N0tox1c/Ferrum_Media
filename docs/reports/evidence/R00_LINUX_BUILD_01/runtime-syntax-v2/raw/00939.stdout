@@ -1,0 +1,6 @@
+Encoder anull [null audio]:
+    General capabilities: variable 
+    Threading capabilities: none
+    Supported sample formats: u8 u8p s16 s16p s32 s32p s64 s64p flt fltp dbl dblp
+
+Exiting with exit code 0

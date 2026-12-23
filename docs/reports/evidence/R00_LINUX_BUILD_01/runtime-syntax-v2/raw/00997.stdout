@@ -1,0 +1,6 @@
+Encoder pbm [PBM (Portable BitMap) image]:
+    General capabilities: dr1 reorderedopaque 
+    Threading capabilities: none
+    Supported pixel formats: monow
+
+Exiting with exit code 0

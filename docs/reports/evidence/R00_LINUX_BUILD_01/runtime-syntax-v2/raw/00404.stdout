@@ -1,0 +1,8 @@
+Decoder photocd [Kodak Photo CD]:
+    General capabilities: dr1 threads 
+    Threading capabilities: frame
+photocd AVOptions:
+  -lowres            <int>        .D.V....... Lower the decoding resolution by a power of two (from 0 to 4) (default 0)
+
+
+Exiting with exit code 0

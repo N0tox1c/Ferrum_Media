@@ -1,0 +1,7 @@
+Demuxer wav [WAV / WAVE (Waveform Audio)]:
+WAV demuxer AVOptions:
+  -ignore_length     <boolean>    .D......... Ignore length (default false)
+  -max_size          <int>        .D......... max size of single packet (from 0 to 4.1943e+06) (default 0)
+
+
+Exiting with exit code 0

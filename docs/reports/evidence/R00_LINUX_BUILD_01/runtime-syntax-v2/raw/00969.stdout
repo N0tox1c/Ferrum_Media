@@ -1,0 +1,7 @@
+Encoder g723_1 [G.723.1]:
+    General capabilities: dr1 reorderedopaque 
+    Threading capabilities: none
+    Supported sample formats: s16
+    Supported channel layouts: mono
+
+Exiting with exit code 0

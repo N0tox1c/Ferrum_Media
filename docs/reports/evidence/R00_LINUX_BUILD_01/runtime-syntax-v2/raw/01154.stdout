@@ -1,0 +1,18 @@
+Filter aperms
+  Set permissions for the output audio frame.
+    Inputs:
+       #0: default (audio)
+    Outputs:
+       #0: default (audio)
+(a)perms AVOptions:
+   mode              <int>        ..FVA....T. select permissions mode (from 0 to 4) (default none)
+     none            0            ..FVA....T. do nothing
+     ro              1            ..FVA....T. set all output frames read-only
+     rw              2            ..FVA....T. set all output frames writable
+     toggle          3            ..FVA....T. switch permissions
+     random          4            ..FVA....T. set permissions randomly
+   seed              <int64>      ..FVA...... set the seed for the random mode (from -1 to UINT32_MAX) (default -1)
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

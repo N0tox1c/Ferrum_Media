@@ -1,0 +1,15 @@
+Filter arnndn
+  Reduce noise from speech using Recurrent Neural Networks.
+    slice threading supported
+    Inputs:
+       #0: default (audio)
+    Outputs:
+       #0: default (audio)
+arnndn AVOptions:
+   model             <string>     ..F.A....T. set model name
+   m                 <string>     ..F.A....T. set model name
+   mix               <float>      ..F.A....T. set output vs input mix (from -1 to 1) (default 1)
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

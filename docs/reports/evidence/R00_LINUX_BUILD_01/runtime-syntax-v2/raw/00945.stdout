@@ -1,0 +1,6 @@
+Encoder avrp [Avid 1:1 10-bit RGB Packer]:
+    General capabilities: dr1 reorderedopaque 
+    Threading capabilities: none
+    Supported pixel formats: gbrp10le
+
+Exiting with exit code 0

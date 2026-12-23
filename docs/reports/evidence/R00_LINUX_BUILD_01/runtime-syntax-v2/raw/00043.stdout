@@ -1,0 +1,11 @@
+Bit stream filter lcevc_merge
+packetsync AVOptions:
+  -eof_action        <int>        ...VA...B.. Action to take when encountering EOF from secondary input  (from 0 to 1) (default pass)
+     endall          0            ...VA...B.. End both streams.
+     pass            1            ...VA...B.. Pass through the main input.
+  -ts_sync_mode      <int>        ...VA...B.. How strictly to sync streams based on secondary input timestamps (from 0 to 1) (default default)
+     default         0            ...VA...B.. Packet from secondary input with the nearest lower or equal timestamp to the primary input packet
+     nearest         1            ...VA...B.. Packet from secondary input with the absolute nearest timestamp to the primary input packet
+
+
+Exiting with exit code 0

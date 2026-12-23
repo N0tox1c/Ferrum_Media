@@ -1,0 +1,6 @@
+Decoder mp1float [MP1 (MPEG audio layer 1)]:
+    General capabilities: dr1 chconf 
+    Threading capabilities: none
+    Supported sample formats: fltp flt
+
+Exiting with exit code 0

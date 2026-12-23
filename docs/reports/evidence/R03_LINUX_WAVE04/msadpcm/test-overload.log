@@ -1,0 +1,20 @@
+   Compiling fm-r03-draft v0.0.1 (/workspace/scratch/1d9c1485472d/ferrum-media/drafts/r03)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.02s
+     Running unittests src/lib.rs (ferrum-r03-ms-IciZdBMM/target/debug/deps/fm_r03_draft-bb34c10ea4fe54a8)
+
+running 6 tests
+test msadpcm::tests::golden_seed_chronology_negative_division_and_nibble_order ... ok
+test msadpcm::tests::factory_checks_standard_coefficients_clock_count_and_exact_payload_budget ... ok
+test msadpcm::tests::reject_invalid_shape_signed_step_predictor_and_dynamic_range ... ok
+test msadpcm::tests::step_ceiling_is_observable_after_overload_and_quiet_tail ... ok
+test msadpcm::tests::stereo_header_fields_and_high_left_low_right ... ok
+test msadpcm::tests::raw_deterministic_exact_seeds_boundaries_and_useful_approximation ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 111 filtered out; finished in 0.04s
+
+     Running unittests src/bin/fm-codec-fixture.rs (ferrum-r03-ms-IciZdBMM/target/debug/deps/fm_codec_fixture-3c200522fe88c396)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

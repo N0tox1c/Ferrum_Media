@@ -1,0 +1,15 @@
+Filter noformat
+  Force libavfilter not to use any of the specified pixel formats for the input to the next filter.
+    Inputs:
+       #0: default (video)
+    Outputs:
+       #0: default (video)
+(no)format AVOptions:
+   pix_fmts          <string>     ..FV....... A '|'-separated list of pixel formats
+   color_spaces      <string>     ..FV....... A '|'-separated list of color spaces
+   color_ranges      <string>     ..FV....... A '|'-separated list of color ranges
+   alpha_modes       <string>     ..FV....... A '|'-separated list of alpha modes
+   chroma_locations  <string>     ..FV....... A '|'-separated list of chroma sample locations
+
+
+Exiting with exit code 0

@@ -1,0 +1,13 @@
+Filter blockdetect
+  Blockdetect filter.
+    Inputs:
+       #0: default (video)
+    Outputs:
+       #0: default (video)
+blockdetect AVOptions:
+   period_min        <int>        ..FV....... Minimum period to search for (from 2 to 32) (default 3)
+   period_max        <int>        ..FV....... Maximum period to search for (from 2 to 64) (default 24)
+   planes            <int>        ..FV....... set planes to filter (from 0 to 15) (default 1)
+
+
+Exiting with exit code 0

@@ -1,0 +1,22 @@
+Filter colormap
+  Apply custom Color Maps to video stream.
+    slice threading supported
+    Inputs:
+       #0: default (video)
+       #1: source (video)
+       #2: target (video)
+    Outputs:
+       #0: default (video)
+colormap AVOptions:
+   patch_size        <image_size> ..FV.....T. set patch size (default "64x64")
+   nb_patches        <int>        ..FV.....T. set number of patches (from 0 to 64) (default 0)
+   type              <int>        ..FV.....T. set the target type used (from 0 to 1) (default absolute)
+     relative        0            ..FV.....T. the target colors are relative
+     absolute        1            ..FV.....T. the target colors are absolute
+   kernel            <int>        ..FV.....T. set the kernel used for measuring color difference (from 0 to 1) (default euclidean)
+     euclidean       0            ..FV.....T. square root of sum of squared differences
+     weuclidean      1            ..FV.....T. weighted square root of sum of squared differences
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

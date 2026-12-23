@@ -1,0 +1,5 @@
+Decoder pcm_f32be [PCM 32-bit floating point big-endian]:
+    General capabilities: dr1 paramchange 
+    Threading capabilities: none
+
+Exiting with exit code 0

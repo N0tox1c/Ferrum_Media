@@ -1,0 +1,9 @@
+Muxer streamhash [Per-stream hash testing]:
+    Default video codec: rawvideo.
+    Default audio codec: pcm_s16le.
+stream hash muxer AVOptions:
+  -format_version    <int>        E.......... file format version (from 1 to 2) (default 2)
+  -hash              <string>     E.......... set hash to use (default "sha256")
+
+
+Exiting with exit code 0

@@ -1,0 +1,5 @@
+Decoder rv30 [RealVideo 3.0]:
+    General capabilities: dr1 delay threads 
+    Threading capabilities: frame
+
+Exiting with exit code 0

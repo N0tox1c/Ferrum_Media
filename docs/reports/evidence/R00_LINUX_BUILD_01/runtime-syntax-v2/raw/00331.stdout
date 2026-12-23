@@ -1,0 +1,7 @@
+Decoder mpeg4 [MPEG-4 part 2]:
+    General capabilities: horizband dr1 delay threads 
+    Threading capabilities: frame
+MPEG4 Video Decoder AVOptions:
+
+
+Exiting with exit code 0

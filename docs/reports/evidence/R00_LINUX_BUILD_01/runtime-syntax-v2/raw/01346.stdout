@@ -1,0 +1,23 @@
+Filter latticepal
+  Convert RGB to PAL8 using a per-frame FCC lattice palette.
+    Inputs:
+       #0: default (video)
+    Outputs:
+       #0: default (video)
+latticepal AVOptions:
+   density           <int>        ..FV....... set the number of lattice steps spanning one color axis (from 1 to 255) (default 20)
+   max_colors        <int>        ..FV....... set the maximum number of palette entries to use (from 2 to 256) (default 256)
+   alpha             <boolean>    ..FV....... quantize the alpha channel too, on a 4 dimensional lattice (default false)
+   refine            <int>        ..FV....... rediffuse the error of dropped colors against the final palette (from 0 to 3) (default none)
+     none            0            ..FV....... no refinement
+     full            1            ..FV....... rediffuse the whole frame against the final palette
+     residual        2            ..FV....... diffuse only the residual of the dropped colors
+     batched         3            ..FV....... interleave removal and rediffusion in geometric batches
+   dither            <int>        ..FV....... select dithering mode (from 0 to 3) (default floyd_steinberg)
+     none            0            ..FV....... no dithering
+     bayer           1            ..FV....... ordered 8x8 bayer dithering
+     blue_noise      2            ..FV....... void-and-cluster blue noise dithering
+     floyd_steinberg 3            ..FV....... Floyd-Steinberg error diffusion
+
+
+Exiting with exit code 0

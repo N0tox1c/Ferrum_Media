@@ -1,0 +1,13 @@
+Encoder huffyuv [Huffyuv / HuffYUV]:
+    General capabilities: dr1 threads reorderedopaque 
+    Threading capabilities: frame
+    Supported pixel formats: yuv422p rgb24 bgra
+huffyuv AVOptions:
+  -non_deterministic <boolean>    E..V....... Allow multithreading for e.g. context=1 at the expense of determinism (default false)
+  -pred              <int>        E..V....... Prediction method (from 0 to 2) (default left)
+     left            0            E..V.......
+     plane           1            E..V.......
+     median          2            E..V.......
+
+
+Exiting with exit code 0

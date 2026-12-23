@@ -1,0 +1,177 @@
+{
+  "scope": "FFmpeg 9.1/linux-x86_64-gnu-builtin-cpu-noasm-v1; classification of protocol-private AVOptions only. No protocol execution, no runtime behavioral PASS, no inventory decision.",
+  "source_archive_sha256": "1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433",
+  "binary_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "signed_source": [
+    {
+      "path": "libavformat/url.h",
+      "lines": "90",
+      "sha256": "9317372aa9b0a3a264d88de41aad27daf181e43a1a6801ef3543c6b85e726b26"
+    },
+    {
+      "path": "libavformat/protocols.c",
+      "lines": "102-125",
+      "sha256": "14643ff6607fce2670d5bc69de00f3b5e6dcd7349ff105dd0a3498ea37e39fb9"
+    },
+    {
+      "path": "fftools/opt_common.c",
+      "lines": "457-473; 613",
+      "sha256": "ece35d469bc2f5144fc052b82d3a579ab540cad399222d7106c8e12eba339610"
+    }
+  ],
+  "build_evidence": [
+    {
+      "path": "libavformat/protocol_list.c",
+      "lines": "1-16",
+      "sha256": "dacbce5b5d2d569180e5f14fe293da84818ba223b7d836ce543ec1dc763c0e6c"
+    },
+    {
+      "path": "config_components.h",
+      "lines": "2289,2290,2292,2306,2320",
+      "sha256": "287ef924b5b65ba3337a8e307a1d8b1d1c340a53e5e314db195f5dcf48214438"
+    }
+  ],
+  "reason": "avio_enum_protocols enumerates registered descriptors by read/write callback. avio_protocol_get_class returns the registered priv_data_class on a name match, NULL for an unknown name. show_help_protocol prints Unknown protocol for *either* NULL, so this diagnostic or a zero exit status alone is not evidence of registration, absence, or invocation success. The five static descriptors omit priv_data_class, hence NULL (implicit C initialization), independent of priv_data_size; private storage does not create AVOptions.",
+  "protocol_listing": {
+    "key": "protocols",
+    "returncode": 0,
+    "raw_stdout": {
+      "bytes": 180,
+      "path": "raw/00010.stdout",
+      "sha256": "7a804976abb815aabeba5099f9ccaa575db9764d64cf1786378f8e90d16cc4d1"
+    },
+    "stdout": "Supported file protocols:\nInput:\n  async\n  cache\n  concat\n  concatf\n  crypto\n  data\n  fd\n  file\n  pipe\n  shared\n  subfile\nOutput:\n  crypto\n  fd\n  file\n  md5\n  pipe\n  prompeg\n  tee"
+  },
+  "rows": [
+    {
+      "name": "concat",
+      "direction": "read",
+      "classification": "N/A_CANDIDATE_no_protocol_private_AVClass",
+      "source": {
+        "path": "libavformat/concat.c",
+        "lines": "208-216",
+        "sha256": "92715c8a4eb2dc8c208823932ffe983a4e8f541f9e8f43cb82ebd177af4730b4"
+      },
+      "generated_list_line": 4,
+      "configure_line": 2289,
+      "help": {
+        "key": "protocol=concat",
+        "returncode": 0,
+        "raw_stdout": {
+          "bytes": 53,
+          "path": "raw/01275.stdout",
+          "sha256": "afed5b4b9bcd0b59f12ec17ce82941c938f952548d773d40db0d7228b8ece90a"
+        },
+        "stdout": "Unknown protocol 'concat'.\n\nExiting with exit code 0"
+      }
+    },
+    {
+      "name": "concatf",
+      "direction": "read",
+      "classification": "N/A_CANDIDATE_no_protocol_private_AVClass",
+      "source": {
+        "path": "libavformat/concat.c",
+        "lines": "324-332",
+        "sha256": "92715c8a4eb2dc8c208823932ffe983a4e8f541f9e8f43cb82ebd177af4730b4"
+      },
+      "generated_list_line": 5,
+      "configure_line": 2290,
+      "help": {
+        "key": "protocol=concatf",
+        "returncode": 0,
+        "raw_stdout": {
+          "bytes": 54,
+          "path": "raw/01276.stdout",
+          "sha256": "0f5c12acc85d47b2666d31bc094dfe0f9686125abedd55946920bf9f4271ef17"
+        },
+        "stdout": "Unknown protocol 'concatf'.\n\nExiting with exit code 0"
+      }
+    },
+    {
+      "name": "data",
+      "direction": "read",
+      "classification": "N/A_CANDIDATE_no_protocol_private_AVClass",
+      "source": {
+        "path": "libavformat/data_uri.c",
+        "lines": "114-120",
+        "sha256": "ee796cb632f073c271b1968e0ed515dca5ab4241114e0f8423fbf22cdabaeda6"
+      },
+      "generated_list_line": 7,
+      "configure_line": 2292,
+      "help": {
+        "key": "protocol=data",
+        "returncode": 0,
+        "raw_stdout": {
+          "bytes": 51,
+          "path": "raw/01278.stdout",
+          "sha256": "8eaf6e18edf0734282e2f5a5b7b9f019805855b125cce9338b7fab026815f3f1"
+        },
+        "stdout": "Unknown protocol 'data'.\n\nExiting with exit code 0"
+      }
+    },
+    {
+      "name": "md5",
+      "direction": "write",
+      "classification": "N/A_CANDIDATE_no_protocol_private_AVClass",
+      "source": {
+        "path": "libavformat/md5proto.c",
+        "lines": "88-94",
+        "sha256": "b9ef288ae0aeefd0702a62768590f7d0832963d8ffe62901cbea4f6c6bc3eb24"
+      },
+      "generated_list_line": 10,
+      "configure_line": 2306,
+      "help": {
+        "key": "protocol=md5",
+        "returncode": 0,
+        "raw_stdout": {
+          "bytes": 50,
+          "path": "raw/01281.stdout",
+          "sha256": "495ea697c385f2e6c3906239ceb6e3ae4f371b46efcea0339f65310e15c86a4d"
+        },
+        "stdout": "Unknown protocol 'md5'.\n\nExiting with exit code 0"
+      }
+    },
+    {
+      "name": "tee",
+      "direction": "write",
+      "classification": "N/A_CANDIDATE_no_protocol_private_AVClass",
+      "source": {
+        "path": "libavformat/teeproto.c",
+        "lines": "139-146",
+        "sha256": "2df09eaf856e7fbfedf1cf5260db99ea50ef84221473aed2792cd429cfbce2f0"
+      },
+      "generated_list_line": 15,
+      "configure_line": 2320,
+      "help": {
+        "key": "protocol=tee",
+        "returncode": 0,
+        "raw_stdout": {
+          "bytes": 50,
+          "path": "raw/01286.stdout",
+          "sha256": "03404fb7e16ad57bef866d2eb1c029d3542ad89466216eb5ec4ad52c5e3402d8"
+        },
+        "stdout": "Unknown protocol 'tee'.\n\nExiting with exit code 0"
+      }
+    }
+  ],
+  "contrast": {
+    "name": "async",
+    "classification": "registered_nonnull_AVClass_but_empty_private_AVOption_table",
+    "reason": "The table contains only its NULL terminator; runtime prints Async AVOptions with no options, not Unknown protocol. No inference about shared AVIO options.",
+    "source": {
+      "path": "libavformat/async.c",
+      "lines": "482-484;489-494;496-504",
+      "sha256": "738dede76dbd9d29269de55e67c342c4bcca16e64578da34a0ae149421772fc0"
+    },
+    "help": {
+      "key": "protocol=async",
+      "returncode": 0,
+      "raw_stdout": {
+        "bytes": 44,
+        "path": "raw/01273.stdout",
+        "sha256": "1b1906e86dc3ca3b4176dbd02879faa14b2362465fd2d9672293edd756ada33b"
+      },
+      "stdout": "Async AVOptions:\n\n\nExiting with exit code 0"
+    }
+  }
+}

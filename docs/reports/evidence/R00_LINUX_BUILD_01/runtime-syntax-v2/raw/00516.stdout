@@ -1,0 +1,7 @@
+Decoder vplayer [VPlayer subtitle]:
+    General capabilities: none
+text/vplayer/stl/pjs/subviewer1 decoder AVOptions:
+  -keep_ass_markup   <boolean>    .D...S..... Set if ASS tags must be escaped (default false)
+
+
+Exiting with exit code 0

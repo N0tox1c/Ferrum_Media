@@ -1,0 +1,111 @@
+test_bad_prerequisite (test_check_release.GateTests.test_bad_prerequisite) ... ok
+test_cycle (test_check_release.GateTests.test_cycle) ... ok
+test_example_not_denominator (test_check_release.GateTests.test_example_not_denominator) ... ok
+test_missing_component_help (test_check_release.GateTests.test_missing_component_help) ... ok
+test_missing_duplicate_rows (test_check_release.GateTests.test_missing_duplicate_rows) ... ok
+test_missing_requirement (test_check_release.GateTests.test_missing_requirement) ... ok
+test_missing_runtime_index (test_check_release.GateTests.test_missing_runtime_index) ... ok
+test_open_graph (test_check_release.GateTests.test_open_graph) ... ok
+test_owner_approval_missing (test_check_release.GateTests.test_owner_approval_missing) ... ok
+test_reclassify_required (test_check_release.GateTests.test_reclassify_required) ... ok
+test_report_mismatch (test_check_release.GateTests.test_report_mismatch) ... ok
+test_runtime_host_mismatch (test_check_release.GateTests.test_runtime_host_mismatch) ... ok
+test_skip_not_pass (test_check_release.GateTests.test_skip_not_pass) ... ok
+test_stale_candidate (test_check_release.GateTests.test_stale_candidate) ... ok
+test_suppressed_feature (test_check_release.GateTests.test_suppressed_feature) ... ok
+test_synthetic_complete_graph (test_check_release.GateTests.test_synthetic_complete_graph) ... ok
+test_tampered_report (test_check_release.GateTests.test_tampered_report) ... ok
+test_unapproved_digest (test_check_release.GateTests.test_unapproved_digest) ... ok
+test_unknown_requirement_gate (test_check_release.GateTests.test_unknown_requirement_gate) ... ok
+test_unrelated_runtime_capture (test_check_release.GateTests.test_unrelated_runtime_capture) ... ok
+test_unverified_reference_lock (test_check_release.GateTests.test_unverified_reference_lock) ... ok
+test_wrong_archive (test_check_release.GateTests.test_wrong_archive) ... ok
+test_wrong_backend (test_check_release.GateTests.test_wrong_backend) ... ok
+test_count_and_size_limits (test_evidence_store.Staging.test_count_and_size_limits) ... ok
+test_different_existing_object_never_overwritten (test_evidence_store.Staging.test_different_existing_object_never_overwritten) ... ok
+test_empty_cli_is_json (test_evidence_store.Staging.test_empty_cli_is_json) ... ok
+test_empty_raw_log (test_evidence_store.Staging.test_empty_raw_log) ... ok
+test_existing_owner_writable_rejected (test_evidence_store.Staging.test_existing_owner_writable_rejected) ... ok
+test_late_conflict_no_committed_manifest (test_evidence_store.Staging.test_late_conflict_no_committed_manifest) ... ok
+test_no_follow_existing_object (test_evidence_store.Staging.test_no_follow_existing_object) ... ok
+test_non_owned_mode (test_evidence_store.Staging.test_non_owned_mode) ... ok
+test_roles_do_not_verify_semantics (test_evidence_store.Staging.test_roles_do_not_verify_semantics) ... ok
+test_roundtrip_idempotent_order_independent (test_evidence_store.Staging.test_roundtrip_idempotent_order_independent) ... ok
+test_second_hash_mismatch_publishes_nothing (test_evidence_store.Staging.test_second_hash_mismatch_publishes_nothing) ... ok
+test_symlink_to_private_input_rejected (test_evidence_store.Staging.test_symlink_to_private_input_rejected) ... ok
+test_unknown_role_duplicate_and_empty_archive (test_evidence_store.Staging.test_unknown_role_duplicate_and_empty_archive) ... ok
+test_exact_pinned_version (test_qualify_core.Collector.test_exact_pinned_version) ... ok
+test_harness_counts_reject_empty_and_filtered (test_qualify_core.Collector.test_harness_counts_reject_empty_and_filtered) ... ok
+test_manifest_tracks_lock_and_source_changes (test_qualify_core.Collector.test_manifest_tracks_lock_and_source_changes) ... ok
+test_complete_source_plan_including_empty_suites (test_qualify_harness.Harness.test_complete_source_plan_including_empty_suites) ... ok
+test_entry_point_exit_zero_command_missing_empty_suite_is_blocked (test_qualify_harness.Harness.test_entry_point_exit_zero_command_missing_empty_suite_is_blocked) ... ok
+test_harness_source_and_test_identity_checked (test_qualify_harness.Harness.test_harness_source_and_test_identity_checked) ... ok
+test_missing_empty_and_duplicate_suites_not_hidden_by_grand_total (test_qualify_harness.Harness.test_missing_empty_and_duplicate_suites_not_hidden_by_grand_total) ... ok
+test_new_vertical_harness_is_required (test_qualify_harness.Harness.test_new_vertical_harness_is_required) ... ok
+test_source_only_cli_no_compiler_paths_and_never_qualified (test_qualify_harness.Harness.test_source_only_cli_no_compiler_paths_and_never_qualified) ... ok
+test_target_cfg_changes_expected_cases_not_failure_mask (test_qualify_harness.Harness.test_target_cfg_changes_expected_cases_not_failure_mask) ... ok
+test_wrong_module_same_leaf_and_correct_total_are_rejected (test_qualify_harness.Harness.test_wrong_module_same_leaf_and_correct_total_are_rejected) ... ok
+test_cli_reports_blocked_exit_two (test_r00_collect.CollectTests.test_cli_reports_blocked_exit_two) ... ok
+test_existing_output_refuses (test_r00_collect.CollectTests.test_existing_output_refuses) ... ok
+test_missing_source_stops_before_runtime (test_r00_collect.CollectTests.test_missing_source_stops_before_runtime) ... ok
+test_synthetic_collection_preserves_draft_and_objects (test_r00_collect.CollectTests.test_synthetic_collection_preserves_draft_and_objects) ... ok
+test_alias_collision_and_unknown_categories (test_reconcile_catalog.ReconcileTests.test_alias_collision_and_unknown_categories) ... ok
+test_classification_and_integer_schema (test_reconcile_catalog.ReconcileTests.test_classification_and_integer_schema) ... ok
+test_cli_byte_pins_and_determinism (test_reconcile_catalog.ReconcileTests.test_cli_byte_pins_and_determinism) ... ok
+test_exact_direction_alias_and_overrides (test_reconcile_catalog.ReconcileTests.test_exact_direction_alias_and_overrides) ... ok
+test_smoke_never_trusted (test_reconcile_catalog.ReconcileTests.test_smoke_never_trusted) ... ok
+test_comparator_rejects_bad_sample_and_length (test_reference_bench.BenchTests.test_comparator_rejects_bad_sample_and_length) ... ok
+test_hash_count_and_format (test_reference_bench.BenchTests.test_hash_count_and_format) ... ok
+test_patch_or_dev_suffix_does_not_match (test_reference_bench.BenchTests.test_patch_or_dev_suffix_does_not_match) ... ok
+test_unrelated_smoke_can_never_be_target (test_reference_bench.BenchTests.test_unrelated_smoke_can_never_be_target) ... ok
+test_wrong_digest_prevents_execution (test_reference_bench.BenchTests.test_wrong_digest_prevents_execution) ... ok
+test_verify_tamper_and_pin (test_reference_fetch.SignedFixture.test_verify_tamper_and_pin) ... ERROR
+test_bad_layout (test_reference_fetch.TarChecks.test_bad_layout) ... ok
+test_cli_and_existing_output (test_reference_fetch.TarChecks.test_cli_and_existing_output) ... ok
+test_conflicting_optional_version_is_rejected (test_reference_fetch.TarChecks.test_conflicting_optional_version_is_rejected) ... ok
+test_links_and_devices (test_reference_fetch.TarChecks.test_links_and_devices) ... ok
+test_other_release (test_reference_fetch.TarChecks.test_other_release) ... ok
+test_status_exactness (test_reference_fetch.TarChecks.test_status_exactness) ... ok
+test_valid_tar_extract_without_signature_claim (test_reference_fetch.TarChecks.test_valid_tar_extract_without_signature_claim) ... ok
+test_xz_limit (test_reference_fetch.TarChecks.test_xz_limit) ... ok
+test_bytes_modes_and_exact_export_exclusions (test_reference_revision.Fixture.test_bytes_modes_and_exact_export_exclusions) ... ok
+test_bad_lock_or_mismatched_bytes_stop_before_git (test_reference_revision.LockTests.test_bad_lock_or_mismatched_bytes_stop_before_git) ... ok
+test_aliases_flags_and_unparsed (test_reference_snapshot.SnapshotTests.test_aliases_flags_and_unparsed) ... ok
+test_bounds (test_reference_snapshot.SnapshotTests.test_bounds) ... ok
+test_digest_mismatch_never_executes (test_reference_snapshot.SnapshotTests.test_digest_mismatch_never_executes) ... ok
+test_filter (test_reference_snapshot.SnapshotTests.test_filter) ... ok
+test_filter_two_flags_and_exact_pad_grammar (test_reference_snapshot.SnapshotTests.test_filter_two_flags_and_exact_pad_grammar) ... ok
+test_help_identity (test_reference_snapshot.SnapshotTests.test_help_identity) ... ok
+test_only_exact_hwaccel_empty_emission_is_empty (test_reference_snapshot.SnapshotTests.test_only_exact_hwaccel_empty_emission_is_empty) ... ok
+test_protocol (test_reference_snapshot.SnapshotTests.test_protocol) ... ok
+test_protocol_confirmed_class_alias_is_not_universal_case_fold (test_reference_snapshot.SnapshotTests.test_protocol_confirmed_class_alias_is_not_universal_case_fold) ... ok
+test_wrong_version_rejected (test_reference_snapshot.SnapshotTests.test_wrong_version_rejected) ... ok
+test_authenticated_marker_requires_exact_bytes_and_exact_known_archive (test_source_inventory.SourceInventory.test_authenticated_marker_requires_exact_bytes_and_exact_known_archive) ... ok
+test_branch_hint_is_not_version (test_source_inventory.SourceInventory.test_branch_hint_is_not_version) ... ok
+test_cli (test_source_inventory.SourceInventory.test_cli) ... ok
+test_partial (test_source_inventory.SourceInventory.test_partial) ... ok
+test_scoped_scan (test_source_inventory.SourceInventory.test_scoped_scan) ... ok
+test_stream_pin_covers_trailing_bytes_after_tar (test_source_inventory.SourceInventory.test_stream_pin_covers_trailing_bytes_after_tar) ... ok
+
+======================================================================
+ERROR: test_verify_tamper_and_pin (test_reference_fetch.SignedFixture.test_verify_tamper_and_pin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/1d9c1485472d/ferrum-media/tests/test_reference_fetch.py", line 63, in test_verify_tamper_and_pin
+    run(['--quick-generate-key','Local R00 test','ed25519','sign','1d'])
+  File "/workspace/scratch/1d9c1485472d/ferrum-media/tests/test_reference_fetch.py", line 61, in run
+    def run(args): return subprocess.run(g+args,check=True,capture_output=True,timeout=60).stdout
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['gpg', '--no-options', '--batch', '--homedir', '/tmp/tmp4ful5z99/signer', '--pinentry-mode', 'loopback', '--passphrase', '', '--quick-generate-key', 'Local R00 test', 'ed25519', 'sign', '1d']' returned non-zero exit status 2.
+
+----------------------------------------------------------------------
+Ran 88 tests in 4.661s
+
+FAILED (errors=1)
+{"classification": "UNVERIFIED", "commands": 0, "complete": false, "issues": 1}
+{"classification": "MISMATCH", "commands": 1, "complete": false, "issues": 1}
+{"classification": "MISMATCH", "commands": 1, "complete": false, "issues": 1}
+{"classification": "MISMATCH", "commands": 1, "complete": false, "issues": 1}
+{"classification": "MISMATCH", "commands": 1, "complete": false, "issues": 1}

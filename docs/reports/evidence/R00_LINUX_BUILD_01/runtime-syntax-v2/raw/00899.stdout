@@ -1,0 +1,10 @@
+Demuxer webp_anim [Animated WebP]:
+Animated WebP demuxer AVOptions:
+  -min_delay         <int>        .D......... minimum valid delay between frames (in milliseconds) (from 0 to 60000) (default 10)
+  -max_webp_delay    <int>        .D......... maximum valid delay between frames (in milliseconds) (from 0 to 1.67772e+07) (default 16777215)
+  -default_delay     <int>        .D......... default delay between frames (in milliseconds) (from 0 to 60000) (default 100)
+  -ignore_loop       <boolean>    .D......... ignore loop setting (default true)
+  -usebgcolor        <boolean>    .D......... use background color from ANIM chunk (default false)
+
+
+Exiting with exit code 0

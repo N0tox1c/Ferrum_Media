@@ -1,0 +1,12 @@
+[workspace]
+resolver = "2"
+
+[package]
+name = "fm-r02-draft"
+version = "0.0.1"
+edition = "2021"
+rust-version = "1.85.1"
+publish = false
+
+[dependencies]
+fm-core = { path = "../../crates/fm-core" }

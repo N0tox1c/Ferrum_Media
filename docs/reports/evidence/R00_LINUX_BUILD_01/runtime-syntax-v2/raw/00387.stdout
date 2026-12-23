@@ -1,0 +1,5 @@
+Decoder pcm_s8_planar [PCM signed 8-bit planar]:
+    General capabilities: dr1 paramchange 
+    Threading capabilities: none
+
+Exiting with exit code 0

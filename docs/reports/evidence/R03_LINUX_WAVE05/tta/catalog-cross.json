@@ -1,0 +1,97 @@
+{
+  "scope": "native TTA1 PCM16 mono/stereo, independent full-file/seek table generator outside product; exact PCM both ways",
+  "driver_sha": "fb6d300dcfdc41656ac51e2d207ac8fc946e62132be46053771e4f2e07afcbc9",
+  "ffmpeg_sha": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe_sha": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "result": "PASS",
+  "cases": [
+    {
+      "channels": 1,
+      "rate": 8000,
+      "frames": 1,
+      "signal": "silent",
+      "packets": 1,
+      "pcm_bytes": 2,
+      "pcm_sha": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "native_tta_sha": "a5e8f7c4cc8da88f350095e98cf0ff3f7a48ca6e4032b013a47fe495bc3e4baa",
+      "reference_tta_sha": "9291e363799dcfe8d3d410cba37742b4cf9359024feef6c5a7365812d82bc4f7"
+    },
+    {
+      "channels": 2,
+      "rate": 44100,
+      "frames": 1,
+      "signal": "edge",
+      "packets": 1,
+      "pcm_bytes": 4,
+      "pcm_sha": "af7dbb0b76a10012c5a38e9780fa9e43ba878a9e87a3c05cde5039f8fee47960",
+      "native_tta_sha": "d5293878d20f2816965809a99b0263f0ede42aed15e9d5f17d8d3f7c8b85d60e",
+      "reference_tta_sha": "68e8df1bb59dbf3af58ea53838536c41b62c6ba5f136be24704683d031498d5d"
+    },
+    {
+      "channels": 1,
+      "rate": 8000,
+      "frames": 16721,
+      "signal": "sine",
+      "packets": 3,
+      "pcm_bytes": 33442,
+      "pcm_sha": "ae1df632f7615b6249e205e08f45f026763db0486be1288ace2d05f7ea12c289",
+      "native_tta_sha": "706f8486e626b68476b6e16e950cc082fd40420d43b9513b0a26301b7b458796",
+      "reference_tta_sha": "88d28795a65790a7852324a9b360477205cdeaf588e129ba972eab2b24614dae"
+    },
+    {
+      "channels": 2,
+      "rate": 8000,
+      "frames": 16719,
+      "signal": "noise",
+      "packets": 3,
+      "pcm_bytes": 66876,
+      "pcm_sha": "c35ff218d032d8f92872121ebdddf861eeecddd23a5ea285858b659950a9ef1b",
+      "native_tta_sha": "8708f2a8ce365f0a76036b0ca4db445d3ec1f77422ca763935e95db17560f095",
+      "reference_tta_sha": "edc37b1857be7cc745383d1785a69aaea1f4d86dec5ea7bfd0c0f042297001f8"
+    },
+    {
+      "channels": 2,
+      "rate": 44100,
+      "frames": 46253,
+      "signal": "edge",
+      "packets": 2,
+      "pcm_bytes": 185012,
+      "pcm_sha": "ad2db89371f2fc942e5a70b2e9d37e62b90995c90d700ae14386d2317aa28669",
+      "native_tta_sha": "b3ca522c280a2a0668d2f0d2710ac0d6ec8bd70214db39c04998a96c3a517ef9",
+      "reference_tta_sha": "3fbfa6bc3874c5d50bc315e777d1f5252cf31eae995757be33ae5b4826160e24"
+    },
+    {
+      "channels": 1,
+      "rate": 96000,
+      "frames": 127,
+      "signal": "noise",
+      "packets": 1,
+      "pcm_bytes": 254,
+      "pcm_sha": "cfe820bea5a9a5c09e4a90c1925fc6367441e6ff6e5b12a3f665a5f58115a65d",
+      "native_tta_sha": "83aaf6395064b5044ef7b7b9ea9280be47a7dce4c225b5a4433d15268b6d1f53",
+      "reference_tta_sha": "f369b8fb0fc5839e29b970cf1baa2ce6f08a324f293494e7d8239b11b9c96eb1"
+    },
+    {
+      "channels": 2,
+      "rate": 96000,
+      "frames": 65536,
+      "signal": "noise",
+      "packets": 1,
+      "pcm_bytes": 262144,
+      "pcm_sha": "ff77929ce67bf6c40e9c973c1eba94520289fd46962e5f319c58d53089e6d774",
+      "native_tta_sha": "0047eec4739027a9b17a8ebb43f33acbecd1e838a8f45a32b16b2d3d3d5f1cb4",
+      "reference_tta_sha": "631f1de29251cd1ac561f611835542dc636fcafb7844e4abbea16eb041b8f091"
+    },
+    {
+      "channels": 1,
+      "rate": 44100,
+      "frames": 8192,
+      "signal": "silent",
+      "packets": 1,
+      "pcm_bytes": 16384,
+      "pcm_sha": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+      "native_tta_sha": "43ccb961678ff0359c681cb0856d6f13660200121c74607c7c37bf0a57a29eb0",
+      "reference_tta_sha": "bcde61b96514d445b8decd5baf5943221668612c687c0db93223c8262ebdb7f7"
+    }
+  ]
+}

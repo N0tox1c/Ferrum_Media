@@ -1,0 +1,9 @@
+Encoder g726 [G.726 ADPCM]:
+    General capabilities: dr1 small reorderedopaque 
+    Threading capabilities: none
+    Supported sample formats: s16
+g726 AVOptions:
+  -code_size         <int>        E...A...... Bits per code (from 2 to 5) (default 4)
+
+
+Exiting with exit code 0

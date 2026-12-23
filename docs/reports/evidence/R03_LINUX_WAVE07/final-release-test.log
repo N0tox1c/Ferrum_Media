@@ -1,0 +1,220 @@
+   Compiling log v0.4.35
+   Compiling bytemuck v1.25.2
+   Compiling lazy_static v1.5.1
+   Compiling bitflags v1.3.2
+   Compiling arrayvec v0.7.9
+   Compiling cfg-if v1.0.5
+   Compiling encoding_rs v0.8.35
+   Compiling fm-core v0.0.1 (/workspace/scratch/1d9c1485472d/ferrum-media/crates/fm-core)
+   Compiling symphonia-core v0.5.5
+   Compiling symphonia-codec-aac v0.5.5 (/workspace/scratch/1d9c1485472d/ferrum-media/drafts/r03/patches/symphonia-codec-aac)
+   Compiling symphonia-metadata v0.5.5
+   Compiling symphonia-utils-xiph v0.5.5
+   Compiling symphonia-codec-vorbis v0.5.5
+   Compiling symphonia-bundle-mp3 v0.5.5
+   Compiling fm-r03-draft v0.0.1 (/workspace/scratch/1d9c1485472d/ferrum-media/drafts/r03)
+    Finished `release` profile [optimized] target(s) in 30.35s
+     Running unittests src/lib.rs (/workspace/scratch/1d9c1485472d/ferrum-r03-wave07.0veModOn/target/release/deps/fm_r03_draft-a2dcdbb1f6b4c188)
+
+running 186 tests
+test aac_decode::tests::asc_profile ... ok
+test ac3_parser::tests::arbitrary_chunks_and_vbr_preserve_exact_payloads_positions_and_sample_times ... ok
+test ac3_parser::tests::eof_reset_format_change_and_corrupt_prefix_fail_closed ... ok
+test ac3_parser::tests::backpressure_cancellation_budget_retry_and_timeline_overflow ... ok
+test ac3_parser::tests::frame_table_layout_and_reserved_cases ... ok
+test adts::tests::all_single_split_points_and_bytewise_multiframe ... ok
+test adts::tests::bounded_8191_backpressure_and_final_drain ... ok
+test adts::tests::eof_changes_and_bad_sync_never_conceal_partial_or_bad_frames ... ok
+test adts::tests::field_checks_and_all_rates ... ok
+test adts::tests::known_44100_stereo_frame_and_exact_one_frame_requirement ... ok
+test aac_decode::tests::reject_empty_au_missing_element_and_unhandled_extension ... ok
+test alac::tests::registry_precise_cookie_backpressure_unknown_time_budget_and_drain ... ok
+test alac::tests::actual_reference_compressed_stereo_short_fir_rice_vector ... ok
+test alac::tests::config_matches_36_byte_box_and_rejects_impossible_caps ... ok
+test alac::tests::rice_symbols_roundtrip_including_zero_run_escape_and_k1 ... ok
+test alac::tests::rejects_extra_elements_shifted_lanes_truncated_bits_and_wrong_duration ... ok
+test bmp::tests::all_four_padding_widths_preserve_channels_and_rows ... ok
+test aac_decode::tests::mono_lc_three_stateful_reference_frames ... ok
+test bmp::tests::all_extents_and_declared_shape_are_checked_before_allocating ... ok
+test bmp::tests::unsupported_headers_metadata_and_reserved_fields_are_never_ignored ... ok
+test adts::tests::packet_bsf_preserves_provenance_timing_flags_tags_and_refuses_side_data ... ok
+test bmp::tests::exact_bottom_up_input_and_canonical_encoding ... ok
+test bmp::tests::top_down_reorders_once_and_extreme_height_never_overflows ... ok
+test bsf::tests::registered_exact_selection_configuration_epoch_and_zero_copy ... ok
+test bsf::tests::actual_hevc_registry_preserves_timing_and_parameter_sets ... ok
+test flac_decode::tests::extended_number_and_explicit_sample_rates_validate_before_decode ... ok
+test bsf::tests::actual_h264_registry_filters_and_preserves_packet_clock ... ok
+test flac_decode::tests::assignments_and_odd_side_include_both_pcm_extremes ... ok
+test flac_decode::tests::published_one_sample_vector_including_wasted_bits_and_both_crcs ... ok
+test flac_decode::tests::fixed_orders_zero_through_four_and_lpc_order32 ... ok
+test flac_decode::tests::rejects_trailing_reserved_nonzero_padding_oversize_and_prediction_overflow ... ok
+test flac::tests::actual_flac_factories_roundtrip_nonzero_sample_number_and_crc ... ok
+test flac_decode::tests::rice4_rice5_two_partitions_and_signed_unfolding ... ok
+test flac_encode::tests::bounded_intake_and_short_final_block ... ok
+test flac_decode::tests::variable_sample_span_checks_its_last_position_but_not_a_fixed_frame_index ... ok
+test g711::tests::invalid_or_unbudgeted_packet_returns_original_input ... ok
+test g711::tests::catalog_exercises_native_backpressure_timing_and_both_laws ... ok
+test flac_encode::tests::shortest_number_fields_and_exact_rate_representations ... ok
+test g711::tests::published_wire_layout_extrema_silences_and_segments ... ok
+test gif::tests::aligned_high_width_eoi_accepts_only_one_inert_zero_octet ... ok
+test g711::tests::rejects_missing_or_inconsistent_timing_without_retaining_samples ... ok
+test gif::tests::exact_extent_eoi_and_subblock_completeness_are_required ... ok
+test gif::tests::kwkwk_and_interlace_local_table_match_independent_rasters ... ok
+test flac_encode::tests::golden_constant_frame_and_check_polynomials ... ok
+test flac_encode::tests::fixed_predictions_compete_with_real_verbatim_and_constant_cost ... ok
+test gif::tests::reject_timing_transparency_metadata_and_multiple_frames ... ok
+test gif::tests::size_limits_checked_before_allocation ... ok
+test alac::tests::compressed_and_escape_are_distinct_bit_exact_paths ... ok
+test g711::tests::exhaustive_codewords_and_monotonic_pcm16_quantization ... ok
+test h264::tests::malformed_or_unsupported_au_fails_atomically ... ok
+test h264::tests::only_well_framed_sps_independent_prefix_sei_is_allowed ... ok
+test h264::tests::invalid_config_never_yields_partial_session ... ok
+test h264::tests::supported_widths_and_idr_self_containment ... ok
+test h264::tests::multi_set_hydration_inserts_only_absent_identities ... ok
+test hevc::tests::complete_irap_injects_only_missing_config_all_widths ... ok
+test hevc::tests::configuration_validation_links_sets_and_forbids_unknown_arrays ... ok
+test hevc::tests::errors_are_atomic_and_unsupported_content_is_not_silently_removed ... ok
+test ima::tests::metadata_timestamps_and_count_never_silently_disappear ... ok
+test ima::tests::invalid_headers_partial_groups_and_packet_limit ... ok
+test ima::tests::mono_nibble_order_rounding_and_predicted_first_frame ... ok
+test ima::tests::provider_returns_timed_budgeted_frame_backpressure_drain_reset ... ok
+test ima::tests::registry_decode_only_explicit_format_and_fixed_block_validation ... ok
+test ima::tests::stereo_channel_groups_are_not_interleaved_nibbles ... ok
+test ima_encode::tests::both_saturated_endpoints_are_valid_candidates_at_large_step ... ok
+test ima::tests::saturation_and_step_index_limits_hold_on_both_channels ... ok
+test ima_encode::tests::exact_header_and_zero_error_constant_lanes ... ok
+test ima_qt::tests::carry_threshold_is_symmetric_exclusive_and_index_must_match ... ok
+test ima_qt::tests::catalog_adjacent_blocks_backpressure_epoch_and_timing ... ok
+test ima_qt::tests::channel_atoms_big_endian_saturation_and_bad_extent ... ok
+test ima_qt::tests::encoder_emits_deterministic_bounded_stereo_and_follows_decoder_carry ... ok
+test ima_qt::tests::first_nibble_is_sample_zero_header_not_emitted ... ok
+test jpeg_decode::tests::handwritten_constant_and_horizontal_ac_are_distinct ... ok
+test jpeg_decode::tests::interleaved_mcu_clips_odd_geometry_and_requires_matching_subsampling ... ok
+test jpeg_decode::tests::invalid_huffman_codes_and_runs_fail_before_output ... ok
+test jpeg_decode::tests::restart_sequence_wraparound_and_padding_are_strict ... ok
+test jpeg_decode::tests::truncated_stream_metadata_and_redefined_tables_are_not_ignored ... ok
+test jpeg_encode::tests::dc_and_zigzag_tables ... ok
+test jpeg_encode::tests::entropy_padding_and_byte_stuffing ... ok
+test jpeg_encode::tests::geometry_markers_and_exact_flat_scan ... ok
+test jpeg_encode::tests::odd_subsampled_geometry_and_frame_headers ... ok
+test mpeg2_extra::tests::both_modes_insert_once_and_preserve_alias_when_unmodified ... ok
+test mpeg2_extra::tests::bounded_failure_and_epoch_transitions ... ok
+test ima_encode::tests::rejects_partial_frames_groups_and_oversize_without_padding ... ok
+test ima_encode::tests::real_registry_one_slot_budget_timing_drain_and_new_epoch ... ok
+test ima_encode::tests::stereo_quantization_deterministic_with_measured_error_bounds ... ok
+test ima_encode::tests::no_implicit_timing_extradata_metadata_or_tail_truncation ... ok
+test mpeg2_extra::tests::preserves_packet_timings_flags_side_data_and_duplicate_tags ... ok
+test mpeg_audio::tests::eof_reset_format_change_and_corrupt_prefix_fail_closed ... ok
+test mpeg_audio::tests::headers_cover_all_versions_padding_modes_and_crc_presence ... ok
+test mpeg_audio::tests::reserved_freeformat_and_non_es_inputs_are_explicit_errors ... ok
+test mpeg_audio::tests::backpressure_cancellation_budget_retry_and_timeline_overflow ... ok
+test mpeg2_extra::tests::refuses_unsupported_config_and_ambiguous_packet_input ... ok
+test mpeg_audio_decode::tests::no_partial_output_at_one_byte_below_quota ... ok
+test mpeg_audio_decode::tests::all_layers_actual_synthesis_backpressure_drain_reset ... ok
+test gif::tests::no_palette_or_alpha_loss_and_deterministic_at_all_code_widths ... ok
+test mpeg_audio_decode::tests::layer3_underflow_not_silent_and_reset_clears_preroll ... ok
+test mpeg_audio::tests::arbitrary_chunks_and_vbr_preserve_exact_payloads_positions_and_sample_times ... ok
+test msadpcm::tests::golden_seed_chronology_negative_division_and_nibble_order ... ok
+test mpeg_audio_decode::tests::one_frame_not_free_format_no_extent_aliases ... ok
+test msadpcm::tests::factory_checks_standard_coefficients_clock_count_and_exact_payload_budget ... ok
+test msadpcm::tests::raw_deterministic_exact_seeds_boundaries_and_useful_approximation ... ok
+test msadpcm::tests::reject_invalid_shape_signed_step_predictor_and_dynamic_range ... ok
+test parser::tests::backpressure_and_quota_retries_do_not_replace_staged_bytes ... ok
+test parser::tests::cancellation_and_empty_input_do_not_seal_or_consume ... ok
+test parser::tests::malformed_partial_frame_is_not_eof_reset_discards_only_explicitly ... ok
+test parser::tests::every_byte_split_preserves_stereo_s24_samples_pts_and_tail ... ok
+test parser::tests::configuration_boundaries_and_sample_clock_overflow ... ok
+test parser::tests::one_byte_feeds_drive_real_native_s24_decoder_through_partial_last_packet ... ok
+test pcm::tests::byte_ceiling_alignment_and_exact_duration_do_not_consume_bad_inputs ... ok
+test pcm::tests::exactly_one_pending_item_and_budget_tracks_outstanding_packets ... ok
+test msadpcm::tests::stereo_header_fields_and_high_left_low_right ... ok
+test msadpcm::tests::step_ceiling_is_observable_after_overload_and_quiet_tail ... ok
+test pcm::tests::reject_empty_side_data_and_type_mismatch_before_output_allocation ... ok
+test pcx::tests::indexed_lookup_is_not_an_index_copy_or_implicit_grayscale_conversion ... ok
+test pcx::tests::reject_truncation_overrun_trailing_bytes_and_storage_amplification ... ok
+test pcx::tests::row_decoder_handles_odd_width_padding_cross_plane_runs_and_escape_literals ... ok
+test pcx::tests::strict_metadata_header_and_palette_boundaries ... ok
+test pcx::tests::canonical_writer_splits_long_runs_and_escapes_ambiguous_values ... ok
+test png::tests::all_admitted_formats_roundtrip_without_losing_invisible_rgb ... ok
+test pcm::tests::separate_public_directions_and_exact_codec_sample_matching ... ok
+test pcm::tests::seven_formats_interpret_golden_lanes_and_preserve_every_encoded_bit ... ok
+test pcm::tests::exhaustive_u8_and_signed_16bit_lane_values_through_both_directions ... ok
+test png::tests::crc_order_truncation_and_unrepresented_metadata_never_accepted ... ok
+test pnm::tests::canonical_goldens_validate_width_height_and_raster_order ... ok
+test pnm::tests::comments_and_mixed_separators_are_header_only ... ok
+test pnm::tests::hard_limits_and_last_allowed_separator ... ok
+test png::tests::golden_all_filters_split_idat_and_square_pixel_profile ... ok
+test pnm::tests::truncation_trailing_bytes_and_bad_tokens_are_never_pixels ... ok
+test qoi::tests::golden_rgb_black_run_and_literal_header ... ok
+test qoi::tests::golden_opcode_families_signed_wrap_and_alpha_retention ... ok
+test qoi::tests::initial_index_transparency_and_run_indexes_are_defined ... ok
+test qoi::tests::deterministic_roundtrip_handles_hash_collision_and_mixed_alpha ... ok
+test qoi::tests::runs_split_at_62_and_may_cross_rows ... ok
+test rawvideo::tests::all_36_tight_layouts_share_decode_storage_and_preserve_every_row_and_bit ... ok
+test qoi::tests::malformed_profiles_sizes_truncations_and_trailers_fail_without_conversion ... ok
+test rawvideo::tests::odd_subsampling_golden_planes_and_raw_high_depth_endianness ... ok
+test rawvideo::tests::profile_requires_declared_bounded_shape_without_container_tags ... ok
+test sgi::tests::encoder_counts_table_cost_and_rows_before_selecting_compression ... ok
+test sgi::tests::indexed_rows_may_be_shared_or_physically_out_of_order ... ok
+test sgi::tests::known_raw_rgb_order_and_vertical_direction_are_exact ... ok
+test sgi::tests::no_header_metadata_bad_extents_or_unknown_planes_are_accepted ... ok
+test rawvideo::tests::encode_rejects_unrepresentable_frame_semantics_before_allocation ... ok
+test rawvideo::tests::decode_rejects_bad_packet_and_preserves_opaque_input_on_error ... ok
+test rawvideo::tests::encode_canonicalizes_negative_stride_plane_order_and_padding_without_emitting_padding ... ok
+test text_subtitle::tests::registry_backpressure_reset_budget_and_epoch ... ok
+test sgi::tests::rle_terminal_literals_and_maximum_run_lengths ... ok
+test text_subtitle::tests::tx3g_config_prefix_clears_and_timebase ... ok
+test text_subtitle::tests::unicode_multiline_and_negative_anchor_via_catalog ... ok
+test text_subtitle::tests::webvtt_entities_escape_once_and_do_not_create_markup ... ok
+test tga::tests::canonical_packet_boundaries_and_raw_choice ... ok
+test png::tests::filter_exact_extent_and_chunk_bound_checked_with_valid_checksums ... ok
+test tga::tests::golden_odd_rectangle_in_all_four_scan_directions ... ok
+test text_subtitle::tests::rejects_metadata_timing_changes_and_non_plain_bodies ... ok
+test tga::tests::mixed_run_spanning_bottom_right_scanlines ... ok
+test sgi::tests::single_gray_row_reads_legacy_dimension_one_and_emits_2d ... ok
+test tga::tests::strict_suffix_after_raster_not_by_signature_guess ... ok
+test tiff::tests::big_endian_two_strips_allow_noop_and_honor_logical_order ... ok
+test tiff::tests::encoding_selects_strictly_smaller_payload_and_roundtrips_both_formats ... ok
+test text_subtitle::tests::rejects_invalid_text_controls_blank_lines_and_overflow ... ok
+test tiff::tests::packbits_exact_128_lengths_and_row_limits ... ok
+test tga::tests::validation_catches_geometry_metadata_truncation_and_packet_overshoot ... ok
+test tiff::tests::refuses_unsupported_tag_types_values_and_metadata_instead_of_discarding ... ok
+test tiff::tests::aliases_wrap_extra_page_and_hidden_bytes_are_rejected ... ok
+test tta::tests::crc_wrong_count_padding_truncated_unary_and_caps_reject ... ok
+test tta::tests::catalog_backpressure_drain_reset_timing_and_budget_admission ... ok
+test tta::tests::header_with_impossible_nominal_frame_is_not_advertised ... ok
+test h264::tests::input_count_size_and_expansion_caps ... ok
+test tta::tests::whole_stream_header_rejects_encrypted_mismatches_and_wrong_frame_position ... ok
+test video::tests::actual_image_catalog_all_nineteen_profiles_and_unknown_timestamps ... ok
+test tta::tests::golden_single_samples_map_zero_positive_negative_and_crc ... ok
+test vorbis_decode::tests::priming_anchor_survives_zero_frames_and_is_cleared_on_reset ... ok
+test video::tests::image_provider_rejects_color_loss_and_insufficient_quota ... ok
+test vorbis_decode::tests::real_silent_synthesis_prime_unknown_clock_finish_and_reset ... ok
+test video::tests::qoi_srgb_metadata_is_explicit_and_unrepresentable_primaries_are_rejected ... ok
+test vorbis_decode::tests::trimmed_duration_does_not_silently_discard_overlap_samples ... ok
+test vorbis_decode::tests::compact_hostile_codebook_bound_precedes_backend ... ok
+test zlib::tests::known_stored_fixed_dynamic_and_empty_members ... ok
+test tta::tests::roundtrip_rice_thresholds_stereo_extremes_and_midpoint_sign ... ok
+test vorbis_decode::tests::headers_enforce_lacing_signature_and_comment_boundaries ... ok
+test mpeg2_extra::tests::packet_and_alloc_bounds_are_applied_before_insertion ... ok
+test hevc::tests::budgets_cover_configuration_nals_and_inserted_start_codes ... ok
+test zlib::tests::singleton_absent_distance_and_bad_huffman_trees ... ok
+test zlib::tests::respects_declared_history_window_and_rejects_reserved_codes ... ok
+test zlib::tests::strict_wrapper_lengths_checksum_and_block_ceiling ... ok
+test zlib::tests::deterministic_fixed_and_multiblock_stored_round_trips ... ok
+test g711::tests::reference_policy_matches_exhaustive_nearest_decoder_oracle ... ok
+
+test result: ok. 186 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running unittests src/bin/fm-codec-fixture.rs (/workspace/scratch/1d9c1485472d/ferrum-r03-wave07.0veModOn/target/release/deps/fm_codec_fixture-af39cfc81c6b9d46)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests fm_r03_draft
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

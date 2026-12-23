@@ -1,0 +1,12 @@
+Muxer ktx [KTX 1.0 (Khronos Texture) for ASTC]:
+    Common extensions: ktx.
+    Mime type: image/ktx.
+    Default video codec: astc.
+ktx_muxer AVOptions:
+  -srgb              <int>        E.......... GL internal format color space (from -1 to 1) (default auto)
+     auto            -1           E.......... Follow the encoder profile
+     linear          0            E.......... Write the linear ASTC format
+     srgb            1            E.......... Write the sRGB ASTC format
+
+
+Exiting with exit code 0

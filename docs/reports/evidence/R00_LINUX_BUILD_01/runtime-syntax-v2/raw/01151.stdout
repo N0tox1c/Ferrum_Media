@@ -1,0 +1,8 @@
+Filter anullsink
+  Do absolutely nothing with the input audio.
+    Inputs:
+       #0: default (audio)
+    Outputs:
+        none (sink filter)
+
+Exiting with exit code 0

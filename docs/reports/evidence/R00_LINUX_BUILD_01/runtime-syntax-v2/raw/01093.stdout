@@ -1,0 +1,11 @@
+Filter acontrast
+  Simple audio dynamic range compression/expansion filter.
+    Inputs:
+       #0: default (audio)
+    Outputs:
+       #0: default (audio)
+acontrast AVOptions:
+   contrast          <float>      ..F.A...... set contrast (from 0 to 100) (default 33)
+
+
+Exiting with exit code 0

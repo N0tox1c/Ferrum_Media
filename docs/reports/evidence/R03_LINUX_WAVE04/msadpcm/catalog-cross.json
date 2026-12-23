@@ -1,0 +1,64 @@
+{
+  "ref_version": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "reference_sha": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "driver": "/workspace/scratch/1d9c1485472d/ferrum-r03-ms-IciZdBMM/target/debug/fm-codec-fixture",
+  "driver_sha": "f5e6e65596e45d852275366553d50159bf85541c02ebc0e693d6264d99e6a96c",
+  "result": "PASS",
+  "hand_cross_predictors": 14,
+  "cases": [
+    {
+      "signal": "sine",
+      "channels": 1,
+      "blocks_each_direction": 2,
+      "samples_each_direction": 1000,
+      "ref_pcm": "e7901a7da260c5e3fa56b93f57b87ae9265cf1fe53300cbc31d373f0cd66f3e8",
+      "native_pcm": "da3b42bcf42b1aae247ec323ffb6fe833d18bd6bf8cfb2ed7f8430d31c755b6b",
+      "native_coded": "8415733f57de13ee5a945345ca6f4e8c17b77cf879960defe9ca7672391a1cc9"
+    },
+    {
+      "signal": "noise",
+      "channels": 1,
+      "blocks_each_direction": 2,
+      "samples_each_direction": 1000,
+      "ref_pcm": "6ec5b6f4e8f7ba9f229cd03238992c31e20fa96565bc2c874c31f02573bb3706",
+      "native_pcm": "c35731310a5ba759828c63d7f670d9ea5afeb951fd6227a1c0b427155a0c8131",
+      "native_coded": "813da277b40c3d89e053de9559b299c4ece4c013563764b8b39d8d2fba149ea2"
+    },
+    {
+      "signal": "step",
+      "channels": 1,
+      "blocks_each_direction": 2,
+      "samples_each_direction": 1000,
+      "ref_pcm": "f0545a5aeaff3f76017dcf2cc835f3a9a7015e4ac5df3e3742a8ba5d9eb21bec",
+      "native_pcm": "e9bb311927d8bd6cafe5cd56682117f69e88cab66ebbbb775dce888293833104",
+      "native_coded": "778da12bc54685b12063d71ac3d34552235c0fb5c9712527952e95bbf93af08e"
+    },
+    {
+      "signal": "sine",
+      "channels": 2,
+      "blocks_each_direction": 2,
+      "samples_each_direction": 976,
+      "ref_pcm": "72a98533ce3090b0fafceb137f138dd6ff058a31009a0d592ff76accd965550f",
+      "native_pcm": "363d1b439c19f9682bd49d669ea75c3046b4b6fb8b809d607ee7e670a19b792d",
+      "native_coded": "b08c1b7147dc590882b0f9adf2831cd9346b894a3f04dc160a0d52904b810f9f"
+    },
+    {
+      "signal": "noise",
+      "channels": 2,
+      "blocks_each_direction": 2,
+      "samples_each_direction": 976,
+      "ref_pcm": "3e4953d6b5a18f31027ce8c61ce889b8c0e0da097515d1f99efa03e5e98c97e8",
+      "native_pcm": "d990ec9de4c5858b9b942184e820396f59b94afb6901e6509a706b80be252bcf",
+      "native_coded": "d119318eb75521a5e7a7b4cdebe5ab0fec807d162cb89c1b0c3095a2a51c02b5"
+    },
+    {
+      "signal": "step",
+      "channels": 2,
+      "blocks_each_direction": 2,
+      "samples_each_direction": 976,
+      "ref_pcm": "a3711b2dd68005cebb1519a17abefe219399a3349c7c1b0ffa61fdda4c6256c0",
+      "native_pcm": "f8249d0bb43af55a523aa93cf1aca5c78f81f0feeb9fcd95aadad83b78d46008",
+      "native_coded": "7785b595696865cc4e15b5f0c5b48eadb5fab0f3ea54401ad6295391936107a3"
+    }
+  ]
+}

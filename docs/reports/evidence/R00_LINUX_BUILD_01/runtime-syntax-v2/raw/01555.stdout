@@ -1,0 +1,6 @@
+Muxer astc [ASTC (Adaptive Scalable Texture Compression)]:
+    Common extensions: astc.
+    Mime type: image/astc.
+    Default video codec: astc.
+
+Exiting with exit code 0

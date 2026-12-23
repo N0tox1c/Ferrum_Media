@@ -1,0 +1,5 @@
+Decoder sdx2_dpcm [DPCM Squareroot-Delta-Exact]:
+    General capabilities: dr1 
+    Threading capabilities: none
+
+Exiting with exit code 0

@@ -1,0 +1,4 @@
+Bit stream filter smpte436m_to_eia608
+    Supported codecs: smpte_436m_anc
+
+Exiting with exit code 0

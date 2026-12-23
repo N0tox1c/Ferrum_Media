@@ -1,0 +1,5 @@
+Decoder pcm_u32le [PCM unsigned 32-bit little-endian]:
+    General capabilities: dr1 paramchange 
+    Threading capabilities: none
+
+Exiting with exit code 0

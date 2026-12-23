@@ -1,0 +1,25 @@
+{
+  "review": "Independent Astra 6.2 scoped review",
+  "result": "PASS_BOUNDED_LINUX_SCOPE",
+  "sources": 80,
+  "source_manifest_sha256": "f74da3f153174827f987e996b16c66ab5ae4e0c110e85d313fb73ba1802a4585",
+  "candidate_sha256": {
+    "debug": "fb6d300dcfdc41656ac51e2d207ac8fc946e62132be46053771e4f2e07afcbc9",
+    "release": "31b287bde946d029af03e341af04872d05bda177ab7807cbc89889049a5fc178"
+  },
+  "test_counts": {
+    "debug": 144,
+    "release": 144
+  },
+  "differential_each": 98,
+  "reviewer_reran_both_test_binaries": true,
+  "exact_test_ids_match": true,
+  "all_scope_exit_receipts_zero": 14,
+  "release_wave05_sha256": "264b79f3e4f449082842e33d37fc300fc7210837e12ea2fed45b04b594a9f130",
+  "findings_closed": [
+    "MPEG2 internal sequence changes/multiple pictures",
+    "TTA impossible whole-stream frame-size probe"
+  ],
+  "open_p0_p2_scoped": [],
+  "qualification_limits": "Linux bounded profiles, no full R03 or gate acceptance"
+}

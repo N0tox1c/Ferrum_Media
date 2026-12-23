@@ -1,0 +1,7 @@
+Encoder nellymoser [Nellymoser Asao]:
+    General capabilities: dr1 delay small 
+    Threading capabilities: none
+    Supported sample formats: flt
+    Supported channel layouts: mono
+
+Exiting with exit code 0

@@ -1,0 +1,5 @@
+Decoder rw2 [Panasonic RW2]:
+    General capabilities: dr1 threads 
+    Threading capabilities: frame and slice
+
+Exiting with exit code 0

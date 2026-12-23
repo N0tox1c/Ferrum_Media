@@ -1,0 +1,9 @@
+Encoder prores_aw [Apple ProRes]:
+    General capabilities: dr1 threads reorderedopaque 
+    Threading capabilities: frame
+    Supported pixel formats: yuv422p10le yuv444p10le yuva444p10le
+ProRes encoder AVOptions:
+  -vendor            <string>     E..V....... vendor ID (default "fmpg")
+
+
+Exiting with exit code 0

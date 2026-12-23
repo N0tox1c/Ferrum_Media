@@ -1,0 +1,8 @@
+Demuxer sln [Asterisk raw pcm]:
+    Common extensions: sln.
+sln demuxer AVOptions:
+  -sample_rate       <int>        .D.........  (from 0 to INT_MAX) (default 8000)
+  -ch_layout         <channel_layout> .D.........  (default "mono")
+
+
+Exiting with exit code 0

@@ -1,0 +1,26 @@
+Filter paletteuse
+  Use a palette to downsample an input video stream.
+    Inputs:
+       #0: default (video)
+       #1: palette (video)
+    Outputs:
+       #0: default (video)
+paletteuse AVOptions:
+   dither            <int>        ..FV....... select dithering mode (from 0 to 8) (default sierra2_4a)
+     bayer           1            ..FV....... ordered 8x8 bayer dithering (deterministic)
+     heckbert        2            ..FV....... dithering as defined by Paul Heckbert in 1982 (simple error diffusion)
+     floyd_steinberg 3            ..FV....... Floyd and Steingberg dithering (error diffusion)
+     sierra2         4            ..FV....... Frankie Sierra dithering v2 (error diffusion)
+     sierra2_4a      5            ..FV....... Frankie Sierra dithering v2 "Lite" (error diffusion)
+     sierra3         6            ..FV....... Frankie Sierra dithering v3 (error diffusion)
+     burkes          7            ..FV....... Burkes dithering (error diffusion)
+     atkinson        8            ..FV....... Atkinson dithering by Bill Atkinson at Apple Computer (error diffusion)
+   bayer_scale       <int>        ..FV....... set scale for bayer dithering (from 0 to 5) (default 2)
+   diff_mode         <int>        ..FV....... set frame difference mode (from 0 to 1) (default 0)
+     rectangle       1            ..FV....... process smallest different rectangle
+   new               <boolean>    ..FV....... take new palette for each output frame (default false)
+   alpha_threshold   <int>        ..FV....... set the alpha threshold for transparency (from 0 to 255) (default 128)
+   debug_kdtree      <string>     ..FV....... save Graphviz graph of the kdtree in specified file
+
+
+Exiting with exit code 0

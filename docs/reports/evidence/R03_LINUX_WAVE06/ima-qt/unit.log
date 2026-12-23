@@ -1,0 +1,15 @@
+     Locking 1 package to latest compatible version
+   Compiling fm-core v0.0.1 (/workspace/scratch/1d9c1485472d/ferrum-media/crates/fm-core)
+   Compiling ima-qt-check v0.1.0 (/workspace/scratch/1d9c1485472d/r03-ima-qt.76iHRakU)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.14s
+     Running unittests src/lib.rs (/workspace/scratch/1d9c1485472d/r03-ima-qt.76iHRakU/target/debug/deps/ima_qt_check-eee8a9a5e4e80057)
+
+running 5 tests
+test ima_qt::tests::first_nibble_is_sample_zero_header_not_emitted ... ok
+test ima_qt::tests::carry_threshold_is_symmetric_exclusive_and_index_must_match ... ok
+test ima_qt::tests::channel_atoms_big_endian_saturation_and_bad_extent ... ok
+test ima_qt::tests::catalog_adjacent_blocks_backpressure_epoch_and_timing ... ok
+test ima_qt::tests::encoder_emits_deterministic_bounded_stereo_and_follows_decoder_carry ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.01s
+

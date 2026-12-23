@@ -1,0 +1,23 @@
+Bit stream filter av1_metadata
+    Supported codecs: av1
+av1_metadata_bsf AVOptions:
+  -td                <int>        ...V....B.. Temporal Delimiter OBU (from 0 to 2) (default pass)
+     pass            0            ...V....B..
+     insert          1            ...V....B..
+     remove          2            ...V....B..
+  -color_primaries   <int>        ...V....B.. Set color primaries (section 6.4.2) (from -1 to 255) (default -1)
+  -transfer_characteristics <int>        ...V....B.. Set transfer characteristics (section 6.4.2) (from -1 to 255) (default -1)
+  -matrix_coefficients <int>        ...V....B.. Set matrix coefficients (section 6.4.2) (from -1 to 255) (default -1)
+  -color_range       <int>        ...V....B.. Set color range flag (section 6.4.2) (from -1 to 1) (default -1)
+     tv              0            ...V....B.. TV (limited) range
+     pc              1            ...V....B.. PC (full) range
+  -chroma_sample_position <int>        ...V....B.. Set chroma sample position (section 6.4.2) (from -1 to 3) (default -1)
+     unknown         0            ...V....B.. Unknown chroma sample position
+     vertical        1            ...V....B.. Left chroma sample position
+     colocated       2            ...V....B.. Top-left chroma sample position
+  -tick_rate         <rational>   ...V....B.. Set display tick rate (time_scale / num_units_in_display_tick) (from 0 to UINT32_MAX) (default 0/1)
+  -num_ticks_per_picture <int>        ...V....B.. Set display ticks per picture for CFR streams (from -1 to INT_MAX) (default -1)
+  -delete_padding    <boolean>    ...V....B.. Delete all Padding OBUs (default false)
+
+
+Exiting with exit code 0

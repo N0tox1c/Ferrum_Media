@@ -1,0 +1,27 @@
+Filter aemphasis
+  Audio emphasis.
+    slice threading supported
+    Inputs:
+       #0: default (audio)
+    Outputs:
+       #0: default (audio)
+aemphasis AVOptions:
+   level_in          <double>     ..F.A....T. set input gain (from 0 to 64) (default 1)
+   level_out         <double>     ..F.A....T. set output gain (from 0 to 64) (default 1)
+   mode              <int>        ..F.A....T. set filter mode (from 0 to 1) (default reproduction)
+     reproduction    0            ..F.A....T.
+     production      1            ..F.A....T.
+   type              <int>        ..F.A....T. set filter type (from 0 to 8) (default cd)
+     col             0            ..F.A....T. Columbia
+     emi             1            ..F.A....T. EMI
+     bsi             2            ..F.A....T. BSI (78RPM)
+     riaa            3            ..F.A....T. RIAA
+     cd              4            ..F.A....T. Compact Disc (CD)
+     50fm            5            ..F.A....T. 50µs (FM)
+     75fm            6            ..F.A....T. 75µs (FM)
+     50kf            7            ..F.A....T. 50µs (FM-KF)
+     75kf            8            ..F.A....T. 75µs (FM-KF)
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

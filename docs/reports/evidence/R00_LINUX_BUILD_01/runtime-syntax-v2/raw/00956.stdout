@@ -1,0 +1,6 @@
+Encoder dpx [DPX (Digital Picture Exchange) image]:
+    General capabilities: dr1 
+    Threading capabilities: none
+    Supported pixel formats: gray rgb24 rgba abgr gray16le gray16be rgb48le rgb48be rgba64le rgba64be gbrp10le gbrp10be gbrp12le gbrp12be
+
+Exiting with exit code 0

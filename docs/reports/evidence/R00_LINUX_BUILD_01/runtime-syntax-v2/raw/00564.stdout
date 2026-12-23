@@ -1,0 +1,7 @@
+Demuxer acm [Interplay ACM]:
+    Common extensions: acm.
+generic raw demuxer AVOptions:
+  -raw_packet_size   <int>        .D.........  (from 1 to INT_MAX) (default 1024)
+
+
+Exiting with exit code 0

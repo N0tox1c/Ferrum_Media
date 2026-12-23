@@ -1,0 +1,6 @@
+Encoder yuv4 [Uncompressed packed 4:2:0]:
+    General capabilities: dr1 reorderedopaque 
+    Threading capabilities: none
+    Supported pixel formats: yuv420p
+
+Exiting with exit code 0

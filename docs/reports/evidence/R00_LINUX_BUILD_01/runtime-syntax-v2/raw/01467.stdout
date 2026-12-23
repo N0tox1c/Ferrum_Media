@@ -1,0 +1,15 @@
+Filter sobel
+  Apply sobel operator.
+    slice threading supported
+    Inputs:
+       #0: default (video)
+    Outputs:
+       #0: default (video)
+kirsch/prewitt/roberts/scharr/sobel AVOptions:
+   planes            <int>        ..FV.....T. set planes to filter (from 0 to 15) (default 15)
+   scale             <float>      ..FV.....T. set scale (from 0 to 65535) (default 1)
+   delta             <float>      ..FV.....T. set delta (from -65535 to 65535) (default 0)
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

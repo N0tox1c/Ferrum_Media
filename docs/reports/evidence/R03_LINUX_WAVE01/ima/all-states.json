@@ -1,0 +1,12 @@
+{
+  "result": "PASS",
+  "scope": "IMA WAV mono 4bit: all starting index * first nibble, then 7 transitions",
+  "starting_indices": 89,
+  "first_nibbles": 16,
+  "blocks": 1424,
+  "pcm_values": 12816,
+  "pcm_sha256": "63c1db16bf3c60f3397af64d9f2fa26da2418e27bf4bdd8641bc1a30ca5f26fe",
+  "wave_sha256": "32c5721e521c125e897ae17f26b73730fed8a30a8a79da246014766a96b3457c",
+  "ffmpeg_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "rust_sha256": "81b071f52fdac3d63be413497d05c7b3c17f75c1c5f50af013525f32f7c83709"
+}

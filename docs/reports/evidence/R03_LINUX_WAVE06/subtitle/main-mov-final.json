@@ -1,0 +1,31 @@
+{
+  "candidate": "96728e520e76b4079392efcf8e369043df69cb2079aa98105e94ef38c222161f",
+  "mode": "main",
+  "tx3g_reference_extradata_sha": "188f3a6eda57a639e0f09f149a8930b42167b9b4009bc7758b4968c64e297f8d",
+  "records": [
+    {
+      "clear": true,
+      "p": 0,
+      "d": 125
+    },
+    {
+      "clear": false,
+      "p": 125,
+      "d": 1625,
+      "original_sha": "792b6827c47155e848fd1c21d28b7fc5e5507d31d55f0f525dd5d60fd0621db6",
+      "replacement_sha": "3d1f5398e136d4c5d5cfa6490433f7856dbc79a2c32bb4ceec2f98996bbe45d3"
+    },
+    {
+      "clear": true,
+      "p": 1750,
+      "d": 250
+    },
+    {
+      "clear": false,
+      "p": 2000,
+      "d": 1000,
+      "original_sha": "443ab75fd85e18ed151a9cba0481d0c2d1d214ec308e2f69801e0ccd25eb2ce1",
+      "replacement_sha": "283fc94343540f727f2cc723a4065c4103fe058fd8fcfcea0d8aca65458f11b2"
+    }
+  ]
+}

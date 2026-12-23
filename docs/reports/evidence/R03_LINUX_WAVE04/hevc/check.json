@@ -1,0 +1,41 @@
+{
+  "profile": "Main",
+  "configuration_bytes": 110,
+  "sample_bytes": [
+    1115,
+    377,
+    1285,
+    340
+  ],
+  "NAL_types": [
+    32,
+    33,
+    34,
+    20,
+    1,
+    32,
+    33,
+    34,
+    21,
+    1
+  ],
+  "NAL_lengths": [
+    24,
+    41,
+    7,
+    1111,
+    373,
+    24,
+    41,
+    7,
+    1281,
+    336
+  ],
+  "normalized_identical": 10,
+  "pixel_bytes": 24576,
+  "pixel_sha256": "f9c4551c7b5021b30c0cb406f6372dd6db251c1b8f7fc8f9daa1f4ad0dece06e",
+  "reference_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "candidate_sha256": "58c4b88d4a557ef9d212daf20cbcc704460e53d790b5c571add719098c6cd8ea",
+  "fixture_sha256": "055e5f0e7a2e0a9c03c94683d4b236764e43fb13d089caf1b3bbece7a9205e77",
+  "source": "4 frames, IDR + CRA, Main x265 fixture; pinned FFmpeg 9.1 oracle."
+}

@@ -1,0 +1,5 @@
+Decoder adpcm_ima_xbox [ADPCM IMA Xbox]:
+    General capabilities: dr1 
+    Threading capabilities: none
+
+Exiting with exit code 0

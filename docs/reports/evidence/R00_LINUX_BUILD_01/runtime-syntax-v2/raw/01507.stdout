@@ -1,0 +1,8 @@
+Filter vfrdet
+  Variable frame rate detect filter.
+    Inputs:
+       #0: default (video)
+    Outputs:
+       #0: default (video)
+
+Exiting with exit code 0

@@ -1,0 +1,23 @@
+Filter drawbox
+  Draw a colored box on the input video.
+    Inputs:
+       #0: default (video)
+    Outputs:
+       #0: default (video)
+drawbox AVOptions:
+   x                 <string>     ..FV.....T. set horizontal position of the left box edge (default "0")
+   y                 <string>     ..FV.....T. set vertical position of the top box edge (default "0")
+   width             <string>     ..FV.....T. set width of the box (default "0")
+   w                 <string>     ..FV.....T. set width of the box (default "0")
+   height            <string>     ..FV.....T. set height of the box (default "0")
+   h                 <string>     ..FV.....T. set height of the box (default "0")
+   color             <string>     ..FV.....T. set color of the box (default "black")
+   c                 <string>     ..FV.....T. set color of the box (default "black")
+   thickness         <string>     ..FV.....T. set the box thickness (default "3")
+   t                 <string>     ..FV.....T. set the box thickness (default "3")
+   replace           <boolean>    ..FV.....T. replace color & alpha (default false)
+   box_source        <string>     ..FV.....T. use data from bounding box in side data
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

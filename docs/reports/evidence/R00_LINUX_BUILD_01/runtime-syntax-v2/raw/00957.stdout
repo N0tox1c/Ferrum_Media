@@ -1,0 +1,6 @@
+Encoder dsd_msbf [DSD (Direct Stream Digital), most significant bit first]:
+    General capabilities: variable 
+    Threading capabilities: none
+    Supported sample formats: dsd
+
+Exiting with exit code 0

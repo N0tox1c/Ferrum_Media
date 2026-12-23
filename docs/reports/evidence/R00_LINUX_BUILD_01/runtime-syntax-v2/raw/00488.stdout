@@ -1,0 +1,8 @@
+Decoder tta [TTA (True Audio)]:
+    General capabilities: dr1 chconf threads 
+    Threading capabilities: frame
+TTA Decoder AVOptions:
+  -password          <string>     .D..A...... Set decoding password
+
+
+Exiting with exit code 0

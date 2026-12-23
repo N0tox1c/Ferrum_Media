@@ -1,0 +1,21 @@
+   Compiling fm-core v0.0.1 (/workspace/scratch/1d9c1485472d/ferrum-media/crates/fm-core)
+   Compiling fm-r03-draft v0.0.1 (/workspace/scratch/1d9c1485472d/ferrum-media/drafts/r03)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.81s
+     Running unittests src/lib.rs (/tmp/fm-alac06/target/debug/deps/fm_r03_draft-bb34c10ea4fe54a8)
+
+running 6 tests
+test alac::tests::rejects_extra_elements_shifted_lanes_truncated_bits_and_wrong_duration ... ok
+test alac::tests::registry_precise_cookie_backpressure_unknown_time_budget_and_drain ... ok
+test alac::tests::rice_symbols_roundtrip_including_zero_run_escape_and_k1 ... ok
+test alac::tests::config_matches_36_byte_box_and_rejects_impossible_caps ... ok
+test alac::tests::actual_reference_compressed_stereo_short_fir_rice_vector ... ok
+test alac::tests::compressed_and_escape_are_distinct_bit_exact_paths ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 164 filtered out; finished in 0.07s
+
+     Running unittests src/bin/fm-codec-fixture.rs (/tmp/fm-alac06/target/debug/deps/fm_codec_fixture-3c200522fe88c396)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

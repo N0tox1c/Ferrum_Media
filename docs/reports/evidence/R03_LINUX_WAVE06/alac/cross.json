@@ -1,0 +1,128 @@
+{
+  "result": "PASS",
+  "oracle_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "fixture_sha256": "818e3de32dc4349e12389c8142cd4315e04f4369109b96256c0b639f876993fa",
+  "per_direction_bytes": 220686,
+  "cases": [
+    {
+      "signal": "zero",
+      "channels": 1,
+      "pcm_bytes": 16000,
+      "samples": 8000,
+      "native_packets": 2,
+      "native_escape": 0,
+      "reference_escape": 0,
+      "pcm_sha256": "f85f2c34eb2843d2aa5951ee6e8e76985655b2e3ae2cbdd76bdfd654ecf19997"
+    },
+    {
+      "signal": "sine",
+      "channels": 1,
+      "pcm_bytes": 16600,
+      "samples": 8300,
+      "native_packets": 3,
+      "native_escape": 0,
+      "reference_escape": 0,
+      "pcm_sha256": "23707a5f9b3bd32b23fdda65fd4c28f07cc2a911afe20cd744db484181066c2f"
+    },
+    {
+      "signal": "noise",
+      "channels": 1,
+      "pcm_bytes": 8192,
+      "samples": 4096,
+      "native_packets": 1,
+      "native_escape": 1,
+      "reference_escape": 1,
+      "pcm_sha256": "b44b0260aafed5865be6c9d9d8b1be76d7a0003a0316c23fcc3fa9abeaf00308"
+    },
+    {
+      "signal": "ramp",
+      "channels": 1,
+      "pcm_bytes": 8190,
+      "samples": 4095,
+      "native_packets": 1,
+      "native_escape": 0,
+      "reference_escape": 0,
+      "pcm_sha256": "11d9d80d9da07376119ca92fa9c4e93239b022bc1974164f6e209c6cfc593348"
+    },
+    {
+      "signal": "impulse",
+      "channels": 1,
+      "pcm_bytes": 16386,
+      "samples": 8193,
+      "native_packets": 3,
+      "native_escape": 1,
+      "reference_escape": 1,
+      "pcm_sha256": "b5ef511bf7269753b0140cbdbd7f0fa08b74c906fc2a60a1782596f22508d5dd"
+    },
+    {
+      "signal": "extreme",
+      "channels": 1,
+      "pcm_bytes": 8194,
+      "samples": 4097,
+      "native_packets": 2,
+      "native_escape": 1,
+      "reference_escape": 1,
+      "pcm_sha256": "a5f02b93f4bcd2aa1a6aa373e876acd6a35a86cea03c2c6f02d29b0f8e0ba95b"
+    },
+    {
+      "signal": "zero",
+      "channels": 2,
+      "pcm_bytes": 32000,
+      "samples": 8000,
+      "native_packets": 2,
+      "native_escape": 0,
+      "reference_escape": 0,
+      "pcm_sha256": "0c92bddb4e96f3ea9ec9f0f64a668255a6c15527ac09f6f119cafde60c7c4a39"
+    },
+    {
+      "signal": "sine",
+      "channels": 2,
+      "pcm_bytes": 33200,
+      "samples": 8300,
+      "native_packets": 3,
+      "native_escape": 0,
+      "reference_escape": 0,
+      "pcm_sha256": "9062ec926359376ca82bd7e8d2e3b7296e65d440076589a3963496f0a41edece"
+    },
+    {
+      "signal": "noise",
+      "channels": 2,
+      "pcm_bytes": 16384,
+      "samples": 4096,
+      "native_packets": 1,
+      "native_escape": 1,
+      "reference_escape": 1,
+      "pcm_sha256": "d0a5f9c854f67e6ff88f6d1695deea983b438c42550552c7d7b64778f10100c8"
+    },
+    {
+      "signal": "ramp",
+      "channels": 2,
+      "pcm_bytes": 16380,
+      "samples": 4095,
+      "native_packets": 1,
+      "native_escape": 0,
+      "reference_escape": 0,
+      "pcm_sha256": "b0bc83caa68c132dacec511a3fca685e2fa906e99687b1e923f690437e5977a2"
+    },
+    {
+      "signal": "impulse",
+      "channels": 2,
+      "pcm_bytes": 32772,
+      "samples": 8193,
+      "native_packets": 3,
+      "native_escape": 1,
+      "reference_escape": 1,
+      "pcm_sha256": "132e9811fa151fbe80af4eefcaaf8fc57a9f920f17467575888834e7d892bce6"
+    },
+    {
+      "signal": "extreme",
+      "channels": 2,
+      "pcm_bytes": 16388,
+      "samples": 4097,
+      "native_packets": 2,
+      "native_escape": 1,
+      "reference_escape": 1,
+      "pcm_sha256": "1ac3efaf6b38903d9353dbe72fd7748316a4a7fafa8531b152f0fe2a19d8c1cf"
+    }
+  ]
+}

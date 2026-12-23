@@ -1,0 +1,22 @@
+Filter guided
+  Apply Guided filter.
+    slice threading supported
+    Inputs:
+        dynamic (depending on the options)
+    Outputs:
+       #0: default (video)
+guided AVOptions:
+   radius            <int>        ..FV.....T. set the box radius (from 1 to 20) (default 3)
+   eps               <float>      ..FV.....T. set the regularization parameter (with square) (from 0 to 1) (default 0.01)
+   mode              <int>        ..FV.....T. set filtering mode (0: basic mode; 1: fast mode) (from 0 to 1) (default basic)
+     basic           0            ..FV.....T. basic guided filter
+     fast            1            ..FV.....T. fast guided filter
+   sub               <int>        ..FV.....T. subsampling ratio for fast mode (from 2 to 64) (default 4)
+   guidance          <int>        ..FV....... set guidance mode (0: off mode; 1: on mode) (from 0 to 1) (default off)
+     off             0            ..FV....... only one input is enabled
+     on              1            ..FV....... two inputs are required
+   planes            <int>        ..FV.....T. set planes to filter (from 0 to 15) (default 1)
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

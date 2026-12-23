@@ -1,0 +1,8 @@
+Encoder pcm_bluray [PCM signed 16|20|24-bit big-endian for Blu-ray media]:
+    General capabilities: dr1 reorderedopaque 
+    Threading capabilities: none
+    Supported sample rates: 48000 96000 192000
+    Supported sample formats: s16 s32
+    Supported channel layouts: mono stereo 3.0 3.0(back) 4.0 quad(side) 5.0(side) 5.1(side) 7.0 7.1
+
+Exiting with exit code 0

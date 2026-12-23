@@ -1,0 +1,8 @@
+Filter anull
+  Pass the source unchanged to the output.
+    Inputs:
+       #0: default (audio)
+    Outputs:
+       #0: default (audio)
+
+Exiting with exit code 0

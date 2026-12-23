@@ -1,0 +1,5 @@
+Decoder wavpack [WavPack]:
+    General capabilities: dr1 chconf threads 
+    Threading capabilities: frame
+
+Exiting with exit code 0

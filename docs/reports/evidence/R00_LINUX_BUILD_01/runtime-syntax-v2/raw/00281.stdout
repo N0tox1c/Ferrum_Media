@@ -1,0 +1,5 @@
+Decoder imm5 [Infinity IMM5]:
+    General capabilities: delay 
+    Threading capabilities: none
+
+Exiting with exit code 0

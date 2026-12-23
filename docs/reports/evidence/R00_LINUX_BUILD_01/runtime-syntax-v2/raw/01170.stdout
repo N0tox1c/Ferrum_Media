@@ -1,0 +1,15 @@
+Filter asetnsamples
+  Set the number of samples for each output audio frames.
+    Inputs:
+       #0: default (audio)
+    Outputs:
+       #0: default (audio)
+asetnsamples AVOptions:
+   nb_out_samples    <int>        ..F.A....T. set the number of per-frame output samples (from 1 to INT_MAX) (default 1024)
+   n                 <int>        ..F.A....T. set the number of per-frame output samples (from 1 to INT_MAX) (default 1024)
+   pad               <boolean>    ..F.A....T. pad last frame with zeros (default true)
+   p                 <boolean>    ..F.A....T. pad last frame with zeros (default true)
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

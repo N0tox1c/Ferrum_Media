@@ -1,0 +1,14 @@
+{
+    "streams": [
+        {
+            "codec_name": "pcm_s16le",
+            "codec_type": "audio",
+            "sample_fmt": "s16",
+            "sample_rate": "44100",
+            "channels": 1,
+            "bits_per_sample": 16,
+            "time_base": "1/44100",
+            "duration_ts": 2049
+        }
+    ]
+}

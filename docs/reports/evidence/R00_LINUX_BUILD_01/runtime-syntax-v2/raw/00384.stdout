@@ -1,0 +1,5 @@
+Decoder pcm_s64be [PCM signed 64-bit big-endian]:
+    General capabilities: dr1 paramchange 
+    Threading capabilities: none
+
+Exiting with exit code 0

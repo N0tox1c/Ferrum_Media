@@ -1,0 +1,6 @@
+Decoder mp3on4float [MP3onMP4]:
+    General capabilities: dr1 chconf 
+    Threading capabilities: none
+    Supported sample formats: fltp
+
+Exiting with exit code 0

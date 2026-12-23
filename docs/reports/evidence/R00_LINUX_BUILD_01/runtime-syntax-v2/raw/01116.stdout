@@ -1,0 +1,20 @@
+Filter afdelaysrc
+  Generate a Fractional delay FIR coefficients.
+    Inputs:
+        none (source filter)
+    Outputs:
+       #0: default (audio)
+afdelaysrc AVOptions:
+   delay             <double>     ..F.A...... set fractional delay (from 0 to 32767) (default 0)
+   d                 <double>     ..F.A...... set fractional delay (from 0 to 32767) (default 0)
+   sample_rate       <int>        ..F.A...... set sample rate (from 1 to INT_MAX) (default 44100)
+   r                 <int>        ..F.A...... set sample rate (from 1 to INT_MAX) (default 44100)
+   nb_samples        <int>        ..F.A...... set the number of samples per requested frame (from 1 to INT_MAX) (default 1024)
+   n                 <int>        ..F.A...... set the number of samples per requested frame (from 1 to INT_MAX) (default 1024)
+   taps              <int>        ..F.A...... set number of taps for delay filter (from 0 to 32768) (default 0)
+   t                 <int>        ..F.A...... set number of taps for delay filter (from 0 to 32768) (default 0)
+   channel_layout    <channel_layout> ..F.A...... set channel layout (default "stereo")
+   c                 <channel_layout> ..F.A...... set channel layout (default "stereo")
+
+
+Exiting with exit code 0

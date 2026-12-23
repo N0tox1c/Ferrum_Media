@@ -1,0 +1,4 @@
+Bit stream filter evc_frame_merge
+    Supported codecs: evc
+
+Exiting with exit code 0

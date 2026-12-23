@@ -1,0 +1,7 @@
+Demuxer gsm [raw GSM]:
+    Common extensions: gsm.
+gsm demuxer AVOptions:
+  -sample_rate       <int>        .D.........  (from 1 to 6.50753e+07) (default 8000)
+
+
+Exiting with exit code 0

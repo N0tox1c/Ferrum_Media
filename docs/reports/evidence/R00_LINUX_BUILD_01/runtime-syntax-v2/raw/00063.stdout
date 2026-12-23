@@ -1,0 +1,6 @@
+Bit stream filter source
+buffer AVOptions:
+  -time_base         <rational>   ...VA...B.. (from 0 to DBL_MAX) (default 0/1)
+
+
+Exiting with exit code 0

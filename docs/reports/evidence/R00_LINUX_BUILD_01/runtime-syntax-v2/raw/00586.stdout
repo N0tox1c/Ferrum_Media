@@ -1,0 +1,7 @@
+Demuxer aptx [raw aptX]:
+    Common extensions: aptx.
+aptx (hd) demuxer AVOptions:
+  -sample_rate       <int>        .D.........  (from 0 to INT_MAX) (default 48000)
+
+
+Exiting with exit code 0

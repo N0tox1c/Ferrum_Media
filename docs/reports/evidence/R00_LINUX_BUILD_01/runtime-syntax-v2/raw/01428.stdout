@@ -1,0 +1,12 @@
+Filter segment
+  Segment video stream.
+    Inputs:
+       #0: default (video)
+    Outputs:
+        dynamic (depending on the options)
+segment AVOptions:
+   timestamps        <string>     ..FV....... timestamps of input at which to split input
+   frames            <string>     ..FV....... frames at which to split input
+
+
+Exiting with exit code 0

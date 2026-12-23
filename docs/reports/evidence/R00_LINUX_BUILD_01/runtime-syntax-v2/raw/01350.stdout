@@ -1,0 +1,17 @@
+Filter limiter
+  Limit pixels components to the specified range.
+    slice threading supported
+    Inputs:
+       #0: default (video)
+    Outputs:
+       #0: default (video)
+limiter AVOptions:
+   min               <int>        ..FV.....T. set min value (from -1 to 65535) (default 0)
+     auto            -1           ..FV.....T. automatically use tagged signal range
+   max               <int>        ..FV.....T. set max value (from -1 to 65535) (default 65535)
+     auto            -1           ..FV.....T. automatically use tagged signal range
+   planes            <int>        ..FV.....T. set planes (from 0 to 15) (default 15)
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

@@ -1,0 +1,512 @@
+{
+ "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+ "pillow": "13.0.0",
+ "ok": 54,
+ "negatives": 11,
+ "cases": [
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "mixed",
+   "format": "gray",
+   "w": 1,
+   "h": 1,
+   "input": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+   "native": "963c2a43fac3ca7a242bc0fbeace2998dcbe3440ed25facb4f459063df0df206",
+   "reference": "c841814e265a92e9771870a33d9713fda8974638b51ec39b6c35831819fd4427"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "runs",
+   "format": "gray",
+   "w": 1,
+   "h": 1,
+   "input": "e4ff5e7d7a7f08e9800a3e25cb774533cb20040df30b6ba10f956f9acd0eb3f7",
+   "native": "c99c7ae69086d2fa4b2feff6a8a89275221562c00c9ce17529a38de997dbcf52",
+   "reference": "bfb3cf793e61ecd645f4c3542fe5d427ae55571e87552762cead435c55e8b68e"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "mixed",
+   "format": "rgb24",
+   "w": 1,
+   "h": 1,
+   "input": "3aeee5a86f749978cb3a2c4daf9033b19ece6f6cfc1c12162d5d607a607da907",
+   "native": "d6ca62a5735161e52e028697f071e7622f10d9da40b9bb73b68bcf373bbbde9d",
+   "reference": "9c3377f2360323e59e79611904f10513ba3983c76d02ec87bdb897e2156c5c75"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "runs",
+   "format": "rgb24",
+   "w": 1,
+   "h": 1,
+   "input": "f5025a9efc3018c4c8a943470abbdf016cbf63a7fd4c15dcc7bc2742d5cd5acb",
+   "native": "5446bddf6997583c1719a14a00d7891f87e65a9674e8d55d7e9e1b4cb2944971",
+   "reference": "529e5331a409dbd26a2baf87c6177f31d85a2ce6da50c1fc312127ca16f04be4"
+  },
+  {
+   "dir": "FFmpeg91-pal8-to-native",
+   "neutral": true,
+   "w": 1,
+   "h": 1,
+   "input": "64fa670ca48fb0358f7d03a370e6079c247ad6e8aca7080fee85295dff91435b",
+   "reference": "c0a19752e7727c5923dcc99e2f2ae616d0391ef812cc4a94bc0a989feed61c0e"
+  },
+  {
+   "dir": "FFmpeg91-pal8-to-native",
+   "neutral": false,
+   "w": 1,
+   "h": 1,
+   "input": "4be94f675bf1b1f9c6c7db4ae7d7ca9b7bbf4b9b09e257751212ad75ec92249b",
+   "reference": "9f4fdb496a91d26a66f7da8d6eb2b0cf14cbb463d2d2443104d12ad801acc511"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "mixed",
+   "format": "gray",
+   "w": 3,
+   "h": 3,
+   "input": "5b617a9982c786dab5903e2669dd4feff5a1f7a1e580c67f9856ac5d3771519f",
+   "native": "3cbfb3fd57ec531a8ea2ef617c711332b9fc8e7cba33d169f9bb833d95e12a55",
+   "reference": "b4d7395766ab4e3b6fb565d77c1f8ad0e0ee20e05b71b26bbcf3dcb91671a615"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "runs",
+   "format": "gray",
+   "w": 3,
+   "h": 3,
+   "input": "2c2395ea7fb1cbea19be469f72286fa15db2880a90ae0a3e3f7ace8908859e62",
+   "native": "624dcd9e84b117b94ee0f1ba412224f7137d0a4d1524e94c4516725d7279e2e4",
+   "reference": "2cf79bb5d6def01c7f5dfe5c71736b4f9eb10292cb7aa45607e702a3abeeb776"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "mixed",
+   "format": "rgb24",
+   "w": 3,
+   "h": 3,
+   "input": "1d54070b6830222f9a3948bb2bec636cc746740f74dc6a03628b0d86a6d26335",
+   "native": "063e32407b93a3dfd3cc73114609c2f404df440b09fb5e449afa2c58cc37cf92",
+   "reference": "84bc1c1c10f6af583d0c3a38df0e4b3f04d81557a50fd7f313b22b6cd906d38a"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "runs",
+   "format": "rgb24",
+   "w": 3,
+   "h": 3,
+   "input": "5b0c122e989c7ac54863109e4d10fd59a81def120d83ec2ca1f412229d3670d2",
+   "native": "fa15647ca7bc8d1207f614af32a83109a1de945d68ade6347cc9ae0183c4dd54",
+   "reference": "439d2b078f58bfba2e53819a0aaec192136e410f8aec27cf67480e3ea12b55d9"
+  },
+  {
+   "dir": "FFmpeg91-pal8-to-native",
+   "neutral": true,
+   "w": 3,
+   "h": 3,
+   "input": "f730280402bf0ab24a614fef487a79de904612c927afc14ab0d5a82cae211950",
+   "reference": "4e1ddae8915ffecddf014c7a14c88da8c4425e03fc430adc5dd01ae36498b3f5"
+  },
+  {
+   "dir": "FFmpeg91-pal8-to-native",
+   "neutral": false,
+   "w": 3,
+   "h": 3,
+   "input": "e8a5c81b00c2bebccbb2fe063d8b38b16a102443b1c91fd7eb1d2a01f59909f4",
+   "reference": "8a976bd9dc474b97689b4342f128495b8ecbdbbb2d9629291e63802e69e43d4a"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "mixed",
+   "format": "gray",
+   "w": 4,
+   "h": 5,
+   "input": "9b0ce9dd24d6d41d8e7d4cde6346d3ad74462cc1502f08bf3a20c803c758a0e8",
+   "native": "402b478c00cc2fe88aaaafa628efd073a2dbabfed8a6b12b081998dfe18ab193",
+   "reference": "23140f9b4074077d56c23f91d286d5f3f26e109179f37e480fc9662b561e930e"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "runs",
+   "format": "gray",
+   "w": 4,
+   "h": 5,
+   "input": "6c79525a3249c63a06496e266c8b8212cc1f0e260bcf9bd4cad6dc4a71d1bd34",
+   "native": "738019751101d24b41261dc971cb318d20ec527dae9aa6d0f046e6b11254c983",
+   "reference": "7490fb656f13ab7422297ed0fd8c6a2516e941b8685e870c3687e3ee602d45be"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "mixed",
+   "format": "rgb24",
+   "w": 4,
+   "h": 5,
+   "input": "9d6ebac1da6bd6d52abd0b442363533d643de4c32c371d21fa61d524dfbc1ce5",
+   "native": "eda2159470a212165c60b4547f03878a8ab0c263636b21bb7e18305cdc3b29bd",
+   "reference": "19b556cdbf697d27328b9397780c41e7583cbd88685664a934dbf5b08a2501e1"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "runs",
+   "format": "rgb24",
+   "w": 4,
+   "h": 5,
+   "input": "62b0de421294c164123eb7b5030efe9f004e54655cac6bfcaf117e2c4751a5dc",
+   "native": "3bd3dec8bd6cfdebff3f859b524c71c7c85a3830a162758fada2b04c0cb97e00",
+   "reference": "29de0a83118db10d0b1eacbfa098f6a60ffdb42e8c85d8a37247832c9a9c826e"
+  },
+  {
+   "dir": "FFmpeg91-pal8-to-native",
+   "neutral": true,
+   "w": 4,
+   "h": 5,
+   "input": "7ed8493ecb41701ae0539684292396dd4193b0fbf1cad456b076797ebbf21388",
+   "reference": "9c44196f4e91ab2c801b85a1a5790ed39db8cbfcb75e21acddfed137a6153c27"
+  },
+  {
+   "dir": "FFmpeg91-pal8-to-native",
+   "neutral": false,
+   "w": 4,
+   "h": 5,
+   "input": "fcbdc0fd655abb42de90424e90111dd0e02698d4c6fa47edb708e2947556e4eb",
+   "reference": "1d5919346c6519f4e3d6bb6417c0f9652f41ac96e98af4571a62cff3d9066ec9"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "mixed",
+   "format": "gray",
+   "w": 61,
+   "h": 2,
+   "input": "d45c8679bf8f68c0c259e70863fb8a13f12454f16fe74b630abfc7fc78452062",
+   "native": "fc27dbbc455becf2479528eed99e29ff6303720fa604240f62b2ade03000fb04",
+   "reference": "c74908ca5fff0f73843195b5956786c4733f273d93f4a56bf42efa9bffbe1ed7"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "runs",
+   "format": "gray",
+   "w": 61,
+   "h": 2,
+   "input": "b260b40ae490561c0873afde8c1515ce4f18fc7feca8057aa21805a537c59b20",
+   "native": "0b68084a45e9989be2893525a54ac79dd2f8d9d2607497771d59ee42085f30f8",
+   "reference": "d69c6d14bc34f4d76391a5b7fcb8d287a5fc71cdcab4ab4c0adad4187ddb569c"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "mixed",
+   "format": "rgb24",
+   "w": 61,
+   "h": 2,
+   "input": "39c70f570ec00955b0f578102293695b9dd722013b1f80b58a69f66b1607de56",
+   "native": "d732dc84b228f4cf93a1b0eed0b24f467d71504c8cc09384096f803e21e32d76",
+   "reference": "2b11b1a0070cef2723395c3ed2ec32b76ad0fc2f700c6b4d1dba72fc73e35c49"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "runs",
+   "format": "rgb24",
+   "w": 61,
+   "h": 2,
+   "input": "93726b0ad0b18de31943177597e37cc4e7badc3ad659e7f11b29d58919d92fcb",
+   "native": "8f8dd32c12de6497bf979af687f00e1f1876ffc26f9769fb57bb247e8328fc50",
+   "reference": "2c92e461e9f7f067c1995ba74b6235ab7fb2e176305f29de408d7fa865efcd4a"
+  },
+  {
+   "dir": "FFmpeg91-pal8-to-native",
+   "neutral": true,
+   "w": 61,
+   "h": 2,
+   "input": "7bf9831f813229c73538cd76bd30683292c4e23333abecb444ec069ea2a504c3",
+   "reference": "fbbca259ccc7a38f72a3004980eb3802722bb0cd010473f444331a40a7b63b87"
+  },
+  {
+   "dir": "FFmpeg91-pal8-to-native",
+   "neutral": false,
+   "w": 61,
+   "h": 2,
+   "input": "37f1fe66caa5502317224e6fc31e6e6f5c91e23634082cf976ee6f911157b939",
+   "reference": "bf4dc4b99e4b20773ae1ead7fc771204c068c66722c09d6ea505b522053b45d5"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "mixed",
+   "format": "gray",
+   "w": 63,
+   "h": 4,
+   "input": "e01e858189f2172d5a1483899dd366fb477714ba4a7de8292e22860c519050ce",
+   "native": "f33cf56ca145d1cab724d01a59af8a92589aaccba0ce041e92c43a2928a80d0f",
+   "reference": "886d28000776d083f3d5dbe34f6f522b875e5a840d0311cf4b9f91a906524bef"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "runs",
+   "format": "gray",
+   "w": 63,
+   "h": 4,
+   "input": "19e96aca4b99e81c3f9246362e4fff2751d60cc8a6842d703ed61ce9c645b288",
+   "native": "ffc0b0fa98276edafbdfd4495f0f3d5218080a35492fe3c03158b19169d50333",
+   "reference": "bb083e4d1b7d28dbf103238e5295d216dc2174ba70c8a87fdc804317acb1b6cf"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "mixed",
+   "format": "rgb24",
+   "w": 63,
+   "h": 4,
+   "input": "5bdc82a49dba1daa7caeb918b2c3e882cf6a3c3d43b1acefd71688d795e5d2e4",
+   "native": "40b10becdadddd4e04f1b780a62172e0e7ec8d13aae258fade094385a20a7d64",
+   "reference": "b02696e99e4c3453cf72c397bbf5c12cf4e60ba467a1db7b43d53dfbe6015275"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "runs",
+   "format": "rgb24",
+   "w": 63,
+   "h": 4,
+   "input": "5c84922f0fdcc04eba67d51c02094aff0fb4c17481e06668414fc7fadfca69dd",
+   "native": "cf2786d3a94a8ed5cb854008023a287919f3da56c4ac4d846ec5b3725cad5c78",
+   "reference": "6486f2853776da504f53fc603052457cce0af1d55ddfae2b8791d049e855720a"
+  },
+  {
+   "dir": "FFmpeg91-pal8-to-native",
+   "neutral": true,
+   "w": 63,
+   "h": 4,
+   "input": "0c00f6d7c021f817ed927e996ab16afd814ba15b1484bae7b670d05cda8ec2b4",
+   "reference": "7f9c1470b9431b1361d654535c6eafea11b85a933b5727b79725fadedad44e9e"
+  },
+  {
+   "dir": "FFmpeg91-pal8-to-native",
+   "neutral": false,
+   "w": 63,
+   "h": 4,
+   "input": "0c6b2f756e45993f060eea2e79960c967fd37ccf1fb9e280a4736a0942e4629e",
+   "reference": "9777221f8edcda918b3cf6e94cbaed083735fda7461a33b93004d3ac4376625a"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "mixed",
+   "format": "gray",
+   "w": 64,
+   "h": 3,
+   "input": "9e36e11edf3fc03f438897ed409c72f226bb909b0cbf69b1ac013c04ca00ee59",
+   "native": "f473c93f09e3139c0da94846b51f5c1607f45569917a98230bd2b446a4efe4de",
+   "reference": "cb011bb3980b3fc01ac1054826d91318abc8d1917abb35970e5671ca8436ef6c"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "runs",
+   "format": "gray",
+   "w": 64,
+   "h": 3,
+   "input": "463e3fd90a3f298c881ac1efea1ff7f950422061a0bd7249e20ccc582652686d",
+   "native": "7c14dbfcee1e35709880fd536fc9bb599f9f4cc094018927f6620aa4ef93e487",
+   "reference": "eadd633f58fdb4512f2ce087a2a2dd1e12fc15a3f56ebed4fed97b273828e8d3"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "mixed",
+   "format": "rgb24",
+   "w": 64,
+   "h": 3,
+   "input": "f5fe0a22246bfe224d50ff343f9fbaa33b917662182bf189cdb1a7dd1f792db6",
+   "native": "ccb4b63f0e6fa45645af9592a0094ffbdfc78daf73040b89eca34553e272ab52",
+   "reference": "ccba76809b5ccabedaa2a8867149471568220549bf6210dff16207f24c356bca"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "runs",
+   "format": "rgb24",
+   "w": 64,
+   "h": 3,
+   "input": "446182124bbcf12c10fb5cecc788710a426364fae647f8f6cfe5558d5fcec603",
+   "native": "4626a1d5d9b02cf64440d73400b137cc2e0d80031985a300d04e944abaebc496",
+   "reference": "c4035ebdf2df086af509b25745f1065a0f612cd6385e879e06d24cf2a78fc9c6"
+  },
+  {
+   "dir": "FFmpeg91-pal8-to-native",
+   "neutral": true,
+   "w": 64,
+   "h": 3,
+   "input": "79b37e879ec0bb2dc267e5142d51624c3ca294751159056265118bafa55bc40d",
+   "reference": "26a0c64cb363562c867b9b2e9c6d1ea55261248a9f34c03df93bcb8b58d18cdd"
+  },
+  {
+   "dir": "FFmpeg91-pal8-to-native",
+   "neutral": false,
+   "w": 64,
+   "h": 3,
+   "input": "cf2e6a5f13fe5b34a0f046c4a55c0f1591d8686bb72f0cb38ceb6b8d15c38736",
+   "reference": "5e2fdb439009ec745fff129e3efc8bdadecc5c643c969bd2ddec4a14e9b1b9d9"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "mixed",
+   "format": "gray",
+   "w": 127,
+   "h": 7,
+   "input": "c6bf127fb25b6fd18b15d71ef7332219fa02600099944fb6c66f2c825f6c44fd",
+   "native": "65ac22fe238377b4c757446ed04035dfb1dfb8088c2765c4a9f188a31cbb81ab",
+   "reference": "4d3b429a27c7137e3082fecb438f59f3ef7a4fa9f326c25d61323dd304ec6960"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "runs",
+   "format": "gray",
+   "w": 127,
+   "h": 7,
+   "input": "c52e80a83ff956625fbb83a66bdde69d2656dec848ae8601da18d01ec51697c3",
+   "native": "05dce08132820c82b9faad7e8700e609b05b124d9dd44caa4f9f2fc3d68e97c6",
+   "reference": "4bf95bb1debab7739a025727ac6b0e28087eada8a0d79b59175e0a91c78a4b92"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "mixed",
+   "format": "rgb24",
+   "w": 127,
+   "h": 7,
+   "input": "c7a8f7cf4d8e479ff298f3ade10a9edcc8369c7c7998c082436158e4897bb8cf",
+   "native": "71744cdcb0ebc99a7211ab3777497146f0b437e3ff2b649b365c2633fd571ce9",
+   "reference": "8e72d9f7391e0acbda88d07e2326e725ec0d8807dd33c5bb86aba00ac01ba302"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "runs",
+   "format": "rgb24",
+   "w": 127,
+   "h": 7,
+   "input": "8b87618fd714e817c565c30693975d4650c7411c1597d06af78eb16d2b31a7e2",
+   "native": "8e4de56de400d953c66d89bd22f9cc6ec683a2f0c38e1d6b39dff74e79a81017",
+   "reference": "e1d41fb3b013dfc14cb1e14c23743f1bc61aa2121e6c75fe5bea0469a261c638"
+  },
+  {
+   "dir": "FFmpeg91-pal8-to-native",
+   "neutral": true,
+   "w": 127,
+   "h": 7,
+   "input": "74094cfdaf97230c1c018ce8abd3a575844f3846e41cfc6da45e24441cae2c97",
+   "reference": "ba29daf8fa5aa42b54c61c594de69f4c999bf7206e7b7ccfa20bc0562efa1180"
+  },
+  {
+   "dir": "FFmpeg91-pal8-to-native",
+   "neutral": false,
+   "w": 127,
+   "h": 7,
+   "input": "1041547d941e4206bbcfaef1a1a98553c044c6c1bd2996175942e325b525cebf",
+   "reference": "d8cf301e7d5c44163438c463499072e9d5661ceacee334bb3e696425ce72a78a"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "mixed",
+   "format": "gray",
+   "w": 129,
+   "h": 11,
+   "input": "57cdf967067f58037e3ebca1f44f664c4c410073a955d8574e8a1d71a2fbe743",
+   "native": "cabba52612a3eb94b4d51be60c32f74928ad46e202a29ca19d9abc36d6a56308",
+   "reference": "a40aa328e956e0d44ec1524143ef69f1dfc8dd568ebcf30d2b56b30570f4d553"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "runs",
+   "format": "gray",
+   "w": 129,
+   "h": 11,
+   "input": "b8216c744b460967b63b01f8d5bfe7dd9a524edef3996dd4c983a6969cc7151f",
+   "native": "38cb8d1a3a3ad7a62678aee9616f51e452bf15ba721ae23eb53166390387c1b7",
+   "reference": "58ecce86ed631f319cd7ec7e5cd3284accad1e85ccc3d000ef9fc97200aa4fb6"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "mixed",
+   "format": "rgb24",
+   "w": 129,
+   "h": 11,
+   "input": "1727ad487219f11fbe60615931a8c4d36db74ff9ca261fe80a60af4e5e94bc90",
+   "native": "15823ad5d66026f9388b984fea9525a5def6f44cc855dee9a354b8692bf407a9",
+   "reference": "cfbef1c8c6855535ae4e7d07cdcfae625b16462c8f0e906ac142ed43e0032626"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "runs",
+   "format": "rgb24",
+   "w": 129,
+   "h": 11,
+   "input": "eac900ed7e869b3dc7fbb062bae1d22f79274e0726c2c7f3c3ba84ee7e93d49d",
+   "native": "8121d0bcc3bc802341164cb6f75fca0787a0cfadf35e0e1c85351e9753aa6a61",
+   "reference": "35e37e3eb2f21a8750180ceb2723fa9776dd71bbf4115470f1685fe28654c92e"
+  },
+  {
+   "dir": "FFmpeg91-pal8-to-native",
+   "neutral": true,
+   "w": 129,
+   "h": 11,
+   "input": "5bb15b145602f75089759f525c6f76973041e29524499a1c418cde79a3ea400a",
+   "reference": "f9d221ca5b646c868f5d7a3e73c127deef9d10ca3945c8648a0756bedfca7270"
+  },
+  {
+   "dir": "FFmpeg91-pal8-to-native",
+   "neutral": false,
+   "w": 129,
+   "h": 11,
+   "input": "7530bd7dee63b6cef13e89618a25454daf150b8b7275ecec49a920471dd8cd75",
+   "reference": "f5f81bdc5b32216d4a341dfc1600ff37effc5eea7db4dfd74e6b53fda27ce667"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "mixed",
+   "format": "gray",
+   "w": 257,
+   "h": 129,
+   "input": "7d4b8eb9134b92dd196fc4310fc4066954b1b0448b697b40f4aa7204b298835d",
+   "native": "a72b1e67bd3c58d20adcb64261867f7d082008b055fd3b329e674110265b53ce",
+   "reference": "150821b4132242692251d1fdb0b8a8c46a0291890a3e6eb7d1422491777d563b"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "runs",
+   "format": "gray",
+   "w": 257,
+   "h": 129,
+   "input": "7366b55aa2c81c1d9ea83120dc6ae9f6228dc191d4dc87c97a2d4666a68c56eb",
+   "native": "5a2687caccc91d5a3e9b85bee0968094a07a01c7d4c96b471a009b22c89ef20f",
+   "reference": "74dead2e23844e8a51a01634b8573f32e4a9ca0b9caaccc2494fb2b60c8d5545"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "mixed",
+   "format": "rgb24",
+   "w": 257,
+   "h": 129,
+   "input": "0a13fe4715e44d8ad2527e8856ae7d144f1807ca662c619d2f4a1922ac748542",
+   "native": "0b664aa8b71be463adaf774dbd0471c5fb92351096e28271dd2230bd0fe576ae",
+   "reference": "b6029351ef00c2b635d8145f665decf0d1fbe170fe6c8cef9cad1418d93af6ca"
+  },
+  {
+   "dir": "native-to-FFmpeg91+Pillow-and-FFmpeg91-to-native",
+   "pattern": "runs",
+   "format": "rgb24",
+   "w": 257,
+   "h": 129,
+   "input": "ae0222bacbf9287f3c7c3c86630ac5422291db2b4a8f057739ea31d0678b979a",
+   "native": "d1e46e211d0dcef0d88bfaa49db528460d1a2532dc12680a5fb16551c0cf6ee3",
+   "reference": "c0b1aae321c33b1d83ab6fb587b64e7c80757e5bbd18a931835e21ca8ee95ede"
+  },
+  {
+   "dir": "FFmpeg91-pal8-to-native",
+   "neutral": true,
+   "w": 257,
+   "h": 129,
+   "input": "9ffc7d8886011f2eecf8d0a1151eaabfc046401253251c73a9bd62a7d4658b40",
+   "reference": "f22f56baf7f7a84643113805a4735043ef325a555e8d1a443eaf429ac30ff66d"
+  },
+  {
+   "dir": "FFmpeg91-pal8-to-native",
+   "neutral": false,
+   "w": 257,
+   "h": 129,
+   "input": "8ce0312e21c7cc9d708d6963d1665a22f7ff824f4648be7674708a9344884724",
+   "reference": "bcea47fcaa7c2ea39374d2de90a38bf4188aaa8acba4d77a266814f2c7fc945a"
+  }
+ ]
+}

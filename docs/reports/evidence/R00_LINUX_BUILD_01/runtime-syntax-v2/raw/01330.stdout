@@ -1,0 +1,17 @@
+Filter hsvkey
+  Turns a certain HSV range into transparency. Operates on YUV colors.
+    slice threading supported
+    Inputs:
+       #0: default (video)
+    Outputs:
+       #0: default (video)
+hsvkey AVOptions:
+   hue               <float>      ..FV.....T. set the hue value (from -360 to 360) (default 0)
+   sat               <float>      ..FV.....T. set the saturation value (from -1 to 1) (default 0)
+   val               <float>      ..FV.....T. set the value value (from -1 to 1) (default 0)
+   similarity        <float>      ..FV.....T. set the hsvkey similarity value (from 1e-05 to 1) (default 0.01)
+   blend             <float>      ..FV.....T. set the hsvkey blend value (from 0 to 1) (default 0)
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

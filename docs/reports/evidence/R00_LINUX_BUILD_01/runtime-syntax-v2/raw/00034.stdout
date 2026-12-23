@@ -1,0 +1,18 @@
+Bit stream filter filter_units
+    Supported codecs: apv av1 h264 hevc vvc lcevc mpeg2video vp8 vp9
+filter_units AVOptions:
+  -pass_types        <string>     ...V....B.. List of unit types to pass through the filter.
+  -remove_types      <string>     ...V....B.. List of unit types to remove in the filter.
+  -discard           <int>        ...V....B.. Remove the selected frames (from INT_MIN to INT_MAX) (default none)
+     none            -16          ...V....B.. discard none
+     default         0            ...V....B.. discard none, but can be changed after dynamically
+     nonref          8            ...V....B.. discard all non-reference frames
+     bidir           16           ...V....B.. discard all bidirectional frames
+     nonintra        24           ...V....B.. discard all frames except I frames
+     nonkey          32           ...V....B.. discard all frames except keyframes
+     all             48           ...V....B.. discard all frames
+  -discard_flags     <flags>      ...V....B.. flags to control the discard frame behavior (default 0)
+     keep_non_vcl                 ...V....B.. non-vcl units even if the picture has been dropped
+
+
+Exiting with exit code 0

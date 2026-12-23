@@ -1,0 +1,26 @@
+Bit stream filter trim
+trim AVOptions:
+  -start             <int64>      ...VA...B.. time or index marking the start of the accepted range (from I64_MIN to I64_MAX) (default I64_MIN)
+  -start_type        <int>        ...VA...B.. how to interpret start (from 0 to 4) (default pts)
+     pts             0            ...VA...B.. stream time base pts
+     dts             1            ...VA...B.. stream time base dts
+     pkt_index       2            ...VA...B.. packet index
+     msec_pt         3            ...VA...B.. milliseconds, matched against pts
+     msec_dt         4            ...VA...B.. milliseconds, matched against dts
+  -start_rel         <boolean>    ...VA...B.. interpret start relative to the first packet of the stream (default false)
+  -end               <int64>      ...VA...B.. time or index marking the end of the accepted range (from I64_MIN to I64_MAX) (default I64_MAX)
+  -end_type          <int>        ...VA...B.. how to interpret end (from 0 to 6) (default pts)
+     pts             0            ...VA...B.. stream time base pts
+     dts             1            ...VA...B.. stream time base dts
+     pkt_index       2            ...VA...B.. packet index
+     msec_pt         3            ...VA...B.. milliseconds, matched against pts
+     msec_dt         4            ...VA...B.. milliseconds, matched against dts
+     dur_ts          5            ...VA...B.. duration in stream time base
+     dur_t_msec      6            ...VA...B.. duration in milliseconds
+  -end_rel           <boolean>    ...VA...B.. interpret end relative to the first exported packet (default false)
+  -trim_packets      <boolean>    ...VA...B.. trim packets straddling a boundary instead of exporting them untouched or dropping them (default true)
+  -preroll           <boolean>    ...VA...B.. export the packets the first packet in range needs to be decodable, flagged for the decoder to drop them after decoding (default false)
+  -preroll_size      <int>        ...VA...B.. maximum number of packets held for preroll (from 1 to INT_MAX) (default 300)
+
+
+Exiting with exit code 0

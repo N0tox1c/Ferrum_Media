@@ -1,0 +1,17 @@
+Filter framepack
+  Generate a frame packed stereoscopic video.
+    Inputs:
+       #0: left (video)
+       #1: right (video)
+    Outputs:
+       #0: packed (video)
+framepack AVOptions:
+   format            <int>        ..FV....... Frame pack output format (from 0 to INT_MAX) (default sbs)
+     sbs             1            ..FV....... Views are packed next to each other
+     tab             2            ..FV....... Views are packed on top of each other
+     frameseq        3            ..FV....... Views are one after the other
+     lines           6            ..FV....... Views are interleaved by lines
+     columns         7            ..FV....... Views are interleaved by columns
+
+
+Exiting with exit code 0

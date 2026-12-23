@@ -1,0 +1,5 @@
+Decoder pcm_vidc [PCM Archimedes VIDC]:
+    General capabilities: dr1 paramchange 
+    Threading capabilities: none
+
+Exiting with exit code 0

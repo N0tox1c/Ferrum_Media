@@ -1,0 +1,10 @@
+Bit stream filter vvc_metadata
+    Supported codecs: vvc
+h266_metadata_bsf AVOptions:
+  -aud               <int>        ...V....B.. Access Unit Delimiter NAL units (from 0 to 2) (default pass)
+     pass            0            ...V....B..
+     insert          1            ...V....B..
+     remove          2            ...V....B..
+
+
+Exiting with exit code 0

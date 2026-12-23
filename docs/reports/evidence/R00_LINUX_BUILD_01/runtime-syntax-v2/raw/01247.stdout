@@ -1,0 +1,17 @@
+Filter crossfeed
+  Apply headphone crossfeed filter.
+    Inputs:
+       #0: default (audio)
+    Outputs:
+       #0: default (audio)
+crossfeed AVOptions:
+   strength          <double>     ..F.A....T. set crossfeed strength (from 0 to 1) (default 0.2)
+   range             <double>     ..F.A....T. set soundstage wideness (from 0 to 1) (default 0.5)
+   slope             <double>     ..F.A....T. set curve slope (from 0.01 to 1) (default 0.5)
+   level_in          <double>     ..F.A....T. set level in (from 0 to 1) (default 0.9)
+   level_out         <double>     ..F.A....T. set level out (from 0 to 1) (default 1)
+   block_size        <int>        ..F.A...... set the block size (from 0 to 32768) (default 0)
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

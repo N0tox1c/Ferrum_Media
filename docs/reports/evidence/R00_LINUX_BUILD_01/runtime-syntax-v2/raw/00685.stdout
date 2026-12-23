@@ -1,0 +1,9 @@
+Demuxer hca [CRI HCA]:
+    Common extensions: hca.
+hca AVOptions:
+  -hca_lowkey        <int64>      .D......... Low key used for handling CRI HCA files (from 0 to UINT32_MAX) (default 0)
+  -hca_highkey       <int64>      .D......... High key used for handling CRI HCA files (from 0 to UINT32_MAX) (default 0)
+  -hca_subkey        <int>        .D......... Subkey used for handling CRI HCA files (from 0 to 65535) (default 0)
+
+
+Exiting with exit code 0

@@ -1,0 +1,11 @@
+Bit stream filter dovi_split
+    Supported codecs: hevc
+dovi_split_bsf AVOptions:
+  -mode              <int>        ...V....B.. Which Dolby Vision components to keep in the output bitstream (from 0 to 3) (default bl)
+     bl              0            ...V....B.. Base layer only
+     bl_rpu          1            ...V....B.. Base layer with the RPU NAL
+     el              2            ...V....B.. Enhancement layer only
+     el_rpu          3            ...V....B.. Enhancement layer with the RPU NAL
+
+
+Exiting with exit code 0

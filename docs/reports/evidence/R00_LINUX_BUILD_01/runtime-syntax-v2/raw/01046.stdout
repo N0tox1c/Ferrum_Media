@@ -1,0 +1,12 @@
+Encoder rpza [QuickTime video (RPZA)]:
+    General capabilities: dr1 reorderedopaque 
+    Threading capabilities: none
+    Supported pixel formats: rgb555le
+rpza AVOptions:
+  -skip_frame_thresh <int>        E..V....... (from 0 to 24) (default 1)
+  -start_one_color_thresh <int>        E..V....... (from 0 to 24) (default 1)
+  -continue_one_color_thresh <int>        E..V....... (from 0 to 24) (default 0)
+  -sixteen_color_thresh <int>        E..V....... (from 0 to 24) (default 1)
+
+
+Exiting with exit code 0

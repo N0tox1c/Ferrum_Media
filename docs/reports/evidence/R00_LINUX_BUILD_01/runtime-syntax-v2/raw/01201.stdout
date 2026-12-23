@@ -1,0 +1,15 @@
+Filter bilateral
+  Apply Bilateral filter.
+    slice threading supported
+    Inputs:
+       #0: default (video)
+    Outputs:
+       #0: default (video)
+bilateral AVOptions:
+   sigmaS            <float>      ..FV.....T. set spatial sigma (from 0 to 512) (default 0.1)
+   sigmaR            <float>      ..FV.....T. set range sigma (from 0 to 1) (default 0.1)
+   planes            <int>        ..FV.....T. set planes to filter (from 0 to 15) (default 1)
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

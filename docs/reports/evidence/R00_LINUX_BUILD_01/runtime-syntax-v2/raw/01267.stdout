@@ -1,0 +1,14 @@
+Filter dialoguenhance
+  Audio Dialogue Enhancement.
+    Inputs:
+       #0: default (audio)
+    Outputs:
+       #0: default (audio)
+dialoguenhance AVOptions:
+   original          <double>     ..F.A....T. set original center factor (from 0 to 1) (default 1)
+   enhance           <double>     ..F.A....T. set dialogue enhance factor (from 0 to 3) (default 1)
+   voice             <double>     ..F.A....T. set voice detection factor (from 2 to 32) (default 2)
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

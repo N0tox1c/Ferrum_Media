@@ -1,0 +1,5 @@
+Decoder pcm_s24le_planar [PCM signed 24-bit little-endian planar]:
+    General capabilities: dr1 paramchange 
+    Threading capabilities: none
+
+Exiting with exit code 0

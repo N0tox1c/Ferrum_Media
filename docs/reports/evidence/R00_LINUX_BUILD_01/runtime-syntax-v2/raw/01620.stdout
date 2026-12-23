@@ -1,0 +1,6 @@
+Muxer jpeg_mpf [JPEG Multi-Picture Format]:
+    Common extensions: jpg,jpeg.
+    Mime type: image/jpeg.
+    Default video codec: mjpeg.
+
+Exiting with exit code 0

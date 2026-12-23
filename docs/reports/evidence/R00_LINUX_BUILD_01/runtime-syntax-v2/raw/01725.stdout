@@ -1,0 +1,9 @@
+file AVOptions:
+  -truncate          <boolean>    E.......... truncate existing files on write (default true)
+  -blocksize         <int>        E.......... set I/O operation maximum block size (from 1 to INT_MAX) (default INT_MAX)
+  -follow            <int>        .D......... Follow a file as it is being written (from 0 to 1) (default 0)
+  -seekable          <int>        ED......... Sets if the file is seekable (from -1 to 0) (default -1)
+  -pkt_size          <int>        ED......... Maximum packet size (from 0 to INT_MAX) (default 0)
+
+
+Exiting with exit code 0

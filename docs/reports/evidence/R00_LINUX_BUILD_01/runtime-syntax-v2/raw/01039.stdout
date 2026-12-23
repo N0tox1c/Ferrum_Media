@@ -1,0 +1,6 @@
+Encoder qtrle [QuickTime Animation (RLE) video]:
+    General capabilities: dr1 reorderedopaque 
+    Threading capabilities: none
+    Supported pixel formats: rgb24 rgb555be argb gray
+
+Exiting with exit code 0

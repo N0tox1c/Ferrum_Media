@@ -1,0 +1,373 @@
+[
+  {
+    "build_scripts": [],
+    "features": [
+      "default",
+      "std"
+    ],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "arrayvec",
+    "proc_macro": false,
+    "registry_archive_sha256": "47a64a0fd06e123e9e3cf3ad01432af17dcab8185e8023edcf184fe696f9675d",
+    "registry_url": "https://crates.io/crates/arrayvec/0.7.9",
+    "repository": "https://github.com/bluss/arrayvec",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/array_string.rs",
+        "src/arrayvec.rs",
+        "src/arrayvec_impl.rs",
+        "src/char.rs",
+        "tests/codegen/clone_copy.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "ce3bb49a3d6cf9a1ff37300653e8aeeafcc8f163066f0dd96bdcf170260f3abd",
+    "verified_vendor_files": 21,
+    "version": "0.7.9"
+  },
+  {
+    "build_scripts": [],
+    "features": [
+      "default"
+    ],
+    "license": "MIT/Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "bitflags",
+    "proc_macro": false,
+    "registry_archive_sha256": "bef38d45163c2f1dde094a7dfd33ccf595c92905c8f8f4fdc18d06fb1037718a",
+    "registry_url": "https://crates.io/crates/bitflags/1.3.2",
+    "repository": "https://github.com/bitflags/bitflags",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/lib.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "4913c17e1c9b3638ec8c05acd195d2c4398392c73d68c498efdc490bd96eed32",
+    "verified_vendor_files": 33,
+    "version": "1.3.2"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT",
+      "LICENSE-ZLIB"
+    ],
+    "locked_registry": true,
+    "name": "bytemuck",
+    "proc_macro": false,
+    "registry_archive_sha256": "95832e849adfb21180ccb6826a99da14e5d266ae5c2e668e1602cf234f153797",
+    "registry_url": "https://crates.io/crates/bytemuck/1.25.2",
+    "repository": "https://github.com/Lokathor/bytemuck",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [
+        "src/zeroable_in_option.rs"
+      ],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/allocation.rs",
+        "src/anybitpattern.rs",
+        "src/checked.rs",
+        "src/contiguous.rs",
+        "src/internal.rs",
+        "src/lib.rs",
+        "src/must.rs",
+        "src/no_uninit.rs",
+        "src/offset_of.rs",
+        "src/pod.rs",
+        "src/pod_in_option.rs",
+        "src/transparent.rs",
+        "src/zeroable.rs",
+        "src/zeroable_in_option.rs",
+        "tests/cast_slice_tests.rs",
+        "tests/doc_tests.rs",
+        "tests/offset_of_tests.rs",
+        "tests/std_tests.rs",
+        "tests/transparent.rs",
+        "tests/wrapper_forgets.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "9cb16628f81a9a32b07a3a4ad1227b27c14dd10653d4d8d264e5597e9e456a75",
+    "verified_vendor_files": 32,
+    "version": "1.25.2"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "cfg-if",
+    "proc_macro": false,
+    "registry_archive_sha256": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+    "registry_url": "https://crates.io/crates/cfg-if/1.0.5",
+    "repository": "https://github.com/rust-lang/cfg-if",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "a87b775da1b539b92828f9bbb6314392cf3ae37694f883504c0542cbe52645db",
+    "verified_vendor_files": 8,
+    "version": "1.0.5"
+  },
+  {
+    "build_scripts": [],
+    "features": [
+      "alloc",
+      "default"
+    ],
+    "license": "(Apache-2.0 OR MIT) AND BSD-3-Clause",
+    "license_files": [
+      "COPYRIGHT",
+      "LICENSE-APACHE",
+      "LICENSE-MIT",
+      "LICENSE-WHATWG"
+    ],
+    "locked_registry": true,
+    "name": "encoding_rs",
+    "proc_macro": false,
+    "registry_archive_sha256": "75030f3c4f45dafd7586dd6780965a8c7e8e285a5ecb86713e63a79c5b2766f3",
+    "registry_url": "https://crates.io/crates/encoding_rs/0.8.35",
+    "repository": "https://github.com/hsivonen/encoding_rs",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/ascii.rs",
+        "src/handles.rs",
+        "src/lib.rs",
+        "src/mem.rs",
+        "src/simd_funcs.rs",
+        "src/single_byte.rs",
+        "src/utf_8.rs",
+        "src/x_user_defined.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "dfe8138b3b5826186ea83aef0d1471d02743bdececbcd4eae6a518c4cdd4a5c7",
+    "verified_vendor_files": 99,
+    "version": "0.8.35"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "lazy_static",
+    "proc_macro": false,
+    "registry_archive_sha256": "20870f649af7073d53e38067b2a84312175d56ea15217e1b15bc83506ec50afb",
+    "registry_url": "https://crates.io/crates/lazy_static/1.5.1",
+    "repository": "https://github.com/rust-lang-nursery/lazy-static.rs",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/inline_lazy.rs",
+        "tests/test.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "6bcaa8ac524a401bcb415f6f8418c3529f6641cb74a1e5adf82e3f296a49445d",
+    "verified_vendor_files": 18,
+    "version": "1.5.1"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "log",
+    "proc_macro": false,
+    "registry_archive_sha256": "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c",
+    "registry_url": "https://crates.io/crates/log/0.4.35",
+    "repository": "https://github.com/rust-lang/log",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/lib.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "b4548895317493de484bb4cf1ba3ec1b943b48329a101065339dd09252846b2c",
+    "verified_vendor_files": 20,
+    "version": "0.4.35"
+  },
+  {
+    "build_scripts": [],
+    "features": [
+      "mp1",
+      "mp2",
+      "mp3"
+    ],
+    "license": "MPL-2.0",
+    "license_files": [],
+    "locked_registry": true,
+    "name": "symphonia-bundle-mp3",
+    "proc_macro": false,
+    "registry_archive_sha256": "4872dd6bb56bf5eac799e3e957aa1981086c3e613b27e0ac23b176054f7c57ed",
+    "registry_url": "https://crates.io/crates/symphonia-bundle-mp3/0.5.5",
+    "repository": "https://github.com/pdeljanov/Symphonia",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/layer3/requantize.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "5ecbfd998f583e54ff9c781b4a29f6e10996cf68aa7923093a6279fd59c0deb8",
+    "verified_vendor_files": 19,
+    "version": "0.5.5"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MPL-2.0",
+    "license_files": [],
+    "locked_registry": false,
+    "name": "symphonia-codec-aac",
+    "proc_macro": false,
+    "registry_archive_sha256": "4c263845aa86881416849c1729a54c7f55164f8b96111dba59de46849e73a790",
+    "registry_url": "https://crates.io/crates/symphonia-codec-aac/0.5.5",
+    "repository": "https://github.com/pdeljanov/Symphonia",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "8270a8c12a9a9d81a5875089dbb676a8073bb5d6a48ba1e3687d80684ce0ee28",
+    "verified_vendor_files": 18,
+    "version": "0.5.5"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MPL-2.0",
+    "license_files": [],
+    "locked_registry": true,
+    "name": "symphonia-codec-vorbis",
+    "proc_macro": false,
+    "registry_archive_sha256": "f025837c309cd69ffef572750b4a2257b59552c5399a5e49707cc5b1b85d1c73",
+    "registry_url": "https://crates.io/crates/symphonia-codec-vorbis/0.5.5",
+    "repository": "https://github.com/pdeljanov/Symphonia",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "ef64770e409462298419404b4afc2ea2f2c8df8ae111dd7b2d4ab4629ebe0490",
+    "verified_vendor_files": 10,
+    "version": "0.5.5"
+  },
+  {
+    "build_scripts": [],
+    "features": [
+      "default"
+    ],
+    "license": "MPL-2.0",
+    "license_files": [],
+    "locked_registry": true,
+    "name": "symphonia-core",
+    "proc_macro": false,
+    "registry_archive_sha256": "ea00cc4f79b7f6bb7ff87eddc065a1066f3a43fe1875979056672c9ef948c2af",
+    "registry_url": "https://crates.io/crates/symphonia-core/0.5.5",
+    "repository": "https://github.com/pdeljanov/Symphonia",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "826ab89a11068d98817053e9826bbb57c22b6b8cb51b2b22be51d8519e678f5c",
+    "verified_vendor_files": 31,
+    "version": "0.5.5"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MPL-2.0",
+    "license_files": [],
+    "locked_registry": true,
+    "name": "symphonia-metadata",
+    "proc_macro": false,
+    "registry_archive_sha256": "36306ff42b9ffe6e5afc99d49e121e0bd62fe79b9db7b9681d48e29fa19e6b16",
+    "registry_url": "https://crates.io/crates/symphonia-metadata/0.5.5",
+    "repository": "https://github.com/pdeljanov/Symphonia",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "4f44c358bf583a10c1f986c007124a7a118befc181c8d0b47c61a759a62dd74e",
+    "verified_vendor_files": 12,
+    "version": "0.5.5"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MPL-2.0",
+    "license_files": [],
+    "locked_registry": true,
+    "name": "symphonia-utils-xiph",
+    "proc_macro": false,
+    "registry_archive_sha256": "ee27c85ab799a338446b68eec77abf42e1a6f1bb490656e121c6e27bfbab9f16",
+    "registry_url": "https://crates.io/crates/symphonia-utils-xiph/0.5.5",
+    "repository": "https://github.com/pdeljanov/Symphonia",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "12dd80e717712bc2e840a2b9d047f8098a525027fb15d4b81ca059b5a4a7fab4",
+    "verified_vendor_files": 7,
+    "version": "0.5.5"
+  }
+]

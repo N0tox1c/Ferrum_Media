@@ -1,0 +1,6 @@
+Encoder pgm [PGM (Portable GrayMap) image]:
+    General capabilities: dr1 reorderedopaque 
+    Threading capabilities: none
+    Supported pixel formats: gray gray16be
+
+Exiting with exit code 0

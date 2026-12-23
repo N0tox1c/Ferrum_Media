@@ -1,0 +1,9 @@
+Encoder dvvideo [DV (Digital Video)]:
+    General capabilities: dr1 threads reorderedopaque 
+    Threading capabilities: frame and slice
+    Supported pixel formats: yuv411p yuv422p yuv420p
+dvvideo encoder AVOptions:
+  -quant_deadzone    <int>        E..V....... Quantizer dead zone (from 0 to 1024) (default 7)
+
+
+Exiting with exit code 0

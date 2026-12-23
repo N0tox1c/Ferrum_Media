@@ -1,0 +1,6 @@
+Encoder v210 [Uncompressed 4:2:2 10-bit]:
+    General capabilities: dr1 threads reorderedopaque 
+    Threading capabilities: frame
+    Supported pixel formats: yuv422p10le yuv422p
+
+Exiting with exit code 0

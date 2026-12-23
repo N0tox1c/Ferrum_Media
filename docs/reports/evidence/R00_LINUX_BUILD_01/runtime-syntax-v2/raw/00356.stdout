@@ -1,0 +1,5 @@
+Decoder osq [OSQ (Original Sound Quality)]:
+    General capabilities: dr1 chconf 
+    Threading capabilities: none
+
+Exiting with exit code 0

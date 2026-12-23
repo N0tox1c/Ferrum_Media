@@ -1,0 +1,7 @@
+Decoder aptx [aptX (Audio Processing Technology for Bluetooth)]:
+    General capabilities: dr1 
+    Threading capabilities: none
+    Supported sample formats: s32p
+    Supported channel layouts: stereo
+
+Exiting with exit code 0

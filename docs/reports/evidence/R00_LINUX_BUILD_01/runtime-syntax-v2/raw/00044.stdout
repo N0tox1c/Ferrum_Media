@@ -1,0 +1,14 @@
+Bit stream filter lcevc_metadata
+    Supported codecs: lcevc
+lcevc_metadata_bsf AVOptions:
+  -overscan_appropriate_flag <boolean>    ...V....B.. Set VUI overscan appropriate flag (default auto)
+  -video_format      <int>        ...V....B.. Set video format (table E-2) (from -1 to 5) (default -1)
+  -video_full_range_flag <boolean>    ...V....B.. Set video full range flag (default auto)
+  -colour_primaries  <int>        ...V....B.. Set colour primaries (table E-3) (from -1 to 255) (default -1)
+  -transfer_characteristics <int>        ...V....B.. Set transfer characteristics (table E-4) (from -1 to 255) (default -1)
+  -matrix_coefficients <int>        ...V....B.. Set matrix coefficients (table E-5) (from -1 to 255) (default -1)
+  -chroma_sample_loc_type <int>        ...V....B.. Set chroma sample location type (figure E-1) (from -1 to 5) (default -1)
+  -delete_filler     <boolean>    ...V....B.. Delete all filler (default false)
+
+
+Exiting with exit code 0

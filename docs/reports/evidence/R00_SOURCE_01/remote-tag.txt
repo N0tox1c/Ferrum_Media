@@ -1,0 +1,7 @@
+Observed using read-only git ls-remote and fetched exact tag from official public repository:
+https://github.com/FFmpeg/FFmpeg.git
+9d106a4c5a139fac2a62c349817017191217a9d8 refs/tags/n9.1
+74e4393595cf2b5857f0da925c4e0dd74ea306e5 refs/tags/n9.1^{}
+Fetched tag signature is present but not verified under the release tarball key.
+Its commit is correlated against the independently authenticated archive by
+full corresponding file-byte comparison, independently reproduced.

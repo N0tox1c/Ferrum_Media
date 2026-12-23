@@ -1,0 +1,24 @@
+Bit stream filter eia608_to_smpte436m
+    Supported codecs: eia_608
+eia608_to_smpte436m bitstream filter AVOptions:
+  -line_number       <unsigned>   ........B.. line number -- you probably want 9 or 11 (from 0 to 65535) (default 9)
+  -wrapping_type     <unsigned>   ........B.. wrapping type (from 0 to 255) (default vanc_frame)
+     vanc_frame                   ........B.. VANC frame (interlaced or segmented progressive frame)
+     vanc_field_1                 ........B.. VANC field 1
+     vanc_field_2                 ........B.. VANC field 2
+     vanc_progressive_frame              ........B.. VANC progressive frame
+  -sample_coding     <unsigned>   ........B.. payload sample coding (from 0 to 255) (default 8bit_luma)
+     8bit_luma                    ........B.. 8-bit component luma samples
+     8bit_color_diff              ........B.. 8-bit component color difference samples
+     8bit_luma_and_color_diff              ........B.. 8-bit component luma and color difference samples
+     10bit_luma                   ........B.. 10-bit component luma samples
+     10bit_color_diff              ........B.. 10-bit component color difference samples
+     10bit_luma_and_color_diff              ........B.. 10-bit component luma and color difference samples
+     8bit_luma_parity_error              ........B.. 8-bit component luma samples with parity error
+     8bit_color_diff_parity_error              ........B.. 8-bit component color difference samples with parity error
+     8bit_luma_and_color_diff_parity_error              ........B.. 8-bit component luma and color difference samples with parity error
+  -initial_cdp_sequence_cntr <unsigned>   ........B.. initial cdp_*_sequence_cntr value (from 0 to 65535) (default 0)
+  -cdp_frame_rate    <video_rate> ........B.. set the `cdp_frame_rate` fields (default "30000/1001")
+
+
+Exiting with exit code 0

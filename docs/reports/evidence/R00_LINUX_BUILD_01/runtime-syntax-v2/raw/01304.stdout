@@ -1,0 +1,12 @@
+Filter framestep
+  Select one frame every N frames.
+    Inputs:
+       #0: default (video)
+    Outputs:
+       #0: default (video)
+framestep AVOptions:
+   step              <int>        ..FV....... set frame step (from 1 to INT_MAX) (default 1)
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

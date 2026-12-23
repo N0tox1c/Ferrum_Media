@@ -1,0 +1,6 @@
+Demuxer fbdev [Linux framebuffer]:
+fbdev indev AVOptions:
+  -framerate         <video_rate> .D.........  (default "25")
+
+
+Exiting with exit code 0

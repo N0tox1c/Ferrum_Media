@@ -1,0 +1,15 @@
+shared AVOptions:
+  -cache_dir         <string>     .D......... Directory path for shared file cache
+  -metadata_dir      <string>     .D......... Directory path for shared file cache metadata
+  -block_shift       <int>        .D......... Set the base 2 logarithm of the block size (from 9 to 30) (default 15)
+  -cache_read_only   <boolean>    .D......... Don't write data to the cache, only read from it (default false)
+  -read_only         <boolean>    .D........P Deprecated, use cache_read_only (default false)
+  -cache_verify      <boolean>    .D......... Verify correctness of the cache against the source (default false)
+  -cache_timeout     <int64>      .D......... Time in us to wait before re-fetching pending blocks (from 0 to I64_MAX) (default 10000)
+  -ignore_errors     <boolean>    .D......... Continue even if the inner URL failed (default false)
+  -retry_errors      <boolean>    .D......... Re-request blocks even if they previously failed (default true)
+  -retry_corrupt     <boolean>    .D......... Re-request blocks that fail the CRC check (default true)
+  -cache_size_max    <int64>      .D......... Limit the maximum amount of data cached (from 0 to I64_MAX) (default 0)
+
+
+Exiting with exit code 0

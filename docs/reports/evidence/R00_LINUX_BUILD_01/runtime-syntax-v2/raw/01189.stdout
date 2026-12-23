@@ -1,0 +1,17 @@
+Filter atilt
+  Apply spectral tilt to audio.
+    slice threading supported
+    Inputs:
+       #0: default (audio)
+    Outputs:
+       #0: default (audio)
+atilt AVOptions:
+   freq              <double>     ..F.A....T. set central frequency (from 20 to 192000) (default 10000)
+   slope             <double>     ..F.A....T. set filter slope (from -1 to 1) (default 0)
+   width             <double>     ..F.A....T. set filter width (from 100 to 10000) (default 1000)
+   order             <int>        ..F.A....T. set filter order (from 2 to 30) (default 5)
+   level             <double>     ..F.A....T. set input level (from 0 to 4) (default 1)
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

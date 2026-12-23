@@ -1,0 +1,5 @@
+Decoder vvc [VVC (Versatile Video Coding)]:
+    General capabilities: dr1 delay threads 
+    Threading capabilities: other
+
+Exiting with exit code 0

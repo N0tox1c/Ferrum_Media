@@ -1,0 +1,14 @@
+   Compiling fm-core v0.0.1 (/workspace/scratch/1d9c1485472d/ferrum-media/crates/fm-core)
+   Compiling fm-r03-draft v0.0.1 (/workspace/scratch/1d9c1485472d/ferrum-media/drafts/r03)
+    Finished `release` profile [optimized] target(s) in 30.21s
+     Running unittests src/lib.rs (r03-ima-qt.76iHRakU/full-target/release/deps/fm_r03_draft-e6fb9ee3051081ce)
+
+running 5 tests
+test ima_qt::tests::carry_threshold_is_symmetric_exclusive_and_index_must_match ... ok
+test ima_qt::tests::channel_atoms_big_endian_saturation_and_bad_extent ... ok
+test ima_qt::tests::catalog_adjacent_blocks_backpressure_epoch_and_timing ... ok
+test ima_qt::tests::first_nibble_is_sample_zero_header_not_emitted ... ok
+test ima_qt::tests::encoder_emits_deterministic_bounded_stereo_and_follows_decoder_carry ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 158 filtered out; finished in 0.00s
+

@@ -1,0 +1,97 @@
+{
+  "result": "PASS",
+  "scope": "QOI rgb24/rgba8 colorspace0; exact pixels both directions, no compressed-byte parity",
+  "driver": "/workspace/scratch/1d9c1485472d/ferrum-r03-qoi-4IGRTHdS/target/debug/fm-codec-fixture",
+  "driver_sha": "8ec0f228fad7d68823ad2595ef74a668298f3e5a07882f03398bf674ea121a91",
+  "reference_sha": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "cases": [
+    {
+      "size": [
+        1,
+        1
+      ],
+      "channels": 3,
+      "pixel_bytes": 3,
+      "pixels_sha": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "ffmpeg_qoi_sha": "d226b03bd24cebf2bafcbebdf351d5c0231be3ec814aed90d4f1a4af06d39928",
+      "rust_qoi_sha": "d226b03bd24cebf2bafcbebdf351d5c0231be3ec814aed90d4f1a4af06d39928"
+    },
+    {
+      "size": [
+        1,
+        1
+      ],
+      "channels": 4,
+      "pixel_bytes": 4,
+      "pixels_sha": "e3820096cb82366b860b8a4e668453a7aaaf423af03bdf289fa308ea03a79332",
+      "ffmpeg_qoi_sha": "88bedec88aa67cff16940711ada65fbd379017bdb5535768d90213580bd4abee",
+      "rust_qoi_sha": "88bedec88aa67cff16940711ada65fbd379017bdb5535768d90213580bd4abee"
+    },
+    {
+      "size": [
+        63,
+        2
+      ],
+      "channels": 3,
+      "pixel_bytes": 378,
+      "pixels_sha": "2078090cd1c6aa41753e2a19b9706932147538fd5f2289657ec070f587bd580f",
+      "ffmpeg_qoi_sha": "a624ea6eea89341c0276263de4e5b9dbc9ca7c7b969cfde17a479a90e54e2edd",
+      "rust_qoi_sha": "a624ea6eea89341c0276263de4e5b9dbc9ca7c7b969cfde17a479a90e54e2edd"
+    },
+    {
+      "size": [
+        63,
+        2
+      ],
+      "channels": 4,
+      "pixel_bytes": 504,
+      "pixels_sha": "fa7b165517d3e70e5acc5432f7067e906f8c19363efaef543aa9ad41e4865c88",
+      "ffmpeg_qoi_sha": "0237685f4c76f491f2f539cdeee13cd24ccf87da36cbbce49b7db57605e8ed2e",
+      "rust_qoi_sha": "0237685f4c76f491f2f539cdeee13cd24ccf87da36cbbce49b7db57605e8ed2e"
+    },
+    {
+      "size": [
+        17,
+        19
+      ],
+      "channels": 3,
+      "pixel_bytes": 969,
+      "pixels_sha": "d7f250b9a6999c0128cfee255b28f8616a1d97d710f07335184315cbd6ae8a96",
+      "ffmpeg_qoi_sha": "0c5279eb96b44f062a265a8a99106b90aa5550bb98d7f0c8027ba3714a55c175",
+      "rust_qoi_sha": "0c5279eb96b44f062a265a8a99106b90aa5550bb98d7f0c8027ba3714a55c175"
+    },
+    {
+      "size": [
+        17,
+        19
+      ],
+      "channels": 4,
+      "pixel_bytes": 1292,
+      "pixels_sha": "4b9f33c224f18b303c27469733b5f39842b0a2a8c7c7461380357b978fbe836d",
+      "ffmpeg_qoi_sha": "f4ebf15875c0ccb4b2aa3cc454c390b444abd61d8db9b803aafc997006ddabcc",
+      "rust_qoi_sha": "f4ebf15875c0ccb4b2aa3cc454c390b444abd61d8db9b803aafc997006ddabcc"
+    },
+    {
+      "size": [
+        128,
+        8
+      ],
+      "channels": 3,
+      "pixel_bytes": 3072,
+      "pixels_sha": "0164896cd96d1869358ef03e9ecc4b82d2e5c96263feb77c4f38cd451f40e0b8",
+      "ffmpeg_qoi_sha": "f34413092fa0588fb11fe94991acf6e6b79c5653e7fa5cf4dd596138c7824b98",
+      "rust_qoi_sha": "f34413092fa0588fb11fe94991acf6e6b79c5653e7fa5cf4dd596138c7824b98"
+    },
+    {
+      "size": [
+        128,
+        8
+      ],
+      "channels": 4,
+      "pixel_bytes": 4096,
+      "pixels_sha": "922e19690c7c385ba6cf09c7c4f59ee42131c0337e26b749483970063b22c246",
+      "ffmpeg_qoi_sha": "93616280aaa302b79348d769dec10c50e7ecf53a5bbc3886da43665fdde19d0a",
+      "rust_qoi_sha": "93616280aaa302b79348d769dec10c50e7ecf53a5bbc3886da43665fdde19d0a"
+    }
+  ]
+}

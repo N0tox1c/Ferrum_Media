@@ -1,0 +1,13 @@
+Filter vstack
+  Stack video inputs vertically.
+    slice threading supported
+    Inputs:
+        dynamic (depending on the options)
+    Outputs:
+       #0: default (video)
+(h|v)stack AVOptions:
+   inputs            <int>        ..FV....... set number of inputs (from 2 to INT_MAX) (default 2)
+   shortest          <boolean>    ..FV....... force termination when the shortest input terminates (default false)
+
+
+Exiting with exit code 0

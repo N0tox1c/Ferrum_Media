@@ -1,0 +1,29 @@
+Filter atadenoise
+  Apply an Adaptive Temporal Averaging Denoiser.
+    slice threading supported
+    Inputs:
+       #0: default (video)
+    Outputs:
+       #0: default (video)
+atadenoise AVOptions:
+   0a                <float>      ..FV.....T. set threshold A for 1st plane (from 0 to 0.3) (default 0.02)
+   0b                <float>      ..FV.....T. set threshold B for 1st plane (from 0 to 5) (default 0.04)
+   1a                <float>      ..FV.....T. set threshold A for 2nd plane (from 0 to 0.3) (default 0.02)
+   1b                <float>      ..FV.....T. set threshold B for 2nd plane (from 0 to 5) (default 0.04)
+   2a                <float>      ..FV.....T. set threshold A for 3rd plane (from 0 to 0.3) (default 0.02)
+   2b                <float>      ..FV.....T. set threshold B for 3rd plane (from 0 to 5) (default 0.04)
+   3a                <float>      ..FV.....T. set threshold A for 4th plane (from 0 to 0.3) (default 0.02)
+   3b                <float>      ..FV.....T. set threshold B for 4th plane (from 0 to 5) (default 0.04)
+   s                 <int>        ..FV....... set how many frames to use (from 5 to 129) (default 9)
+   p                 <flags>      ..FV.....T. set what planes to filter (default 7)
+   a                 <int>        ..FV.....T. set variant of algorithm (from 0 to 1) (default p)
+     p               0            ..FV.....T. parallel
+     s               1            ..FV.....T. serial
+   0s                <float>      ..FV.....T. set sigma for 1st plane (from 0 to 32767) (default 32767)
+   1s                <float>      ..FV.....T. set sigma for 2nd plane (from 0 to 32767) (default 32767)
+   2s                <float>      ..FV.....T. set sigma for 3rd plane (from 0 to 32767) (default 32767)
+   3s                <float>      ..FV.....T. set sigma for 4th plane (from 0 to 32767) (default 32767)
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

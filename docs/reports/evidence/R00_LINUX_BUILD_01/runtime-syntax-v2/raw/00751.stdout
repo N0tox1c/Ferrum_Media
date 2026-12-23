@@ -1,0 +1,7 @@
+Demuxer mpegtsraw [raw MPEG-TS (MPEG-2 Transport Stream)]:
+mpegtsraw demuxer AVOptions:
+  -resync_size       <int>        .D......... set size limit for looking up a new synchronization (from 0 to INT_MAX) (default 65536)
+  -compute_pcr       <boolean>    .D......... compute exact PCR for each transport stream packet (default false)
+
+
+Exiting with exit code 0

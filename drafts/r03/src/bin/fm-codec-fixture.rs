@@ -1,0 +1,416 @@
+#![forbid(unsafe_code)]
+//! Qualification fixture driver, not a released encoder/decoder CLI.
+//! One bounded block per invocation, no filesystem/network discovery.
+use fm_core::{Epoch, ErrorKind, Frame, MediaError, MemoryBudget, Packet, Result, SharedBytes,
+    StreamDesc,StreamId,TimeBase,Timestamp};
+use fm_core::codec::{Decoder,Encoder,PullOutcome,PushOutcome,PushResult};
+use fm_core::frame::{AudioDesc,AudioFrame,ChannelLayout,FrameAnnotations,PcmLayout};
+use fm_core::layout::{SampleId,SamplePacking};
+use fm_core::packet::PacketHeader;
+use fm_core::params::{AudioParams,CodecParams,MediaParams};
+use fm_core::provider::{BackendPolicy,Direction,Instance,OpenConfig};
+use fm_core::registry::{MediaKind,Provider};
+use fm_core::stream::StreamOptions;
+use fm_r03_draft::{catalog, MAX_PACKET_BYTES};
+use std::io::{self,Read,Write};
+
+fn invalid(m:&'static str)->MediaError { MediaError::new(ErrorKind::InvalidData,m) }
+fn unsupported(m:&'static str)->MediaError { MediaError::new(ErrorKind::Unsupported,m) }
+fn state(m:&'static str)->MediaError { MediaError::new(ErrorKind::InvalidState,m) }
+fn accepted<T>(outcome:PushResult<T>)->Result<()> {
+    match outcome {Ok(PushOutcome::Accepted)=>Ok(()),Ok(PushOutcome::NeedOutput(_))=>Err(state("unexpected fixture backpressure")),Err(e)=>Err(e.error)}
+}
+fn format(codec:&str)->Result<(SampleId,usize)> {
+    Ok(match codec {
+        "pcm_u8"=>(SampleId::U8,1),
+        "pcm_s16le"=>(SampleId::S16Le,2),"pcm_s16be"=>(SampleId::S16Be,2),
+        "pcm_s24le"=>(SampleId::S24Le,3),"pcm_s32le"=>(SampleId::S32Le,4),
+        "pcm_f32le"=>(SampleId::F32Le,4),"pcm_f64le"=>(SampleId::F64Le,8),
+        "pcm_mulaw"|"pcm_alaw"|"adpcm_ima_wav"|"adpcm_ms"|"flac"|"tta"|"adpcm_ima_qt"|"alac"=>(SampleId::S16Le,2),
+        _=>return Err(unsupported("fixture codec not registered in this wave"))
+    })
+}
+fn layout(channels:u16)->Result<ChannelLayout>{
+    match channels{1=>Ok(ChannelLayout::Mono),2=>Ok(ChannelLayout::Stereo),_=>Err(unsupported("fixture requires mono/stereo"))}
+}
+fn stream(codec:&str,rate:u32,channels:u16,sample_id:SampleId)->Result<StreamDesc>{
+    layout(channels)?;
+    StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Audio,codec,StreamOptions{
+        time_base:Some(TimeBase::new(1,rate)?),
+        params:Some(CodecParams{media:MediaParams::Audio(AudioParams{
+            sample_rate_hz:Some(rate),channels:Some(channels),sample_id:Some(sample_id),packing:Some(SamplePacking::Interleaved)}),coding:Default::default()}),
+        ..Default::default()
+    })
+}
+fn read_bound(limit:usize)->Result<Vec<u8>> {
+    let mut v=Vec::new();
+    io::stdin().lock().take((limit+1) as u64).read_to_end(&mut v)
+        .map_err(|_| MediaError::new(ErrorKind::Io,"fixture read failed"))?;
+    if v.is_empty() || v.len()>limit {return Err(invalid("empty or oversized fixture input"));}
+    Ok(v)
+}
+fn run_codec(action:&str,codec:&str,rate:u32,channels:u16,pts_ticks:i64,explicit_frames:Option<usize>)->Result<Vec<u8>> {
+    let (sample_id,lane_bytes)=format(codec)?;
+    let stream=stream(codec,rate,channels,sample_id)?;
+    let c=usize::from(channels);
+    let direction=match action{"decode"=>Direction::Decode,"encode"=>Direction::Encode,_=>return Err(invalid("expected encode or decode"))};
+    let budget=MemoryBudget::new(if codec=="tta"{2*1024*1024}else{128*1024});
+    let registry=catalog(&budget)?;
+    let cfg=OpenConfig::new(stream,direction,BackendPolicy::Exact(Provider::NativeRust),1)?;
+    let selected=registry.select(&cfg)?;
+    let opened=selected.open()?;
+    let limit=if codec=="tta" { if action=="decode"{512*1024}else{65536*usize::from(channels)*2} }else if codec=="flac" {
+        if action=="decode"{fm_r03_draft::MAX_FLAC_FRAME_BYTES}else{fm_r03_draft::MAX_FLAC_BLOCK_FRAMES*usize::from(channels)*2}
+    }else if codec=="adpcm_ms"&&action=="encode" {16*1024}else{MAX_PACKET_BYTES};
+    let input=read_bound(limit)?;
+    let base=TimeBase::new(1,rate)?;
+    let pts=Some(Timestamp::new(pts_ticks,base));
+    match opened.instance {
+        Instance::Decode(mut decoder)=>{
+            let frames = if codec=="adpcm_ima_qt"{if input.len()!=34*c{return Err(invalid("wrong IMA QT atom extent"));}64}else if matches!(codec,"flac"|"tta"){explicit_frames.ok_or_else(||invalid("lossless fixture requires frame size from demuxer"))?}else if codec=="adpcm_ms"{
+                let header=7*c;
+                if input.len()<header||(2*(input.len()-header))%c!=0{return Err(invalid("invalid MS ADPCM block length"));}
+                2+(2*(input.len()-header))/c
+            }else if codec=="adpcm_ima_wav"{
+                let header=4*c;
+                if input.len()<header || (input.len()-header)%(4*c)!=0 {return Err(invalid("invalid IMA block length"));}
+                1+((input.len()-header)/(4*c))*8
+            }else{
+                let coded=if matches!(codec,"pcm_mulaw"|"pcm_alaw"){1}else{lane_bytes};
+                if input.len()%(c*coded)!=0{return Err(invalid("incomplete sample frame"));}
+                input.len()/(c*coded)
+            };
+            let duration=Some(Timestamp::new(frames as i64,base));
+            let q=Packet::new(StreamId(0),Epoch(0),SharedBytes::copy_from_slice(&budget,&input)?,PacketHeader{pts,duration,..Default::default()},Default::default())?;
+            accepted(decoder.push(q))?;
+            decoder.finish()?;
+            let PullOutcome::Item(frame)=decoder.pull()? else {return Err(state("no decoded block"));};
+            fm_core::stream_contract::validate_frame_against_stream(cfg.stream(),&frame)?;
+            if frame.pts()!=pts || frame.duration()!=duration{return Err(state("decoded timing mismatch"));}
+            let Frame::Audio(audio)=frame else{return Err(state("not audio"));};
+            if audio.desc().samples_per_channel!=frames{return Err(state("decoded frame count mismatch"));}
+            if !matches!(decoder.pull()?,PullOutcome::Eof){return Err(state("unexpected delayed decoder output"));}
+            Ok(audio.bytes().to_vec())
+        }
+        Instance::Encode(mut encoder)=>{
+            if input.len()%(c*lane_bytes)!=0{return Err(invalid("incomplete sample frame"));}
+            let frames=input.len()/(c*lane_bytes);
+            let duration=Some(Timestamp::new(frames as i64,base));
+            let frame=Frame::Audio(AudioFrame::with_typed_annotations(StreamId(0),Epoch(0),pts,
+                AudioDesc{rate,channels:layout(channels)?,samples_per_channel:frames,packing:PcmLayout::Interleaved},
+                sample_id,SharedBytes::copy_from_slice(&budget,&input)?,FrameAnnotations::new(duration,Default::default())?)?);
+            accepted(encoder.push(frame))?;encoder.finish()?;
+            let PullOutcome::Item(packet)=encoder.pull()? else {return Err(state("no encoded packet"));};
+            if packet.pts()!=pts||packet.duration()!=duration{return Err(state("encoded timing mismatch"));}
+            if !matches!(encoder.pull()?,PullOutcome::Eof){return Err(state("unexpected delayed encoder output"));}
+            Ok(packet.payload().as_slice().to_vec())
+        }
+    }
+}
+fn pixel(name:&str)->Result<fm_core::layout::PixelId>{
+    use fm_core::layout::PixelId::*;
+    Ok(match name{
+        "gray"=>Gray8,"gray16le"=>Gray16Le,"gray16be"=>Gray16Be,"rgb24"=>Rgb24,"bgr24"=>Bgr24,
+        "rgba"=>Rgba8,"bgra"=>Bgra8,"yuv420p"=>Yuv420p8,"yuv422p"=>Yuv422p8,"yuv444p"=>Yuv444p8,
+        "nv12"=>Nv12,"nv21"=>Nv21,"yuv420p10le"=>Yuv420p10Le,"yuv420p10be"=>Yuv420p10Be,
+        "yuv420p12le"=>Yuv420p12Le,"yuv420p12be"=>Yuv420p12Be,"yuv420p16le"=>Yuv420p16Le,"yuv420p16be"=>Yuv420p16Be,
+        "p010le"=>P010Le,"rgb48le"=>Rgb48Le,"rgb48be"=>Rgb48Be,"rgba64le"=>Rgba64Le,"rgba64be"=>Rgba64Be,
+        "yuv422p10le"=>Yuv422p10Le,"yuv422p10be"=>Yuv422p10Be,"yuv444p12le"=>Yuv444p12Le,
+        "yuv444p12be"=>Yuv444p12Be,"yuv444p16le"=>Yuv444p16Le,"yuv444p16be"=>Yuv444p16Be,
+        "yuva420p"=>Yuva420p8,"yuva420p10le"=>Yuva420p10Le,"yuva420p10be"=>Yuva420p10Be,
+        "yuva444p16le"=>Yuva444p16Le,"yuva444p16be"=>Yuva444p16Be,"p016le"=>P016Le,"p016be"=>P016Be,
+        _=>return Err(unsupported("unsupported fixture pixel format"))
+    })
+}
+fn run_video(action:&str,codec:&str,name:&str,w:u32,h:u32)->Result<Vec<u8>>{
+    use fm_core::params::{VideoParams,CodedSize};
+    use fm_r03_draft::video::{self,VideoShape};
+    let format=pixel(name)?;
+    let shape=VideoShape{width:w,height:h,format};
+    let extent=shape.bytes()?;
+    let clock=TimeBase::new(1,25)?;
+    let pts=Some(Timestamp::new(0,clock));
+    let duration=Some(Timestamp::new(1,clock));
+    let stream=StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Video,codec,StreamOptions{
+        time_base:Some(clock),params:Some(CodecParams{media:MediaParams::Video(VideoParams{
+            coded:Some(CodedSize{width:w,height:h}),pixel_id:Some(format),nominal_fps:None}),coding:Default::default()}),..Default::default()})?;
+    let direction=if action=="video-decode"{Direction::Decode}else{Direction::Encode};
+    let cfg=OpenConfig::new(stream,direction,BackendPolicy::Exact(Provider::NativeRust),1)?;
+    let budget=MemoryBudget::new(64*1024*1024);
+    let registry=catalog(&budget)?;
+    let opened=registry.select(&cfg)?.open()?;
+    match opened.instance{
+        Instance::Decode(mut decoder)=>{
+            let input=read_bound(fm_r03_draft::MAX_CODED_VIDEO_BYTES)?;
+            let p=Packet::new(StreamId(0),Epoch(0),SharedBytes::copy_from_slice(&budget,&input)?,PacketHeader{pts,duration,..Default::default()},Default::default())?;
+            accepted(decoder.push(p))?;decoder.finish()?;
+            let PullOutcome::Item(frame)=decoder.pull()? else{return Err(state("no decoded video frame"));};
+            fm_core::stream_contract::validate_frame_against_stream(cfg.stream(),&frame)?;
+            if frame.pts()!=pts||frame.duration()!=duration{return Err(state("video timing mismatch"));}
+            let Frame::Video(v)=frame else{return Err(state("not host video"));};
+            let bytes=video::copy_tight(&v,shape)?;
+            if !matches!(decoder.pull()?,PullOutcome::Eof){return Err(state("unexpected delayed frame"));}
+            Ok(bytes)
+        }
+        Instance::Encode(mut encoder)=>{
+            let input=read_bound(extent)?;
+            if input.len()!=extent{return Err(invalid("wrong raw video fixture extent"));}
+            let frame=video::canonical_frame(shape,codec,StreamId(0),Epoch(0),pts,duration,SharedBytes::copy_from_slice(&budget,&input)?)?;
+            accepted(encoder.push(frame))?;encoder.finish()?;
+            let PullOutcome::Item(p)=encoder.pull()? else{return Err(state("no encoded video packet"));};
+            if p.pts()!=pts||p.duration()!=duration{return Err(state("video packet timing mismatch"));}
+            if !matches!(encoder.pull()?,PullOutcome::Eof){return Err(state("unexpected delayed video packet"));}
+            Ok(p.payload().as_slice().to_vec())
+        }
+    }
+}
+fn run_audio_sequence(codec:&str,rate:u32,channels:u16)->Result<Vec<u8>> {
+    if !matches!(codec,"mp1"|"mp2"|"mp3"|"aac"|"vorbis"){return Err(unsupported("unsupported sequence decoder"));}
+    layout(channels)?;
+    let bytes=read_bound(16*1024*1024)?;
+    fn field<'a>(bytes:&'a [u8],p:&mut usize,n:usize)->Result<&'a[u8]>{
+        let end=p.checked_add(n).ok_or_else(||invalid("sequence extent overflow"))?;
+        let out=bytes.get(*p..end).ok_or_else(||invalid("truncated sequence field"))?;*p=end;Ok(out)
+    }
+    fn u32be(bytes:&[u8],p:&mut usize)->Result<u32>{
+        Ok(u32::from_be_bytes(field(bytes,p,4)?.try_into().map_err(|_|invalid("u32 extent"))?))
+    }
+    let mut pos=0;let config_len=u32be(&bytes,&mut pos)? as usize;
+    if config_len>1024*1024{return Err(invalid("sequence config cap"));}
+    let config=field(&bytes,&mut pos,config_len)?;
+    let budget=MemoryBudget::new(8*1024*1024);
+    let base=TimeBase::new(1,rate)?;
+    let s=StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Audio,codec,StreamOptions{
+        time_base:Some(base),extradata:if config.is_empty(){None}else{Some(SharedBytes::copy_from_slice(&budget,config)?)},
+        params:Some(CodecParams{media:MediaParams::Audio(AudioParams{sample_rate_hz:Some(rate),
+            channels:Some(channels),sample_id:Some(SampleId::F32Le),packing:Some(SamplePacking::Interleaved)}),coding:Default::default()}),..Default::default()})?;
+    let cfg=OpenConfig::new(s,Direction::Decode,BackendPolicy::Exact(Provider::NativeRust),1)?;
+    let cat=catalog(&budget)?;
+    let Instance::Decode(mut dec)=cat.select(&cfg)?.open()?.instance else{return Err(state("missing sequence decoder"));};
+    let mut output=Vec::new();let mut packets=0;
+    while pos<bytes.len(){
+        packets+=1;if packets>8192{return Err(invalid("too many fixture packets"));}
+        let pt=i64::from_be_bytes(field(&bytes,&mut pos,8)?.try_into().map_err(|_|invalid("pts extent"))?);
+        let count=u32be(&bytes,&mut pos)?;if count>8192{return Err(invalid("sequence duration cap"));}
+        let len=u32be(&bytes,&mut pos)? as usize;if len==0||len>1024*1024{return Err(invalid("sequence packet cap"));}
+        let payload=field(&bytes,&mut pos,len)?;
+        let pts=Some(Timestamp::new(pt,base));let duration=Some(Timestamp::new(i64::from(count),base));
+        let p=Packet::new(StreamId(0),Epoch(0),SharedBytes::copy_from_slice(&budget,payload)?,PacketHeader{pts,duration,..Default::default()},Default::default())?;
+        accepted(dec.push(p))?;
+        match dec.pull()?{
+            PullOutcome::NeedInput if codec=="vorbis"&&packets==1&&count==0=>{},
+            PullOutcome::Item(frame)=>{
+                fm_core::stream_contract::validate_frame_against_stream(cfg.stream(),&frame)?;
+                if frame.pts()!=pts||frame.duration()!=duration{return Err(state("sequence output timing mismatch"));}
+                let Frame::Audio(a)=frame else{return Err(state("sequence output not audio"));};
+                if a.desc().samples_per_channel!=count as usize||a.format()!=SampleId::F32Le{return Err(state("sequence frame shape mismatch"));}
+                if output.len().checked_add(a.bytes().len()).map_or(true,|n|n>64*1024*1024){return Err(invalid("sequence output cap"));}
+                output.try_reserve(a.bytes().len()).map_err(|_|invalid("sequence output allocation"))?;
+                output.extend_from_slice(a.bytes());
+                if !matches!(dec.pull()?,PullOutcome::NeedInput){return Err(state("unexpected additional output"));}
+            }
+            _=>return Err(state("sequence output progress mismatch")),
+        }
+    }
+    if packets==0{return Err(invalid("no sequence packets"));}
+    dec.finish()?;if !matches!(dec.pull()?,PullOutcome::Eof){return Err(state("sequence expected EOF"));}
+    Ok(output)
+}
+fn run(args:&[String])->Result<Vec<u8>> {
+    if args.len()==4&&args[0]=="audio-sequence-decode" {
+        return run_audio_sequence(&args[1],args[2].parse().map_err(|_|invalid("bad rate"))?,args[3].parse().map_err(|_|invalid("bad channels"))?)
+    }
+    if args==["ac3-parse"] {
+        use fm_r03_draft::ac3_parser::Ac3Parser;
+        use fm_core::cancellation::CancellationSource;
+        let input=read_bound(16*1024*1024)?;
+        let token=CancellationSource::new(None).token();
+        let mut parser=Ac3Parser::new(StreamId(0),Epoch(0),Some(0),MemoryBudget::new(8192));
+        let mut p=0;let mut output=String::new();
+        while p<input.len(){
+            let end=(p+17).min(input.len());
+            let fed=parser.feed(&input[p..end],&token)?;p+=fed.consumed;
+            match parser.pull(&token)? {
+                PullOutcome::Item(frame)=>{use std::fmt::Write;let h=frame.header;let pkt=frame.packet;writeln!(&mut output,"{} {} {} {} {} {}",h.frame_bytes,h.sample_rate,h.channels,h.samples_per_frame,pkt.pts().ok_or_else(||state("unknown AC3 PTS"))?.ticks(),pkt.duration().ok_or_else(||state("unknown AC3 duration"))?.ticks()).map_err(|_|state("format AC3 record"))?;},
+                PullOutcome::NeedInput if fed.consumed>0=>{},
+                _=>return Err(state("AC3 parser failed to progress")),
+            }
+        }
+        parser.finish(&token)?;
+        if !matches!(parser.pull(&token)?,PullOutcome::Eof){return Err(state("AC3 parser missing EOF"));}
+        return Ok(output.into_bytes())
+    }
+    if args==["catalog"] {
+        let c=catalog(&MemoryBudget::new(128*1024))?;
+        let mut out=String::new();
+        for row in c.descriptors(){out.push_str(row.name());out.push('\t');out.push_str(&format!("{:?}",row.operation()));out.push('\n');}
+        return Ok(out.into_bytes())
+    }
+    if args==["hevc-bsf"] {
+        let input=read_bound(fm_r03_draft::MAX_CODED_VIDEO_BYTES)?;
+        let len=input.get(..4).ok_or_else(||invalid("missing fixture HVCC length"))?;
+        let n=u32::from_be_bytes(len.try_into().map_err(|_|invalid("HVCC length"))?) as usize;
+        let end=4usize.checked_add(n).ok_or_else(||invalid("HVCC length overflow"))?;
+        let config=input.get(4..end).ok_or_else(||invalid("truncated fixture HVCC"))?;
+        let sample=input.get(end..).ok_or_else(||invalid("missing sample"))?;
+        let budget=MemoryBudget::new(64*1024*1024);
+        let source=Packet::new(StreamId(0),Epoch(0),SharedBytes::copy_from_slice(&budget,sample)?,Default::default(),Default::default())?;
+        let mut b=fm_r03_draft::bsf::BsfCatalog::new()?.open_hevc("hevc_mp4toannexb",config,budget,StreamId(0),Epoch(0))?;
+        let packet=b.transform(&source)?;b.finish()?;return Ok(packet.payload().as_slice().to_vec())
+    }
+    if args==["h264-bsf"] {
+        let input=read_bound(fm_r03_draft::MAX_CODED_VIDEO_BYTES)?;
+        let len=input.get(..4).ok_or_else(||invalid("missing fixture AVCC length"))?;
+        let n=u32::from_be_bytes(len.try_into().map_err(|_|invalid("AVCC length"))?) as usize;
+        let end=4usize.checked_add(n).ok_or_else(||invalid("AVCC length overflow"))?;
+        let avcc=input.get(4..end).ok_or_else(||invalid("truncated fixture AVCC"))?;
+        let sample=input.get(end..).ok_or_else(||invalid("missing sample"))?;
+        let budget=MemoryBudget::new(64*1024*1024);
+        let source=Packet::new(StreamId(0),Epoch(0),SharedBytes::copy_from_slice(&budget,sample)?,Default::default(),Default::default())?;
+        let mut b=fm_r03_draft::bsf::BsfCatalog::new()?.open_h264("h264_mp4toannexb",avcc,budget,StreamId(0),Epoch(0))?;
+        let packet=b.transform(&source)?;b.finish()?;return Ok(packet.payload().as_slice().to_vec())
+    }
+    if args.len()==5 && matches!(args[0].as_str(),"video-decode"|"video-encode"){
+        let w=args[3].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[4].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        return run_video(&args[0],&args[1],&args[2],w,h)
+    }
+    if args==["adts-strip"] {
+        let input=read_bound(8191)?;
+        let budget=MemoryBudget::new(8191);
+        let source=Packet::new(StreamId(0),Epoch(0),SharedBytes::copy_from_slice(&budget,&input)?,Default::default(),Default::default())?;
+        let mut session=fm_r03_draft::bsf::BsfCatalog::new()?.open("aac_adtstoasc",StreamId(0),Epoch(0))?;
+        let transformed=session.transform(&source)?;
+        let asc=transformed.new_config.ok_or_else(||state("missing initial ASC"))?;
+        let mut out=asc.to_vec();out.extend_from_slice(transformed.packet.payload().as_slice());session.finish()?;return Ok(out)
+    }
+    if (args.len()==5 && args[0]=="alac-decode") || (args.len()==4 && args[0]=="alac-encode") {
+        use fm_r03_draft::alac;
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad channels"))?;
+        let direction=if args[0]=="alac-encode"{Direction::Encode}else{Direction::Decode};
+        let pts=args.last().ok_or_else(||invalid("missing PTS"))?.parse::<i64>().map_err(|_|invalid("bad PTS"))?;
+        layout(channels)?;
+        let input=read_bound(alac::MAX_CODED_BYTES+40)?;
+        let prefix=input.get(..4).ok_or_else(||invalid("missing ALAC cookie length"))?;
+        let n=u32::from_be_bytes(prefix.try_into().map_err(|_|invalid("ALAC cookie length"))?) as usize;
+        if !matches!(n,24|36){return Err(invalid("wrong ALAC cookie size"));}
+        let extra=input.get(4..4+n).ok_or_else(||invalid("truncated ALAC cookie"))?;
+        let data=input.get(4+n..).ok_or_else(||invalid("missing ALAC packet"))?;
+        let frames=if direction==Direction::Decode{args[3].parse::<usize>().map_err(|_|invalid("bad frames"))?}else{
+            if data.len()%(usize::from(channels)*2)!=0{return Err(invalid("incomplete ALAC PCM"));}data.len()/(usize::from(channels)*2)
+        };
+        if frames==0||frames>alac::MAX_FRAMES{return Err(invalid("ALAC fixture frame count limit"));}
+        let budget=MemoryBudget::new(2*1024*1024);
+        let base=TimeBase::new(1,rate)?;
+        let stream=StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Audio,"alac",StreamOptions{
+            time_base:Some(base),extradata:Some(SharedBytes::copy_from_slice(&budget,extra)?),params:Some(CodecParams{
+                media:MediaParams::Audio(AudioParams{sample_rate_hz:Some(rate),channels:Some(channels),
+                sample_id:Some(SampleId::S16Le),packing:Some(SamplePacking::Interleaved)}),coding:Default::default()}),..Default::default()})?;
+        let cfg=OpenConfig::new(stream,direction,BackendPolicy::Exact(Provider::NativeRust),1)?;
+        let cat=catalog(&budget)?;
+        let pts=Some(Timestamp::new(pts,base));let duration=Some(Timestamp::new(frames as i64,base));
+        match cat.select(&cfg)?.open()?.instance {
+            Instance::Decode(mut dec)=>{
+                let p=Packet::new(StreamId(0),Epoch(0),SharedBytes::copy_from_slice(&budget,data)?,PacketHeader{pts,duration,..Default::default()},Default::default())?;
+                accepted(dec.push(p))?;dec.finish()?;
+                let PullOutcome::Item(frame)=dec.pull()? else{return Err(state("missing ALAC frame"));};
+                fm_core::stream_contract::validate_frame_against_stream(cfg.stream(),&frame)?;
+                if frame.pts()!=pts||frame.duration()!=duration{return Err(state("ALAC timing mismatch"));}
+                let Frame::Audio(a)=frame else{return Err(state("ALAC not audio"));};
+                if a.desc().samples_per_channel!=frames||!matches!(dec.pull()?,PullOutcome::Eof){return Err(state("ALAC frame count or drain mismatch"));}
+                return Ok(a.bytes().to_vec())
+            }
+            Instance::Encode(mut enc)=>{
+                let f=Frame::Audio(AudioFrame::with_typed_annotations(StreamId(0),Epoch(0),pts,
+                    AudioDesc{rate,channels:layout(channels)?,samples_per_channel:frames,packing:PcmLayout::Interleaved},
+                    SampleId::S16Le,SharedBytes::copy_from_slice(&budget,data)?,FrameAnnotations::new(duration,Default::default())?)?);
+                accepted(enc.push(f))?;enc.finish()?;
+                let PullOutcome::Item(packet)=enc.pull()? else{return Err(state("missing encoded ALAC packet"));};
+                if packet.pts()!=pts||packet.duration()!=duration||!matches!(enc.pull()?,PullOutcome::Eof){return Err(state("ALAC encode timing/drain mismatch"));}
+                return Ok(packet.payload().as_slice().to_vec())
+            }
+        }
+    }
+    if args.len()==4 && matches!(args[0].as_str(),"subtitle-encode"|"subtitle-decode") {
+        let pts=args[2].parse::<i64>().map_err(|_|invalid("bad subtitle PTS"))?;
+        let duration=args[3].parse::<i64>().map_err(|_|invalid("bad subtitle duration"))?;
+        let direction=if args[0]=="subtitle-encode"{Direction::Encode}else{Direction::Decode};
+        let data=read_bound(fm_core::subtitle::MAX_TEXT_BYTES)?;
+        return fm_r03_draft::text_subtitle::fixture(&args[1],direction,pts,duration,&data)
+    }
+    if args.len()==5 && args[0]=="tta-decode" {
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad channels"))?;
+        let frames=args[3].parse::<usize>().map_err(|_|invalid("bad frames"))?;
+        let pts=args[4].parse::<i64>().map_err(|_|invalid("bad PTS"))?;
+        if frames==0||frames>65536{return Err(invalid("TTA fixture frame count limit"));}
+        return run_codec("decode","tta",rate,channels,pts,Some(frames))
+    }
+    if args.len()==4 && args[0]=="tta-encode" {
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad PTS"))?;
+        return run_codec("encode","tta",rate,channels,pts,None)
+    }
+    if args.len()==3 && args[0]=="mpeg2-dump-extra" {
+        use fm_r03_draft::mpeg2_extra::Frequency;
+        let frequency=match args[1].as_str(){"key"=>Frequency::Keyframes,"all"=>Frequency::All,_=>return Err(invalid("bad dump_extra frequency"))};
+        let key=match args[2].as_str(){"0"=>false,"1"=>true,_=>return Err(invalid("bad key flag"))};
+        let input=read_bound(fm_r03_draft::MAX_CODED_VIDEO_BYTES)?;
+        let len=input.get(..4).ok_or_else(||invalid("missing config length"))?;
+        let n=u32::from_be_bytes(len.try_into().map_err(|_|invalid("config length"))?) as usize;
+        let end=4usize.checked_add(n).ok_or_else(||invalid("config length overflow"))?;
+        let config=input.get(4..end).ok_or_else(||invalid("truncated config"))?;
+        let sample=input.get(end..).ok_or_else(||invalid("missing sample"))?;
+        let budget=MemoryBudget::new(64*1024*1024);
+        let source=Packet::new(StreamId(0),Epoch(0),SharedBytes::copy_from_slice(&budget,sample)?,PacketHeader{flags:fm_core::packet::PacketFlags{key,..Default::default()},..Default::default()},Default::default())?;
+        let mut b=fm_r03_draft::bsf::BsfCatalog::new()?.open_dump_extra("dump_extra",config,frequency,budget,StreamId(0),Epoch(0))?;
+        let packet=b.transform(&source)?;b.finish()?;return Ok(packet.payload().as_slice().to_vec())
+    }
+    if args==["mp3-parse"] {
+        use fm_r03_draft::mpeg_audio::MpegAudioParser;
+        use fm_core::cancellation::CancellationSource;
+        let input=read_bound(16*1024*1024)?;
+        let token=CancellationSource::new(None).token();
+        let mut parser=MpegAudioParser::new(StreamId(0),Epoch(0),Some(0),MemoryBudget::new(4096));
+        let mut p=0;let mut output=String::new();
+        while p<input.len(){
+            let end=(p+17).min(input.len());
+            let fed=parser.feed(&input[p..end],&token)?;
+            p+=fed.consumed;
+            match parser.pull(&token)? {
+                PullOutcome::Item(frame)=>{use std::fmt::Write;let h=frame.header;let pkt=frame.packet;writeln!(&mut output,"{} {} {} {} {} {}",h.frame_bytes,h.sample_rate,h.channels,h.samples_per_frame,pkt.pts().ok_or_else(||state("unknown MP3 PTS"))?.ticks(),pkt.duration().ok_or_else(||state("unknown MP3 duration"))?.ticks()).map_err(|_|state("format MP3 record"))?;},
+                PullOutcome::NeedInput if fed.consumed>0=>{},
+                _=>return Err(state("MP3 parser failed to progress")),
+            }
+        }
+        parser.finish(&token)?;
+        if !matches!(parser.pull(&token)?,PullOutcome::Eof){return Err(state("MP3 parser missing EOF"));}
+        return Ok(output.into_bytes())
+    }
+    if args.len()==5 && args[0]=="flac-decode" {
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad channels"))?;
+        let frames=args[3].parse::<usize>().map_err(|_|invalid("bad frames"))?;
+        let pts=args[4].parse::<i64>().map_err(|_|invalid("bad PTS"))?;
+        if frames==0||frames>fm_r03_draft::MAX_FLAC_BLOCK_FRAMES{return Err(invalid("FLAC fixture frame count limit"));}
+        return run_codec("decode","flac",rate,channels,pts,Some(frames))
+    }
+    if args.len()==4 && args[0]=="flac-encode" {
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad PTS"))?;
+        return run_codec("encode","flac",rate,channels,pts,None)
+    }
+    if args.len()!=4{return Err(invalid("usage: fm-codec-fixture catalog | adts-strip | encode/decode CODEC RATE CHANNELS"));}
+    let rate=args[2].parse::<u32>().map_err(|_|invalid("bad rate"))?;
+    let channels=args[3].parse::<u16>().map_err(|_|invalid("bad channels"))?;
+    run_codec(&args[0],&args[1],rate,channels,0,None)
+}
+fn main(){
+    match run(&std::env::args().skip(1).collect::<Vec<_>>()){
+        Ok(b)=>{let mut out=io::stdout().lock();if out.write_all(&b).and_then(|_|out.flush()).is_err(){std::process::exit(1)}},
+        Err(e)=>{eprintln!("{e}");std::process::exit(1)}
+    }
+}

@@ -1,0 +1,8 @@
+Decoder g723_1 [G.723.1]:
+    General capabilities: dr1 
+    Threading capabilities: none
+G.723.1 decoder AVOptions:
+  -postfilter        <boolean>    .D..A...... enable postfilter (default true)
+
+
+Exiting with exit code 0

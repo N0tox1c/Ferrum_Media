@@ -1,0 +1,203 @@
+//! Narrow executable BSF registry; separate from encoder/decoder factories.
+//! AAC-LC ADTS to ASC only, one complete packet and fixed configuration per
+//! epoch. No AAC decode, silent config change, concatenated frames or fallback.
+use crate::adts;
+use fm_core::{Epoch, ErrorKind, MediaError, Packet, Result, StreamId};
+use fm_core::registry::{Availability,Capability,MediaKind,Operation,Provider,Registry,RegistryBuilder};
+
+pub struct BsfCatalog { registry:Registry }
+impl BsfCatalog {
+    pub fn new()->Result<Self>{
+        let mut b=RegistryBuilder::new();
+        b.register(Capability::new("native.aac_adtstoasc".into(),"aac_adtstoasc".into(),vec![],
+            MediaKind::Audio,Operation::BitstreamFilter,Provider::NativeRust,
+            env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?)?;
+        b.register(Capability::new("native.h264_mp4toannexb".into(),"h264_mp4toannexb".into(),vec![],
+            MediaKind::Video,Operation::BitstreamFilter,Provider::NativeRust,
+            env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?)?;
+        b.register(Capability::new("native.hevc_mp4toannexb".into(),"hevc_mp4toannexb".into(),vec![],
+            MediaKind::Video,Operation::BitstreamFilter,Provider::NativeRust,
+            env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?)?;
+        b.register(Capability::new("native.dump_extra".into(),"dump_extra".into(),vec![],
+            MediaKind::Video,Operation::BitstreamFilter,Provider::NativeRust,
+            env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?)?;
+        Ok(Self{registry:b.freeze()})
+    }
+    pub fn descriptors(&self)->&[Capability]{self.registry.list()}
+    pub fn open_dump_extra(&self,name:&str,extra:&[u8],frequency:crate::mpeg2_extra::Frequency,budget:fm_core::MemoryBudget,stream:StreamId,epoch:Epoch)->Result<crate::mpeg2_extra::DumpExtra>{
+        let d=self.registry.select(name,MediaKind::Video,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
+        if d.id()!="native.dump_extra"{return Err(MediaError::new(ErrorKind::Internal,"no executable dump_extra BSF for descriptor"));}
+        crate::mpeg2_extra::DumpExtra::new(extra,frequency,budget,stream,epoch)
+    }
+    pub fn open_hevc(&self,name:&str,hvcc:&[u8],budget:fm_core::MemoryBudget,stream:StreamId,epoch:Epoch)->Result<HevcAnnexB>{
+        let d=self.registry.select(name,MediaKind::Video,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
+        if d.id()!="native.hevc_mp4toannexb"{return Err(MediaError::new(ErrorKind::Internal,"no executable HEVC BSF for descriptor"));}
+        Ok(HevcAnnexB{config:crate::hevc::Hvcc::parse(hvcc)?,budget,stream,epoch,closed:false})
+    }
+    pub fn open_h264(&self,name:&str,avcc:&[u8],budget:fm_core::MemoryBudget,stream:StreamId,epoch:Epoch)->Result<H264AnnexB>{
+        let d=self.registry.select(name,MediaKind::Video,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
+        if d.id()!="native.h264_mp4toannexb"{return Err(MediaError::new(ErrorKind::Internal,"no executable H264 BSF for descriptor"));}
+        Ok(H264AnnexB{config:crate::h264::Avcc::parse(avcc)?,budget,stream,epoch,closed:false})
+    }
+    pub fn open(&self,name:&str,stream:StreamId,epoch:Epoch)->Result<AdtsToAsc>{
+        let d=self.registry.select(name,MediaKind::Audio,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
+        if d.id()!="native.aac_adtstoasc" {return Err(MediaError::new(ErrorKind::Internal,"no executable BSF for descriptor"));}
+        Ok(AdtsToAsc{stream,epoch,config:None,closed:false})
+    }
+}
+/// Successful call returns the transformed packet; the decoder configuration
+/// is emitted once at epoch start. Subsequent packets cannot silently change it.
+#[derive(Debug)]
+pub struct FilteredPacket { pub packet:Packet, pub new_config:Option<[u8;2]> }
+pub struct AdtsToAsc { stream:StreamId,epoch:Epoch,config:Option<[u8;2]>,closed:bool }
+impl AdtsToAsc {
+    pub fn config(&self)->Option<[u8;2]>{self.config}
+    pub fn transform(&mut self, input:&Packet)->Result<FilteredPacket>{
+        if self.closed || input.stream()!=self.stream || input.epoch()!=self.epoch {
+            return Err(MediaError::new(ErrorKind::InvalidState,"closed BSF or stale stream/epoch"));
+        }
+        let (asc,packet)=adts::strip_packet(input)?;
+        if self.config.is_some_and(|c|c!=asc) {
+            return Err(MediaError::new(ErrorKind::Unsupported,"ADTS config changed; reset epoch explicitly"));
+        }
+        let new_config=if self.config.is_none(){Some(asc)}else{None};
+        self.config=Some(asc);
+        Ok(FilteredPacket{packet,new_config})
+    }
+    pub fn finish(&mut self)->Result<()>{
+        if self.closed{return Err(MediaError::new(ErrorKind::InvalidState,"BSF already finished"));}
+        self.closed=true;Ok(())
+    }
+    pub fn reset(&mut self,new_epoch:Epoch)->Result<()>{
+        if new_epoch.0<=self.epoch.0{return Err(MediaError::new(ErrorKind::InvalidState,"BSF reset requires newer epoch"));}
+        self.epoch=new_epoch;self.closed=false;self.config=None;Ok(())
+    }
+}
+/// One complete AVCC access unit at a time; no H.264 decoding. Fixed
+/// validated parameter configuration; each converted IDR is self-contained.
+pub struct H264AnnexB {
+    config:crate::h264::Avcc,budget:fm_core::MemoryBudget,stream:StreamId,epoch:Epoch,closed:bool,
+}
+impl H264AnnexB {
+    pub fn transform(&mut self, input:&Packet)->Result<Packet>{
+        if self.closed||input.stream()!=self.stream||input.epoch()!=self.epoch{
+            return Err(MediaError::new(ErrorKind::InvalidState,"closed H264 BSF or stale stream/epoch"));
+        }
+        if input.flags().corrupt||input.flags().discard||!input.side_data().is_empty(){
+            return Err(MediaError::new(ErrorKind::Unsupported,"H264 BSF refuses corrupt/discard or opaque side data"));
+        }
+        let bytes=self.config.to_annex_b(input.payload().as_slice())?;
+        let mut annotations=fm_core::packet::PacketAnnotations::default();
+        for entry in input.metadata(){annotations.push_tag(entry.clone())?;}
+        let header=fm_core::packet::PacketHeader{pts:input.pts(),dts:input.dts(),duration:input.duration(),position:input.position(),flags:input.flags()};
+        Packet::new(input.stream(),input.epoch(),fm_core::SharedBytes::copy_from_slice(&self.budget,&bytes)?,header,annotations)
+    }
+    pub fn finish(&mut self)->Result<()>{
+        if self.closed{return Err(MediaError::new(ErrorKind::InvalidState,"H264 BSF already finished"));}
+        self.closed=true;Ok(())
+    }
+    pub fn reset(&mut self,new_epoch:Epoch)->Result<()>{
+        if new_epoch.0<=self.epoch.0{return Err(MediaError::new(ErrorKind::InvalidState,"H264 BSF reset requires newer epoch"));}
+        self.epoch=new_epoch;self.closed=false;Ok(())
+    }
+}
+/// One complete HEVC AU at a time; no codec decode. Config is fixed per epoch.
+pub struct HevcAnnexB {
+    config:crate::hevc::Hvcc,budget:fm_core::MemoryBudget,stream:StreamId,epoch:Epoch,closed:bool,
+}
+impl HevcAnnexB {
+    pub fn transform(&mut self, input:&Packet)->Result<Packet>{
+        if self.closed||input.stream()!=self.stream||input.epoch()!=self.epoch{
+            return Err(MediaError::new(ErrorKind::InvalidState,"closed HEVC BSF or stale stream/epoch"));
+        }
+        if input.flags().corrupt||input.flags().discard||!input.side_data().is_empty(){
+            return Err(MediaError::new(ErrorKind::Unsupported,"HEVC BSF refuses corrupt/discard or opaque side data"));
+        }
+        let bytes=self.config.to_annex_b(input.payload().as_slice())?;
+        let mut annotations=fm_core::packet::PacketAnnotations::default();
+        for entry in input.metadata(){annotations.push_tag(entry.clone())?;}
+        let header=fm_core::packet::PacketHeader{pts:input.pts(),dts:input.dts(),duration:input.duration(),position:input.position(),flags:input.flags()};
+        Packet::new(input.stream(),input.epoch(),fm_core::SharedBytes::copy_from_slice(&self.budget,&bytes)?,header,annotations)
+    }
+    pub fn finish(&mut self)->Result<()>{
+        if self.closed{return Err(MediaError::new(ErrorKind::InvalidState,"HEVC BSF already finished"));}
+        self.closed=true;Ok(())
+    }
+    pub fn reset(&mut self,new_epoch:Epoch)->Result<()>{
+        if new_epoch.0<=self.epoch.0{return Err(MediaError::new(ErrorKind::InvalidState,"HEVC BSF reset requires newer epoch"));}
+        self.epoch=new_epoch;self.closed=false;Ok(())
+    }
+}
+#[cfg(test)]
+mod tests{
+    use super::*;
+    use fm_core::{MemoryBudget,SharedBytes,TimeBase,Timestamp};
+    use fm_core::packet::PacketHeader;
+    fn packet(epoch:Epoch,index:u8)->Packet{
+        let bytes=[0xff,0xf1,0x40|(index<<2),0x80,0x01,0x1f,0xfc,0x42];
+        Packet::new(StreamId(1),epoch,SharedBytes::copy_from_slice(&MemoryBudget::new(8),&bytes).unwrap(),
+            PacketHeader{pts:Some(Timestamp::new(-1,TimeBase::new(1,48000).unwrap())),..Default::default()},Default::default()).unwrap()
+    }
+    #[test]
+    fn registered_exact_selection_configuration_epoch_and_zero_copy(){
+        let c=BsfCatalog::new().unwrap();
+        assert_eq!(c.descriptors().len(),4);
+        assert!(c.open("unknown",StreamId(1),Epoch(0)).is_err());
+        let mut f=c.open("aac_adtstoasc",StreamId(1),Epoch(0)).unwrap();
+        let p=packet(Epoch(0),3);
+        let q=f.transform(&p).unwrap();
+        assert_eq!(q.new_config,Some([0x11,0x90]));
+        assert_eq!(q.packet.payload().as_slice(),&[0x42]);
+        assert_eq!(q.packet.payload().as_slice().as_ptr(),p.payload().as_slice()[7..].as_ptr());
+        assert_eq!(q.packet.pts(),p.pts());
+        assert!(f.transform(&p).unwrap().new_config.is_none());
+        assert!(f.transform(&packet(Epoch(0),4)).is_err());
+        assert_eq!(f.config(),Some([0x11,0x90]));
+        f.finish().unwrap();
+        assert!(f.transform(&p).is_err());
+        assert!(f.reset(Epoch(0)).is_err());
+        f.reset(Epoch(1)).unwrap();
+        assert!(f.transform(&p).is_err());
+        assert_eq!(f.transform(&packet(Epoch(1),4)).unwrap().new_config,Some([0x12,0x10]));
+    }
+    #[test]
+    fn actual_h264_registry_filters_and_preserves_packet_clock(){
+        let c=BsfCatalog::new().unwrap();
+        let avcc=[1,0x42,0,0x1e,0xff,0xe1,0,5,0x67,0x42,0,0x1e,0x80,1,0,2,0x68,0xc0];
+        let budget=MemoryBudget::new(1024);
+        let mut f=c.open_h264("h264_mp4toannexb",&avcc,budget.clone(),StreamId(2),Epoch(0)).unwrap();
+        let base=TimeBase::new(1,25).unwrap();
+        let input=[0,0,0,2,0x65,0xb8];
+        let header=PacketHeader{pts:Some(Timestamp::new(-1,base)),dts:Some(Timestamp::new(-2,base)),duration:Some(Timestamp::new(1,base)),position:Some(7),..Default::default()};
+        let packet=Packet::new(StreamId(2),Epoch(0),SharedBytes::copy_from_slice(&budget,&input).unwrap(),header,Default::default()).unwrap();
+        let out=f.transform(&packet).unwrap();
+        assert_eq!(out.payload().as_slice(),&[0,0,0,1,0x67,0x42,0,0x1e,0x80,0,0,0,1,0x68,0xc0,0,0,0,1,0x65,0xb8]);
+        assert_eq!((out.pts(),out.dts(),out.duration(),out.position()),(header.pts,header.dts,header.duration,header.position));
+        assert_eq!(packet.payload().as_slice(),&input);
+        f.finish().unwrap();assert!(f.transform(&packet).is_err());
+        f.reset(Epoch(1)).unwrap();assert!(f.transform(&packet).is_err());
+        drop((out,packet));assert_eq!(budget.used(),0);
+    }
+
+    #[test]
+    fn actual_hevc_registry_preserves_timing_and_parameter_sets(){
+        fn hex(s:&str)->Vec<u8>{(0..s.len()).step_by(2).map(|i|u8::from_str_radix(&s[i..i+2],16).unwrap()).collect()}
+        let sets=[hex("40010c01ffff01600000030090000003000003001e928090"),
+                  hex("42010101600000030090000003000003001ea0208105964a924caf0168080000030008000003002840"),
+                  hex("4401c172b42240")];
+        let mut hvcc=hex("0101600000009000000000001ef000fcfdf8f800000f03");
+        for (i,n) in sets.iter().enumerate(){hvcc.push(32+i as u8);hvcc.extend_from_slice(&[0,1]);hvcc.extend_from_slice(&(n.len() as u16).to_be_bytes());hvcc.extend_from_slice(n);}
+        let c=BsfCatalog::new().unwrap();let budget=MemoryBudget::new(2048);
+        let mut f=c.open_hevc("hevc_mp4toannexb",&hvcc,budget.clone(),StreamId(5),Epoch(1)).unwrap();
+        let base=TimeBase::new(1,25).unwrap();
+        let input=[0,0,0,3,0x28,1,0xa0];
+        let header=PacketHeader{pts:Some(Timestamp::new(7,base)),dts:Some(Timestamp::new(6,base)),duration:Some(Timestamp::new(1,base)),..Default::default()};
+        let packet=Packet::new(StreamId(5),Epoch(1),SharedBytes::copy_from_slice(&budget,&input).unwrap(),header,Default::default()).unwrap();
+        let out=f.transform(&packet).unwrap();
+        let mut expected=Vec::new();for n in sets.iter().map(Vec::as_slice).chain(std::iter::once(&input[4..])){expected.extend_from_slice(&[0,0,0,1]);expected.extend_from_slice(n);}
+        assert_eq!(out.payload().as_slice(),expected);assert_eq!((out.pts(),out.dts(),out.duration()),(header.pts,header.dts,header.duration));
+        f.finish().unwrap();assert!(f.transform(&packet).is_err());assert!(f.reset(Epoch(1)).is_err());f.reset(Epoch(2)).unwrap();assert!(f.transform(&packet).is_err());
+        assert_eq!(packet.payload().as_slice(),&input);drop((packet,out));assert_eq!(budget.used(),0);
+    }
+
+}

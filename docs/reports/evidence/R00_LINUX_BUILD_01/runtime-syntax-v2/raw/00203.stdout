@@ -1,0 +1,12 @@
+Decoder dca [DCA (DTS Coherent Acoustics)]:
+    General capabilities: dr1 chconf 
+    Threading capabilities: none
+DCA decoder AVOptions:
+  -core_only         <boolean>    .D..A...... Decode core only without extensions (default false)
+  -channel_order     <int>        .D..A...... Order in which the channels are to be exported (from 0 to 1) (default default)
+     default         0            .D..A...... normal libavcodec channel order
+     coded           1            .D..A...... order in which the channels are coded in the bitstream
+  -downmix           <channel_layout> .D..A...... Request a specific channel layout from the decoder
+
+
+Exiting with exit code 0

@@ -1,0 +1,6 @@
+Encoder hdr [HDR (Radiance RGBE format) image]:
+    General capabilities: dr1 threads reorderedopaque 
+    Threading capabilities: frame
+    Supported pixel formats: gbrpf32le
+
+Exiting with exit code 0

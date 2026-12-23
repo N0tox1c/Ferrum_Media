@@ -1,0 +1,16 @@
+Filter limitdiff
+  Apply filtering with limiting difference.
+    slice threading supported
+    Inputs:
+        dynamic (depending on the options)
+    Outputs:
+       #0: default (video)
+limitdiff AVOptions:
+   threshold         <float>      ..FV.....T. set the threshold (from 0 to 1) (default 0.00392157)
+   elasticity        <float>      ..FV.....T. set the elasticity (from 0 to 10) (default 2)
+   reference         <boolean>    ..FV....... enable reference stream (default false)
+   planes            <int>        ..FV.....T. set the planes to filter (from 0 to 15) (default 15)
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0

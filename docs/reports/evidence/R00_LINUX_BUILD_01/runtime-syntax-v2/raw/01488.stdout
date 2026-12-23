@@ -1,0 +1,21 @@
+Filter tiltandshift
+  Generate a tilt-and-shift'd video.
+    Inputs:
+       #0: in (video)
+    Outputs:
+       #0: out (video)
+tiltandshift AVOptions:
+  -tilt              <int>        ...V....... Tilt the video horizontally while shifting (from 0 to 1) (default 1)
+  -start             <int>        ...V....... Action at the start of input (from 0 to 3) (default none)
+     none            0            ...V....... Start immediately (default)
+     frame           1            ...V....... Use the first frames
+     black           2            ...V....... Fill with black
+  -end               <int>        ...V....... Action at the end of input (from 0 to 3) (default none)
+     none            0            ...V....... Do not pad at the end (default)
+     frame           1            ...V....... Use the last frame
+     black           2            ...V....... Fill with black
+  -hold              <int>        ...V....... Number of columns to hold at the start of the video (from 0 to INT_MAX) (default 0)
+  -pad               <int>        ...V....... Number of columns to pad at the end of the video (from 0 to INT_MAX) (default 0)
+
+
+Exiting with exit code 0

@@ -1,0 +1,12 @@
+Filter epx
+  Scale the input using EPX algorithm.
+    slice threading supported
+    Inputs:
+       #0: default (video)
+    Outputs:
+       #0: default (video)
+epx AVOptions:
+   n                 <int>        ..FV....... set scale factor (from 2 to 3) (default 3)
+
+
+Exiting with exit code 0

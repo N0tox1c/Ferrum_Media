@@ -1,0 +1,7 @@
+Encoder adpcm_argo [ADPCM Argonaut Games]:
+    General capabilities: dr1 reorderedopaque 
+    Threading capabilities: none
+    Supported sample formats: s16p
+    Supported channel layouts: mono stereo
+
+Exiting with exit code 0

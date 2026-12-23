@@ -1,0 +1,4 @@
+Bit stream filter mpeg4_unpack_bframes
+    Supported codecs: mpeg4
+
+Exiting with exit code 0

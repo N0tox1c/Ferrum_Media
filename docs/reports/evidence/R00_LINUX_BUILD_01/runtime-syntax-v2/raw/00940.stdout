@@ -1,0 +1,8 @@
+Encoder aptx [aptX (Audio Processing Technology for Bluetooth)]:
+    General capabilities: dr1 reorderedopaque 
+    Threading capabilities: none
+    Supported sample rates: 8000 16000 24000 32000 44100 48000
+    Supported sample formats: s32p
+    Supported channel layouts: stereo
+
+Exiting with exit code 0

@@ -1,0 +1,10 @@
+Filter ccrepack
+  Repack CEA-708 closed caption metadata
+    Inputs:
+       #0: default (video)
+    Outputs:
+       #0: default (video)
+ccrepack AVOptions:
+
+
+Exiting with exit code 0

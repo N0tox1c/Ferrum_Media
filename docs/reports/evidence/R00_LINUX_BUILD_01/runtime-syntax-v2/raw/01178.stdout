@@ -1,0 +1,52 @@
+Filter aspectralstats
+  Show frequency domain statistics about audio frames.
+    slice threading supported
+    Inputs:
+       #0: default (audio)
+    Outputs:
+       #0: default (audio)
+aspectralstats AVOptions:
+   win_size          <int>        ..F.A...... set the window size (from 32 to 65536) (default 2048)
+   win_func          <int>        ..F.A...... set window function (from 0 to 20) (default hann)
+     rect            0            ..F.A...... Rectangular
+     bartlett        4            ..F.A...... Bartlett
+     hann            1            ..F.A...... Hann
+     hanning         1            ..F.A...... Hanning
+     hamming         2            ..F.A...... Hamming
+     blackman        3            ..F.A...... Blackman
+     welch           5            ..F.A...... Welch
+     flattop         6            ..F.A...... Flat-top
+     bharris         7            ..F.A...... Blackman-Harris
+     bnuttall        8            ..F.A...... Blackman-Nuttall
+     bhann           11           ..F.A...... Bartlett-Hann
+     sine            9            ..F.A...... Sine
+     nuttall         10           ..F.A...... Nuttall
+     lanczos         12           ..F.A...... Lanczos
+     gauss           13           ..F.A...... Gauss
+     tukey           14           ..F.A...... Tukey
+     dolph           15           ..F.A...... Dolph-Chebyshev
+     cauchy          16           ..F.A...... Cauchy
+     parzen          17           ..F.A...... Parzen
+     poisson         18           ..F.A...... Poisson
+     bohman          19           ..F.A...... Bohman
+     kaiser          20           ..F.A...... Kaiser
+   overlap           <float>      ..F.A...... set window overlap (from 0 to 1) (default 0.5)
+   measure           <flags>      ..F.A...... select the parameters which are measured (default all+mean+variance+centroid+spread+skewness+kurtosis+entropy+flatness+crest+flux+slope+decrease+rolloff)
+     none                         ..F.A...... 
+     all                          ..F.A...... 
+     mean                         ..F.A...... 
+     variance                     ..F.A...... 
+     centroid                     ..F.A...... 
+     spread                       ..F.A...... 
+     skewness                     ..F.A...... 
+     kurtosis                     ..F.A...... 
+     entropy                      ..F.A...... 
+     flatness                     ..F.A...... 
+     crest                        ..F.A...... 
+     flux                         ..F.A...... 
+     slope                        ..F.A...... 
+     decrease                     ..F.A...... 
+     rolloff                      ..F.A...... 
+
+
+Exiting with exit code 0

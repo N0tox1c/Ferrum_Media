@@ -1,0 +1,11 @@
+Filter asetpts
+  Set PTS for the output audio frame.
+    Inputs:
+       #0: default (audio)
+    Outputs:
+       #0: default (audio)
+asetpts AVOptions:
+   expr              <string>     ..F.A....T. Expression determining the frame timestamp (default "PTS")
+
+
+Exiting with exit code 0

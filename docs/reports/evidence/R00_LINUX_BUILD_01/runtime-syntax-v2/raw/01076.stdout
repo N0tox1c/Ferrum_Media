@@ -1,0 +1,6 @@
+Encoder wmav2 [Windows Media Audio 2]:
+    General capabilities: dr1 reorderedopaque 
+    Threading capabilities: none
+    Supported sample formats: fltp
+
+Exiting with exit code 0

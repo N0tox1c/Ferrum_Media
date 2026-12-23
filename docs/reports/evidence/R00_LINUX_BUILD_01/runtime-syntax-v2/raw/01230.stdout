@@ -1,0 +1,16 @@
+Filter colordetect
+  Detect video color properties.
+    slice threading supported
+    Inputs:
+       #0: default (video)
+    Outputs:
+       #0: default (video)
+colordetect AVOptions:
+   mode              <flags>      ..FV....... Image properties to detect (default color_range+alpha_mode+all)
+     color_range                  ..FV....... Detect (YUV) color range
+     alpha_mode                   ..FV....... Detect alpha mode
+     all                          ..FV....... Detect all supported properties
+   threshold         <float>      ..FV....... Detection threshold, as a fraction of the full range (from 0 to 0.05) (default 0.001)
+
+
+Exiting with exit code 0

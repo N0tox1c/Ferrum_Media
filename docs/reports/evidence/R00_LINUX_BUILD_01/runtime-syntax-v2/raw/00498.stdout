@@ -1,0 +1,5 @@
+Decoder vc1 [SMPTE VC-1]:
+    General capabilities: dr1 delay 
+    Threading capabilities: none
+
+Exiting with exit code 0

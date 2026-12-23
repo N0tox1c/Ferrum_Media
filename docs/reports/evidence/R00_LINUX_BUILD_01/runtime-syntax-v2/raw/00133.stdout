@@ -1,0 +1,5 @@
+Decoder adpcm_thp_le [ADPCM Nintendo THP (little-endian)]:
+    General capabilities: dr1 
+    Threading capabilities: none
+
+Exiting with exit code 0

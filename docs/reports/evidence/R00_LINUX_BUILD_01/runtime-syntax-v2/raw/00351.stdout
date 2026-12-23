@@ -1,0 +1,5 @@
+Decoder nellymoser [Nellymoser Asao]:
+    General capabilities: dr1 chconf paramchange 
+    Threading capabilities: none
+
+Exiting with exit code 0

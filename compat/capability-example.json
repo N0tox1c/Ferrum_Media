@@ -1,0 +1,21 @@
+{
+  "id": "C-FLAC-D-24STEREO-LINUX",
+  "reference": "FFmpeg-9.1",
+  "reference_revision": null,
+  "reference_build_profile": "linux-native",
+  "family": "codec",
+  "name": "flac",
+  "operation": "decode",
+  "variant": "24-bit stereo",
+  "target": "x86_64-unknown-linux-gnu",
+  "provider": "native-rust",
+  "required": true,
+  "comparator": "sample-exact; timestamp; channel layout; seek and drain",
+  "case_ids": [
+    "T-FLAC-POS-001",
+    "T-FLAC-NEG-001"
+  ],
+  "gate": "R03",
+  "status": "OPEN",
+  "evidence": null
+}

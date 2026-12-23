@@ -1,0 +1,7 @@
+Bit stream filter jpegapp
+    Supported codecs: mjpeg
+jpegapp AVOptions:
+  -sidecar           <binary>     ...V....B.. sidecar of u32be-length + APP-segment records
+
+
+Exiting with exit code 0

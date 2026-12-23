@@ -1,0 +1,5 @@
+Decoder ffv1 [FFmpeg video codec #1]:
+    General capabilities: dr1 threads 
+    Threading capabilities: frame and slice
+
+Exiting with exit code 0

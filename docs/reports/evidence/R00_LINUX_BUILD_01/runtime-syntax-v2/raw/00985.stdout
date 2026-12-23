@@ -1,0 +1,8 @@
+Encoder mp2 [MP2 (MPEG audio layer 2)]:
+    General capabilities: dr1 reorderedopaque 
+    Threading capabilities: none
+    Supported sample rates: 44100 48000 32000 22050 24000 16000
+    Supported sample formats: s16
+    Supported channel layouts: mono stereo
+
+Exiting with exit code 0

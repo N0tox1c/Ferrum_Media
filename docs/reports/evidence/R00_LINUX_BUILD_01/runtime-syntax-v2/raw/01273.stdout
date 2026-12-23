@@ -1,0 +1,22 @@
+Filter drawgrid
+  Draw a colored grid on the input video.
+    Inputs:
+       #0: default (video)
+    Outputs:
+       #0: default (video)
+drawgrid AVOptions:
+   x                 <string>     ..FV.....T. set horizontal offset (default "0")
+   y                 <string>     ..FV.....T. set vertical offset (default "0")
+   width             <string>     ..FV.....T. set width of grid cell (default "0")
+   w                 <string>     ..FV.....T. set width of grid cell (default "0")
+   height            <string>     ..FV.....T. set height of grid cell (default "0")
+   h                 <string>     ..FV.....T. set height of grid cell (default "0")
+   color             <string>     ..FV.....T. set color of the grid (default "black")
+   c                 <string>     ..FV.....T. set color of the grid (default "black")
+   thickness         <string>     ..FV.....T. set grid line thickness (default "1")
+   t                 <string>     ..FV.....T. set grid line thickness (default "1")
+   replace           <boolean>    ..FV.....T. replace color & alpha (default false)
+
+This filter has support for timeline through the 'enable' option.
+
+Exiting with exit code 0
