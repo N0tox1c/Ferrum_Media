@@ -331,3 +331,13 @@ Linux debug/release: each 202/202 tests and 164/164 scenario checks.
 AV1 inter-frame encoding/decoding and the full R03 gate remain OPEN.
 See [R03 Wave08 report](docs/reports/R03_PREPARATION_08.md), reference profiles
 and exact candidate evidence in docs/reports/evidence/R03_LINUX_WAVE08.
+
+### R03 mainstream codec wave 09 (isolated)
+
+77 distinct mapped codec directions / 78 registered bounded profiles.
+Added actual H264 constrained Baseline independent IDR encode/decode,
+Opus CELT mono decode, WebP VP8L lossless encode/decode, and a real fixed 25fps
+bounded AV1 I/P sequence profile. Linux debug/release each 217 tests and
+208 scenario checks (205 grouped + 3 separately logged rejections).
+Complete inter-frame AVC, AV1 decode, stereo Opus and the full R03 gate
+remain OPEN. See [Wave09 report](docs/reports/R03_PREPARATION_09.md).

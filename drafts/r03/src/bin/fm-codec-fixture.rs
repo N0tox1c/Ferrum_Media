@@ -165,7 +165,7 @@ fn run_video(action:&str,codec:&str,name:&str,w:u32,h:u32)->Result<Vec<u8>>{
     }
 }
 fn run_audio_sequence(codec:&str,rate:u32,channels:u16)->Result<Vec<u8>> {
-    if !matches!(codec,"mp1"|"mp2"|"mp3"|"aac"|"vorbis"){return Err(unsupported("unsupported sequence decoder"));}
+    if !matches!(codec,"mp1"|"mp2"|"mp3"|"aac"|"vorbis"|"opus"){return Err(unsupported("unsupported sequence decoder"));}
     layout(channels)?;
     let bytes=read_bound(16*1024*1024)?;
     fn field<'a>(bytes:&'a [u8],p:&mut usize,n:usize)->Result<&'a[u8]>{
@@ -217,6 +217,43 @@ fn run_audio_sequence(codec:&str,rate:u32,channels:u16)->Result<Vec<u8>> {
     Ok(output)
 }
 fn run(args:&[String])->Result<Vec<u8>> {
+    if args.len()==4&&args[0]=="av1-sequence-encode" {
+        use fm_core::params::{VideoParams,CodedSize,FrameRate};
+        use fm_core::layout::PixelId;
+        use fm_r03_draft::video::{self,VideoShape};
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad AV1 width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad AV1 height"))?;
+        let count=args[3].parse::<usize>().map_err(|_|invalid("bad AV1 frame count"))?;
+        if !(1..=fm_r03_draft::av1_sequence09::MAX_FRAMES).contains(&count){return Err(invalid("AV1 sequence frame-count cap"));}
+        let shape=VideoShape{width:w,height:h,format:PixelId::Yuv420p8};
+        let extent=shape.bytes()?;
+        let total=extent.checked_mul(count).filter(|n|*n<=4*1024*1024).ok_or_else(||invalid("AV1 sequence extent cap"))?;
+        let tb=TimeBase::new(1,25)?;
+        let stream=StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Video,"av1",StreamOptions{
+            time_base:Some(tb),params:Some(CodecParams{media:MediaParams::Video(VideoParams{coded:Some(CodedSize{width:w,height:h}),
+            pixel_id:Some(PixelId::Yuv420p8),nominal_fps:Some(FrameRate::new(25,1)?)}),coding:Default::default()}),..Default::default()})?;
+        let budget=MemoryBudget::new(64*1024*1024);let cat=catalog(&budget)?;
+        let cfg=OpenConfig::new(stream,Direction::Encode,BackendPolicy::Exact(Provider::NativeRust),1)?;
+        let Instance::Encode(mut enc)=cat.select(&cfg)?.open()?.instance else{return Err(state("no sequence encoder"));};
+        let bytes=read_bound(total)?;
+        if bytes.len()!=total{return Err(invalid("AV1 sequence raw extent mismatch"));}
+        let mut out=Vec::new();let mut emitted=0usize;
+        let mut record=|p:Packet|->Result<()>{
+            if emitted>=count||p.pts()!=Some(Timestamp::new(emitted as i64,tb))||p.pts()!=p.dts()||p.duration()!=Some(Timestamp::new(1,tb))||(emitted==0&&!p.flags().key){return Err(state("AV1 sequence packet order/timing mismatch"));}
+            let n=p.payload().len();if out.len().checked_add(n).map_or(true,|v|v>64*1024*1024){return Err(invalid("AV1 sequence coded extent cap"));}
+            out.try_reserve(n).map_err(|_|invalid("AV1 sequence output allocation"))?;
+            out.extend_from_slice(p.payload().as_slice());emitted+=1;Ok(())
+        };
+        for (i,raw) in bytes.chunks_exact(extent).enumerate(){
+            let f=video::canonical_frame(shape,"av1",StreamId(0),Epoch(0),Some(Timestamp::new(i as i64,tb)),Some(Timestamp::new(1,tb)),SharedBytes::copy_from_slice(&budget,raw)?)?;
+            accepted(enc.push(f))?;
+            loop{match enc.pull()?{PullOutcome::Item(p)=>record(p)?,PullOutcome::NeedInput=>break,PullOutcome::Eof=>return Err(state("AV1 sequence premature EOF"))}}
+        }
+        enc.finish()?;
+        loop{match enc.pull()?{PullOutcome::Item(p)=>record(p)?,PullOutcome::Eof=>break,PullOutcome::NeedInput=>return Err(state("AV1 sequence input requested after finish"))}}
+        if emitted!=count{return Err(state("AV1 sequence output frame count mismatch"));}
+        return Ok(out)
+    }
     if args.len()==4&&args[0]=="audio-sequence-decode" {
         return run_audio_sequence(&args[1],args[2].parse().map_err(|_|invalid("bad rate"))?,args[3].parse().map_err(|_|invalid("bad channels"))?)
     }

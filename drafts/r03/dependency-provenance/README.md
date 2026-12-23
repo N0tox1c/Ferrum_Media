@@ -1,5 +1,7 @@
 # R03 wave 07 dependency evidence (development profile only)
 
+**Current Wave09 graph:** See [H.264, Opus and WebP admission](WAVE09_CODECS.md). Previous waves below are historical.
+
 **Current graph:** Wave08 adds a pinned scalar AV1 encoder. See [Wave08 admission](WAVE08_AV1.md) for the updated manifest, toolchain check, exclusions and license notes. The original Wave07 evidence below is historical.
 
 The draft uses Rust implementations from Symphonia, not an FFmpeg wrapper. Four direct Symphonia dependencies are pinned to 0.5.5; the MP bundle builds mp1, mp2, mp3 only. Symphonia optional FFT/SIMD backends are off. Besides local fm-core, encoding_rs 0.8.35 is pinned to keep Symphonia's metadata dependency compatible with Rust 1.85.1. The registry resolver initially picked 0.8.44 (MSRV 1.88); that graph is not shipped or used. features.txt gives the resolved Cargo feature tree.

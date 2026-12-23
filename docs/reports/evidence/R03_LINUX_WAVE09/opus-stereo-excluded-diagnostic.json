@@ -1,0 +1,131 @@
+{
+  "passed": 10,
+  "binaries": {
+    "candidate": "8b6752c5db9de72a09a00fff80e1237f635033315a913e80b34ac48e7bfaad20",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "fixture_generator_sha256": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983",
+  "cases": [
+    {
+      "signal": "tone",
+      "channels": 1,
+      "samples_per_packet": 120,
+      "packets": 81,
+      "scalar_samples": 9720,
+      "snr_db": 141.84449664040213,
+      "peak_abs": 8.940696716308594e-08,
+      "packet_sequence_sha256": "d40e975c0e71ae90089658f4b0edb3d9536a937a128b4a73bd9d366dd81776c5",
+      "actual_sha256": "2e69e0cace232adabfdde81e095a8b2a6d7eb4ce80551c637a053c02c3b277e3",
+      "reference_sha256": "f001d910bc49bf38857d28f28cfb132c4c55a41705737247f37b586923ce0703"
+    },
+    {
+      "signal": "tone",
+      "channels": 2,
+      "samples_per_packet": 240,
+      "packets": 41,
+      "scalar_samples": 19680,
+      "snr_db": 139.41281718845173,
+      "peak_abs": 1.1920928955078125e-07,
+      "packet_sequence_sha256": "5469c602ad7d7a6e64eb22b0e990315f3ae0431394a5cb3b420e0a5d4e3fa6ce",
+      "actual_sha256": "40bc7d025a5e50fb0079e88207c6aac18775b277c1e0c6b7c229e8bb6b2da741",
+      "reference_sha256": "31908d076393a06bc61046506b5b9163161309c1b1c4556afe2d7e45fd170797"
+    },
+    {
+      "signal": "tone",
+      "channels": 1,
+      "samples_per_packet": 480,
+      "packets": 21,
+      "scalar_samples": 10080,
+      "snr_db": 141.36671979579666,
+      "peak_abs": 8.940696716308594e-08,
+      "packet_sequence_sha256": "177bed5e973359b77b73fb770110f249a8440fd4ceff5e3803d44f99deef30f8",
+      "actual_sha256": "a781a5a3774aed88a1e2fc80945471df5433b17090c8717a1ab9244d062cb9c6",
+      "reference_sha256": "87cdb3c0deb9265290dcfba3e57ff8ee3e5c86d645583d7c750a3c91b23126e4"
+    },
+    {
+      "signal": "tone",
+      "channels": 2,
+      "samples_per_packet": 960,
+      "packets": 11,
+      "scalar_samples": 21120,
+      "snr_db": 62.226766973881446,
+      "peak_abs": 0.002244470757432282,
+      "packet_sequence_sha256": "a85326c2952af3334a245fe506f139536849b6e84b4902f72133280542185a24",
+      "actual_sha256": "688777cc84df99475d9a6bf0a8b8564dfa8240c7684ec4344dd677216dc72ec6",
+      "reference_sha256": "6546c7092c80d456e415adf61fd3e28966c50633aeb2e2a4ecf73eae83bae58d"
+    },
+    {
+      "signal": "tone",
+      "channels": 1,
+      "samples_per_packet": 960,
+      "packets": 11,
+      "scalar_samples": 10560,
+      "snr_db": 140.56242389650382,
+      "peak_abs": 1.1920928955078125e-07,
+      "packet_sequence_sha256": "68d835bef3cefa33153455f7e8763f862234113549bb5fdabcaf9e3b1f5b9248",
+      "actual_sha256": "2e736b8bc8a6f8ad694b44e203f03ce71dfbeb92cf613de56d0dd1ca49264290",
+      "reference_sha256": "baddc4241ae7ff13a50b74f887a50d1d8d3a10d307f8dc889dbf1aed1f4a9332"
+    },
+    {
+      "signal": "gated_noise",
+      "channels": 1,
+      "samples_per_packet": 960,
+      "packets": 11,
+      "scalar_samples": 10560,
+      "snr_db": 126.44877170332721,
+      "peak_abs": 5.066394805908203e-07,
+      "packet_sequence_sha256": "4201a19db0318d35ad2cd3f1677e315926b51436a37f91700c62cb5d72ffa17d",
+      "actual_sha256": "aab625e5cac3cfcb7956dc634e997d4041e88068e9adb7b1aefeb6762d92d701",
+      "reference_sha256": "a6938bcdd0305cba0cad4927f003d073bea20c29438ff39d12092ecd0c77a360"
+    },
+    {
+      "signal": "gated_noise",
+      "channels": 2,
+      "samples_per_packet": 120,
+      "packets": 81,
+      "scalar_samples": 19440,
+      "snr_db": 45.62362707414043,
+      "peak_abs": 0.14036190509796143,
+      "packet_sequence_sha256": "8438d91a2686e9c975b954b69ebcbc55fd415cf4aa6b9f833ddc62133c0eef48",
+      "actual_sha256": "2d98039759985ba7b0de6cf05fe93861a9fd5371839f410ef8a408dbca137114",
+      "reference_sha256": "3103996db6b2309a32ffc4fbc8358ba99ff390d370ae8c38f0cec6d12168f403"
+    },
+    {
+      "signal": "gated_noise",
+      "channels": 2,
+      "samples_per_packet": 240,
+      "packets": 41,
+      "scalar_samples": 19680,
+      "snr_db": 62.55573392819776,
+      "peak_abs": 0.018420100212097168,
+      "packet_sequence_sha256": "fd73f44b6d102b7e21a863056d3db03dbf14a04c3667b1edb9192a731eafc64e",
+      "actual_sha256": "8154ee89a9ceef5fa5b6a5aaf78b2d80a68e09c32eef24100eb70f4ff08565fc",
+      "reference_sha256": "79586ad7d54f7c3faa78fbcd1391a16ffeac10733556e0dd499c3c48eaa4b446"
+    },
+    {
+      "signal": "gated_noise",
+      "channels": 2,
+      "samples_per_packet": 480,
+      "packets": 21,
+      "scalar_samples": 20160,
+      "snr_db": 33.068825077913885,
+      "peak_abs": 0.11105368286371231,
+      "packet_sequence_sha256": "5396cf811afa2d0a5904aa0f9c37a17c4e5789785080c4531f8ce6561a64e98d",
+      "actual_sha256": "6d0d53476d905d2737077029efc43c71a7f483dffff09590b42102cdf51e2a0b",
+      "reference_sha256": "7c067523db29becc234ff39ce998250b4e1c0c6bfea02b73a888726a80a1c2e5"
+    },
+    {
+      "signal": "gated_noise",
+      "channels": 2,
+      "samples_per_packet": 960,
+      "packets": 11,
+      "scalar_samples": 21120,
+      "snr_db": 29.747035327247453,
+      "peak_abs": 0.1605287417769432,
+      "packet_sequence_sha256": "baf74099359e2b87a128d8f974fa70676d304cdb68c23026442e6f032e1dee04",
+      "actual_sha256": "da1f9d0b0eb03ecf6ec2ccbe59c63a12383fa938eb5d3d397a09ac36439b63f7",
+      "reference_sha256": "a927918c8dd8bcd93f2e5faeee809c9396427389c3e24cfd2ee59a416c8d5b28"
+    }
+  ]
+}

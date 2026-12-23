@@ -26,6 +26,10 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     rawvideo::register(&mut b,budget)?;
     video::register_images(&mut b,budget)?;
     av1_encode::register(&mut b,budget)?;
+    av1_sequence09::register(&mut b,budget)?;
+    h264_encode09::register(&mut b,budget)?;
+    h264_decode09::register(&mut b,budget)?;
+    opus09::register(&mut b,budget)?;
     Ok(b.freeze())
 }
 
@@ -69,3 +73,8 @@ pub mod lossless_video08;
 pub mod packed_video;
 pub mod mpeg_video_parser08;
 pub mod av1_encode;
+pub mod av1_sequence09;
+pub mod h264_encode09;
+pub mod h264_decode09;
+pub mod opus09;
+pub mod webp09;

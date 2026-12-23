@@ -34,8 +34,11 @@ def verify():
         d = root / directory
         actual = {f.relative_to(d).as_posix(): h(f) for f in d.rglob("*") if f.is_file()}
         must(actual == json.loads((base / manifest).read_text()), directory + " differs")
-    admission = json.loads((base / "wave08-vendor.json").read_text())
-    must(h(root / "Cargo.lock") == admission["lock_sha256"], "wave08 lock digest differs")
+    wave08 = json.loads((base / "wave08-vendor.json").read_text())
+    wave09 = json.loads((base / "wave09-vendor.json").read_text())
+    must(h(root / "Cargo.lock") == wave09["lock_sha256"], "wave09 lock digest differs")
+    admission = {"new_registry_packages": wave08["new_registry_packages"] + wave09["new_registry_packages"],
+                 "omissions": wave08["omissions"] + wave09["omissions"]}
     rows = {r["name"] + "-" + r["version"]: r for r in packages}
     new = {r["package"]: r for r in admission["new_registry_packages"]}
     must(len(new) == len(admission["new_registry_packages"]), "duplicate wave08 package")
@@ -52,13 +55,13 @@ def verify():
         must(r["shipped_vendor_manifest_sha256"] == p["vendor_manifest_sha256"], name + " manifest digest")
         must(p["verified_vendor_files"] + extra_count + len(r["intentional_omissions"])
              == r["published_members_verified"], name + " archive member coverage")
-        if not r["intentional_omissions"]:
+        if not r["intentional_omissions"] and r["canonical_cargo_vendor_manifest_sha256"] is not None:
             must(r["canonical_cargo_vendor_manifest_sha256"] == r["shipped_vendor_manifest_sha256"],
                  name + " unnecessary repack")
         for path in r["intentional_omissions"]:
             must(not (root / "vendor" / name / path).exists() and not (extra / path).exists(),
                  name + " excluded file present")
-    print(f"Verified {len(live)} locked registry packages, 1 pristine AAC upstream, registry extras, "
+    print(f"Verified {len(live)} locked registry packages, 3 pristine upstreams (AAC, WebP, Opus), registry extras, "
           f"local patch and {len(omitted)} declared non-product exclusions.")
 
 if __name__ == "__main__":

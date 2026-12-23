@@ -1,0 +1,16 @@
+{
+  "scope": "bounded Wave09 Linux profiles only",
+  "independent_debug_locked_offline_tests": {"passed":217,"failed":0,"ignored":0,"toolchain":"Rust 1.85.1"},
+  "independent_candidate_sha256":"86118c8b2e664fe8c59c9d00c07d825c1f0b78fc39fa130dbc4117a76f85534d",
+  "independent_reference_groups":{"h264_decode":4,"h264_encode":11,"webp":10,"opus":8,"av1_sequence":8,"extra_opus_rejections":3},
+  "severity_open":{"P0":0,"P1":0,"P2":0},
+  "source_sha256":{
+    "av1_sequence09.rs":"0355d9a09fbea27a3ed9699a7377dbfc420c856eb6c2036c6f414220c3a4e2d0",
+    "h264_decode09.rs":"5012ab81d1afc49778892ef64f71d7a481890e2be1b912ca048d4f7a41cbffb5",
+    "h264_encode09.rs":"a32b959d91ee18a880aab838c6f738dc75e168a1ad4271bcd1396cfd4a08a6c6",
+    "opus09.rs":"89471637a43a3a4943c88ba3ee01228c72c9e199701d9a20ce51e2e93552bb0a",
+    "webp09.rs":"ae7660b824353d11e470a6128368e9fc98239e13b3c555c11780b09ef13a9a63"
+  },
+  "provenance":"95 registry packages, 3 pristine upstreams, 13 additional archives and 740 regular members, prior 6 declared omissions; final H264 libm-only no_std verified",
+  "limitations":"Bounded profiles only, no full R03, production hostile-input/memory or patent qualification. Root exact final debug/release execution separate."
+}

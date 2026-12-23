@@ -1,0 +1,60 @@
+--- upstream/src/lib.rs
++++ patched/src/lib.rs
+@@ -3044,7 +3044,7 @@
+         } else {
+             fs / 50
+         };
+-        if enc_frame == 0 || !frame_size.is_multiple_of(enc_frame) {
++        if enc_frame == 0 || frame_size % enc_frame != 0 {
+             return Err("Invalid multi-frame size");
+         }
+         let nb = frame_size / enc_frame;
+@@ -4130,7 +4130,7 @@
+ 
+         let total = match toc {
+             None => {
+-                if frame_size == 0 || !frame_size.is_multiple_of(f2_5) {
++                if frame_size == 0 || f2_5 == 0 || frame_size % f2_5 != 0 {
+                     return Err("Lost frame: frame_size must be a multiple of 2.5 ms");
+                 }
+                 frame_size
+@@ -4603,7 +4603,7 @@
+             let data_len = input.len() - 1;
+             // RFC 6716 §3.2.1: code 1 carries two equal-size (CBR) frames,
+             // so the payload length must be even. libopus rejects odd lengths.
+-            if !data_len.is_multiple_of(2) {
++            if data_len % 2 != 0 {
+                 return Err("Code 1: payload length must be even");
+             }
+             let half = data_len / 2;
+@@ -4702,7 +4702,7 @@
+                 // CBR (V=0): remaining bytes are split equally into M frames
+                 // (RFC 6716 §3.2.1: "the remaining bytes are split into M
+                 // equal chunks").
+-                if !payload.len().is_multiple_of(frame_count) {
++                if (frame_count == 0 && !payload.is_empty()) || (frame_count != 0 && payload.len() % frame_count != 0) {
+                     return Err("Code 3 CBR: payload not divisible by frame count");
+                 }
+                 let frame_len = payload.len() / frame_count;
+--- upstream/src/kiss_fft.rs
++++ patched/src/kiss_fft.rs
+@@ -69,7 +69,7 @@
+     let mut stages = 0;
+ 
+     loop {
+-        while !n.is_multiple_of(p as usize) {
++        while n % (p as usize) != 0 {
+             p = match p {
+                 4 => 2,
+                 2 => 3,
+--- upstream/src/silk/vad.rs
++++ patched/src/silk/vad.rs
+@@ -73,7 +73,7 @@
+     // so frame_length is always a multiple of 8 — the three-stage band split
+     // below relies on that. Anything else is an encoder-side misuse; bail out
+     // instead of splitting a short tail (fuzz hardening).
+-    if frame_length < 8 * fs_khz || !frame_length.is_multiple_of(8) {
++    if frame_length < 8 * fs_khz || frame_length % 8 != 0 {
+         return 0;
+     }
+ 

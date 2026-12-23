@@ -1,0 +1,48 @@
+[package]
+edition = "2024"
+authors = ["jinti<shenjindi@fourz.cn>"]
+name = "opus-rs"
+version = "0.1.42"
+description = "pure Rust implementation of Opus codec"
+license = "BSD-3-Clause"
+repository = "https://github.com/restsend/opus-rs"
+exclude = [
+    "opus-1.6.1/",
+    "fuzz/",
+    "fixtures/",
+]
+
+[features]
+default = ["std", "heap"]
+# `std` enables OS-backed runtime x86 SIMD detection (CPUID); without it, x86
+# SIMD falls back to compile-time `target_feature` detection.
+std = []
+# With `heap` (default), the large codec state (`OpusEncoder`/`OpusDecoder`
+# working buffers) lives on the heap behind `Box`, so the public structs are tiny
+# (~1 KB) and constructing them uses almost no stack. This requires `std`.
+#
+# Without `heap` (i.e. `default-features = false`), the crate is `#![no_std]`
+# with **no `alloc`** (fully heap-free — no global allocator required): every
+# working buffer is an inline fixed-size array, so `OpusEncoder`/`OpusDecoder`
+# are large (~250 KB / ~175 KB) and must be placed in a `static` or on a large
+# stack by the caller.
+heap = ["std"]
+# Required for `#![no_std]` builds: provides `sin`/`cos`/`sqrt`/`exp2`/... via a
+# pure-Rust port of musl libm (`core` does not provide transcendentals). Not
+# needed when `std` is enabled. Enable with:
+#   opus-rs = { version = "...", default-features = false, features = ["libm"] }
+libm = ["dep:libm"]
+portable-atomic = ["dep:portable-atomic"]
+
+[dependencies]
+libm = { version = "0.2", optional = true, default-features = false }
+portable-atomic = { version = "1", optional = true, default-features = false }
+
+[dev-dependencies]
+criterion = { version = "0.8.2", features = ["html_reports"] }
+proptest = "1"
+opus = { version = "0.3", default-features = false }
+opusic-sys = "0.7"
+[[bench]]
+name = "opus_bench"
+harness = false

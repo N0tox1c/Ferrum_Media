@@ -1,0 +1,13 @@
+--- upstream/src/lossless.rs
++++ patched/src/lossless.rs
+@@ -325,6 +325,10 @@
+                 .collect::<Vec<u16>>();
+         }
+ 
++        // Ferrum narrow profile: bound simultaneously retained Huffman groups.
++        if num_huff_groups > 64 {
++            return Err(DecodingError::ImageTooLarge);
++        }
+         let mut hufftree_groups = Vec::new();
+ 
+         for _i in 0..num_huff_groups {
