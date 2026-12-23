@@ -1,4 +1,4 @@
-//! Bounded Annex-B AU framing for constrained Baseline, one I(IDR)/P slice
+//! Bounded Annex-B AU framing for constrained Baseline CAVLC and Main/High CABAC, one I(IDR)/P slice
 //! per access unit. Parameter-set IDs and identical in-epoch configuration,
 //! optional AUD and prefix SEI, 3/4-byte start codes. Framing only, not entropy,
 //! SPS picture geometry, full POC or normative slice-header validation.
@@ -43,17 +43,22 @@ impl<'a> Bits<'a>{
 }
 #[derive(Clone,Debug,Eq,PartialEq)]
 struct Config {sps:Vec<u8>,pps:Vec<u8>,sps_id:u32,pps_id:u32}
-fn sps_id(body:&[u8])->Result<u32>{
+fn sps_id(body:&[u8])->Result<(u32,bool)>{
     if body.len()<4||body.len()>MAX_CONFIG{return Err(limit("AVC SPS extent"))}
-    if body[0]!=66||body[1]&0x40==0||body[1]&3!=0{return Err(unsupported("AVC constrained Baseline SPS required"))}
-    let id=Bits::new(&body[3..]).ue()?;
-    if id>31{return Err(bad("AVC SPS ID"))}Ok(id)
+    let cabac=match body[0]{66 if body[1]&0x40!=0=>false,77|100=>true,_=>return Err(unsupported("AVC SPS profile outside Baseline/Main/High"))};
+    if body[1]&3!=0{return Err(bad("AVC SPS reserved constraint flags"))}
+    let mut b=Bits::new(&body[3..]);let id=b.ue()?;
+    if id>31{return Err(bad("AVC SPS ID"))}
+    if body[0]==100&&(b.ue()?!=1||b.ue()?!=0||b.ue()?!=0){
+        return Err(unsupported("AVC High SPS requires native 8-bit 420"));
+    }
+    Ok((id,cabac))
 }
-fn pps_ids(body:&[u8])->Result<(u32,u32)>{
+fn pps_ids(body:&[u8],cabac:bool)->Result<(u32,u32)>{
     if body.is_empty()||body.len()>MAX_CONFIG{return Err(limit("AVC PPS extent"))}
     let mut b=Bits::new(body);let (p,s)=(b.ue()?,b.ue()?);
     if p>255||s>31{return Err(bad("AVC PPS/SPS ID"))}
-    if b.bit()?!=0{return Err(unsupported("AVC CAVLC PPS required"))}Ok((p,s))
+    if (b.bit()?!=0)!=cabac{return Err(unsupported("AVC entropy mode differs from supported SPS profile"))}Ok((p,s))
 }
 fn copy_config(src:&[u8])->Result<Vec<u8>>{
     let mut v=Vec::new();v.try_reserve_exact(src.len()).map_err(|_|limit("AVC configuration allocation"))?;v.extend_from_slice(src);Ok(v)
@@ -77,8 +82,9 @@ fn inspect(bytes:&[u8],known:Option<&Config>)->Result<Parsed>{
             9 if !aud&&at==0=>{if header&0x60!=0{return Err(bad("AVC AUD ref flag"))}aud=true;}
             7 if sps.is_none()&&pps.is_none()&&!sei&&header&0x60!=0=>{sps=Some((body,sps_id(body)?));}
             8 if sps.is_some()&&pps.is_none()&&!sei&&header&0x60!=0=>{
-                let (p,s)=pps_ids(body)?;
-                if sps.map(|v|v.1)!=Some(s){return Err(bad("AVC PPS references wrong SPS"))}
+                let (si,cabac)=sps.ok_or_else(||bad("AVC missing SPS"))?.1;
+                let (p,s)=pps_ids(body,cabac)?;
+                if si!=s{return Err(bad("AVC PPS references wrong SPS"))}
                 pps=Some((body,p));
             }
             6 if header&0x60==0=>{sei=true;}
@@ -101,7 +107,7 @@ fn inspect(bytes:&[u8],known:Option<&Config>)->Result<Parsed>{
     }
     let key=key.ok_or_else(||bad("AVC missing slice"))?;
     let config=match (sps,pps){
-        (Some((s,si)),Some((p,pi)))=>{
+        (Some((s,(si,_))),Some((p,pi)))=>{
             if !key{return Err(unsupported("AVC parameter sets allowed on IDR only"))}
             if let Some(old)=known{
                 if old.sps.as_slice()!=s||old.pps.as_slice()!=p||old.sps_id!=si||old.pps_id!=pi{
@@ -203,6 +209,17 @@ mod tests{
     // SPS id=0; PPS id=0/SPS id=0/CAVLC; IDR first_mb=0,I slice,pps=0.
     const IDR:&[u8]=&[0,0,0,1,0x67,66,0x40,30,0x80,0,0,1,0x68,0xc0,0x80,0,0,1,0x65,0xb8,0x80];
     const P:&[u8]=&[0,0,0,1,0x41,0xe0,0x80];
+    #[test]fn matching_sps_entropy_mode_and_high_depth(){
+        // Header-prefix fixtures only; full picture checks are differential.
+        assert_eq!(sps_id(&[77,0,30,0x80]).unwrap(),(0,true));
+        assert_eq!(sps_id(&[100,0,30,0xac]).unwrap(),(0,true)); // id0/chroma1/depth8/8
+        assert!(sps_id(&[100,0,30,0xa0]).is_err()); // missing/truncated depth fields
+        assert!(sps_id(&[110,0,30,0xac]).is_err()); // High10 profile
+        assert!(sps_id(&[77,1,30,0x80]).is_err()); // reserved constraint bits
+        assert_eq!(pps_ids(&[0xe0],true).unwrap(),(0,0));
+        assert!(pps_ids(&[0xe0],false).is_err());
+        assert!(pps_ids(&[0xc0],true).is_err());
+    }
     #[test]fn arbitrary_chunks_and_quota_preserve_whole_aus(){
         let raw=[IDR,P,P,IDR,P].concat();let t=token();
         for step in [1,2,3,4,5,13,4096]{

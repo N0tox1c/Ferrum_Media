@@ -21,7 +21,7 @@ fn cap()->MediaError { MediaError::new(ErrorKind::ResourceLimit,"subtitle text e
 fn state()->MediaError { MediaError::new(ErrorKind::InvalidState,"invalid subtitle session state") }
 
 #[derive(Clone,Copy,Debug,Eq,PartialEq)]
-enum Syntax { SubRip, WebVtt, MovText }
+enum Syntax { SubRip, WebVtt, MovText, RawText }
 /// Normal form of a supported tx3g sample description: default white Arial
 /// 16, black background, default positioning; no track-specific styling.
 pub const TX3G_DEFAULT:[u8;48]=[0,0,0,0,1,255,0,0,0,255,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,16,255,255,255,255,0,0,0,18,102,116,97,98,0,1,0,1,5,65,114,105,97,108];
@@ -30,7 +30,7 @@ fn tx3g_config(data:&[u8])->bool {
     tail.is_empty() || (tail.len()==20 && tail[..8]==*b"\0\0\0\x14btrt")
 }
 impl Syntax {
-    fn name(self)->&'static str { match self { Self::SubRip=>"subrip",Self::WebVtt=>"webvtt",Self::MovText=>"mov_text" } }
+    fn name(self)->&'static str { match self { Self::SubRip=>"subrip",Self::WebVtt=>"webvtt",Self::MovText=>"mov_text",Self::RawText=>"text" } }
 }
 fn checked_utf8(raw:&[u8])->Result<&str> {
     if raw.len()>MAX_TEXT_BYTES {return Err(cap());}
@@ -68,8 +68,8 @@ fn convert(syntax:Syntax,direction:Direction,raw:&[u8])->Result<Vec<u8>> {
     }
     let text=checked_utf8(raw)?;
     plain(text)?;
-    if syntax==Syntax::SubRip {
-        if text.contains(['<','>','&']) {return Err(unsup("SubRip HTML/entities outside plain profile"));}
+    if matches!(syntax,Syntax::SubRip|Syntax::RawText) {
+        if text.contains(['<','>','&']) {return Err(unsup("HTML/entities outside plain subtitle profile"));}
         let mut out=Vec::new();out.try_reserve_exact(raw.len()).map_err(|_|cap())?;
         out.extend_from_slice(raw);return Ok(out);
     }
@@ -110,9 +110,9 @@ impl Native {
     fn supported(&self,c:&OpenConfig,d:Direction)->bool{
         let s=c.stream();
         c.direction()==d&&c.threads()==1&&c.options().is_none()&&s.kind()==MediaKind::Subtitle
-          &&s.codec_name()==self.syntax.name()&&s.time_base().is_some_and(|x|x.num()==1 && (x.den()==1000 || (self.syntax==Syntax::MovText && x.den()==1_000_000)))
+          &&s.codec_name()==self.syntax.name()&&s.time_base().is_some_and(|x|x.num()==1 && (x.den()==1000 || (matches!(self.syntax,Syntax::MovText|Syntax::RawText) && x.den()==1_000_000)))
           &&(if self.syntax==Syntax::MovText {s.extradata().is_some_and(|b|tx3g_config(b.as_slice()))
-             &&s.codec_tag().is_none_or(|t|t==u32::from_le_bytes(*b"tx3g"))} else{s.extradata().is_none()&&s.codec_tag().is_none()})&&s.metadata().is_empty()&&s.side_data().is_empty()
+             &&s.codec_tag().is_none_or(|t|t==u32::from_le_bytes(*b"tx3g"))} else if self.syntax==Syntax::RawText {s.extradata().is_none()&&s.codec_tag().is_none_or(|t|t==u32::from_le_bytes(*b"UTF8"))}else{s.extradata().is_none()&&s.codec_tag().is_none()})&&s.metadata().is_empty()&&s.side_data().is_empty()
           &&s.params().is_some_and(|p|matches!(p.media,MediaParams::Subtitle)&&p.coding==Default::default())
     }
     fn decode(&self,input:&Packet)->Result<Frame>{
@@ -168,7 +168,7 @@ macro_rules! factory {
 factory!(DecodeFactory,DecodeBackend,Packet,Decode,decode);
 factory!(EncodeFactory,EncodeBackend,Frame,Encode,encode);
 pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{
-    for syntax in [Syntax::SubRip,Syntax::WebVtt,Syntax::MovText] {
+    for syntax in [Syntax::SubRip,Syntax::WebVtt,Syntax::MovText,Syntax::RawText] {
         let f=Native{syntax,budget:budget.clone(),clock:TimeBase::new(1,1000)?};
         for (dir,op,fac) in [("decode",Operation::Decode,Factory::Decode(Box::new(f.clone()))),("encode",Operation::Encode,Factory::Encode(Box::new(f)))] {
             b.register(Capability::new(format!("native.{}.{}",syntax.name(),dir),syntax.name().into(),vec![],
@@ -218,9 +218,24 @@ mod tests{
     fn bytes(b:&[u8])->SharedBytes{SharedBytes::copy_from_slice(&MemoryBudget::new(b.len()),b).unwrap()}
     fn ms(n:i64)->Timestamp{Timestamp::new(n,TimeBase::new(1,1000).unwrap())}
     fn native(b:usize)->Native{Native{syntax:Syntax::WebVtt,budget:MemoryBudget::new(b),clock:ms(1).base()}}
+    #[test]fn raw_text_accepts_utf8_tag_and_explicit_microsecond_clock(){
+        let b=MemoryBudget::new(2048); let clock=TimeBase::new(1,1_000_000).unwrap();
+        let f=Native{syntax:Syntax::RawText,budget:b.clone(),clock};
+        let make=|tag| OpenConfig::new(StreamDesc::new(StreamId(7),Epoch(0),MediaKind::Subtitle,"text",
+            StreamOptions{time_base:Some(clock),codec_tag:tag,params:Some(CodecParams::unspecified(MediaKind::Subtitle)),..Default::default()}).unwrap(),
+            Direction::Decode,BackendPolicy::Exact(Provider::NativeRust),1).unwrap();
+        assert!(f.supported(&make(Some(u32::from_le_bytes(*b"UTF8"))),Direction::Decode));
+        assert!(!f.supported(&make(Some(u32::from_le_bytes(*b"UTF7"))),Direction::Decode));
+        let p=Timestamp::new(-120,clock); let d=Timestamp::new(250_000,clock);
+        let pkt=Packet::new(StreamId(7),Epoch(0),SharedBytes::copy_from_slice(&b,b"plain text").unwrap(),
+            PacketHeader{pts:Some(p),dts:Some(p),duration:Some(d),..Default::default()},Default::default()).unwrap();
+        let cue=f.decode(&pkt).unwrap();
+        assert_eq!(cue.pts(),Some(p));assert_eq!(cue.duration(),Some(d));
+        let Frame::Subtitle(c)=cue else{panic!()};let CueBody::Text(t)=c.body() else{panic!()};assert_eq!(t.bytes(),b"plain text");
+    }
     #[test]fn unicode_multiline_and_negative_anchor_via_catalog(){
         let text="Résumé — Привет 🌱\n第二行".as_bytes();
-        for n in ["subrip","webvtt"]{
+        for n in ["subrip","webvtt","text"]{
             let packet=fixture(n,Direction::Encode,-125,1625,text).unwrap();
             assert_eq!(fixture(n,Direction::Decode,-125,1625,&packet).unwrap(),text);
         }
@@ -237,7 +252,7 @@ mod tests{
         assert!(fixture("subrip",Direction::Encode,0,1,s).is_err());
     }
     #[test]fn rejects_invalid_text_controls_blank_lines_and_overflow(){
-        for n in ["subrip","webvtt"]{
+        for n in ["subrip","webvtt","text"]{
             for b in [&[][..],b" x",b"line\n\nx",b"x\r\ny",b"x\0",b"{\\an8}x",b"\xEF\xBB\xBFfoo",b"\xff"] {
                 assert!(fixture(n,Direction::Decode,0,1,b).is_err());
             }

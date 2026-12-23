@@ -15,6 +15,8 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     ima::register(&mut b,budget)?;
     adpcm_dk4_14::register(&mut b,budget)?;
     adpcm_yamaha14::register(&mut b,budget)?;
+    adpcm_amv18::register(&mut b,budget)?;
+    adpcm_alp18::register(&mut b,budget)?;
     ima_encode::register(&mut b,budget)?;
     flac::register(&mut b,budget)?;
     msadpcm::register(&mut b,budget)?;
@@ -123,3 +125,5 @@ pub mod sunrast15;
 pub mod xbm15;
 pub mod xwd16;
 pub mod pgmyuv16;
+pub mod adpcm_amv18;
+pub mod adpcm_alp18;

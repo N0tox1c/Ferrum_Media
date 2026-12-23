@@ -421,3 +421,13 @@ MPEG-2 linear/nonlinear quantizer updates, PNG/PNM 16-bit, and BMP Gray8.
 Full R03 OPEN. See [Wave17 report](docs/reports/R03_PREPARATION_17.md).
 Linux debug/release each 326/326 Rust tests and 949/949 scenario checks
 (741 grouped + 208 separate rejections); independent review passed.
+
+### R03 mainstream codec wave 18 (isolated)
+
+157 distinct mapped native Rust codec directions / 165 registered profiles.
+Added IMA AMV and ALP D/E, RFC4175 bitpacked D/E and raw UTF-8 subtitle D/E.
+Extended AVC CABAC framing, VP9 profile 1/3 chroma decoding, intra MPEG-2
+alternate scan and field DCT (woven raster only), and 16-bit TIFF.
+Full R03 OPEN. See [Wave18 report](docs/reports/R03_PREPARATION_18.md).
+Linux debug/release each 335/335 Rust tests and 1,101/1,101 scenario checks
+(857 grouped + 244 separate rejections); independent review passed.

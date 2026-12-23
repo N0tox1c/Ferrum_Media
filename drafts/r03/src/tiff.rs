@@ -1,4 +1,4 @@
-//! Classic TIFF: one top-left chunky Gray8 (BlackIsZero) or RGB24 raster.
+//! Classic TIFF: one top-left chunky unsigned Gray8/16 (BlackIsZero) or RGB24/48 raster.
 //! Strip offsets/counts are explicit. Each PackBits row is independent. No
 //! general metadata passthrough. Accept absent density or the fixed nominal
 //! 72 DPI profile (written by this encoder and FFmpeg's bitexact encoder).
@@ -13,7 +13,7 @@ fn bad(s:&'static str)->MediaError { MediaError::new(ErrorKind::InvalidData,s) }
 fn unsupported(s:&'static str)->MediaError { MediaError::new(ErrorKind::Unsupported,s) }
 fn limit(s:&'static str)->MediaError { MediaError::new(ErrorKind::ResourceLimit,s) }
 
-#[derive(Clone,Copy)]
+#[derive(Clone,Copy,PartialEq,Eq)]
 enum Endian { Le, Be }
 impl Endian {
     // All callers establish the containing field's extent first.
@@ -31,8 +31,13 @@ fn range(start:u32,len:usize,total:usize)->Result<Range<usize>> {
     let b=a.checked_add(len).filter(|&b|b<=total).ok_or_else(||bad("TIFF range outside input"))?;
     Ok(a..b)
 }
-fn lanes(s:VideoShape)->Result<usize> {
-    match s.format {PixelId::Gray8=>Ok(1),PixelId::Rgb24=>Ok(3),_=>Err(unsupported("TIFF supports Gray8 or RGB24"))}
+fn profile(s:VideoShape)->Result<(usize,usize,Endian)> {
+    match s.format {
+        PixelId::Gray8=>Ok((1,1,Endian::Le)),PixelId::Rgb24=>Ok((3,1,Endian::Le)),
+        PixelId::Gray16Le=>Ok((1,2,Endian::Le)),PixelId::Gray16Be=>Ok((1,2,Endian::Be)),
+        PixelId::Rgb48Le=>Ok((3,2,Endian::Le)),PixelId::Rgb48Be=>Ok((3,2,Endian::Be)),
+        _=>Err(unsupported("TIFF supports unsigned packed grayscale/RGB 8/16 bit"))
+    }
 }
 #[derive(Clone,Copy)]
 struct Tag<'a> {id:u16,ty:u16,n:usize,bytes:&'a[u8],endian:Endian}
@@ -73,7 +78,7 @@ fn unpack_strip(input:&[u8],output:&mut[u8],row:usize)->Result<()> {
 }
 
 pub fn decode(input:&[u8],shape:VideoShape)->Result<Vec<u8>> {
-    let c=lanes(shape)?; let extent=shape.bytes()?;
+    let (c,depth,desired)=profile(shape)?; let extent=shape.bytes()?;
     if input.len()>crate::MAX_CODED_VIDEO_BYTES {return Err(limit("TIFF coded size limit"));}
     let header=input.get(..8).ok_or_else(||bad("truncated TIFF header"))?;
     let e=match &header[..2] {b"II"=>Endian::Le,b"MM"=>Endian::Be,_=>return Err(bad("invalid TIFF byte order"))};
@@ -84,7 +89,7 @@ pub fn decode(input:&[u8],shape:VideoShape)->Result<Vec<u8>> {
     let ir=range(ifd,2+12*count+4,input.len())?;
     let ib=&input[ir.clone()];
     if e.long(&ib[ib.len()-4..])!=0 {return Err(unsupported("multipage TIFF"));}
-    let height=shape.height as usize; let row=shape.width as usize*c;
+    let height=shape.height as usize; let row=shape.width as usize*c*depth;
     let mut occupied=Vec::new();
     occupied.try_reserve_exact(2+count+height).map_err(|_|limit("TIFF span table allocation"))?;
     occupied.push(0..8);occupied.push(ir);
@@ -123,7 +128,7 @@ pub fn decode(input:&[u8],shape:VideoShape)->Result<Vec<u8>> {
     }
     let bits=required(258)?;
     for i in 0..c {
-        if bits.number(i)?!=8 || get(339).map(|t|t.number(i)).transpose()?.unwrap_or(1)!=1 {
+        if bits.number(i)?!=8*depth as u32 || get(339).map(|t|t.number(i)).transpose()?.unwrap_or(1)!=1 {
             return Err(unsupported("TIFF sample format or depth"));
         }
     }
@@ -165,6 +170,7 @@ pub fn decode(input:&[u8],shape:VideoShape)->Result<Vec<u8>> {
     for (s,d) in segments {
         if compression==1 {out[d].copy_from_slice(&input[s]);} else {unpack_strip(&input[s],&mut out[d],row)?;}
     }
+    if depth==2 && desired!=e {for x in out.chunks_exact_mut(2){x.swap(0,1);}}
     Ok(out)
 }
 
@@ -187,9 +193,16 @@ fn visit_pack(row:&[u8],mut emit:impl FnMut(&[u8])) {
 }
 
 pub fn encode(shape:VideoShape,pixels:&[u8])->Result<Vec<u8>> {
-    let c=lanes(shape)?;let n=shape.bytes()?;
+    let (c,depth,desired)=profile(shape)?;let n=shape.bytes()?;
     if pixels.len()!=n {return Err(bad("TIFF frame size mismatch"));}
-    let row=shape.width as usize*c;let mut packed=0;
+    let row=shape.width as usize*c*depth;let mut packed=0;
+    // Canonical output is little-endian TIFF. Match input sample order
+    // using one checked allocation only for a big-endian source.
+    let mut converted=Vec::new();
+    let pixels=if depth==2 && desired==Endian::Be {
+        converted.try_reserve_exact(n).map_err(|_|limit("TIFF byte-order conversion allocation"))?;
+        for x in pixels.chunks_exact(2){converted.extend_from_slice(&[x[1],x[0]]);} &converted[..]
+    }else{pixels};
     for r in pixels.chunks_exact(row) {visit_pack(r,|s|packed+=s.len());}
     let compress=packed<n;
     let coded=if compress{packed}else{n};
@@ -204,7 +217,7 @@ pub fn encode(shape:VideoShape,pixels:&[u8])->Result<Vec<u8>> {
     out.extend_from_slice(&(TAGS as u16).to_le_bytes());
     let fields:[(u16,u16,u32,u32);TAGS]=[
         (254,4,1,0),(256,4,1,shape.width),(257,4,1,shape.height),
-        (258,3,c as u32,if c==3{aux as u32}else{8}),(259,3,1,if compress{32773}else{1}),
+        (258,3,c as u32,if c==3{aux as u32}else{8*depth as u32}),(259,3,1,if compress{32773}else{1}),
         (262,3,1,if c==3{2}else{1}),(273,4,1,strip as u32),(277,3,1,c as u32),
         (278,4,1,shape.height),(279,4,1,coded as u32),(282,5,1,xres as u32),
         (283,5,1,(xres+8) as u32),(296,3,1,2),
@@ -214,7 +227,7 @@ pub fn encode(shape:VideoShape,pixels:&[u8])->Result<Vec<u8>> {
         out.extend_from_slice(&count.to_le_bytes());out.extend_from_slice(&val.to_le_bytes());
     }
     out.extend_from_slice(&0u32.to_le_bytes());
-    if c==3 {out.extend_from_slice(&[8,0,8,0,8,0]);}
+    if c==3 {let bits=8*depth as u16;for _ in 0..3{out.extend_from_slice(&bits.to_le_bytes());}}
     for _ in 0..2 {out.extend_from_slice(&72u32.to_le_bytes());out.extend_from_slice(&1u32.to_le_bytes());}
     if compress {
         for r in pixels.chunks_exact(row) {visit_pack(r,|s|out.extend_from_slice(s));}
@@ -246,6 +259,17 @@ mod tests {
         v
     }
 
+    #[test]
+    fn exact_sixteen_bit_formats_and_endian(){
+      for (le,be) in [(PixelId::Gray16Le,PixelId::Gray16Be),(PixelId::Rgb48Le,PixelId::Rgb48Be)]{
+        let l=shape(17,19,le);let b=shape(17,19,be);
+        for raw in [vec![0xff;l.bytes().unwrap()],(0..l.bytes().unwrap()).map(|i|(i*37+10) as u8).collect()]{
+            let wire=encode(l,&raw).unwrap();let mut swapped=raw.clone();for x in swapped.chunks_exact_mut(2){x.swap(0,1);}
+            assert_eq!(wire,encode(b,&swapped).unwrap());assert_eq!(decode(&wire,l).unwrap(),raw);
+            assert_eq!(decode(&wire,b).unwrap(),swapped);assert!(decode(&wire[..wire.len()-1],l).is_err());
+        }
+      }
+    }
     #[test]
     fn big_endian_two_strips_allow_noop_and_honor_logical_order() {
         let v=big_endian_strips();

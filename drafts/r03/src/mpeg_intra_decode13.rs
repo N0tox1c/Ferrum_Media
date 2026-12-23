@@ -1,8 +1,10 @@
-//! Single progressive I-picture, 8-bit 4:2:0, one slice per macroblock row.
+//! Single frame I-picture, 8-bit 4:2:0, one slice per macroblock row.
 //! Tables B.14/B.15: EOB, escape, and all 111 signed run/level codewords each.
-//! Inter pictures, scalability, interlace, and alternate scans are not supported.
+//! Inter pictures, scalability, and separate field pictures are not supported.
 //! Square-pixel 25 Hz sequences only. MPEG-2 Main Profile Main/High Level.
-//! MPEG-2 linear/nonlinear quantiser scales and intra macroblock quantiser updates.
+//! MPEG-2 linear/nonlinear quantiser scales, intra MB quantiser updates, and
+//! normal/alternate vertical scan plus frame-picture frame/field DCT.
+//! Interlaced frame geometry must contain full 32-line macroblock row pairs.
 //! Output consists of cropped-to-coded-extent Y, Cb, Cr bytes without timing metadata.
 use crate::video::VideoShape;
 use fm_core::{ErrorKind, MediaError, Result};
@@ -48,6 +50,8 @@ const ZZ: [usize; 64] = [
     13, 6, 7, 14, 21, 28, 35, 42, 49, 56, 57, 50, 43, 36, 29, 22, 15, 23, 30, 37, 44, 51, 58, 59,
     52, 45, 38, 31, 39, 46, 53, 60, 61, 54, 47, 55, 62, 63,
 ];
+// Inverted scan index of H.262 Figure 7-3 (vertical alternate scan).
+const ALT_SCAN: [usize; 64] = [0, 8, 16, 24, 1, 9, 2, 10, 17, 25, 32, 40, 48, 56, 57, 49, 41, 33, 26, 18, 3, 11, 4, 12, 19, 27, 34, 42, 50, 58, 35, 43, 51, 59, 20, 28, 5, 13, 6, 14, 21, 29, 36, 44, 52, 60, 37, 45, 53, 61, 22, 30, 7, 15, 23, 31, 38, 46, 54, 62, 39, 47, 55, 63];
 // H.262, Table 7-6: nonlinear quantiser_scale values indexed by code.
 const NONLINEAR_Q: [i32; 32] = [
     0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16, 18, 20, 22,
@@ -382,6 +386,7 @@ fn block(
     luma: bool,
     m2: bool,
     table_one: bool,
+    alternate_scan: bool,
     q: i32,
     mat: &[i32; 64],
     basis: &[[f64; 8]; 8],
@@ -398,7 +403,7 @@ fn block(
         if seq > 63 {
             return Err(bad());
         }
-        let idx = ZZ[seq];
+        let idx = if alternate_scan { ALT_SCAN[seq] } else { ZZ[seq] };
         let mut a = v.abs() * q * mat[idx] / 16;
         if !m2 {
             a = (a - 1).max(0) | 1
@@ -453,6 +458,9 @@ pub fn decode(codec: &str, input: &[u8], shape: VideoShape) -> Result<Vec<u8>> {
     let mut picext = false;
     let mut table_one = false;
     let mut nonlinear_q = false;
+    let mut alternate_scan = false;
+    let mut progressive_sequence = true;
+    let mut frame_pred_frame_dct = true;
     let mut ended = false;
     let mut rows = 0;
     let mut out = vec![0; shape.bytes()?];
@@ -538,7 +546,8 @@ pub fn decode(codec: &str, input: &[u8], shape: VideoShape) -> Result<Vec<u8>> {
                     if !matches!(b.get(8)?, 0x44 | 0x48) {
                         return Err(uns());
                     }
-                    if b.get(1)? != 1 || b.get(2)? != 1 || b.get(4)? != 0 {
+                    progressive_sequence = b.get(1)? != 0;
+                    if (!progressive_sequence && h % 32 != 0) || b.get(2)? != 1 || b.get(4)? != 0 {
                         return Err(uns());
                     }
                     b.get(12)?;
@@ -558,14 +567,17 @@ pub fn decode(codec: &str, input: &[u8], shape: VideoShape) -> Result<Vec<u8>> {
                         return Err(uns());
                     }
                     b.get(1)?;
-                    if b.get(1)? != 1 || b.get(1)? != 0 {
+                    frame_pred_frame_dct = b.get(1)? != 0;
+                    if (progressive_sequence && !frame_pred_frame_dct) || b.get(1)? != 0 {
                         return Err(uns());
                     }
                     nonlinear_q = b.get(1)? != 0;
                     table_one = b.get(1)? != 0;
-                    if b.get(2)? != 0 { return Err(uns()); }
-                    b.get(1)?;
-                    if b.get(1)? != 1 || b.get(1)? != 0 {
+                    alternate_scan = b.get(1)? != 0;
+                    if b.get(1)? != 0 { return Err(uns()); }
+                    let chroma_420_type = b.get(1)? != 0;
+                    let progressive_frame = b.get(1)? != 0;
+                    if chroma_420_type != progressive_frame || (progressive_sequence && !progressive_frame) || (progressive_frame && !frame_pred_frame_dct) || b.get(1)? != 0 {
                         return Err(uns());
                     }
                     picext = true;
@@ -588,16 +600,20 @@ pub fn decode(codec: &str, input: &[u8], shape: VideoShape) -> Result<Vec<u8>> {
                 let mut pred = [128; 3];
                 for col in 0..w / 16 {
                     if b.get(1)? != 1 { return Err(uns()); }
-                    if b.get(1)? == 0 {
-                        if !m2 || b.get(1)? != 1 { return Err(uns()); }
+                    let mb_quant = b.get(1)? == 0;
+                    if mb_quant && (!m2 || b.get(1)? != 1) { return Err(uns()); }
+                    let field_dct = !frame_pred_frame_dct && b.get(1)? != 0;
+                    if mb_quant {
                         let next = b.get(5)?;
                         if next == 0 { return Err(bad()); }
                         q = scale(next);
                     }
                     for k in 0..6 {
                         let ch = if k < 4 { 0 } else { k - 3 };
-                        let tile = block(&mut b, &mut pred[ch], ch == 0, m2, table_one, q, &mat, &basis)?;
-                        let (base, stride) = if ch == 0 {
+                        let tile = block(&mut b, &mut pred[ch], ch == 0, m2, table_one, alternate_scan, q, &mat, &basis)?;
+                        let (base, stride) = if ch == 0 && field_dct {
+                            ((rows * 16 + k / 2) * w + col * 16 + (k % 2) * 8, 2 * w)
+                        } else if ch == 0 {
                             ((rows * 16 + (k / 2) * 8) * w + col * 16 + (k % 2) * 8, w)
                         } else {
                             (
@@ -638,6 +654,14 @@ mod tests {
     }
     const REF1: &[u8] = include_bytes!("../tools/fixtures/wave13-intra-ac.m1v");
     const REF2: &[u8] = include_bytes!("../tools/fixtures/wave13-intra-ac.m2v");
+    #[test]
+    fn alternate_scan_is_permutation_and_vertical_first() {
+        let mut counts = [0; 64];
+        for idx in ALT_SCAN { counts[idx] += 1; }
+        assert!(counts.iter().all(|&n| n == 1));
+        assert_eq!(&ALT_SCAN[..6], &[0, 8, 16, 24, 1, 9]);
+        assert_eq!(ALT_SCAN[63], 63);
+    }
     #[test]
     fn nonlinear_quantiser_table_and_bounds() {
         assert_eq!(NONLINEAR_Q[0], 0);

@@ -1,4 +1,4 @@
-//! Two exact packet profiles, not generic rawvideo tag aliases.
+//! Three exact packet profiles, not generic rawvideo tag aliases.
 //!
 //! v210 follows Apple's TN2162: little-endian 3x10-bit words on 128-byte
 //! scanline boundaries. Only even widths, heights >=4 and 10-bit component codes 4..1019
@@ -7,6 +7,7 @@
 //!
 //! libquicktime yuv4 uses 2x2 luma blocks with signed 8-bit chroma. The
 //! supported shape is even in both directions. No matrix/range conversion.
+//! bitpacked uses RFC4175 Cb,Y0,Cr,Y1 10-bit groups, five bytes per pair, even width, no row padding.
 use crate::video::VideoShape;
 use fm_core::layout::PixelId;
 use fm_core::{ErrorKind, MediaError, Result};
@@ -22,7 +23,7 @@ fn zeroed(n: usize) -> Result<Vec<u8>> {
 }
 
 #[derive(Clone,Copy,PartialEq,Eq)]
-enum Kind { V210, Yuv4 }
+enum Kind { V210, Yuv4, Bitpacked }
 struct Layout { kind: Kind, w: usize, h: usize, row: usize, raw: usize, coded: usize }
 impl Layout {
     fn new(codec: &str, s: VideoShape) -> Result<Self> {
@@ -35,6 +36,7 @@ impl Layout {
             }
             ("yuv4",PixelId::Yuv420p8) if w % 2 == 0 && h % 2 == 0 =>
                 (Kind::Yuv4,0,raw),
+            ("bitpacked",PixelId::Yuv422p10Le) if w%2==0 => (Kind::Bitpacked,0,w*h/2*5),
             _ => return Err(unsupported("unsupported packed video format or alignment"))
         };
         if coded > crate::MAX_CODED_VIDEO_BYTES { return Err(limit("packed video output limit")); }
@@ -70,6 +72,19 @@ pub fn encode(codec: &str, shape: VideoShape, src: &[u8]) -> Result<Vec<u8>> {
                 row[at..at+4].copy_from_slice(&word.to_le_bytes());
             }
         },
+        Kind::Bitpacked => {
+            for y in 0..l.h {for pair in 0..l.w/2 {
+                let mut word=0u64;
+                for lane in 0..4 {
+                    let i=2*sample_index(&l,y,4*pair+lane);
+                    let sample=u16::from_le_bytes([src[i],src[i+1]]);
+                    if sample>1023{return Err(bad("bitpacked sample exceeds 10 bits"))}
+                    word=(word<<10)|u64::from(sample);
+                }
+                let offset=(y*l.w/2+pair)*5;
+                dst[offset..offset+5].copy_from_slice(&word.to_be_bytes()[3..]);
+            }}
+        },
         Kind::Yuv4 => {
             let n=l.w*l.h; let chroma=n/4;
             for (p,block) in dst.chunks_exact_mut(6).enumerate() {
@@ -103,6 +118,18 @@ pub fn decode(codec: &str, src: &[u8], shape: VideoShape) -> Result<Vec<u8>> {
                 }
             }
         },
+        Kind::Bitpacked => {
+            for y in 0..l.h {for pair in 0..l.w/2 {
+                let offset=(y*l.w/2+pair)*5;
+                let b=&src[offset..offset+5];
+                let word=u64::from_be_bytes([0,0,0,b[0],b[1],b[2],b[3],b[4]]);
+                for lane in 0..4 {
+                    let val=((word>>(30-10*lane))&1023) as u16;
+                    let i=2*sample_index(&l,y,4*pair+lane);
+                    dst[i..i+2].copy_from_slice(&val.to_le_bytes());
+                }
+            }}
+        },
         Kind::Yuv4 => {
             let n=l.w*l.h; let chroma=n/4;
             for (p,block) in src.chunks_exact(6).enumerate() {
@@ -120,6 +147,17 @@ pub fn decode(codec: &str, src: &[u8], shape: VideoShape) -> Result<Vec<u8>> {
 mod tests {
     use super::*;
     fn s(w:u32,h:u32,fmt:PixelId)->VideoShape { VideoShape{width:w,height:h,format:fmt} }
+    #[test] fn bitpacked_exact_geometry_and_extent() {
+        let shape=s(2,1,PixelId::Yuv422p10Le);
+        let raw:Vec<u8>=[10u16,20,30,40].iter().flat_map(|x|x.to_le_bytes()).collect();
+        let wire=[0x07,0x80,0xa0,0xa0,0x14];
+        assert_eq!(encode("bitpacked",shape,&raw).unwrap(),wire);
+        assert_eq!(decode("bitpacked",&wire,shape).unwrap(),raw);
+        assert!(decode("bitpacked",&wire[..4],shape).is_err());
+        assert!(!supports("bitpacked",s(3,1,PixelId::Yuv422p10Le)));
+        let mut bad=raw.clone();bad[1]=4;
+        assert!(encode("bitpacked",shape,&bad).is_err());
+    }
     #[test] fn v210_component_order_and_reset_at_each_row() {
         let shape=s(4,4,PixelId::Yuv422p10Le);
         let samples=[4u16,15,209,1019,98,105,6,270,4,15,209,1019,98,105,6,270,555,44,906,170,555,44,906,170,690,842,12,22,690,842,12,22];

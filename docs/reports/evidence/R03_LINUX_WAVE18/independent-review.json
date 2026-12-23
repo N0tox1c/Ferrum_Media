@@ -1,0 +1,45 @@
+{
+  "result": "PASS_BOUNDED_LINUX_SCOPE",
+  "release": "OPEN",
+  "scope": "independent Linux x86_64 Rust 1.85.1 debug offline",
+  "candidate_sha256": "27934b598837a93f2131d553a0a2bec394a872a29256485bd52d00f723b8f9cb",
+  "tests": {
+    "passed": 335,
+    "failed": 0,
+    "ignored": 0
+  },
+  "manifest_sha256": "2447649a6a1cb73513c033bae4d038f1fd603968b2af174392760d75a46e397e",
+  "manifest_paths": 6264,
+  "catalog_rows": 165,
+  "unique_directions": 157,
+  "positive_groups": {
+    "check_alp18": 8,
+    "check_amv18": 4,
+    "check_bitpacked18": 4,
+    "check_h264_cabac_parser18": 4,
+    "check_mpeg_alt18": 16,
+    "check_text18": 5,
+    "check_tiff16_18": 48,
+    "check_vp9_chroma18_422": 9,
+    "check_vp9_chroma18_444": 9,
+    "check_vp9_chroma18_44412": 9
+  },
+  "separate_rejections": {
+    "check_alp18": 0,
+    "check_amv18": 0,
+    "check_bitpacked18": 0,
+    "check_h264_cabac_parser18": 5,
+    "check_mpeg_alt18": 8,
+    "check_text18": 8,
+    "check_tiff16_18": 0,
+    "check_vp9_chroma18_422": 5,
+    "check_vp9_chroma18_444": 5,
+    "check_vp9_chroma18_44412": 5
+  },
+  "dependency_changes": 0,
+  "provenance": "Verified 109 locked registry packages, 9 pristine upstreams (AAC decode, WebP, Opus, HEVC, AAC encode, AV1 decode, FFV1, AC3, JPEG), registry extras, local patch and 6 declared non-product exclusions.",
+  "outstanding_scoped_findings": [],
+  "scope_limitations": [
+    "MPEG2 interlaced frame-I reconstructed woven YUV raster; no field cadence/deinterlacing/presentation parity. Separate field pictures rejected."
+  ]
+}

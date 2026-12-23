@@ -21,7 +21,7 @@ fn unsupported(m:&'static str)->MediaError{MediaError::new(ErrorKind::Unsupporte
 fn limit(m:&'static str)->MediaError{MediaError::new(ErrorKind::ResourceLimit,m)}
 fn state(m:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidState,m)}
 fn clock()->TimeBase{TimeBase::new(1,25).unwrap()}
-fn profile(s:VideoShape)->bool{matches!(s.format,PixelId::Yuv420p8|PixelId::Yuv420p10Le|PixelId::Yuv420p12Le)&&(16..=320).contains(&s.width)&&(16..=240).contains(&s.height)&&s.width%2==0&&s.height%2==0}
+fn profile(s:VideoShape)->bool{matches!(s.format,PixelId::Yuv420p8|PixelId::Yuv420p10Le|PixelId::Yuv420p12Le|PixelId::Yuv422p8|PixelId::Yuv444p8|PixelId::Yuv444p12Le)&&(16..=320).contains(&s.width)&&(16..=240).contains(&s.height)&&s.width%2==0&&s.height%2==0}
 fn shape_for(c:&OpenConfig)->Option<VideoShape>{
     let s=c.stream();
     if c.direction()!=Direction::Decode||c.threads()!=1||c.options().is_some()||s.kind()!=MediaKind::Video||
@@ -48,13 +48,16 @@ fn header(data:&[u8],s:VideoShape,refs:u8)->Result<(bool,u8)>{
  let mut b=Bits(data,0); if b.take(2)?!=2{return Err(bad("VP9 frame marker"))}
  if let Some(&m)=data.last(){if m&0xe0==0xc0{let n=2+usize::from((m&7)+1)*usize::from(((m>>3)&3)+1);
  if data.len()>=n && data[data.len()-n]==m{return Err(unsupported("VP9 superframe index"))}}}
- if b.take(2)?!=crate::vp9_decode10::prefix_bits(s)||b.take(1)?!=0{return Err(unsupported("VP9 profile or show-existing"))}
+ if b.take(2)?!=crate::vp9_decode10::prefix_bits(s)||(crate::vp9_decode10::extra_profile_bit(s)&&b.take(1)?!=0)||b.take(1)?!=0{return Err(unsupported("VP9 profile or show-existing"))}
  let key=b.take(1)?==0; if b.take(1)?!=1{return Err(unsupported("VP9 hidden frame"))}
  let resilient=b.take(1)?!=0;
  let refresh=if key{
   if b.take(24)?!=0x498342{return Err(bad("VP9 sync code"))}
   if crate::vp9_decode10::bit_depth(s)>8&&b.take(1)?!=u32::from(crate::vp9_decode10::bit_depth(s)==12){return Err(unsupported("VP9 bit depth differs from negotiated profile"))}
   if b.take(3)?!=1||b.take(1)?!=0{return Err(unsupported("VP9 requires BT.601 limited range"))}
+  if crate::vp9_decode10::explicit_chroma(s){
+      if (b.take(1)?,b.take(1)?)!=crate::vp9_decode10::subsampling(s)||b.take(1)?!=0{return Err(unsupported("VP9 chroma syntax differs from negotiated profile"))}
+  }
   b.geometry(s)?;255
  }else{
   if refs==0{return Err(bad("VP9 epoch requires initial keyframe"))}
@@ -70,7 +73,7 @@ fn header(data:&[u8],s:VideoShape,refs:u8)->Result<(bool,u8)>{
 fn payload(d:&mut Vp9Decoder,s:VideoShape,data:&[u8],pts:i64)->Result<Vec<u8>>{
  d.push(data,Some(pts)).map_err(|_|bad("VP9 packet rejected"))?;
  let f=d.next_frame().map_err(|_|bad("VP9 coded frame rejected"))?;
- if (f.width,f.height,f.bit_depth,f.subsampling_x,f.subsampling_y,f.pts)!=(s.width,s.height,crate::vp9_decode10::bit_depth(s),1,1,Some(pts))
+ if (f.width,f.height,f.bit_depth,f.subsampling_x,f.subsampling_y,f.pts)!=(s.width,s.height,crate::vp9_decode10::bit_depth(s),crate::vp9_decode10::subsampling(s).0,crate::vp9_decode10::subsampling(s).1,Some(pts))
  ||f.planes.len()!=3||f.strides.len()!=3{return Err(bad("VP9 frame layout/timing mismatch"))}
  let mut out=Vec::new();out.try_reserve_exact(s.bytes()?).map_err(|_|limit("VP9 output allocation"))?;
  for i in 0..3{let p=s.format.plane_shape(i,s.width as usize,s.height as usize)?;
@@ -132,6 +135,9 @@ pub fn fixture_decode_high(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>
 pub fn fixture_decode_12(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>{
  fixture_decode_format(w,h,count,input,PixelId::Yuv420p12Le)
 }
+pub fn fixture_decode_chroma(w:u32,h:u32,count:usize,input:&[u8],format:PixelId)->Result<Vec<u8>>{
+ fixture_decode_format(w,h,count,input,format)
+}
 fn fixture_decode_format(w:u32,h:u32,count:usize,mut input:&[u8],format:PixelId)->Result<Vec<u8>>{
  use fm_core::codec::{Decoder,PushOutcome};use fm_core::provider::Instance;
  let s=VideoShape{width:w,height:h,format};if !profile(s)||!(1..=MAX_FRAMES).contains(&count){return Err(unsupported("VP9 fixture shape/count"))}
@@ -143,7 +149,7 @@ fn fixture_decode_format(w:u32,h:u32,count:usize,mut input:&[u8],format:PixelId)
  if sz>MAX_PACKET{return Err(limit("VP9 fixture packet cap"))}
  let data=input.get(4..4+sz).ok_or_else(||bad("VP9 truncated packet"))?;input=&input[4+sz..];
  let pts=Timestamp::new(i as i64,clock());let dur=Timestamp::new(1,clock());
- let key=data.first().is_some_and(|b|b&4==0);
+ let key=data.first().is_some_and(|b|b & (if crate::vp9_decode10::extra_profile_bit(s){2}else{4})==0);
  let p=Packet::new(StreamId(0),Epoch(0),SharedBytes::copy_from_slice(&budget,data)?,PacketHeader{pts:Some(pts),dts:Some(pts),duration:Some(dur),position:None,flags:PacketFlags{key,..Default::default()}},Default::default())?;
  if !matches!(dec.push(p).map_err(|e|e.error)?,PushOutcome::Accepted){return Err(state("VP9 unexpectedly blocked"))}
  let PullOutcome::Item(Frame::Video(v))=dec.pull()? else{return Err(bad("VP9 missing shown frame"))};
