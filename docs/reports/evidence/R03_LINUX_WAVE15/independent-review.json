@@ -1,0 +1,56 @@
+{
+  "result": "PASS_BOUNDED_LINUX_SCOPE",
+  "release": "OPEN",
+  "scope": "independent Linux x86_64 Rust 1.85.1 debug offline",
+  "candidate_sha256": "ee7ed7b43f5db710de51391adb6a0d148ae6a07fc0cdaaa65827e6961768da5e",
+  "tests": {
+    "passed": 310,
+    "failed": 0,
+    "ignored": 0
+  },
+  "manifest_sha256": "b64582d4f2598a84eed36e844380ccc5d2dad61f66f1d9d22a3d54aad79e17da",
+  "manifest_paths": 6235,
+  "catalog_rows": 150,
+  "unique_directions": 142,
+  "positive_groups": {
+    "check_hevc_main10_15": 4,
+    "check_hevc_main10_sequence15": 4,
+    "check_mpeg_vlc15": 8,
+    "check_pbm15": 12,
+    "check_pcm_planar15": 20,
+    "check_sunrast15": 18,
+    "check_xbm15": 12
+  },
+  "separate_rejections": {
+    "check_hevc_main10_15": 12,
+    "check_hevc_main10_sequence15": 21,
+    "check_mpeg_vlc15": 2,
+    "check_pbm15": 0,
+    "check_pcm_planar15": 0,
+    "check_sunrast15": 0,
+    "check_xbm15": 0
+  },
+  "dependency_changes": 0,
+  "provenance": "Verified 109 locked registry packages, 9 pristine upstreams (AAC decode, WebP, Opus, HEVC, AAC encode, AV1 decode, FFV1, AC3, JPEG), registry extras, local patch and 6 declared non-product exclusions.",
+  "supplemental_mpeg_vlc_vs_escape": [
+    {
+      "codec": "mpeg1video",
+      "codewords": 111,
+      "signed_cases": 222,
+      "component_bytes": 15360,
+      "reference_escape_equals_vlc": true,
+      "peak": 1,
+      "packet_sha256": "b82bbab0e34c7d9f6c7e3a4b686351ca3077abd0fcc3444c8f12d79379cca694"
+    },
+    {
+      "codec": "mpeg2video",
+      "codewords": 111,
+      "signed_cases": 222,
+      "component_bytes": 15360,
+      "reference_escape_equals_vlc": true,
+      "peak": 1,
+      "packet_sha256": "dfa2e6c5ad82d86f538c68b9200dbb6283fb3eac7a4ae83c80b6c6fd75625c9b"
+    }
+  ],
+  "outstanding_scoped_findings": []
+}

@@ -391,3 +391,13 @@ Linux debug/release each 299/299 Rust tests and 574/574 scenario checks
 (485 grouped + 89 separate rejections), plus nested negative checks.
 Core and R02 regressions passed separately. Full R03 OPEN.
 See [Wave14 report](docs/reports/R03_PREPARATION_14.md).
+
+### R03 mainstream codec wave 15 (isolated)
+
+142 distinct mapped native Rust codec directions / 150 registered profiles.
+Added five planar PCM wire formats in both directions, PBM, XBM, Sun Raster,
+HEVC Main10 still and persistent I/P decode, and the complete MPEG-1/2
+table-zero AC VLC set in the bounded intra decoder. Full R03 OPEN.
+See [Wave15 report](docs/reports/R03_PREPARATION_15.md).
+Linux debug/release each 310/310 Rust tests and 687/687 scenario checks
+(563 grouped + 124 separate rejections); independent review passed.

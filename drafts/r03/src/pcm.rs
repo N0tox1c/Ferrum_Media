@@ -22,9 +22,9 @@ fn name(sample: SampleId) -> &'static str {
 }
 
 #[derive(Clone, Copy)]
-struct Wire { codec: &'static str, sample: SampleId, reverse: bool, flip_sign: bool }
+struct Wire { codec: &'static str, sample: SampleId, reverse: bool, flip_sign: bool, planar: bool }
 impl Wire {
-    fn native(sample: SampleId) -> Self { Self { codec:name(sample), sample, reverse:false, flip_sign:false } }
+    fn native(sample: SampleId) -> Self { Self { codec:name(sample), sample, reverse:false, flip_sign:false, planar:false } }
     fn transform(self, bytes:&mut [u8], encode:bool) {
         let n=usize::from(self.sample.lane().bytes);
         for lane in bytes.chunks_exact_mut(n) {
@@ -35,19 +35,26 @@ impl Wire {
         }
     }
 }
+const PLANAR: [Wire;5] = [
+    Wire { codec:"pcm_s8_planar", sample:SampleId::U8, reverse:false, flip_sign:true, planar:true },
+    Wire { codec:"pcm_s16le_planar", sample:SampleId::S16Le, reverse:false, flip_sign:false, planar:true },
+    Wire { codec:"pcm_s16be_planar", sample:SampleId::S16Le, reverse:true, flip_sign:false, planar:true },
+    Wire { codec:"pcm_s24le_planar", sample:SampleId::S24Le, reverse:false, flip_sign:false, planar:true },
+    Wire { codec:"pcm_s32le_planar", sample:SampleId::S32Le, reverse:false, flip_sign:false, planar:true },
+];
 const EXTRA: [Wire;12] = [
-    Wire { codec:"pcm_s64be", sample:SampleId::S64Le, reverse:true, flip_sign:false },
-    Wire { codec:"pcm_s8", sample:SampleId::U8, reverse:false, flip_sign:true },
-    Wire { codec:"pcm_s24be", sample:SampleId::S24Le, reverse:true, flip_sign:false },
-    Wire { codec:"pcm_s32be", sample:SampleId::S32Le, reverse:true, flip_sign:false },
-    Wire { codec:"pcm_f32be", sample:SampleId::F32Le, reverse:true, flip_sign:false },
-    Wire { codec:"pcm_f64be", sample:SampleId::F64Le, reverse:true, flip_sign:false },
-    Wire { codec:"pcm_u16le", sample:SampleId::S16Le, reverse:false, flip_sign:true },
-    Wire { codec:"pcm_u16be", sample:SampleId::S16Le, reverse:true, flip_sign:true },
-    Wire { codec:"pcm_u24le", sample:SampleId::S24Le, reverse:false, flip_sign:true },
-    Wire { codec:"pcm_u24be", sample:SampleId::S24Le, reverse:true, flip_sign:true },
-    Wire { codec:"pcm_u32le", sample:SampleId::S32Le, reverse:false, flip_sign:true },
-    Wire { codec:"pcm_u32be", sample:SampleId::S32Le, reverse:true, flip_sign:true },
+    Wire { codec:"pcm_s64be", sample:SampleId::S64Le, reverse:true, flip_sign:false, planar:false },
+    Wire { codec:"pcm_s8", sample:SampleId::U8, reverse:false, flip_sign:true, planar:false },
+    Wire { codec:"pcm_s24be", sample:SampleId::S24Le, reverse:true, flip_sign:false, planar:false },
+    Wire { codec:"pcm_s32be", sample:SampleId::S32Le, reverse:true, flip_sign:false, planar:false },
+    Wire { codec:"pcm_f32be", sample:SampleId::F32Le, reverse:true, flip_sign:false, planar:false },
+    Wire { codec:"pcm_f64be", sample:SampleId::F64Le, reverse:true, flip_sign:false, planar:false },
+    Wire { codec:"pcm_u16le", sample:SampleId::S16Le, reverse:false, flip_sign:true, planar:false },
+    Wire { codec:"pcm_u16be", sample:SampleId::S16Le, reverse:true, flip_sign:true, planar:false },
+    Wire { codec:"pcm_u24le", sample:SampleId::S24Le, reverse:false, flip_sign:true, planar:false },
+    Wire { codec:"pcm_u24be", sample:SampleId::S24Le, reverse:true, flip_sign:true, planar:false },
+    Wire { codec:"pcm_u32le", sample:SampleId::S32Le, reverse:false, flip_sign:true, planar:false },
+    Wire { codec:"pcm_u32be", sample:SampleId::S32Le, reverse:true, flip_sign:true, planar:false },
 ];
 fn invalid(msg: &'static str) -> MediaError { MediaError::new(ErrorKind::InvalidData, msg) }
 fn unsupported(msg: &'static str) -> MediaError { MediaError::new(ErrorKind::Unsupported, msg) }
@@ -103,6 +110,26 @@ impl Format {
         Ok((pts,duration))
     }
 
+    /// Reorder a whole validated packet, never the entire stream. Input and
+    /// output are distinct byte slices; only the output is allocated.
+    fn project(self, input:&[u8], output:&mut [u8], samples:usize, encode:bool) {
+        let wire=self.wire;
+        let channels=self.layout.channels();
+        let n=usize::from(self.sample.lane().bytes);
+        if wire.planar && channels>1 {
+            for t in 0..samples {
+                for c in 0..channels {
+                    let packed=(t*channels+c)*n;
+                    let plane=(c*samples+t)*n;
+                    let (from,to)=if encode {(packed,plane)} else {(plane,packed)};
+                    output[to..to+n].copy_from_slice(&input[from..from+n]);
+                }
+            }
+        }
+        // If no transpose was needed, output already contains an exact copy.
+        if wire.reverse || wire.flip_sign { wire.transform(output,encode); }
+    }
+
     fn decode(self, p: &Packet, budget:&MemoryBudget) -> Result<Frame> {
         if !p.side_data().is_empty() || !p.metadata().is_empty() {
             return Err(unsupported("PCM decoder does not project packet annotations"));
@@ -119,7 +146,7 @@ impl Format {
         let desc = AudioDesc { rate:self.rate, channels:self.layout, samples_per_channel:samples, packing:PcmLayout::Interleaved };
         let annotation = FrameAnnotations::new(Some(duration),Default::default())?;
         let mut data=p.payload().clone();
-        if self.wire.reverse || self.wire.flip_sign { self.wire.transform(data.make_mut_in(budget)?,false); }
+        if self.wire.reverse || self.wire.flip_sign || (self.wire.planar && self.layout.channels()>1) { self.project(p.payload().as_slice(),data.make_mut_in(budget)?,samples,false); }
         Ok(Frame::Audio(AudioFrame::with_typed_annotations(p.stream(),p.epoch(),Some(pts),desc,self.sample,data,annotation)?))
     }
 
@@ -136,7 +163,7 @@ impl Format {
         if d.samples_per_channel != samples { return Err(invalid("PCM descriptor sample count mismatch")); }
         let (pts,duration) = self.timing(f.pts(),f.duration(),samples)?;
         let mut payload = SharedBytes::copy_from_slice(budget,a.bytes())?;
-        if self.wire.reverse || self.wire.flip_sign { self.wire.transform(payload.make_mut_in(budget)?,true); }
+        if self.wire.reverse || self.wire.flip_sign || (self.wire.planar && self.layout.channels()>1) { self.project(a.bytes(),payload.make_mut_in(budget)?,samples,true); }
         let header = PacketHeader { pts:Some(pts), duration:Some(duration), ..Default::default() };
         Packet::new(f.stream(),f.epoch(),payload,header,Default::default())
     }
@@ -196,10 +223,10 @@ impl EncodeFactory for PcmFactory {
     }
 }
 
-/// Register forty executable, independent rows. The caller should discard
+/// Register fifty executable, independent rows. The caller should discard
 /// the unfinished builder on any error. All encoder sessions share this budget.
 pub fn register(builder:&mut CatalogBuilder, budget:&MemoryBudget)->Result<()> {
-    for wire in SampleId::ALL.into_iter().map(Wire::native).chain(EXTRA) {
+    for wire in SampleId::ALL.into_iter().map(Wire::native).chain(EXTRA).chain(PLANAR) {
         let codec=wire.codec;
         for (dir,op) in [("decode",Operation::Decode),("encode",Operation::Encode)] {
             let f=PcmFactory{wire,budget:budget.clone()};
@@ -268,8 +295,8 @@ mod tests {
         let rows=[("pcm_u8",SampleId::U8),("pcm_s16le",SampleId::S16Le),("pcm_s16be",SampleId::S16Be),
             ("pcm_s24le",SampleId::S24Le),("pcm_s32le",SampleId::S32Le),("pcm_f32le",SampleId::F32Le),
             ("pcm_f64le",SampleId::F64Le),("pcm_s64le",SampleId::S64Le)];
-        assert_eq!(c.descriptors().len(),40);
-        for (codec,sample) in rows.into_iter().chain(EXTRA.map(|w|(w.codec,w.sample))) {
+        assert_eq!(c.descriptors().len(),50);
+        for (codec,sample) in rows.into_iter().chain(EXTRA.into_iter().chain(PLANAR).map(|w|(w.codec,w.sample))) {
             for (dir,op) in [(Direction::Encode,Operation::Encode),(Direction::Decode,Operation::Decode)] {
                 let cfg=config(dir,codec,options(sample,2));
                 let sel=c.select(&cfg).unwrap();
@@ -280,6 +307,30 @@ mod tests {
                 let mut opts=options(sample,1);opts.time_base=None;
                 assert_eq!(c.select(&config(dir,codec,opts)).err().unwrap().kind,ErrorKind::Unsupported);
             }
+        }
+    }
+
+    #[test]
+    fn planar_packets_restart_channel_planes_and_preserve_negative_pts() {
+        let c=catalog(&MemoryBudget::new(32));
+        let codec="pcm_s16be_planar";
+        let cfg=config(Direction::Decode,codec,options(SampleId::S16Le,2));
+        let Instance::Decode(mut d)=c.select(&cfg).unwrap().open().unwrap().instance else { panic!() };
+        let enc=config(Direction::Encode,codec,options(SampleId::S16Le,2));
+        let Instance::Encode(mut e)=c.select(&enc).unwrap().open().unwrap().instance else { panic!() };
+        for (src,want,frames) in [(&[0x01,0x02,0xff,0xee,0x80,0x02,0x7f,0x01][..],
+                                    &[0x02,0x01,0x02,0x80,0xee,0xff,0x01,0x7f][..],2),
+                                   (&[0x11,0x22,0x33,0x44][..],&[0x22,0x11,0x44,0x33][..],1)] {
+            let p=packet(0,src,frames);
+            assert!(matches!(d.push(p),Ok(PushOutcome::Accepted)));
+            let PullOutcome::Item(frame)=d.pull().unwrap() else { panic!() };
+            assert_eq!(frame.pts(),Some(t(-90)));
+            assert_eq!(frame.duration(),Some(t(frames)));
+            let Frame::Audio(a)=&frame else { panic!() };
+            assert_eq!(a.bytes(),want);
+            assert!(matches!(e.push(frame),Ok(PushOutcome::Accepted)));
+            let PullOutcome::Item(out)=e.pull().unwrap() else { panic!() };
+            assert_eq!(out.payload().as_slice(),src);
         }
     }
 

@@ -1,5 +1,5 @@
 //! Single progressive I-picture, 8-bit 4:2:0, one slice per macroblock row.
-//! Table B.14: EOB, escape, and five short run/level codewords. Other VLCs,
+//! Table B.14: EOB, escape, and all 111 signed run/level codewords. Table one,
 //! inter pictures, scalability, interlace, and alternate scans are not supported.
 //! Square-pixel 25 Hz sequences only. MPEG-2 Main Profile Main/High Level.
 //! Output consists of cropped-to-coded-extent Y, Cb, Cr bytes without timing metadata.
@@ -88,7 +88,10 @@ fn dc(b: &mut Bits, luma: bool) -> Result<i32> {
 }
 fn level(b: &mut Bits, m2: bool) -> Result<Option<(usize, i32)>> {
     let mut code = 0;
-    for n in 1..=6 {
+    // Normative mapping: ITU-T H.262 (02/2000), Annex B, Table B.14.
+    // Intra AC starts after the dedicated intra DC field: never use the
+    // special first non-intra coefficient code. At most 16 bits before sign.
+    for n in 1..=16 {
         code = (code << 1) | b.get(1)?;
         let (run, v) = match (n, code) {
             (2, 2) => return Ok(None),
@@ -97,6 +100,112 @@ fn level(b: &mut Bits, m2: bool) -> Result<Option<(usize, i32)>> {
             (4, 4) => (0, 2),
             (4, 5) => (2, 1),
             (5, 5) => (0, 3),
+            (5, 7) => (3, 1),
+            (5, 6) => (4, 1),
+            (6, 6) => (1, 2),
+            (6, 7) => (5, 1),
+            (6, 5) => (6, 1),
+            (6, 4) => (7, 1),
+            (7, 6) => (0, 4),
+            (7, 4) => (2, 2),
+            (7, 7) => (8, 1),
+            (7, 5) => (9, 1),
+            (8, 38) => (0, 5),
+            (8, 33) => (0, 6),
+            (8, 37) => (1, 3),
+            (8, 36) => (3, 2),
+            (8, 39) => (10, 1),
+            (8, 35) => (11, 1),
+            (8, 34) => (12, 1),
+            (8, 32) => (13, 1),
+            (10, 10) => (0, 7),
+            (10, 12) => (1, 4),
+            (10, 11) => (2, 3),
+            (10, 15) => (4, 2),
+            (10, 9) => (5, 2),
+            (10, 14) => (14, 1),
+            (10, 13) => (15, 1),
+            (10, 8) => (16, 1),
+            (12, 29) => (0, 8),
+            (12, 24) => (0, 9),
+            (12, 19) => (0, 10),
+            (12, 16) => (0, 11),
+            (12, 27) => (1, 5),
+            (12, 20) => (2, 4),
+            (12, 28) => (3, 3),
+            (12, 18) => (4, 3),
+            (12, 30) => (6, 2),
+            (12, 21) => (7, 2),
+            (12, 17) => (8, 2),
+            (12, 31) => (17, 1),
+            (12, 26) => (18, 1),
+            (12, 25) => (19, 1),
+            (12, 23) => (20, 1),
+            (12, 22) => (21, 1),
+            (13, 26) => (0, 12),
+            (13, 25) => (0, 13),
+            (13, 24) => (0, 14),
+            (13, 23) => (0, 15),
+            (13, 22) => (1, 6),
+            (13, 21) => (1, 7),
+            (13, 20) => (2, 5),
+            (13, 19) => (3, 4),
+            (13, 18) => (5, 3),
+            (13, 17) => (9, 2),
+            (13, 16) => (10, 2),
+            (13, 31) => (22, 1),
+            (13, 30) => (23, 1),
+            (13, 29) => (24, 1),
+            (13, 28) => (25, 1),
+            (13, 27) => (26, 1),
+            (14, 31) => (0, 16),
+            (14, 30) => (0, 17),
+            (14, 29) => (0, 18),
+            (14, 28) => (0, 19),
+            (14, 27) => (0, 20),
+            (14, 26) => (0, 21),
+            (14, 25) => (0, 22),
+            (14, 24) => (0, 23),
+            (14, 23) => (0, 24),
+            (14, 22) => (0, 25),
+            (14, 21) => (0, 26),
+            (14, 20) => (0, 27),
+            (14, 19) => (0, 28),
+            (14, 18) => (0, 29),
+            (14, 17) => (0, 30),
+            (14, 16) => (0, 31),
+            (15, 24) => (0, 32),
+            (15, 23) => (0, 33),
+            (15, 22) => (0, 34),
+            (15, 21) => (0, 35),
+            (15, 20) => (0, 36),
+            (15, 19) => (0, 37),
+            (15, 18) => (0, 38),
+            (15, 17) => (0, 39),
+            (15, 16) => (0, 40),
+            (15, 31) => (1, 8),
+            (15, 30) => (1, 9),
+            (15, 29) => (1, 10),
+            (15, 28) => (1, 11),
+            (15, 27) => (1, 12),
+            (15, 26) => (1, 13),
+            (15, 25) => (1, 14),
+            (16, 19) => (1, 15),
+            (16, 18) => (1, 16),
+            (16, 17) => (1, 17),
+            (16, 16) => (1, 18),
+            (16, 20) => (6, 3),
+            (16, 26) => (11, 2),
+            (16, 25) => (12, 2),
+            (16, 24) => (13, 2),
+            (16, 23) => (14, 2),
+            (16, 22) => (15, 2),
+            (16, 21) => (16, 2),
+            (16, 31) => (27, 1),
+            (16, 30) => (28, 1),
+            (16, 29) => (29, 1),
+            (16, 28) => (30, 1),
+            (16, 27) => (31, 1),
             (6, 1) => {
                 let r = b.get(6)? as usize;
                 let v = if m2 {
@@ -381,6 +490,22 @@ mod tests {
     }
     const REF1: &[u8] = include_bytes!("../tools/fixtures/wave13-intra-ac.m1v");
     const REF2: &[u8] = include_bytes!("../tools/fixtures/wave13-intra-ac.m2v");
+    #[test]
+    fn long_table_zero_code_takes_exactly_one_sign_bit() {
+        // B.14: sixteen-bit 0x0013 is (run 1, level 15).
+        for (byte, level_value) in [(0x40, 15), (0xc0, -15)] {
+            let data = [0x00, 0x13, byte];
+            let mut bits = Bits { d: &data, i: 0 };
+            assert_eq!(level(&mut bits, true).unwrap(), Some((1, level_value)));
+            assert_eq!(bits.i, 17);
+            assert_eq!(level(&mut bits, true).unwrap(), None);
+            assert_eq!(bits.i, 19);
+        }
+        let mut no_sign = Bits { d: &[0, 0x13], i: 0 };
+        assert!(level(&mut no_sign, true).is_err());
+        let mut impossible = Bits { d: &[0, 0, 0xff], i: 0 };
+        assert!(level(&mut impossible, false).is_err());
+    }
     #[test]
     fn independent_ac() {
         for (c, b) in [("mpeg1video", REF1), ("mpeg2video", REF2)] {

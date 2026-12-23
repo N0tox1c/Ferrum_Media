@@ -22,9 +22,9 @@ fn accepted<T>(outcome:PushResult<T>)->Result<()> {
 }
 fn format(codec:&str)->Result<(SampleId,usize)> {
     Ok(match codec {
-        "pcm_u8"|"pcm_s8"=>(SampleId::U8,1),
-        "pcm_s16le"|"pcm_u16le"|"pcm_u16be"=>(SampleId::S16Le,2),"pcm_s16be"=>(SampleId::S16Be,2),
-        "pcm_s24le"|"pcm_s24be"|"pcm_u24le"|"pcm_u24be"=>(SampleId::S24Le,3),"pcm_s32le"|"pcm_s32be"|"pcm_u32le"|"pcm_u32be"=>(SampleId::S32Le,4),
+        "pcm_u8"|"pcm_s8"|"pcm_s8_planar"=>(SampleId::U8,1),
+        "pcm_s16le"|"pcm_s16le_planar"|"pcm_s16be_planar"|"pcm_u16le"|"pcm_u16be"=>(SampleId::S16Le,2),"pcm_s16be"=>(SampleId::S16Be,2),
+        "pcm_s24le"|"pcm_s24le_planar"|"pcm_s24be"|"pcm_u24le"|"pcm_u24be"=>(SampleId::S24Le,3),"pcm_s32le"|"pcm_s32le_planar"|"pcm_s32be"|"pcm_u32le"|"pcm_u32be"=>(SampleId::S32Le,4),
         "pcm_f32le"|"pcm_f32be"=>(SampleId::F32Le,4),"pcm_f64le"|"pcm_f64be"=>(SampleId::F64Le,8),"pcm_s64le"|"pcm_s64be"=>(SampleId::S64Le,8),
         "pcm_mulaw"|"pcm_alaw"|"adpcm_ima_wav"|"adpcm_ima_dk4"|"adpcm_yamaha"|"adpcm_ms"|"flac"|"tta"|"adpcm_ima_qt"|"alac"=>(SampleId::S16Le,2),
         _=>return Err(unsupported("fixture codec not registered in this wave"))
@@ -242,13 +242,14 @@ fn run(args:&[String])->Result<Vec<u8>> {
         return fm_r03_draft::av1_sequence_decode13::fixture_decode_high(w,h,n,&input);
     }
 
-    if args.len()==4&&matches!(args[0].as_str(),"hevc-sequence-decode"|"av1-sequence-decode"|"vp8-sequence-decode"){
+    if args.len()==4&&matches!(args[0].as_str(),"hevc-sequence-decode"|"hevc-main10-sequence-decode"|"av1-sequence-decode"|"vp8-sequence-decode"){
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
         let n=args[3].parse::<usize>().map_err(|_|invalid("bad frame count"))?;
         let input=read_bound(32*(512*1024+4))?;
         return match args[0].as_str(){
             "hevc-sequence-decode"=>fm_r03_draft::hevc_sequence13::fixture_decode(w,h,n,&input),
+            "hevc-main10-sequence-decode"=>fm_r03_draft::hevc_sequence13::fixture_decode_format(w,h,n,fm_core::layout::PixelId::Yuv420p10Le,&input),
             "av1-sequence-decode"=>fm_r03_draft::av1_sequence_decode13::fixture_decode(w,h,n,&input),
             _=>fm_r03_draft::vp8_sequence13::fixture_decode(w,h,n,&input)
         };

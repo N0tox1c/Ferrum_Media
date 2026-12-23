@@ -1,0 +1,20 @@
+[
+  {
+    "codec": "mpeg1video",
+    "codewords": 111,
+    "signed_cases": 222,
+    "component_bytes": 15360,
+    "reference_escape_equals_vlc": true,
+    "peak": 1,
+    "packet_sha256": "b82bbab0e34c7d9f6c7e3a4b686351ca3077abd0fcc3444c8f12d79379cca694"
+  },
+  {
+    "codec": "mpeg2video",
+    "codewords": 111,
+    "signed_cases": 222,
+    "component_bytes": 15360,
+    "reference_escape_equals_vlc": true,
+    "peak": 1,
+    "packet_sha256": "dfa2e6c5ad82d86f538c68b9200dbb6283fb3eac7a4ae83c80b6c6fd75625c9b"
+  }
+]

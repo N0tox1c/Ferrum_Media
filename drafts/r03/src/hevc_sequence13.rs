@@ -1,4 +1,4 @@
-//! Bounded HEVC Main Annex-B, one IDR followed by P access units.
+//! Bounded HEVC Main/Main10 Annex-B, one IDR followed by P access units.
 //! A P-slice can retain short-term pictures in its RPS, but its only active
 //! L0 reference must be the immediate predecessor. The last picture is held
 //! until finish; flush is deliberately never called between packets because
@@ -40,7 +40,7 @@ fn clock() -> TimeBase {
     TimeBase::new(1, 25).expect("fixed positive clock")
 }
 fn profile(s: VideoShape) -> bool {
-    s.format == PixelId::Yuv420p8
+    matches!(s.format,PixelId::Yuv420p8|PixelId::Yuv420p10Le)
         && (16..=320).contains(&s.width)
         && (16..=240).contains(&s.height)
         && s.width % 16 == 0
@@ -169,11 +169,12 @@ fn tight(shape: VideoShape, f: rusty_h265::Frame) -> Result<Vec<u8>> {
     let p = &f.picture;
     let w = shape.width as usize;
     let h = shape.height as usize;
+    let depth=if shape.format==PixelId::Yuv420p10Le {10} else {8};
     if f.width != w
         || f.height != h
         || p.crop != (0, 0, w, h)
-        || p.bit_depth_luma != 8
-        || p.bit_depth_chroma != 8
+        || p.bit_depth_luma != depth
+        || p.bit_depth_chroma != depth
         || p.chroma_format_idc != 1
     {
         return Err(bad("HEVC reconstructed extent/depth"));
@@ -193,7 +194,10 @@ fn tight(shape: VideoShape, f: rusty_h265::Frame) -> Result<Vec<u8>> {
                 .get(y * plane.stride..y * plane.stride + pw)
                 .ok_or_else(|| bad("HEVC plane extent"))?;
             for &v in row {
-                out.push(u8::try_from(v).map_err(|_| bad("HEVC 8-bit sample out of range"))?);
+                if depth==10{
+                    if v>1023{return Err(bad("HEVC Main10 sample out of range"));}
+                    out.extend_from_slice(&v.to_le_bytes());
+                }else{out.push(u8::try_from(v).map_err(|_| bad("HEVC 8-bit sample out of range"))?);}
             }
         }
     }
@@ -421,13 +425,16 @@ fn fixture_config(s: VideoShape, rate: Option<FrameRate>) -> Result<OpenConfig> 
 }
 
 /// Big-endian u32 length plus a full Annex-B AU per packet.
-pub fn fixture_decode(w: u32, h: u32, count: usize, mut input: &[u8]) -> Result<Vec<u8>> {
+pub fn fixture_decode(w: u32, h: u32, count: usize, input: &[u8]) -> Result<Vec<u8>> {
+    fixture_decode_format(w,h,count,PixelId::Yuv420p8,input)
+}
+pub fn fixture_decode_format(w: u32, h: u32, count: usize, format:PixelId, mut input: &[u8]) -> Result<Vec<u8>> {
     use fm_core::codec::{Decoder as _, PushOutcome};
     use fm_core::provider::Instance;
     let s = VideoShape {
         width: w,
         height: h,
-        format: PixelId::Yuv420p8,
+        format,
     };
     if !profile(s) || !(1..=MAX_FRAMES).contains(&count) {
         return Err(unsupported("HEVC fixture shape/count"));

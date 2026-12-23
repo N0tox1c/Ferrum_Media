@@ -1,0 +1,137 @@
+{
+  "profile": "VP9 Profile0 BT.601 limited 25fps, shown I/P only",
+  "hashes": {
+    "candidate": "24582069c880d71d894404a7c95be39500ceec749822cbad503be7383744de78",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+    "fixture_generator": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+  },
+  "cases": [
+    {
+      "w": 16,
+      "h": 16,
+      "n": 2,
+      "key_indices": [
+        0
+      ],
+      "inter": 1,
+      "bytes": 768,
+      "decoded_sha": "f73ef8d6e977f4fc557751030734dc669194c8deed3b8cedf9b9fd7549fedd10",
+      "ivf_sha": "4254a7ffd6c3aba8c9de6ac3a231897255c4a44ee9dbf7534b012a327f7b2e88",
+      "lossless": 1
+    },
+    {
+      "w": 64,
+      "h": 64,
+      "n": 8,
+      "key_indices": [
+        0
+      ],
+      "inter": 7,
+      "bytes": 49152,
+      "decoded_sha": "df9d72b162e8a92158dbe236833a1bac24d1fe175518df9b85e8a0fd5cbaa179",
+      "ivf_sha": "4859c5dd5641ebd0404d9776e70c6b467407d190ecb3977fa02d4c041cd20a8e",
+      "lossless": 0
+    },
+    {
+      "w": 94,
+      "h": 66,
+      "n": 13,
+      "key_indices": [
+        0,
+        5,
+        10
+      ],
+      "inter": 10,
+      "bytes": 120978,
+      "decoded_sha": "a89bd30cdb85cb781be320f3a201a8de8d6b4702cbf241dc50bf3b27eff71dad",
+      "ivf_sha": "24d7c3b95dabf40a597eebf61c973005d07a737a9143dcc8b7c5ac8292da9272",
+      "lossless": 0
+    },
+    {
+      "w": 128,
+      "h": 96,
+      "n": 10,
+      "key_indices": [
+        0,
+        7
+      ],
+      "inter": 8,
+      "bytes": 184320,
+      "decoded_sha": "1ecb866b91a95bfbe0c0a8225bdd6ca4c260dac4d64b5412b12d0a61b1d8928c",
+      "ivf_sha": "a9377a30a64c27ef1146a35bd91cf9c72a1ceeb26cfb87cf9c3c17a2dcbc4e50",
+      "lossless": 1
+    },
+    {
+      "w": 320,
+      "h": 240,
+      "n": 32,
+      "key_indices": [
+        0,
+        8,
+        16,
+        24
+      ],
+      "inter": 28,
+      "bytes": 3686400,
+      "decoded_sha": "18ab6aac246e03d4a3c7734f142b901f76bc757f34913689fb1f14db0f1b96d8",
+      "ivf_sha": "2ee7cdf0ea3779021d033a3436a4258a8019d3cab0a79d5e2c152bb71c6d3b14",
+      "lossless": 0
+    }
+  ],
+  "encoded": [
+    {
+      "w": 16,
+      "h": 16,
+      "n": 2,
+      "inter": 1,
+      "bytes": 768,
+      "peak": 1,
+      "rms": 0.1301041249666333,
+      "reconstruction_sha": "b8976d5e826ba17c5c510dbc21d8f741a8111571b5c894c182a4f66e8b5ceb80",
+      "ivf_sha": "daf407698cc3b832568abef4b2bf3c6183bda4bd5c42571408da653c01d44092"
+    },
+    {
+      "w": 64,
+      "h": 48,
+      "n": 9,
+      "inter": 7,
+      "bytes": 41472,
+      "peak": 1,
+      "rms": 0.08729031312483705,
+      "reconstruction_sha": "3e78e686e99b1de03c4f1cdae35e044e0478382376476ba72f0efff94251518d",
+      "ivf_sha": "8e8d247b410f7d593d1f617f5bde9cdd4fb4c73a17be2b6ecc817ec9f6e5f744"
+    },
+    {
+      "w": 94,
+      "h": 66,
+      "n": 17,
+      "inter": 14,
+      "bytes": 158202,
+      "peak": 1,
+      "rms": 0.09370119682692367,
+      "reconstruction_sha": "8a21ec7c41a0d1fddc9a93808a30b944db37e520bfc08fb57ea83bec3f0a9006",
+      "ivf_sha": "5c86754d36e168ea8de61a95bf80f2c80945337719e944c92dbed8507822fe27"
+    },
+    {
+      "w": 160,
+      "h": 96,
+      "n": 10,
+      "inter": 8,
+      "bytes": 230400,
+      "peak": 2,
+      "rms": 0.10726638051546668,
+      "reconstruction_sha": "590a6f0f09ef15a700b46f567f1e4ae35645013d60495c40c93f4ed3f3f49344",
+      "ivf_sha": "2fdca15b6adaf03ecd5efbc9c1088e27fc9b3d1bfac470bb8fd0e88d3d2114b6"
+    }
+  ],
+  "negative": [
+    "leading_inter",
+    "trailing",
+    "truncated",
+    "excess_count"
+  ],
+  "frames": 65,
+  "inter": 54,
+  "plane_bytes": 4041618
+}

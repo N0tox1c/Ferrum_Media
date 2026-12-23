@@ -1,4 +1,4 @@
-//! Bounded CPU HEVC Main, 8-bit 4:2:0, one complete,
+//! Bounded CPU HEVC Main/Main10, native 8/10-bit 4:2:0, one complete,
 //! independent IDR per Annex-B packet. No inter-picture state, fields, tiles,
 //! WPP, or dynamic configuration. User-data prefix SEI is opaque; packet timing
 //! remains caller-owned. Uses admitted, strict-counter-patched rusty_h265.
@@ -15,7 +15,7 @@ use rusty_h265::{bits::BitReader,nal::{NalHeader,unescape},ps::{parse_vps,parse_
 const MAX_PACKET:usize=512*1024;
 fn bad(s:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidData,s)}
 fn unsupported(s:&'static str)->MediaError{MediaError::new(ErrorKind::Unsupported,s)}
-fn profile(s:VideoShape)->bool{s.format==PixelId::Yuv420p8&&(16..=640).contains(&s.width)&&(16..=480).contains(&s.height)&&s.width%8==0&&s.height%8==0}
+fn profile(s:VideoShape)->bool{matches!(s.format,PixelId::Yuv420p8|PixelId::Yuv420p10Le)&&(16..=640).contains(&s.width)&&(16..=480).contains(&s.height)&&s.width%8==0&&s.height%8==0}
 
 fn user_sei(rbsp:&[u8])->Result<()>{
     let mut at=0;let mut msgs=0;
@@ -61,6 +61,7 @@ pub(crate) fn nals(input:&[u8])->Result<Vec<&[u8]>>{
 }
 pub(crate) fn validate(shape:VideoShape,input:&[u8])->Result<Vec<&[u8]>>{
     if !profile(shape){return Err(unsupported("HEVC geometry outside profile"));}
+    let (ptl,depth)=if shape.format==PixelId::Yuv420p10Le {(2,10)} else {(1,8)};
     let units=nals(input)?;
     let (mut vps,mut sps,mut pps):(Option<Vps>,Option<Sps>,Option<Pps>)=(None,None,None);
     let (mut sei,mut idr)=(false,false);
@@ -71,12 +72,12 @@ pub(crate) fn validate(shape:VideoShape,input:&[u8])->Result<Vec<&[u8]>>{
         match hdr.nal_type.id(){
             32 if vps.is_none()=>{
                 let v=parse_vps(&r.data).map_err(|_|bad("HEVC VPS syntax"))?;
-                if v.max_layers_minus1!=0||v.max_layer_id!=0||v.max_sub_layers_minus1!=0||v.num_layer_sets_minus1!=0||v.ptl.profile()!=1||v.ptl.interlaced_source_flag||v.ordering[0].max_num_reorder_pics!=0||v.ordering[0].max_dec_pic_buffering_minus1>5{return Err(unsupported("HEVC VPS profile/layers/reorder"));}
+                if v.max_layers_minus1!=0||v.max_layer_id!=0||v.max_sub_layers_minus1!=0||v.num_layer_sets_minus1!=0||v.ptl.profile()!=ptl||v.ptl.interlaced_source_flag||v.ordering[0].max_num_reorder_pics!=0||v.ordering[0].max_dec_pic_buffering_minus1>5{return Err(unsupported("HEVC VPS profile/layers/reorder"));}
                 vps=Some(v);
             }
             33 if vps.is_some()&&sps.is_none()=>{
                 let s=parse_sps(&r.data).map_err(|_|bad("HEVC SPS syntax"))?;
-                if Some(s.vps_id)!=vps.as_ref().map(|v|v.id)||s.ptl.profile()!=1||s.ptl.interlaced_source_flag||s.max_sub_layers_minus1!=0||s.chroma_format_idc!=1||s.bit_depth_luma!=8||s.bit_depth_chroma!=8||s.width!=shape.width||s.height!=shape.height||s.conf_win!=[0;4]||s.ordering[0].max_num_reorder_pics!=0||s.ordering[0].max_dec_pic_buffering_minus1>5||s.range_extension||s.multilayer_extension||s.ext_3d||s.scc_extension||s.long_term_ref_pics_present{
+                if Some(s.vps_id)!=vps.as_ref().map(|v|v.id)||s.ptl.profile()!=ptl||s.ptl.interlaced_source_flag||s.max_sub_layers_minus1!=0||s.chroma_format_idc!=1||s.bit_depth_luma!=depth||s.bit_depth_chroma!=depth||s.width!=shape.width||s.height!=shape.height||s.conf_win!=[0;4]||s.ordering[0].max_num_reorder_pics!=0||s.ordering[0].max_dec_pic_buffering_minus1>5||s.range_extension||s.multilayer_extension||s.ext_3d||s.scc_extension||s.long_term_ref_pics_present{
                     return Err(unsupported("HEVC SPS geometry/depth/profile/reorder"));
                 }
                 if let Some(v)=&s.vui {
@@ -114,13 +115,19 @@ fn decode_picture(shape:VideoShape,input:&[u8])->Result<Vec<u8>>{
     let f=d.next_frame().map_err(|_|bad("HEVC no reconstructed picture"))?;
     if d.next_frame().is_ok(){return Err(bad("HEVC unexpected second picture"));}
     let p=&f.picture;let w=shape.width as usize;let h=shape.height as usize;
-    if f.width!=w||f.height!=h||p.crop!=(0,0,w,h)||p.bit_depth_luma!=8||p.bit_depth_chroma!=8||p.chroma_format_idc!=1{return Err(bad("HEVC reconstructed extent/depth"));}
+    let depth=if shape.format==PixelId::Yuv420p10Le {10} else {8};
+    if f.width!=w||f.height!=h||p.crop!=(0,0,w,h)||p.bit_depth_luma!=depth||p.bit_depth_chroma!=depth||p.chroma_format_idc!=1{return Err(bad("HEVC reconstructed extent/depth"));}
     let mut out=Vec::with_capacity(shape.bytes()?);
     for (plane,(pw,ph)) in p.planes.iter().zip([(w,h),(w/2,h/2),(w/2,h/2)]){
         if plane.width!=pw||plane.height!=ph||plane.stride<pw{return Err(bad("HEVC plane geometry"));}
         for y in 0..ph{
             let row=plane.data.get(y*plane.stride..y*plane.stride+pw).ok_or_else(||bad("HEVC plane extent"))?;
-            for &v in row{out.push(u8::try_from(v).map_err(|_|bad("HEVC 8-bit sample out of range"))?);}
+            for &v in row{
+                if depth==10{
+                    if v>1023{return Err(bad("HEVC Main10 sample out of range"));}
+                    out.extend_from_slice(&v.to_le_bytes());
+                }else{out.push(u8::try_from(v).map_err(|_|bad("HEVC 8-bit sample out of range"))?);}
+            }
         }
     }
     Ok(out)
@@ -146,7 +153,8 @@ impl CodecBackend<Packet,Frame> for Session{
         if self.pending.is_some(){return Ok(SubmitStatus::NeedOutput);}
         if p.flags().corrupt||p.flags().discard||!p.metadata().is_empty()||!p.side_data().is_empty()||p.dts().is_some_and(|x|Some(x)!=p.pts())||[p.pts(),p.duration()].into_iter().flatten().any(|t|Some(t.base())!=self.clock){return Err(unsupported("HEVC packet metadata/timing"));}
         if self.shape.bytes()?>self.budget.limit().saturating_sub(self.budget.used()){return Err(MediaError::new(ErrorKind::ResourceLimit,"HEVC output quota"));}
-        let raw=decode_picture(self.shape,p.payload().as_slice())?;
+        let raw=std::panic::catch_unwind(std::panic::AssertUnwindSafe(||decode_picture(self.shape,p.payload().as_slice())))
+            .map_err(|_|bad("HEVC provider failed during reconstruction or syntax validation"))??;
         self.pending=Some(canonical_frame(self.shape,"hevc",p.stream(),p.epoch(),p.pts(),p.duration(),SharedBytes::copy_from_slice(&self.budget,&raw)?)?);Ok(SubmitStatus::Accepted)
     }
     fn receive(&mut self)->Result<PullOutcome<Frame>>{Ok(match self.pending.take(){Some(f)=>PullOutcome::Item(f),None if self.end=>PullOutcome::Eof,None=>PullOutcome::NeedInput})}
@@ -167,6 +175,11 @@ mod tests{
     fn au()->Vec<u8>{
         let s="0000000140010c01ffff01600000030090000003000003001e9280900000000142010101600000030090000003000003001ea042085964ab932bc05a020000030002000003003210000000014401c173d0890000012801af1d80ee238fffd899e0";
         s.as_bytes().chunks_exact(2).map(|p|u8::from_str_radix(std::str::from_utf8(p).unwrap(),16).unwrap()).collect()
+    }
+    #[test]fn main10_rejects_main8_without_converting() {
+        let sh=VideoShape{format:PixelId::Yuv420p10Le,..shape()};
+        assert!(profile(sh));assert_eq!(sh.bytes().unwrap(),3072);
+        assert!(decode_picture(sh,&au()).is_err());
     }
     #[test]fn ordinary_idr_reconstruction_and_strict_extent(){
         let raw=decode_picture(shape(),&au()).unwrap();assert_eq!(raw.len(),1536);

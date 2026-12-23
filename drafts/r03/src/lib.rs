@@ -118,3 +118,6 @@ pub mod pam13;
 pub mod adpcm_dk4_14;
 pub mod hevc_parser14;
 pub mod adpcm_yamaha14;
+pub mod pbm15;
+pub mod sunrast15;
+pub mod xbm15;
