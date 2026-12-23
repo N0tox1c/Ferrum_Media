@@ -431,3 +431,13 @@ alternate scan and field DCT (woven raster only), and 16-bit TIFF.
 Full R03 OPEN. See [Wave18 report](docs/reports/R03_PREPARATION_18.md).
 Linux debug/release each 335/335 Rust tests and 1,101/1,101 scenario checks
 (857 grouped + 244 separate rejections); independent review passed.
+
+### R03 mainstream codec wave 19 (isolated)
+
+159 distinct mapped native Rust codec directions / 167 registered profiles.
+Added Westwood IMA D/E; expanded AVC CABAC crop, AV1 High 4:4:4 D/E,
+VP9 Profile 3 10-bit 4:2:2 decode, FLAC32, TIFF straight-alpha and indexed
+PNG decode. MPEG-1/2 motion-only I/P whole-sequence native helper (not a
+persistent provider). Full R03 OPEN. See [Wave19 report](docs/reports/R03_PREPARATION_19.md).
+Linux debug/release each 343/343 Rust tests and 1,238/1,238 scenario checks
+(949 grouped + 289 separate rejections); independent review passed.

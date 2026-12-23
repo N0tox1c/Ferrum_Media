@@ -132,7 +132,7 @@ fn subframe(b:&mut BitCursor<'_>,n:usize,bits:u8)->Result<Vec<i64>>{
         }
         _=>return Err(bad("reserved FLAC subframe type")),
     }
-    // Every value fits 'width', and width+wasted is at most 25.
+    // Every value fits 'width', and width+wasted is at most 33.
     if wasted!=0 {for x in &mut out {*x*=1i64<<wasted;}}
     Ok(out)
 }
@@ -144,7 +144,7 @@ pub fn decode_frame(input:&[u8],rate:u32,channels:u16)->Result<DecodedFrame> {
     Ok(DecodedFrame{pcm,frames:d.frames,number:d.number,variable:d.variable})
 }
 pub fn decode_frame_width(input:&[u8],rate:u32,channels:u16,width:u8)->Result<DecodedFrameWide> {
-    if !matches!(width,16|24){return Err(unsupported("FLAC requires PCM16 or PCM24 width"));}
+    if !matches!(width,16|24|32){return Err(unsupported("FLAC requires PCM16, PCM24 or PCM32 width"));}
 
     if input.len()>MAX_FLAC_FRAME_BYTES {return Err(limit("FLAC packet exceeds 64 KiB"));}
     if input.len()<8 {return Err(bad("short FLAC frame"));}
@@ -159,7 +159,7 @@ pub fn decode_frame_width(input:&[u8],rate:u32,channels:u16,width:u8)->Result<De
     let assignment=b.read_bits(4)?;
     let coded_channels=match assignment {0..=7=>assignment+1,8..=10=>2,_=>return Err(bad("reserved FLAC channel assignment"))};
     if u64::from(channels)!=coded_channels {return Err(bad("FLAC channel assignment disagrees with profile"));}
-    match b.read_bits(3)? {0=>(),4 if width==16=>(),6 if width==24=>(),3=>return Err(bad("reserved FLAC sample width")),_=>return Err(unsupported("FLAC sample width differs from selected profile"))}
+    match b.read_bits(3)? {0=>(),4 if width==16=>(),6 if width==24=>(),7 if width==32=>(),3=>return Err(bad("reserved FLAC sample width")),_=>return Err(unsupported("FLAC sample width differs from selected profile"))}
     if b.read_bits(1)?!=0 {return Err(bad("reserved FLAC frame header bit"));}
     let number=number(&mut b,variable)?;
     let frames=match block_code {
@@ -194,7 +194,7 @@ pub fn decode_frame_width(input:&[u8],rate:u32,channels:u16,width:u8)->Result<De
     let restored=|s:i64|if sample_ok(s,width){Ok(s as i32)}else{Err(bad("restored FLAC channel outside selected PCM width"))};
     if let Some(other)=stereo {
         for (x,y) in a.into_iter().zip(other) {
-            // Inputs fit up to 24/25 bits, so these intermediates safely fit i64.
+            // Inputs fit up to 32/33 bits, so these intermediates safely fit i64.
             let (left,right)=match assignment {
                 8=>(x,x-y),9=>(x+y,y),10=>{let l=x+((y+1)>>1);(l,l-y)},_=>(x,y),
             };
@@ -271,6 +271,16 @@ mod tests {
         }
         let mut b=Bits::default();b.u(8,0);b.s(16,32767);b.u(8,0);b.s(17,-65535);
         assert!(decode_frame(&frame(vec![0xff,0xf8,0x64,0x88,0,0],&b.v),8000,2).is_err());
+    }
+    #[test]
+    fn pcm32_decorrelated_side_uses_full_33_bit_domain(){
+        for (assign,x,y) in [(8,-2147483648i64,-4294967295i64),(9,-4294967295,2147483647),(10,-1,-4294967295)] {
+            let mut b=Bits::default();b.u(8,0);b.s(if assign==9{33}else{32},x);
+            b.u(8,0);b.s(if assign==9{32}else{33},y);
+            let q=frame(vec![0xff,0xf8,0x64,(assign<<4)|14,0,1],&b.v);
+            assert_eq!(decode_frame_width(&q,8000,2,32).unwrap().pcm,[i32::MIN,i32::MAX,i32::MIN,i32::MAX]);
+            assert!(decode_frame_width(&q,8000,2,24).is_err());
+        }
     }
     #[test]
     fn extended_number_and_explicit_sample_rates_validate_before_decode(){

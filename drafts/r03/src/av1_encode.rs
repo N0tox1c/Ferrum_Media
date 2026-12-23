@@ -20,7 +20,7 @@ const DRAIN_LIMIT: usize = 8;
 fn unsupported(s: &'static str) -> MediaError { MediaError::new(ErrorKind::Unsupported,s) }
 fn internal(s: &'static str) -> MediaError { MediaError::new(ErrorKind::Internal,s) }
 fn profile(shape: VideoShape) -> bool {
-    matches!(shape.format, PixelId::Yuv420p8 | PixelId::Yuv420p10Le)
+    matches!(shape.format, PixelId::Yuv420p8 | PixelId::Yuv420p10Le | PixelId::Yuv444p8)
         && (16..=640).contains(&shape.width) && (16..=480).contains(&shape.height)
         && shape.width % 2 == 0 && shape.height % 2 == 0
 }
@@ -53,7 +53,8 @@ fn encode_typed<T:rav1e::Pixel>(shape:VideoShape,bytes:&[u8])->Result<Vec<u8>>{
     enc.width = w;
     enc.height = h;
     enc.bit_depth = if lane==2{10}else{8};
-    enc.chroma_sampling = ChromaSampling::Cs420;
+    let sub=shape.format!=PixelId::Yuv444p8;
+    enc.chroma_sampling = if sub{ChromaSampling::Cs420}else{ChromaSampling::Cs444};
     enc.pixel_range = PixelRange::Limited;
     enc.still_picture = true;
     enc.enable_timing_info = false;
@@ -64,8 +65,9 @@ fn encode_typed<T:rav1e::Pixel>(shape:VideoShape,bytes:&[u8])->Result<Vec<u8>>{
     let mut ctx: Context<T> = cfg.new_context().map_err(|_| internal("rav1e rejected fixed still-picture configuration"))?;
     let mut f = ctx.new_frame();
     let (y, uv) = bytes.split_at(w*h*lane);
-    let (u, v) = uv.split_at(w*h*lane/4);
-    for (plane,(src,stride)) in f.planes.iter_mut().zip([(y,w),(u,w/2),(v,w/2)]) {
+    let cw=if sub{w/2}else{w};let ch=if sub{h/2}else{h};
+    let (u, v) = uv.split_at(cw*ch*lane);
+    for (plane,(src,stride)) in f.planes.iter_mut().zip([(y,w),(u,cw),(v,cw)]) {
         plane.copy_from_raw_u8(src,stride*lane,lane);
     }
     ctx.send_frame(f).map_err(|_| internal("rav1e rejected still picture"))?;
@@ -193,7 +195,7 @@ mod tests {
     #[test] fn bounded_shape_and_exact_planes() {
         let s=shape();
         for bad in [VideoShape{width:15,..s},VideoShape{height:481,..s},VideoShape{width:641,..s},
-                    VideoShape{width:17,..s},VideoShape{format:PixelId::Yuv444p8,..s}] {
+                    VideoShape{width:17,..s},VideoShape{format:PixelId::Yuv422p8,..s}] {
             assert_eq!(encode_picture(bad,&[]).unwrap_err().kind,ErrorKind::Unsupported);
         }
         assert_eq!(encode_picture(s,&[0;32]).unwrap_err().kind,ErrorKind::InvalidData);

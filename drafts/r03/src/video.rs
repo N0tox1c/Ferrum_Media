@@ -97,7 +97,7 @@ impl ImageCodec{
             "png"=>matches!(format,PixelId::Gray8|PixelId::Rgb24|PixelId::Rgba8|PixelId::Gray16Le|PixelId::Gray16Be|PixelId::Rgb48Le|PixelId::Rgb48Be|PixelId::Rgba64Le|PixelId::Rgba64Be),
             "targa"=>matches!(format,PixelId::Gray8|PixelId::Bgr24|PixelId::Bgra8),
             "gif"=>matches!(format,PixelId::Rgb24|PixelId::Rgba8),
-            "tiff"=>matches!(format,PixelId::Gray8|PixelId::Rgb24|PixelId::Gray16Le|PixelId::Gray16Be|PixelId::Rgb48Le|PixelId::Rgb48Be),
+            "tiff"=>matches!(format,PixelId::Gray8|PixelId::Rgb24|PixelId::Gray16Le|PixelId::Gray16Be|PixelId::Rgb48Le|PixelId::Rgb48Be|PixelId::Rgba8|PixelId::Rgba64Le|PixelId::Rgba64Be),
             "sgi"|"pcx"=>matches!(format,PixelId::Gray8|PixelId::Rgb24),
             _=>false
         };

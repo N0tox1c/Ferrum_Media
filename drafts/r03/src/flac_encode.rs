@@ -61,7 +61,7 @@ fn header(n:usize,rate:u32,channels:u16,number:u64,width:u8)->([u8;16],usize) {
     let mut h=[0u8;16];
     let (rc,extra,extra_len)=rate_field(rate);
     let bc=if n<=256 {6} else {7};
-    h[..4].copy_from_slice(&[0xff,0xf9,(bc<<4)|rc,((channels-1) as u8)<<4|if width==16{8}else{12}]);
+    h[..4].copy_from_slice(&[0xff,0xf9,(bc<<4)|rc,((channels-1) as u8)<<4|match width{16=>8,24=>12,32=>14,_=>unreachable!()}]);
     let (field,len)=number_field(number);
     h[4..4+len].copy_from_slice(&field[..len]);
     let mut i=4+len;
@@ -78,18 +78,18 @@ struct Lane<'a,T:Copy+Into<i32>> { data:&'a [T], stride:usize, index:usize, n:us
 impl<T:Copy+Into<i32>> Lane<'_,T> {
     fn x(self,i:usize)->i32 {self.data[i*self.stride+self.index].into()}
     // Forward finite differences. Even order 4 is bounded by
-    // sum(abs(binomial(4,k)))*8388608 = 134217728, safely inside i32.
-    fn residual(self,i:usize,order:usize)->i32 {
-        let v=self.x(i);
+    // sum(abs(binomial(4,k)))*2^31 <= 2^35, safely inside i64.
+    fn residual(self,i:usize,order:usize)->i64 {
+        let x=|t|i64::from(self.x(t));let v=x(i);
         match order {
-            0=>v,1=>v-self.x(i-1),2=>v-2*self.x(i-1)+self.x(i-2),
-            3=>v-3*self.x(i-1)+3*self.x(i-2)-self.x(i-3),
-            4=>v-4*self.x(i-1)+6*self.x(i-2)-4*self.x(i-3)+self.x(i-4),
+            0=>v,1=>v-x(i-1),2=>v-2*x(i-1)+x(i-2),
+            3=>v-3*x(i-1)+3*x(i-2)-x(i-3),
+            4=>v-4*x(i-1)+6*x(i-2)-4*x(i-3)+x(i-4),
             _=>unreachable!("finite difference order selected internally"),
         }
     }
 }
-fn fold(r:i32)->u32 {if r<0 {(2*(-r)-1) as u32} else {(2*r) as u32}}
+fn fold(r:i64)->Option<u32> {if !(-2147483647..=2147483647).contains(&r){return None}Some(if r<0 {(2*(-r)-1) as u32} else {(2*r) as u32})}
 
 #[derive(Clone,Copy,Debug,PartialEq,Eq)]
 enum Coding {Constant,Verbatim,Fixed{order:usize,k:u8}}
@@ -103,16 +103,17 @@ fn plan<T:Copy+Into<i32>>(x:Lane<'_,T>)->Plan {
     // residual, and 16 per warmup. For very short final constant blocks,
     // a fixed predictor can still beat the 24-bit constant subframe.
     if constant && x.n>=6 {return best;}
-    for order in 0..=4.min(x.n-1) {
-        let mut quotients=[0u64;15];
+    'orders:for order in 0..=4.min(x.n-1) {
+        let mut quotients=[0u64;31];
+        let count=if x.width==32{31}else{15};
         for i in order..x.n {
-            let u=fold(x.residual(i,order));
-            for (k,sum) in quotients.iter_mut().enumerate(){*sum+=u64::from(u>>k);}
+            let Some(u)=fold(x.residual(i,order))else{continue 'orders};
+            for (k,sum) in quotients[..count].iter_mut().enumerate(){*sum+=u64::from(u>>k);}
         }
-        for (k,q) in quotients.into_iter().enumerate() {
+        for (k,&q) in quotients[..count].iter().enumerate() {
             // Fixed header, warmups, Rice method (2), partition order (4),
             // Rice parameter (4); each residual uses unary q+1 and k bits.
-            let fixed=8+usize::from(x.width)*order+2+4+4+(x.n-order)*(k+1);
+            let fixed=8+usize::from(x.width)*order+2+4+(if k>=15{5}else{4})+(x.n-order)*(k+1);
             let bits=fixed as u64+q;
             if bits < best.bits as u64 {
                 best=Plan{coding:Coding::Fixed{order,k:k as u8},bits:bits as usize};
@@ -155,9 +156,9 @@ fn subframe<T:Copy+Into<i32>>(bits:&mut Bits<'_>,x:Lane<'_,T>,p:Plan)->Result<()
             // zero pad, six-bit type 001xxx for fixed, no wasted-bits flag
             bits.put(((8+order)<<1) as u32,8)?;
             for i in 0..order {bits.sample(x.x(i),x.width)?;}
-            bits.put(0,6)?;bits.put(u32::from(k),4)?;
+            bits.put(u32::from(k>=15),2)?;bits.put(0,4)?;bits.put(u32::from(k),if k>=15{5}else{4})?;
             for i in order..x.n {
-                let u=fold(x.residual(i,order));
+                let u=fold(x.residual(i,order)).ok_or_else(internal)?;
                 bits.skip_zero((u>>k) as usize)?;
                 let low_mask=(1u32<<k)-1;
                 bits.put((1<<k)|(u&low_mask),k+1)?;
@@ -179,10 +180,13 @@ pub fn encode_frame24(samples:&[i32],rate:u32,channels:u16,sample_number:u64)->R
     if samples.iter().any(|&v|!(-8388608..=8388607).contains(&v)){return Err(invalid("FLAC PCM24 sample exceeds signed width"));}
     encode_width(samples,rate,channels,sample_number,24)
 }
+pub fn encode_frame32(samples:&[i32],rate:u32,channels:u16,sample_number:u64)->Result<Vec<u8>> {
+    encode_width(samples,rate,channels,sample_number,32)
+}
 fn encode_width<T:Copy+Into<i32>>(samples:&[T],rate:u32,channels:u16,sample_number:u64,width:u8)->Result<Vec<u8>> {
     if rate==0 {return Err(invalid("FLAC rate is zero"));}
     if rate>384_000 || !(1..=2).contains(&channels) {
-        return Err(MediaError::new(ErrorKind::Unsupported,"FLAC PCM16/24 encoder requires mono/stereo at <=384000 Hz"));
+        return Err(MediaError::new(ErrorKind::Unsupported,"FLAC PCM16/24/32 encoder requires mono/stereo at <=384000 Hz"));
     }
     let stride=usize::from(channels);
     if samples.is_empty() || samples.len()%stride!=0 {return Err(invalid("empty or incomplete FLAC sample frame"));}
@@ -216,6 +220,20 @@ fn encode_width<T:Copy+Into<i32>>(samples:&[T],rate:u32,channels:u16,sample_numb
 mod tests {
     use super::*;
     fn selected(x:&[i16])->Coding {plan(Lane{data:x,stride:1,n:x.len(),index:0,width:16}).coding}
+    #[test]
+    fn pcm32_extrema_and_rice5_prediction() {
+        let edges=[i32::MIN,i32::MAX,-1,0,1,1234567];
+        let f=encode_frame32(&edges,48000,2,0).unwrap();
+        assert_eq!(crate::flac_decode::decode_frame_width(&f,48000,2,32).unwrap().pcm,edges);
+        assert!(fold(i64::from(i32::MIN)).is_none());
+        assert!(fold(4294967295).is_none());
+        let mut state=1234u32;let mut v=12345678i32;let mut samples=Vec::new();
+        for _ in 0..1024{state=state.wrapping_mul(1664525).wrapping_add(1013904223);v+=(state%700001) as i32-350000;samples.push(v)}
+        let coding=plan(Lane{data:&samples,stride:1,n:samples.len(),index:0,width:32}).coding;
+        assert!(matches!(coding,Coding::Fixed{k,..} if k>=15));
+        let f=encode_frame32(&samples,48000,1,0).unwrap();
+        assert_eq!(crate::flac_decode::decode_frame_width(&f,48000,1,32).unwrap().pcm,samples);
+    }
     #[test]
     fn pcm24_signed_extrema_and_width_negotiation() {
         let v=[-8388608i32,8388607,0,-1,1,1234567];

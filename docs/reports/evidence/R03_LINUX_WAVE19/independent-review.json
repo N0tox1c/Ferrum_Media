@@ -1,0 +1,59 @@
+{
+  "result": "PASS_BOUNDED_LINUX_SCOPE",
+  "release": "OPEN",
+  "scope": "independent Linux x86_64 Rust 1.85.1 debug offline",
+  "candidate_sha256": "aeafef7d33999b81241003e13df4a8e4704a2334df03b5c7ca23c1ac55b1c429",
+  "tests": {
+    "passed": 343,
+    "failed": 0,
+    "ignored": 0
+  },
+  "manifest_sha256": "2acff6aef34a93a0a4df6cd2c276a7f1e2bf0fdeb584715ebd8060256140c433",
+  "manifest_paths": 6272,
+  "catalog_rows": 167,
+  "unique_directions": 159,
+  "positive_groups": {
+    "check_av1_high_chroma19": 16,
+    "check_flac32_19": 8,
+    "check_h264_crop_sequence19": 6,
+    "check_mpeg_seq19": 10,
+    "check_png_index19": 8,
+    "check_tiff_alpha19": 27,
+    "check_vp9_chroma18_42210": 9,
+    "check_ws19": 8
+  },
+  "separate_rejections": {
+    "check_av1_high_chroma19": 4,
+    "check_flac32_19": 0,
+    "check_h264_crop_sequence19": 24,
+    "check_mpeg_seq19": 8,
+    "check_png_index19": 4,
+    "check_tiff_alpha19": 0,
+    "check_vp9_chroma18_42210": 5,
+    "check_ws19": 0
+  },
+  "modified_existing_checker_regression": {
+    "check_av1_encode08": {
+      "positive_groups": 8,
+      "separate_rejections": 0
+    },
+    "check_vp9_chroma18_422": {
+      "positive_groups": 9,
+      "separate_rejections": 5
+    },
+    "check_vp9_chroma18_444": {
+      "positive_groups": 9,
+      "separate_rejections": 5
+    },
+    "check_vp9_chroma18_44412": {
+      "positive_groups": 9,
+      "separate_rejections": 5
+    }
+  },
+  "dependency_changes": 0,
+  "provenance": "Verified 109 locked registry packages, 9 pristine upstreams (AAC decode, WebP, Opus, HEVC, AAC encode, AV1 decode, FFV1, AC3, JPEG), registry extras, local patch and 6 declared non-product exclusions.",
+  "outstanding_scoped_findings": [],
+  "scope_limitations": [
+    "MPEG1/2 whole-sequence I/P motion-only helper, not registered persistent packet/timing/drain profile."
+  ]
+}

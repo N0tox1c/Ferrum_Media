@@ -109,7 +109,7 @@ def main():
                           'decoded_sha256':sha(decoded)})
         for tag,w,h,fmt,bytes_in in [('odd',17,16,'yuv420p',bytes(17*16+2*9*8)),
                                     ('over-limit',642,16,'yuv420p',bytes(642*16*3//2)),
-                                    ('chroma',16,16,'yuv444p',bytes(16*16*3)),
+                                    ('unsupported-chroma-422',16,16,'yuv422p',bytes(16*16*2)),
                                     ('extent',16,16,'yuv420p',bytes(16*16*3//2-1))]:
             run([fm,'video-encode','av1',fmt,w,h],bytes_in,success=False)
             cases.append({'name':'av1-reject:'+tag,'result':'PASS','scope':'CLI profile self-regression'})

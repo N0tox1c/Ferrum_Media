@@ -29,7 +29,7 @@ fn clock() -> TimeBase {
     TimeBase::new(1, 25).expect("fixed positive clock")
 }
 fn profile(s: VideoShape) -> bool {
-    matches!(s.format, PixelId::Yuv420p8 | PixelId::Yuv420p10Le)
+    matches!(s.format, PixelId::Yuv420p8 | PixelId::Yuv420p10Le | PixelId::Yuv444p8)
         && (16..=320).contains(&s.width)
         && (16..=240).contains(&s.height)
         && s.width % 2 == 0
@@ -99,8 +99,9 @@ struct Previous {
 }
 fn header(shape: VideoShape, bytes: &[u8]) -> Result<Previous> {
     let mut b = Bits::new(bytes);
-    if b.f(5)? != 0 {
-        return Err(unsupported("AV1 Main sequence required"));
+    let high=shape.format==PixelId::Yuv444p8;
+    if b.f(5)? != if high{4}else{0} {
+        return Err(unsupported("AV1 selected Main/High sequence required"));
     }
     if b.f(1)? != 0 {
         let tick = b.f(32)?;
@@ -143,13 +144,13 @@ fn header(shape: VideoShape, bytes: &[u8]) -> Result<Previous> {
         return Err(unsupported("AV1 superres"));
     }
     b.f(2)?;
-    if b.f(1)? != u32::from(shape.format == PixelId::Yuv420p10Le) || b.f(1)? != 0 {
+    if b.f(1)? != u32::from(shape.format == PixelId::Yuv420p10Le) || (!high && b.f(1)? != 0) {
         return Err(unsupported("AV1 non-monochrome depth must match output"));
     }
     if b.f(1)? != 0 && b.f(24)? != 0x020202 {
         return Err(unsupported("AV1 color metadata"));
     }
-    if b.f(3)? != 0 {
+    if b.f(if high{1}else{3})? != 0 {
         return Err(unsupported("AV1 range/chroma position"));
     }
     b.f(1)?;
@@ -352,6 +353,7 @@ impl CodecBackend<Packet, Frame> for Session {
         let f = fs.pop().unwrap();
         let w = shape.width as usize;
         let h = shape.height as usize;
+        let sub=shape.format!=PixelId::Yuv444p8;
         if f.width != w
             || f.height != h
             || f.bit_depth
@@ -361,8 +363,8 @@ impl CodecBackend<Packet, Frame> for Session {
                     8
                 }
             || f.monochrome
-            || !f.subsampling_x
-            || !f.subsampling_y
+            || f.subsampling_x!=sub
+            || f.subsampling_y!=sub
             || f.full_range
             || f.matrix_coefficients != 2
         {
@@ -371,8 +373,8 @@ impl CodecBackend<Packet, Frame> for Session {
         let mut out = Vec::with_capacity(shape.bytes()?);
         for (plane, stride, pw, ph) in [
             (f.y, f.y_stride, w, h),
-            (f.u, f.uv_stride, w / 2, h / 2),
-            (f.v, f.uv_stride, w / 2, h / 2),
+            (f.u, f.uv_stride, if sub{w/2}else{w}, if sub{h/2}else{h}),
+            (f.v, f.uv_stride, if sub{w/2}else{w}, if sub{h/2}else{h}),
         ] {
             if stride < pw
                 || plane.len()
@@ -383,7 +385,7 @@ impl CodecBackend<Packet, Frame> for Session {
                 return Err(bad("AV1 plane shape"));
             }
             match (shape.format, plane) {
-                (PixelId::Yuv420p8, fabric_av1::Samples::Eight(v)) => {
+                (PixelId::Yuv420p8|PixelId::Yuv444p8, fabric_av1::Samples::Eight(v)) => {
                     for r in v.chunks_exact(stride) {
                         out.extend_from_slice(&r[..pw]);
                     }
@@ -496,6 +498,9 @@ pub fn fixture_decode(w: u32, h: u32, count: usize, input: &[u8]) -> Result<Vec<
 }
 pub fn fixture_decode_high(w: u32, h: u32, count: usize, input: &[u8]) -> Result<Vec<u8>> {
     fixture_decode_format(w, h, count, input, PixelId::Yuv420p10Le)
+}
+pub fn fixture_decode_444(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>{
+    fixture_decode_format(w,h,count,input,PixelId::Yuv444p8)
 }
 fn fixture_decode_format(
     w: u32,

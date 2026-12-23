@@ -1,0 +1,65 @@
+{
+  "profile": "raw UTF8 plain subtitle packet",
+  "binaries": {
+    "candidate": "bcb088c8de34fd296b9866af91be192a568407af8278a48c2179e2fc640072d2",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "passed": 5,
+  "cases": [
+    {
+      "bytes": 13,
+      "sha256": "315f5bdb76d078c43b8ac0064e4a0164612b1fce77c869345bfc94c75894edd3"
+    },
+    {
+      "bytes": 40,
+      "sha256": "66fcd0c99058de370a5c974ba9582c88e0ae19b76281967508cf259d457ab7e8"
+    },
+    {
+      "bytes": 22,
+      "sha256": "4e8e15379de9fe002455b64e6151cdfad38d0b9512a05fc32205a0ce86bea308"
+    },
+    {
+      "bytes": 38,
+      "sha256": "0e8156de623784f57bf0f7ef55a0d43630b2046c16c657f73ddf228298f12bb5"
+    },
+    {
+      "bytes": 21,
+      "sha256": "a31d4c03948d6b85d1f25e0d0ebac594d0557e19670c5513cb6d9e90a440b516"
+    }
+  ],
+  "rejected": [
+    {
+      "operation": "encode",
+      "input_sha256": "69f5f0e0fa0fda78f93925cc50aef69d8e4f4973e8ca5e23d4121bc8696178a5"
+    },
+    {
+      "operation": "encode",
+      "input_sha256": "03042b557ff07fefd754220e6d1c979e81b973c37e2f7c24204a929e2c4b7e17"
+    },
+    {
+      "operation": "encode",
+      "input_sha256": "38022fd2b8dbc5cb3d2cee74e083edbf59e3d4e13d067ebcb5db633d4cff4d8c"
+    },
+    {
+      "operation": "encode",
+      "input_sha256": "59b271ae1bbcb1d31d41929817f4b16fb439eb4f31520b5ad1d5ce98920a7138"
+    },
+    {
+      "operation": "decode",
+      "input_sha256": "69f5f0e0fa0fda78f93925cc50aef69d8e4f4973e8ca5e23d4121bc8696178a5"
+    },
+    {
+      "operation": "decode",
+      "input_sha256": "03042b557ff07fefd754220e6d1c979e81b973c37e2f7c24204a929e2c4b7e17"
+    },
+    {
+      "operation": "decode",
+      "input_sha256": "38022fd2b8dbc5cb3d2cee74e083edbf59e3d4e13d067ebcb5db633d4cff4d8c"
+    },
+    {
+      "operation": "decode",
+      "input_sha256": "59b271ae1bbcb1d31d41929817f4b16fb439eb4f31520b5ad1d5ce98920a7138"
+    }
+  ]
+}

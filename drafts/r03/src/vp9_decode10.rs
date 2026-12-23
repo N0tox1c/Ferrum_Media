@@ -19,16 +19,16 @@ fn limit(s: &'static str) -> MediaError {
     MediaError::new(ErrorKind::ResourceLimit, s)
 }
 pub fn supported(shape: VideoShape) -> bool {
-    matches!(shape.format,PixelId::Yuv420p8|PixelId::Yuv420p10Le|PixelId::Yuv420p12Le|PixelId::Yuv422p8|PixelId::Yuv444p8|PixelId::Yuv444p12Le)
+    matches!(shape.format,PixelId::Yuv420p8|PixelId::Yuv420p10Le|PixelId::Yuv420p12Le|PixelId::Yuv422p8|PixelId::Yuv444p8|PixelId::Yuv444p12Le|PixelId::Yuv422p10Le)
         && shape.bytes().is_ok()
         && shape.width as usize * shape.height as usize <= MAX_PIXELS
 }
-pub(crate) fn bit_depth(s:VideoShape)->u32{match s.format{PixelId::Yuv420p10Le=>10,PixelId::Yuv420p12Le|PixelId::Yuv444p12Le=>12,_=>8}}
+pub(crate) fn bit_depth(s:VideoShape)->u32{match s.format{PixelId::Yuv420p10Le|PixelId::Yuv422p10Le=>10,PixelId::Yuv420p12Le|PixelId::Yuv444p12Le=>12,_=>8}}
 pub(crate) fn prefix_bits(s:VideoShape)->u32{match s.format{
     PixelId::Yuv422p8|PixelId::Yuv444p8=>2,
-    PixelId::Yuv444p12Le=>3,_ if bit_depth(s)>8=>1,_=>0}}
+    PixelId::Yuv444p12Le|PixelId::Yuv422p10Le=>3,_ if bit_depth(s)>8=>1,_=>0}}
 pub(crate) fn subsampling(s:VideoShape)->(u32,u32){match s.format{
-    PixelId::Yuv422p8=>(1,0),PixelId::Yuv444p8|PixelId::Yuv444p12Le=>(0,0),_=>(1,1)}}
+    PixelId::Yuv422p8|PixelId::Yuv422p10Le=>(1,0),PixelId::Yuv444p8|PixelId::Yuv444p12Le=>(0,0),_=>(1,1)}}
 pub(crate) fn extra_profile_bit(s:VideoShape)->bool{prefix_bits(s)==3}
 pub(crate) fn explicit_chroma(s:VideoShape)->bool{prefix_bits(s)&2!=0}
 struct Bits<'a> {

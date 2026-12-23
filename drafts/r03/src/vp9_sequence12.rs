@@ -21,7 +21,7 @@ fn unsupported(m:&'static str)->MediaError{MediaError::new(ErrorKind::Unsupporte
 fn limit(m:&'static str)->MediaError{MediaError::new(ErrorKind::ResourceLimit,m)}
 fn state(m:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidState,m)}
 fn clock()->TimeBase{TimeBase::new(1,25).unwrap()}
-fn profile(s:VideoShape)->bool{matches!(s.format,PixelId::Yuv420p8|PixelId::Yuv420p10Le|PixelId::Yuv420p12Le|PixelId::Yuv422p8|PixelId::Yuv444p8|PixelId::Yuv444p12Le)&&(16..=320).contains(&s.width)&&(16..=240).contains(&s.height)&&s.width%2==0&&s.height%2==0}
+fn profile(s:VideoShape)->bool{matches!(s.format,PixelId::Yuv420p8|PixelId::Yuv420p10Le|PixelId::Yuv420p12Le|PixelId::Yuv422p8|PixelId::Yuv444p8|PixelId::Yuv444p12Le|PixelId::Yuv422p10Le)&&(16..=320).contains(&s.width)&&(16..=240).contains(&s.height)&&s.width%2==0&&s.height%2==0}
 fn shape_for(c:&OpenConfig)->Option<VideoShape>{
     let s=c.stream();
     if c.direction()!=Direction::Decode||c.threads()!=1||c.options().is_some()||s.kind()!=MediaKind::Video||

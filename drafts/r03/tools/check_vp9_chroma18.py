@@ -5,13 +5,13 @@ from pathlib import Path
 p=argparse.ArgumentParser()
 for n in ('candidate','ffmpeg','ffprobe','fixture-generator'):
     p.add_argument('--'+n,required=True,type=Path);p.add_argument('--'+n+'-sha',required=True)
-p.add_argument('--profile',required=True,choices=('422','444','44412'))
+p.add_argument('--profile',required=True,choices=('422','444','44412','42210'))
 a=p.parse_args()
-fmt={'422':'yuv422p','444':'yuv444p','44412':'yuv444p12le'}[a.profile]
-depth=12 if a.profile=='44412' else 8
-codec_profile=3 if depth==12 else 1
+fmt={'422':'yuv422p','444':'yuv444p','44412':'yuv444p12le','42210':'yuv422p10le'}[a.profile]
+depth=12 if a.profile=='44412' else 10 if a.profile=='42210' else 8
+codec_profile=3 if depth>8 else 1
 scale=1<<(depth-8)
-subx=1 if a.profile=='422' else 0
+subx=1 if a.profile in ('422','42210') else 0
 keymask=2 if codec_profile==3 else 4
 def sha(b):return hashlib.sha256(b).hexdigest()
 pins={n:sha(getattr(a,n).read_bytes()) for n in ('candidate','ffmpeg','ffprobe','fixture_generator')}

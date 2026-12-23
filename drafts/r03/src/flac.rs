@@ -1,5 +1,5 @@
 //! Native FLAC frame codec provider, not a container demuxer/muxer.
-//! Mono/stereo signed PCM16 or PCM24. The caller supplies sample-clock PTS,
+//! Mono/stereo signed PCM16, PCM24 or PCM32. The caller supplies sample-clock PTS,
 //! rate, channels and exact duration; fixed-block frame indices are not PTS.
 use fm_core::{Epoch, ErrorKind, Frame, MediaError, MemoryBudget, Packet, Result, SharedBytes, TimeBase, Timestamp};
 use fm_core::codec::{PullOutcome,SubmitStatus};
@@ -23,7 +23,7 @@ impl Profile{
         let params=s.params()?;let MediaParams::Audio(a)=&params.media else{return None;};
         let rate=a.sample_rate_hz.filter(|r|(1..=384000).contains(r))?;
         let channels=a.channels.filter(|c|(1..=2).contains(c))?;
-        let sample=a.sample_id.filter(|s|matches!(s,SampleId::S16Le|SampleId::S24Le))?;
+        let sample=a.sample_id.filter(|s|matches!(s,SampleId::S16Le|SampleId::S24Le|SampleId::S32Le))?;
         if a.packing!=Some(SamplePacking::Interleaved)||params.coding!=Default::default(){return None;}
         let clock=s.time_base()?;
         if (clock.num(),clock.den())!=(1,rate){return None;}
@@ -92,10 +92,14 @@ impl EncodeFactory for FactoryImpl{
                 let mut pcm=Vec::new();pcm.try_reserve_exact(frames*usize::from(profile.channels)).map_err(|_|resource("FLAC PCM scratch allocation"))?;
                 for b in a.bytes().chunks_exact(2){pcm.push(i16::from_le_bytes([b[0],b[1]]));}
                 crate::flac_encode::encode_frame(&pcm,profile.rate,profile.channels,pts.ticks() as u64)?
-            } else {
+            } else if profile.sample==SampleId::S24Le {
                 let mut pcm=Vec::new();pcm.try_reserve_exact(frames*usize::from(profile.channels)).map_err(|_|resource("FLAC PCM scratch allocation"))?;
                 for b in a.bytes().chunks_exact(3){pcm.push(i32::from_le_bytes([b[0],b[1],b[2],if b[2]&0x80!=0 {255}else{0}]));}
                 crate::flac_encode::encode_frame24(&pcm,profile.rate,profile.channels,pts.ticks() as u64)?
+            } else {
+                let mut pcm=Vec::new();pcm.try_reserve_exact(frames*usize::from(profile.channels)).map_err(|_|resource("FLAC PCM scratch allocation"))?;
+                for b in a.bytes().chunks_exact(4){pcm.push(i32::from_le_bytes([b[0],b[1],b[2],b[3]]));}
+                crate::flac_encode::encode_frame32(&pcm,profile.rate,profile.channels,pts.ticks() as u64)?
             };
             Packet::new(frame.stream(),frame.epoch(),SharedBytes::copy_from_slice(&budget,&coded)?,PacketHeader{pts:Some(pts),duration:Some(duration),flags:PacketFlags{key:true,..Default::default()},..Default::default()},Default::default())
         }}))

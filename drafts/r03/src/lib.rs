@@ -17,6 +17,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     adpcm_yamaha14::register(&mut b,budget)?;
     adpcm_amv18::register(&mut b,budget)?;
     adpcm_alp18::register(&mut b,budget)?;
+    adpcm_ws19::register(&mut b,budget)?;
     ima_encode::register(&mut b,budget)?;
     flac::register(&mut b,budget)?;
     msadpcm::register(&mut b,budget)?;
@@ -127,3 +128,5 @@ pub mod xwd16;
 pub mod pgmyuv16;
 pub mod adpcm_amv18;
 pub mod adpcm_alp18;
+
+pub mod adpcm_ws19;

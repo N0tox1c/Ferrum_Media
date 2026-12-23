@@ -1,4 +1,4 @@
-//! Bounded Annex-B Constrained Baseline/Main/High low-delay I/P decoding.
+//! Bounded Annex-B Constrained Baseline/Main/High low-delay I/P decoding (Main/High right/bottom crop).
 use crate::video::{copy_tight, VideoShape};
 use fm_core::codec::{PullOutcome, SubmitStatus};
 use fm_core::layout::PixelId;
@@ -32,8 +32,8 @@ fn profile(s: VideoShape) -> bool {
     s.format == PixelId::Yuv420p8
         && (16..=320).contains(&s.width)
         && (16..=240).contains(&s.height)
-        && s.width % 16 == 0
-        && s.height % 16 == 0
+        && s.width % 2 == 0
+        && s.height % 2 == 0
 }
 fn shape_for(c: &OpenConfig) -> Option<VideoShape> {
     let s = c.stream();
@@ -173,13 +173,17 @@ fn sps(b: &mut Bits, shape: VideoShape) -> Result<(u32, usize, usize, u32)> {
     }
     let w = b.ue()? + 1;
     let h = b.ue()? + 1;
-    if w * 16 != shape.width || h * 16 != shape.height || b.read(1)? != 1 {
+    if w * 16 != shape.width.next_multiple_of(16) || h * 16 != shape.height.next_multiple_of(16) || b.read(1)? != 1 {
         return Err(unsupported("AVC coded geometry or field picture"));
     }
     b.read(1)?;
-    if b.read(1)? != 0 {
-        return Err(unsupported("AVC cropped picture"));
-    }
+    let actual=if b.read(1)?!=0 {
+        if profile==66{return Err(unsupported("AVC Baseline crop"));}
+        let (left,right,top,bottom)=(b.ue()?,b.ue()?,b.ue()?,b.ue()?);
+        if left!=0||top!=0||right>=8||bottom>=8{return Err(unsupported("AVC crop window"));}
+        (w*16-right*2,h*16-bottom*2)
+    }else{(w*16,h*16)};
+    if actual!=(shape.width,shape.height){return Err(unsupported("AVC display geometry mismatch"));}
     // Reject display/colour changes; timing remains caller-owned.
     if b.read(1)? != 0 {
         if b.read(1)? != 0 && b.read(8)? != 1 {
@@ -478,7 +482,8 @@ impl CodecBackend<Packet, Frame> for Session {
         }
         let shape = self.shape;
         let input = p.payload().as_slice();
-        let need = 2 * input.len().min(MAX_PACKET) + 16 * shape.bytes()? + 65536;
+        let coded=VideoShape{width:shape.width.next_multiple_of(16),height:shape.height.next_multiple_of(16),..shape};
+        let need = 2 * input.len().min(MAX_PACKET) + 16 * coded.bytes()? + 65536;
         if need > self.budget.limit().saturating_sub(self.budget.used()) {
             return Err(limit("AVC decoder scratch/output budget"));
         }

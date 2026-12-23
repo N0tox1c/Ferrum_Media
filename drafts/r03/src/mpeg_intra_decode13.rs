@@ -1,6 +1,8 @@
 //! Single frame I-picture, 8-bit 4:2:0, one slice per macroblock row.
 //! Tables B.14/B.15: EOB, escape, and all 111 signed run/level codewords each.
-//! Inter pictures, scalability, and separate field pictures are not supported.
+//! Single-picture provider excludes inter pictures, scalability and field pictures.
+//! Separate bounded sequence helper supports progressive I/P with uncoded forward
+//! motion and no residuals; it is not a persistent packet provider.
 //! Square-pixel 25 Hz sequences only. MPEG-2 Main Profile Main/High Level.
 //! MPEG-2 linear/nonlinear quantiser scales, intra MB quantiser updates, and
 //! normal/alternate vertical scan plus frame-picture frame/field DCT.
@@ -641,6 +643,161 @@ pub fn decode(codec: &str, input: &[u8], shape: VideoShape) -> Result<Vec<u8>> {
     }
     Ok(out)
 }
+// Bounded one-GOP progressive I/P sequence, forward-only uncoded-motion
+// macroblocks and skipped macroblocks. No coded residuals, intra refresh,
+// reordered B frames, full-pel MPEG1 vectors or edge extension.
+pub fn decode_sequence(codec: &str, data: &[u8], shape: VideoShape, count: usize) -> Result<Vec<u8>> {
+    let m2 = match codec { "mpeg1video" => false, "mpeg2video" => true, _ => return Err(uns()) };
+    if !supported(shape) || !(1..=32).contains(&count) || data.len() > 2 * 1024 * 1024 {
+        return Err(uns());
+    }
+    let frame_bytes = shape.bytes()?;
+    if data.get(..4) != Some(&[0,0,1,0xb3]) { return Err(bad()); }
+    let mut starts = Vec::new();
+    let mut at = 0;
+    while at < data.len() {
+        if starts.len() >= 2048 || data.get(at..at+3) != Some(&[0,0,1]) {
+            return Err(bad());
+        }
+        let code = *data.get(at+3).ok_or_else(bad)?;
+        let from = at + 4;
+        let end = data[from..].windows(3).position(|x| x == [0,0,1]).map_or(data.len(), |i| from+i);
+        starts.push((at,code,&data[from..end]));
+        at = end;
+    }
+    let pictures: Vec<_> = starts.iter().enumerate().filter(|(_, (_, code, _))| *code == 0).map(|(i, _)| i).collect();
+    if pictures.len() != count { return Err(bad()); }
+    // I picture must start sequence and be progressive, temporal_reference=0.
+    let first = pictures[0];
+    let mut first_header = Bits{d:starts[first].2,i:0};
+    if first_header.get(10)? != 0 || first_header.get(3)? != 1 { return Err(uns()); }
+    if m2 {
+        let sequence_ext = starts[..first].iter().find(|(_,code,d)| *code==0xb5 && d.first().map_or(false, |x| x>>4 == 1)).ok_or_else(bad)?;
+        if sequence_ext.2.get(1).map_or(true, |v| v&8==0) { return Err(uns()); }
+    }
+    let next = if count > 1 {
+        if starts[..pictures[1]].iter().any(|(_,code,_)| *code==0xb7) { return Err(bad()); }
+        starts[pictures[1]].0
+    } else { data.len() };
+    let mut previous = decode(codec, &data[..next], shape)?;
+    let mut output = Vec::with_capacity(frame_bytes*count);
+    output.extend_from_slice(&previous);
+    // Each subsequent picture uses the immediately preceding reconstructed picture.
+    let (w,h) = (shape.width as usize, shape.height as usize);
+    for number in 1..pictures.len() {
+        let first = pictures[number];
+        let last = pictures.get(number+1).copied().unwrap_or(starts.len());
+        let mut b = Bits{d:starts[first].2,i:0};
+        if b.get(10)? != number as i32 || b.get(3)? != 2 { return Err(uns()); }
+        b.get(16)?;
+        if b.get(1)? != 0 || b.get(3)? != if m2 { 7 } else { 1 } || b.get(1)? != 0 { return Err(uns()); }
+        b.finish()?;
+        let mut picext = false;
+        let mut rows = 0;
+        let mut ended = false;
+        let mut frame = previous.clone(); // skipped MBs are zero-motion copies
+        for (_, code, payload) in &starts[first+1..last] {
+            if ended { return Err(bad()); }
+            let mut b = Bits{d:payload,i:0};
+            match *code {
+                0xb5 if m2 && !picext && rows==0 => {
+                    if b.get(4)? != 8 || b.get(4)? != 1 || b.get(4)? != 1 || b.get(8)? != 255 ||
+                       b.get(2)? != 0 || b.get(2)? != 3 { return Err(uns()); }
+                    b.get(1)?; // top field first, not used in progressive samples
+                    if b.get(1)? != 1 || b.get(1)? != 0 { return Err(uns()); }
+                    b.get(3)?; // quantizer, VLC, scan are unused (no residual)
+                    if b.get(1)? != 0 || b.get(1)? != 1 || b.get(1)? != 1 || b.get(1)? != 0 { return Err(uns()); }
+                    picext = true;
+                }
+                1..=0xaf if picext == m2 => {
+                    if *code as usize != rows+1 || rows>=h/16 || b.get(5)?==0 || b.get(1)?!=0 { return Err(bad()); }
+                    let mut col = 0;
+                    let mut motion = [0i32;2];
+                    while col<w/16 {
+                        let inc = mb_increment(&mut b)?;
+                        if (col==0 && inc!=1) || inc > w/16-col { return Err(bad()); }
+                        if inc>1 { motion=[0,0]; }
+                        col += inc-1;
+                        // Table B.3 forward motion, not coded (no residual).
+                        if b.get(3)? != 1 { return Err(uns()); }
+                        for mv in &mut motion {
+                            let delta = motion_delta(&mut b)?;
+                            *mv = (*mv + delta + 16).rem_euclid(32)-16;
+                        }
+                        copy_motion(&previous, &mut frame, w,h,col,rows,motion)?;
+                        col+=1;
+                    }
+                    rows+=1;
+                }
+                0xb7 if rows==h/16 && number+1==count => { ended=true; }
+                _ => return Err(uns()),
+            }
+            b.finish()?;
+        }
+        if rows != h/16 { return Err(bad()); }
+        output.extend_from_slice(&frame);
+        previous=frame;
+    }
+    Ok(output)
+}
+// H.262 Annex B.1; geometry bounds mean increments above sixteen are unnecessary.
+fn mb_increment(b: &mut Bits<'_>) -> Result<usize> {
+    let mut code=0;
+    for n in 1..=10 {
+        code=(code<<1)|b.get(1)?;
+        match (n,code) {
+            (1,1)=>return Ok(1), (3,3)=>return Ok(2), (3,2)=>return Ok(3),
+            (4,3)=>return Ok(4), (4,2)=>return Ok(5), (5,3)=>return Ok(6),
+            (5,2)=>return Ok(7), (7,7)=>return Ok(8),(7,6)=>return Ok(9),
+            (8,11)=>return Ok(10),(8,10)=>return Ok(11),(8,9)=>return Ok(12),
+            (8,8)=>return Ok(13),(8,7)=>return Ok(14),(8,6)=>return Ok(15),
+            (10,23)=>return Ok(16),_=>{}
+        }
+    }
+    Err(uns())
+}
+// H.262 Annex B.10. f_code=1 implies no residual motion bits.
+fn motion_delta(b: &mut Bits<'_>) -> Result<i32> {
+    let mut code=0;
+    for n in 1..=11 {
+        code=(code<<1)|b.get(1)?;
+        let mag=match (n,code) {
+            (1,1)=>return Ok(0),
+            (2,1)=>1,(3,1)=>2,(4,1)=>3,(6,3)=>4,(7,5)=>5,(7,4)=>6,(7,3)=>7,
+            (9,11)=>8,(9,10)=>9,(9,9)=>10,(10,17)=>11,(10,16)=>12,
+            (10,15)=>13,(10,14)=>14,(10,13)=>15,(10,12)=>16,
+            _=>continue,
+        };
+        return Ok(if b.get(1)?==0 { mag } else { -mag });
+    }
+    Err(uns())
+}
+fn copy_motion(prev:&[u8], dst:&mut[u8],w:usize,h:usize,col:usize,row:usize,mv:[i32;2]) -> Result<()> {
+    for ch in 0..3 {
+        let (width,height,block,off,dx,dy)=if ch==0 {
+            (w,h,16,0,mv[0],mv[1])
+        } else {
+            (w/2,h/2,8,w*h+(ch-1)*w*h/4,mv[0]/2,mv[1]/2)
+        };
+        let x=(col*block) as i32+dx.div_euclid(2);
+        let y=(row*block) as i32+dy.div_euclid(2);
+        let fx=dx.rem_euclid(2) as usize;
+        let fy=dy.rem_euclid(2) as usize;
+        if x<0 || y<0 || x as usize+block+fx>width || y as usize+block+fy>height {
+            return Err(uns()); // no edge extension in this profile
+        }
+        for r in 0..block { for c in 0..block {
+            let at=off+(y as usize+r)*width+x as usize+c;
+            let v=if fx==1 && fy==1 {
+                (u16::from(prev[at])+u16::from(prev[at+1])+u16::from(prev[at+width])+u16::from(prev[at+width+1])+2)/4
+            } else if fx==1 || fy==1 {
+                (u16::from(prev[at])+u16::from(prev[at+fx+fy*width])+1)/2
+            } else { u16::from(prev[at]) };
+            dst[off+(row*block+r)*width+col*block+c]=v as u8;
+        }}
+    }
+    Ok(())
+}
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -654,6 +811,25 @@ mod tests {
     }
     const REF1: &[u8] = include_bytes!("../tools/fixtures/wave13-intra-ac.m1v");
     const REF2: &[u8] = include_bytes!("../tools/fixtures/wave13-intra-ac.m2v");
+    #[test]
+    fn bounded_sequence_first_i_and_count() {
+        for (c,b) in [("mpeg1video",REF1),("mpeg2video",REF2)] {
+            assert_eq!(decode_sequence(c,b,shape(),1).unwrap(),decode(c,b,shape()).unwrap());
+            assert!(decode_sequence(c,b,shape(),0).is_err());
+            assert!(decode_sequence(c,b,shape(),33).is_err());
+            assert!(decode_sequence(c,b,shape(),2).is_err());
+        }
+    }
+    #[test]
+    fn halfpel_motion_rounding_and_edge_bounds() {
+        let w=48; let h=48;
+        let y:Vec<u8> = (0..h).flat_map(|r| (0..w).map(move |c| (r+c) as u8)).collect();
+        let mut src=y; src.extend(vec![128;w*h/2]);
+        let mut dst=src.clone();
+        copy_motion(&src,&mut dst,w,h,1,1,[1,1]).unwrap();
+        assert_eq!(dst[w*16+16],33);
+        assert!(copy_motion(&src,&mut dst,w,h,0,0,[-1,0]).is_err());
+    }
     #[test]
     fn alternate_scan_is_permutation_and_vertical_first() {
         let mut counts = [0; 64];

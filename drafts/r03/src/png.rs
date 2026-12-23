@@ -1,7 +1,8 @@
 //! Strict one-image PNG: non-interlaced, 8- or 16-bit grayscale, RGB or straight RGBA.
-//! Pixel bytes are in native PNG order; no transfer function, palette,
-//! compositing, color management or transparency-key inference. The sole
-//! ancillary chunk admitted is a single pre-IDAT pHYs with unknown units and
+//! Pixel bytes are in native PNG order; no transfer function, compositing,
+//! color management or transparency-key inference. Indexed 8-bit PNG may
+//! decode to exact straight RGBA8 using PLTE and optional tRNS; no indexed encode.
+//! The only other ancillary chunk admitted is a single pre-IDAT pHYs with unknown units and
 //! equal, nonzero axes: it declares only square pixels, not a physical density.
 //! Other metadata-bearing images are refused rather than silently stripped.
 //! All chunk CRCs and the zlib stream are checked; concatenation is forbidden.
@@ -100,23 +101,27 @@ fn unfilter(scan:&mut Vec<u8>,row:usize,height:usize,bpp:usize)->Result<()> {
 }
 
 pub fn decode(input:&[u8],shape:VideoShape)->Result<Vec<u8>> {
-    let (color,bpp,depth,little)=format(shape)?;
+    let (color,mut bpp,depth,little)=format(shape)?;
     let pixels=shape.bytes()?;
     if input.len()>MAX_CODED_VIDEO_BYTES {return Err(limit("coded PNG exceeds size limit"));}
     if !input.starts_with(SIGNATURE) {return Err(bad("incorrect PNG signature"));}
     let h=chunk(input,SIGNATURE.len())?;
     if h.kind!=b"IHDR" || h.data.len()!=13 {return Err(bad("IHDR must be the first PNG chunk and have 13 bytes"));}
     if be32(h.data)!=shape.width || be32(&h.data[4..])!=shape.height {return Err(bad("PNG geometry disagrees with stream"));}
-    if h.data[8]!=depth || !matches!(h.data[9],0|2|6) || h.data[10..13]!=[0,0,0] {
+    let indexed=h.data[9]==3 && shape.format==PixelId::Rgba8;
+    if h.data[8]!=depth || (!matches!(h.data[9],0|2|6) && !indexed) || h.data[10..13]!=[0,0,0] {
         return Err(unsupported("PNG depth, color, compression, filter or interlace outside profile"));
     }
-    if h.data[9]!=color { return Err(bad("PNG pixel format differs from stream")); }
+    if !indexed && h.data[9]!=color { return Err(bad("PNG pixel format differs from stream")); }
+    if indexed {bpp=1;}
 
     // First pass: verify framing, ordering and CRCs before allocating. Save
     // only the byte extent of the consecutive IDAT run, not a list of chunks.
     let mut pos=h.end;
     let mut chunks=1usize;
     let mut phys=false;
+    let mut palette:Option<&[u8]>=None;
+    let mut alpha:Option<&[u8]>=None;
     let mut first=None;
     let mut run_end=0;
     let mut compressed=0;
@@ -126,9 +131,23 @@ pub fn decode(input:&[u8],shape:VideoShape)->Result<Vec<u8>> {
         let c=chunk(input,pos)?;chunks+=1;
         match c.kind {
             b"IDAT"=>{
+                if indexed && palette.is_none(){return Err(bad("indexed PNG requires PLTE before IDAT"));}
                 first.get_or_insert(pos);
                 compressed+=c.data.len(); // subset of already bounded input
                 run_end=c.end;count+=1;
+            }
+            b"PLTE" if indexed=>{
+                if first.is_some()||palette.is_some()||alpha.is_some()||c.data.is_empty()||c.data.len()%3!=0||c.data.len()>768{
+                    return Err(bad("indexed PNG invalid PLTE"));
+                }
+                palette=Some(c.data);
+            }
+            b"tRNS" if indexed=>{
+                let entries=palette.ok_or_else(||bad("indexed PNG tRNS requires PLTE"))?.len()/3;
+                if first.is_some()||alpha.is_some()||c.data.is_empty()||c.data.len()>entries{
+                    return Err(bad("indexed PNG invalid tRNS"));
+                }
+                alpha=Some(c.data);
             }
             b"pHYs"=>{
                 if phys || first.is_some() || c.data.len()!=9 {return Err(bad("invalid PNG pHYs order, duplication or size"));}
@@ -150,8 +169,8 @@ pub fn decode(input:&[u8],shape:VideoShape)->Result<Vec<u8>> {
     }
     let first=first.ok_or_else(||bad("missing PNG IDAT"))?;
     let height=shape.height as usize;
-    let row=pixels/height; // shape.bytes() rejects zero height and enforces 16 MiB
-    let expected=pixels.checked_add(height).ok_or_else(||limit("PNG scanline extent overflow"))?;
+    let row=if indexed {shape.width as usize}else{pixels/height}; // checked geometry
+    let expected=(row*height).checked_add(height).ok_or_else(||limit("PNG scanline extent overflow"))?;
     let owned;
     let idat=if count==1 {
         &input[first+8..run_end-4]
@@ -170,6 +189,17 @@ pub fn decode(input:&[u8],shape:VideoShape)->Result<Vec<u8>> {
     let mut scan=crate::zlib::inflate(idat,expected)?;
     if scan.len()!=expected {return Err(bad("PNG inflated length mismatch"));}
     unfilter(&mut scan,row,height,bpp)?;
+    if indexed {
+        let pal=palette.ok_or_else(||bad("missing indexed PNG palette"))?;
+        let mut out=allocated(pixels)?;
+        for idx in scan {
+            let i=usize::from(idx);
+            let rgb=pal.get(i*3..i*3+3).ok_or_else(||bad("indexed PNG palette index out of bounds"))?;
+            out.extend_from_slice(rgb);
+            out.push(alpha.and_then(|a|a.get(i)).copied().unwrap_or(255));
+        }
+        return Ok(out);
+    }
     if little {for x in scan.chunks_exact_mut(2){x.swap(0,1);}}
     Ok(scan)
 }
@@ -229,6 +259,24 @@ mod tests {
     fn gray()->VideoShape { VideoShape {width:4,height:5,format:PixelId::Gray8} }
     fn with_chunk(at:usize,kind:&[u8;4],data:&[u8])->Vec<u8>{
         let mut v=GOLD[..at].to_vec();emit(&mut v,kind,data);v.extend_from_slice(&GOLD[at..]);v
+    }
+    fn indexed_fixture(indices:&[u8],pal:&[u8],alpha:Option<&[u8]>)->Vec<u8>{
+        let mut v=SIGNATURE.to_vec();let mut h=[0;13];h[3]=3;h[7]=1;h[8]=8;h[9]=3;
+        emit(&mut v,b"IHDR",&h);emit(&mut v,b"PLTE",pal);
+        if let Some(a)=alpha{emit(&mut v,b"tRNS",a);}
+        let mut scan=vec![0];scan.extend_from_slice(indices);
+        emit(&mut v,b"IDAT",&crate::zlib::encode(&scan).unwrap());emit(&mut v,b"IEND",&[]);v
+    }
+    #[test]
+    fn indexed_palette_expands_without_compositing(){
+        let s=VideoShape{width:3,height:1,format:PixelId::Rgba8};let pal=[100,30,20,1,2,3];
+        let f=indexed_fixture(&[0,1,0],&pal,Some(&[0]));
+        assert_eq!(decode(&f,s).unwrap(),[100,30,20,0,1,2,3,255,100,30,20,0]);
+        for bad in [indexed_fixture(&[0,2,0],&pal,None),indexed_fixture(&[0,1,0],&pal[..5],None),
+            indexed_fixture(&[0,1,0],&pal,Some(&[1,2,3])),indexed_fixture(&[0,1,0],&pal,Some(&[]))]{
+            assert!(decode(&bad,s).is_err());
+        }
+        assert!(decode(&f,VideoShape{format:PixelId::Rgb24,..s}).is_err());
     }
     #[test]
     fn sixteen_bit_endian_and_channels(){

@@ -19,7 +19,7 @@ fn unsupported(m:&'static str)->MediaError{MediaError::new(ErrorKind::Unsupporte
 fn limit(m:&'static str)->MediaError{MediaError::new(ErrorKind::ResourceLimit,m)}
 fn internal(m:&'static str)->MediaError{MediaError::new(ErrorKind::Internal,m)}
 fn clock()->TimeBase{TimeBase::new(1,25).expect("constant positive rate")}
-fn profile(s:VideoShape)->bool{matches!(s.format,PixelId::Yuv420p8|PixelId::Yuv420p10Le)&&(16..=320).contains(&s.width)&&(16..=240).contains(&s.height)&&s.width%2==0&&s.height%2==0}
+fn profile(s:VideoShape)->bool{matches!(s.format,PixelId::Yuv420p8|PixelId::Yuv420p10Le|PixelId::Yuv444p8)&&(16..=320).contains(&s.width)&&(16..=240).contains(&s.height)&&s.width%2==0&&s.height%2==0}
 fn shape_for(cfg:&OpenConfig)->Option<VideoShape>{
     let s=cfg.stream();
     if cfg.direction()!=Direction::Encode||cfg.threads()!=1||cfg.options().is_some()||s.kind()!=MediaKind::Video||s.codec_name()!="av1"||s.time_base()!=Some(clock())||
@@ -34,7 +34,7 @@ fn context<T:rav1e::Pixel>(shape:VideoShape)->Result<Context<T>>{
     if !profile(shape){return Err(unsupported("AV1 sequence shape outside profile"));}
     let mut enc=EncoderConfig::with_speed_preset(10);
     enc.width=shape.width as usize;enc.height=shape.height as usize;
-    enc.bit_depth=if shape.format==PixelId::Yuv420p10Le{10}else{8};enc.chroma_sampling=ChromaSampling::Cs420;enc.pixel_range=PixelRange::Limited;
+    enc.bit_depth=if shape.format==PixelId::Yuv420p10Le{10}else{8};enc.chroma_sampling=if shape.format==PixelId::Yuv444p8{ChromaSampling::Cs444}else{ChromaSampling::Cs420};enc.pixel_range=PixelRange::Limited;
     enc.still_picture=false;enc.enable_timing_info=true;enc.time_base=Rational::new(1,25);
     enc.low_latency=true;enc.min_key_frame_interval=8;enc.max_key_frame_interval=8;
     enc.quantizer=48;enc.bitrate=0;
@@ -75,8 +75,9 @@ impl<T:rav1e::Pixel> CodecBackend<Frame,Packet> for SequenceEncoder<T>{
         let lane=crate::av1_encode::component_bytes(self.shape,&raw)?;
         let w=self.shape.width as usize;let h=self.shape.height as usize;
         let mut f=self.ctx.new_frame();
-        let (y,uv)=raw.split_at(w*h*lane);let(u,v)=uv.split_at(w*h*lane/4);
-        for (plane,(src,stride)) in f.planes.iter_mut().zip([(y,w),(u,w/2),(v,w/2)]){
+        let sub=self.shape.format!=PixelId::Yuv444p8;let cw=if sub{w/2}else{w};let ch=if sub{h/2}else{h};
+        let (y,uv)=raw.split_at(w*h*lane);let(u,v)=uv.split_at(cw*ch*lane);
+        for (plane,(src,stride)) in f.planes.iter_mut().zip([(y,w),(u,cw),(v,cw)]){
             plane.copy_from_raw_u8(src,stride*lane,lane);
         }
         self.ctx.send_frame(f).map_err(|_|internal("rav1e rejected AV1 sequence input"))?;

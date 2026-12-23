@@ -1,4 +1,4 @@
-//! Classic TIFF: one top-left chunky unsigned Gray8/16 (BlackIsZero) or RGB24/48 raster.
+//! Classic TIFF: one top-left chunky unsigned Gray8/16 (BlackIsZero) or RGB24/48 or straight RGBA8/16 raster.
 //! Strip offsets/counts are explicit. Each PackBits row is independent. No
 //! general metadata passthrough. Accept absent density or the fixed nominal
 //! 72 DPI profile (written by this encoder and FFmpeg's bitexact encoder).
@@ -36,7 +36,8 @@ fn profile(s:VideoShape)->Result<(usize,usize,Endian)> {
         PixelId::Gray8=>Ok((1,1,Endian::Le)),PixelId::Rgb24=>Ok((3,1,Endian::Le)),
         PixelId::Gray16Le=>Ok((1,2,Endian::Le)),PixelId::Gray16Be=>Ok((1,2,Endian::Be)),
         PixelId::Rgb48Le=>Ok((3,2,Endian::Le)),PixelId::Rgb48Be=>Ok((3,2,Endian::Be)),
-        _=>Err(unsupported("TIFF supports unsigned packed grayscale/RGB 8/16 bit"))
+        PixelId::Rgba8=>Ok((4,1,Endian::Le)),PixelId::Rgba64Le=>Ok((4,2,Endian::Le)),PixelId::Rgba64Be=>Ok((4,2,Endian::Be)),
+        _=>Err(unsupported("TIFF supports unsigned packed grayscale/RGB/RGBA 8/16 bit"))
     }
 }
 #[derive(Clone,Copy)]
@@ -103,7 +104,7 @@ pub fn decode(input:&[u8],shape:VideoShape)->Result<Vec<u8>> {
             254 => ty==4 && n==1,                            // NewSubfileType=0
             256|257|278 => matches!(ty,3|4) && n==1,
             258|339 => ty==3 && n==c,                       // Bits/SampleFormat
-            259|262|266|274|277|284|296|317 => ty==3 && n==1,
+            259|262|266|274|277|284|296|317|338 => ty==3 && n==1,
             273|279 => matches!(ty,3|4) && (1..=height).contains(&n),
             282|283 => ty==5 && n==1,                       // unsigned RATIONAL
             _=>return Err(unsupported("unsupported TIFF tag or metadata")),
@@ -126,6 +127,9 @@ pub fn decode(input:&[u8],shape:VideoShape)->Result<Vec<u8>> {
     if required(262)?.number(0)?!=(if c==1 {1}else{2}) || scalar(277,1)?!=c as u32 {
         return Err(unsupported("TIFF photometric or sample layout"));
     }
+    if c==4 {
+        if required(338)?.number(0)?!=2 {return Err(unsupported("TIFF alpha must be unassociated"));}
+    } else if get(338).is_some(){return Err(unsupported("TIFF unexpected extra samples"));}
     let bits=required(258)?;
     for i in 0..c {
         if bits.number(i)?!=8*depth as u32 || get(339).map(|t|t.number(i)).transpose()?.unwrap_or(1)!=1 {
@@ -207,18 +211,19 @@ pub fn encode(shape:VideoShape,pixels:&[u8])->Result<Vec<u8>> {
     let compress=packed<n;
     let coded=if compress{packed}else{n};
     const TAGS:usize=13;
-    let aux=8+2+TAGS*12+4;
-    let xres=aux+if c==3{6}else{0};
+    let tags=TAGS+usize::from(c==4);
+    let aux=8+2+tags*12+4;
+    let xres=aux+if c>1{2*c}else{0};
     let strip=xres+16;
     let file=strip+ coded; // extent <= MAX_VIDEO_BYTES and coded <= extent
     if file>crate::MAX_CODED_VIDEO_BYTES || file>u32::MAX as usize {return Err(limit("TIFF output limit"));}
     let mut out=Vec::new();out.try_reserve_exact(file).map_err(|_|limit("TIFF output allocation"))?;
     out.extend_from_slice(b"II\x2a\x00\x08\x00\x00\x00");
-    out.extend_from_slice(&(TAGS as u16).to_le_bytes());
+    out.extend_from_slice(&(tags as u16).to_le_bytes());
     let fields:[(u16,u16,u32,u32);TAGS]=[
         (254,4,1,0),(256,4,1,shape.width),(257,4,1,shape.height),
-        (258,3,c as u32,if c==3{aux as u32}else{8*depth as u32}),(259,3,1,if compress{32773}else{1}),
-        (262,3,1,if c==3{2}else{1}),(273,4,1,strip as u32),(277,3,1,c as u32),
+        (258,3,c as u32,if c>1{aux as u32}else{8*depth as u32}),(259,3,1,if compress{32773}else{1}),
+        (262,3,1,if c>1{2}else{1}),(273,4,1,strip as u32),(277,3,1,c as u32),
         (278,4,1,shape.height),(279,4,1,coded as u32),(282,5,1,xres as u32),
         (283,5,1,(xres+8) as u32),(296,3,1,2),
     ];
@@ -226,8 +231,12 @@ pub fn encode(shape:VideoShape,pixels:&[u8])->Result<Vec<u8>> {
         out.extend_from_slice(&id.to_le_bytes());out.extend_from_slice(&ty.to_le_bytes());
         out.extend_from_slice(&count.to_le_bytes());out.extend_from_slice(&val.to_le_bytes());
     }
+    if c==4 {
+        out.extend_from_slice(&338u16.to_le_bytes());out.extend_from_slice(&3u16.to_le_bytes());
+        out.extend_from_slice(&1u32.to_le_bytes());out.extend_from_slice(&2u32.to_le_bytes());
+    }
     out.extend_from_slice(&0u32.to_le_bytes());
-    if c==3 {let bits=8*depth as u16;for _ in 0..3{out.extend_from_slice(&bits.to_le_bytes());}}
+    if c>1 {let bits=8*depth as u16;for _ in 0..c{out.extend_from_slice(&bits.to_le_bytes());}}
     for _ in 0..2 {out.extend_from_slice(&72u32.to_le_bytes());out.extend_from_slice(&1u32.to_le_bytes());}
     if compress {
         for r in pixels.chunks_exact(row) {visit_pack(r,|s|out.extend_from_slice(s));}
@@ -259,6 +268,17 @@ mod tests {
         v
     }
 
+    #[test]
+    fn straight_alpha_required_and_preserved(){
+      for format in [PixelId::Rgba8,PixelId::Rgba64Le,PixelId::Rgba64Be]{
+        let s=shape(17,19,format);let raw:Vec<u8>=(0..s.bytes().unwrap()).map(|i|(i*37+10)as u8).collect();
+        let b=encode(s,&raw).unwrap();assert_eq!(decode(&b,s).unwrap(),raw);
+        let at=10+13*12;
+        assert_eq!(&b[at..at+2],&338u16.to_le_bytes());
+        for v in [0u32,1,3]{let mut bad=b.clone();bad[at+8..at+12].copy_from_slice(&v.to_le_bytes());assert!(decode(&bad,s).is_err());}
+        let mut bad=b.clone();bad[at..at+2].copy_from_slice(&337u16.to_le_bytes());assert!(decode(&bad,s).is_err());
+      }
+    }
     #[test]
     fn exact_sixteen_bit_formats_and_endian(){
       for (le,be) in [(PixelId::Gray16Le,PixelId::Gray16Be),(PixelId::Rgb48Le,PixelId::Rgb48Be)]{
