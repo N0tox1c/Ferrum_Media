@@ -15,7 +15,7 @@ use rusty_h265::{bits::BitReader,nal::{NalHeader,unescape},ps::{parse_vps,parse_
 const MAX_PACKET:usize=512*1024;
 fn bad(s:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidData,s)}
 fn unsupported(s:&'static str)->MediaError{MediaError::new(ErrorKind::Unsupported,s)}
-fn profile(s:VideoShape)->bool{matches!(s.format,PixelId::Yuv420p8|PixelId::Yuv420p10Le)&&(16..=640).contains(&s.width)&&(16..=480).contains(&s.height)&&s.width%8==0&&s.height%8==0}
+fn profile(s:VideoShape)->bool{matches!(s.format,PixelId::Yuv420p8|PixelId::Yuv420p10Le)&&(16..=640).contains(&s.width)&&(16..=480).contains(&s.height)&&s.width%2==0&&s.height%2==0}
 
 fn user_sei(rbsp:&[u8])->Result<()>{
     let mut at=0;let mut msgs=0;
@@ -59,6 +59,10 @@ pub(crate) fn nals(input:&[u8])->Result<Vec<&[u8]>>{
     }
     Ok(out)
 }
+fn coded_geometry(shape:VideoShape,s:&Sps)->bool{
+    let w=shape.width.next_multiple_of(8);let h=shape.height.next_multiple_of(8);
+    s.width==w&&s.height==h&&s.conf_win==[0,(w-shape.width)/2,0,(h-shape.height)/2]
+}
 pub(crate) fn validate(shape:VideoShape,input:&[u8])->Result<Vec<&[u8]>>{
     if !profile(shape){return Err(unsupported("HEVC geometry outside profile"));}
     let (ptl,depth)=if shape.format==PixelId::Yuv420p10Le {(2,10)} else {(1,8)};
@@ -77,7 +81,7 @@ pub(crate) fn validate(shape:VideoShape,input:&[u8])->Result<Vec<&[u8]>>{
             }
             33 if vps.is_some()&&sps.is_none()=>{
                 let s=parse_sps(&r.data).map_err(|_|bad("HEVC SPS syntax"))?;
-                if Some(s.vps_id)!=vps.as_ref().map(|v|v.id)||s.ptl.profile()!=ptl||s.ptl.interlaced_source_flag||s.max_sub_layers_minus1!=0||s.chroma_format_idc!=1||s.bit_depth_luma!=depth||s.bit_depth_chroma!=depth||s.width!=shape.width||s.height!=shape.height||s.conf_win!=[0;4]||s.ordering[0].max_num_reorder_pics!=0||s.ordering[0].max_dec_pic_buffering_minus1>5||s.range_extension||s.multilayer_extension||s.ext_3d||s.scc_extension||s.long_term_ref_pics_present{
+                if Some(s.vps_id)!=vps.as_ref().map(|v|v.id)||s.ptl.profile()!=ptl||s.ptl.interlaced_source_flag||s.max_sub_layers_minus1!=0||s.chroma_format_idc!=1||s.bit_depth_luma!=depth||s.bit_depth_chroma!=depth||!coded_geometry(shape,&s)||s.ordering[0].max_num_reorder_pics!=0||s.ordering[0].max_dec_pic_buffering_minus1>5||s.range_extension||s.multilayer_extension||s.ext_3d||s.scc_extension||s.long_term_ref_pics_present{
                     return Err(unsupported("HEVC SPS geometry/depth/profile/reorder"));
                 }
                 if let Some(v)=&s.vui {
@@ -114,12 +118,16 @@ fn decode_picture(shape:VideoShape,input:&[u8])->Result<Vec<u8>>{
     if d.stats.errors!=0||d.stats.generated_refs!=0||d.stats.incomplete_pictures!=0||d.stats.pictures!=1||d.stats.slices!=1{return Err(bad("HEVC incomplete/reconstructed count mismatch"));}
     let f=d.next_frame().map_err(|_|bad("HEVC no reconstructed picture"))?;
     if d.next_frame().is_ok(){return Err(bad("HEVC unexpected second picture"));}
+    copy_picture(shape,&f)
+}
+pub(crate) fn copy_picture(shape:VideoShape,f:&rusty_h265::Frame)->Result<Vec<u8>>{
     let p=&f.picture;let w=shape.width as usize;let h=shape.height as usize;
     let depth=if shape.format==PixelId::Yuv420p10Le {10} else {8};
     if f.width!=w||f.height!=h||p.crop!=(0,0,w,h)||p.bit_depth_luma!=depth||p.bit_depth_chroma!=depth||p.chroma_format_idc!=1{return Err(bad("HEVC reconstructed extent/depth"));}
+    let (cw,ch)=(w.next_multiple_of(8),h.next_multiple_of(8));
     let mut out=Vec::with_capacity(shape.bytes()?);
-    for (plane,(pw,ph)) in p.planes.iter().zip([(w,h),(w/2,h/2),(w/2,h/2)]){
-        if plane.width!=pw||plane.height!=ph||plane.stride<pw{return Err(bad("HEVC plane geometry"));}
+    for (plane,(pw,ph,cw,ch)) in p.planes.iter().zip([(w,h,cw,ch),(w/2,h/2,cw/2,ch/2),(w/2,h/2,cw/2,ch/2)]){
+        if plane.width!=cw||plane.height!=ch||plane.stride<cw{return Err(bad("HEVC plane geometry"));}
         for y in 0..ph{
             let row=plane.data.get(y*plane.stride..y*plane.stride+pw).ok_or_else(||bad("HEVC plane extent"))?;
             for &v in row{
@@ -175,6 +183,15 @@ mod tests{
     fn au()->Vec<u8>{
         let s="0000000140010c01ffff01600000030090000003000003001e9280900000000142010101600000030090000003000003001ea042085964ab932bc05a020000030002000003003210000000014401c173d0890000012801af1d80ee238fffd899e0";
         s.as_bytes().chunks_exact(2).map(|p|u8::from_str_radix(std::str::from_utf8(p).unwrap(),16).unwrap()).collect()
+    }
+    #[test]fn conformance_window_exact_right_bottom() {
+        let sh=VideoShape{width:30,height:26,..shape()};
+        let raw=au();let n=nals(&raw).unwrap();
+        let mut s=parse_sps(&unescape(&n[1][2..]).data).unwrap();
+        assert!(!coded_geometry(sh,&s));s.conf_win=[0,1,0,3];assert!(coded_geometry(sh,&s));
+        s.conf_win=[1,0,0,3];assert!(!coded_geometry(sh,&s));
+        s.conf_win=[0,1,3,0];assert!(!coded_geometry(sh,&s));
+        s.conf_win=[0,1,0,3];s.width=40;assert!(!coded_geometry(sh,&s));
     }
     #[test]fn main10_rejects_main8_without_converting() {
         let sh=VideoShape{format:PixelId::Yuv420p10Le,..shape()};

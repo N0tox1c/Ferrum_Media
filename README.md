@@ -401,3 +401,13 @@ table-zero AC VLC set in the bounded intra decoder. Full R03 OPEN.
 See [Wave15 report](docs/reports/R03_PREPARATION_15.md).
 Linux debug/release each 310/310 Rust tests and 687/687 scenario checks
 (563 grouped + 124 separate rejections); independent review passed.
+
+### R03 mainstream codec wave 16 (isolated)
+
+149 distinct mapped native Rust codec directions / 157 registered profiles.
+Added ten-bit AV1 still and persistent I/P encoding, HEVC Main/Main10
+conformance cropping, MPEG-2 full table-one intra VLC support, XWD,
+PGMYUV, DAUD PCM and VIDC PCM decode. Full R03 OPEN.
+See [Wave16 report](docs/reports/R03_PREPARATION_16.md).
+Linux debug/release each 319/319 Rust tests and 787/787 scenario checks
+(619 grouped + 168 separate rejections); independent review passed.

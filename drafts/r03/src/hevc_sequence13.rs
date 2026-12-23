@@ -43,8 +43,8 @@ fn profile(s: VideoShape) -> bool {
     matches!(s.format,PixelId::Yuv420p8|PixelId::Yuv420p10Le)
         && (16..=320).contains(&s.width)
         && (16..=240).contains(&s.height)
-        && s.width % 16 == 0
-        && s.height % 16 == 0
+        && s.width % 2 == 0
+        && s.height % 2 == 0
 }
 fn shape_for(c: &OpenConfig) -> Option<VideoShape> {
     let s = c.stream();
@@ -166,42 +166,7 @@ fn inspect<'a>(
     Ok((n, None))
 }
 fn tight(shape: VideoShape, f: rusty_h265::Frame) -> Result<Vec<u8>> {
-    let p = &f.picture;
-    let w = shape.width as usize;
-    let h = shape.height as usize;
-    let depth=if shape.format==PixelId::Yuv420p10Le {10} else {8};
-    if f.width != w
-        || f.height != h
-        || p.crop != (0, 0, w, h)
-        || p.bit_depth_luma != depth
-        || p.bit_depth_chroma != depth
-        || p.chroma_format_idc != 1
-    {
-        return Err(bad("HEVC reconstructed extent/depth"));
-    }
-    let mut out = Vec::with_capacity(shape.bytes()?);
-    for (plane, (pw, ph)) in p
-        .planes
-        .iter()
-        .zip([(w, h), (w / 2, h / 2), (w / 2, h / 2)])
-    {
-        if plane.width != pw || plane.height != ph || plane.stride < pw {
-            return Err(bad("HEVC plane geometry"));
-        }
-        for y in 0..ph {
-            let row = plane
-                .data
-                .get(y * plane.stride..y * plane.stride + pw)
-                .ok_or_else(|| bad("HEVC plane extent"))?;
-            for &v in row {
-                if depth==10{
-                    if v>1023{return Err(bad("HEVC Main10 sample out of range"));}
-                    out.extend_from_slice(&v.to_le_bytes());
-                }else{out.push(u8::try_from(v).map_err(|_| bad("HEVC 8-bit sample out of range"))?);}
-            }
-        }
-    }
-    Ok(out)
+    crate::hevc_decode10::copy_picture(shape,&f)
 }
 
 struct FactoryImpl(MemoryBudget);
@@ -317,7 +282,8 @@ impl CodecBackend<Packet, Frame> for Session {
         }
         let shape = self.shape;
         let input = p.payload().as_slice();
-        let need = 2 * input.len().min(MAX_PACKET) + 16 * shape.bytes()? + 65536;
+        let coded = VideoShape { width:shape.width.next_multiple_of(8), height:shape.height.next_multiple_of(8), ..shape };
+        let need = 2 * input.len().min(MAX_PACKET) + 16 * coded.bytes()? + 65536;
         if need > self.budget.limit().saturating_sub(self.budget.used()) {
             return Err(limit("HEVC decoder scratch/output budget"));
         }

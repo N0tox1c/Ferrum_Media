@@ -19,7 +19,7 @@ fn unsupported(m:&'static str)->MediaError{MediaError::new(ErrorKind::Unsupporte
 fn limit(m:&'static str)->MediaError{MediaError::new(ErrorKind::ResourceLimit,m)}
 fn internal(m:&'static str)->MediaError{MediaError::new(ErrorKind::Internal,m)}
 fn clock()->TimeBase{TimeBase::new(1,25).expect("constant positive rate")}
-fn profile(s:VideoShape)->bool{s.format==PixelId::Yuv420p8&&(16..=320).contains(&s.width)&&(16..=240).contains(&s.height)&&s.width%2==0&&s.height%2==0}
+fn profile(s:VideoShape)->bool{matches!(s.format,PixelId::Yuv420p8|PixelId::Yuv420p10Le)&&(16..=320).contains(&s.width)&&(16..=240).contains(&s.height)&&s.width%2==0&&s.height%2==0}
 fn shape_for(cfg:&OpenConfig)->Option<VideoShape>{
     let s=cfg.stream();
     if cfg.direction()!=Direction::Encode||cfg.threads()!=1||cfg.options().is_some()||s.kind()!=MediaKind::Video||s.codec_name()!="av1"||s.time_base()!=Some(clock())||
@@ -30,11 +30,11 @@ fn shape_for(cfg:&OpenConfig)->Option<VideoShape>{
     let z=v.coded?;let shape=VideoShape{width:z.width,height:z.height,format:v.pixel_id?};
     profile(shape).then_some(shape)
 }
-fn context(shape:VideoShape)->Result<Context<u8>>{
+fn context<T:rav1e::Pixel>(shape:VideoShape)->Result<Context<T>>{
     if !profile(shape){return Err(unsupported("AV1 sequence shape outside profile"));}
     let mut enc=EncoderConfig::with_speed_preset(10);
     enc.width=shape.width as usize;enc.height=shape.height as usize;
-    enc.bit_depth=8;enc.chroma_sampling=ChromaSampling::Cs420;enc.pixel_range=PixelRange::Limited;
+    enc.bit_depth=if shape.format==PixelId::Yuv420p10Le{10}else{8};enc.chroma_sampling=ChromaSampling::Cs420;enc.pixel_range=PixelRange::Limited;
     enc.still_picture=false;enc.enable_timing_info=true;enc.time_base=Rational::new(1,25);
     enc.low_latency=true;enc.min_key_frame_interval=8;enc.max_key_frame_interval=8;
     enc.quantizer=48;enc.bitrate=0;
@@ -43,17 +43,20 @@ fn context(shape:VideoShape)->Result<Context<u8>>{
 #[derive(Clone,Copy)]
 struct Meta{stream:StreamId,epoch:Epoch,pts:Timestamp,duration:Timestamp}
 struct SequenceFactory(MemoryBudget);
-struct SequenceEncoder{shape:VideoShape,budget:MemoryBudget,ctx:Context<u8>,queued:VecDeque<Meta>,sent:usize,returned:usize,next_pts:Option<i64>,draining:bool,ended:bool}
-impl SequenceEncoder{
+struct SequenceEncoder<T:rav1e::Pixel>{shape:VideoShape,budget:MemoryBudget,ctx:Context<T>,queued:VecDeque<Meta>,sent:usize,returned:usize,next_pts:Option<i64>,draining:bool,ended:bool}
+impl<T:rav1e::Pixel> SequenceEncoder<T>{
     fn new(shape:VideoShape,budget:MemoryBudget)->Result<Self>{Ok(Self{shape,budget,ctx:context(shape)?,queued:VecDeque::new(),sent:0,returned:0,next_pts:None,draining:false,ended:false})}
 }
 impl EncodeFactory for SequenceFactory{
     fn probe(&self,cfg:&OpenConfig)->Result<Support>{Ok(if shape_for(cfg).is_some(){Support::Supported}else{Support::Unsupported})}
     fn open(&self,cfg:&OpenConfig)->Result<Box<EncodeBackend>>{
-        Ok(Box::new(SequenceEncoder::new(shape_for(cfg).ok_or_else(||unsupported("unsupported AV1 sequence configuration"))?,self.0.clone())?))
+        let shape=shape_for(cfg).ok_or_else(||unsupported("unsupported AV1 sequence configuration"))?;
+        if shape.format==PixelId::Yuv420p10Le{
+            Ok(Box::new(SequenceEncoder::<u16>::new(shape,self.0.clone())?))
+        }else{Ok(Box::new(SequenceEncoder::<u8>::new(shape,self.0.clone())?))}
     }
 }
-impl CodecBackend<Frame,Packet> for SequenceEncoder{
+impl<T:rav1e::Pixel> CodecBackend<Frame,Packet> for SequenceEncoder<T>{
     fn submit(&mut self,frame:&Frame)->Result<SubmitStatus>{
         if self.draining||self.ended{return Err(MediaError::new(ErrorKind::InvalidState,"AV1 sequence already sealed"));}
         // This profile deliberately limits total frames/epoch, not just queue size.
@@ -69,11 +72,12 @@ impl CodecBackend<Frame,Packet> for SequenceEncoder{
         let next=pts.ticks().checked_add(1).ok_or(limit("AV1 sequence time overflow"))?;
         self.queued.try_reserve(1).map_err(|_|limit("AV1 sequence metadata allocation"))?;
         let raw=copy_tight(video,self.shape)?;
+        let lane=crate::av1_encode::component_bytes(self.shape,&raw)?;
         let w=self.shape.width as usize;let h=self.shape.height as usize;
         let mut f=self.ctx.new_frame();
-        let (y,uv)=raw.split_at(w*h);let(u,v)=uv.split_at(w*h/4);
+        let (y,uv)=raw.split_at(w*h*lane);let(u,v)=uv.split_at(w*h*lane/4);
         for (plane,(src,stride)) in f.planes.iter_mut().zip([(y,w),(u,w/2),(v,w/2)]){
-            plane.copy_from_raw_u8(src,stride,1);
+            plane.copy_from_raw_u8(src,stride*lane,lane);
         }
         self.ctx.send_frame(f).map_err(|_|internal("rav1e rejected AV1 sequence input"))?;
         self.queued.push_back(Meta{stream:frame.stream(),epoch:frame.epoch(),pts,duration});
@@ -147,13 +151,13 @@ mod tests{
         let PullOutcome::Item(p)=e.pull().unwrap()else{panic!()};assert!(p.flags().key&&p.epoch()==Epoch(3));assert!(matches!(e.pull().unwrap(),PullOutcome::Eof));
     }
     #[test]fn empty_epoch_drains_and_resets(){
-        let b=MemoryBudget::new(1024*1024);let mut e=SequenceEncoder::new(shape(),b.clone()).unwrap();
+        let b=MemoryBudget::new(1024*1024);let mut e=SequenceEncoder::<u8>::new(shape(),b.clone()).unwrap();
         assert!(matches!(e.receive().unwrap(),PullOutcome::NeedInput));e.finish().unwrap();
         assert!(matches!(e.receive().unwrap(),PullOutcome::Eof));assert!(matches!(e.receive().unwrap(),PullOutcome::Eof));
         e.discard(Epoch(4)).unwrap();assert!(matches!(e.receive().unwrap(),PullOutcome::NeedInput));
     }
     #[test]fn rejects_discontinuous_timing_and_epoch_cap(){
-        let b=MemoryBudget::new(1024*1024);let mut e=SequenceEncoder::new(shape(),b.clone()).unwrap();
+        let b=MemoryBudget::new(1024*1024);let mut e=SequenceEncoder::<u8>::new(shape(),b.clone()).unwrap();
         e.submit(&frame(&b,Epoch(1),0)).unwrap();
         assert_eq!(e.submit(&frame(&b,Epoch(1),2)).unwrap_err().kind,ErrorKind::Unsupported);
         e.submit(&frame(&b,Epoch(1),1)).unwrap();

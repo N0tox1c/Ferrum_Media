@@ -1,0 +1,19 @@
+{
+  "profile": "pcm_vidc decode-only signed companding; mono/stereo 48kHz",
+  "candidate": "ca87a34489301bfdab2ba910103c12e4bdf1296c91139ad02db077e1fc43b673",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "cases": [
+    {
+      "channels": 1,
+      "lanes": 256,
+      "coded_sha": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+      "decoded_sha": "bbbbc98db2ff5be7cdfbffb4439759cdea0af2083a0a8eb0558ec52e21182397"
+    },
+    {
+      "channels": 2,
+      "lanes": 256,
+      "coded_sha": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+      "decoded_sha": "bbbbc98db2ff5be7cdfbffb4439759cdea0af2083a0a8eb0558ec52e21182397"
+    }
+  ]
+}

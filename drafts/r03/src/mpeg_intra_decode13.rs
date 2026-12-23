@@ -1,6 +1,6 @@
 //! Single progressive I-picture, 8-bit 4:2:0, one slice per macroblock row.
-//! Table B.14: EOB, escape, and all 111 signed run/level codewords. Table one,
-//! inter pictures, scalability, interlace, and alternate scans are not supported.
+//! Tables B.14/B.15: EOB, escape, and all 111 signed run/level codewords each.
+//! Inter pictures, scalability, interlace, and alternate scans are not supported.
 //! Square-pixel 25 Hz sequences only. MPEG-2 Main Profile Main/High Level.
 //! Output consists of cropped-to-coded-extent Y, Cb, Cr bytes without timing metadata.
 use crate::video::VideoShape;
@@ -240,11 +240,142 @@ fn level(b: &mut Bits, m2: bool) -> Result<Option<(usize, i32)>> {
     }
     Err(uns())
 }
+// Normative table-one mapping: ITU-T H.262 (02/2000), Annex B, Table B.15.
+fn level_one(b: &mut Bits) -> Result<Option<(usize, i32)>> {
+    let mut code = 0;
+    for n in 1..=16 {
+        code = (code << 1) | b.get(1)?;
+        let (run, v) = match (n, code) {
+            (4, 6) => return Ok(None),
+            (2, 2) => (0, 1),
+            (3, 2) => (1, 1),
+            (3, 6) => (0, 2),
+            (5, 5) => (2, 1),
+            (4, 7) => (0, 3),
+            (5, 7) => (3, 1),
+            (6, 6) => (4, 1),
+            (5, 6) => (1, 2),
+            (6, 7) => (5, 1),
+            (7, 6) => (6, 1),
+            (7, 4) => (7, 1),
+            (5, 28) => (0, 4),
+            (7, 7) => (2, 2),
+            (7, 5) => (8, 1),
+            (7, 120) => (9, 1),
+            (5, 29) => (0, 5),
+            (6, 5) => (0, 6),
+            (7, 121) => (1, 3),
+            (8, 38) => (3, 2),
+            (7, 122) => (10, 1),
+            (8, 33) => (11, 1),
+            (8, 37) => (12, 1),
+            (8, 36) => (13, 1),
+            (6, 4) => (0, 7),
+            (8, 39) => (1, 4),
+            (8, 252) => (2, 3),
+            (8, 253) => (4, 2),
+            (9, 4) => (5, 2),
+            (9, 5) => (14, 1),
+            (9, 7) => (15, 1),
+            (10, 13) => (16, 1),
+            (7, 123) => (0, 8),
+            (7, 124) => (0, 9),
+            (8, 35) => (0, 10),
+            (8, 34) => (0, 11),
+            (8, 32) => (1, 5),
+            (10, 12) => (2, 4),
+            (12, 28) => (3, 3),
+            (12, 18) => (4, 3),
+            (12, 30) => (6, 2),
+            (12, 21) => (7, 2),
+            (12, 17) => (8, 2),
+            (12, 31) => (17, 1),
+            (12, 26) => (18, 1),
+            (12, 25) => (19, 1),
+            (12, 23) => (20, 1),
+            (12, 22) => (21, 1),
+            (8, 250) => (0, 12),
+            (8, 251) => (0, 13),
+            (8, 254) => (0, 14),
+            (8, 255) => (0, 15),
+            (13, 22) => (1, 6),
+            (13, 21) => (1, 7),
+            (13, 20) => (2, 5),
+            (13, 19) => (3, 4),
+            (13, 18) => (5, 3),
+            (13, 17) => (9, 2),
+            (13, 16) => (10, 2),
+            (13, 31) => (22, 1),
+            (13, 30) => (23, 1),
+            (13, 29) => (24, 1),
+            (13, 28) => (25, 1),
+            (13, 27) => (26, 1),
+            (14, 31) => (0, 16),
+            (14, 30) => (0, 17),
+            (14, 29) => (0, 18),
+            (14, 28) => (0, 19),
+            (14, 27) => (0, 20),
+            (14, 26) => (0, 21),
+            (14, 25) => (0, 22),
+            (14, 24) => (0, 23),
+            (14, 23) => (0, 24),
+            (14, 22) => (0, 25),
+            (14, 21) => (0, 26),
+            (14, 20) => (0, 27),
+            (14, 19) => (0, 28),
+            (14, 18) => (0, 29),
+            (14, 17) => (0, 30),
+            (14, 16) => (0, 31),
+            (15, 24) => (0, 32),
+            (15, 23) => (0, 33),
+            (15, 22) => (0, 34),
+            (15, 21) => (0, 35),
+            (15, 20) => (0, 36),
+            (15, 19) => (0, 37),
+            (15, 18) => (0, 38),
+            (15, 17) => (0, 39),
+            (15, 16) => (0, 40),
+            (15, 31) => (1, 8),
+            (15, 30) => (1, 9),
+            (15, 29) => (1, 10),
+            (15, 28) => (1, 11),
+            (15, 27) => (1, 12),
+            (15, 26) => (1, 13),
+            (15, 25) => (1, 14),
+            (16, 19) => (1, 15),
+            (16, 18) => (1, 16),
+            (16, 17) => (1, 17),
+            (16, 16) => (1, 18),
+            (16, 20) => (6, 3),
+            (16, 26) => (11, 2),
+            (16, 25) => (12, 2),
+            (16, 24) => (13, 2),
+            (16, 23) => (14, 2),
+            (16, 22) => (15, 2),
+            (16, 21) => (16, 2),
+            (16, 31) => (27, 1),
+            (16, 30) => (28, 1),
+            (16, 29) => (29, 1),
+            (16, 28) => (30, 1),
+            (16, 27) => (31, 1),
+            (6, 1) => {
+                let run = b.get(6)? as usize;
+                let x = b.get(12)?;
+                if x == 0 || x == 2048 { return Err(bad()); }
+                return Ok(Some((run, if x >= 2048 { x - 4096 } else { x })));
+            }
+            _ => continue,
+        };
+        return Ok(Some((run, if b.get(1)? == 0 { v } else { -v })));
+    }
+    Err(uns())
+}
 fn block(
     b: &mut Bits,
     p: &mut i32,
     luma: bool,
     m2: bool,
+    table_one: bool,
     q: i32,
     mat: &[i32; 64],
     basis: &[[f64; 8]; 8],
@@ -256,7 +387,7 @@ fn block(
     let mut cf = [0i32; 64];
     cf[0] = *p * 8;
     let mut seq = 0;
-    while let Some((r, v)) = level(b, m2)? {
+    while let Some((r, v)) = if table_one { level_one(b)? } else { level(b, m2)? } {
         seq += r + 1;
         if seq > 63 {
             return Err(bad());
@@ -314,6 +445,7 @@ pub fn decode(codec: &str, input: &[u8], shape: VideoShape) -> Result<Vec<u8>> {
     let mut gop = false;
     let mut ext = false;
     let mut picext = false;
+    let mut table_one = false;
     let mut ended = false;
     let mut rows = 0;
     let mut out = vec![0; shape.bytes()?];
@@ -419,9 +551,11 @@ pub fn decode(codec: &str, input: &[u8], shape: VideoShape) -> Result<Vec<u8>> {
                         return Err(uns());
                     }
                     b.get(1)?;
-                    if b.get(1)? != 1 || b.get(5)? != 0 {
+                    if b.get(1)? != 1 || b.get(2)? != 0 {
                         return Err(uns());
                     }
+                    table_one = b.get(1)? != 0;
+                    if b.get(2)? != 0 { return Err(uns()); }
                     b.get(1)?;
                     if b.get(1)? != 1 || b.get(1)? != 0 {
                         return Err(uns());
@@ -448,7 +582,7 @@ pub fn decode(codec: &str, input: &[u8], shape: VideoShape) -> Result<Vec<u8>> {
                     }
                     for k in 0..6 {
                         let ch = if k < 4 { 0 } else { k - 3 };
-                        let tile = block(&mut b, &mut pred[ch], ch == 0, m2, q, &mat, &basis)?;
+                        let tile = block(&mut b, &mut pred[ch], ch == 0, m2, table_one, q, &mat, &basis)?;
                         let (base, stride) = if ch == 0 {
                             ((rows * 16 + (k / 2) * 8) * w + col * 16 + (k % 2) * 8, w)
                         } else {
@@ -490,6 +624,20 @@ mod tests {
     }
     const REF1: &[u8] = include_bytes!("../tools/fixtures/wave13-intra-ac.m1v");
     const REF2: &[u8] = include_bytes!("../tools/fixtures/wave13-intra-ac.m2v");
+    #[test]
+    fn table_one_sign_and_eob_are_distinct_from_table_zero() {
+        // B.15 prefix 10 represents (0,1); unlike B.14 it is not EOB.
+        for (byte, value) in [(0x8c, 1), (0xac, -1)] {
+            let data = [byte];
+            let mut b = Bits { d: &data, i: 0 };
+            assert_eq!(level_one(&mut b).unwrap(), Some((0, value)));
+            assert_eq!(b.i, 3);
+            assert_eq!(level_one(&mut b).unwrap(), None);
+            assert_eq!(b.i, 7);
+        }
+        let mut b = Bits { d: &[0, 0x13], i: 0 };
+        assert!(level_one(&mut b).is_err()); // missing sign
+    }
     #[test]
     fn long_table_zero_code_takes_exactly_one_sign_bit() {
         // B.14: sixteen-bit 0x0013 is (run 1, level 15).

@@ -1,0 +1,9 @@
+{
+  "codec": "mpeg2video",
+  "codewords": 111,
+  "signed_cases": 222,
+  "component_bytes": 15360,
+  "reference_escape_equals_vlc": true,
+  "peak": 1,
+  "packet_sha256": "ae3b185e1e682415b8d09ad161871492c070acdb76b37511c9585ac8eaf2bd49"
+}

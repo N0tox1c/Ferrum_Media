@@ -25,6 +25,9 @@ fn name(sample: SampleId) -> &'static str {
 struct Wire { codec: &'static str, sample: SampleId, reverse: bool, flip_sign: bool, planar: bool }
 impl Wire {
     fn native(sample: SampleId) -> Self { Self { codec:name(sample), sample, reverse:false, flip_sign:false, planar:false } }
+    fn daud(self)->bool { self.codec=="pcm_s24daud" }
+    fn vidc(self)->bool { self.codec=="pcm_vidc" }
+    fn coded_bytes(self)->usize { if self.daud(){3}else if self.vidc(){1}else{usize::from(self.sample.lane().bytes)} }
     fn transform(self, bytes:&mut [u8], encode:bool) {
         let n=usize::from(self.sample.lane().bytes);
         for lane in bytes.chunks_exact_mut(n) {
@@ -42,7 +45,9 @@ const PLANAR: [Wire;5] = [
     Wire { codec:"pcm_s24le_planar", sample:SampleId::S24Le, reverse:false, flip_sign:false, planar:true },
     Wire { codec:"pcm_s32le_planar", sample:SampleId::S32Le, reverse:false, flip_sign:false, planar:true },
 ];
-const EXTRA: [Wire;12] = [
+const EXTRA: [Wire;14] = [
+    Wire { codec:"pcm_vidc", sample:SampleId::S16Le, reverse:false, flip_sign:false, planar:false },
+    Wire { codec:"pcm_s24daud", sample:SampleId::S16Le, reverse:false, flip_sign:false, planar:false },
     Wire { codec:"pcm_s64be", sample:SampleId::S64Le, reverse:true, flip_sign:false, planar:false },
     Wire { codec:"pcm_s8", sample:SampleId::U8, reverse:false, flip_sign:true, planar:false },
     Wire { codec:"pcm_s24be", sample:SampleId::S24Le, reverse:true, flip_sign:false, planar:false },
@@ -56,6 +61,14 @@ const EXTRA: [Wire;12] = [
     Wire { codec:"pcm_u32le", sample:SampleId::S32Le, reverse:false, flip_sign:true, planar:false },
     Wire { codec:"pcm_u32be", sample:SampleId::S32Le, reverse:true, flip_sign:true, planar:false },
 ];
+/// VIDC: sign in bit 0, seven magnitude bits arranged in eight segments.
+fn decode_vidc(code:u8)->i16 {
+    let magnitude=i32::from(code>>1);
+    let segment=magnitude>>4;
+    let low=magnitude&15;
+    let level=132*((1<<segment)-1) + (low*(8<<segment));
+    if code&1==0{level as i16}else{-level as i16}
+}
 fn invalid(msg: &'static str) -> MediaError { MediaError::new(ErrorKind::InvalidData, msg) }
 fn unsupported(msg: &'static str) -> MediaError { MediaError::new(ErrorKind::Unsupported, msg) }
 
@@ -78,7 +91,7 @@ impl Format {
         let layout = match a.channels? {
             1 => ChannelLayout::Mono, 2 => ChannelLayout::Stereo, _ => return None,
         };
-        let bits_per_second = u64::from(rate) * layout.channels() as u64 * u64::from(sample.lane().bytes) * 8;
+        let bits_per_second = u64::from(rate) * layout.channels() as u64 * wire.coded_bytes() as u64 * 8;
         if a.sample_id != Some(sample) || a.packing != Some(SamplePacking::Interleaved)
             || (clock.num(), clock.den()) != (1,rate)
             || params.coding.profile.is_some() || params.coding.level.is_some()
@@ -87,11 +100,11 @@ impl Format {
         Some(Self { wire, sample, rate, layout, clock })
     }
 
-    fn count(self, bytes: usize) -> Result<usize> {
+    fn count(self, bytes: usize, coded:bool) -> Result<usize> {
         if bytes > MAX_PACKET_BYTES {
             return Err(MediaError::new(ErrorKind::ResourceLimit, "PCM block exceeds byte limit"));
         }
-        let stride = usize::from(self.sample.lane().bytes) * self.layout.channels();
+        let stride = (if coded {self.wire.coded_bytes()} else {usize::from(self.sample.lane().bytes)}) * self.layout.channels();
         if bytes == 0 || bytes % stride != 0 { return Err(invalid("empty or incomplete PCM sample frame")); }
         Ok(bytes / stride)
     }
@@ -136,7 +149,7 @@ impl Format {
         }
         let flags = p.flags();
         if flags.corrupt || flags.discard { return Err(unsupported("marked corrupt/discard PCM block")); }
-        let samples = self.count(p.payload().len())?;
+        let samples = self.count(p.payload().len(),true)?;
         let (pts,duration) = self.timing(p.pts(),p.duration(),samples)?;
         if p.dts().is_some_and(|d| d != pts) {
             return Err(unsupported("PCM decode and presentation timestamps must coincide"));
@@ -146,7 +159,24 @@ impl Format {
         let desc = AudioDesc { rate:self.rate, channels:self.layout, samples_per_channel:samples, packing:PcmLayout::Interleaved };
         let annotation = FrameAnnotations::new(Some(duration),Default::default())?;
         let mut data=p.payload().clone();
-        if self.wire.reverse || self.wire.flip_sign || (self.wire.planar && self.layout.channels()>1) { self.project(p.payload().as_slice(),data.make_mut_in(budget)?,samples,false); }
+        if self.wire.daud() {
+            let mut raw=[0u8;MAX_PACKET_BYTES];
+            let len=samples*self.layout.channels()*2;
+            for (wire,lane) in p.payload().as_slice().chunks_exact(3).zip(raw[..len].chunks_exact_mut(2)) {
+                if wire[0]&0xf0!=0 || wire[2]&0x0f!=0 {return Err(unsupported("DAUD nonzero auxiliary bits"))}
+                let u=u32::from_be_bytes([0,wire[0],wire[1],wire[2]]);
+                lane.copy_from_slice(&((u>>4) as u16).reverse_bits().to_le_bytes());
+            }
+            data=SharedBytes::copy_from_slice(budget,&raw[..len])?;
+        } else if self.wire.vidc() {
+            let len=samples*self.layout.channels()*2;
+            if len>MAX_PACKET_BYTES{return Err(MediaError::new(ErrorKind::ResourceLimit,"VIDC decoded block exceeds byte limit"))}
+            let mut raw=[0u8;MAX_PACKET_BYTES];
+            for (&code,lane) in p.payload().as_slice().iter().zip(raw[..len].chunks_exact_mut(2)) {
+                lane.copy_from_slice(&decode_vidc(code).to_le_bytes());
+            }
+            data=SharedBytes::copy_from_slice(budget,&raw[..len])?;
+        } else if self.wire.reverse || self.wire.flip_sign || (self.wire.planar && self.layout.channels()>1) { self.project(p.payload().as_slice(),data.make_mut_in(budget)?,samples,false); }
         Ok(Frame::Audio(AudioFrame::with_typed_annotations(p.stream(),p.epoch(),Some(pts),desc,self.sample,data,annotation)?))
     }
 
@@ -159,10 +189,19 @@ impl Format {
         if !f.annotations().side_data().is_empty() || !f.annotations().metadata().is_empty() {
             return Err(unsupported("PCM encoder does not project frame annotations"));
         }
-        let samples = self.count(a.bytes().len())?;
+        let samples = self.count(a.bytes().len(),false)?;
         if d.samples_per_channel != samples { return Err(invalid("PCM descriptor sample count mismatch")); }
         let (pts,duration) = self.timing(f.pts(),f.duration(),samples)?;
-        let mut payload = SharedBytes::copy_from_slice(budget,a.bytes())?;
+        let mut payload = if self.wire.daud(){
+            let len=samples*self.layout.channels()*3;
+            if len>MAX_PACKET_BYTES{return Err(MediaError::new(ErrorKind::ResourceLimit,"DAUD coded block exceeds byte limit"))}
+            let mut wire=[0u8;MAX_PACKET_BYTES];
+            for (lane,out) in a.bytes().chunks_exact(2).zip(wire[..len].chunks_exact_mut(3)) {
+                let v=u32::from(u16::from_le_bytes([lane[0],lane[1]]).reverse_bits())<<4;
+                out.copy_from_slice(&v.to_be_bytes()[1..]);
+            }
+            SharedBytes::copy_from_slice(budget,&wire[..len])?
+        }else{SharedBytes::copy_from_slice(budget,a.bytes())?};
         if self.wire.reverse || self.wire.flip_sign || (self.wire.planar && self.layout.channels()>1) { self.project(a.bytes(),payload.make_mut_in(budget)?,samples,true); }
         let header = PacketHeader { pts:Some(pts), duration:Some(duration), ..Default::default() };
         Packet::new(f.stream(),f.epoch(),payload,header,Default::default())
@@ -223,12 +262,13 @@ impl EncodeFactory for PcmFactory {
     }
 }
 
-/// Register fifty executable, independent rows. The caller should discard
+/// Register fifty-three executable, independent rows. The caller should discard
 /// the unfinished builder on any error. All encoder sessions share this budget.
 pub fn register(builder:&mut CatalogBuilder, budget:&MemoryBudget)->Result<()> {
     for wire in SampleId::ALL.into_iter().map(Wire::native).chain(EXTRA).chain(PLANAR) {
         let codec=wire.codec;
         for (dir,op) in [("decode",Operation::Decode),("encode",Operation::Encode)] {
+            if wire.vidc() && op==Operation::Encode {continue;}
             let f=PcmFactory{wire,budget:budget.clone()};
             let factory=if op==Operation::Decode {Factory::Decode(Box::new(f))} else {Factory::Encode(Box::new(f))};
             let cap=Capability::new(format!("native.{codec}.{dir}"),codec.into(),Vec::new(),
@@ -295,10 +335,13 @@ mod tests {
         let rows=[("pcm_u8",SampleId::U8),("pcm_s16le",SampleId::S16Le),("pcm_s16be",SampleId::S16Be),
             ("pcm_s24le",SampleId::S24Le),("pcm_s32le",SampleId::S32Le),("pcm_f32le",SampleId::F32Le),
             ("pcm_f64le",SampleId::F64Le),("pcm_s64le",SampleId::S64Le)];
-        assert_eq!(c.descriptors().len(),50);
+        assert_eq!(c.descriptors().len(),53);
         for (codec,sample) in rows.into_iter().chain(EXTRA.into_iter().chain(PLANAR).map(|w|(w.codec,w.sample))) {
             for (dir,op) in [(Direction::Encode,Operation::Encode),(Direction::Decode,Operation::Decode)] {
                 let cfg=config(dir,codec,options(sample,2));
+                if codec=="pcm_vidc" && dir==Direction::Encode{
+                    assert_eq!(c.select(&cfg).err().unwrap().kind,ErrorKind::Unsupported);continue;
+                }
                 let sel=c.select(&cfg).unwrap();
                 assert_eq!((sel.capability().operation(),sel.capability().provider()),(op,Provider::NativeRust));
                 let wrong=if sample==SampleId::U8 { SampleId::S16Le } else { SampleId::U8 };
@@ -308,6 +351,33 @@ mod tests {
                 assert_eq!(c.select(&config(dir,codec,opts)).err().unwrap().kind,ErrorKind::Unsupported);
             }
         }
+    }
+
+    #[test]
+    fn vidc_signed_segment_extremes() {
+        for (code,v) in [(0,0),(1,0),(0x1e,120),(0x20,132),(0x40,396),(0x60,924),(0xfe,32124),(0xff,-32124)]{
+            assert_eq!(decode_vidc(code),v);
+        }
+    }
+
+    #[test]
+    fn daud_fixed_word_extents_and_auxiliary_rejection() {
+        let c=catalog(&MemoryBudget::new(32));
+        let cfg=config(Direction::Decode,"pcm_s24daud",options(SampleId::S16Le,2));
+        let Instance::Decode(mut d)=c.select(&cfg).unwrap().open().unwrap().instance else { panic!() };
+        let cfg=config(Direction::Encode,"pcm_s24daud",options(SampleId::S16Le,2));
+        let Instance::Encode(mut e)=c.select(&cfg).unwrap().open().unwrap().instance else { panic!() };
+        let wire=[0x08,0,0,0x0f,0xff,0xf0];
+        let p=packet(0,&wire,1);
+        assert!(matches!(d.push(p),Ok(PushOutcome::Accepted)));
+        let PullOutcome::Item(frame)=d.pull().unwrap() else { panic!() };
+        let Frame::Audio(a)=&frame else { panic!() };
+        assert_eq!(a.bytes(),&[1,0,0xff,0xff]);
+        assert!(matches!(e.push(frame),Ok(PushOutcome::Accepted)));
+        let PullOutcome::Item(out)=e.pull().unwrap() else { panic!() };
+        assert_eq!(out.payload().as_slice(),wire);
+        let bad=[0x18,0,0,0,0,1];
+        assert_eq!(d.push(packet(0,&bad,1)).unwrap_err().error.kind,ErrorKind::Unsupported);
     }
 
     #[test]

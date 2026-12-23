@@ -20,7 +20,7 @@ const DRAIN_LIMIT: usize = 8;
 fn unsupported(s: &'static str) -> MediaError { MediaError::new(ErrorKind::Unsupported,s) }
 fn internal(s: &'static str) -> MediaError { MediaError::new(ErrorKind::Internal,s) }
 fn profile(shape: VideoShape) -> bool {
-    shape.format == PixelId::Yuv420p8
+    matches!(shape.format, PixelId::Yuv420p8 | PixelId::Yuv420p10Le)
         && (16..=640).contains(&shape.width) && (16..=480).contains(&shape.height)
         && shape.width % 2 == 0 && shape.height % 2 == 0
 }
@@ -30,14 +30,29 @@ pub(crate) fn color() -> ColorInfo {
         primaries: Primaries::Unspecified, transfer: Transfer::Unspecified }
 }
 
+pub(crate) fn component_bytes(shape:VideoShape, bytes:&[u8])->Result<usize>{
+    if shape.format==PixelId::Yuv420p10Le{
+        if bytes.chunks_exact(2).any(|p|u16::from_le_bytes([p[0],p[1]])>1023){
+            return Err(MediaError::new(ErrorKind::InvalidData,"AV1 10-bit component out of range"));
+        }
+        Ok(2)
+    }else{Ok(1)}
+}
 fn encode_picture(shape: VideoShape, bytes: &[u8]) -> Result<Vec<u8>> {
+    match shape.format{
+        PixelId::Yuv420p10Le=>encode_typed::<u16>(shape,bytes),
+        _=>encode_typed::<u8>(shape,bytes),
+    }
+}
+fn encode_typed<T:rav1e::Pixel>(shape:VideoShape,bytes:&[u8])->Result<Vec<u8>>{
     if !profile(shape) { return Err(unsupported("AV1 still picture shape outside profile")); }
     if bytes.len() != shape.bytes()? { return Err(MediaError::new(ErrorKind::InvalidData,"AV1 raw extent mismatch")); }
+    let lane=component_bytes(shape,bytes)?;
     let (w,h) = (shape.width as usize,shape.height as usize);
     let mut enc = EncoderConfig::with_speed_preset(10);
     enc.width = w;
     enc.height = h;
-    enc.bit_depth = 8;
+    enc.bit_depth = if lane==2{10}else{8};
     enc.chroma_sampling = ChromaSampling::Cs420;
     enc.pixel_range = PixelRange::Limited;
     enc.still_picture = true;
@@ -46,12 +61,12 @@ fn encode_picture(shape: VideoShape, bytes: &[u8]) -> Result<Vec<u8>> {
     enc.quantizer = 48;
     enc.bitrate = 0;
     let cfg = Config::new().with_encoder_config(enc).with_threads(1);
-    let mut ctx: Context<u8> = cfg.new_context().map_err(|_| internal("rav1e rejected fixed still-picture configuration"))?;
+    let mut ctx: Context<T> = cfg.new_context().map_err(|_| internal("rav1e rejected fixed still-picture configuration"))?;
     let mut f = ctx.new_frame();
-    let (y, uv) = bytes.split_at(w*h);
-    let (u, v) = uv.split_at(w*h/4);
+    let (y, uv) = bytes.split_at(w*h*lane);
+    let (u, v) = uv.split_at(w*h*lane/4);
     for (plane,(src,stride)) in f.planes.iter_mut().zip([(y,w),(u,w/2),(v,w/2)]) {
-        plane.copy_from_raw_u8(src,stride,1);
+        plane.copy_from_raw_u8(src,stride*lane,lane);
     }
     ctx.send_frame(f).map_err(|_| internal("rav1e rejected still picture"))?;
     ctx.send_frame(None).map_err(|_| internal("rav1e did not flush still picture"))?;
@@ -183,6 +198,14 @@ mod tests {
         }
         assert_eq!(encode_picture(s,&[0;32]).unwrap_err().kind,ErrorKind::InvalidData);
         assert!(profile(VideoShape{width:640,height:480,..s}));
+    }
+    #[test] fn high_depth_extent_and_lane_validation(){
+        let s=VideoShape{format:PixelId::Yuv420p10Le,..shape()};
+        let mut raw=vec![0u8;s.bytes().unwrap()];
+        raw[1]=4;
+        assert_eq!(encode_picture(s,&raw).unwrap_err().kind,ErrorKind::InvalidData);
+        raw[1]=3;
+        assert!(!encode_picture(s,&raw).unwrap().is_empty());
     }
     #[test] fn independent_key_packet_backpressure_timing_reset_and_drain() {
         let b=MemoryBudget::new(8192); let mut enc=session(&b);

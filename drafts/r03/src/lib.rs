@@ -121,3 +121,5 @@ pub mod adpcm_yamaha14;
 pub mod pbm15;
 pub mod sunrast15;
 pub mod xbm15;
+pub mod xwd16;
+pub mod pgmyuv16;

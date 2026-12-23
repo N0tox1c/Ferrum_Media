@@ -23,7 +23,7 @@ fn accepted<T>(outcome:PushResult<T>)->Result<()> {
 fn format(codec:&str)->Result<(SampleId,usize)> {
     Ok(match codec {
         "pcm_u8"|"pcm_s8"|"pcm_s8_planar"=>(SampleId::U8,1),
-        "pcm_s16le"|"pcm_s16le_planar"|"pcm_s16be_planar"|"pcm_u16le"|"pcm_u16be"=>(SampleId::S16Le,2),"pcm_s16be"=>(SampleId::S16Be,2),
+        "pcm_s16le"|"pcm_vidc"|"pcm_s24daud"|"pcm_s16le_planar"|"pcm_s16be_planar"|"pcm_u16le"|"pcm_u16be"=>(SampleId::S16Le,2),"pcm_s16be"=>(SampleId::S16Be,2),
         "pcm_s24le"|"pcm_s24le_planar"|"pcm_s24be"|"pcm_u24le"|"pcm_u24be"=>(SampleId::S24Le,3),"pcm_s32le"|"pcm_s32le_planar"|"pcm_s32be"|"pcm_u32le"|"pcm_u32be"=>(SampleId::S32Le,4),
         "pcm_f32le"|"pcm_f32be"=>(SampleId::F32Le,4),"pcm_f64le"|"pcm_f64be"=>(SampleId::F64Le,8),"pcm_s64le"|"pcm_s64be"=>(SampleId::S64Le,8),
         "pcm_mulaw"|"pcm_alaw"|"adpcm_ima_wav"|"adpcm_ima_dk4"|"adpcm_yamaha"|"adpcm_ms"|"flac"|"tta"|"adpcm_ima_qt"|"alac"=>(SampleId::S16Le,2),
@@ -76,7 +76,7 @@ fn run_codec(action:&str,codec:&str,rate:u32,channels:u16,pts_ticks:i64,explicit
                 if input.len()<header || (input.len()-header)%(4*c)!=0 {return Err(invalid("invalid IMA block length"));}
                 1+((input.len()-header)/(4*c))*8
             }else{
-                let coded=if matches!(codec,"pcm_mulaw"|"pcm_alaw"){1}else{lane_bytes};
+                let coded=if matches!(codec,"pcm_mulaw"|"pcm_alaw"|"pcm_vidc"){1}else if codec=="pcm_s24daud"{3}else{lane_bytes};
                 if input.len()%(c*coded)!=0{return Err(invalid("incomplete sample frame"));}
                 input.len()/(c*coded)
             };
@@ -364,7 +364,7 @@ fn run(args:&[String])->Result<Vec<u8>> {
         return if args[0]=="aac-sequence-encode"{fm_r03_draft::aac_encode10::fixture_encode(rate,channels,pts,&input)}
             else{fm_r03_draft::mp3_encode10::fixture_encode(rate,channels,pts,&input)};
     }
-    if args.len()==4&&args[0]=="av1-sequence-encode" {
+    if args.len()==4&&matches!(args[0].as_str(),"av1-sequence-encode"|"av1-sequence-encode-high") {
         use fm_core::params::{VideoParams,CodedSize,FrameRate};
         use fm_core::layout::PixelId;
         use fm_r03_draft::video::{self,VideoShape};
@@ -372,13 +372,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad AV1 height"))?;
         let count=args[3].parse::<usize>().map_err(|_|invalid("bad AV1 frame count"))?;
         if !(1..=fm_r03_draft::av1_sequence09::MAX_FRAMES).contains(&count){return Err(invalid("AV1 sequence frame-count cap"));}
-        let shape=VideoShape{width:w,height:h,format:PixelId::Yuv420p8};
+        let shape=VideoShape{width:w,height:h,format:if args[0]=="av1-sequence-encode-high"{PixelId::Yuv420p10Le}else{PixelId::Yuv420p8}};
         let extent=shape.bytes()?;
         let total=extent.checked_mul(count).filter(|n|*n<=4*1024*1024).ok_or_else(||invalid("AV1 sequence extent cap"))?;
         let tb=TimeBase::new(1,25)?;
         let stream=StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Video,"av1",StreamOptions{
             time_base:Some(tb),params:Some(CodecParams{media:MediaParams::Video(VideoParams{coded:Some(CodedSize{width:w,height:h}),
-            pixel_id:Some(PixelId::Yuv420p8),nominal_fps:Some(FrameRate::new(25,1)?)}),coding:Default::default()}),..Default::default()})?;
+            pixel_id:Some(shape.format),nominal_fps:Some(FrameRate::new(25,1)?)}),coding:Default::default()}),..Default::default()})?;
         let budget=MemoryBudget::new(64*1024*1024);let cat=catalog(&budget)?;
         let cfg=OpenConfig::new(stream,Direction::Encode,BackendPolicy::Exact(Provider::NativeRust),1)?;
         let Instance::Encode(mut enc)=cat.select(&cfg)?.open()?.instance else{return Err(state("no sequence encoder"));};
