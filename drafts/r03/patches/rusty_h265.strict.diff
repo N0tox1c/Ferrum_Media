@@ -1,0 +1,229 @@
+--- upstream/src/intra.rs
++++ patched/src/intra.rs
+@@ -13,7 +13,7 @@
+ /// the per-block cost is a relaxed load.
+ fn use_kernels() -> bool {
+     static F: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+-    !*F.get_or_init(|| std::env::var_os("RH265_SCALAR_INTRA").is_some())
++    !*F.get_or_init(|| false)
+ }
+ 
+ pub const MODE_PLANAR: u8 = 0;
+--- upstream/src/itx.rs
++++ patched/src/itx.rs
+@@ -64,7 +64,7 @@
+ /// the fast path ships.
+ fn no_dc_fast() -> bool {
+     static F: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+-    *F.get_or_init(|| std::env::var_os("RH265_NO_DC_FAST").is_some())
++    *F.get_or_init(|| false)
+ }
+ 
+ /// Partial-sum core of the inverse DCT, by **partial butterfly**.
+--- upstream/src/filters.rs
++++ patched/src/filters.rs
+@@ -17,7 +17,7 @@
+ pub fn apply_in_loop_filters(cur: &mut CurrentPicture, scratch: &mut crate::decoder::FilterScratch) {
+     // Bring-up switch: `RH265_NO_LF=1` skips both filters (compare against
+     // `ffmpeg -skip_loop_filter all`).
+-    if std::env::var_os("RH265_NO_LF").is_some() {
++    if false {
+         return;
+     }
+     let sps = cur.sps.clone();
+@@ -39,7 +39,7 @@
+         deblock(&mut cur.pic.planes, &cur.state, &sps, &pps);
+     }
+     let any_sao = sps.sao_enabled && cur.state.ctb_filter.iter().any(|f| f.sao_luma || f.sao_chroma);
+-    if any_sao && std::env::var_os("RH265_NO_SAO").is_none() {
++    if any_sao && true {
+         // Whether any coding unit in this picture forbids loop filtering
+         // (PCM with `pcm_loop_filter_disabled_flag`, or transquant bypass).
+         // Almost never true, and knowing it removes a lookup per sample.
+@@ -321,7 +321,7 @@
+ /// the build-difference and stale-binary questions from the measurement.
+ fn scalar_sao() -> bool {
+     static F: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+-    *F.get_or_init(|| std::env::var_os("RH265_SCALAR_SAO").is_some())
++    *F.get_or_init(|| false)
+ }
+ 
+ /// Diagnostic: how much of each plane the narrowed SAO copy actually touches.
+@@ -402,7 +402,7 @@
+         {
+             crate::prof_scope!(crate::prof::Stage::SaoCopy);
+             let need = planes[c].data.len();
+-            if std::env::var_os("RH265_SAOBYTES").is_some() {
++            if false {
+                 SAO_PLANE.fetch_add(need as u64, std::sync::atomic::Ordering::Relaxed);
+             }
+             if scratch.len() < need {
+@@ -450,7 +450,7 @@
+                         scratch[a..a + w].copy_from_slice(&planes[c].data[a..a + w]);
+                     }
+                 }
+-                if std::env::var_os("RH265_SAOBYTES").is_some() {
++                if false {
+                     SAO_COPIED.fetch_add(((y1 - y0) * (hi - lo)) as u64, std::sync::atomic::Ordering::Relaxed);
+                     SAO_SPANS.fetch_add(if lo == 0 && hi == pw && pstride == pw { 1 } else { (y1 - y0) as u64 }, std::sync::atomic::Ordering::Relaxed);
+                 }
+--- upstream/src/ctu.rs
++++ patched/src/ctu.rs
+@@ -183,9 +183,9 @@
+ impl Ablate {
+     pub fn from_env() -> Ablate {
+         Ablate {
+-            mc: std::env::var_os("RH265_ABLATE_MC").is_some(),
+-            intra: std::env::var_os("RH265_ABLATE_INTRA").is_some(),
+-            residual: std::env::var_os("RH265_ABLATE_RESIDUAL").is_some(),
++            mc: false,
++            intra: false,
++            residual: false,
+         }
+     }
+ 
+@@ -367,8 +367,8 @@
+             intra_chroma_mode: 0,
+             coeffs: vec![0; 32 * 32],
+             itx_tmp: vec![0; 32 * 32],
+-            dbg_cu: std::env::var_os("RH265_DBG_CU").is_some(),
+-            dbg_sub: std::env::var_os("RH265_DBG_SUB").is_some(),
++            dbg_cu: false,
++            dbg_sub: false,
+             ablate: inp.ablate,
+             scratch: crate::mcscratch::McScratch::new(),
+             iref: crate::intra::RefSamples::new(),
+--- upstream/src/ps.rs
++++ patched/src/ps.rs
+@@ -442,6 +442,8 @@
+ /// The VUI fields the decoder itself needs (the rest is skipped exactly).
+ #[derive(Debug, Clone, Default, PartialEq, Eq)]
+ pub struct Vui {
++    /// VUI semantics not modeled by the Ferrum narrow CPU frame carrier.
++    pub unsupported_display: bool,
+     pub sar_width: u16,
+     pub sar_height: u16,
+     pub video_full_range_flag: bool,
+@@ -463,9 +465,13 @@
+         if aspect_ratio_idc == 255 {
+             v.sar_width = r.read_bits(16)? as u16;
+             v.sar_height = r.read_bits(16)? as u16;
++            v.unsupported_display |= v.sar_width == 0 || v.sar_width != v.sar_height;
++        } else {
++            v.unsupported_display |= aspect_ratio_idc != 1 && aspect_ratio_idc != 0;
+         }
+     }
+     if r.read_flag()? {
++        v.unsupported_display = true;
+         r.read_flag()?; // overscan_appropriate_flag
+     }
+     if r.read_flag()? {
+@@ -478,12 +484,13 @@
+         }
+     }
+     if r.read_flag()? {
++        v.unsupported_display = true;
+         r.read_ue()?; // chroma_sample_loc_type_top_field
+         r.read_ue()?; // chroma_sample_loc_type_bottom_field
+     }
+-    r.read_flag()?; // neutral_chroma_indication_flag
+-    r.read_flag()?; // field_seq_flag
+-    r.read_flag()?; // frame_field_info_present_flag
++    v.unsupported_display |= r.read_flag()?; // neutral_chroma_indication_flag
++    v.unsupported_display |= r.read_flag()?; // field_seq_flag
++    v.unsupported_display |= r.read_flag()?; // frame_field_info_present_flag
+     if r.read_flag()? {
+         for o in v.def_disp_win.iter_mut() {
+             *o = r.read_ue()?;
+@@ -497,6 +504,7 @@
+             r.read_ue()?; // vui_num_ticks_poc_diff_one_minus1
+         }
+         if r.read_flag()? {
++            v.unsupported_display = true;
+             skip_hrd_parameters(r, true, max_sub_layers_minus1)?;
+         }
+     }
+--- upstream/src/cabac.rs
++++ patched/src/cabac.rs
+@@ -283,7 +283,7 @@
+             range: 510,
+             ctx,
+             #[cfg(feature = "cabac-trace")]
+-            trace: std::env::var_os("RH265_CABAC_TRACE").is_some(),
++            trace: false,
+             #[cfg(feature = "cabac-trace")]
+             sym: 0,
+         };
+--- upstream/src/decoder.rs
++++ patched/src/decoder.rs
+@@ -95,6 +95,8 @@
+     pub errors: u64,
+     pub skipped_rasl: u64,
+     pub generated_refs: u64,
++    /// Pictures not fully reconstructed by their received slice segments.
++    pub incomplete_pictures: u64,
+     /// Pictures whose decoded-picture-hash SEI was checked / did not match.
+     pub sei_checked: u64,
+     pub sei_mismatch: u64,
+@@ -209,11 +211,11 @@
+             pic_parked: Vec::new(),
+             pic_pool: Vec::new(),
+             verify_sei: false,
+-            ablate: Ablate::from_env(),
++            ablate: Ablate { mc: false, intra: false, residual: false },
+             sei_results: Vec::new(),
+             stats: Stats::default(),
+             headers_only: false,
+-            trace: std::env::var_os("RH265_TRACE").is_some(),
++            trace: false,
+         }
+     }
+ 
+@@ -581,7 +583,7 @@
+                     None
+                 }
+             });
+-            if std::env::var_os("RH265_POOL").is_some() {
++            if false {
+                 use std::sync::atomic::Ordering;
+                 if recycled.is_some() {
+                     POOL_HIT.fetch_add(1, Ordering::Relaxed)
+@@ -605,7 +607,7 @@
+         // Sequence-invariant tables: reuse unless the SPS or tiles changed.
+         if !self.seq_tables.as_ref().is_some_and(|t| t.matches(&sps, &tiles)) {
+             self.seq_tables = Some(crate::pic::SeqTables::build(&sps, &tiles));
+-        } else if std::env::var_os("RH265_SEQCHECK").is_some() {
++        } else if false {
+             // Diagnostic: rebuild anyway and report any field the key missed.
+             let fresh = crate::pic::SeqTables::build(&sps, &tiles);
+             let t = self.seq_tables.as_ref().unwrap();
+@@ -709,7 +711,7 @@
+     /// Take back every parked buffer nobody else is holding any more.
+     fn sweep_parked(&mut self) {
+         const KEEP: usize = 6;
+-        let diag = std::env::var_os("RH265_POOL").is_some();
++        let diag = false;
+         let mut i = 0;
+         while i < self.pic_parked.len() {
+             if self.pic_pool.len() >= KEEP {
+@@ -787,6 +789,9 @@
+             return;
+         };
+         self.stats.pictures += 1;
++        if cur.state.ctb_done.iter().any(|&done| !done) {
++            self.stats.incomplete_pictures += 1;
++        }
+         Self::clear_uncovered(&mut cur);
+         if !self.headers_only {
+             crate::filters::apply_in_loop_filters(&mut cur, &mut self.filter_scratch);
+--- upstream/src/ctu/inter.rs
++++ patched/src/ctu/inter.rs
+@@ -157,7 +157,7 @@
+ /// on a weighted slice this ran three times for every unit.
+ fn neutral_wp_off() -> bool {
+     static OFF: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+-    *OFF.get_or_init(|| std::env::var_os("RH265_NO_NEUTRAL_WP").is_some())
++    *OFF.get_or_init(|| false)
+ }
+ 
+ fn neutral_weights(t: &PredWeightTable, pu: &PuMv, used: [bool; 2], c: usize, off: bool) -> bool {

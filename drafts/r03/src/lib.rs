@@ -30,6 +30,9 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     h264_encode09::register(&mut b,budget)?;
     h264_decode09::register(&mut b,budget)?;
     opus09::register(&mut b,budget)?;
+    hevc_decode10::register(&mut b,budget)?;
+    aac_encode10::register(&mut b,budget)?;
+    mp3_encode10::register(&mut b,budget)?;
     Ok(b.freeze())
 }
 
@@ -78,3 +81,7 @@ pub mod h264_encode09;
 pub mod h264_decode09;
 pub mod opus09;
 pub mod webp09;
+pub mod hevc_decode10;
+pub mod aac_encode10;
+pub mod mp3_encode10;
+pub mod vp9_decode10;

@@ -32,3 +32,10 @@ codec-patent or legal audit.
 - opus-rs 0.1.42 is a Rust port carrying BSD-3-Clause and upstream libopus copyright in `drafts/r03/vendor/opus-rs-0.1.42/COPYING`; the MSRV-patched source and `COPYING` are retained in `drafts/r03/patches/opus-rs`.
 - image-webp 0.2.4 retains both MIT and Apache-2.0 licenses in its pristine and patched directories under `drafts/r03`. The local Huffman group cap is a development profile restriction.
 - Exact dependency records and patch diffs: `drafts/r03/dependency-provenance/WAVE09_CODECS.md`. These notices do not grant rights beyond the upstream licenses and do not replace codec-patent or distribution review.
+
+## HEVC, VP9, MP3 and AAC-LC (Wave10)
+- rusty_h265 and rusty_h265-accel 0.7.3 retain their Apache-2.0 workspace license. The upstream implementation credits HM transcription; the official HM-16.20 BSD notice, including its patent-grant disclaimer, is preserved in `drafts/r03/dependency-provenance/HM_BSD_NOTICE.txt`. The precise HM revision behind all upstream files is not independently established.
+- rusty_vp9 0.4.0 retains its Apache-2.0 license and credits libvpx-derived code; `LIBVPX_LICENSE.txt` and `LIBVPX_PATENTS.txt` in the same directory preserve the official libvpx notices. Supplementary attribution is not proof of exact source revision or complete patent clearance.
+- rusty_mp3 1.7.0 retains its Apache-2.0 and `LICENSE-libm.txt` notices. Optional environment tuning is disabled.
+- rust-motion-aacenc and rust-motion-media-core 1.3.0 retain original source notices; the MIT alternative was selected for the non-MPL code, with `RUST_MOTION_LICENSE-MIT.txt` from the exact published source revision. The Symphonia-derived tables remain MPL-2.0 with source and license text retained; the AAC encoder has a separately recorded Rust 1.85 MSRV patch.
+- See `drafts/r03/dependency-provenance/WAVE10_CODECS.md`, exact archive receipts, and strict decoder patches. No claim of independent authorship of reused algorithms, exhaustive provenance audit, or legal/patent clearance.

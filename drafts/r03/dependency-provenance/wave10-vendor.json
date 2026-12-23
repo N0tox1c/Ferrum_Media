@@ -1,0 +1,179 @@
+{
+  "lock_sha256": "a5da90bd3f143883bd86d139b098ae7d6ef9bb70603b848f336d37a526841392",
+  "new_registry_packages": [
+    {
+      "archive_sha256": "de8ab640a551c50ca99aba02510c603c5921769636bf16f93c1fa43df77145a6",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": null,
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "rust-motion-aacenc-1.3.0",
+      "proc_macro": false,
+      "published_members_verified": 12,
+      "shipped_registry_extras": 0,
+      "shipped_vendor_manifest_sha256": "85f4a811263d939650b618d1341610fae5fe1789eeadc82ca6f146a926741971"
+    },
+    {
+      "archive_sha256": "e171af413fb7e18f0d46c5eab622bae55d6b301597e23feb085248eafcc834bc",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": null,
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "rust-motion-media-core-1.3.0",
+      "proc_macro": false,
+      "published_members_verified": 6,
+      "shipped_registry_extras": 0,
+      "shipped_vendor_manifest_sha256": "693b1350080fcf4b8b77330e3f88e463a6623a13bcb3211fd9e4da54a290367e"
+    },
+    {
+      "archive_sha256": "8315204d4d6c5ea0ee81cdfcc42986a13b620a89d372eda8bd1cd0f1a6bb2707",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": null,
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "rusty_h265-0.7.3",
+      "proc_macro": false,
+      "published_members_verified": 31,
+      "shipped_registry_extras": 0,
+      "shipped_vendor_manifest_sha256": "a202b942bb1dc241f4bcc8d9271042569fbfba4f9602298da266e5bda6953474"
+    },
+    {
+      "archive_sha256": "9d709c3072a6cc928d7496ced19edcdc1767db2ba9b7e4635d43049c14cb0817",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": null,
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "rusty_h265-accel-0.7.3",
+      "proc_macro": false,
+      "published_members_verified": 13,
+      "shipped_registry_extras": 0,
+      "shipped_vendor_manifest_sha256": "8c1721c7278ddc098a877907447751caf6bc52c467b4968ca20de97eaa2c74f2"
+    },
+    {
+      "archive_sha256": "b1bb87dc727fcee22c4ff325b07a021b6892967095fbc950ce37649d406e0a04",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": null,
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "rusty_mp3-1.7.0",
+      "proc_macro": false,
+      "published_members_verified": 95,
+      "shipped_registry_extras": 0,
+      "shipped_vendor_manifest_sha256": "a26292c6519e1beb7ac8b04292dfe5a96cf2be7b8455471c449973768d9e1dd2"
+    },
+    {
+      "archive_sha256": "52f64f82e090a420b06896bfaa6f7539c3477668d05eb13c7d2e86f1e49cff6d",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": null,
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "rusty_vp9-0.4.0",
+      "proc_macro": false,
+      "published_members_verified": 53,
+      "shipped_registry_extras": 0,
+      "shipped_vendor_manifest_sha256": "23d5c861819d8bd5ba8f6db9b9fde515d088e06deaf72849ccd7875033ddd8e6"
+    },
+    {
+      "archive_sha256": "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9",
+      "build_scripts": [
+        "build.rs"
+      ],
+      "canonical_cargo_vendor_manifest_sha256": null,
+      "features_linux": [
+        "default",
+        "derive",
+        "rc",
+        "serde_derive",
+        "std"
+      ],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "serde-1.0.230",
+      "proc_macro": false,
+      "published_members_verified": 33,
+      "shipped_registry_extras": 0,
+      "shipped_vendor_manifest_sha256": "5a9c5eb3acc276762908d3da22ad514439d59227125d24deeb3f7fd8145cb4d7"
+    },
+    {
+      "archive_sha256": "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28",
+      "build_scripts": [
+        "build.rs"
+      ],
+      "canonical_cargo_vendor_manifest_sha256": null,
+      "features_linux": [
+        "rc",
+        "result",
+        "std"
+      ],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "serde_core-1.0.230",
+      "proc_macro": false,
+      "published_members_verified": 27,
+      "shipped_registry_extras": 0,
+      "shipped_vendor_manifest_sha256": "2c2536420d22edaa822faa24c8087f8cebc60d9936498740b5f882d9dfc1040d"
+    },
+    {
+      "archive_sha256": "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": null,
+      "features_linux": [
+        "default"
+      ],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "serde_derive-1.0.230",
+      "proc_macro": true,
+      "published_members_verified": 36,
+      "shipped_registry_extras": 0,
+      "shipped_vendor_manifest_sha256": "c0c3eb224bdbc071ea8b96f5eb28a8c14bb885a96c13b9b0ce307aabeca23326"
+    },
+    {
+      "archive_sha256": "b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52",
+      "build_scripts": [
+        "build.rs"
+      ],
+      "canonical_cargo_vendor_manifest_sha256": null,
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "thiserror-1.0.69",
+      "proc_macro": false,
+      "published_members_verified": 91,
+      "shipped_registry_extras": 0,
+      "shipped_vendor_manifest_sha256": "54fa32351933ee77efaa4c281ccb6b15410d4ce6bb84f65db360e7e0806cf2e7"
+    },
+    {
+      "archive_sha256": "4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": null,
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "thiserror-impl-1.0.69",
+      "proc_macro": true,
+      "published_members_verified": 15,
+      "shipped_registry_extras": 0,
+      "shipped_vendor_manifest_sha256": "06d2cdcb62b2a5c5dfba7c9ef8c0f73b3286bc93fdecc19ebd573664913da3a0"
+    }
+  ],
+  "omissions": [],
+  "profile": "Linux x86_64 Rust 1.85.1"
+}

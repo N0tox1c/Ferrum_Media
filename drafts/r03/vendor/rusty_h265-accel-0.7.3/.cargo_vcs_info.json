@@ -1,0 +1,6 @@
+{
+  "git": {
+    "sha1": "55dd5e3f45ecd5984563b57ec01ea24cc1972790"
+  },
+  "path_in_vcs": "crates/rusty_h265-accel"
+}

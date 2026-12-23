@@ -1,4 +1,5 @@
-//! Byte-preserving framing of an already aligned MPEG-1/2/2.5 Audio Layer III
+//! Byte-preserving framing of an already aligned MPEG-1/2 Audio Layers I/II
+//! or MPEG-1/2/2.5 Layer III
 //! elementary stream. Not a decoder, file demuxer, sync scanner, CRC verifier,
 //! gapless trimmer, or bit-reservoir validator. An ID3 prefix or trailing tag
 //! is not skipped. Xing/Info/VBRI/LAME bytes inside a frame are retained.
@@ -11,9 +12,11 @@ use fm_core::{Epoch, ErrorKind, MediaError, MemoryBudget, Packet, Result, Shared
               StreamId, TimeBase, Timestamp};
 use crate::parser::Feed;
 
-/// Maximum Layer III frame size in this non-free-format profile, including
-/// the possible extra padding byte (e.g. MPEG-1 320 kb/s at 32 kHz).
-pub const MAX_MPEG_AUDIO_FRAME_BYTES:usize=1441;
+/// Maximum non-free-format frame size including padding: MPEG-1 Layer II,
+/// 384 kb/s at 32 kHz + one byte. Older narrow Layer III API is preserved.
+pub const MAX_MPEG_AUDIO_FRAME_BYTES:usize=1729;
+#[derive(Debug,Clone,Copy,PartialEq,Eq)]
+pub enum MpegLayer { I, II, III }
 
 fn invalid(m:&'static str)->MediaError {MediaError::new(ErrorKind::InvalidData,m)}
 fn unsupported(m:&'static str)->MediaError {MediaError::new(ErrorKind::Unsupported,m)}
@@ -28,13 +31,14 @@ pub enum ChannelMode { Stereo, JointStereo, DualChannel, Mono }
 #[derive(Debug,Clone,Copy,PartialEq,Eq)]
 pub struct MpegAudioHeader {
     pub version:MpegVersion,
+    pub layer:MpegLayer,
     pub bitrate_kbps:u16,
     pub sample_rate:u32,
     pub channel_mode:ChannelMode,
     pub channels:u16,
     pub samples_per_frame:u16,
     pub frame_bytes:usize,
-    /// Layer III padding adds a single *byte*, not a sample frame.
+    /// Padding is one slot (four bytes in Layer I; one byte otherwise).
     pub padding:bool,
     /// The frame contains a two-byte protection word. Its value is not verified.
     pub has_crc:bool,
@@ -43,41 +47,59 @@ impl MpegAudioHeader {
     /// Parse the four-byte header prefix, not its payload. The incremental
     /// parser separately requires the complete declared frame before emission.
     pub fn parse(prefix:&[u8])->Result<Self>{
+        Self::parse_layer(prefix,MpegLayer::III)
+    }
+    /// Explicit layer selection; never silently accepts a different codec.
+    pub fn parse_layer(prefix:&[u8],expected:MpegLayer)->Result<Self>{
         let h=prefix.get(..4).ok_or_else(||invalid("truncated MPEG audio header"))?;
         if h[0]!=0xff || h[1]&0xe0!=0xe0 {return Err(invalid("missing aligned MPEG audio sync"));}
         let (version,div)=match (h[1]>>3)&3 {
             3=>(MpegVersion::Mpeg1,1),2=>(MpegVersion::Mpeg2,2),0=>(MpegVersion::Mpeg25,4),
             _=>return Err(invalid("reserved MPEG audio version")),
         };
-        match (h[1]>>1)&3 {
-            0=>return Err(invalid("reserved MPEG audio layer")),1=>(),
-            _=>return Err(unsupported("only Audio Layer III is supported")),
-        }
+        let layer=match (h[1]>>1)&3 {
+            0=>return Err(invalid("reserved MPEG audio layer")),1=>MpegLayer::III,
+            2=>MpegLayer::II,_=>MpegLayer::I,
+        };
+        if layer!=expected{return Err(unsupported("MPEG audio layer differs from selected parser"));}
+        if version==MpegVersion::Mpeg25 && layer!=MpegLayer::III{return Err(unsupported("MPEG-2.5 outside Layer III profile"));}
         let has_crc=h[1]&1==0;
         let index=usize::from(h[2]>>4);
-        const V1:[u16;14]=[32,40,48,56,64,80,96,112,128,160,192,224,256,320];
-        const LSF:[u16;14]=[8,16,24,32,40,48,56,64,80,96,112,128,144,160];
+        const V1I:[u16;14]=[32,64,96,128,160,192,224,256,288,320,352,384,416,448];
+        const V1II:[u16;14]=[32,48,56,64,80,96,112,128,160,192,224,256,320,384];
+        const V1III:[u16;14]=[32,40,48,56,64,80,96,112,128,160,192,224,256,320];
+        const LSFI:[u16;14]=[32,48,56,64,80,96,112,128,144,160,176,192,224,256];
+        const LSFIIIII:[u16;14]=[8,16,24,32,40,48,56,64,80,96,112,128,144,160];
         let is_v1=version==MpegVersion::Mpeg1;
+        let table=match (is_v1,layer){(true,MpegLayer::I)=>V1I,(true,MpegLayer::II)=>V1II,
+            (true,MpegLayer::III)=>V1III,(false,MpegLayer::I)=>LSFI,_=>LSFIIIII};
         let bitrate_kbps=match index {
-            0=>return Err(unsupported("free-format Layer III requires external frame sizing")),
-            15=>return Err(invalid("reserved Layer III bitrate index")),
-            x=>if is_v1 {V1[x-1]}else{LSF[x-1]},
+            0=>return Err(unsupported("free-format MPEG audio requires external frame sizing")),
+            15=>return Err(invalid("reserved MPEG audio bitrate index")),
+            x=>table[x-1],
         };
         let ri=usize::from((h[2]>>2)&3);
-        let sample_rate=[44100,48000,32000].get(ri).ok_or_else(||invalid("reserved Layer III rate index"))?/div;
+        let sample_rate=[44100,48000,32000].get(ri).ok_or_else(||invalid("reserved MPEG audio rate index"))?/div;
         if h[3]&3==2{return Err(invalid("reserved MPEG audio emphasis"));}
         let padding=h[2]&2!=0;
         let channel_mode=match h[3]>>6{0=>ChannelMode::Stereo,1=>ChannelMode::JointStereo,2=>ChannelMode::DualChannel,_=>ChannelMode::Mono};
         let channels=if channel_mode==ChannelMode::Mono{1}else{2};
-        let samples_per_frame:u16=if is_v1 {1152}else{576};
-        // samples_per_frame/8 * bitrate(bits/s) / rate(samples/s), floor,
-        // + exactly one byte for a set padding bit. Worst product < 47e6.
-        let frame_bytes=(u32::from(samples_per_frame/8)*1000*u32::from(bitrate_kbps)/sample_rate) as usize+usize::from(padding);
-        let side=match (is_v1,channels){(true,1)=>17,(true,_)=>32,(false,1)=>9,(false,_)=>17};
-        if frame_bytes<4+2*usize::from(has_crc)+side || frame_bytes>MAX_MPEG_AUDIO_FRAME_BYTES {
-            return Err(invalid("Layer III frame does not fit its framing envelope"));
+        if is_v1 && layer==MpegLayer::II && ((channels==2 && matches!(bitrate_kbps,32|48|56|80)) ||
+            (channels==1 && bitrate_kbps>=224)){
+            return Err(invalid("MPEG-1 Layer II bitrate/channel combination"));
         }
-        Ok(Self{version,bitrate_kbps,sample_rate,channel_mode,channels,samples_per_frame,frame_bytes,padding,has_crc})
+        let samples_per_frame:u16=match layer{MpegLayer::I=>384,MpegLayer::II=>1152,
+            MpegLayer::III if is_v1=>1152,MpegLayer::III=>576};
+        let bitrate=u32::from(bitrate_kbps)*1000;
+        let frame_bytes=if layer==MpegLayer::I {
+            // Floor BEFORE multiplying by slot size; padding adds one 4-byte slot.
+            ((12*bitrate/sample_rate)+u32::from(padding)) as usize*4
+        }else{(u32::from(samples_per_frame/8)*bitrate/sample_rate) as usize+usize::from(padding)};
+        let side=if layer==MpegLayer::III{match (is_v1,channels){(true,1)=>17,(true,_)=>32,(false,1)=>9,(false,_)=>17}}else{0};
+        if frame_bytes<4+2*usize::from(has_crc)+side || frame_bytes>MAX_MPEG_AUDIO_FRAME_BYTES {
+            return Err(invalid("MPEG audio frame does not fit its framing envelope"));
+        }
+        Ok(Self{version,layer,bitrate_kbps,sample_rate,channel_mode,channels,samples_per_frame,frame_bytes,padding,has_crc})
     }
 }
 #[derive(Debug)]
@@ -95,6 +117,7 @@ pub struct MpegAudioParser {
     stream:StreamId,
     epoch:Epoch,
     anchor:Option<i64>,
+    layer:MpegLayer,
     samples:u64,
     bytes:u64,
     format:Option<(MpegVersion,u32,u16)>,
@@ -108,7 +131,10 @@ impl MpegAudioParser {
     /// Anchor is the coded PTS of the *first* sample, in ticks of the rate
     /// discovered in this epoch. None leaves the PTS/DTS unknown throughout.
     pub fn new(stream:StreamId,epoch:Epoch,anchor_ticks:Option<i64>,budget:MemoryBudget)->Self{
-        Self{stream,epoch,anchor:anchor_ticks,samples:0,bytes:0,format:None,header:None,
+        Self::new_layer(stream,epoch,anchor_ticks,budget,MpegLayer::III)
+    }
+    pub fn new_layer(stream:StreamId,epoch:Epoch,anchor_ticks:Option<i64>,budget:MemoryBudget,layer:MpegLayer)->Self{
+        Self{stream,epoch,anchor:anchor_ticks,layer,samples:0,bytes:0,format:None,header:None,
             staging:[0;MAX_MPEG_AUDIO_FRAME_BYTES],len:0,budget,state:State::Open}
     }
     fn ready(&self)->bool{self.header.is_some_and(|h|self.len==h.frame_bytes)}
@@ -129,7 +155,7 @@ impl MpegAudioParser {
             }
             let mut prefix=[0;4];prefix[..self.len].copy_from_slice(&self.staging[..self.len]);
             prefix[self.len..].copy_from_slice(&input[..4-self.len]);
-            let h=match MpegAudioHeader::parse(&prefix){Ok(h)=>h,Err(e)=>return self.fail(e)};
+            let h=match MpegAudioHeader::parse_layer(&prefix,self.layer){Ok(h)=>h,Err(e)=>return self.fail(e)};
             let format=(h.version,h.sample_rate,h.channels);
             if self.format.is_some_and(|saved|saved!=format){
                 return self.fail(unsupported("MPEG audio version/rate/channel change requires a new epoch"));
@@ -294,4 +320,37 @@ mod tests{
         assert_eq!(p.pull(&t).unwrap_err().kind,ErrorKind::Overflow);assert!(p.finish(&t).is_err());
         let mut small=parser(None,len-1);assert_eq!(small.feed(&x,&t).unwrap_err().kind,ErrorKind::ResourceLimit);
     }
+    #[test]fn layer_i_and_ii_slot_math_and_profile_separation(){
+        let one=MpegAudioHeader::parse_layer(&[0xff,0xff,0xe2,0],MpegLayer::I).unwrap();
+        assert_eq!((one.samples_per_frame,one.frame_bytes),(384,488));
+        let two=MpegAudioHeader::parse_layer(&[0xff,0xfd,0xea,0],MpegLayer::II).unwrap();
+        assert_eq!((two.samples_per_frame,two.frame_bytes),(1152,1729));
+        let lsf=MpegAudioHeader::parse_layer(&[0xff,0xf5,0xe8,0xc0],MpegLayer::II).unwrap();
+        assert_eq!((lsf.samples_per_frame,lsf.frame_bytes),(1152,1440));
+        assert!(MpegAudioHeader::parse(&[0xff,0xfd,0xea,0]).is_err());
+        assert!(MpegAudioHeader::parse_layer(&[0xff,0xfd,0x10,0],MpegLayer::II).is_err());
+        assert!(MpegAudioHeader::parse_layer(&[0xff,0xfd,0xe8,0xc0],MpegLayer::II).is_err());
+        assert!(MpegAudioHeader::parse_layer(&[0xff,0xe5,0x80,0],MpegLayer::II).is_err());
+    }
+    #[test]fn explicit_layer_parser_frames_and_preserves_ticks(){
+        let t=token();
+        for (layer,h) in [(MpegLayer::I,[0xff,0xff,0xe2,0]),(MpegLayer::II,[0xff,0xfd,0xea,0])]{
+            let hd=MpegAudioHeader::parse_layer(&h,layer).unwrap();
+            let mut raw=vec![0x33;hd.frame_bytes];raw[..4].copy_from_slice(&h);
+            let mut p=MpegAudioParser::new_layer(StreamId(8),Epoch(1),Some(-31),MemoryBudget::new(4096),layer);
+            for k in 0..3{
+                for chunk in raw.chunks(13){
+                    assert_eq!(p.feed(chunk,&t).unwrap().consumed,chunk.len());
+                }
+                let f=take(&mut p,&t);
+                assert_eq!(f.packet.payload().as_slice(),raw);
+                assert_eq!(f.header.layer,layer);
+                assert_eq!(f.epoch_byte_offset,(k*raw.len()) as u64);
+                assert_eq!(f.packet.pts().unwrap().ticks(),-31+(k as i64)*i64::from(hd.samples_per_frame));
+                assert_eq!(f.packet.duration().unwrap().ticks(),i64::from(hd.samples_per_frame));
+            }
+            p.finish(&t).unwrap();assert!(matches!(p.pull(&t).unwrap(),PullOutcome::Eof));
+        }
+    }
+
 }

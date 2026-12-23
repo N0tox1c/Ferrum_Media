@@ -1,0 +1,11 @@
+--- upstream/src/lib.rs
++++ patched/src/lib.rs
+@@ -142,7 +142,7 @@
+         &mut self,
+         samples: &[f32],
+     ) -> Result<Vec<EncodedPacket>, AacError> {
+-        if !samples.len().is_multiple_of(self.channels) {
++        if self.channels == 0 || samples.len() % self.channels != 0 {
+             return Err(AacError::MisalignedPcm {
+                 samples: samples.len(),
+                 channels: self.channels,

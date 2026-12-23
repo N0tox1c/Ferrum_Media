@@ -1,0 +1,11 @@
+warning: constant `LEAK_BANDS` is never used
+  --> patches/opus-rs/src/analysis.rs:21:7
+   |
+21 | const LEAK_BANDS: usize = 19;
+   |       ^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: `opus-rs` (lib) generated 1 warning
+   Compiling fm-r03-draft v0.0.1 (/workspace/scratch/1d9c1485472d/ferrum-wave10/drafts/r03)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.65s

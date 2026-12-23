@@ -341,3 +341,13 @@ bounded AV1 I/P sequence profile. Linux debug/release each 217 tests and
 208 scenario checks (205 grouped + 3 separately logged rejections).
 Complete inter-frame AVC, AV1 decode, stereo Opus and the full R03 gate
 remain OPEN. See [Wave09 report](docs/reports/R03_PREPARATION_09.md).
+
+### R03 mainstream codec wave 10 (isolated)
+
+82 distinct mapped native Rust codec directions / 83 registered profiles.
+Added actual HEVC Main independent IDR decode, VP9 Profile 0 independent
+keyframe encode/decode, finite CBR MP3 and high-target-bitrate AAC-LC
+encoding with explicit priming, and MPEG Audio Layer I/II frame parsing.
+Linux debug/release each 232/232 tests and 257/257 scenario checks
+(250 grouped + seven separately logged fail-closed cases). Full R03 OPEN.
+See [Wave10 report](docs/reports/R03_PREPARATION_10.md).

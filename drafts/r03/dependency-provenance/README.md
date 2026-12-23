@@ -1,5 +1,7 @@
 # R03 wave 07 dependency evidence (development profile only)
 
+**Current Wave10 graph:** See [HEVC, VP9, MP3 and AAC-LC admission](WAVE10_CODECS.md). Previous waves below are historical.
+
 **Current Wave09 graph:** See [H.264, Opus and WebP admission](WAVE09_CODECS.md). Previous waves below are historical.
 
 **Current graph:** Wave08 adds a pinned scalar AV1 encoder. See [Wave08 admission](WAVE08_AV1.md) for the updated manifest, toolchain check, exclusions and license notes. The original Wave07 evidence below is historical.

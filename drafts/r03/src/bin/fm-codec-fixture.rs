@@ -217,6 +217,14 @@ fn run_audio_sequence(codec:&str,rate:u32,channels:u16)->Result<Vec<u8>> {
     Ok(output)
 }
 fn run(args:&[String])->Result<Vec<u8>> {
+    if args.len()==4 && matches!(args[0].as_str(),"aac-sequence-encode"|"mp3-sequence-encode"){
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad PTS"))?;
+        let input=read_bound(16*1024*1024)?;
+        return if args[0]=="aac-sequence-encode"{fm_r03_draft::aac_encode10::fixture_encode(rate,channels,pts,&input)}
+            else{fm_r03_draft::mp3_encode10::fixture_encode(rate,channels,pts,&input)};
+    }
     if args.len()==4&&args[0]=="av1-sequence-encode" {
         use fm_core::params::{VideoParams,CodedSize,FrameRate};
         use fm_core::layout::PixelId;
@@ -446,25 +454,28 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let mut b=fm_r03_draft::bsf::BsfCatalog::new()?.open_dump_extra("dump_extra",config,frequency,budget,StreamId(0),Epoch(0))?;
         let packet=b.transform(&source)?;b.finish()?;return Ok(packet.payload().as_slice().to_vec())
     }
-    if args==["mp3-parse"] {
-        use fm_r03_draft::mpeg_audio::MpegAudioParser;
+    if (args.len()==1||args.len()==2) && matches!(args[0].as_str(),"mp1-parse"|"mp2-parse"|"mp3-parse") {
+        use fm_r03_draft::mpeg_audio::{MpegAudioParser,MpegLayer};
         use fm_core::cancellation::CancellationSource;
         let input=read_bound(16*1024*1024)?;
         let token=CancellationSource::new(None).token();
-        let mut parser=MpegAudioParser::new(StreamId(0),Epoch(0),Some(0),MemoryBudget::new(4096));
+        let layer=match args[0].as_str(){"mp1-parse"=>MpegLayer::I,"mp2-parse"=>MpegLayer::II,_=>MpegLayer::III};
+        let chunk=if args.len()==2{args[1].parse::<usize>().map_err(|_|invalid("bad MPEG audio chunk"))?}else{17};
+        if !(1..=65536).contains(&chunk){return Err(invalid("MPEG audio chunk outside 1..65536"));}
+        let mut parser=MpegAudioParser::new_layer(StreamId(0),Epoch(0),Some(0),MemoryBudget::new(4096),layer);
         let mut p=0;let mut output=String::new();
         while p<input.len(){
-            let end=(p+17).min(input.len());
+            let end=(p+chunk).min(input.len());
             let fed=parser.feed(&input[p..end],&token)?;
             p+=fed.consumed;
             match parser.pull(&token)? {
-                PullOutcome::Item(frame)=>{use std::fmt::Write;let h=frame.header;let pkt=frame.packet;writeln!(&mut output,"{} {} {} {} {} {}",h.frame_bytes,h.sample_rate,h.channels,h.samples_per_frame,pkt.pts().ok_or_else(||state("unknown MP3 PTS"))?.ticks(),pkt.duration().ok_or_else(||state("unknown MP3 duration"))?.ticks()).map_err(|_|state("format MP3 record"))?;},
+                PullOutcome::Item(frame)=>{use std::fmt::Write;let h=frame.header;let pkt=frame.packet;writeln!(&mut output,"{} {} {} {} {} {}",h.frame_bytes,h.sample_rate,h.channels,h.samples_per_frame,pkt.pts().ok_or_else(||state("unknown MPEG audio PTS"))?.ticks(),pkt.duration().ok_or_else(||state("unknown MPEG audio duration"))?.ticks()).map_err(|_|state("format MPEG audio record"))?;},
                 PullOutcome::NeedInput if fed.consumed>0=>{},
-                _=>return Err(state("MP3 parser failed to progress")),
+                _=>return Err(state("MPEG audio parser failed to progress")),
             }
         }
         parser.finish(&token)?;
-        if !matches!(parser.pull(&token)?,PullOutcome::Eof){return Err(state("MP3 parser missing EOF"));}
+        if !matches!(parser.pull(&token)?,PullOutcome::Eof){return Err(state("MPEG audio parser missing EOF"));}
         return Ok(output.into_bytes())
     }
     if args.len()==5 && args[0]=="flac-decode" {
