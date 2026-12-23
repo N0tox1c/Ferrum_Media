@@ -1,4 +1,4 @@
-//! Strict one-image PNG: non-interlaced, 8-bit grayscale, RGB or straight RGBA.
+//! Strict one-image PNG: non-interlaced, 8- or 16-bit grayscale, RGB or straight RGBA.
 //! Pixel bytes are in native PNG order; no transfer function, palette,
 //! compositing, color management or transparency-key inference. The sole
 //! ancillary chunk admitted is a single pre-IDAT pHYs with unknown units and
@@ -21,12 +21,18 @@ fn allocated(n: usize) -> Result<Vec<u8>> {
     v.try_reserve_exact(n).map_err(|_|limit("PNG allocation failed"))?;
     Ok(v)
 }
-fn format(shape: VideoShape) -> Result<(u8,usize)> {
+fn format(shape: VideoShape) -> Result<(u8,usize,u8,bool)> {
     match shape.format {
-        PixelId::Gray8 => Ok((0,1)),
-        PixelId::Rgb24 => Ok((2,3)),
-        PixelId::Rgba8 => Ok((6,4)),
-        _ => Err(unsupported("PNG profile requires Gray8, Rgb24 or Rgba8")),
+        PixelId::Gray8 => Ok((0,1,8,false)),
+        PixelId::Rgb24 => Ok((2,3,8,false)),
+        PixelId::Rgba8 => Ok((6,4,8,false)),
+        PixelId::Gray16Be => Ok((0,2,16,false)),
+        PixelId::Gray16Le => Ok((0,2,16,true)),
+        PixelId::Rgb48Be => Ok((2,6,16,false)),
+        PixelId::Rgb48Le => Ok((2,6,16,true)),
+        PixelId::Rgba64Be => Ok((6,8,16,false)),
+        PixelId::Rgba64Le => Ok((6,8,16,true)),
+        _ => Err(unsupported("PNG profile requires packed grayscale/RGB/RGBA 8/16 bit")),
     }
 }
 
@@ -94,14 +100,14 @@ fn unfilter(scan:&mut Vec<u8>,row:usize,height:usize,bpp:usize)->Result<()> {
 }
 
 pub fn decode(input:&[u8],shape:VideoShape)->Result<Vec<u8>> {
-    let (color,bpp)=format(shape)?;
+    let (color,bpp,depth,little)=format(shape)?;
     let pixels=shape.bytes()?;
     if input.len()>MAX_CODED_VIDEO_BYTES {return Err(limit("coded PNG exceeds size limit"));}
     if !input.starts_with(SIGNATURE) {return Err(bad("incorrect PNG signature"));}
     let h=chunk(input,SIGNATURE.len())?;
     if h.kind!=b"IHDR" || h.data.len()!=13 {return Err(bad("IHDR must be the first PNG chunk and have 13 bytes"));}
     if be32(h.data)!=shape.width || be32(&h.data[4..])!=shape.height {return Err(bad("PNG geometry disagrees with stream"));}
-    if h.data[8]!=8 || !matches!(h.data[9],0|2|6) || h.data[10..13]!=[0,0,0] {
+    if h.data[8]!=depth || !matches!(h.data[9],0|2|6) || h.data[10..13]!=[0,0,0] {
         return Err(unsupported("PNG depth, color, compression, filter or interlace outside profile"));
     }
     if h.data[9]!=color { return Err(bad("PNG pixel format differs from stream")); }
@@ -164,6 +170,7 @@ pub fn decode(input:&[u8],shape:VideoShape)->Result<Vec<u8>> {
     let mut scan=crate::zlib::inflate(idat,expected)?;
     if scan.len()!=expected {return Err(bad("PNG inflated length mismatch"));}
     unfilter(&mut scan,row,height,bpp)?;
+    if little {for x in scan.chunks_exact_mut(2){x.swap(0,1);}}
     Ok(scan)
 }
 
@@ -176,28 +183,30 @@ fn emit(out:&mut Vec<u8>,kind:&[u8;4],data:&[u8]) {
 }
 
 pub fn encode(shape:VideoShape,pixels:&[u8])->Result<Vec<u8>> {
-    let (color,bpp)=format(shape)?;
+    let (color,bpp,depth,little)=format(shape)?;
     let n=shape.bytes()?;
     if pixels.len()!=n {return Err(bad("PNG encoder expected a tightly packed complete frame"));}
     let height=shape.height as usize;let row=n/height;
+    // Access canonical big-endian wire bytes without an extra full-frame copy.
+    let wire=|i:usize| pixels[if little {i^1}else{i}];
     let mut scan=allocated(n.checked_add(height).ok_or_else(||limit("PNG scanline extent overflow"))?)?;
     // Deterministic heuristic: smallest sum of signed residual magnitudes.
     // Ties use the lower filter ID. No arithmetic affects stored samples.
     for y in 0..height {
         let neighbors=|x:usize| {
             let i=y*row+x;
-            predictors(if x>=bpp {pixels[i-bpp]}else{0},if y!=0{pixels[i-row]}else{0},
-                       if y!=0 && x>=bpp{pixels[i-row-bpp]}else{0})
+            predictors(if x>=bpp {wire(i-bpp)}else{0},if y!=0{wire(i-row)}else{0},
+                       if y!=0 && x>=bpp{wire(i-row-bpp)}else{0})
         };
-        let mut scores=[0u32;5]; // at most 4096*4*128 per score
+        let mut scores=[0u32;5]; // at most 4096*8*128 per score
         for x in 0..row {
-            let v=pixels[y*row+x];
+            let v=wire(y*row+x);
             for (s,p) in scores.iter_mut().zip(neighbors(x)) { *s+=u32::from((v.wrapping_sub(p) as i8).unsigned_abs()); }
         }
         let mut tag=0;
         for i in 1..5 {if scores[i]<scores[tag]{tag=i;}}
         scan.push(tag as u8);
-        for x in 0..row {scan.push(pixels[y*row+x].wrapping_sub(neighbors(x)[tag]));}
+        for x in 0..row {scan.push(wire(y*row+x).wrapping_sub(neighbors(x)[tag]));}
     }
     let z=crate::zlib::encode(&scan)?;
     let size=z.len().checked_add(8+12*3+13).filter(|&v|v<=MAX_CODED_VIDEO_BYTES)
@@ -205,7 +214,7 @@ pub fn encode(shape:VideoShape,pixels:&[u8])->Result<Vec<u8>> {
     let mut out=allocated(size)?;
     out.extend_from_slice(SIGNATURE);
     let mut h=[0;13];h[..4].copy_from_slice(&shape.width.to_be_bytes());h[4..8].copy_from_slice(&shape.height.to_be_bytes());
-    h[8]=8;h[9]=color;
+    h[8]=depth;h[9]=color;
     emit(&mut out,b"IHDR",&h);emit(&mut out,b"IDAT",&z);emit(&mut out,b"IEND",&[]);
     Ok(out)
 }
@@ -220,6 +229,18 @@ mod tests {
     fn gray()->VideoShape { VideoShape {width:4,height:5,format:PixelId::Gray8} }
     fn with_chunk(at:usize,kind:&[u8;4],data:&[u8])->Vec<u8>{
         let mut v=GOLD[..at].to_vec();emit(&mut v,kind,data);v.extend_from_slice(&GOLD[at..]);v
+    }
+    #[test]
+    fn sixteen_bit_endian_and_channels(){
+        for (le,be) in [(PixelId::Gray16Le,PixelId::Gray16Be),(PixelId::Rgb48Le,PixelId::Rgb48Be),(PixelId::Rgba64Le,PixelId::Rgba64Be)]{
+            let l=VideoShape{width:7,height:5,format:le};let b=VideoShape{format:be,..l};
+            let raw:Vec<u8>=(0..l.bytes().unwrap()).map(|i| (i*37+10) as u8).collect();
+            let wire=encode(l,&raw).unwrap();assert_eq!(wire[24],16);
+            let mut swapped=raw.clone();for x in swapped.chunks_exact_mut(2){x.swap(0,1);}
+            assert_eq!(wire,encode(b,&swapped).unwrap());
+            assert_eq!(decode(&wire,l).unwrap(),raw);assert_eq!(decode(&wire,b).unwrap(),swapped);
+            assert!(decode(&wire[..wire.len()-1],l).is_err());
+        }
     }
     #[test]
     fn golden_all_filters_split_idat_and_square_pixel_profile() {

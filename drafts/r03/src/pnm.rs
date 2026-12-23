@@ -1,5 +1,5 @@
 //! One complete binary Netpbm image: P5/PGM Gray8 or P6/PPM packed RGB24,
-//! maximum sample 255. No palette, conversion, concatenation, scaling, ASCII
+//! maximum sample 255 or 65535 (16-bit grayscale/RGB). No palette, conversion, concatenation, scaling, ASCII
 //! raster or P4 bitmap. Samples are returned in wire order, top to bottom.
 //!
 //! The complete ASCII header (including comments) is bounded to 4096 bytes.
@@ -24,12 +24,16 @@ fn limit(msg: &'static str) -> MediaError { MediaError::new(ErrorKind::ResourceL
 
 fn magic(codec: &str, format: PixelId) -> Result<&'static [u8; 2]> {
     match (codec, format) {
-        ("pgm", PixelId::Gray8) => Ok(b"P5"),
-        ("ppm", PixelId::Rgb24) => Ok(b"P6"),
-        _ => Err(MediaError::new(ErrorKind::Unsupported, "expected pgm/Gray8 or ppm/Rgb24")),
+        ("pgm", PixelId::Gray8 | PixelId::Gray16Le | PixelId::Gray16Be) => Ok(b"P5"),
+        ("ppm", PixelId::Rgb24 | PixelId::Rgb48Le | PixelId::Rgb48Be) => Ok(b"P6"),
+        _ => Err(MediaError::new(ErrorKind::Unsupported, "unsupported binary PGM/PPM sample format")),
     }
 }
 
+fn maxval(format:PixelId)->u32 {
+    if matches!(format,PixelId::Gray16Le|PixelId::Gray16Be|PixelId::Rgb48Le|PixelId::Rgb48Be){65535}else{255}
+}
+fn little16(format:PixelId)->bool{matches!(format,PixelId::Gray16Le|PixelId::Rgb48Le)}
 fn whitespace(b: u8) -> bool { matches!(b, b' ' | 9..=13) }
 
 struct Header<'a> { input: &'a [u8], pos: usize }
@@ -87,7 +91,7 @@ pub fn decode(codec: &str, input: &[u8], shape: VideoShape) -> Result<Vec<u8>> {
     if !whitespace(h.peek()?) { return Err(bad("missing PNM raster separator")); }
     h.pos += 1;
     if width == 0 || height == 0 || max == 0 || max > 65535 { return Err(bad("invalid PNM header fields")); }
-    if max != 255 { return Err(MediaError::new(ErrorKind::Unsupported, "PNM profile requires maxval 255")); }
+    if max != maxval(shape.format) { return Err(MediaError::new(ErrorKind::Unsupported, "PNM requires full-range maxval for selected sample format")); }
     let actual = VideoShape { width, height, format: shape.format };
     actual.bytes()?;
     if actual != shape { return Err(bad("PNM dimensions differ from stream")); }
@@ -96,6 +100,7 @@ pub fn decode(codec: &str, input: &[u8], shape: VideoShape) -> Result<Vec<u8>> {
     let mut out = Vec::new();
     out.try_reserve_exact(wanted).map_err(|_|limit("PNM pixel allocation"))?;
     out.extend_from_slice(samples);
+    if little16(shape.format){for x in out.chunks_exact_mut(2){x.swap(0,1);}}
     Ok(out)
 }
 
@@ -108,7 +113,7 @@ pub fn encode(codec: &str, shape: VideoShape, pixels: &[u8]) -> Result<Vec<u8>> 
     // decimal u32::MAX dimensions fit this fixed buffer with magic and maxval.
     let mut header = [0u8; 32];
     let mut cursor = Cursor::new(&mut header[..]);
-    cursor.write_all(tag).and_then(|_| write!(cursor, "\n{} {}\n255\n", shape.width, shape.height))
+    cursor.write_all(tag).and_then(|_| write!(cursor, "\n{} {}\n{}\n", shape.width, shape.height, maxval(shape.format)))
         .map_err(|_|MediaError::new(ErrorKind::Internal, "PNM header buffer too small"))?;
     let header_len = cursor.position() as usize;
     let n = header_len.checked_add(raster).filter(|&v|v <= MAX_CODED_VIDEO_BYTES)
@@ -117,6 +122,7 @@ pub fn encode(codec: &str, shape: VideoShape, pixels: &[u8]) -> Result<Vec<u8>> 
     out.try_reserve_exact(n).map_err(|_|limit("coded PNM allocation"))?;
     out.extend_from_slice(&header[..header_len]);
     out.extend_from_slice(pixels);
+    if little16(shape.format){for x in out[header_len..].chunks_exact_mut(2){x.swap(0,1);}}
     Ok(out)
 }
 
@@ -126,6 +132,16 @@ mod tests {
     fn gray(w: u32, h: u32) -> VideoShape { VideoShape { width:w, height:h, format:PixelId::Gray8 } }
     fn rgb(w: u32, h: u32) -> VideoShape { VideoShape { width:w, height:h, format:PixelId::Rgb24 } }
 
+    #[test]
+    fn exact_sixteen_bit_wire(){
+        for (codec,le,be,n) in [("pgm",PixelId::Gray16Le,PixelId::Gray16Be,2),("ppm",PixelId::Rgb48Le,PixelId::Rgb48Be,6)]{
+            let l=VideoShape{width:1,height:1,format:le};let b=VideoShape{format:be,..l};
+            let raw:Vec<u8>=(0..n).map(|i| (i*37+10) as u8).collect();
+            let wire=encode(codec,l,&raw).unwrap(); let mut swapped=raw.clone();for x in swapped.chunks_exact_mut(2){x.swap(0,1);}
+            assert!(wire.ends_with(&swapped));assert_eq!(wire,encode(codec,b,&swapped).unwrap());
+            assert_eq!(decode(codec,&wire,l).unwrap(),raw);assert_eq!(decode(codec,&wire,b).unwrap(),swapped);
+        }
+    }
     #[test]
     fn canonical_goldens_validate_width_height_and_raster_order() {
         let g = b"P5\n2 2\n255\n\x00\x80\xff\x07";

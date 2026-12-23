@@ -411,3 +411,13 @@ PGMYUV, DAUD PCM and VIDC PCM decode. Full R03 OPEN.
 See [Wave16 report](docs/reports/R03_PREPARATION_16.md).
 Linux debug/release each 319/319 Rust tests and 787/787 scenario checks
 (619 grouped + 168 separate rejections); independent review passed.
+
+### R03 mainstream codec wave 17 (isolated)
+
+149 distinct mapped native Rust codec directions / 157 registered profiles
+(unchanged counts; expanded existing profiles). Added HEVC periodic closed
+GOP and Main10 framing, VP9 Profile 2 10/12-bit decode, FLAC/ALAC 24-bit,
+MPEG-2 linear/nonlinear quantizer updates, PNG/PNM 16-bit, and BMP Gray8.
+Full R03 OPEN. See [Wave17 report](docs/reports/R03_PREPARATION_17.md).
+Linux debug/release each 326/326 Rust tests and 949/949 scenario checks
+(741 grouped + 208 separate rejections); independent review passed.

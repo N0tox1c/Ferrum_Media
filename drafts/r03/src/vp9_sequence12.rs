@@ -1,4 +1,4 @@
-//! Low-delay VP9 Profile 0. One shown frame per packet, fixed geometry,
+//! Low-delay VP9 Profile 0 and Profile 2 (10/12-bit). One shown frame per packet, fixed geometry,
 //! one backend and eight reference slots for the lifetime of an epoch.
 use crate::video::{VideoShape,canonical_frame,copy_tight};
 use fm_core::{Epoch, ErrorKind, Frame, MediaError, MemoryBudget, Packet, Result, SharedBytes, StreamId, TimeBase, Timestamp};
@@ -21,7 +21,7 @@ fn unsupported(m:&'static str)->MediaError{MediaError::new(ErrorKind::Unsupporte
 fn limit(m:&'static str)->MediaError{MediaError::new(ErrorKind::ResourceLimit,m)}
 fn state(m:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidState,m)}
 fn clock()->TimeBase{TimeBase::new(1,25).unwrap()}
-fn profile(s:VideoShape)->bool{s.format==PixelId::Yuv420p8&&(16..=320).contains(&s.width)&&(16..=240).contains(&s.height)&&s.width%2==0&&s.height%2==0}
+fn profile(s:VideoShape)->bool{matches!(s.format,PixelId::Yuv420p8|PixelId::Yuv420p10Le|PixelId::Yuv420p12Le)&&(16..=320).contains(&s.width)&&(16..=240).contains(&s.height)&&s.width%2==0&&s.height%2==0}
 fn shape_for(c:&OpenConfig)->Option<VideoShape>{
     let s=c.stream();
     if c.direction()!=Direction::Decode||c.threads()!=1||c.options().is_some()||s.kind()!=MediaKind::Video||
@@ -48,11 +48,12 @@ fn header(data:&[u8],s:VideoShape,refs:u8)->Result<(bool,u8)>{
  let mut b=Bits(data,0); if b.take(2)?!=2{return Err(bad("VP9 frame marker"))}
  if let Some(&m)=data.last(){if m&0xe0==0xc0{let n=2+usize::from((m&7)+1)*usize::from(((m>>3)&3)+1);
  if data.len()>=n && data[data.len()-n]==m{return Err(unsupported("VP9 superframe index"))}}}
- if b.take(2)?!=0||b.take(1)?!=0{return Err(unsupported("VP9 profile or show-existing"))}
+ if b.take(2)?!=crate::vp9_decode10::prefix_bits(s)||b.take(1)?!=0{return Err(unsupported("VP9 profile or show-existing"))}
  let key=b.take(1)?==0; if b.take(1)?!=1{return Err(unsupported("VP9 hidden frame"))}
  let resilient=b.take(1)?!=0;
  let refresh=if key{
   if b.take(24)?!=0x498342{return Err(bad("VP9 sync code"))}
+  if crate::vp9_decode10::bit_depth(s)>8&&b.take(1)?!=u32::from(crate::vp9_decode10::bit_depth(s)==12){return Err(unsupported("VP9 bit depth differs from negotiated profile"))}
   if b.take(3)?!=1||b.take(1)?!=0{return Err(unsupported("VP9 requires BT.601 limited range"))}
   b.geometry(s)?;255
  }else{
@@ -69,7 +70,7 @@ fn header(data:&[u8],s:VideoShape,refs:u8)->Result<(bool,u8)>{
 fn payload(d:&mut Vp9Decoder,s:VideoShape,data:&[u8],pts:i64)->Result<Vec<u8>>{
  d.push(data,Some(pts)).map_err(|_|bad("VP9 packet rejected"))?;
  let f=d.next_frame().map_err(|_|bad("VP9 coded frame rejected"))?;
- if (f.width,f.height,f.bit_depth,f.subsampling_x,f.subsampling_y,f.pts)!=(s.width,s.height,8,1,1,Some(pts))
+ if (f.width,f.height,f.bit_depth,f.subsampling_x,f.subsampling_y,f.pts)!=(s.width,s.height,crate::vp9_decode10::bit_depth(s),1,1,Some(pts))
  ||f.planes.len()!=3||f.strides.len()!=3{return Err(bad("VP9 frame layout/timing mismatch"))}
  let mut out=Vec::new();out.try_reserve_exact(s.bytes()?).map_err(|_|limit("VP9 output allocation"))?;
  for i in 0..3{let p=s.format.plane_shape(i,s.width as usize,s.height as usize)?;
@@ -122,9 +123,18 @@ fn fixture_config(s:VideoShape,rate:Option<FrameRate>)->Result<OpenConfig>{
             Direction::Decode,BackendPolicy::Exact(Provider::NativeRust),1)
 }
 /// Complete packet boundaries: repeat BE32 length followed by exactly one VP9 frame.
-pub fn fixture_decode(w:u32,h:u32,count:usize,mut input:&[u8])->Result<Vec<u8>>{
+pub fn fixture_decode(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>{
+ fixture_decode_format(w,h,count,input,PixelId::Yuv420p8)
+}
+pub fn fixture_decode_high(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>{
+ fixture_decode_format(w,h,count,input,PixelId::Yuv420p10Le)
+}
+pub fn fixture_decode_12(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>{
+ fixture_decode_format(w,h,count,input,PixelId::Yuv420p12Le)
+}
+fn fixture_decode_format(w:u32,h:u32,count:usize,mut input:&[u8],format:PixelId)->Result<Vec<u8>>{
  use fm_core::codec::{Decoder,PushOutcome};use fm_core::provider::Instance;
- let s=VideoShape{width:w,height:h,format:PixelId::Yuv420p8};if !profile(s)||!(1..=MAX_FRAMES).contains(&count){return Err(unsupported("VP9 fixture shape/count"))}
+ let s=VideoShape{width:w,height:h,format};if !profile(s)||!(1..=MAX_FRAMES).contains(&count){return Err(unsupported("VP9 fixture shape/count"))}
  let budget=MemoryBudget::new(16*1024*1024);let cat=crate::catalog(&budget)?;let c=fixture_config(s,FrameRate::new(25,1).ok())?;
  let selected=cat.select(&c)?;if selected.capability().id()!=ID{return Err(state("wrong VP9 sequence provider"))}
  let Instance::Decode(mut dec)=selected.open()?.instance else{return Err(state("VP9 decoder missing"))};

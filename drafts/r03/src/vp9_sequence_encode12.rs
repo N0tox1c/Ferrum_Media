@@ -15,7 +15,7 @@ fn shape_for(c:&OpenConfig)->Option<VideoShape>{
     let MediaParams::Video(v)=&p.media else{return None};
     if v.nominal_fps!=FrameRate::new(25,1).ok(){return None}
     let z=v.coded?;let shape=VideoShape{width:z.width,height:z.height,format:v.pixel_id?};
-    profile(shape).then_some(shape)
+    (shape.format==PixelId::Yuv420p8&&profile(shape)).then_some(shape)
 }
 
 fn context(_:VideoShape,_:&MemoryBudget)->Result<Vp9Encoder>{

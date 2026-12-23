@@ -1,0 +1,191 @@
+{
+  "profile": "v210/yuv4 bounded packed video",
+  "passed": 15,
+  "binaries": {
+    "candidate": "4501b3087b8b4862a3c31f7ce6c159909946bc9e606f26712806e54f0ab95298",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "cases": [
+    {
+      "result": "PASS",
+      "codec": "v210",
+      "shape": [
+        2,
+        4
+      ],
+      "decoded_bytes_each_direction": 32,
+      "equal_coded_bytes": 512,
+      "raw_sha256": "e567f68f431892f0e10b7619cd8d620095a9bad0f934f64aa9fb09256bc886ba",
+      "packet_sha256": "21a034145d6234ac5e75f983883fa2eddc7ea8b235ac06066c74d5c0a81db70d"
+    },
+    {
+      "result": "PASS",
+      "codec": "v210",
+      "shape": [
+        4,
+        5
+      ],
+      "decoded_bytes_each_direction": 80,
+      "equal_coded_bytes": 640,
+      "raw_sha256": "d340726defb6c828c6d6ff9d1fcce5a870ae4bf196daa69bd4fc5d29ece35c10",
+      "packet_sha256": "d4f0071cbd385008c67868853e3e7a4cc15fe27089bbaa19c329f006aa2c65c0"
+    },
+    {
+      "result": "PASS",
+      "codec": "v210",
+      "shape": [
+        6,
+        6
+      ],
+      "decoded_bytes_each_direction": 144,
+      "equal_coded_bytes": 768,
+      "raw_sha256": "d3bf3e984166ffd1c2ff29f32c7917ee2c7c56f737a353a4e7d8fe5d4005c62a",
+      "packet_sha256": "3f155e5da0bfdee152f5c7bef4f936005b96deb503e9f76df85d8c4dd10b28dc"
+    },
+    {
+      "result": "PASS",
+      "codec": "v210",
+      "shape": [
+        46,
+        7
+      ],
+      "decoded_bytes_each_direction": 1288,
+      "equal_coded_bytes": 896,
+      "raw_sha256": "22a625655222d17e0558120e7ce5f0a4ddcb973d38f00e7fca50003e1b7b202a",
+      "packet_sha256": "9c849cab70a19b56a387729514abcab1454ef0ba5b130bdeec772d09d96aeb7a"
+    },
+    {
+      "result": "PASS",
+      "codec": "v210",
+      "shape": [
+        48,
+        4
+      ],
+      "decoded_bytes_each_direction": 768,
+      "equal_coded_bytes": 512,
+      "raw_sha256": "a5ced49c608399b15b81d78b65ab6ec29409d99f2e838eda178f5aee3b0a817c",
+      "packet_sha256": "4ba86d708aea9f9a4d8c492115591726741ffcbe16682bc9da2b3844c7b86c33"
+    },
+    {
+      "result": "PASS",
+      "codec": "v210",
+      "shape": [
+        50,
+        9
+      ],
+      "decoded_bytes_each_direction": 1800,
+      "equal_coded_bytes": 2304,
+      "raw_sha256": "09566628fd62a53df027c8ee17367de25360cc9b0cfdf5dd7b89697f2f6fd271",
+      "packet_sha256": "19f92a6c8f9c632e095eff47f3d1fa81757bd8047a2d015e8d2c02266f04b86e"
+    },
+    {
+      "result": "PASS",
+      "codec": "v210",
+      "shape": [
+        96,
+        5
+      ],
+      "decoded_bytes_each_direction": 1920,
+      "equal_coded_bytes": 1280,
+      "raw_sha256": "4bfb07da80453fa28ca04b8e0004fe3cda313f125d7179d80c565f27f93450ae",
+      "packet_sha256": "d25106ebe8886ce7405e29bf43045c5ff878882f20af8b3337901162852aebd7"
+    },
+    {
+      "result": "PASS",
+      "codec": "v210",
+      "shape": [
+        1920,
+        16
+      ],
+      "decoded_bytes_each_direction": 122880,
+      "equal_coded_bytes": 81920,
+      "raw_sha256": "fecb73a9549276eac8339374a39cea40f4c689c072fdf6b14d0056fd2d13eb47",
+      "packet_sha256": "6f82fc3c7aa8023616790a5067ad0a5af51096de2be16d4544c1e647e29307e7"
+    },
+    {
+      "result": "PASS",
+      "codec": "v210",
+      "shape": [
+        1920,
+        1080
+      ],
+      "decoded_bytes_each_direction": 8294400,
+      "equal_coded_bytes": 5529600,
+      "raw_sha256": "3453d150d6678df74382fd62e951366926ced4d97e9045afed11e538b546c774",
+      "packet_sha256": "fbdecddfbc94d586224dfa5e773a054ed338ab4e127c5667d94040baeb09a6f0"
+    },
+    {
+      "result": "PASS",
+      "codec": "yuv4",
+      "shape": [
+        2,
+        2
+      ],
+      "decoded_bytes_each_direction": 6,
+      "equal_coded_bytes": 6,
+      "raw_sha256": "f649ced24c8b81055d0e4459e97997940fb06b8bf9fb0162e7e256627efe309a",
+      "packet_sha256": "121c6d5c71429430c997dd131342c0de08a2f786da431371d8e33d7089a56f1a"
+    },
+    {
+      "result": "PASS",
+      "codec": "yuv4",
+      "shape": [
+        4,
+        2
+      ],
+      "decoded_bytes_each_direction": 12,
+      "equal_coded_bytes": 12,
+      "raw_sha256": "4959cde4f754467dfe6ccb6c2a76563e939d73bf6ee0e5cb74c05c66b9e8bf27",
+      "packet_sha256": "d8999be57b0909fcfff34c7b0145a096eccf17a787e6c341275faaf8ca2e1871"
+    },
+    {
+      "result": "PASS",
+      "codec": "yuv4",
+      "shape": [
+        2,
+        8
+      ],
+      "decoded_bytes_each_direction": 24,
+      "equal_coded_bytes": 24,
+      "raw_sha256": "62dfa7b7da5c4133eec2083fdffcea8b3e63869e4c22a371b519136a376b6014",
+      "packet_sha256": "456a48d5ab190c8216c1f35260896e9be4d1491b8f9b209df726b2cf20677eb1"
+    },
+    {
+      "result": "PASS",
+      "codec": "yuv4",
+      "shape": [
+        18,
+        10
+      ],
+      "decoded_bytes_each_direction": 270,
+      "equal_coded_bytes": 270,
+      "raw_sha256": "b169a3f700410a3d6b4fd77e20cf729172b9ab62496cee84d62b5c4133811fff",
+      "packet_sha256": "be4c23c67366c5225ccfa5749e78f23a61d5fd8ee1ef8058cc5c2fb1ab4495f8"
+    },
+    {
+      "result": "PASS",
+      "codec": "yuv4",
+      "shape": [
+        128,
+        32
+      ],
+      "decoded_bytes_each_direction": 6144,
+      "equal_coded_bytes": 6144,
+      "raw_sha256": "2040f5de7d6c2d3119cedfa85710a7350bf3d136f02ceee41b94ce843357d112",
+      "packet_sha256": "f34f58be187d16cc0d8fc16ca174595385abfbdcbe71938ad118d7a1b1af3a98"
+    },
+    {
+      "result": "PASS",
+      "codec": "yuv4",
+      "shape": [
+        1920,
+        1080
+      ],
+      "decoded_bytes_each_direction": 3110400,
+      "equal_coded_bytes": 3110400,
+      "raw_sha256": "4ac74bfc8ec0a96433810d030120269bbe43a3eef75406bb0004f7b5dcfbe1d6",
+      "packet_sha256": "6f20fcddf99942b19299fb26e7da33a53a2fdfaab253d3228fc9fc8fad25fed7"
+    }
+  ]
+}

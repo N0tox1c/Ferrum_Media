@@ -1,0 +1,40 @@
+{
+  "result": "PASS_BOUNDED_LINUX_SCOPE",
+  "release": "OPEN",
+  "scope": "independent Linux x86_64 Rust 1.85.1 debug offline",
+  "candidate_sha256": "e028dea74da5b6d03a184b2c0b7a537ebcd137433f1e8bf6b2c55bae8a161289",
+  "tests": {
+    "passed": 326,
+    "failed": 0,
+    "ignored": 0
+  },
+  "manifest_sha256": "e11b3ea793c5cded2fa65f8580b02ecfdcc5dad164d93b8f9966208e4cc87968",
+  "manifest_paths": 6254,
+  "catalog_rows": 157,
+  "unique_directions": 149,
+  "positive_groups": {
+    "check_alac24_17": 6,
+    "check_bmp_gray17": 8,
+    "check_flac24_17": 8,
+    "check_hevc_gop17": 4,
+    "check_hevc_main10_parser17": 4,
+    "check_image16_17": 60,
+    "check_mpeg_nonlin17": 14,
+    "check_vp9_12bit17": 9,
+    "check_vp9_high17": 9
+  },
+  "separate_rejections": {
+    "check_alac24_17": 0,
+    "check_bmp_gray17": 0,
+    "check_flac24_17": 0,
+    "check_hevc_gop17": 21,
+    "check_hevc_main10_parser17": 5,
+    "check_image16_17": 0,
+    "check_mpeg_nonlin17": 4,
+    "check_vp9_12bit17": 5,
+    "check_vp9_high17": 5
+  },
+  "dependency_changes": 0,
+  "provenance": "Verified 109 locked registry packages, 9 pristine upstreams (AAC decode, WebP, Opus, HEVC, AAC encode, AV1 decode, FFV1, AC3, JPEG), registry extras, local patch and 6 declared non-product exclusions.",
+  "outstanding_scoped_findings": []
+}

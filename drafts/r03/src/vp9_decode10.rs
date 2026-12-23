@@ -1,4 +1,4 @@
-//! Bounded profile 0 VP9 independently decodable, shown keyframes only.
+//! Bounded profile 0 and profile 2 (10/12-bit) VP9 independently decodable, shown keyframes only.
 //! Single packet, no superframe, references, render resize or color conversion.
 //! Source engine is a separately pinned Rust implementation; uncompressed
 //! prefix preflight follows WebM VP9 bitstream specification section 6.2.
@@ -19,10 +19,12 @@ fn limit(s: &'static str) -> MediaError {
     MediaError::new(ErrorKind::ResourceLimit, s)
 }
 pub fn supported(shape: VideoShape) -> bool {
-    shape.format == PixelId::Yuv420p8
+    matches!(shape.format,PixelId::Yuv420p8|PixelId::Yuv420p10Le|PixelId::Yuv420p12Le)
         && shape.bytes().is_ok()
         && shape.width as usize * shape.height as usize <= MAX_PIXELS
 }
+pub(crate) fn bit_depth(s:VideoShape)->u32{match s.format{PixelId::Yuv420p10Le=>10,PixelId::Yuv420p12Le=>12,_=>8}}
+pub(crate) fn prefix_bits(s:VideoShape)->u32{if bit_depth(s)>8{1}else{0}}
 struct Bits<'a> {
     data: &'a [u8],
     pos: usize,
@@ -63,13 +65,14 @@ fn preflight(input: &[u8], shape: VideoShape) -> Result<()> {
     if b.take(2)? != 2 {
         return Err(bad("VP9 frame marker"));
     }
-    if b.take(2)? != 0 || b.take(1)? != 0 || b.take(1)? != 0 || b.take(1)? != 1 {
-        return Err(unsupported("VP9 not profile0 shown keyframe"));
+    if b.take(2)? != prefix_bits(shape) || b.take(1)? != 0 || b.take(1)? != 0 || b.take(1)? != 1 {
+        return Err(unsupported("VP9 not selected profile shown keyframe"));
     }
     b.take(1)?; // error resilience
     if b.take(24)? != 0x498342 {
         return Err(bad("VP9 sync code"));
     }
+    if bit_depth(shape)>8 && b.take(1)?!=u32::from(bit_depth(shape)==12){return Err(unsupported("VP9 bit depth differs from negotiated profile"));}
     if b.take(3)? != 1 || b.take(1)? != 0 {
         return Err(unsupported("VP9 only BT.601 matrix, limited range"));
     }
@@ -99,7 +102,7 @@ pub fn decode(input: &[u8], shape: VideoShape) -> Result<Vec<u8>> {
         f.bit_depth,
         f.subsampling_x,
         f.subsampling_y,
-    ) != (shape.width, shape.height, 8, 1, 1)
+    ) != (shape.width, shape.height, bit_depth(shape), 1, 1)
         || f.planes.len() != 3
         || f.strides.len() != 3
         || f.pts.is_some()
@@ -131,7 +134,7 @@ pub fn decode(input: &[u8], shape: VideoShape) -> Result<Vec<u8>> {
 
 /// Fixed-qindex, intra-only, no lookahead or adaptive time budget encoding.
 pub fn supports_encode(shape: VideoShape) -> bool {
-    supported(shape)
+    shape.format==PixelId::Yuv420p8 && supported(shape)
         && shape.width >= 16
         && shape.height >= 16
         && shape.width <= 512
@@ -238,6 +241,7 @@ mod tests {
     #[test]
     fn encode_scope_and_extent() {
         assert!(!supports_encode(s(15, 16)));
+        assert!(!supports_encode(VideoShape{format:PixelId::Yuv420p10Le,..s(16,16)}));
         assert!(!supports_encode(s(513, 16)));
         assert!(encode(s(16, 16), &[0; 7]).is_err());
         let packet = encode(s(16, 16), &[128; 384]).unwrap();

@@ -1,5 +1,5 @@
 //! Aligned Annex-B HEVC base-layer single-slice IDR/TRAIL access-unit framing.
-//! Fixed Main 8-bit 4:2:0 configuration, optional AUD/prefix SEI. Only header
+//! Fixed Main (8-bit) or Main10 (10-bit) 4:2:0 configuration, optional AUD/prefix SEI. Only header
 //! boundaries and selected configuration/IDs are checked: this is not entropy
 //! decode, complete slice/POC conformance, timestamp synthesis, or container I/O.
 use crate::parser::Feed;
@@ -36,13 +36,13 @@ fn inspect(bytes:&[u8],known:Option<&Config>)->Result<Parsed>{
             35 if i==0&&!aud=>{aud=true;}
             32 if vps.is_none()&&!sei&&n.len()<=MAX_CONFIG=>{
                 let v=parse_vps(&unescape(&n[2..]).data).map_err(|_|bad("HEVC VPS syntax"))?;
-                if v.max_layers_minus1!=0||v.max_layer_id!=0||v.max_sub_layers_minus1!=0||v.num_layer_sets_minus1!=0||v.ptl.profile()!=1{return Err(unsupported("HEVC Main single layer VPS"))}
+                if v.max_layers_minus1!=0||v.max_layer_id!=0||v.max_sub_layers_minus1!=0||v.num_layer_sets_minus1!=0||!matches!(v.ptl.profile(),1|2){return Err(unsupported("HEVC Main/Main10 single layer VPS"))}
                 vps=Some((n,v));
             }
             33 if vps.is_some()&&sps.is_none()&&!sei&&n.len()<=MAX_CONFIG=>{
                 let s=parse_sps(&unescape(&n[2..]).data).map_err(|_|bad("HEVC SPS syntax"))?;
-                if Some(s.vps_id)!=vps.as_ref().map(|x|x.1.id)||s.ptl.profile()!=1||s.max_sub_layers_minus1!=0||s.chroma_format_idc!=1||s.bit_depth_luma!=8||s.bit_depth_chroma!=8||s.width==0||s.height==0||s.width>4096||s.height>4096 {
-                    return Err(unsupported("HEVC Main 8bit 420 SPS"))
+                if Some(s.vps_id)!=vps.as_ref().map(|x|x.1.id)||Some(s.ptl.profile())!=vps.as_ref().map(|x|x.1.ptl.profile())||s.max_sub_layers_minus1!=0||s.chroma_format_idc!=1||!matches!((s.ptl.profile(),s.bit_depth_luma,s.bit_depth_chroma),(1,8,8)|(2,10,10))||s.width==0||s.height==0||s.width>4096||s.height>4096 {
+                    return Err(unsupported("HEVC Main/Main10 matching depth 420 SPS"))
                 }
                 sps=Some((n,s));
             }
@@ -101,7 +101,7 @@ impl Parser{
     fn fail<T>(&mut self,e:MediaError)->Result<T>{self.state=State::Failed;Err(e)}
     fn seal(&mut self,n:usize)->Result<()>{
         if n>MAX_AU.min(self.budget.limit()){return self.fail(limit("HEVC AU cap"))}
-        match inspect(&self.bytes[..n],self.config.as_ref()){
+        match std::panic::catch_unwind(std::panic::AssertUnwindSafe(||inspect(&self.bytes[..n],self.config.as_ref()))).unwrap_or_else(|_|Err(bad("HEVC parser syntax failure"))){
             Ok(p)=>{self.ready=Some((n,p));Ok(())},Err(e)=>self.fail(e)
         }
     }

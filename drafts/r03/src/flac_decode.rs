@@ -13,6 +13,10 @@ pub struct DecodedFrame {
     pub number: u64,
     pub variable: bool,
 }
+#[derive(Debug)]
+pub struct DecodedFrameWide {
+    pub pcm: Vec<i32>, pub frames:usize, pub number:u64, pub variable:bool,
+}
 fn bad(m:&'static str)->MediaError {MediaError::new(ErrorKind::InvalidData,m)}
 fn limit(m:&'static str)->MediaError {MediaError::new(ErrorKind::ResourceLimit,m)}
 fn unsupported(m:&'static str)->MediaError {MediaError::new(ErrorKind::Unsupported,m)}
@@ -128,12 +132,20 @@ fn subframe(b:&mut BitCursor<'_>,n:usize,bits:u8)->Result<Vec<i64>>{
         }
         _=>return Err(bad("reserved FLAC subframe type")),
     }
-    // Every value fits 'width', and width+wasted is at most 17.
+    // Every value fits 'width', and width+wasted is at most 25.
     if wasted!=0 {for x in &mut out {*x*=1i64<<wasted;}}
     Ok(out)
 }
 
 pub fn decode_frame(input:&[u8],rate:u32,channels:u16)->Result<DecodedFrame> {
+    let d=decode_frame_width(input,rate,channels,16)?;
+    let mut pcm=Vec::new(); pcm.try_reserve_exact(d.pcm.len()).map_err(|_|limit("FLAC PCM16 allocation"))?;
+    pcm.extend(d.pcm.into_iter().map(|x|x as i16));
+    Ok(DecodedFrame{pcm,frames:d.frames,number:d.number,variable:d.variable})
+}
+pub fn decode_frame_width(input:&[u8],rate:u32,channels:u16,width:u8)->Result<DecodedFrameWide> {
+    if !matches!(width,16|24){return Err(unsupported("FLAC requires PCM16 or PCM24 width"));}
+
     if input.len()>MAX_FLAC_FRAME_BYTES {return Err(limit("FLAC packet exceeds 64 KiB"));}
     if input.len()<8 {return Err(bad("short FLAC frame"));}
     if !(1..=0x0f_ffff).contains(&rate) || !matches!(channels,1|2) {return Err(unsupported("FLAC requires known positive rate and mono/stereo"));}
@@ -147,7 +159,7 @@ pub fn decode_frame(input:&[u8],rate:u32,channels:u16)->Result<DecodedFrame> {
     let assignment=b.read_bits(4)?;
     let coded_channels=match assignment {0..=7=>assignment+1,8..=10=>2,_=>return Err(bad("reserved FLAC channel assignment"))};
     if u64::from(channels)!=coded_channels {return Err(bad("FLAC channel assignment disagrees with profile"));}
-    match b.read_bits(3)? {0|4=>(),3=>return Err(bad("reserved FLAC sample width")),_=>return Err(unsupported("only FLAC PCM16 supported"))}
+    match b.read_bits(3)? {0=>(),4 if width==16=>(),6 if width==24=>(),3=>return Err(bad("reserved FLAC sample width")),_=>return Err(unsupported("FLAC sample width differs from selected profile"))}
     if b.read_bits(1)?!=0 {return Err(bad("reserved FLAC frame header bit"));}
     let number=number(&mut b,variable)?;
     let frames=match block_code {
@@ -172,24 +184,24 @@ pub fn decode_frame(input:&[u8],rate:u32,channels:u16)->Result<DecodedFrame> {
     let h=b.position_bits()/8;
     if b.read_bits(8)? as u8!=crc8(&input[..h]) {return Err(bad("FLAC header CRC8 mismatch"));}
 
-    let a=subframe(&mut b,frames,16+u8::from(assignment==9))?;
-    let stereo=if channels==2 {Some(subframe(&mut b,frames,16+u8::from(matches!(assignment,8|10)))?)}else{None};
+    let a=subframe(&mut b,frames,width+u8::from(assignment==9))?;
+    let stereo=if channels==2 {Some(subframe(&mut b,frames,width+u8::from(matches!(assignment,8|10)))?)}else{None};
     let padding=((8-b.position_bits()%8)%8) as u8;
     if b.read_bits(padding)?!=0 || b.remaining_bits()!=0 {return Err(bad("nonzero FLAC padding or trailing data"));}
 
     let mut pcm=Vec::new();
     pcm.try_reserve_exact(frames*usize::from(channels)).map_err(|_|limit("FLAC PCM allocation"))?;
-    let i16sample=|s|i16::try_from(s).map_err(|_|bad("restored FLAC channel outside PCM16"));
+    let restored=|s:i64|if sample_ok(s,width){Ok(s as i32)}else{Err(bad("restored FLAC channel outside selected PCM width"))};
     if let Some(other)=stereo {
         for (x,y) in a.into_iter().zip(other) {
-            // Inputs fit 16/17 bits, so these intermediates safely fit i64.
+            // Inputs fit up to 24/25 bits, so these intermediates safely fit i64.
             let (left,right)=match assignment {
                 8=>(x,x-y),9=>(x+y,y),10=>{let l=x+((y+1)>>1);(l,l-y)},_=>(x,y),
             };
-            pcm.push(i16sample(left)?); pcm.push(i16sample(right)?);
+            pcm.push(restored(left)?); pcm.push(restored(right)?);
         }
-    } else {for x in a {pcm.push(i16sample(x)?);}}
-    Ok(DecodedFrame {pcm,frames,number,variable})
+    } else {for x in a {pcm.push(restored(x)?);}}
+    Ok(DecodedFrameWide {pcm,frames,number,variable})
 }
 
 #[cfg(test)]

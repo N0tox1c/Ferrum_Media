@@ -77,7 +77,7 @@ impl ImageCodec{
         let MediaParams::Video(v)=&p.media else{return None;};
         let sz=v.coded?;let format=v.pixel_id?;
         let valid=match self.name{
-            "pgm"=>format==PixelId::Gray8,
+            "pgm"=>matches!(format,PixelId::Gray8|PixelId::Gray16Le|PixelId::Gray16Be),
             "pam"=>crate::pam13::supported(VideoShape{width:sz.width,height:sz.height,format}),
             "pbm"=>crate::pbm15::supported(VideoShape{width:sz.width,height:sz.height,format}),
             "xbm"=>crate::xbm15::supported(VideoShape{width:sz.width,height:sz.height,format}),
@@ -85,8 +85,8 @@ impl ImageCodec{
             "xwd"=>crate::xwd16::supported(VideoShape{width:sz.width,height:sz.height,format}),
             "pgmyuv"=>crate::pgmyuv16::supported(VideoShape{width:sz.width,height:sz.height,format}),
             "mjpeg"=>matches!(format,PixelId::Gray8|PixelId::Yuv444p8|PixelId::Yuv422p8|PixelId::Yuv420p8),
-            "ppm"=>format==PixelId::Rgb24,
-            "bmp"=>format==PixelId::Bgr24,
+            "ppm"=>matches!(format,PixelId::Rgb24|PixelId::Rgb48Le|PixelId::Rgb48Be),
+            "bmp"=>matches!(format,PixelId::Bgr24|PixelId::Gray8),
             "qoi"|"qtrle"=>matches!(format,PixelId::Rgb24|PixelId::Rgba8),
             "v210"|"yuv4"=>crate::packed_video::supports(self.name,VideoShape{width:sz.width,height:sz.height,format}),
             "webp"=>crate::webp09::supported(VideoShape{width:sz.width,height:sz.height,format})||(direction==Direction::Decode&&crate::webp_lossy13::supported(VideoShape{width:sz.width,height:sz.height,format})),
@@ -94,7 +94,7 @@ impl ImageCodec{
             "mpeg1video"|"mpeg2video"=>s.time_base()==TimeBase::new(1,25).ok()&&(v.nominal_fps.is_none()||v.nominal_fps==fm_core::params::FrameRate::new(25,1).ok())&&crate::mpeg1_encode12::supported(VideoShape{width:sz.width,height:sz.height,format}),
             "vp8"=>direction==Direction::Decode&&v.nominal_fps.is_none()&&crate::vp8_decode11::supported(VideoShape{width:sz.width,height:sz.height,format}),
             "vp9"=>if direction==Direction::Decode {v.nominal_fps.is_none()&&crate::vp9_decode10::supported(VideoShape{width:sz.width,height:sz.height,format})}else{v.nominal_fps.is_none()&&crate::vp9_decode10::supports_encode(VideoShape{width:sz.width,height:sz.height,format})},
-            "png"=>matches!(format,PixelId::Gray8|PixelId::Rgb24|PixelId::Rgba8),
+            "png"=>matches!(format,PixelId::Gray8|PixelId::Rgb24|PixelId::Rgba8|PixelId::Gray16Le|PixelId::Gray16Be|PixelId::Rgb48Le|PixelId::Rgb48Be|PixelId::Rgba64Le|PixelId::Rgba64Be),
             "targa"=>matches!(format,PixelId::Gray8|PixelId::Bgr24|PixelId::Bgra8),
             "gif"=>matches!(format,PixelId::Rgb24|PixelId::Rgba8),
             "tiff"|"sgi"|"pcx"=>matches!(format,PixelId::Gray8|PixelId::Rgb24),

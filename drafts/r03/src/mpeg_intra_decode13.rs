@@ -2,6 +2,7 @@
 //! Tables B.14/B.15: EOB, escape, and all 111 signed run/level codewords each.
 //! Inter pictures, scalability, interlace, and alternate scans are not supported.
 //! Square-pixel 25 Hz sequences only. MPEG-2 Main Profile Main/High Level.
+//! MPEG-2 linear/nonlinear quantiser scales and intra macroblock quantiser updates.
 //! Output consists of cropped-to-coded-extent Y, Cb, Cr bytes without timing metadata.
 use crate::video::VideoShape;
 use fm_core::{ErrorKind, MediaError, Result};
@@ -46,6 +47,11 @@ const ZZ: [usize; 64] = [
     0, 1, 8, 16, 9, 2, 3, 10, 17, 24, 32, 25, 18, 11, 4, 5, 12, 19, 26, 33, 40, 48, 41, 34, 27, 20,
     13, 6, 7, 14, 21, 28, 35, 42, 49, 56, 57, 50, 43, 36, 29, 22, 15, 23, 30, 37, 44, 51, 58, 59,
     52, 45, 38, 31, 39, 46, 53, 60, 61, 54, 47, 55, 62, 63,
+];
+// H.262, Table 7-6: nonlinear quantiser_scale values indexed by code.
+const NONLINEAR_Q: [i32; 32] = [
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16, 18, 20, 22,
+    24, 28, 32, 36, 40, 44, 48, 52, 56, 64, 72, 80, 88, 96, 104, 112,
 ];
 const DEFAULT: [i32; 64] = [
     8, 16, 19, 22, 26, 27, 29, 34, 16, 16, 22, 24, 27, 29, 34, 37, 19, 22, 26, 27, 29, 34, 34, 38,
@@ -393,7 +399,7 @@ fn block(
             return Err(bad());
         }
         let idx = ZZ[seq];
-        let mut a = v.abs() * q * mat[idx] / 8;
+        let mut a = v.abs() * q * mat[idx] / 16;
         if !m2 {
             a = (a - 1).max(0) | 1
         }
@@ -446,6 +452,7 @@ pub fn decode(codec: &str, input: &[u8], shape: VideoShape) -> Result<Vec<u8>> {
     let mut ext = false;
     let mut picext = false;
     let mut table_one = false;
+    let mut nonlinear_q = false;
     let mut ended = false;
     let mut rows = 0;
     let mut out = vec![0; shape.bytes()?];
@@ -551,9 +558,10 @@ pub fn decode(codec: &str, input: &[u8], shape: VideoShape) -> Result<Vec<u8>> {
                         return Err(uns());
                     }
                     b.get(1)?;
-                    if b.get(1)? != 1 || b.get(2)? != 0 {
+                    if b.get(1)? != 1 || b.get(1)? != 0 {
                         return Err(uns());
                     }
+                    nonlinear_q = b.get(1)? != 0;
                     table_one = b.get(1)? != 0;
                     if b.get(2)? != 0 { return Err(uns()); }
                     b.get(1)?;
@@ -575,10 +583,16 @@ pub fn decode(codec: &str, input: &[u8], shape: VideoShape) -> Result<Vec<u8>> {
                 if b.get(1)? != 0 {
                     return Err(uns());
                 }
+                let scale = |q: i32| if nonlinear_q { NONLINEAR_Q[q as usize] } else { q * 2 };
+                let mut q = scale(q);
                 let mut pred = [128; 3];
                 for col in 0..w / 16 {
-                    if b.get(1)? != 1 || b.get(1)? != 1 {
-                        return Err(uns());
+                    if b.get(1)? != 1 { return Err(uns()); }
+                    if b.get(1)? == 0 {
+                        if !m2 || b.get(1)? != 1 { return Err(uns()); }
+                        let next = b.get(5)?;
+                        if next == 0 { return Err(bad()); }
+                        q = scale(next);
                     }
                     for k in 0..6 {
                         let ch = if k < 4 { 0 } else { k - 3 };
@@ -624,6 +638,14 @@ mod tests {
     }
     const REF1: &[u8] = include_bytes!("../tools/fixtures/wave13-intra-ac.m1v");
     const REF2: &[u8] = include_bytes!("../tools/fixtures/wave13-intra-ac.m2v");
+    #[test]
+    fn nonlinear_quantiser_table_and_bounds() {
+        assert_eq!(NONLINEAR_Q[0], 0);
+        assert!(NONLINEAR_Q.windows(2).all(|p| p[0] < p[1]));
+        for (code, scale) in [(1, 1), (8, 8), (9, 10), (16, 24), (25, 64), (31, 112)] {
+            assert_eq!(NONLINEAR_Q[code], scale);
+        }
+    }
     #[test]
     fn table_one_sign_and_eob_are_distinct_from_table_zero() {
         // B.15 prefix 10 represents (0,1); unlike B.14 it is not EOB.

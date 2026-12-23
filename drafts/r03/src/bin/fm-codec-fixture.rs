@@ -51,6 +51,9 @@ fn read_bound(limit:usize)->Result<Vec<u8>> {
 }
 fn run_codec(action:&str,codec:&str,rate:u32,channels:u16,pts_ticks:i64,explicit_frames:Option<usize>)->Result<Vec<u8>> {
     let (sample_id,lane_bytes)=format(codec)?;
+    run_codec_typed(action,codec,rate,channels,pts_ticks,explicit_frames,sample_id,lane_bytes)
+}
+fn run_codec_typed(action:&str,codec:&str,rate:u32,channels:u16,pts_ticks:i64,explicit_frames:Option<usize>,sample_id:SampleId,lane_bytes:usize)->Result<Vec<u8>> {
     let stream=stream(codec,rate,channels,sample_id)?;
     let c=usize::from(channels);
     let direction=match action{"decode"=>Direction::Decode,"encode"=>Direction::Encode,_=>return Err(invalid("expected encode or decode"))};
@@ -60,7 +63,7 @@ fn run_codec(action:&str,codec:&str,rate:u32,channels:u16,pts_ticks:i64,explicit
     let selected=registry.select(&cfg)?;
     let opened=selected.open()?;
     let limit=if codec=="tta" { if action=="decode"{512*1024}else{65536*usize::from(channels)*2} }else if codec=="flac" {
-        if action=="decode"{fm_r03_draft::MAX_FLAC_FRAME_BYTES}else{fm_r03_draft::MAX_FLAC_BLOCK_FRAMES*usize::from(channels)*2}
+        if action=="decode"{fm_r03_draft::MAX_FLAC_FRAME_BYTES}else{fm_r03_draft::MAX_FLAC_BLOCK_FRAMES*usize::from(channels)*lane_bytes}
     }else if codec=="adpcm_ms"&&action=="encode" {16*1024}else{MAX_PACKET_BYTES};
     let input=read_bound(limit)?;
     let base=TimeBase::new(1,rate)?;
@@ -242,7 +245,7 @@ fn run(args:&[String])->Result<Vec<u8>> {
         return fm_r03_draft::av1_sequence_decode13::fixture_decode_high(w,h,n,&input);
     }
 
-    if args.len()==4&&matches!(args[0].as_str(),"hevc-sequence-decode"|"hevc-main10-sequence-decode"|"av1-sequence-decode"|"vp8-sequence-decode"){
+    if args.len()==4&&matches!(args[0].as_str(),"hevc-sequence-decode"|"hevc-main10-sequence-decode"|"hevc-gop-sequence-decode"|"hevc-main10-gop-sequence-decode"|"av1-sequence-decode"|"vp8-sequence-decode"){
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
         let n=args[3].parse::<usize>().map_err(|_|invalid("bad frame count"))?;
@@ -250,6 +253,8 @@ fn run(args:&[String])->Result<Vec<u8>> {
         return match args[0].as_str(){
             "hevc-sequence-decode"=>fm_r03_draft::hevc_sequence13::fixture_decode(w,h,n,&input),
             "hevc-main10-sequence-decode"=>fm_r03_draft::hevc_sequence13::fixture_decode_format(w,h,n,fm_core::layout::PixelId::Yuv420p10Le,&input),
+            "hevc-gop-sequence-decode"=>fm_r03_draft::hevc_sequence13::fixture_decode_gop(w,h,n,fm_core::layout::PixelId::Yuv420p8,&input),
+            "hevc-main10-gop-sequence-decode"=>fm_r03_draft::hevc_sequence13::fixture_decode_gop(w,h,n,fm_core::layout::PixelId::Yuv420p10Le,&input),
             "av1-sequence-decode"=>fm_r03_draft::av1_sequence_decode13::fixture_decode(w,h,n,&input),
             _=>fm_r03_draft::vp8_sequence13::fixture_decode(w,h,n,&input)
         };
@@ -286,13 +291,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         return fm_r03_draft::vp9_sequence12::fixture_encode(w,h,n,&input);
     }
 
-    if args.len()==4&&matches!(args[0].as_str(),"h264-sequence-decode"|"vp9-sequence-decode"){
+    if args.len()==4&&matches!(args[0].as_str(),"h264-sequence-decode"|"vp9-sequence-decode"|"vp9-sequence-decode-high"|"vp9-sequence-decode-12"){
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
         let n=args[3].parse::<usize>().map_err(|_|invalid("bad frame count"))?;
         let input=read_bound(16*1024*1024)?;
         return if args[0]=="h264-sequence-decode"{fm_r03_draft::h264_sequence_decode12::fixture_decode(w,h,n,&input)}
-          else{fm_r03_draft::vp9_sequence12::fixture_decode(w,h,n,&input)};
+          else if args[0]=="vp9-sequence-decode-high"{fm_r03_draft::vp9_sequence12::fixture_decode_high(w,h,n,&input)}else if args[0]=="vp9-sequence-decode-12"{fm_r03_draft::vp9_sequence12::fixture_decode_12(w,h,n,&input)}else{fm_r03_draft::vp9_sequence12::fixture_decode(w,h,n,&input)};
     }
     if args.len()==5&&args[0]=="dolby-encode"{
         let rate=args[2].parse::<u32>().map_err(|_|invalid("bad rate"))?;
@@ -522,8 +527,9 @@ fn run(args:&[String])->Result<Vec<u8>> {
         if !matches!(n,24|36){return Err(invalid("wrong ALAC cookie size"));}
         let extra=input.get(4..4+n).ok_or_else(||invalid("truncated ALAC cookie"))?;
         let data=input.get(4+n..).ok_or_else(||invalid("missing ALAC packet"))?;
+        let (sample_id,lane_bytes)=match extra[if n==24{5}else{17}]{16=>(SampleId::S16Le,2),24=>(SampleId::S24Le,3),_=>return Err(unsupported("unsupported ALAC cookie sample depth"))};
         let frames=if direction==Direction::Decode{args[3].parse::<usize>().map_err(|_|invalid("bad frames"))?}else{
-            if data.len()%(usize::from(channels)*2)!=0{return Err(invalid("incomplete ALAC PCM"));}data.len()/(usize::from(channels)*2)
+            if data.len()%(usize::from(channels)*lane_bytes)!=0{return Err(invalid("incomplete ALAC PCM"));}data.len()/(usize::from(channels)*lane_bytes)
         };
         if frames==0||frames>alac::MAX_FRAMES{return Err(invalid("ALAC fixture frame count limit"));}
         let budget=MemoryBudget::new(2*1024*1024);
@@ -531,7 +537,7 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let stream=StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Audio,"alac",StreamOptions{
             time_base:Some(base),extradata:Some(SharedBytes::copy_from_slice(&budget,extra)?),params:Some(CodecParams{
                 media:MediaParams::Audio(AudioParams{sample_rate_hz:Some(rate),channels:Some(channels),
-                sample_id:Some(SampleId::S16Le),packing:Some(SamplePacking::Interleaved)}),coding:Default::default()}),..Default::default()})?;
+                sample_id:Some(sample_id),packing:Some(SamplePacking::Interleaved)}),coding:Default::default()}),..Default::default()})?;
         let cfg=OpenConfig::new(stream,direction,BackendPolicy::Exact(Provider::NativeRust),1)?;
         let cat=catalog(&budget)?;
         let pts=Some(Timestamp::new(pts,base));let duration=Some(Timestamp::new(frames as i64,base));
@@ -549,7 +555,7 @@ fn run(args:&[String])->Result<Vec<u8>> {
             Instance::Encode(mut enc)=>{
                 let f=Frame::Audio(AudioFrame::with_typed_annotations(StreamId(0),Epoch(0),pts,
                     AudioDesc{rate,channels:layout(channels)?,samples_per_channel:frames,packing:PcmLayout::Interleaved},
-                    SampleId::S16Le,SharedBytes::copy_from_slice(&budget,data)?,FrameAnnotations::new(duration,Default::default())?)?);
+                    sample_id,SharedBytes::copy_from_slice(&budget,data)?,FrameAnnotations::new(duration,Default::default())?)?);
                 accepted(enc.push(f))?;enc.finish()?;
                 let PullOutcome::Item(packet)=enc.pull()? else{return Err(state("missing encoded ALAC packet"));};
                 if packet.pts()!=pts||packet.duration()!=duration||!matches!(enc.pull()?,PullOutcome::Eof){return Err(state("ALAC encode timing/drain mismatch"));}
@@ -616,6 +622,20 @@ fn run(args:&[String])->Result<Vec<u8>> {
         parser.finish(&token)?;
         if !matches!(parser.pull(&token)?,PullOutcome::Eof){return Err(state("MPEG audio parser missing EOF"));}
         return Ok(output.into_bytes())
+    }
+    if args.len()==5 && args[0]=="flac24-decode" {
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad channels"))?;
+        let frames=args[3].parse::<usize>().map_err(|_|invalid("bad frame count"))?;
+        let pts=args[4].parse::<i64>().map_err(|_|invalid("bad PTS"))?;
+        if frames==0||frames>fm_r03_draft::MAX_FLAC_BLOCK_FRAMES{return Err(invalid("FLAC24 fixture frame count limit"));}
+        return run_codec_typed("decode","flac",rate,channels,pts,Some(frames),SampleId::S24Le,3)
+    }
+    if args.len()==4 && args[0]=="flac24-encode" {
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad PTS"))?;
+        return run_codec_typed("encode","flac",rate,channels,pts,None,SampleId::S24Le,3)
     }
     if args.len()==5 && args[0]=="flac-decode" {
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad rate"))?;

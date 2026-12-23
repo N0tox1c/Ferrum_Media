@@ -1,7 +1,7 @@
-//! Bounded HEVC Main/Main10 Annex-B, one IDR followed by P access units.
+//! Bounded HEVC Main/Main10 Annex-B, closed GOPs, each one IDR followed by P access units.
 //! A P-slice can retain short-term pictures in its RPS, but its only active
 //! L0 reference must be the immediate predecessor. The last picture is held
-//! until finish; flush is deliberately never called between packets because
+//! until finish or marked IDR renewal; flush is never called between P packets because
 //! the dependency's flush also clears its decoded-picture buffer.
 //! No open GOP, resynchronization, or blanket HEVC conformance claim.
 use crate::video::{copy_tight, VideoShape};
@@ -93,6 +93,7 @@ use rusty_h265::{
 struct Header {
     s: Sps,
     p: Pps,
+    config: Vec<Vec<u8>>,
 }
 fn inspect<'a>(
     shape: VideoShape,
@@ -117,7 +118,9 @@ fn inspect<'a>(
                 return Err(unsupported("HEVC contradictory VUI timing"));
             }
         }
-        return Ok((n, Some(Header { s, p })));
+        let config: Vec<Vec<u8>>=n.iter().filter(|x|matches!((x[0]>>1)&63,32|33|34)).map(|x|x.to_vec()).collect();
+        if header.is_some_and(|h|h.config!=config){return Err(unsupported("HEVC IDR changes parameter sets"));}
+        return Ok((n, Some(Header { s, p,config })));
     }
     let h = header.ok_or_else(|| bad("HEVC missing IDR"))?;
     let n = nals(input)?;
@@ -177,6 +180,7 @@ struct Session {
     header: Option<Header>,
     origin: Option<(StreamId, Epoch, i64)>,
     sent: usize,
+    gop_start:usize,
     ready: std::collections::VecDeque<Frame>,
     end: bool,
     failed: bool,
@@ -190,6 +194,7 @@ impl Session {
             header: None,
             origin: None,
             sent: 0,
+            gop_start:0,
             ready: Default::default(),
             end: false,
             failed: false,
@@ -201,8 +206,8 @@ impl Session {
             || st.generated_refs != 0
             || st.incomplete_pictures != 0
             || st.skipped_rasl != 0
-            || st.slices != self.sent as u64
-            || st.pictures != expected.map_or(0, |i| i + 1) as u64
+            || st.slices != (self.sent-self.gop_start) as u64
+            || st.pictures != expected.map_or(0, |i| i + 1-self.gop_start) as u64
         {
             return Err(bad("HEVC incomplete/concealed reconstruction"));
         }
@@ -215,7 +220,7 @@ impl Session {
                 .decoder
                 .next_frame()
                 .map_err(|_| bad("HEVC missing output"))?;
-            if f.poc != i as i32 || f.pts != Some(t) {
+            if f.poc != (i-self.gop_start) as i32 || f.pts != Some(t) {
                 return Err(bad("HEVC unexpected POC/PTS"));
             }
             let out = tight(self.shape, f)?;
@@ -288,11 +293,18 @@ impl CodecBackend<Packet, Frame> for Session {
             return Err(limit("HEVC decoder scratch/output budget"));
         }
 
-        let (n, updated) = guarded(|| inspect(shape, input, self.header.as_ref(), self.sent))?;
-        if p.flags().key != (self.sent == 0) {
-            return Err(bad("HEVC key flag mismatch"));
+        let key=p.flags().key;
+        if self.sent==0&&!key{return Err(bad("HEVC initial IDR must be key-marked"));}
+        let renew=key&&self.sent!=0;
+        let local=if key{0}else{self.sent-self.gop_start};
+        let (n,updated)=guarded(||inspect(shape,input,self.header.as_ref(),local))?;
+        self.failed=true;
+        if renew{
+            guarded(||{self.decoder.flush();Ok(())})?;
+            self.harvest(self.sent.checked_sub(1))?;
+            self.decoder=Decoder::new();
+            self.gop_start=self.sent;
         }
-        self.failed = true;
         guarded(|| {
             for nal in n {
                 self.decoder
@@ -306,7 +318,7 @@ impl CodecBackend<Packet, Frame> for Session {
         }
         self.origin = Some(origin);
         self.sent += 1;
-        self.harvest(self.sent.checked_sub(2))?;
+        self.harvest(if self.sent-self.gop_start>=2 {self.sent.checked_sub(2)}else{None})?;
         self.failed = false;
         Ok(SubmitStatus::Accepted)
     }
@@ -394,7 +406,13 @@ fn fixture_config(s: VideoShape, rate: Option<FrameRate>) -> Result<OpenConfig> 
 pub fn fixture_decode(w: u32, h: u32, count: usize, input: &[u8]) -> Result<Vec<u8>> {
     fixture_decode_format(w,h,count,PixelId::Yuv420p8,input)
 }
-pub fn fixture_decode_format(w: u32, h: u32, count: usize, format:PixelId, mut input: &[u8]) -> Result<Vec<u8>> {
+pub fn fixture_decode_format(w: u32, h: u32, count: usize, format:PixelId, input: &[u8]) -> Result<Vec<u8>> {
+    fixture_impl(w,h,count,format,input,false)
+}
+pub fn fixture_decode_gop(w:u32,h:u32,count:usize,format:PixelId,input:&[u8])->Result<Vec<u8>>{
+    fixture_impl(w,h,count,format,input,true)
+}
+fn fixture_impl(w: u32, h: u32, count: usize, format:PixelId, mut input: &[u8],periodic:bool) -> Result<Vec<u8>> {
     use fm_core::codec::{Decoder as _, PushOutcome};
     use fm_core::provider::Instance;
     let s = VideoShape {
@@ -429,7 +447,7 @@ pub fn fixture_decode_format(w: u32, h: u32, count: usize, format:PixelId, mut i
         }
         let au = input.get(4..4 + n).ok_or_else(|| bad("AU extent"))?;
         input = &input[4 + n..];
-        let key = i == 0;
+        let key = i == 0 || (periodic&&nals(au)?.iter().any(|nal|matches!((nal[0]>>1)&63,19|20)));
         let pts = Timestamp::new(i as i64, clock());
         let dur = Timestamp::new(1, clock());
         let p = Packet::new(
@@ -553,6 +571,27 @@ mod tests {
         assert!(matches!(d.receive().unwrap(), PullOutcome::Eof));
         assert!(d.finish().is_err());
         assert!(d.submit(&p(0)).is_err());
+    }
+    #[test]
+    fn renewed_idr_drains_previous_gop_and_keeps_stream_clock() {
+        let mut d=Session::new(shape(),MemoryBudget::new(2<<20));
+        assert_eq!(d.submit(&pkt(0,7,3,7)).unwrap(),SubmitStatus::Accepted);
+        assert!(matches!(d.receive().unwrap(),PullOutcome::NeedInput));
+        assert_eq!(d.submit(&pkt(1,8,3,7)).unwrap(),SubmitStatus::Accepted);
+        let PullOutcome::Item(first)=d.receive().unwrap()else{panic!()};
+        assert_eq!(first.pts().unwrap().ticks(),7);
+        // Initial IDR packet reused as a new key-marked closed GOP.
+        assert_eq!(d.submit(&pkt(0,9,3,7)).unwrap(),SubmitStatus::Accepted);
+        assert_eq!(d.submit(&pkt(1,10,3,7)).unwrap(),SubmitStatus::NeedOutput);
+        let PullOutcome::Item(last)=d.receive().unwrap()else{panic!()};
+        assert_eq!(last.pts().unwrap().ticks(),8);
+        assert_eq!(d.submit(&pkt(1,10,3,7)).unwrap(),SubmitStatus::Accepted);
+        let PullOutcome::Item(first)=d.receive().unwrap()else{panic!()};
+        assert_eq!(first.pts().unwrap().ticks(),9);
+        d.finish().unwrap();
+        let PullOutcome::Item(last)=d.receive().unwrap()else{panic!()};
+        assert_eq!(last.pts().unwrap().ticks(),10);
+        assert!(matches!(d.receive().unwrap(),PullOutcome::Eof));
     }
     #[test]
     fn discontinuity_identity_and_reset() {

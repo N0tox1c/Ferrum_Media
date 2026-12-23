@@ -57,11 +57,11 @@ fn rate_field(rate:u32)->(u8,[u8;2],usize) {
     else {(0,[0;2],0)}
 }
 
-fn header(n:usize,rate:u32,channels:u16,number:u64)->([u8;16],usize) {
+fn header(n:usize,rate:u32,channels:u16,number:u64,width:u8)->([u8;16],usize) {
     let mut h=[0u8;16];
     let (rc,extra,extra_len)=rate_field(rate);
     let bc=if n<=256 {6} else {7};
-    h[..4].copy_from_slice(&[0xff,0xf9,(bc<<4)|rc,((channels-1) as u8)<<4|8]);
+    h[..4].copy_from_slice(&[0xff,0xf9,(bc<<4)|rc,((channels-1) as u8)<<4|if width==16{8}else{12}]);
     let (field,len)=number_field(number);
     h[4..4+len].copy_from_slice(&field[..len]);
     let mut i=4+len;
@@ -74,11 +74,11 @@ fn header(n:usize,rate:u32,channels:u16,number:u64)->([u8;16],usize) {
 }
 
 #[derive(Clone,Copy)]
-struct Lane<'a> { data:&'a [i16], stride:usize, index:usize, n:usize }
-impl Lane<'_> {
-    fn x(self,i:usize)->i32 {i32::from(self.data[i*self.stride+self.index])}
+struct Lane<'a,T:Copy+Into<i32>> { data:&'a [T], stride:usize, index:usize, n:usize, width:u8 }
+impl<T:Copy+Into<i32>> Lane<'_,T> {
+    fn x(self,i:usize)->i32 {self.data[i*self.stride+self.index].into()}
     // Forward finite differences. Even order 4 is bounded by
-    // sum(abs(binomial(4,k)))*32768 = 524288, safely inside i32.
+    // sum(abs(binomial(4,k)))*8388608 = 134217728, safely inside i32.
     fn residual(self,i:usize,order:usize)->i32 {
         let v=self.x(i);
         match order {
@@ -95,10 +95,10 @@ fn fold(r:i32)->u32 {if r<0 {(2*(-r)-1) as u32} else {(2*r) as u32}}
 enum Coding {Constant,Verbatim,Fixed{order:usize,k:u8}}
 #[derive(Clone,Copy,Debug)]
 struct Plan {coding:Coding,bits:usize} // includes its eight-bit subframe header
-fn plan(x:Lane<'_>)->Plan {
+fn plan<T:Copy+Into<i32>>(x:Lane<'_,T>)->Plan {
     let constant=(1..x.n).all(|i|x.x(i)==x.x(0));
-    let mut best=if constant {Plan{coding:Coding::Constant,bits:24}}
-        else {Plan{coding:Coding::Verbatim,bits:8+16*x.n}};
+    let mut best=if constant {Plan{coding:Coding::Constant,bits:8+usize::from(x.width)}}
+        else {Plan{coding:Coding::Verbatim,bits:8+usize::from(x.width)*x.n}};
     // Any fixed plan needs >= 18+n bits: 18 header bits, at least one per
     // residual, and 16 per warmup. For very short final constant blocks,
     // a fixed predictor can still beat the 24-bit constant subframe.
@@ -112,7 +112,7 @@ fn plan(x:Lane<'_>)->Plan {
         for (k,q) in quotients.into_iter().enumerate() {
             // Fixed header, warmups, Rice method (2), partition order (4),
             // Rice parameter (4); each residual uses unary q+1 and k bits.
-            let fixed=8+16*order+2+4+4+(x.n-order)*(k+1);
+            let fixed=8+usize::from(x.width)*order+2+4+4+(x.n-order)*(k+1);
             let bits=fixed as u64+q;
             if bits < best.bits as u64 {
                 best=Plan{coding:Coding::Fixed{order,k:k as u8},bits:bits as usize};
@@ -143,18 +143,18 @@ impl Bits<'_> {
         }
         Ok(())
     }
-    fn sample(&mut self,x:i32)->Result<()> {self.put(x as i16 as u16 as u32,16)}
+    fn sample(&mut self,x:i32,width:u8)->Result<()> {self.put(x as u32,width)}
 }
 
-fn subframe(bits:&mut Bits<'_>,x:Lane<'_>,p:Plan)->Result<()> {
+fn subframe<T:Copy+Into<i32>>(bits:&mut Bits<'_>,x:Lane<'_,T>,p:Plan)->Result<()> {
     let start=bits.pos;
     match p.coding {
-        Coding::Constant=>{bits.put(0,8)?;bits.sample(x.x(0))?;}
-        Coding::Verbatim=>{bits.put(2,8)?;for i in 0..x.n {bits.sample(x.x(i))?;}}
+        Coding::Constant=>{bits.put(0,8)?;bits.sample(x.x(0),x.width)?;}
+        Coding::Verbatim=>{bits.put(2,8)?;for i in 0..x.n {bits.sample(x.x(i),x.width)?;}}
         Coding::Fixed{order,k}=>{
             // zero pad, six-bit type 001xxx for fixed, no wasted-bits flag
             bits.put(((8+order)<<1) as u32,8)?;
-            for i in 0..order {bits.sample(x.x(i))?;}
+            for i in 0..order {bits.sample(x.x(i),x.width)?;}
             bits.put(0,6)?;bits.put(u32::from(k),4)?;
             for i in order..x.n {
                 let u=fold(x.residual(i,order));
@@ -173,9 +173,16 @@ fn subframe(bits:&mut Bits<'_>,x:Lane<'_>,p:Plan)->Result<()> {
 /// nonzero rate <=384000 Hz, 1..4096 sample frames, absolute 36-bit PCM
 /// starting sample number. Caller supplies the same rate in STREAMINFO.
 pub fn encode_frame(samples:&[i16],rate:u32,channels:u16,sample_number:u64)->Result<Vec<u8>> {
+    encode_width(samples,rate,channels,sample_number,16)
+}
+pub fn encode_frame24(samples:&[i32],rate:u32,channels:u16,sample_number:u64)->Result<Vec<u8>> {
+    if samples.iter().any(|&v|!(-8388608..=8388607).contains(&v)){return Err(invalid("FLAC PCM24 sample exceeds signed width"));}
+    encode_width(samples,rate,channels,sample_number,24)
+}
+fn encode_width<T:Copy+Into<i32>>(samples:&[T],rate:u32,channels:u16,sample_number:u64,width:u8)->Result<Vec<u8>> {
     if rate==0 {return Err(invalid("FLAC rate is zero"));}
     if rate>384_000 || !(1..=2).contains(&channels) {
-        return Err(MediaError::new(ErrorKind::Unsupported,"FLAC PCM16 encoder requires mono/stereo at <=384000 Hz"));
+        return Err(MediaError::new(ErrorKind::Unsupported,"FLAC PCM16/24 encoder requires mono/stereo at <=384000 Hz"));
     }
     let stride=usize::from(channels);
     if samples.is_empty() || samples.len()%stride!=0 {return Err(invalid("empty or incomplete FLAC sample frame"));}
@@ -185,8 +192,8 @@ pub fn encode_frame(samples:&[i16],rate:u32,channels:u16,sample_number:u64)->Res
         return Err(invalid("FLAC sample number/span exceeds 36 bits"));
     }
 
-    let (head,h)=header(n,rate,channels,sample_number);
-    let lane=|index|Lane{data:samples,stride,index,n};
+    let (head,h)=header(n,rate,channels,sample_number,width);
+    let lane=|index|Lane{data:samples,stride,index,n,width};
     let mut plans=[Plan{coding:Coding::Constant,bits:0};2];
     let mut total_bits=0usize;
     for (i,p) in plans[..stride].iter_mut().enumerate() {*p=plan(lane(i));total_bits+=p.bits;}
@@ -208,7 +215,19 @@ pub fn encode_frame(samples:&[i16],rate:u32,channels:u16,sample_number:u64)->Res
 #[cfg(test)]
 mod tests {
     use super::*;
-    fn selected(x:&[i16])->Coding {plan(Lane{data:x,stride:1,n:x.len(),index:0}).coding}
+    fn selected(x:&[i16])->Coding {plan(Lane{data:x,stride:1,n:x.len(),index:0,width:16}).coding}
+    #[test]
+    fn pcm24_signed_extrema_and_width_negotiation() {
+        let v=[-8388608i32,8388607,0,-1,1,1234567];
+        let f=encode_frame24(&v,48000,2,42).unwrap();
+        let d=crate::flac_decode::decode_frame_width(&f,48000,2,24).unwrap();
+        assert_eq!(d.pcm,v);
+        assert_eq!(d.number,42);
+        assert!(crate::flac_decode::decode_frame(&f,48000,2).is_err());
+        assert!(encode_frame24(&[8388608],48000,1,0).is_err());
+        assert!(encode_frame24(&[-8388609],48000,1,0).is_err());
+    }
+
     #[test]
     fn golden_constant_frame_and_check_polynomials() {
         assert_eq!(crc8(b"123456789"),0xf4);
