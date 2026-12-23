@@ -34,7 +34,7 @@ fn user_sei(rbsp:&[u8])->Result<()>{
     }
     Err(bad("HEVC SEI missing trailing bits"))
 }
-fn nals(input:&[u8])->Result<Vec<&[u8]>>{
+pub(crate) fn nals(input:&[u8])->Result<Vec<&[u8]>>{
     if input.is_empty()||input.len()>MAX_PACKET{return Err(bad("HEVC packet extent"));}
     let mut at=0;let mut out=Vec::new();
     while at<input.len(){
@@ -59,7 +59,7 @@ fn nals(input:&[u8])->Result<Vec<&[u8]>>{
     }
     Ok(out)
 }
-fn validate(shape:VideoShape,input:&[u8])->Result<Vec<&[u8]>>{
+pub(crate) fn validate(shape:VideoShape,input:&[u8])->Result<Vec<&[u8]>>{
     if !profile(shape){return Err(unsupported("HEVC geometry outside profile"));}
     let units=nals(input)?;
     let (mut vps,mut sps,mut pps):(Option<Vps>,Option<Sps>,Option<Pps>)=(None,None,None);

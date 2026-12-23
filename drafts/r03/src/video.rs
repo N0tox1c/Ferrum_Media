@@ -35,6 +35,7 @@ pub fn color_for(codec:&str)->ColorInfo {
 }
 fn image_color(codec:&str,format:PixelId)->ColorInfo {
     let c=color_for(codec);
+    if codec=="webp"&&format==PixelId::Yuv420p8{return ColorInfo{matrix:Matrix::Bt601,range:ColorRange::Limited,primaries:Primaries::Unspecified,transfer:Transfer::Unspecified};}
     if codec=="mjpeg" && format!=PixelId::Gray8{ColorInfo{matrix:Matrix::Bt601,..c}}else{c}
 }
 pub fn canonical_frame(shape:VideoShape,codec:&str,stream:StreamId,epoch:Epoch,pts:Option<Timestamp>,duration:Option<Timestamp>,payload:SharedBytes)->Result<Frame>{
@@ -77,15 +78,16 @@ impl ImageCodec{
         let sz=v.coded?;let format=v.pixel_id?;
         let valid=match self.name{
             "pgm"=>format==PixelId::Gray8,
+            "pam"=>crate::pam13::supported(VideoShape{width:sz.width,height:sz.height,format}),
             "mjpeg"=>matches!(format,PixelId::Gray8|PixelId::Yuv444p8|PixelId::Yuv422p8|PixelId::Yuv420p8),
             "ppm"=>format==PixelId::Rgb24,
             "bmp"=>format==PixelId::Bgr24,
             "qoi"|"qtrle"=>matches!(format,PixelId::Rgb24|PixelId::Rgba8),
             "v210"|"yuv4"=>crate::packed_video::supports(self.name,VideoShape{width:sz.width,height:sz.height,format}),
-            "webp"=>crate::webp09::supported(VideoShape{width:sz.width,height:sz.height,format}),
+            "webp"=>crate::webp09::supported(VideoShape{width:sz.width,height:sz.height,format})||(direction==Direction::Decode&&crate::webp_lossy13::supported(VideoShape{width:sz.width,height:sz.height,format})),
             "ffv1"=>crate::ffv1_11::supported(VideoShape{width:sz.width,height:sz.height,format}),
-            "mpeg1video"|"mpeg2video"=>direction==Direction::Encode&&s.time_base()==TimeBase::new(1,25).ok()&&(v.nominal_fps.is_none()||v.nominal_fps==fm_core::params::FrameRate::new(25,1).ok())&&crate::mpeg1_encode12::supported(VideoShape{width:sz.width,height:sz.height,format}),
-            "vp8"=>direction==Direction::Decode&&crate::vp8_decode11::supported(VideoShape{width:sz.width,height:sz.height,format}),
+            "mpeg1video"|"mpeg2video"=>s.time_base()==TimeBase::new(1,25).ok()&&(v.nominal_fps.is_none()||v.nominal_fps==fm_core::params::FrameRate::new(25,1).ok())&&crate::mpeg1_encode12::supported(VideoShape{width:sz.width,height:sz.height,format}),
+            "vp8"=>direction==Direction::Decode&&v.nominal_fps.is_none()&&crate::vp8_decode11::supported(VideoShape{width:sz.width,height:sz.height,format}),
             "vp9"=>if direction==Direction::Decode {v.nominal_fps.is_none()&&crate::vp9_decode10::supported(VideoShape{width:sz.width,height:sz.height,format})}else{v.nominal_fps.is_none()&&crate::vp9_decode10::supports_encode(VideoShape{width:sz.width,height:sz.height,format})},
             "png"=>matches!(format,PixelId::Gray8|PixelId::Rgb24|PixelId::Rgba8),
             "targa"=>matches!(format,PixelId::Gray8|PixelId::Bgr24|PixelId::Bgra8),
@@ -98,10 +100,10 @@ impl ImageCodec{
     }
     fn decode(self,shape:VideoShape,input:&[u8])->Result<Vec<u8>>{
         if input.len()>crate::MAX_CODED_VIDEO_BYTES{return Err(resource("coded image limit"));}
-        match self.name{"pgm"|"ppm"=>crate::pnm::decode(self.name,input,shape),"bmp"=>crate::bmp::decode(input,shape),"qoi"=>crate::qoi::decode(input,shape),"png"=>crate::png::decode(input,shape),"targa"=>crate::tga::decode(input,shape),"gif"=>crate::gif::decode(input,shape),"tiff"=>crate::tiff::decode(input,shape),"sgi"=>crate::sgi::decode(input,shape),"pcx"=>crate::pcx::decode(input,shape),"mjpeg"=>crate::jpeg_decode::decode(input,shape),"qtrle"=>crate::lossless_video08::decode(input,shape),"v210"|"yuv4"=>crate::packed_video::decode(self.name,input,shape),"webp"=>crate::webp09::decode(input,shape),"vp9"=>crate::vp9_decode10::decode(input,shape),"vp8"=>crate::vp8_decode11::decode(input,shape),"ffv1"=>crate::ffv1_11::decode(input,shape),_=>Err(unsupported("image provider unavailable"))}
+        match self.name{"pgm"|"ppm"=>crate::pnm::decode(self.name,input,shape),"pam"=>crate::pam13::decode(input,shape),"bmp"=>crate::bmp::decode(input,shape),"qoi"=>crate::qoi::decode(input,shape),"png"=>crate::png::decode(input,shape),"targa"=>crate::tga::decode(input,shape),"gif"=>crate::gif::decode(input,shape),"tiff"=>crate::tiff::decode(input,shape),"sgi"=>crate::sgi::decode(input,shape),"pcx"=>crate::pcx::decode(input,shape),"mjpeg"=>crate::jpeg_progressive13::decode_or_baseline(input,shape),"qtrle"=>crate::lossless_video08::decode(input,shape),"v210"|"yuv4"=>crate::packed_video::decode(self.name,input,shape),"webp"=>if shape.format==PixelId::Yuv420p8{crate::webp_lossy13::decode(input,shape)}else{crate::webp09::decode(input,shape)},"vp9"=>crate::vp9_decode10::decode(input,shape),"vp8"=>crate::vp8_decode11::decode(input,shape),"ffv1"=>crate::ffv1_11::decode(input,shape),"mpeg1video"|"mpeg2video"=>crate::mpeg_intra_decode13::decode(self.name,input,shape),_=>Err(unsupported("image provider unavailable"))}
     }
     fn encode(self,shape:VideoShape,input:&[u8])->Result<Vec<u8>>{
-        let output=match self.name{"pgm"|"ppm"=>crate::pnm::encode(self.name,shape,input),"bmp"=>crate::bmp::encode(shape,input),"qoi"=>crate::qoi::encode(shape,input),"png"=>crate::png::encode(shape,input),"targa"=>crate::tga::encode(shape,input),"gif"=>crate::gif::encode(shape,input),"tiff"=>crate::tiff::encode(shape,input),"sgi"=>crate::sgi::encode(shape,input),"pcx"=>crate::pcx::encode(shape,input),"mjpeg"=>crate::jpeg_encode::encode(shape,input),"qtrle"=>crate::lossless_video08::encode(shape,input),"v210"|"yuv4"=>crate::packed_video::encode(self.name,shape,input),"webp"=>crate::webp09::encode(shape,input),"vp9"=>crate::vp9_decode10::encode(shape,input),"ffv1"=>crate::ffv1_11::encode(shape,input),"mpeg1video"=>crate::mpeg1_encode12::encode(shape,input),"mpeg2video"=>crate::mpeg1_encode12::encode_mpeg2(shape,input),_=>Err(unsupported("image provider unavailable"))}?;
+        let output=match self.name{"pgm"|"ppm"=>crate::pnm::encode(self.name,shape,input),"pam"=>crate::pam13::encode(shape,input),"bmp"=>crate::bmp::encode(shape,input),"qoi"=>crate::qoi::encode(shape,input),"png"=>crate::png::encode(shape,input),"targa"=>crate::tga::encode(shape,input),"gif"=>crate::gif::encode(shape,input),"tiff"=>crate::tiff::encode(shape,input),"sgi"=>crate::sgi::encode(shape,input),"pcx"=>crate::pcx::encode(shape,input),"mjpeg"=>crate::jpeg_encode::encode(shape,input),"qtrle"=>crate::lossless_video08::encode(shape,input),"v210"|"yuv4"=>crate::packed_video::encode(self.name,shape,input),"webp"=>crate::webp09::encode(shape,input),"vp9"=>crate::vp9_decode10::encode(shape,input),"ffv1"=>crate::ffv1_11::encode(shape,input),"mpeg1video"=>crate::mpeg1_encode12::encode(shape,input),"mpeg2video"=>crate::mpeg1_encode12::encode_mpeg2(shape,input),_=>Err(unsupported("image provider unavailable"))}?;
         if output.len()>crate::MAX_CODED_VIDEO_BYTES{return Err(resource("coded image limit"));}
         Ok(output)
     }
@@ -162,7 +164,7 @@ impl EncodeFactory for ImageFactory{
 }
 /// Fixed native image profiles. No hardware/native OS wrapper.
 pub fn register_images(builder:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{
-    for name in ["pgm","ppm","bmp","qoi","png","targa","gif","tiff","sgi","pcx","mjpeg","qtrle","v210","yuv4","webp"]{
+    for name in ["pgm","ppm","pam","bmp","qoi","png","targa","gif","tiff","sgi","pcx","mjpeg","qtrle","v210","yuv4","webp"]{
         let f=ImageFactory{codec:ImageCodec{name},budget:budget.clone()};
         for (op,label,factory) in [(Operation::Decode,"decode",Factory::Decode(Box::new(f.clone()))),(Operation::Encode,"encode",Factory::Encode(Box::new(f)))]{
             builder.register(Capability::new(if name=="webp"{format!("image-webp.{name}.{label}")}else{format!("native.{name}.{label}")},name.into(),vec![],MediaKind::Video,op,Provider::NativeRust,env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?,factory)?;
@@ -172,7 +174,10 @@ pub fn register_images(builder:&mut CatalogBuilder,budget:&MemoryBudget)->Result
         let f=ImageFactory{codec:ImageCodec{name},budget:budget.clone()};
         builder.register(Capability::new(format!("native.{name}.encode"),name.into(),vec![],
             MediaKind::Video,Operation::Encode,Provider::NativeRust,env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?,
-            Factory::Encode(Box::new(f)))?;
+            Factory::Encode(Box::new(f.clone())))?;
+        builder.register(Capability::new(format!("native.{name}.decode"),name.into(),vec![],
+            MediaKind::Video,Operation::Decode,Provider::NativeRust,env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?,
+            Factory::Decode(Box::new(f)))?;
     }
     let f=ImageFactory{codec:ImageCodec{name:"ffv1"},budget:budget.clone()};
     builder.register(Capability::new("codec-ffv1.ffv1.decode".into(),"ffv1".into(),vec![],

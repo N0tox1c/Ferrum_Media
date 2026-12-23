@@ -1,4 +1,4 @@
-//! Narrow bounded self-contained Constrained Baseline IDR decoder, one complete
+//! Narrow bounded self-contained Baseline/Main/High 4:2:0 8-bit IDR decoder, one complete
 //! Annex-B access unit per packet. No inter prediction/reorder/partial slices.
 //! The admitted crate supplies actual inverse transform/reconstruction.
 use crate::video::{canonical_frame, VideoShape};
@@ -12,7 +12,7 @@ use fm_core::{Epoch, ErrorKind, Frame, MediaError, MemoryBudget, Packet, Result,
 fn bad(s:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidData,s)}
 fn unsupported(s:&'static str)->MediaError{MediaError::new(ErrorKind::Unsupported,s)}
 const MAX_PACKET:usize=512*1024;
-fn profile(s:VideoShape)->bool{s.format==PixelId::Yuv420p8&&(16..=640).contains(&s.width)&&(16..=480).contains(&s.height)&&s.width%16==0&&s.height%16==0}
+fn profile(s:VideoShape)->bool{s.format==PixelId::Yuv420p8&&(16..=640).contains(&s.width)&&(16..=480).contains(&s.height)&&s.width%2==0&&s.height%2==0}
 
 struct Bits{raw:Vec<u8>,n:usize}
 impl Bits {
@@ -35,11 +35,12 @@ impl Bits {
         let v=(self.n..self.n+n).fold(0,|v,i|v<<1|u32::from((self.raw[i/8]>>(7-i%8))&1)); self.n+=n; Ok(v)
     }
     fn ue(&mut self)->Result<u32>{let mut z=0;while self.read(1)?==0{z+=1;if z>20{return Err(unsupported("AVC syntax prefix exceeds limit"));}} Ok((1<<z)-1+self.read(z)?)}
+    fn se(&mut self)->Result<i32>{let v=self.ue()? as i32;Ok(if v%2==0{-(v/2)}else{(v+1)/2})}
 }
 fn validate(shape:VideoShape,input:&[u8])->Result<()> {
     if !profile(shape){return Err(unsupported("H264 unsupported geometry"));}
     if input.is_empty()||input.len()>MAX_PACKET{return Err(bad("AVC packet extent"));}
-    let mut at=0; let (mut sps,mut pps,mut idr,mut sei)=(None,None,false,false);
+    let mut high=false; let mut cabac=false; let mut at=0; let (mut sps,mut pps,mut idr,mut sei)=(None,None,false,false);
     while at<input.len(){
         let start=if input[at..].starts_with(&[0,0,0,1]){4}else if input[at..].starts_with(&[0,0,1]){3}else{return Err(bad("Annex B alignment"));};
         let off=at+start;let header=*input.get(off).ok_or_else(||bad("missing NAL"))?;
@@ -49,14 +50,26 @@ fn validate(shape:VideoShape,input:&[u8])->Result<()> {
         let mut b=Bits::new(body)?;
         match header&31{
             7 if sps.is_none()&&pps.is_none()&&header&96!=0 =>{
-                if b.read(8)?!=66||b.read(8)?&0x40==0||b.read(8)?>31{return Err(unsupported("Constrained Baseline level <=3.1 only"));}
-                let id=b.ue()?;let log_frame=b.ue()?;let poc=b.ue()?;
+                let profile_id=b.read(8)?;let flags=b.read(8)?;let level=b.read(8)?;
+                if level>31||flags&3!=0||!matches!(profile_id,66|77|100)||(profile_id==66&&flags&0x40==0){return Err(unsupported("AVC profile/level"));}
+                let id=b.ue()?;
+                cabac=profile_id!=66;high=profile_id==100;
+                if profile_id==100&&(b.ue()?!=1||b.ue()?!=0||b.ue()?!=0||b.read(1)?!=0||b.read(1)?!=0){return Err(unsupported("AVC High requires non-scaling 8-bit 4:2:0"));}
+                let log_frame=b.ue()?;let poc=b.ue()?;
                 if id>31||log_frame>12{return Err(bad("AVC SPS id/frame bits"));}
                 if poc==0{if b.ue()?>12{return Err(bad("AVC POC bits"));}}else if poc!=2{return Err(unsupported("AVC POC type"));}
                 if b.ue()?>1||b.read(1)?!=0{return Err(unsupported("AVC reference profile"));}
                 let w=b.ue()?+1;let h=b.ue()?+1;
-                if w*16!=shape.width||h*16!=shape.height||b.read(1)?!=1{return Err(unsupported("AVC coded geometry or field picture"));}
-                b.read(1)?; if b.read(1)?!=0{return Err(unsupported("AVC cropped picture"));}
+                if w>40||h>30||b.read(1)?!=1{return Err(unsupported("AVC coded geometry or field picture"));}
+                b.read(1)?;
+                let (mut width,mut height)=(w*16,h*16);
+                if b.read(1)?!=0{
+                    if !cabac{return Err(unsupported("AVC baseline crop"));}
+                    let (left,right,top,bottom)=(b.ue()?,b.ue()?,b.ue()?,b.ue()?);
+                    if left!=0||top!=0||right>=8||bottom>=8{return Err(unsupported("AVC crop window"));}
+                    width-=2*right;height-=2*bottom;
+                }
+                if (width,height)!=(shape.width,shape.height){return Err(unsupported("AVC display geometry mismatch"));}
                 // Reject display/colour changes; timing remains caller-owned.
                 if b.read(1)?!=0 {
                     if b.read(1)?!=0&&b.read(8)?!=1{return Err(unsupported("AVC non-square SAR"));}
@@ -83,8 +96,22 @@ fn validate(shape:VideoShape,input:&[u8])->Result<()> {
                 sps=Some(id);
             }
             8 if sps.is_some()&&pps.is_none()&&header&96!=0=>{
-                let id=b.ue()?;if id>255||Some(b.ue()?)!=sps||b.read(1)?!=0||b.read(1)?!=0||b.ue()?!=0{
-                    return Err(unsupported("AVC PPS requires CAVLC, no field POC, no slice groups"));
+                let id=b.ue()?;if id>255||Some(b.ue()?)!=sps||b.read(1)?!=u32::from(cabac)||b.read(1)?!=0||b.ue()?!=0{
+                    return Err(unsupported("AVC entropy mode, field POC or slice groups"));
+                }
+                if cabac{
+                    // No slice groups, redundant pictures or custom scaling lists.
+                    if b.ue()?>31||b.ue()?>31{return Err(unsupported("AVC PPS reference defaults"));}
+                    b.read(1)?;if b.read(2)?>2{return Err(bad("AVC weighted bipred mode"));}
+                    if !(-26..=25).contains(&b.se()?)||!(-26..=25).contains(&b.se()?)||!(-12..=12).contains(&b.se()?){return Err(unsupported("AVC PPS QP range"));}
+                    b.read(1)?;b.read(1)?;if b.read(1)?!=0{return Err(unsupported("AVC redundant picture"));}
+                    let trail=b.raw.len()*8-b.n;
+                    let trailer_only=trail<=8&&(b.n..b.raw.len()*8).all(|i|((b.raw[i/8]>>(7-i%8))&1)==u8::from(i==b.n));
+                    if !trailer_only {
+                        if !high{return Err(unsupported("AVC Main PPS extension"));}
+                        b.read(1)?;if b.read(1)?!=0||!(-12..=12).contains(&b.se()?){return Err(unsupported("AVC PPS scaling list or QP offset"));}
+                    }
+                    if b.read(1)?!=1||b.read((8-b.n%8)%8)?!=0||b.n!=b.raw.len()*8{return Err(bad("AVC PPS trailing bits"));}
                 }
                 pps=Some(id);
             }
@@ -162,6 +189,18 @@ mod tests{
     fn au()->Vec<u8>{
         let s="000000016742c00addec0440000003004000000c83c489e00000000168ce0fc800000165888404bfffff0f4500012fbf80";
         s.as_bytes().chunks_exact(2).map(|p|u8::from_str_radix(std::str::from_utf8(p).unwrap(),16).unwrap()).collect()
+    }
+    #[test]fn cropped_main_high_cabac_idr_geometry_and_rejections(){
+        // Independently encoded black 30x30, cropped from 32x32; unregistered SEI removed.
+        for hex in ["00000001674d400ada25eab011000003000100000300320f1226a00000000168ef0f2c80000000016588840afffef6737c0a6b6db0952c5598ff","000000016764000aacb44bd56022000003000200000300641e244d400000000168ef0f2c8b000000016588840afffef6737c0a6b6db0952c5598ff"]{
+            let au:Vec<_>=hex.as_bytes().chunks_exact(2).map(|p|u8::from_str_radix(std::str::from_utf8(p).unwrap(),16).unwrap()).collect();
+            let shape=VideoShape{width:30,height:30,format:PixelId::Yuv420p8};
+            let raw=decode_picture(shape,&au).unwrap();
+            assert!(raw[..900].iter().all(|&x|x==16));assert!(raw[900..].iter().all(|&x|x==128));
+            assert!(decode_picture(VideoShape{width:32,..shape},&au).is_err());
+            let mut nonidr=au.clone();let idx=nonidr.windows(5).position(|w|w==[0,0,0,1,0x65]).unwrap()+4;
+            nonidr[idx]=0x61;assert!(validate(shape,&nonidr).is_err());
+        }
     }
     #[test]fn ordinary_idr_reconstruction_and_extent(){
         let raw=decode_picture(shape(),&au()).unwrap();assert_eq!(raw.len(),384);

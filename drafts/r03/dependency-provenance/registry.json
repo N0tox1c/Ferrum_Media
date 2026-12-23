@@ -903,6 +903,32 @@
     "license": "MIT OR Apache-2.0",
     "license_files": [
       "LICENSE-APACHE",
+      "LICENSE-MIT",
+      "LICENSE-VP8"
+    ],
+    "locked_registry": true,
+    "name": "fabric_vp8",
+    "proc_macro": false,
+    "registry_archive_sha256": "f510daf743a2eadfa774e6dbffe2580ca36f1791a269337cd565389fb8f15c86",
+    "registry_url": "https://crates.io/crates/fabric_vp8/0.1.3",
+    "repository": "https://github.com/Wyrdloom/FabricMedia",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "e57a358d2b996f395ec76b877593144192b1ba6d905815c3f1b6914440b18ae3",
+    "verified_vendor_files": 20,
+    "version": "0.1.3"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
       "LICENSE-MIT"
     ],
     "locked_registry": true,
@@ -1241,6 +1267,38 @@
     "vendor_manifest_sha256": "cea74e30ea4688f6b421681c33e26f81b06582c707dce167746de1bd6eb187ba",
     "verified_vendor_files": 17,
     "version": "0.1.36"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "locked_registry": true,
+    "name": "jpeg-decoder",
+    "proc_macro": false,
+    "registry_archive_sha256": "00810f1d8b74be64b13dbf3db89ac67740615d6c891f0e7b6179326533011a07",
+    "registry_url": "https://crates.io/crates/jpeg-decoder/0.3.2",
+    "repository": "https://github.com/image-rs/jpeg-decoder",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/arch/mod.rs",
+        "src/arch/neon.rs",
+        "src/arch/ssse3.rs",
+        "src/arch/wasm.rs",
+        "src/decoder.rs",
+        "src/idct.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "8f168e43add33b366ae0774eb5b04e182a1f8cdcfc00b03f302597c6250748c9",
+    "verified_vendor_files": 37,
+    "version": "0.3.2"
   },
   {
     "build_scripts": [],

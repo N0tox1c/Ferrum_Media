@@ -370,3 +370,13 @@ independent I-picture encode, AC-3/E-AC-3 decode/encode (AC-3 encoder mono
 only), and aligned AVC AU framing. Linux debug/release each 263/263 Rust
 tests and 393/393 scenario checks (345 grouped + 48 separate rejections).
 Full R03 OPEN. See [Wave12 report](docs/reports/R03_PREPARATION_12.md).
+
+### R03 mainstream codec wave 13 (isolated)
+
+117 distinct mapped native Rust codec directions / 125 registered profiles.
+Added persistent HEVC/AV1/VP8 I/P decoding, native MPEG1/2 limited I-frame
+decoding, ten additional PCM wire formats in both directions, PAM, simple
+lossy WebP, progressive grayscale JPEG, AVC Main/High CABAC IDR and E-AC-3
+framing. Linux debug/release each 288/288 Rust tests and 494/494 scenario
+checks (427 grouped + 67 separate rejections), plus nested negative checks.
+Full R03 OPEN. See [Wave13 report](docs/reports/R03_PREPARATION_13.md).

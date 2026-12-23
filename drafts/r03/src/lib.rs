@@ -37,6 +37,9 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     opus09::register(&mut b,budget)?;
     opus_encode11::register(&mut b,budget)?;
     hevc_decode10::register(&mut b,budget)?;
+    hevc_sequence13::register(&mut b,budget)?;
+    av1_sequence_decode13::register(&mut b,budget)?;
+    vp8_sequence13::register(&mut b,budget)?;
     aac_encode10::register(&mut b,budget)?;
     mp3_encode10::register(&mut b,budget)?;
     Ok(b.freeze())
@@ -102,3 +105,11 @@ pub mod h264_parser12;
 pub mod mpeg1_encode12;
 pub mod vp9_sequence12;
 pub mod dolby12;
+pub mod eac3_parser13;
+pub mod hevc_sequence13;
+pub mod av1_sequence_decode13;
+pub mod vp8_sequence13;
+pub mod mpeg_intra_decode13;
+pub mod webp_lossy13;
+pub mod jpeg_progressive13;
+pub mod pam13;

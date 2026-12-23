@@ -1,8 +1,4 @@
-//! Seven native packed PCM profiles. The coded sample lane is also the decoded
-//! storage representation: signedness and endianness are specified by SampleId.
-//! IEEE-754 lanes are never parsed and reserialized here (in particular, NaN
-//! payloads and negative zero survive). No resampling, numeric conversion, or
-//! metadata projection. A bounded packet is exactly one complete sample block.
+//! Native packed PCM wire profiles. Reordering bytes or toggling the offset-binary sign bit never evaluates floating-point lanes.
 use crate::MAX_PACKET_BYTES;
 use fm_core::codec::{PullOutcome, SubmitStatus};
 use fm_core::frame::{AudioDesc, AudioFrame, ChannelLayout, FrameAnnotations, PcmLayout};
@@ -25,17 +21,44 @@ fn name(sample: SampleId) -> &'static str {
     }
 }
 
+#[derive(Clone, Copy)]
+struct Wire { codec: &'static str, sample: SampleId, reverse: bool, unsigned: bool }
+impl Wire {
+    fn native(sample: SampleId) -> Self { Self { codec:name(sample), sample, reverse:false, unsigned:false } }
+    fn transform(self, bytes:&mut [u8], encode:bool) {
+        let n=usize::from(self.sample.lane().bytes);
+        for lane in bytes.chunks_exact_mut(n) {
+            // The unsigned profiles all use signed little-endian internal lanes.
+            if encode && self.unsigned { lane[n-1] ^= 0x80; }
+            if self.reverse { lane.reverse(); }
+            if !encode && self.unsigned { lane[n-1] ^= 0x80; }
+        }
+    }
+}
+const EXTRA: [Wire;10] = [
+    Wire { codec:"pcm_s24be", sample:SampleId::S24Le, reverse:true, unsigned:false },
+    Wire { codec:"pcm_s32be", sample:SampleId::S32Le, reverse:true, unsigned:false },
+    Wire { codec:"pcm_f32be", sample:SampleId::F32Le, reverse:true, unsigned:false },
+    Wire { codec:"pcm_f64be", sample:SampleId::F64Le, reverse:true, unsigned:false },
+    Wire { codec:"pcm_u16le", sample:SampleId::S16Le, reverse:false, unsigned:true },
+    Wire { codec:"pcm_u16be", sample:SampleId::S16Le, reverse:true, unsigned:true },
+    Wire { codec:"pcm_u24le", sample:SampleId::S24Le, reverse:false, unsigned:true },
+    Wire { codec:"pcm_u24be", sample:SampleId::S24Le, reverse:true, unsigned:true },
+    Wire { codec:"pcm_u32le", sample:SampleId::S32Le, reverse:false, unsigned:true },
+    Wire { codec:"pcm_u32be", sample:SampleId::S32Le, reverse:true, unsigned:true },
+];
 fn invalid(msg: &'static str) -> MediaError { MediaError::new(ErrorKind::InvalidData, msg) }
 fn unsupported(msg: &'static str) -> MediaError { MediaError::new(ErrorKind::Unsupported, msg) }
 
 #[derive(Clone, Copy)]
-struct Format { sample: SampleId, rate: u32, layout: ChannelLayout, clock: TimeBase }
+struct Format { wire:Wire, sample: SampleId, rate: u32, layout: ChannelLayout, clock: TimeBase }
 
 impl Format {
-    fn probe(cfg: &OpenConfig, direction: Direction, sample: SampleId) -> Option<Self> {
+    fn probe(cfg: &OpenConfig, direction: Direction, wire: Wire) -> Option<Self> {
+        let sample=wire.sample;
         let s = cfg.stream();
         if cfg.direction() != direction || cfg.threads() != 1 || cfg.options().is_some()
-            || s.kind() != MediaKind::Audio || s.codec_name() != name(sample)
+            || s.kind() != MediaKind::Audio || s.codec_name() != wire.codec
             || s.extradata().is_some() || !s.side_data().is_empty()
             || !s.metadata().is_empty() || s.codec_tag().is_some()
         { return None; }
@@ -52,7 +75,7 @@ impl Format {
             || params.coding.profile.is_some() || params.coding.level.is_some()
             || params.coding.bitrate_bps.is_some_and(|b| b != bits_per_second)
         { return None; }
-        Some(Self { sample, rate, layout, clock })
+        Some(Self { wire, sample, rate, layout, clock })
     }
 
     fn count(self, bytes: usize) -> Result<usize> {
@@ -78,7 +101,7 @@ impl Format {
         Ok((pts,duration))
     }
 
-    fn decode(self, p: &Packet) -> Result<Frame> {
+    fn decode(self, p: &Packet, budget:&MemoryBudget) -> Result<Frame> {
         if !p.side_data().is_empty() || !p.metadata().is_empty() {
             return Err(unsupported("PCM decoder does not project packet annotations"));
         }
@@ -93,7 +116,9 @@ impl Format {
         // decoded-frame metadata. PCM has no inter-packet decode dependency.
         let desc = AudioDesc { rate:self.rate, channels:self.layout, samples_per_channel:samples, packing:PcmLayout::Interleaved };
         let annotation = FrameAnnotations::new(Some(duration),Default::default())?;
-        Ok(Frame::Audio(AudioFrame::with_typed_annotations(p.stream(),p.epoch(),Some(pts),desc,self.sample,p.payload().clone(),annotation)?))
+        let mut data=p.payload().clone();
+        if self.wire.reverse || self.wire.unsigned { self.wire.transform(data.make_mut_in(budget)?,false); }
+        Ok(Frame::Audio(AudioFrame::with_typed_annotations(p.stream(),p.epoch(),Some(pts),desc,self.sample,data,annotation)?))
     }
 
     fn encode(self, f:&Frame, budget: &MemoryBudget) -> Result<Packet> {
@@ -108,7 +133,8 @@ impl Format {
         let samples = self.count(a.bytes().len())?;
         if d.samples_per_channel != samples { return Err(invalid("PCM descriptor sample count mismatch")); }
         let (pts,duration) = self.timing(f.pts(),f.duration(),samples)?;
-        let payload = SharedBytes::copy_from_slice(budget,a.bytes())?;
+        let mut payload = SharedBytes::copy_from_slice(budget,a.bytes())?;
+        if self.wire.reverse || self.wire.unsigned { self.wire.transform(payload.make_mut_in(budget)?,true); }
         let header = PacketHeader { pts:Some(pts), duration:Some(duration), ..Default::default() };
         Packet::new(f.stream(),f.epoch(),payload,header,Default::default())
     }
@@ -139,10 +165,10 @@ impl<I,O,F:Fn(&I)->Result<O>> CodecBackend<I,O> for Slot<O,F> {
 }
 
 
-struct PcmFactory { sample: SampleId, budget: MemoryBudget }
+struct PcmFactory { wire: Wire, budget: MemoryBudget }
 impl PcmFactory {
     fn support(&self, cfg: &OpenConfig, direction: Direction) -> Result<Support> {
-        Ok(if Format::probe(cfg, direction, self.sample).is_some() {
+        Ok(if Format::probe(cfg, direction, self.wire).is_some() {
             Support::Supported
         } else {
             Support::Unsupported
@@ -152,28 +178,29 @@ impl PcmFactory {
 impl DecodeFactory for PcmFactory {
     fn probe(&self,cfg:&OpenConfig)->Result<Support> { self.support(cfg,Direction::Decode) }
     fn open(&self,cfg:&OpenConfig)->Result<Box<DecodeBackend>> {
-        let f=Format::probe(cfg,Direction::Decode,self.sample)
+        let f=Format::probe(cfg,Direction::Decode,self.wire)
             .ok_or_else(||unsupported("unsupported PCM decode configuration"))?;
-        Ok(Box::new(Slot::new(move |p:&Packet| f.decode(p))))
+        let budget=self.budget.clone();
+        Ok(Box::new(Slot::new(move |p:&Packet| f.decode(p,&budget))))
     }
 }
 impl EncodeFactory for PcmFactory {
     fn probe(&self,cfg:&OpenConfig)->Result<Support> { self.support(cfg,Direction::Encode) }
     fn open(&self,cfg:&OpenConfig)->Result<Box<EncodeBackend>> {
-        let f=Format::probe(cfg,Direction::Encode,self.sample)
+        let f=Format::probe(cfg,Direction::Encode,self.wire)
             .ok_or_else(||unsupported("unsupported PCM encode configuration"))?;
         let budget=self.budget.clone();
         Ok(Box::new(Slot::new(move |input:&Frame| f.encode(input,&budget))))
     }
 }
 
-/// Register fourteen executable, independent rows. The caller should discard
+/// Register thirty-four executable, independent rows. The caller should discard
 /// the unfinished builder on any error. All encoder sessions share this budget.
 pub fn register(builder:&mut CatalogBuilder, budget:&MemoryBudget)->Result<()> {
-    for sample in SampleId::ALL {
-        let codec=name(sample);
+    for wire in SampleId::ALL.into_iter().map(Wire::native).chain(EXTRA) {
+        let codec=wire.codec;
         for (dir,op) in [("decode",Operation::Decode),("encode",Operation::Encode)] {
-            let f=PcmFactory{sample,budget:budget.clone()};
+            let f=PcmFactory{wire,budget:budget.clone()};
             let factory=if op==Operation::Decode {Factory::Decode(Box::new(f))} else {Factory::Encode(Box::new(f))};
             let cap=Capability::new(format!("native.{codec}.{dir}"),codec.into(),Vec::new(),
                 MediaKind::Audio,op,Provider::NativeRust,env!("CARGO_PKG_VERSION").into(),
@@ -239,8 +266,8 @@ mod tests {
         let rows=[("pcm_u8",SampleId::U8),("pcm_s16le",SampleId::S16Le),("pcm_s16be",SampleId::S16Be),
             ("pcm_s24le",SampleId::S24Le),("pcm_s32le",SampleId::S32Le),("pcm_f32le",SampleId::F32Le),
             ("pcm_f64le",SampleId::F64Le)];
-        assert_eq!(c.descriptors().len(),14);
-        for (codec,sample) in rows {
+        assert_eq!(c.descriptors().len(),34);
+        for (codec,sample) in rows.into_iter().chain(EXTRA.map(|w|(w.codec,w.sample))) {
             for (dir,op) in [(Direction::Encode,Operation::Encode),(Direction::Decode,Operation::Decode)] {
                 let cfg=config(dir,codec,options(sample,2));
                 let sel=c.select(&cfg).unwrap();
@@ -252,6 +279,37 @@ mod tests {
                 assert_eq!(c.select(&config(dir,codec,opts)).err().unwrap().kind,ErrorKind::Unsupported);
             }
         }
+    }
+
+    #[test]
+    fn converted_decode_is_budgeted_and_preserves_wire_on_rejection() {
+        let c=catalog(&MemoryBudget::new(5));
+        let cfg=config(Direction::Decode,"pcm_u24be",options(SampleId::S24Le,2));
+        let Instance::Decode(mut d)=c.select(&cfg).unwrap().open().unwrap().instance else { panic!() };
+        let wire=[0,0,0,255,255,255];
+        let err=d.push(packet(0,&wire,1)).unwrap_err();
+        assert_eq!(err.error.kind,ErrorKind::ResourceLimit);
+        assert_eq!(err.input.payload().as_slice(),wire);
+    }
+
+    #[test]
+    fn transformed_decode_preserves_stereo_order_pts_and_duration() {
+        let budget=MemoryBudget::new(12);
+        let c=catalog(&budget);
+        let cfg=config(Direction::Decode,"pcm_u24be",options(SampleId::S24Le,2));
+        let Instance::Decode(mut d)=c.select(&cfg).unwrap().open().unwrap().instance else { panic!() };
+        let wire=[0,0,0,255,255,255,128,0,0,127,255,255];
+        let p=packet(0,&wire,2);
+        let original=p.payload().clone();
+        assert!(matches!(d.push(p),Ok(PushOutcome::Accepted)));
+        let PullOutcome::Item(frame)=d.pull().unwrap() else { panic!() };
+        assert_eq!((frame.pts(),frame.duration()),(Some(t(-90)),Some(t(2))));
+        let Frame::Audio(a)=frame else { panic!() };
+        assert_eq!(a.bytes(),[0,0,128,255,255,127,0,0,0,255,255,255]);
+        assert_eq!(original.as_slice(),wire);
+        assert_eq!(budget.used(),12);
+        drop(a);
+        assert_eq!(budget.used(),0);
     }
 
     #[test]

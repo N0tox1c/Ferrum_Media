@@ -1,0 +1,84 @@
+{
+  "candidate": "de6c20208fc98c8d2b3e5140ca3b5d622adf3dc3783c6bad0210826b7c424561",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "cases": [
+    {
+      "codec": "mpeg1video",
+      "geometry": [
+        16,
+        128
+      ],
+      "peak": 1,
+      "components": 3072,
+      "error_rms": 0.11692679333668567,
+      "input": "81a6214f1b792a29307cfebb0e487535c120c3b61c497c384923c974c9ecbc1b",
+      "oracle": "8bae07340d5f1bdefaa43f6f7ce99b495d3876fa2c7c0757d5990ec5f92ee3e3",
+      "decoded": "499e6b850effa1453b82c4bfd478188b3857b0612110f407cf11cf73a9dcf14d"
+    },
+    {
+      "codec": "mpeg1video",
+      "geometry": [
+        144,
+        16
+      ],
+      "peak": 1,
+      "components": 3456,
+      "error_rms": 0.11785113019775792,
+      "input": "725ef44d815e1acfe60ce4fd00dba2f43290de7c2561ea6352ddc5046014f0b7",
+      "oracle": "79d2733783eaed399ba2391482dddf46ff229820a107a60cce0f80693c8e538f",
+      "decoded": "e0a589c4f86e502a53732f5073b198e4a867170af104dde37c45f94097c335ab"
+    },
+    {
+      "codec": "mpeg1video",
+      "geometry": [
+        48,
+        112
+      ],
+      "peak": 1,
+      "components": 8064,
+      "error_rms": 0.13455541137449184,
+      "input": "ca304e5ca86b96f0f1d02e108d40665f582f14578c918b7f9af718bbf7fc7ca1",
+      "oracle": "7398be478fbb45ae630f8acfd1614ceb9ed83f5d451765de159fc699658897d3",
+      "decoded": "ee84d9f88289fca0db9c06188a5d50061fbe7acc9961a3a898c892276bbfe568"
+    },
+    {
+      "codec": "mpeg2video",
+      "geometry": [
+        16,
+        128
+      ],
+      "peak": 1,
+      "components": 3072,
+      "error_rms": 0.13621559198564606,
+      "input": "a0295880b73d902300c1ad250a8cf10d848149d2943d08a0911014a6d02e3136",
+      "oracle": "29adb750bf9a7e861fe61c6c5f2ac2e4c46fb533d5966bafee1ef8e70ba0e6b3",
+      "decoded": "a51d3fbc2cc97af71078d3c5523b6a1243d5ba7098d6daa78557346e980cd67c"
+    },
+    {
+      "codec": "mpeg2video",
+      "geometry": [
+        144,
+        16
+      ],
+      "peak": 1,
+      "components": 3456,
+      "error_rms": 0.13176156917368248,
+      "input": "b1d054444ce58472f4d05e79cecaf8df45f8349f7fb29d44c7037327a0d5d754",
+      "oracle": "15f85ea30362330230cc1a283065588f801fac2a759337826208631eec4f5d24",
+      "decoded": "bcf271fefb09a1534ac665f8be52352d5f20dab7139f728fc21bb42bf1b3b752"
+    },
+    {
+      "codec": "mpeg2video",
+      "geometry": [
+        48,
+        112
+      ],
+      "peak": 1,
+      "components": 8064,
+      "error_rms": 0.13269938577147591,
+      "input": "8c9e660e4a3d9e32fb418e53a5858a57b1ee07aeebed04adb7c807294892ef76",
+      "oracle": "3c6ed3d93588b5ff9c94c510eaa70b698ef50ce38a64b9c932fd98591b6238ee",
+      "decoded": "910fc33ef0f9e47c7c1e6052de096d921ddf252a4b07221f66d6fc3214129d37"
+    }
+  ]
+}

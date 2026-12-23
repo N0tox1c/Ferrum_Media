@@ -70,3 +70,25 @@ codec-patent or legal audit.
   engines; MPEG-1/2 intra-picture coding and AVC framing are newly authored
   Rust scope, not external FFmpeg wrappers. No comprehensive conformance,
   licensing, patent, or security qualification is asserted.
+
+## VP8 sequence decode (Wave13)
+- fabric_vp8 0.1.3 is MIT OR Apache-2.0, with its RFC 6386 decoder
+  credited to Google under the additional BSD notice in LICENSE-VP8.
+  The original PATENTS-VP8, LICENSE-VP8, LICENSE-MIT and LICENSE-APACHE
+  ship in drafts/r03/vendor/fabric_vp8-0.1.3. See
+  drafts/r03/dependency-provenance/WAVE13_CODECS.md for archive replay.
+- jpeg-decoder 0.3.2, The image-rs Developers, MIT OR Apache-2.0:
+  original license files in drafts/r03/vendor/jpeg-decoder-0.3.2;
+  optional Rayon disabled. Review and qualification scoped to the
+  admitted grayscale profile, not all JPEG decoding modes.
+
+## Additional video and PCM profiles (Wave13)
+- fabric_vp8 0.1.3 and jpeg-decoder 0.3.2 retained exactly, with original
+  MIT/Apache/BSD and VP8 attribution/patent notices as applicable.
+  JPEG optional Rayon disabled. The narrow grayscale profile also bounds
+  image extent to avoid dependency thread creation on larger rasters.
+- HEVC, AV1, AVC CABAC and simple lossy WebP reuse already-pinned engines;
+  MPEG1/2 intra decode, PCM wire transforms, PAM and E-AC-3 framing are
+  separately authored Rust code. External FFmpeg used only for reference.
+  See drafts/r03/dependency-provenance/WAVE13_CODECS.md. No comprehensive
+  patent/security or full codec conformance qualification is asserted.

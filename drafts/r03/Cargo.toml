@@ -9,6 +9,8 @@ rust-version = "1.85.1"
 publish = false
 
 [dependencies]
+jpeg-decoder = { version = "=0.3.2", default-features = false }
+fabric_vp8 = { version = "=0.1.3", default-features = false }
 oxideav-ac3 = { version = "=0.0.11", default-features = false }
 oxideav-core = { version = "=0.1.41", default-features = false }
 fabric_av1 = { version = "=0.1.1", default-features = false }

@@ -1,0 +1,46 @@
+{
+  "toolchain": "Rust 1.85.1 x86_64-unknown-linux-gnu",
+  "offline_locked": true,
+  "candidate_sha256": "de6c20208fc98c8d2b3e5140ca3b5d622adf3dc3783c6bad0210826b7c424561",
+  "tests": {
+    "passed": 288,
+    "failed": 0,
+    "ignored": 0
+  },
+  "manifest_sha256": "24cdfb5a6b9a3d919888e3225e027e32290f8af98c13a1e771842686e881b01b",
+  "manifest_paths_verified": 6150,
+  "dependency_archive_replay": {
+    "registry_locked": 110,
+    "pristine_local_patch_upstreams": 8,
+    "new_archives": 2,
+    "new_regular_members": 62
+  },
+  "groups": {
+    "av1_sequence_decode": 8,
+    "hevc_sequence": 3,
+    "vp8_sequence": 5,
+    "webp_lossy": 6,
+    "mpeg_intra_decode": 10,
+    "eac3_parser": 6,
+    "pcm_wire": 20,
+    "jpeg_progressive": 6,
+    "h264_cabac": 6,
+    "pam": 12
+  },
+  "separate_rejections": {
+    "hevc_sequence": 16,
+    "eac3_parser": 3
+  },
+  "nested_rejections_within_group_checks": {
+    "jpeg_progressive": 30,
+    "webp_lossy": 18,
+    "vp8_sequence": 15
+  },
+  "additional_independent_mpeg_cases": 6,
+  "remaining_findings": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0
+  },
+  "scope": "Bounded Wave13 Linux profiles only. Full R03 OPEN, no exhaustive conformance, patent/security clearance or cross-platform qualification. VP8 entropy reader may supply zeros beyond EOF per RFC, not strict entropy validation."
+}

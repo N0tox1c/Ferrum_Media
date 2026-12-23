@@ -23,9 +23,9 @@ fn accepted<T>(outcome:PushResult<T>)->Result<()> {
 fn format(codec:&str)->Result<(SampleId,usize)> {
     Ok(match codec {
         "pcm_u8"=>(SampleId::U8,1),
-        "pcm_s16le"=>(SampleId::S16Le,2),"pcm_s16be"=>(SampleId::S16Be,2),
-        "pcm_s24le"=>(SampleId::S24Le,3),"pcm_s32le"=>(SampleId::S32Le,4),
-        "pcm_f32le"=>(SampleId::F32Le,4),"pcm_f64le"=>(SampleId::F64Le,8),
+        "pcm_s16le"|"pcm_u16le"|"pcm_u16be"=>(SampleId::S16Le,2),"pcm_s16be"=>(SampleId::S16Be,2),
+        "pcm_s24le"|"pcm_s24be"|"pcm_u24le"|"pcm_u24be"=>(SampleId::S24Le,3),"pcm_s32le"|"pcm_s32be"|"pcm_u32le"|"pcm_u32be"=>(SampleId::S32Le,4),
+        "pcm_f32le"|"pcm_f32be"=>(SampleId::F32Le,4),"pcm_f64le"|"pcm_f64be"=>(SampleId::F64Le,8),
         "pcm_mulaw"|"pcm_alaw"|"adpcm_ima_wav"|"adpcm_ms"|"flac"|"tta"|"adpcm_ima_qt"|"alac"=>(SampleId::S16Le,2),
         _=>return Err(unsupported("fixture codec not registered in this wave"))
     })
@@ -217,6 +217,41 @@ fn run_audio_sequence(codec:&str,rate:u32,channels:u16)->Result<Vec<u8>> {
     Ok(output)
 }
 fn run(args:&[String])->Result<Vec<u8>> {
+    if args.len()==4&&matches!(args[0].as_str(),"hevc-sequence-decode"|"av1-sequence-decode"|"vp8-sequence-decode"){
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad frame count"))?;
+        let input=read_bound(32*(512*1024+4))?;
+        return match args[0].as_str(){
+            "hevc-sequence-decode"=>fm_r03_draft::hevc_sequence13::fixture_decode(w,h,n,&input),
+            "av1-sequence-decode"=>fm_r03_draft::av1_sequence_decode13::fixture_decode(w,h,n,&input),
+            _=>fm_r03_draft::vp8_sequence13::fixture_decode(w,h,n,&input)
+        };
+    }
+
+    if (args.len()==1||args.len()==2)&&args[0]=="eac3-parse"{
+        use fm_r03_draft::eac3_parser13::{Parser,AccessUnit};
+        use fm_core::cancellation::CancellationSource;
+        let chunk=if args.len()==2{args[1].parse::<usize>().map_err(|_|invalid("bad EAC3 chunk"))?}else{17};
+        if !(1..=65536).contains(&chunk){return Err(invalid("EAC3 chunk outside 1..65536"))}
+        let input=read_bound(16*1024*1024)?;let mut pos=0;let mut out=Vec::new();let mut count=0usize;
+        let token=CancellationSource::new(None).token();let mut p=Parser::new(StreamId(0),Epoch(0),Some(0),MemoryBudget::new(8192));
+        let mut record=|a:AccessUnit|->Result<()>{
+            count+=1;if count>8192{return Err(invalid("EAC3 record cap"))}
+            let q=a.packet;let h=a.header;let pts=q.pts().ok_or_else(||state("missing EAC3 PTS"))?;
+            if q.dts()!=Some(pts)||q.duration()!=Some(Timestamp::new(i64::from(h.samples_per_frame),pts.base())){return Err(state("EAC3 clock mismatch"))}
+            out.extend_from_slice(&a.epoch_byte_offset.to_be_bytes());
+            out.extend_from_slice(&(h.frame_bytes as u32).to_be_bytes());out.extend_from_slice(&h.sample_rate.to_be_bytes());
+            out.extend_from_slice(&h.channels.to_be_bytes());out.extend_from_slice(&h.samples_per_frame.to_be_bytes());
+            out.extend_from_slice(&pts.ticks().to_be_bytes());out.extend_from_slice(q.payload().as_slice());Ok(())
+        };
+        while pos<input.len(){let end=(pos+chunk).min(input.len());let fed=p.feed(&input[pos..end],&token)?;pos+=fed.consumed;
+            match p.pull(&token)?{PullOutcome::Item(a)=>record(a)?,PullOutcome::NeedInput if fed.consumed>0=>{},_=>return Err(state("EAC3 parser failed to progress"))}
+        }
+        p.finish(&token)?;loop{match p.pull(&token)?{PullOutcome::Item(a)=>record(a)?,PullOutcome::Eof=>break,PullOutcome::NeedInput=>return Err(state("EAC3 parser input after finish"))}}
+        return Ok(out);
+    }
+
     if args.len()==4&&args[0]=="vp9-sequence-encode"{
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad VP9 width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad VP9 height"))?;
