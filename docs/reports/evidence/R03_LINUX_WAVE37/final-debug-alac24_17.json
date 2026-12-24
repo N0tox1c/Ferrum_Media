@@ -1,0 +1,98 @@
+{
+  "profile": "ALAC native PCM24 mono/stereo; no container claim",
+  "candidate": "67d575ba729c4a45a762abef86d32d783a1b88b0cb5aaf5b1390989de2385871",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "channels": 1,
+      "pattern": "smooth",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        1,
+        1
+      ],
+      "native_packet_bytes": [
+        6659,
+        342
+      ],
+      "raw_sha": "ed1cad33704568da3af1d758de6334e6cd9fba5162c7f9f1ef2578a89ce63bbf"
+    },
+    {
+      "channels": 1,
+      "pattern": "noise",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        0,
+        0
+      ],
+      "native_packet_bytes": [
+        12292,
+        485
+      ],
+      "raw_sha": "0f6ca35b60a6db62d35c4917d4427f7581573bc978d5b95dc94444797157ccac"
+    },
+    {
+      "channels": 1,
+      "pattern": "constant",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        1,
+        1
+      ],
+      "native_packet_bytes": [
+        53,
+        57
+      ],
+      "raw_sha": "a24cef14e50263e26fa6199192ba10ae9474f04d2d2346de9568c8ed2dbff1d5"
+    },
+    {
+      "channels": 2,
+      "pattern": "smooth",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        1,
+        1
+      ],
+      "native_packet_bytes": [
+        13409,
+        671
+      ],
+      "raw_sha": "f252e46b082b010788d301e12365b8710f0ed23f1b967bb63ffcf81628db855b"
+    },
+    {
+      "channels": 2,
+      "pattern": "noise",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        0,
+        0
+      ],
+      "native_packet_bytes": [
+        24580,
+        962
+      ],
+      "raw_sha": "4bd7441b72e7dcb2bb20379527a183b38fb7b3adaf536750962d605ad934effb"
+    },
+    {
+      "channels": 2,
+      "pattern": "constant",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        1,
+        1
+      ],
+      "native_packet_bytes": [
+        100,
+        104
+      ],
+      "raw_sha": "db91f44f69f96fcd83821f06ee526b5bc3132bfbe2fc58fcc78ff874f2fa0aa7"
+    }
+  ]
+}

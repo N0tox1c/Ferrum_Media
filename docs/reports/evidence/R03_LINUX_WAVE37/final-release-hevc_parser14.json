@@ -1,0 +1,94 @@
+{
+  "scope": "HEVC Main aligned single-slice IDR/TRAIL access-unit framing, not decoding or PTS synthesis",
+  "passed": 4,
+  "binaries": {
+    "candidate": "70ac68298bac076950df4a2217d9c2d81ab4f3209c17ddcf51eb95b88eff157f",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+    "fixture_generator": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+  },
+  "cases": [
+    {
+      "name": "x265:32x32:aud0",
+      "result": "PASS",
+      "pictures": 8,
+      "keyframes": 2,
+      "bytes": 4970,
+      "chunks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        17,
+        257,
+        65536
+      ],
+      "fixture_sha256": "d9baded8474907e8ee65110f96a850a4e530a98dbd0a8b9df2688efb3856f729",
+      "decoded_sha256": "2f02136df7d608f215e6483637f9c3bd2a37b88001fd031b45a19c142db76547"
+    },
+    {
+      "name": "x265:64x48:aud1",
+      "result": "PASS",
+      "pictures": 13,
+      "keyframes": 3,
+      "bytes": 9023,
+      "chunks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        17,
+        257,
+        65536
+      ],
+      "fixture_sha256": "d58d7fef652cdcecab81765bc7982d8e2914cd47082588b44398795034825a71",
+      "decoded_sha256": "77c0a76032e75c52f010424122e1349bf67c71f844d4b71e588128ef734a782a"
+    },
+    {
+      "name": "x265:96x64:aud0",
+      "result": "PASS",
+      "pictures": 16,
+      "keyframes": 4,
+      "bytes": 13227,
+      "chunks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        17,
+        257,
+        65536
+      ],
+      "fixture_sha256": "458643421b53fe75f6eed4d108598beef814baf9e6ff28e8910e7dbb0e79fee8",
+      "decoded_sha256": "40873fe0b6ea9916350e3ad0daab10db48cdec3899f069b32f616362194d0808"
+    },
+    {
+      "name": "x265:128x96:aud1",
+      "result": "PASS",
+      "pictures": 11,
+      "keyframes": 3,
+      "bytes": 11770,
+      "chunks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        17,
+        257,
+        65536
+      ],
+      "fixture_sha256": "1701bde213a6e28a70ba5b712051362ddbc4ef38767bed3f3ca8d1451cbbc53d",
+      "decoded_sha256": "00539bd3e1def67f17e379d300f53391bdc286f58de17541c57909d1ba6add0f"
+    }
+  ],
+  "rejected": [
+    "bad-alignment",
+    "missing-config",
+    "truncated-prefix",
+    "unsupported-nal"
+  ]
+}

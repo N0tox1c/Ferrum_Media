@@ -280,3 +280,5 @@ pub mod h261_ip_decode35;
 pub mod hevc_multiref35;
 
 pub mod sbc_parser36;
+
+pub mod mjpegadump37;

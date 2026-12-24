@@ -629,3 +629,14 @@ SBC elementary framing. No dependency changes. Linux debug/release each
 501/501 Rust tests, 4,120/4,120 checks (2,674 grouped + 1,446 rejections);
 independent review PASS in scoped tests. Full R03 OPEN.
 See [Wave36 report](docs/reports/R03_PREPARATION_36.md).
+
+### R03 mainstream and professional codec wave 37 (isolated)
+
+209 mapped FFmpeg codec directions / 254 registered native profiles
+(210 distinct native directions including PSX E extension), 23 parser
+and 24 BSF registrations. Added ALAC PCM32 surround D, WavPack S24 D/E,
+MPEG4 ASP default quantization matrix I/P/B decode, AV1 High YUV444p8
+hierarchical temporal D/E and MJPEG-A header-insertion BSF. No dependency
+changes. Linux debug/release each 502/502 Rust tests, 4,385/4,385 checks
+(2,802 grouped + 1,583 rejections); independent review PASS in scoped
+checks. Full R03 OPEN. See [Wave37 report](docs/reports/R03_PREPARATION_37.md).

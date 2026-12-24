@@ -269,10 +269,10 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let input=read_bound(16*1024*1024)?;
         return fm_r03_draft::mpeg4_ip_encode30::fixture_encode(w,h,n,&input);
     }
-    if args.len()==3&&matches!(args[0].as_str(),"mpeg4-ipb-decode"|"mpeg4-qpel-ipb-decode"){
+    if args.len()==3&&matches!(args[0].as_str(),"mpeg4-ipb-decode"|"mpeg4-qpel-ipb-decode"|"mpeg4-matrix-ipb-decode"){
         let w=args[1].parse::<u16>().map_err(|_|invalid("bad video width"))?;
         let h=args[2].parse::<u16>().map_err(|_|invalid("bad video height"))?;
-        return fm_r03_draft::mpeg4_ipb32::fixture_mode(w,h,&read_bound(16*1024*1024)?,args[0]=="mpeg4-qpel-ipb-decode");
+        return fm_r03_draft::mpeg4_ipb32::fixture_extended(w,h,&read_bound(16*1024*1024)?,args[0]=="mpeg4-qpel-ipb-decode",args[0]=="mpeg4-matrix-ipb-decode");
     }
     if args.len()==3&&args[0]=="mpeg4-ip-decode"{
         let w=args[1].parse::<u16>().map_err(|_|invalid("bad MPEG4 width"))?;
@@ -292,7 +292,7 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let input=read_bound(16*1024*1024)?;
         return fm_r03_draft::h263_ip27::fixture(w,h,&input);
     }
-    if args.len()==4&&matches!(args[0].as_str(),"wavpack-decode"|"wavpack-encode"){
+    if args.len()==4&&matches!(args[0].as_str(),"wavpack-decode"|"wavpack-encode"|"wavpack24-decode"|"wavpack24-encode"){
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad WavPack rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad WavPack channels"))?;
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad WavPack PTS"))?;
@@ -675,6 +675,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad parser chunk"))?;
         return fm_r03_draft::gsm_parser34::fixture_parser(chunk,&read_bound(16*1024*1024)?);
     }
+    if args.len()==4&&matches!(args[0].as_str(),"av1-hierarchical444-encode37"|"av1-hierarchical444-decode37"){
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        let input=read_bound(16*1024*1024)?;
+        return if args[0]=="av1-hierarchical444-encode37"{fm_r03_draft::av1_hierarchical30::fixture_encode444(w,h,n,&input)}else{fm_r03_draft::av1_hierarchical_decode31::fixture_decode444(w,h,n,&input)};
+    }
     if args.len()==4&&args[0]=="av1-hierarchical10-decode34"{
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
@@ -719,6 +726,7 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad MJPEG parser chunk"))?;
         return fm_r03_draft::mjpeg_parser35::fixture_parser(chunk,&read_bound(16*1024*1024)?);
     }
+    if args==["mjpegadump37"]{return fm_r03_draft::mjpegadump37::fixture(&read_bound(16*1024*1024)?);}
     if args==["mjpeg2jpeg35"]{
         return fm_r03_draft::mjpeg2jpeg35::fixture(&read_bound(16*1024*1024)?);
     }

@@ -19,28 +19,30 @@ const ENC:&str="rav1e.av1.hierarchical.encode";
 const PROFILE:&str="hierarchical-gop8";
 const ENC10:&str="rav1e.av1.hierarchical10.encode";
 const PROFILE10:&str="hierarchical-gop8-10bit";
+const ENC444:&str="rav1e.av1.hierarchical444.encode";
+const PROFILE444:&str="hierarchical-gop8-444";
 const GOP:usize=8;
 fn no(m:&'static str)->MediaError{MediaError::new(ErrorKind::Unsupported,m)}
 fn cap(m:&'static str)->MediaError{MediaError::new(ErrorKind::ResourceLimit,m)}
 fn internal(m:&'static str)->MediaError{MediaError::new(ErrorKind::Internal,m)}
 fn state(m:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidState,m)}
 fn clock()->TimeBase{TimeBase::new(1,25).unwrap()}
-fn profile(s:VideoShape)->bool{matches!(s.format,PixelId::Yuv420p8|PixelId::Yuv420p10Le)&&(16..=160).contains(&s.width)&&(16..=128).contains(&s.height)&&s.width%2==0&&s.height%2==0}
+fn profile(s:VideoShape)->bool{matches!(s.format,PixelId::Yuv420p8|PixelId::Yuv420p10Le|PixelId::Yuv444p8)&&(16..=160).contains(&s.width)&&(16..=128).contains(&s.height)&&s.width%2==0&&s.height%2==0}
 fn shape_for(c:&OpenConfig)->Option<VideoShape>{
  let s=c.stream();if c.direction()!=Direction::Encode||c.threads()!=1||c.options().is_some()||s.kind()!=MediaKind::Video||s.codec_name()!="av1"||s.time_base()!=Some(clock())||s.codec_tag().is_some()||s.extradata().is_some()||!s.metadata().is_empty()||!s.side_data().is_empty(){return None}
  let p=s.params()?;if p.coding.level.is_some()||p.coding.bitrate_bps.is_some(){return None}let MediaParams::Video(v)=&p.media else{return None};if v.nominal_fps!=FrameRate::new(25,1).ok(){return None}
- let z=v.coded?;let shape=VideoShape{width:z.width,height:z.height,format:v.pixel_id?};(profile(shape)&&matches!(&p.coding.profile, Some(ProfileId::Named(x)) if x==if shape.format==PixelId::Yuv420p10Le {PROFILE10}else{PROFILE})).then_some(shape)
+ let z=v.coded?;let shape=VideoShape{width:z.width,height:z.height,format:v.pixel_id?};(profile(shape)&&matches!(&p.coding.profile, Some(ProfileId::Named(x)) if x==match shape.format {PixelId::Yuv420p10Le=>PROFILE10,PixelId::Yuv444p8=>PROFILE444,_=>PROFILE})).then_some(shape)
 }
 fn context<T:rav1e::prelude::Pixel>(s:VideoShape)->Result<Context<T>>{
  if !profile(s){return Err(no("AV1 hierarchical shape"))}
- let mut e=EncoderConfig::with_speed_preset(10);e.width=s.width as usize;e.height=s.height as usize;e.bit_depth=if s.format==PixelId::Yuv420p10Le{10}else{8};e.pixel_range=PixelRange::Limited;
+ let mut e=EncoderConfig::with_speed_preset(10);e.width=s.width as usize;e.height=s.height as usize;e.bit_depth=if s.format==PixelId::Yuv420p10Le{10}else{8};e.pixel_range=PixelRange::Limited;if s.format==PixelId::Yuv444p8 {e.chroma_sampling=rav1e::prelude::ChromaSampling::Cs444;}
  e.still_picture=false;e.enable_timing_info=true;e.time_base=Rational::new(1,25);e.low_latency=false;e.min_key_frame_interval=GOP as u64;e.max_key_frame_interval=GOP as u64;e.quantizer=24;e.bitrate=0;
  catch_unwind(AssertUnwindSafe(||Config::new().with_encoder_config(e).with_threads(1).new_context())).map_err(|_|internal("rav1e context panic"))?.map_err(|_|internal("rav1e hierarchical initialization"))
 }
 #[derive(Clone,Copy,Debug,Default,PartialEq,Eq)]
 struct Tu{key:bool,hidden:usize,existing:bool}
 /// Inspect only trusted rav1e output; cap packet and OBU lengths and guarantee one shown picture at the end.
-fn inspect(mut bytes:&[u8])->Result<Tu>{
+fn inspect_profile(mut bytes:&[u8],seq_profile:u8)->Result<Tu>{
  if bytes.is_empty()||bytes.len()>MAX_PACKET{return Err(cap("AV1 TU extent"))}
  let mut got=Tu::default();let mut td=false;let mut seq=false;let mut shown=false;let mut obus=0;
  while let Some((&h,rest))=bytes.split_first(){
@@ -49,7 +51,7 @@ fn inspect(mut bytes:&[u8])->Result<Tu>{
   let (p,r)=bytes.split_at_checked(n).ok_or_else(||internal("AV1 truncated OBU"))?;bytes=r;
   match(h>>3)&15{
    2 if obus==1&&p.is_empty()=>td=true,
-   1 if td&&obus==2&&!seq&&p.first().is_some_and(|x|x>>3==0)=>seq=true,
+   1 if td&&obus==2&&!seq&&p.first().is_some_and(|x|x>>3==(seq_profile<<2))=>seq=true,
    3 if td&&!seq&&p.first().is_some_and(|x|x&0x80!=0)=>{got.existing=true;shown=true;}
    6 if td&&!p.is_empty()=>{
     let x=p[0];if x&0x80!=0{return Err(internal("AV1 unexpected frame OBU show-existing"))}
@@ -62,6 +64,8 @@ fn inspect(mut bytes:&[u8])->Result<Tu>{
  }
  if !td||!shown||seq!=got.key{return Err(internal("AV1 temporal unit missing display or sequence header"))}Ok(got)
 }
+#[cfg(test)]
+fn inspect(bytes:&[u8])->Result<Tu>{inspect_profile(bytes,0)}
 #[derive(Clone,Copy)]
 struct Meta{stream:StreamId,epoch:Epoch,pts:Timestamp,duration:Timestamp}
 struct Session<T:rav1e::prelude::Pixel>{shape:VideoShape,budget:MemoryBudget,ctx:Context<T>,queued:VecDeque<Meta>,sent:usize,returned:usize,origin:Option<(StreamId,Epoch,i64)>,draining:bool,ended:bool,failed:bool}
@@ -85,8 +89,8 @@ impl<T:rav1e::prelude::Pixel> CodecBackend<Frame,Packet> for Session<T>{
   if bw==2 && raw.chunks_exact(2).any(|p|p[1]>3){return Err(no("AV1 10-bit sample exceeds 1023"))}
   self.failed=true;
   catch_unwind(AssertUnwindSafe(||{
-    let mut f=self.ctx.new_frame();let (y,uv)=raw.split_at(w*h*bw);let(u,v)=uv.split_at(w*h*bw/4);
-    for (p,(src,stride)) in f.planes.iter_mut().zip([(y,w),(u,w/2),(v,w/2)]){p.copy_from_raw_u8(src,stride*bw,bw);}
+    let mut f=self.ctx.new_frame();let (y,uv)=raw.split_at(w*h*bw);let cw=if self.shape.format==PixelId::Yuv444p8{w}else{w/2};let ch=if self.shape.format==PixelId::Yuv444p8{h}else{h/2};let(u,v)=uv.split_at(cw*ch*bw);
+    for (p,(src,stride)) in f.planes.iter_mut().zip([(y,w),(u,cw),(v,cw)]){p.copy_from_raw_u8(src,stride*bw,bw);}
     self.ctx.send_frame(f)
   })).map_err(|_|internal("rav1e hierarchical submit panic"))?.map_err(|_|internal("rav1e hierarchical submit"))?;
   self.queued.push_back(Meta{stream:frame.stream(),epoch:frame.epoch(),pts,duration});self.sent+=1;self.origin=Some(id);self.failed=false;Ok(SubmitStatus::Accepted)
@@ -100,7 +104,7 @@ impl<T:rav1e::prelude::Pixel> CodecBackend<Frame,Packet> for Session<T>{
    match got{
     Ok(p)=>{
      let m=*self.queued.front().ok_or_else(||internal("AV1 hierarchical output without input"))?;
-     let t=inspect(&p.data)?;
+     let t=inspect_profile(&p.data,u8::from(self.shape.format==PixelId::Yuv444p8))?;
      if p.input_frameno!=self.returned as u64||t.key!=(self.returned%GOP==0)||!matches!(p.frame_type,FrameType::KEY|FrameType::INTER)||(p.frame_type==FrameType::KEY)!=t.key{return Err(internal("AV1 hierarchical TU order/type mismatch"))}
      let pkt=Packet::new(m.stream,m.epoch,SharedBytes::copy_from_slice(&self.budget,&p.data)?,PacketHeader{pts:Some(m.pts),dts:Some(m.pts),duration:Some(m.duration),flags:PacketFlags{key:t.key,..Default::default()},..Default::default()},Default::default())?;
      self.queued.pop_front();self.returned+=1;self.failed=false;return Ok(PullOutcome::Item(pkt))
@@ -120,13 +124,14 @@ impl EncodeFactory for Native{
  fn probe(&self,c:&OpenConfig)->Result<Support>{Ok(if shape_for(c).is_some_and(|s|s.format==self.1){Support::Supported}else{Support::Unsupported})}
  fn open(&self,c:&OpenConfig)->Result<Box<EncodeBackend>>{let s=shape_for(c).filter(|s|s.format==self.1).ok_or_else(||no("AV1 hierarchical configuration"))?;if s.format==PixelId::Yuv420p10Le{Ok(Box::new(Session::<u16>::new(s,self.0.clone())?))}else{Ok(Box::new(Session::<u8>::new(s,self.0.clone())?))}}
 }
-pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{for (id,fmt) in [(ENC,PixelId::Yuv420p8),(ENC10,PixelId::Yuv420p10Le)]{b.register(Capability::new(id.into(),"av1".into(),vec![],MediaKind::Video,Operation::Encode,Provider::NativeRust,"0.8.1".into(),0,Availability::DeclaredAvailable)?,Factory::Encode(Box::new(Native(budget.clone(),fmt))))?;}Ok(())}
+pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{for (id,fmt) in [(ENC,PixelId::Yuv420p8),(ENC10,PixelId::Yuv420p10Le),(ENC444,PixelId::Yuv444p8)]{b.register(Capability::new(id.into(),"av1".into(),vec![],MediaKind::Video,Operation::Encode,Provider::NativeRust,"0.8.1".into(),0,Availability::DeclaredAvailable)?,Factory::Encode(Box::new(Native(budget.clone(),fmt))))?;}Ok(())}
 fn cfg(s:VideoShape,profile:&str)->Result<OpenConfig>{
  use fm_core::params::{CodecParams,CodedSize,VideoParams,CodingHints};use fm_core::provider::BackendPolicy;use fm_core::stream::StreamOptions;
  OpenConfig::new(fm_core::StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Video,"av1",StreamOptions{time_base:Some(clock()),params:Some(CodecParams{media:MediaParams::Video(VideoParams{coded:Some(CodedSize{width:s.width,height:s.height}),pixel_id:Some(s.format),nominal_fps:FrameRate::new(25,1).ok()}),coding:CodingHints{profile:Some(ProfileId::Named(profile.into())),..Default::default()}}),..Default::default()})?,Direction::Encode,BackendPolicy::Exact(Provider::NativeRust),1)
 }
 pub fn fixture_encode(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>{fixture(w,h,count,input,PixelId::Yuv420p8,PROFILE,ENC)}
 pub fn fixture_encode10(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>{fixture(w,h,count,input,PixelId::Yuv420p10Le,PROFILE10,ENC10)}
+pub fn fixture_encode444(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>{fixture(w,h,count,input,PixelId::Yuv444p8,PROFILE444,ENC444)}
 fn fixture(w:u32,h:u32,count:usize,input:&[u8],format:PixelId,profile_name:&str,id:&str)->Result<Vec<u8>>{
  use fm_core::codec::{Encoder,PushOutcome};use fm_core::provider::Instance;
  let s=VideoShape{width:w,height:h,format};if !profile(s)||!(1..=MAX_FRAMES).contains(&count)||s.bytes()?.checked_mul(count)!=Some(input.len()){return Err(no("AV1 hierarchical fixture extent"))}

@@ -1,0 +1,87 @@
+{
+  "status": "PASS_BOUNDED",
+  "candidate_sha256": "70ac68298bac076950df4a2217d9c2d81ab4f3209c17ddcf51eb95b88eff157f",
+  "reference_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "reference_version": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "passed": 10,
+  "cases": [
+    {
+      "width": 1,
+      "height": 1,
+      "operation": "ffmpeg-pal8",
+      "components": 3,
+      "raster_sha256": "2c8d07cd986f58eb210bd800133d6645c7340c59865377c8ea431cebca0b3113"
+    },
+    {
+      "width": 17,
+      "height": 19,
+      "operation": "ffmpeg-pal8",
+      "components": 969,
+      "raster_sha256": "209f5ae55bb602c0f06499f6c5374d2e8c56347b721359d567851d039fb2643e"
+    },
+    {
+      "width": 258,
+      "height": 3,
+      "operation": "ffmpeg-pal8",
+      "components": 2322,
+      "raster_sha256": "6e5c3516be763e2c0ffebdf906b487a2f013ad19ff5a0354eda1b90a73c4573b"
+    },
+    {
+      "width": 17,
+      "height": 5,
+      "operation": "independent-bi-rgb-1-top",
+      "components": 255,
+      "raster_sha256": "73da6dc4cd3db9f669b833cc78323623fea53f24f5143363b41cdcc3b17e99d5"
+    },
+    {
+      "width": 17,
+      "height": 5,
+      "operation": "independent-bi-rgb-1-bottom",
+      "components": 255,
+      "raster_sha256": "73da6dc4cd3db9f669b833cc78323623fea53f24f5143363b41cdcc3b17e99d5"
+    },
+    {
+      "width": 17,
+      "height": 5,
+      "operation": "independent-bi-rgb-4-top",
+      "components": 255,
+      "raster_sha256": "12a08c5cf9957275e9042e85f87ac6609fd0f2c2d173f95c3175b98e04519fb6"
+    },
+    {
+      "width": 17,
+      "height": 5,
+      "operation": "independent-bi-rgb-4-bottom",
+      "components": 255,
+      "raster_sha256": "12a08c5cf9957275e9042e85f87ac6609fd0f2c2d173f95c3175b98e04519fb6"
+    },
+    {
+      "width": 17,
+      "height": 5,
+      "operation": "independent-bi-rgb-8-top",
+      "components": 255,
+      "raster_sha256": "392edf84c758263d7f997fed31984bb646d17e38b2b0102246c8c6540621a837"
+    },
+    {
+      "width": 17,
+      "height": 5,
+      "operation": "independent-bi-rgb-8-bottom",
+      "components": 255,
+      "raster_sha256": "392edf84c758263d7f997fed31984bb646d17e38b2b0102246c8c6540621a837"
+    },
+    {
+      "width": 8,
+      "height": 3,
+      "operation": "independent-rle8",
+      "components": 72,
+      "raster_sha256": "9b583771c7e8ca1e148eed4b4fd939e3b57a2004b0050a97cf883882b335a326"
+    }
+  ],
+  "rejected": [
+    "delta",
+    "row-overflow",
+    "index-out-of-range",
+    "incomplete-raster",
+    "trailing-bytes",
+    "truncated-absolute"
+  ]
+}

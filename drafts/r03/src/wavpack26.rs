@@ -1,7 +1,7 @@
-//! WavPack v4 lossless integer full standalone blocks; S16LE mono/stereo.
+//! WavPack v4 lossless whole-byte S16LE/S24LE standalone blocks and canonical member sets.
 //! Uses pinned safe Rust oxideav-wavpack 0.0.4. No stripped Matroska blocks,
-//! hybrid/correction, floating/32-bit output, sub-byte widths, multichannel or container SPI.
-//! S16 integer redundancy metadata is allowed only with both applicable CRCs valid.
+//! hybrid/correction, floating/32-bit output, sub-byte widths, arbitrary multichannel layouts or container SPI.
+//! Integer redundancy metadata is allowed only with both applicable CRCs valid.
 //! Block CRC failure is rejected (not silently muted). Encoder uses Fast
 //! decorrelation and unknown total sample count, with a contiguous epoch index.
 use fm_core::{Epoch, ErrorKind, Frame, MediaError, MemoryBudget, Packet, Result, SharedBytes, StreamDesc, StreamId, TimeBase, Timestamp};
@@ -28,20 +28,22 @@ fn backend<T>(f:impl FnOnce()->wp::Result<T>)->Result<T>{
         .map_err(|_|bad("WavPack invalid/unsupported coded operation"))
 }
 #[derive(Clone,Copy)]
-struct Profile{rate:u32,ch:u16,base:TimeBase}
+struct Profile{rate:u32,ch:u16,base:TimeBase,sample:SampleId}
 impl Profile{
     fn new(rate:u32,ch:u16)->Option<Self>{
         if !(matches!(ch,1|2)||(matches!(ch,3..=6)&&matches!(rate,44100|48000)))||wp::sample_rate_index_for(rate).is_none(){return None}
-        Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?})
+        Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?,sample:SampleId::S16Le})
     }
+    fn width(self)->usize{if self.sample==SampleId::S24Le{3}else{2}}
     fn probe(cfg:&OpenConfig,d:Direction)->Option<Self>{
         let s=cfg.stream();
         if s.kind()!=MediaKind::Audio||s.codec_name()!="wavpack"||cfg.direction()!=d||cfg.threads()!=1
             ||cfg.options().is_some()||s.codec_tag().is_some()||s.extradata().is_some()
             ||!s.metadata().is_empty()||!s.side_data().is_empty(){return None}
         let params=s.params()?;let MediaParams::Audio(a)=&params.media else{return None};
-        let profile=Self::new(a.sample_rate_hz?,a.channels?)?;
-        if a.sample_id!=Some(SampleId::S16Le)||a.packing!=Some(SamplePacking::Interleaved)
+        let mut profile=Self::new(a.sample_rate_hz?,a.channels?)?;
+        profile.sample=a.sample_id?;
+        if !matches!(profile.sample,SampleId::S16Le|SampleId::S24Le)|| (profile.sample==SampleId::S24Le&&!matches!(profile.rate,44100|48000))||a.packing!=Some(SamplePacking::Interleaved)
             ||params.coding!=Default::default()||s.time_base()!=Some(profile.base){return None}
         Some(profile)
     }
@@ -59,9 +61,9 @@ impl Profile{
         let f=h.flags;
         if h.ck_size as usize+8!=input.len(){return Err(bad("WavPack exactly one full block required"))}
         if h.track_number!=0||h.track_sub_index!=0||!f.is_standalone_block()||!f.is_lossless()||f.float_data||
-            f.left_shift!=0||f.bytes_per_sample()!=2||f.channels_in_block()!=self.ch as u8||f.is_experimental()||
+            f.left_shift!=0||usize::from(f.bytes_per_sample())!=self.width()||f.channels_in_block()!=self.ch as u8||f.is_experimental()||
             f.reserved_bit_27||f.hybrid_shaping||f.hybrid_profile!=0||f.hybrid_noise_shaping_iir||
-            f.standard_sample_rate()!=Some(self.rate)||f.mono&&f.false_stereo{return Err(no("WavPack profile requires standalone integer S16 lossless block"))}
+            f.standard_sample_rate()!=Some(self.rate)||f.mono&&f.false_stereo{return Err(no("WavPack profile requires standalone whole-byte integer lossless block"))}
         if h.block_samples as usize!=frames||frames==0||frames>MAX_FRAMES{return Err(bad("WavPack block sample extent"))}
         if let Some(end)=h.block_index.checked_add(h.block_samples){
             // FFmpeg emits a zero total on noninitial blocks; treat that as unspecified,
@@ -76,7 +78,7 @@ impl Profile{
         }
         let (pts,d,n)=self.timing(p.pts(),p.duration())?;
         let input=p.payload().as_slice();if self.ch>2{surround::check(self,input,n)?}else{self.admit(input,n)?; }
-        let samples=n*usize::from(self.ch);let bytes=samples*2;
+        let samples=n*usize::from(self.ch);let bytes=samples*self.width();
         if bytes>budget.limit().saturating_sub(budget.used()){return Err(cap("WavPack decoded output quota"))}
         let (pcm,crc)=if self.ch>2{let (d,ok)=backend(||wp::decode_multichannel_stream_muted_bounded(input,samples as u64))?;(d.samples,ok&&d.channels==self.ch as usize)}else{backend(||{
             let (block,tail)=wp::parse_block(input)?;
@@ -85,9 +87,9 @@ impl Profile{
         })?};
         if !crc||pcm.len()!=samples{return Err(bad("WavPack CRC or decoded extent mismatch"))}
         let mut raw=Vec::new();raw.try_reserve_exact(bytes).map_err(|_|cap("WavPack PCM allocation"))?;
-        for v in pcm{let v=i16::try_from(v).map_err(|_|bad("WavPack S16 sample overflow"))?;raw.extend(v.to_le_bytes());}
+        for v in pcm{let limit=1i32<<(self.width()*8-1);if !(-limit..limit).contains(&v){return Err(bad("WavPack sample overflow"))}raw.extend_from_slice(&v.to_le_bytes()[..self.width()]);}
         let desc=AudioDesc{rate:self.rate,channels:self.layout(),samples_per_channel:n,packing:PcmLayout::Interleaved};
-        Ok(Frame::Audio(AudioFrame::with_typed_annotations(p.stream(),p.epoch(),Some(pts),desc,SampleId::S16Le,
+        Ok(Frame::Audio(AudioFrame::with_typed_annotations(p.stream(),p.epoch(),Some(pts),desc,self.sample,
             SharedBytes::copy_from_slice(budget,&raw)?,FrameAnnotations::new(Some(d),Default::default())?)?))
     }
 }
@@ -111,14 +113,14 @@ impl CodecBackend<Frame,Packet> for EncodeSlot{
         if !f.annotations().metadata().is_empty()||!f.annotations().side_data().is_empty(){return Err(no("WavPack cannot project annotations"))}
         let desc=a.desc();
         if desc.rate!=self.profile.rate||desc.channels.positions()!=self.profile.layout().positions()||desc.packing!=PcmLayout::Interleaved||
-            a.format()!=SampleId::S16Le||desc.samples_per_channel!=n{return Err(bad("WavPack PCM geometry mismatch"))}
+            a.format()!=self.profile.sample||desc.samples_per_channel!=n{return Err(bad("WavPack PCM geometry mismatch"))}
         let next_idx=self.index.checked_add(n as u32).filter(|x|*x!=wp::TOTAL_SAMPLES_UNKNOWN).ok_or_else(||cap("WavPack epoch index limit"))?;
-        let samples=n*usize::from(self.profile.ch);if a.bytes().len()!=samples*2{return Err(bad("WavPack PCM sample extent"))}
+        let samples=n*usize::from(self.profile.ch);if a.bytes().len()!=samples*self.profile.width(){return Err(bad("WavPack PCM sample extent"))}
         let mut pcm=Vec::new();pcm.try_reserve_exact(samples).map_err(|_|cap("WavPack encoder scratch allocation"))?;
-        for v in a.bytes().chunks_exact(2){pcm.push(i32::from(i16::from_le_bytes([v[0],v[1]])))}
+        for v in a.bytes().chunks_exact(self.profile.width()){let mut bytes=[if v[v.len()-1]&0x80!=0{255}else{0};4];bytes[..v.len()].copy_from_slice(v);pcm.push(i32::from_le_bytes(bytes));}
         let coded=backend(||{
-            let b=if self.profile.ch>2{surround::encode(&pcm,self.profile.ch,self.index)?}else if self.profile.ch==1{wp::encode_block_mono_auto(&pcm,wp::DecorrProfile::Fast,2,self.index,wp::TOTAL_SAMPLES_UNKNOWN)?}
-                else{wp::encode_block_stereo_auto(&pcm,wp::DecorrProfile::Fast,2,self.index,wp::TOTAL_SAMPLES_UNKNOWN)?};
+            let b=if self.profile.ch>2{surround::encode(&pcm,self.profile.ch,self.index,self.profile.width() as u8)?}else if self.profile.ch==1{wp::encode_block_mono_auto(&pcm,wp::DecorrProfile::Fast,self.profile.width() as u8,self.index,wp::TOTAL_SAMPLES_UNKNOWN)?}
+                else{wp::encode_block_stereo_auto(&pcm,wp::DecorrProfile::Fast,self.profile.width() as u8,self.index,wp::TOTAL_SAMPLES_UNKNOWN)?};
             wp::set_stream_sample_rate(&b,self.profile.rate)
         })?;
         if self.profile.ch>2{surround::check(self.profile,&coded,n)?}else{self.profile.admit(&coded,n)?;}
@@ -149,19 +151,20 @@ pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{
     }Ok(())
 }
 pub fn fixture(action:&str,rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{
-    let profile=Profile::new(rate,channels).ok_or_else(||no("WavPack fixture rate/channels"))?;
-    let dir=match action{"wavpack-decode"=>Direction::Decode,"wavpack-encode"=>Direction::Encode,_=>return Err(no("WavPack fixture action"))};
+    let mut profile=Profile::new(rate,channels).ok_or_else(||no("WavPack fixture rate/channels"))?;
+    if action.starts_with("wavpack24-"){profile.sample=SampleId::S24Le;}
+    let dir=match action{"wavpack-decode"|"wavpack24-decode"=>Direction::Decode,"wavpack-encode"|"wavpack24-encode"=>Direction::Encode,_=>return Err(no("WavPack fixture action"))};
     let n=if dir==Direction::Decode{
         if input.len()>MAX_CODED{return Err(cap("WavPack fixture packet cap"))}
         let (h,_)=backend(||wp::parse_block_header(input))?;h.block_samples as usize
     }else{
-        let lane=usize::from(channels)*2;if input.len()%lane!=0{return Err(bad("WavPack fixture PCM extent"))}input.len()/lane
+        let lane=usize::from(channels)*profile.width();if input.len()%lane!=0{return Err(bad("WavPack fixture PCM extent"))}input.len()/lane
     };
     if n==0||n>MAX_FRAMES{return Err(cap("WavPack fixture frame cap"))}
     let budget=MemoryBudget::new(MAX_CODED*2);
     let s=StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Audio,"wavpack",StreamOptions{
         time_base:Some(profile.base),params:Some(CodecParams{media:MediaParams::Audio(AudioParams{sample_rate_hz:Some(rate),
-            channels:Some(channels),sample_id:Some(SampleId::S16Le),packing:Some(SamplePacking::Interleaved)}),coding:Default::default()}),..Default::default()})?;
+            channels:Some(channels),sample_id:Some(profile.sample),packing:Some(SamplePacking::Interleaved)}),coding:Default::default()}),..Default::default()})?;
     let cfg=OpenConfig::new(s,dir,BackendPolicy::Exact(Provider::NativeRust),1)?;
     let mut b=CatalogBuilder::new();register(&mut b,&budget)?;let cat=b.freeze();
     let pts=Some(Timestamp::new(pts,profile.base));let d=Some(Timestamp::new(n as i64,profile.base));
@@ -177,7 +180,7 @@ pub fn fixture(action:&str,rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Ve
         Instance::Encode(mut enc)=>{
             let a=AudioFrame::with_typed_annotations(StreamId(0),Epoch(0),pts,
                 AudioDesc{rate,channels:profile.layout(),samples_per_channel:n,packing:PcmLayout::Interleaved},
-                SampleId::S16Le,SharedBytes::copy_from_slice(&budget,input)?,FrameAnnotations::new(d,Default::default())?)?;
+                profile.sample,SharedBytes::copy_from_slice(&budget,input)?,FrameAnnotations::new(d,Default::default())?)?;
             match enc.push(Frame::Audio(a)){Ok(PushOutcome::Accepted)=>{},Ok(_)=>return Err(state("WavPack fixture backpressure")),Err(e)=>return Err(e.error)}enc.finish()?;
             let PullOutcome::Item(pkt)=enc.pull()? else{return Err(state("WavPack fixture missing packet"))};
             if pkt.pts()!=pts||pkt.duration()!=d||!matches!(enc.pull()?,PullOutcome::Eof){return Err(state("WavPack coded clock/drain mismatch"))}
@@ -198,6 +201,15 @@ mod tests{
             assert!(fixture("wavpack-decode",44100,ch,-17,&q).is_err());
             assert!(fixture("wavpack-decode",48000,3-ch,-17,&q).is_err());
             assert!(fixture("wavpack-decode",48000,ch,-17,&q[..q.len()-1]).is_err());
+        }
+    }
+    #[test]fn packed_24bit_roundtrip_and_depth_rejection(){
+        for ch in 1..=6{
+            let raw:Vec<u8>=[-8388608i32,8388607,0,-1,1,234567,-1234567,0].into_iter().cycle().take(128*usize::from(ch)).flat_map(|x|{let a=x.to_le_bytes();[a[0],a[1],a[2]]}).collect();
+            let q=fixture("wavpack24-encode",48000,ch,-17,&raw).unwrap();
+            assert_eq!(fixture("wavpack24-decode",48000,ch,-17,&q).unwrap(),raw);
+            assert!(fixture("wavpack-decode",48000,ch,-17,&q).is_err());
+            assert!(fixture("wavpack24-decode",32000,ch,-17,&q).is_err());
         }
     }
     #[test]fn contiguous_encoder_clock_and_index_backpressure_reset(){

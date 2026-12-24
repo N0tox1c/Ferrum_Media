@@ -1,0 +1,140 @@
+{
+  "passed": 6,
+  "binaries": {
+    "candidate": "67d575ba729c4a45a762abef86d32d783a1b88b0cb5aaf5b1390989de2385871",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "fixture_generator_sha256": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983",
+  "cases": [
+    {
+      "ch": 1,
+      "signal": "tone",
+      "packets": 11,
+      "coded_bytes": 5280,
+      "quality": {
+        "scalars": 9600,
+        "snr_db": 44.891393170375046,
+        "peak_abs": 0.023516684770584106
+      },
+      "libopus_reference_quality": {
+        "scalars": 9600,
+        "snr_db": 40.78961245900513,
+        "peak_abs": 0.026481032371520996
+      },
+      "trimmed_sha256": "0f9e9ad13cf0aeee6c062bfb70dfe17e24d915913673f4ac686c982a570ee558",
+      "sequence_sha256": "b970708acc8f4da4c38250a83049831895a2808180b7da2c8d7e82ee485ae232",
+      "mono_native_crossread": {
+        "scalars": 10560,
+        "snr_db": 141.04964658085177,
+        "peak_abs": 8.940696716308594e-08
+      }
+    },
+    {
+      "ch": 1,
+      "signal": "gated",
+      "packets": 11,
+      "coded_bytes": 5280,
+      "quality": {
+        "scalars": 9600,
+        "snr_db": 38.72303080303198,
+        "peak_abs": 0.04000246524810791
+      },
+      "libopus_reference_quality": {
+        "scalars": 9600,
+        "snr_db": 35.033017087411615,
+        "peak_abs": 0.03845074772834778
+      },
+      "trimmed_sha256": "a374ee518cc592c2e7d3a3862e0822569fdbac74f36f7bfe980eb97afd202ce6",
+      "sequence_sha256": "e3aeecca1719f74e31b77f626f291cb8a99b5909aed70d566c8c53bd86f7a005",
+      "mono_native_crossread": {
+        "scalars": 10560,
+        "snr_db": 140.22742680786598,
+        "peak_abs": 8.940696716308594e-08
+      }
+    },
+    {
+      "ch": 1,
+      "signal": "noise",
+      "packets": 11,
+      "coded_bytes": 5280,
+      "quality": {
+        "scalars": 9600,
+        "snr_db": 7.548012465547965,
+        "peak_abs": 0.35219741612672806
+      },
+      "libopus_reference_quality": {
+        "scalars": 9600,
+        "snr_db": 7.543433237308785,
+        "peak_abs": 0.3500717729330063
+      },
+      "trimmed_sha256": "7e1994ce28858da018820ccbd02dfbf2f6c4c3a0c912927fb176bfb140ed33e7",
+      "sequence_sha256": "a286903193c985bb9e5f40be39da4073e5d9bf6a7e2638b7667494acc120c769",
+      "mono_native_crossread": {
+        "scalars": 10560,
+        "snr_db": 126.01967555940838,
+        "peak_abs": 4.3213367462158203e-07
+      }
+    },
+    {
+      "ch": 2,
+      "signal": "tone",
+      "packets": 11,
+      "coded_bytes": 10560,
+      "quality": {
+        "scalars": 19200,
+        "snr_db": 44.40374776996569,
+        "peak_abs": 0.02054727077484131
+      },
+      "libopus_reference_quality": {
+        "scalars": 19200,
+        "snr_db": 40.21977442786316,
+        "peak_abs": 0.025036215782165527
+      },
+      "trimmed_sha256": "f39e591df5f012cd52801e2a22b70f58bd94670926d127866ab3ddb859412ba2",
+      "sequence_sha256": "d2612700645751e27aeb51bb18b8c7cfdfc761893e77293bfbe44dc1124e8258"
+    },
+    {
+      "ch": 2,
+      "signal": "gated",
+      "packets": 11,
+      "coded_bytes": 10560,
+      "quality": {
+        "scalars": 19200,
+        "snr_db": 39.45873953168465,
+        "peak_abs": 0.04225867986679077
+      },
+      "libopus_reference_quality": {
+        "scalars": 19200,
+        "snr_db": 35.60369821717968,
+        "peak_abs": 0.03972983360290527
+      },
+      "trimmed_sha256": "50ab40ca4f9dc2bc47b44b18dcd2ac0ec818e25c29b8f4261c34339c9ea00dca",
+      "sequence_sha256": "99e98f75a282bbee1f53c1786056beaf3f8340d776204d5aa71e3c485645d8f7"
+    },
+    {
+      "ch": 2,
+      "signal": "noise",
+      "packets": 11,
+      "coded_bytes": 10560,
+      "quality": {
+        "scalars": 19200,
+        "snr_db": 7.68109600960808,
+        "peak_abs": 0.4360872954130173
+      },
+      "libopus_reference_quality": {
+        "scalars": 19200,
+        "snr_db": 7.677642565825824,
+        "peak_abs": 0.42935553193092346
+      },
+      "trimmed_sha256": "334c65891fbd69bc14850fe4cac9ac36a58960ae0606bd0fc2fb55c7eebdd9f2",
+      "sequence_sha256": "0b12c265c618c4265bdd2b45ff2781a98463100937a18b0b43cbdbc07c4acf0a"
+    }
+  ],
+  "rejected": [
+    "partial",
+    "nonfinite",
+    "out_of_range",
+    "bad_rate"
+  ]
+}
