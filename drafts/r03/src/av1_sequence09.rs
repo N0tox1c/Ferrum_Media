@@ -10,7 +10,7 @@ use fm_core::params::{FrameRate,MediaParams};
 use fm_core::provider::{CatalogBuilder, Direction, EncodeFactory, Factory, OpenConfig, Support};
 use fm_core::registry::{Availability, Capability, MediaKind, Operation, Provider};
 use fm_core::session::{CodecBackend, EncodeBackend};
-use rav1e::prelude::{ChromaSampling, Config, Context, EncoderConfig, EncoderStatus, FrameType, PixelRange, Rational};
+use rav1e::prelude::{Config, Context, EncoderConfig, EncoderStatus, FrameType, PixelRange, Rational};
 use crate::video::{copy_tight,VideoShape};
 
 pub const MAX_FRAMES:usize=32;
@@ -19,7 +19,7 @@ fn unsupported(m:&'static str)->MediaError{MediaError::new(ErrorKind::Unsupporte
 fn limit(m:&'static str)->MediaError{MediaError::new(ErrorKind::ResourceLimit,m)}
 fn internal(m:&'static str)->MediaError{MediaError::new(ErrorKind::Internal,m)}
 fn clock()->TimeBase{TimeBase::new(1,25).expect("constant positive rate")}
-fn profile(s:VideoShape)->bool{matches!(s.format,PixelId::Yuv420p8|PixelId::Yuv420p10Le|PixelId::Yuv444p8)&&(16..=320).contains(&s.width)&&(16..=240).contains(&s.height)&&s.width%2==0&&s.height%2==0}
+fn profile(s:VideoShape)->bool{matches!(s.format,PixelId::Yuv420p8|PixelId::Yuv420p10Le|PixelId::Yuv444p8|PixelId::Gray8|PixelId::Yuv422p10Le|PixelId::Yuv420p12Le|PixelId::Yuv444p12Le)&&(16..=320).contains(&s.width)&&(16..=240).contains(&s.height)&&s.width%2==0&&s.height%2==0}
 fn shape_for(cfg:&OpenConfig)->Option<VideoShape>{
     let s=cfg.stream();
     if cfg.direction()!=Direction::Encode||cfg.threads()!=1||cfg.options().is_some()||s.kind()!=MediaKind::Video||s.codec_name()!="av1"||s.time_base()!=Some(clock())||
@@ -34,7 +34,7 @@ fn context<T:rav1e::Pixel>(shape:VideoShape)->Result<Context<T>>{
     if !profile(shape){return Err(unsupported("AV1 sequence shape outside profile"));}
     let mut enc=EncoderConfig::with_speed_preset(10);
     enc.width=shape.width as usize;enc.height=shape.height as usize;
-    enc.bit_depth=if shape.format==PixelId::Yuv420p10Le{10}else{8};enc.chroma_sampling=if shape.format==PixelId::Yuv444p8{ChromaSampling::Cs444}else{ChromaSampling::Cs420};enc.pixel_range=PixelRange::Limited;
+    enc.bit_depth=crate::av1_encode::bit_depth(shape);enc.chroma_sampling=crate::av1_encode::sampling(shape);enc.pixel_range=PixelRange::Limited;
     enc.still_picture=false;enc.enable_timing_info=true;enc.time_base=Rational::new(1,25);
     enc.low_latency=true;enc.min_key_frame_interval=8;enc.max_key_frame_interval=8;
     enc.quantizer=48;enc.bitrate=0;
@@ -51,7 +51,7 @@ impl EncodeFactory for SequenceFactory{
     fn probe(&self,cfg:&OpenConfig)->Result<Support>{Ok(if shape_for(cfg).is_some(){Support::Supported}else{Support::Unsupported})}
     fn open(&self,cfg:&OpenConfig)->Result<Box<EncodeBackend>>{
         let shape=shape_for(cfg).ok_or_else(||unsupported("unsupported AV1 sequence configuration"))?;
-        if shape.format==PixelId::Yuv420p10Le{
+        if crate::av1_encode::bit_depth(shape)>8{
             Ok(Box::new(SequenceEncoder::<u16>::new(shape,self.0.clone())?))
         }else{Ok(Box::new(SequenceEncoder::<u8>::new(shape,self.0.clone())?))}
     }
@@ -75,10 +75,12 @@ impl<T:rav1e::Pixel> CodecBackend<Frame,Packet> for SequenceEncoder<T>{
         let lane=crate::av1_encode::component_bytes(self.shape,&raw)?;
         let w=self.shape.width as usize;let h=self.shape.height as usize;
         let mut f=self.ctx.new_frame();
-        let sub=self.shape.format!=PixelId::Yuv444p8;let cw=if sub{w/2}else{w};let ch=if sub{h/2}else{h};
+        if self.shape.format==PixelId::Gray8{f.planes[0].copy_from_raw_u8(&raw,w,1);}else{
+        let (cw,ch)=crate::av1_encode::chroma_extent(self.shape);
         let (y,uv)=raw.split_at(w*h*lane);let(u,v)=uv.split_at(cw*ch*lane);
         for (plane,(src,stride)) in f.planes.iter_mut().zip([(y,w),(u,cw),(v,cw)]){
             plane.copy_from_raw_u8(src,stride*lane,lane);
+        }
         }
         self.ctx.send_frame(f).map_err(|_|internal("rav1e rejected AV1 sequence input"))?;
         self.queued.push_back(Meta{stream:frame.stream(),epoch:frame.epoch(),pts,duration});

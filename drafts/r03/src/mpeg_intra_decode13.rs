@@ -653,18 +653,7 @@ pub fn decode_sequence(codec: &str, data: &[u8], shape: VideoShape, count: usize
     }
     let frame_bytes = shape.bytes()?;
     if data.get(..4) != Some(&[0,0,1,0xb3]) { return Err(bad()); }
-    let mut starts = Vec::new();
-    let mut at = 0;
-    while at < data.len() {
-        if starts.len() >= 2048 || data.get(at..at+3) != Some(&[0,0,1]) {
-            return Err(bad());
-        }
-        let code = *data.get(at+3).ok_or_else(bad)?;
-        let from = at + 4;
-        let end = data[from..].windows(3).position(|x| x == [0,0,1]).map_or(data.len(), |i| from+i);
-        starts.push((at,code,&data[from..end]));
-        at = end;
-    }
+    let starts = sequence_starts(data)?;
     let pictures: Vec<_> = starts.iter().enumerate().filter(|(_, (_, code, _))| *code == 0).map(|(i, _)| i).collect();
     if pictures.len() != count { return Err(bad()); }
     // I picture must start sequence and be progressive, temporal_reference=0.
@@ -683,11 +672,35 @@ pub fn decode_sequence(codec: &str, data: &[u8], shape: VideoShape, count: usize
     let mut output = Vec::with_capacity(frame_bytes*count);
     output.extend_from_slice(&previous);
     // Each subsequent picture uses the immediately preceding reconstructed picture.
-    let (w,h) = (shape.width as usize, shape.height as usize);
     for number in 1..pictures.len() {
         let first = pictures[number];
         let last = pictures.get(number+1).copied().unwrap_or(starts.len());
-        let mut b = Bits{d:starts[first].2,i:0};
+        let frame = reconstruct_p(m2, shape, &starts[first..last], number, &previous, number+1==count)?;
+        output.extend_from_slice(&frame);
+        previous=frame;
+    }
+    Ok(output)
+}
+type StartUnit<'a> = (usize, u8, &'a [u8]);
+fn sequence_starts(data: &[u8]) -> Result<Vec<StartUnit<'_>>> {
+    let mut starts = Vec::new();
+    let mut at = 0;
+    while at < data.len() {
+        if starts.len() >= 2048 || data.get(at..at+3) != Some(&[0,0,1]) {
+            return Err(bad());
+        }
+        let code = *data.get(at+3).ok_or_else(bad)?;
+        let from = at + 4;
+        let end = data[from..].windows(3).position(|x| x == [0,0,1]).map_or(data.len(), |i| from+i);
+        starts.push((at,code,&data[from..end]));
+        at = end;
+    }
+    Ok(starts)
+}
+fn reconstruct_p(m2: bool, shape: VideoShape, starts: &[StartUnit<'_>], number: usize, previous: &[u8], allow_end: bool) -> Result<Vec<u8>> {
+    if starts.first().map(|unit|unit.1) != Some(0) || previous.len()!=shape.bytes()? {return Err(bad());}
+    let (w,h)=(shape.width as usize,shape.height as usize);
+        let mut b = Bits{d:starts[0].2,i:0};
         if b.get(10)? != number as i32 || b.get(3)? != 2 { return Err(uns()); }
         b.get(16)?;
         if b.get(1)? != 0 || b.get(3)? != if m2 { 7 } else { 1 } || b.get(1)? != 0 { return Err(uns()); }
@@ -695,8 +708,8 @@ pub fn decode_sequence(codec: &str, data: &[u8], shape: VideoShape, count: usize
         let mut picext = false;
         let mut rows = 0;
         let mut ended = false;
-        let mut frame = previous.clone(); // skipped MBs are zero-motion copies
-        for (_, code, payload) in &starts[first+1..last] {
+        let mut frame = previous.to_vec(); // skipped MBs are zero-motion copies
+        for (_, code, payload) in &starts[1..] {
             if ended { return Err(bad()); }
             let mut b = Bits{d:payload,i:0};
             match *code {
@@ -724,21 +737,33 @@ pub fn decode_sequence(codec: &str, data: &[u8], shape: VideoShape, count: usize
                             let delta = motion_delta(&mut b)?;
                             *mv = (*mv + delta + 16).rem_euclid(32)-16;
                         }
-                        copy_motion(&previous, &mut frame, w,h,col,rows,motion)?;
+                        copy_motion(previous, &mut frame, w,h,col,rows,motion)?;
                         col+=1;
                     }
                     rows+=1;
                 }
-                0xb7 if rows==h/16 && number+1==count => { ended=true; }
+                0xb7 if rows==h/16 && allow_end => { ended=true; }
                 _ => return Err(uns()),
             }
             b.finish()?;
         }
         if rows != h/16 { return Err(bad()); }
-        output.extend_from_slice(&frame);
-        previous=frame;
-    }
-    Ok(output)
+    Ok(frame)
+}
+/// Exactly one first progressive I picture (sequence configuration in-band).
+pub(crate) fn initial_packet(codec:&str, input:&[u8], shape:VideoShape) -> Result<(Vec<u8>,bool)> {
+    if input.len()>512*1024 || !supported(shape) {return Err(uns());}
+    let starts=sequence_starts(input)?;
+    let end=starts.last().map(|unit|unit.1)==Some(0xb7);
+    Ok((decode_sequence(codec,input,shape,1)?,end))
+}
+/// Exactly one progressive P picture referencing only the prior decoded frame.
+pub(crate) fn inter_packet(codec:&str,input:&[u8],shape:VideoShape,number:usize,previous:&[u8]) -> Result<(Vec<u8>,bool)> {
+    let m2=match codec {"mpeg1video"=>false,"mpeg2video"=>true,_=>return Err(uns())};
+    if input.len()>512*1024 || !supported(shape) || !(1..32).contains(&number) {return Err(uns());}
+    let starts=sequence_starts(input)?;
+    let end=starts.last().map(|unit|unit.1)==Some(0xb7);
+    Ok((reconstruct_p(m2,shape,&starts,number,previous,true)?,end))
 }
 // H.262 Annex B.1; geometry bounds mean increments above sixteen are unnecessary.
 fn mb_increment(b: &mut Bits<'_>) -> Result<usize> {

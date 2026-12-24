@@ -1,8 +1,9 @@
 //! Windows BMP file header + BITMAPINFOHEADER, BI_RGB, 24-bit BGR or 8-bit grayscale identity palette.
 //! The logical frame is top-down and tightly packed. File padding has no pixel
 //! meaning and may contain arbitrary bytes; it is always zeroed by the encoder.
-//! Nonidentity color tables, extension headers, resolution metadata, gaps and trailers
-//! are deliberately unsupported; this codec never silently discards them.
+//! Indexed BI_RGB (1/4/8 bits) and dense BI_RLE8 decode into BGR24 by exact
+//! palette lookup, no alpha or color conversion. Extension headers, density, gaps
+//! and trailers remain unsupported. Indexed encode is not provided.
 use crate::video::VideoShape;
 use fm_core::layout::PixelId;
 use fm_core::{ErrorKind, MediaError, Result};
@@ -42,6 +43,72 @@ fn zeroed(n: usize) -> Result<Vec<u8>> {
     Ok(out)
 }
 
+fn indexed_decode(input:&[u8],h:&[u8],s:VideoShape,l:&Layout)->Result<Vec<u8>> {
+    let bits=u16le(h,28);let compression=u32le(h,30);let width=s.width as usize;let height=s.height as usize;
+    if !matches!(bits,1|4|8)||!matches!((bits,compression),(_,0)|(8,1)){
+        return Err(unsupported("BMP indexed compression or bits"));
+    }
+    let signed_h=i32le(h,22);
+    if i32le(h,18)!=s.width as i32||signed_h==0||signed_h.unsigned_abs()!=s.height||
+       u16le(h,26)!=1||h[38..46]!=[0;8]||u32le(h,50)!=0{
+        return Err(bad("BMP indexed geometry or metadata"));
+    }
+    if compression==1&&signed_h<0{return Err(unsupported("top-down RLE BMP"));}
+    let used=u32le(h,46);let capacity=1usize<<bits;
+    let entries=if used==0{capacity}else{usize::try_from(used).map_err(|_|bad("palette count"))?};
+    if entries==0||entries>capacity{return Err(bad("BMP palette extent"));}
+    let offset=HEADER+entries*4;
+    if u32le(h,10) as usize!=offset{return Err(bad("BMP indexed raster offset"));}
+    let table=input.get(HEADER..offset).ok_or_else(||bad("truncated BMP palette"))?;
+    if table.chunks_exact(4).any(|p|p[3]!=0){return Err(unsupported("BMP nonzero RGBQUAD reserved byte"))}
+    let raster=input.get(offset..).ok_or_else(||bad("truncated BMP indexed raster"))?;
+    let declared=u32le(h,34);
+    if declared!=0&&declared as usize!=raster.len(){return Err(bad("BMP indexed declared length"));}
+    let mut out=zeroed(l.pixels)?;
+    let mut put=|stored:usize,x:usize,idx:u8|->Result<()>{
+        if stored>=height||x>=width||usize::from(idx)>=entries{return Err(bad("BMP indexed position or palette index"));}
+        let y=if signed_h<0{stored}else{height-1-stored};let p=3*(y*width+x);
+        let i=usize::from(idx)*4;out[p..p+3].copy_from_slice(&table[i..i+3]);Ok(())
+    };
+    if compression==0{
+        let stride=(width*usize::from(bits)).div_ceil(32)*4;
+        if raster.len()!=stride*height{return Err(bad("BMP indexed raster length"));}
+        for (row,data) in raster.chunks_exact(stride).enumerate(){
+            for x in 0..width{
+                let idx=match bits {8=>data[x],4=>if x%2==0{data[x/2]>>4}else{data[x/2]&15},1=>(data[x/8]>>(7-x%8))&1,_=>unreachable!()};
+                put(row,x,idx)?;
+            }
+        }
+    }else{
+        // Dense RLE8 only: no skipped positions or delta commands. Each run
+        // is row-bounded; only exact complete rows and a terminal EOB accepted.
+        let (mut row,mut x,mut pos)=(0usize,0usize,0usize);
+        loop {
+            let code=raster.get(pos..pos+2).ok_or_else(||bad("truncated BMP RLE8 command"))?;
+            pos+=2;let n=usize::from(code[0]);let v=code[1];
+            if n>0{
+                if row>=height||n>width-x{return Err(bad("BMP RLE8 run overflows row"));}
+                for _ in 0..n{put(row,x,v)?;x+=1;}
+            }else{
+                match v {
+                    0=>{if x!=width||row>=height{return Err(bad("BMP RLE8 incomplete row"))}row+=1;x=0;}
+                    1=>{if !((row==height&&x==0)||(row==height-1&&x==width))||pos!=raster.len(){return Err(bad("BMP RLE8 incomplete raster or trailing bytes"))}break;}
+                    2=>return Err(unsupported("BMP RLE8 delta not in dense profile")),
+                    _=>{
+                        let n=usize::from(v);
+                        if row>=height||n>width-x{return Err(bad("BMP RLE8 absolute run overflows row"));}
+                        let bytes=raster.get(pos..pos+n).ok_or_else(||bad("truncated BMP RLE8 absolute run"))?;
+                        for &v in bytes{put(row,x,v)?;x+=1;}
+                        pos+=n+(n&1);
+                        if pos>raster.len(){return Err(bad("missing BMP RLE8 padding"));}
+                    }
+                }
+            }
+        }
+    }
+    Ok(out)
+}
+
 pub fn decode(input: &[u8], shape: VideoShape) -> Result<Vec<u8>> {
     let l = layout(shape)?;
     if input.len() > crate::MAX_CODED_VIDEO_BYTES { return Err(limit("BMP input limit")); }
@@ -50,6 +117,7 @@ pub fn decode(input: &[u8], shape: VideoShape) -> Result<Vec<u8>> {
     if u64::from(u32le(h, 2)) != input.len() as u64 { return Err(bad("BMP file length mismatch")); }
     if h[6..10] != [0; 4] { return Err(bad("reserved BMP file-header fields")); }
     if u32le(h, 14) != 40 { return Err(unsupported("requires BITMAPINFOHEADER")); }
+    if shape.format==PixelId::Bgr24&&matches!(u16le(h,28),1|4|8){return indexed_decode(input,h,shape,&l);}
     let offset = u32le(h, 10);
     if offset < HEADER as u32 || u64::from(offset) > input.len() as u64 {
         return Err(bad("BMP pixel offset outside valid region"));
@@ -118,6 +186,26 @@ mod tests {
         0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
         1,2,3,0xba, 9,8,7,0xdc,
     ];
+    fn indexed_fixture(bits:u16,compression:u32,width:u32,height:i32,palette:&[[u8;4]],raster:&[u8])->Vec<u8>{
+        let offset=54+palette.len()*4;let mut f=vec![0;54];f[..2].copy_from_slice(b"BM");
+        f[2..6].copy_from_slice(&((offset+raster.len()) as u32).to_le_bytes());
+        f[10..14].copy_from_slice(&(offset as u32).to_le_bytes());f[14..18].copy_from_slice(&40u32.to_le_bytes());
+        f[18..22].copy_from_slice(&width.to_le_bytes());f[22..26].copy_from_slice(&height.to_le_bytes());
+        f[26..28].copy_from_slice(&1u16.to_le_bytes());f[28..30].copy_from_slice(&bits.to_le_bytes());
+        f[30..34].copy_from_slice(&compression.to_le_bytes());f[34..38].copy_from_slice(&(raster.len() as u32).to_le_bytes());
+        f[46..50].copy_from_slice(&(palette.len() as u32).to_le_bytes());
+        for v in palette{f.extend_from_slice(v);}f.extend_from_slice(raster);f
+    }
+    #[test]
+    fn indexed_exact_palette_and_dense_rle(){
+        let pal=[[1,2,3,0],[4,5,6,0]];
+        let expected=[4,5,6,1,2,3,4,5,6];
+        for (bits,raster) in [(1,[0xa0,0,0,0]),(4,[0x10,0x10,0,0]),(8,[1,0,1,0])]{let f=indexed_fixture(bits,0,3,-1,&pal,&raster);assert_eq!(decode(&f,shape(3,1)).unwrap(),expected);}
+        let f=indexed_fixture(8,1,3,1,&pal,&[0,3,1,0,1,0,0,1]);assert_eq!(decode(&f,shape(3,1)).unwrap(),expected);
+        for bad in [&[0,3,1,0,2,0,0,1][..],&[4,0,0,1],&[2,0,0,1],&[0,2,1,1,0,1],&[3,1,0,1,0]]{
+            let f=indexed_fixture(8,1,3,1,&pal,bad);assert!(decode(&f,shape(3,1)).is_err());
+        }
+    }
     #[test]
     fn grayscale_exact_identity_table_and_both_origins(){
       let s=VideoShape{width:3,height:2,format:PixelId::Gray8};let raw=[0,255,1,128,64,127];

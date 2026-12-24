@@ -18,6 +18,8 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     adpcm_amv18::register(&mut b,budget)?;
     adpcm_alp18::register(&mut b,budget)?;
     adpcm_ws19::register(&mut b,budget)?;
+    adpcm_apm20::register(&mut b,budget)?;
+    adpcm_smjpeg20::register(&mut b,budget)?;
     ima_encode::register(&mut b,budget)?;
     flac::register(&mut b,budget)?;
     msadpcm::register(&mut b,budget)?;
@@ -30,6 +32,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     vorbis_decode::register(&mut b,budget)?;
     rawvideo::register(&mut b,budget)?;
     video::register_images(&mut b,budget)?;
+    mpeg_sequence20::register(&mut b,budget)?;
     av1_encode::register(&mut b,budget)?;
     av1_decode11::register(&mut b,budget)?;
     av1_sequence09::register(&mut b,budget)?;
@@ -130,3 +133,10 @@ pub mod adpcm_amv18;
 pub mod adpcm_alp18;
 
 pub mod adpcm_ws19;
+
+pub mod adpcm_apm20;
+
+pub mod mpeg_sequence20;
+
+pub mod adpcm_smjpeg20;
+pub mod wbmp20;

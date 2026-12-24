@@ -20,7 +20,7 @@ const DRAIN_LIMIT: usize = 8;
 fn unsupported(s: &'static str) -> MediaError { MediaError::new(ErrorKind::Unsupported,s) }
 fn internal(s: &'static str) -> MediaError { MediaError::new(ErrorKind::Internal,s) }
 fn profile(shape: VideoShape) -> bool {
-    matches!(shape.format, PixelId::Yuv420p8 | PixelId::Yuv420p10Le | PixelId::Yuv444p8)
+    matches!(shape.format, PixelId::Yuv420p8|PixelId::Yuv420p10Le|PixelId::Yuv444p8|PixelId::Gray8|PixelId::Yuv422p10Le|PixelId::Yuv420p12Le|PixelId::Yuv444p12Le)
         && (16..=640).contains(&shape.width) && (16..=480).contains(&shape.height)
         && shape.width % 2 == 0 && shape.height % 2 == 0
 }
@@ -30,19 +30,30 @@ pub(crate) fn color() -> ColorInfo {
         primaries: Primaries::Unspecified, transfer: Transfer::Unspecified }
 }
 
+pub(crate) fn bit_depth(shape:VideoShape)->usize{
+    match shape.format{PixelId::Yuv420p10Le|PixelId::Yuv422p10Le=>10,
+        PixelId::Yuv420p12Le|PixelId::Yuv444p12Le=>12,_=>8}
+}
+pub(crate) fn sampling(shape:VideoShape)->ChromaSampling{
+    match shape.format{PixelId::Gray8=>ChromaSampling::Cs400,PixelId::Yuv422p10Le=>ChromaSampling::Cs422,
+        PixelId::Yuv444p8|PixelId::Yuv444p12Le=>ChromaSampling::Cs444,_=>ChromaSampling::Cs420}
+}
+pub(crate) fn chroma_extent(shape:VideoShape)->(usize,usize){
+    let (w,h)=(shape.width as usize,shape.height as usize);
+    match sampling(shape){ChromaSampling::Cs420=>(w/2,h/2),ChromaSampling::Cs422=>(w/2,h),
+        ChromaSampling::Cs444=>(w,h),ChromaSampling::Cs400=>(0,0)}
+}
 pub(crate) fn component_bytes(shape:VideoShape, bytes:&[u8])->Result<usize>{
-    if shape.format==PixelId::Yuv420p10Le{
-        if bytes.chunks_exact(2).any(|p|u16::from_le_bytes([p[0],p[1]])>1023){
-            return Err(MediaError::new(ErrorKind::InvalidData,"AV1 10-bit component out of range"));
+    let depth=bit_depth(shape);
+    if depth>8{
+        if bytes.chunks_exact(2).any(|p|u16::from_le_bytes([p[0],p[1]])>=1<<depth){
+            return Err(MediaError::new(ErrorKind::InvalidData,"AV1 component exceeds bit depth"));
         }
         Ok(2)
     }else{Ok(1)}
 }
 fn encode_picture(shape: VideoShape, bytes: &[u8]) -> Result<Vec<u8>> {
-    match shape.format{
-        PixelId::Yuv420p10Le=>encode_typed::<u16>(shape,bytes),
-        _=>encode_typed::<u8>(shape,bytes),
-    }
+    if bit_depth(shape)>8{encode_typed::<u16>(shape,bytes)}else{encode_typed::<u8>(shape,bytes)}
 }
 fn encode_typed<T:rav1e::Pixel>(shape:VideoShape,bytes:&[u8])->Result<Vec<u8>>{
     if !profile(shape) { return Err(unsupported("AV1 still picture shape outside profile")); }
@@ -52,9 +63,8 @@ fn encode_typed<T:rav1e::Pixel>(shape:VideoShape,bytes:&[u8])->Result<Vec<u8>>{
     let mut enc = EncoderConfig::with_speed_preset(10);
     enc.width = w;
     enc.height = h;
-    enc.bit_depth = if lane==2{10}else{8};
-    let sub=shape.format!=PixelId::Yuv444p8;
-    enc.chroma_sampling = if sub{ChromaSampling::Cs420}else{ChromaSampling::Cs444};
+    enc.bit_depth = bit_depth(shape);
+    enc.chroma_sampling = sampling(shape);
     enc.pixel_range = PixelRange::Limited;
     enc.still_picture = true;
     enc.enable_timing_info = false;
@@ -64,11 +74,15 @@ fn encode_typed<T:rav1e::Pixel>(shape:VideoShape,bytes:&[u8])->Result<Vec<u8>>{
     let cfg = Config::new().with_encoder_config(enc).with_threads(1);
     let mut ctx: Context<T> = cfg.new_context().map_err(|_| internal("rav1e rejected fixed still-picture configuration"))?;
     let mut f = ctx.new_frame();
+    if shape.format==PixelId::Gray8{
+        f.planes[0].copy_from_raw_u8(bytes,w,1);
+    }else{
     let (y, uv) = bytes.split_at(w*h*lane);
-    let cw=if sub{w/2}else{w};let ch=if sub{h/2}else{h};
+    let (cw,ch)=chroma_extent(shape);
     let (u, v) = uv.split_at(cw*ch*lane);
     for (plane,(src,stride)) in f.planes.iter_mut().zip([(y,w),(u,cw),(v,cw)]) {
         plane.copy_from_raw_u8(src,stride*lane,lane);
+    }
     }
     ctx.send_frame(f).map_err(|_| internal("rav1e rejected still picture"))?;
     ctx.send_frame(None).map_err(|_| internal("rav1e did not flush still picture"))?;

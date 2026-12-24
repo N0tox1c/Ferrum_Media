@@ -441,3 +441,14 @@ PNG decode. MPEG-1/2 motion-only I/P whole-sequence native helper (not a
 persistent provider). Full R03 OPEN. See [Wave19 report](docs/reports/R03_PREPARATION_19.md).
 Linux debug/release each 343/343 Rust tests and 1,238/1,238 scenario checks
 (949 grouped + 289 separate rejections); independent review passed.
+
+### R03 mainstream codec wave 20 (isolated)
+
+164 distinct mapped native Rust codec directions / 174 registered profiles.
+Added IMA APM D/E, SMJPEG IMA decode and WBMP D/E; registered bounded
+motion-only MPEG-1/2 streaming I/P decode with lifecycle/timing;
+extended AVC weighted P, AV1 Gray8 D/E and Professional high-depth encode,
+and BMP indexed/RLE8 decode. Full R03 OPEN.
+See [Wave20 report](docs/reports/R03_PREPARATION_20.md).
+Linux debug/release each 355/355 Rust tests and 1,409/1,409 scenario checks
+(1,044 grouped + 365 separate rejections); independent review passed.

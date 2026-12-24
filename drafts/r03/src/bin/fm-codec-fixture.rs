@@ -26,7 +26,7 @@ fn format(codec:&str)->Result<(SampleId,usize)> {
         "pcm_s16le"|"pcm_vidc"|"pcm_s24daud"|"pcm_s16le_planar"|"pcm_s16be_planar"|"pcm_u16le"|"pcm_u16be"=>(SampleId::S16Le,2),"pcm_s16be"=>(SampleId::S16Be,2),
         "pcm_s24le"|"pcm_s24le_planar"|"pcm_s24be"|"pcm_u24le"|"pcm_u24be"=>(SampleId::S24Le,3),"pcm_s32le"|"pcm_s32le_planar"|"pcm_s32be"|"pcm_u32le"|"pcm_u32be"=>(SampleId::S32Le,4),
         "pcm_f32le"|"pcm_f32be"=>(SampleId::F32Le,4),"pcm_f64le"|"pcm_f64be"=>(SampleId::F64Le,8),"pcm_s64le"|"pcm_s64be"=>(SampleId::S64Le,8),
-        "pcm_mulaw"|"pcm_alaw"|"adpcm_ima_wav"|"adpcm_ima_amv"|"adpcm_ima_alp"|"adpcm_ima_ws"|"adpcm_ima_dk4"|"adpcm_yamaha"|"adpcm_ms"|"flac"|"tta"|"adpcm_ima_qt"|"alac"=>(SampleId::S16Le,2),
+        "pcm_mulaw"|"pcm_alaw"|"adpcm_ima_wav"|"adpcm_ima_amv"|"adpcm_ima_alp"|"adpcm_ima_ws"|"adpcm_ima_apm"|"adpcm_ima_smjpeg"|"adpcm_ima_dk4"|"adpcm_yamaha"|"adpcm_ms"|"flac"|"tta"|"adpcm_ima_qt"|"alac"=>(SampleId::S16Le,2),
         _=>return Err(unsupported("fixture codec not registered in this wave"))
     })
 }
@@ -74,7 +74,7 @@ fn run_codec_typed(action:&str,codec:&str,rate:u32,channels:u16,pts_ticks:i64,ex
                 let header=7*c;
                 if input.len()<header||(2*(input.len()-header))%c!=0{return Err(invalid("invalid MS ADPCM block length"));}
                 2+(2*(input.len()-header))/c
-            }else if codec=="adpcm_yamaha"{if (2*input.len())%c!=0{return Err(invalid("Yamaha frame extent"))}2*input.len()/c}else if matches!(codec,"adpcm_ima_alp"|"adpcm_ima_ws"){if input.len()%c!=0{return Err(invalid("IMA incomplete channel group"))}2*input.len()/c}else if codec=="adpcm_ima_amv"{if input.len()<8{return Err(invalid("AMV block header extent"))}2*(input.len()-8)}else if codec=="adpcm_ima_dk4"{if input.len()<4*c||(2*(input.len()-4*c))%c!=0{return Err(invalid("DK4 frame extent"))}1+2*(input.len()-4*c)/c}else if codec=="adpcm_ima_wav"{
+            }else if codec=="adpcm_yamaha"{if (2*input.len())%c!=0{return Err(invalid("Yamaha frame extent"))}2*input.len()/c}else if matches!(codec,"adpcm_ima_alp"|"adpcm_ima_ws"|"adpcm_ima_apm"){if input.len()%c!=0{return Err(invalid("IMA incomplete channel group"))}2*input.len()/c}else if codec=="adpcm_ima_smjpeg"{if input.len()<4{return Err(invalid("SMJPEG block header extent"))}2*(input.len()-4)}else if codec=="adpcm_ima_amv"{if input.len()<8{return Err(invalid("AMV block header extent"))}2*(input.len()-8)}else if codec=="adpcm_ima_dk4"{if input.len()<4*c||(2*(input.len()-4*c))%c!=0{return Err(invalid("DK4 frame extent"))}1+2*(input.len()-4*c)/c}else if codec=="adpcm_ima_wav"{
                 let header=4*c;
                 if input.len()<header || (input.len()-header)%(4*c)!=0 {return Err(invalid("invalid IMA block length"));}
                 1+((input.len()-header)/(4*c))*8
@@ -220,6 +220,13 @@ fn run_audio_sequence(codec:&str,rate:u32,channels:u16)->Result<Vec<u8>> {
     Ok(output)
 }
 fn run(args:&[String])->Result<Vec<u8>> {
+    if args.len()==5&&args[0]=="mpeg-packet-sequence-decode" {
+        let w=args[2].parse::<u32>().map_err(|_|invalid("bad MPEG width"))?;
+        let h=args[3].parse::<u32>().map_err(|_|invalid("bad MPEG height"))?;
+        let count=args[4].parse::<usize>().map_err(|_|invalid("bad MPEG picture count"))?;
+        let input=read_bound(fm_r03_draft::MAX_CODED_VIDEO_BYTES)?;
+        return fm_r03_draft::mpeg_sequence20::fixture_decode(&args[1],w,h,count,&input);
+    }
     if args.len()==5&&args[0]=="mpeg-sequence-decode" {
         use fm_r03_draft::video::VideoShape;
         use fm_core::layout::PixelId;
@@ -254,7 +261,7 @@ fn run(args:&[String])->Result<Vec<u8>> {
         return fm_r03_draft::av1_sequence_decode13::fixture_decode_high(w,h,n,&input);
     }
 
-    if args.len()==4&&matches!(args[0].as_str(),"hevc-sequence-decode"|"hevc-main10-sequence-decode"|"hevc-gop-sequence-decode"|"hevc-main10-gop-sequence-decode"|"av1-sequence-decode"|"av1-sequence-decode-444"|"vp8-sequence-decode"){
+    if args.len()==4&&matches!(args[0].as_str(),"hevc-sequence-decode"|"hevc-main10-sequence-decode"|"hevc-gop-sequence-decode"|"hevc-main10-gop-sequence-decode"|"av1-sequence-decode"|"av1-sequence-decode-444"|"av1-sequence-decode-gray"|"vp8-sequence-decode"){
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
         let n=args[3].parse::<usize>().map_err(|_|invalid("bad frame count"))?;
@@ -266,6 +273,7 @@ fn run(args:&[String])->Result<Vec<u8>> {
             "hevc-main10-gop-sequence-decode"=>fm_r03_draft::hevc_sequence13::fixture_decode_gop(w,h,n,fm_core::layout::PixelId::Yuv420p10Le,&input),
             "av1-sequence-decode"=>fm_r03_draft::av1_sequence_decode13::fixture_decode(w,h,n,&input),
             "av1-sequence-decode-444"=>fm_r03_draft::av1_sequence_decode13::fixture_decode_444(w,h,n,&input),
+            "av1-sequence-decode-gray"=>fm_r03_draft::av1_sequence_decode13::fixture_decode_gray(w,h,n,&input),
             _=>fm_r03_draft::vp8_sequence13::fixture_decode(w,h,n,&input)
         };
     }
@@ -383,7 +391,7 @@ fn run(args:&[String])->Result<Vec<u8>> {
         return if args[0]=="aac-sequence-encode"{fm_r03_draft::aac_encode10::fixture_encode(rate,channels,pts,&input)}
             else{fm_r03_draft::mp3_encode10::fixture_encode(rate,channels,pts,&input)};
     }
-    if args.len()==4&&matches!(args[0].as_str(),"av1-sequence-encode"|"av1-sequence-encode-high"|"av1-sequence-encode-444") {
+    if args.len()==4&&matches!(args[0].as_str(),"av1-sequence-encode"|"av1-sequence-encode-high"|"av1-sequence-encode-444"|"av1-sequence-encode-gray"|"av1-sequence-encode-42210"|"av1-sequence-encode-42012"|"av1-sequence-encode-44412") {
         use fm_core::params::{VideoParams,CodedSize,FrameRate};
         use fm_core::layout::PixelId;
         use fm_r03_draft::video::{self,VideoShape};
@@ -391,7 +399,7 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad AV1 height"))?;
         let count=args[3].parse::<usize>().map_err(|_|invalid("bad AV1 frame count"))?;
         if !(1..=fm_r03_draft::av1_sequence09::MAX_FRAMES).contains(&count){return Err(invalid("AV1 sequence frame-count cap"));}
-        let shape=VideoShape{width:w,height:h,format:if args[0]=="av1-sequence-encode-high"{PixelId::Yuv420p10Le}else if args[0]=="av1-sequence-encode-444"{PixelId::Yuv444p8}else{PixelId::Yuv420p8}};
+        let shape=VideoShape{width:w,height:h,format:if args[0]=="av1-sequence-encode-high"{PixelId::Yuv420p10Le}else if args[0]=="av1-sequence-encode-444"{PixelId::Yuv444p8}else if args[0]=="av1-sequence-encode-gray"{PixelId::Gray8}else if args[0]=="av1-sequence-encode-42210"{PixelId::Yuv422p10Le}else if args[0]=="av1-sequence-encode-42012"{PixelId::Yuv420p12Le}else if args[0]=="av1-sequence-encode-44412"{PixelId::Yuv444p12Le}else{PixelId::Yuv420p8}};
         let extent=shape.bytes()?;
         let total=extent.checked_mul(count).filter(|n|*n<=4*1024*1024).ok_or_else(||invalid("AV1 sequence extent cap"))?;
         let tb=TimeBase::new(1,25)?;

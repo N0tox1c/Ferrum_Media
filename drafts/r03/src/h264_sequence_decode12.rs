@@ -142,6 +142,7 @@ struct Params {
     qp: i32,
     filter: bool,
     cabac: bool,
+    weighted: bool,
 }
 fn sps(b: &mut Bits, shape: VideoShape) -> Result<(u32, usize, usize, u32)> {
     let profile = b.read(8)?;
@@ -240,13 +241,11 @@ fn pps(b: &mut Bits, s: (u32, usize, usize, u32)) -> Result<Params> {
         || b.ue()? != 0
         || b.ue()? != 0
         || b.ue()? != 0
-        || b.read(1)? != 0
-        || b.read(2)? != 0
     {
-        return Err(unsupported(
-            "AVC entropy mode, one default reference, no FMO/weighting",
-        ));
+        return Err(unsupported("AVC entropy mode, one default reference, no FMO"));
     }
+    let weighted=b.read(1)?!=0;
+    if (weighted&&s.3==66)||b.read(2)?!=0{return Err(unsupported("AVC weighted prediction requires Main/High P-only profile"));}
     let qp = 26 + b.se()?;
     if !(0..=51).contains(&qp) || b.se()? != 0 || !(-12..=12).contains(&b.se()?) {
         return Err(bad("PPS initial QP"));
@@ -272,7 +271,20 @@ fn pps(b: &mut Bits, s: (u32, usize, usize, u32)) -> Result<Params> {
         qp,
         filter,
         cabac:s.3!=66,
+        weighted,
     })
+}
+fn pred_weight_table(b:&mut Bits)->Result<()> {
+    if b.ue()?>7||b.ue()?>7{return Err(bad("AVC prediction weight denominator"));}
+    let pair=|b:&mut Bits|->Result<()>{
+        if !(-128..=127).contains(&b.se()?)||!(-128..=127).contains(&b.se()?){
+            return Err(bad("AVC prediction weight or offset range"));
+        }
+        Ok(())
+    };
+    if b.read(1)?!=0{pair(b)?;}
+    if b.read(1)?!=0{pair(b)?;pair(b)?;}
+    Ok(())
 }
 #[derive(Copy, Clone)]
 struct Previous {
@@ -384,9 +396,9 @@ fn inspect(shape: VideoShape, bytes: &[u8], prev: Option<Previous>) -> Result<(b
                     if b.read(1)? != 0 && b.ue()? != 0 {
                         return Err(unsupported("multiple active references"));
                     }
-                    if b.read(1)? != 0 || b.read(1)? != 0 {
-                        return Err(unsupported("reference reordering or adaptive marking"));
-                    }
+                    if b.read(1)?!=0{return Err(unsupported("reference reordering"));}
+                    if params.weighted{pred_weight_table(&mut b)?;}
+                    if b.read(1)?!=0{return Err(unsupported("adaptive reference marking"));}
                 }
                 if params.cabac && !key && b.ue()?>2{return Err(bad("CABAC init idc"));}
                 if !(0..=51).contains(&(params.qp + b.se()?)) {
@@ -689,6 +701,28 @@ pub fn fixture_decode(w: u32, h: u32, count: usize, mut input: &[u8]) -> Result<
 }
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn bounded_prediction_weight_syntax(){
+        fn ue(bits:&mut Vec<u8>,n:u32){
+            let k=n+1;let width=32-k.leading_zeros();
+            bits.extend(std::iter::repeat(0).take((width-1)as usize));
+            for i in (0..width).rev(){bits.push(((k>>i)&1)as u8);}
+        }
+        fn table(denom:u32,luma:u32,chroma:u32)->Bits{
+            let mut bits=Vec::new();ue(&mut bits,denom);ue(&mut bits,0);
+            bits.push(1);ue(&mut bits,luma);ue(&mut bits,0);
+            bits.push(1);ue(&mut bits,chroma);ue(&mut bits,0);ue(&mut bits,0);ue(&mut bits,0);
+            let mut raw=vec![0;bits.len().div_ceil(8)];
+            for (i,&bit) in bits.iter().enumerate(){raw[i/8]|=bit<<(7-i%8);}
+            Bits{raw,n:0}
+        }
+        assert!(pred_weight_table(&mut table(7,254,256)).is_ok()); // -127/ -128
+        assert!(pred_weight_table(&mut table(8,0,0)).is_err());
+        assert!(pred_weight_table(&mut table(0,255,0)).is_err()); // +128
+        assert!(pred_weight_table(&mut table(0,0,258)).is_err()); // -129
+        assert!(pred_weight_table(&mut Bits{raw:vec![],n:0}).is_err());
+    }
+
     use super::*;
     fn shape() -> VideoShape {
         VideoShape {

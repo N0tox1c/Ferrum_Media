@@ -38,7 +38,7 @@ def main():
         for name,w,h,profile,settings,extra in (
             ('two-references',64,64,'baseline','ref=2:bframes=0',[]),
             ('two-slices',64,64,'baseline','ref=1:bframes=0:slices=2',[]),
-            ('weighted-pred',64,64,'main','ref=1:bframes=0:cabac=1:weightp=2',[]),
+            ('weighted-pred-two-slices',64,64,'main','ref=1:bframes=0:cabac=1:weightp=2:slices=2',[]),
             ('b-frames',64,64,'main','ref=1:bframes=2',[]),
             ('cropped',62,62,'baseline','ref=1:bframes=0',[]),
             ('color-metadata',64,64,'baseline','ref=1:bframes=0',['-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709']),

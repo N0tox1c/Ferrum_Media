@@ -1,0 +1,59 @@
+{
+  "result": "PASS_BOUNDED_LINUX_SCOPE",
+  "release": "OPEN",
+  "scope": "independent Linux x86_64 Rust 1.85.1 debug offline",
+  "candidate_sha256": "7579b940609d8fa6ffdb3ff2e64f2cd8428b8f8a75cb42d0e81022e265cfabdc",
+  "tests": {
+    "passed": 355,
+    "failed": 0,
+    "ignored": 0
+  },
+  "manifest_sha256": "3498590bf9353e9f82715d7fc407c31eddcec5e851b7bdea71d7ef6a5bf0cee4",
+  "manifest_paths": 6284,
+  "catalog_rows": 174,
+  "unique_directions": 164,
+  "positive_groups": {
+    "check_apm20": 8,
+    "check_av1_gray20": 16,
+    "check_av1_professional20_42012": 8,
+    "check_av1_professional20_42210": 8,
+    "check_av1_professional20_44412": 8,
+    "check_bmp_index20": 10,
+    "check_h264_weighted20": 6,
+    "check_mpeg_packet20": 10,
+    "check_smjpeg20": 12,
+    "check_wbmp20": 9
+  },
+  "separate_rejections": {
+    "check_apm20": 0,
+    "check_av1_gray20": 4,
+    "check_av1_professional20_42012": 4,
+    "check_av1_professional20_42210": 4,
+    "check_av1_professional20_44412": 4,
+    "check_bmp_index20": 6,
+    "check_h264_weighted20": 24,
+    "check_mpeg_packet20": 22,
+    "check_smjpeg20": 0,
+    "check_wbmp20": 8
+  },
+  "modified_existing_checker_regression": {
+    "check_h264_sequence_decode12": {
+      "positive_groups": 6,
+      "separate_rejections": 24
+    },
+    "check_mpeg_alt18": {
+      "positive_groups": 16,
+      "separate_rejections": 8
+    },
+    "check_mpeg_seq19": {
+      "positive_groups": 10,
+      "separate_rejections": 8
+    }
+  },
+  "dependency_changes": 0,
+  "provenance": "Verified 109 locked registry packages, 9 pristine upstreams (AAC decode, WebP, Opus, HEVC, AAC encode, AV1 decode, FFV1, AC3, JPEG), registry extras, local patch and 6 declared non-product exclusions.",
+  "outstanding_scoped_findings": [],
+  "scope_limitations": [
+    "MPEG1/2 progressive 25fps persistent I/P registered; forward uncoded motion only, no residuals/B/renewal within epoch. AV1 Professional new profiles encode-only; reference decode external."
+  ]
+}

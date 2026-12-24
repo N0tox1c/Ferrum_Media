@@ -21,7 +21,7 @@ fn unsupported(s: &'static str) -> MediaError {
     MediaError::new(ErrorKind::Unsupported, s)
 }
 fn profile(s: VideoShape) -> bool {
-    matches!(s.format, PixelId::Yuv420p8 | PixelId::Yuv420p10Le | PixelId::Yuv444p8)
+    matches!(s.format, PixelId::Yuv420p8 | PixelId::Yuv420p10Le | PixelId::Yuv444p8 | PixelId::Gray8)
         && (16..=640).contains(&s.width)
         && (16..=480).contains(&s.height)
         && s.width % 2 == 0
@@ -52,6 +52,7 @@ impl<'a> Bits<'a> {
 fn sequence(payload: &[u8], shape: VideoShape) -> Result<bool> {
     let mut b = Bits::new(payload);
     let high=shape.format==PixelId::Yuv444p8;
+    let mono=shape.format==PixelId::Gray8;
     if b.f(3)? != u32::from(high) || b.f(1)? != 1 || b.f(1)? != 1 {
         return Err(unsupported("AV1 selected Main/High reduced-still header required"));
     }
@@ -64,18 +65,18 @@ fn sequence(payload: &[u8], shape: VideoShape) -> Result<bool> {
     b.f(3)?; // SB size, filter intra, intra edge filter
     let superres = b.f(1)? != 0;
     b.f(2)?; // CDEF, restoration
-    if b.f(1)? != u32::from(shape.format == PixelId::Yuv420p10Le) || (!high && b.f(1)? != 0) {
-        return Err(unsupported("AV1 non-monochrome depth must match output"));
+    if b.f(1)? != u32::from(shape.format == PixelId::Yuv420p10Le) || (!high && b.f(1)? != u32::from(mono)) {
+        return Err(unsupported("AV1 monochrome flag and depth must match output"));
     }
     if b.f(1)? != 0 && (b.f(8)? != 2 || b.f(8)? != 2 || b.f(8)? != 2) {
         return Err(unsupported("AV1 explicit color metadata"));
     }
-    if b.f(1)? != 0 || (!high && b.f(2)? != 0) {
+    if b.f(1)? != 0 || (!high && !mono && b.f(2)? != 0) {
         return Err(unsupported(
             "AV1 requires limited range, unspecified chroma location",
         ));
     }
-    b.f(1)?; // separate_uv_delta_q
+    if !mono{b.f(1)?;} // separate_uv_delta_q
     if b.f(1)? != 0 {
         return Err(unsupported("AV1 film grain"));
     }
@@ -173,6 +174,7 @@ fn decode_picture(shape: VideoShape, input: &[u8]) -> Result<Vec<u8>> {
     let w = shape.width as usize;
     let h = shape.height as usize;
     let sub=shape.format!=PixelId::Yuv444p8;
+        let mono=shape.format==PixelId::Gray8;
     if f.width != w
         || f.height != h
         || f.bit_depth
@@ -181,7 +183,7 @@ fn decode_picture(shape: VideoShape, input: &[u8]) -> Result<Vec<u8>> {
             } else {
                 8
             }
-        || f.monochrome
+        || f.monochrome!=mono
         || f.subsampling_x!=sub
         || f.subsampling_y!=sub
         || f.full_range
@@ -190,11 +192,12 @@ fn decode_picture(shape: VideoShape, input: &[u8]) -> Result<Vec<u8>> {
         return Err(bad("AV1 output geometry/color mismatch"));
     }
     let mut out = Vec::with_capacity(shape.bytes()?);
-    for (plane, stride, pw, ph) in [
+    for (i,(plane, stride, pw, ph)) in [
         (f.y, f.y_stride, w, h),
         (f.u, f.uv_stride, if sub{w/2}else{w}, if sub{h/2}else{h}),
         (f.v, f.uv_stride, if sub{w/2}else{w}, if sub{h/2}else{h}),
-    ] {
+    ].into_iter().enumerate() {
+        if mono && i>0 {if plane.len()!=0{return Err(bad("AV1 monochrome carries chroma bytes"))}continue;}
         if stride < pw
             || plane.len()
                 != stride
@@ -204,7 +207,7 @@ fn decode_picture(shape: VideoShape, input: &[u8]) -> Result<Vec<u8>> {
             return Err(bad("AV1 plane shape"));
         }
         match (shape.format, plane) {
-            (PixelId::Yuv420p8|PixelId::Yuv444p8, fabric_av1::Samples::Eight(v)) => {
+            (PixelId::Yuv420p8|PixelId::Yuv444p8|PixelId::Gray8, fabric_av1::Samples::Eight(v)) => {
                 for r in v.chunks_exact(stride) {
                     out.extend_from_slice(&r[..pw]);
                 }
