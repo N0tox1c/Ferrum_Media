@@ -6,6 +6,7 @@ from check_av1_sequence_high14 import units
 p=argparse.ArgumentParser()
 for n in ('candidate','ffmpeg','ffprobe','fixture-generator'):
     p.add_argument('--'+n,required=True,type=Path);p.add_argument('--'+n+'-sha',required=True)
+p.add_argument('--odd-sizes',action='store_true',help='Wave22 odd-sized monochrome geometry matrix')
 a=p.parse_args()
 def sha(b):return hashlib.sha256(b).hexdigest()
 pins={n:sha(getattr(a,n).read_bytes()) for n in ('candidate','ffmpeg','ffprobe','fixture_generator')}
@@ -37,7 +38,7 @@ def native_decode(obu,w,h,n):
     dat=b''.join(struct.pack('>I',len(b))+b for b in au)
     return run([a.candidate,'av1-sequence-decode-gray',w,h,n],dat)
 cases=[];rejected=[]
-for w,h,n in [(16,16,1),(34,18,1),(96,64,1),(320,240,1),(16,16,2),(34,18,9),(96,64,12),(160,96,4)]:
+for w,h,n in ([(17,17,1),(33,18,1),(96,65,1),(319,239,1),(17,17,2),(33,18,9),(96,65,12),(159,95,4)] if a.odd_sizes else [(16,16,1),(34,18,1),(96,64,1),(320,240,1),(16,16,2),(34,18,9),(96,64,12),(160,96,4)]):
     raw=b''.join(frame(w,h,t) for t in range(n))
     common=[a.fixture_generator,'-nostdin','-v','error','-f','rawvideo','-pix_fmt','gray','-s',f'{w}x{h}','-color_range','tv','-r',25,'-i','pipe:0','-frames:v',n,'-c:v','libaom-av1','-profile:v',0,'-color_range','tv','-cpu-used',8,'-threads',1,'-lag-in-frames',0,'-g',8,'-crf',30]
     if n==1:common+=['-still-picture',1]
@@ -53,9 +54,11 @@ for w,h,n in [(16,16,1),(34,18,1),(96,64,1),(320,240,1),(16,16,2),(34,18,9),(96,
     diff=[abs(x-y) for x,y in zip(raw,ref)];peak=max(diff);rms=math.sqrt(sum(x*x for x in diff)/len(diff))
     if peak>50 or rms>8:raise ValueError(f'distortion {peak}/{rms}')
     cases.append({'origin':'rav1e','operation':'encode','shape':[w,h],'frames':n,'inter_frames':inter,'bytes':len(ref),'peak':peak,'rms':rms,'decoded_sha256':sha(ref)})
-    if n==1 and w==16:
+    if n==1 and w in (16,17):
         run([a.candidate,'video-decode','av1','yuv420p',w,h],fixture,False);rejected.append('monochrome negotiated chroma')
         run([a.candidate,'video-encode','av1','gray',w,h],raw[:-1],False);rejected.append('truncated still input')
+        if a.odd_sizes:
+            run([a.candidate,'video-decode','av1','gray',w+1,h],fixture,False);rejected.append('mismatched odd coded width')
     if n==2:
         run([a.candidate,'av1-sequence-encode-gray',w,h,n],raw[:-1],False);rejected.append('truncated series input')
         au=units(fixture);data=b''.join(struct.pack('>I',len(b))+b for b in au)

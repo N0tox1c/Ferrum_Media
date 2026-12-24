@@ -646,8 +646,8 @@ pub fn decode(codec: &str, input: &[u8], shape: VideoShape) -> Result<Vec<u8>> {
     Ok(out)
 }
 // Bounded one-GOP progressive I/P sequence, forward motion, coded residuals,
-// intra refresh and skipped macroblocks. No reordered B frames,
-// full-pel MPEG1 vectors or edge extension.
+// intra refresh and skipped macroblocks; out-of-picture references rejected.
+// MPEG1 full-pel and MPEG2 directional f_codes are supported; no B pictures.
 pub fn decode_sequence(codec: &str, data: &[u8], shape: VideoShape, count: usize) -> Result<Vec<u8>> {
     let m2 = match codec { "mpeg1video" => false, "mpeg2video" => true, _ => return Err(uns()) };
     if !supported(shape) || !(1..=32).contains(&count) || data.len() > 2 * 1024 * 1024 {
@@ -819,7 +819,10 @@ fn reconstruct_p(m2: bool, shape: VideoShape, starts: &[StartUnit<'_>], number: 
         let mut b = Bits{d:starts[0].2,i:0};
         if b.get(10)? != number as i32 || b.get(3)? != 2 { return Err(uns()); }
         b.get(16)?;
-        if b.get(1)? != 0 || b.get(3)? != if m2 { 7 } else { 1 } || b.get(1)? != 0 { return Err(uns()); }
+        let full_pel=b.get(1)?!=0;
+        let fc=b.get(3)?;
+        if fc==0 || (m2 && (fc!=7 || full_pel)) || b.get(1)?!=0 {return Err(uns());}
+        let mut fcode=[fc;2];
         b.finish()?;
         let mut picext = false;
         let mut rows = 0;
@@ -836,7 +839,9 @@ fn reconstruct_p(m2: bool, shape: VideoShape, starts: &[StartUnit<'_>], number: 
             let mut b = Bits{d:payload,i:0};
             match *code {
                 0xb5 if m2 && !picext && rows==0 => {
-                    if b.get(4)? != 8 || b.get(4)? != 1 || b.get(4)? != 1 || b.get(8)? != 255 ||
+                    if b.get(4)? != 8 {return Err(uns());}
+                    fcode=[b.get(4)?,b.get(4)?];
+                    if !fcode.iter().all(|v|(1..=9).contains(v)) || b.get(8)? != 255 ||
                        b.get(2)? != 0 || b.get(2)? != 3 { return Err(uns()); }
                     b.get(1)?; // top field first, not used in progressive samples
                     if b.get(1)? != 1 || b.get(1)? != 0 { return Err(uns()); }
@@ -882,12 +887,13 @@ fn reconstruct_p(m2: bool, shape: VideoShape, starts: &[StartUnit<'_>], number: 
                         }else{
                             pred=[128;3];
                             if forward{
-                                for mv in &mut motion {
-                                    let delta=motion_delta(&mut b)?;
-                                    *mv=(*mv+delta+16).rem_euclid(32)-16;
+                                for (mv,fc) in motion.iter_mut().zip(fcode) {
+                                    let delta=motion_delta(&mut b,fc)?;
+                                    let limit=16<<(fc-1);
+                                    *mv=(*mv+delta+limit).rem_euclid(2*limit)-limit;
                                 }
                             }else{motion=[0,0];}
-                            copy_motion(previous,&mut frame,w,h,col,rows,motion)?;
+                            copy_motion(previous,&mut frame,w,h,col,rows,motion.map(|v| if full_pel {2*v} else {v}))?;
                             if coded{
                                 let cbp=coded_pattern(&mut b)?;
                                 for k in 0..6{if cbp&(1<<(5-k))!=0{
@@ -939,8 +945,8 @@ fn mb_increment(b: &mut Bits<'_>) -> Result<usize> {
     }
     Err(uns())
 }
-// H.262 Annex B.10. f_code=1 implies no residual motion bits.
-fn motion_delta(b: &mut Bits<'_>) -> Result<i32> {
+// H.262 Annex B.10 motion_code, sign and f_code-dependent residual.
+fn motion_delta(b: &mut Bits<'_>, fc:i32) -> Result<i32> {
     let mut code=0;
     for n in 1..=11 {
         code=(code<<1)|b.get(1)?;
@@ -951,7 +957,10 @@ fn motion_delta(b: &mut Bits<'_>) -> Result<i32> {
             (10,15)=>13,(10,14)=>14,(10,13)=>15,(10,12)=>16,
             _=>continue,
         };
-        return Ok(if b.get(1)?==0 { mag } else { -mag });
+        let sign=if b.get(1)?==0 {1}else{-1};
+        let r=(fc-1) as usize;
+        let residual=if r==0{0}else{b.get(r)?};
+        return Ok(sign*(((mag-1)<<r)+residual+1));
     }
     Err(uns())
 }
@@ -1019,6 +1028,19 @@ mod tests {
             assert!(decode_sequence(c,b,shape(),33).is_err());
             assert!(decode_sequence(c,b,shape(),2).is_err());
         }
+    }
+    #[test]
+    fn signed_motion_residual_and_zero_bit_consumption() {
+        // code 010 is +1; f_code=4 appends 111, thus delta=8. Next code 1
+        // is exactly one bit even with f_code=9; following bits stay intact.
+        let mut b=Bits{d:&[0b01011110],i:0};
+        assert_eq!(motion_delta(&mut b,4).unwrap(),8);
+        assert_eq!(motion_delta(&mut b,9).unwrap(),0);
+        assert_eq!(b.i,7);
+        let mut neg=Bits{d:&[0b00111100],i:0};
+        assert_eq!(motion_delta(&mut neg,3).unwrap(),-8);
+        let mut short=Bits{d:&[0b00000001],i:6};
+        assert!(motion_delta(&mut short,7).is_err());
     }
     #[test]
     fn halfpel_motion_rounding_and_edge_bounds() {

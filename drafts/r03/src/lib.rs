@@ -148,3 +148,7 @@ pub mod adpcm_oki21;
 pub mod adpcm_ct21;
 
 pub mod xpm21;
+
+pub mod alias_pix22;
+
+pub mod vbn22;

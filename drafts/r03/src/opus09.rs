@@ -1,5 +1,5 @@
 //! Raw single-frame CELT fullband Opus packets (RFC 6716), mapping family 0,
-//! 48 kHz mono, 2.5/5/10/20 ms; output F32LE interleaved.
+//! 48 kHz mono (2.5/5/10/20 ms) or stereo (2.5/5 ms); output F32LE interleaved.
 //! No container gain, pre-skip, end-trimming, DTX, PLC or FEC.
 //! The admitted opus-rs backend maintains overlap; this adapter supplies
 //! strict structural/timestamp admission and a bounded immutable frame.
@@ -25,16 +25,17 @@ fn probe(c:&OpenConfig)->Option<usize>{
         s.time_base()!=Some(TimeBase::new(1,RATE).ok()?){return None}
     let p=s.params()?;let MediaParams::Audio(a)=&p.media else{return None};
     let ch=usize::from(a.channels?);
-    if p.coding!=Default::default()||a.sample_rate_hz!=Some(RATE)||ch!=1||
+    if p.coding!=Default::default()||a.sample_rate_hz!=Some(RATE)||!matches!(ch,1|2)||
         a.sample_id.is_some_and(|s|s!=SampleId::F32Le)||a.packing.is_some_and(|s|s!=SamplePacking::Interleaved){return None}
     Some(ch)
 }
 fn packet_frames(bytes:&[u8],ch:usize)->Result<usize>{
     if !(2..=1276).contains(&bytes.len()){return Err(bad("Opus absent/DTX or oversized packet"))}
     let toc=bytes[0];
-    if ch!=1 || toc&3!=0 || toc>>3<28 || toc&4!=0{
-        return Err(unsupported("Opus requires mono fullband CELT code 0"))
+    if !(1..=2).contains(&ch) || toc&3!=0 || toc>>3<28 || usize::from((toc>>2)&1)+1!=ch{
+        return Err(unsupported("Opus requires channel-matched fullband CELT code 0"))
     }
+    if ch==2 && toc>>3>29{return Err(unsupported("Opus stereo 10/20 ms outside verified decoder profile"))}
     Ok(120usize << ((toc>>3)&3))
 }
 fn decoder(ch:usize)->Result<OpusDecoder>{OpusDecoder::new(RATE as i32,ch).map_err(|_|unsupported("Opus decoder initialization"))}
@@ -56,7 +57,7 @@ impl CodecBackend<Packet,Frame> for Session{
         let next=pts.or(self.next).map(|t|t.checked_add(n as i64).ok_or_else(||MediaError::new(ErrorKind::Overflow,"Opus sample clock overflow"))).transpose()?;
         let extent=n*self.ch;
         if extent*4>self.budget.limit().saturating_sub(self.budget.used()){return Err(limit("Opus PCM budget"))}
-        let mut pcm=[0f32;960];
+        let mut pcm=[0f32;1920];
         let mut raw=Vec::new();raw.try_reserve_exact(extent*4).map_err(|_|limit("Opus PCM allocation"))?;
         // Backend is stateful; poison until epoch reset if it fails after admission.
         self.failed=true;
@@ -65,7 +66,7 @@ impl CodecBackend<Packet,Frame> for Session{
             .map_err(|_|bad("invalid coded Opus frame"))?;
         if got!=n{return Err(bad("Opus backend frame extent mismatch"))}
         for &v in &pcm[..extent]{if !v.is_finite(){return Err(bad("non-finite Opus output"))}raw.extend_from_slice(&v.to_le_bytes());}
-        let desc=AudioDesc{rate:RATE,channels:ChannelLayout::Mono,samples_per_channel:n,packing:PcmLayout::Interleaved};
+        let desc=AudioDesc{rate:RATE,channels:if self.ch==1{ChannelLayout::Mono}else{ChannelLayout::Stereo},samples_per_channel:n,packing:PcmLayout::Interleaved};
         self.out=Some(Frame::Audio(AudioFrame::with_typed_annotations(p.stream(),p.epoch(),p.pts(),desc,SampleId::F32Le,
             SharedBytes::copy_from_slice(&self.budget,&raw)?,FrameAnnotations::new(Some(duration),Default::default())?)?));
         self.failed=false;self.next=next;Ok(SubmitStatus::Accepted)
@@ -97,6 +98,8 @@ mod tests{
             assert!(packet_frames(&[toc],1).is_err());
             assert!(packet_frames(&[toc,1],2).is_err());
             assert!(packet_frames(&[toc|4,1],1).is_err());
+            if n<2 {assert_eq!(packet_frames(&[toc|4,1],2).unwrap(),120<<n)}
+            else {assert!(packet_frames(&[toc|4,1],2).is_err())}
         }
         assert!(packet_frames(&[0x78,1],1).is_err());
         assert!(packet_frames(&[0xd8,1],1).is_err());

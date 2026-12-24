@@ -1,0 +1,72 @@
+{
+  "result": "PASS_BOUNDED_LINUX_SCOPE",
+  "release": "OPEN",
+  "scope": "independent Linux x86_64 Rust 1.85.1 debug offline",
+  "candidate_sha256": "9ea7c0d54a9896592dc61df6d6c013e7f1de424314ecb50f2dda3bb3d24cecbf",
+  "tests": {
+    "passed": 372,
+    "failed": 0,
+    "ignored": 0
+  },
+  "manifest_sha256": "ec3674e64202c3ef0d19184b7cde182166f3a5c0b591abddb90da348c3cb33e7",
+  "manifest_paths": 6329,
+  "catalog_rows": 183,
+  "unique_directions": 172,
+  "check_positive_counts": {
+    "alias_pix22": 12,
+    "av1_gray20-odd": 16,
+    "av1_gray20": 16,
+    "h264_multiref22": 4,
+    "h264_multislice21": 6,
+    "h264_sequence_decode12": 6,
+    "h264_weighted20": 6,
+    "iss22": 8,
+    "mpeg_motion22": 5,
+    "mpeg_packet20": 10,
+    "mpeg_residual21": 20,
+    "mpeg_seq19": 10,
+    "opus09": 12,
+    "smjpeg20": 12,
+    "vbn22": 12
+  },
+  "checked_positive": 155,
+  "oracle_pins": [
+    "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651  ferrum-qualification-downloads/reference-rebuilt/ffmpeg",
+    "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154  ferrum-qualification-downloads/reference-rebuilt/ffprobe",
+    "6b3bba63212e6ae3632a617609e80ecb31cea45e617e2f94cf6a50d496f1a662  ferrum-qualification-downloads/reference-av1/ffmpeg",
+    "4da69380320160561dc58818162fade986acf1ba6b73a6d91a12e7be37bf4678  ferrum-qualification-downloads/reference-av1/ffprobe",
+    "5669c5ca7d6a3143a68f44ea261c2f0e5c19a1d2cb6d9484f28df5c5901b491a  ferrum-qualification-downloads/reference-png/ffmpeg",
+    "8da96b2bfceb4b7790556f69f60a61f9ba4ec4e4c8be724c761857879fb2fe6a  ferrum-qualification-downloads/reference-png/ffprobe",
+    "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983  /usr/bin/ffmpeg"
+  ],
+  "provenance": "Verified 108 locked registry packages, 10 pristine upstreams (AAC decode, WebP, Opus, HEVC, AAC encode, AV1 decode, FFV1, AC3, JPEG, AVC decode), registry extras, local patch and 6 declared non-product exclusions.",
+  "scope_limitations": [
+    "No release or cross-platform claim; only listed checker groups independently replayed.",
+    "MPEG-1/2 frame-bounded motion only, AVC Main/High with <=2 short-term refs and weighted P with one active ref, AV1 Gray8 only gains odd geometry, Opus stereo 2.5/5 ms only, standalone ISS mono, canonical PIX and VBN RAW only."
+  ],
+  "new_grouped": 61,
+  "new_separately_reported_rejections": 26,
+  "dependency_changes": "No vendor, Cargo.lock, or patches changes against Wave21.",
+  "review_findings": [
+    "Resolved: previous AVC regression incorrectly rejected a supported IDR; original independently failed and corrected checker replays admitted IDR and first P then rejects weighted multi-reference second P."
+  ],
+  "full_release_status": "NOT_VERIFIED",
+  "check_separate_rejections": {
+    "alias_pix22": 0,
+    "av1_gray20-odd": 5,
+    "av1_gray20": 4,
+    "h264_multiref22": 12,
+    "h264_multislice21": 46,
+    "h264_sequence_decode12": 24,
+    "h264_weighted20": 24,
+    "iss22": 5,
+    "mpeg_motion22": 2,
+    "mpeg_packet20": 22,
+    "mpeg_residual21": 3,
+    "mpeg_seq19": 8,
+    "opus09": 5,
+    "smjpeg20": 0,
+    "vbn22": 0
+  },
+  "checked_separate_rejections": 160
+}

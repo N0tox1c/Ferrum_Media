@@ -19,10 +19,15 @@ const MAX_PACKET: usize = 2 * 1024 * 1024;
 const DRAIN_LIMIT: usize = 8;
 fn unsupported(s: &'static str) -> MediaError { MediaError::new(ErrorKind::Unsupported,s) }
 fn internal(s: &'static str) -> MediaError { MediaError::new(ErrorKind::Internal,s) }
+// Gray8 has no chroma planes to align. Other negotiated layouts keep their
+// previously qualified even-geometry contract.
+pub(crate) fn geometry_aligned(shape: VideoShape) -> bool {
+    shape.format == PixelId::Gray8 || (shape.width % 2 == 0 && shape.height % 2 == 0)
+}
 fn profile(shape: VideoShape) -> bool {
     matches!(shape.format, PixelId::Yuv420p8|PixelId::Yuv420p10Le|PixelId::Yuv444p8|PixelId::Gray8|PixelId::Yuv422p10Le|PixelId::Yuv420p12Le|PixelId::Yuv444p12Le)
         && (16..=640).contains(&shape.width) && (16..=480).contains(&shape.height)
-        && shape.width % 2 == 0 && shape.height % 2 == 0
+        && crate::av1_encode::geometry_aligned(shape)
 }
 
 pub(crate) fn color() -> ColorInfo {
@@ -214,6 +219,16 @@ mod tests {
         }
         assert_eq!(encode_picture(s,&[0;32]).unwrap_err().kind,ErrorKind::InvalidData);
         assert!(profile(VideoShape{width:640,height:480,..s}));
+    }
+    #[test] fn odd_gray_preserves_tight_extent_and_caps() {
+        let gray = VideoShape { width: 17, height: 19, format: PixelId::Gray8 };
+        assert_eq!(gray.bytes().unwrap(), 323);
+        assert!(profile(gray));
+        assert!(!profile(VideoShape { width: 641, ..gray }));
+        assert!(!profile(VideoShape { width: 15, ..gray }));
+        assert!(!profile(VideoShape { format: PixelId::Yuv444p8, ..gray }));
+        assert_eq!(encode_picture(gray, &[0; 322]).unwrap_err().kind, ErrorKind::InvalidData);
+        assert!(!encode_picture(gray, &[32; 323]).unwrap().is_empty());
     }
     #[test] fn high_depth_extent_and_lane_validation(){
         let s=VideoShape{format:PixelId::Yuv420p10Le,..shape()};

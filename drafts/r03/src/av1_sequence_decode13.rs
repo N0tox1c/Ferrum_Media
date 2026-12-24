@@ -32,8 +32,7 @@ fn profile(s: VideoShape) -> bool {
     matches!(s.format, PixelId::Yuv420p8 | PixelId::Yuv420p10Le | PixelId::Yuv444p8 | PixelId::Gray8 | PixelId::Yuv422p10Le | PixelId::Yuv420p12Le | PixelId::Yuv444p12Le)
         && (16..=320).contains(&s.width)
         && (16..=240).contains(&s.height)
-        && s.width % 2 == 0
-        && s.height % 2 == 0
+        && crate::av1_encode::geometry_aligned(s)
 }
 fn shape_for(c: &OpenConfig) -> Option<VideoShape> {
     let s = c.stream();

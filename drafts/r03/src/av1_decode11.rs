@@ -1,5 +1,5 @@
-//! Independent AV1 Main reduced-still-picture decoder (low-overhead OBU).
-//! Only self-contained single frame, even-size 8/10-bit 4:2:0 limited range, no
+//! AV1 reduced-still-picture decoder (low-overhead OBU).
+//! Self-contained single frame in the negotiated bounded format, limited range, no
 //! display rescale, explicit chroma positioning, metadata, or film grain.
 //! Actual reconstruction is provided by the audited Fabric AV1 Rust crate.
 use crate::video::{canonical_frame, VideoShape};
@@ -24,8 +24,7 @@ fn profile(s: VideoShape) -> bool {
     matches!(s.format, PixelId::Yuv420p8 | PixelId::Yuv420p10Le | PixelId::Yuv444p8 | PixelId::Gray8 | PixelId::Yuv422p10Le | PixelId::Yuv420p12Le | PixelId::Yuv444p12Le)
         && (16..=640).contains(&s.width)
         && (16..=480).contains(&s.height)
-        && s.width % 2 == 0
-        && s.height % 2 == 0
+        && crate::av1_encode::geometry_aligned(s)
 }
 
 struct Bits<'a> {

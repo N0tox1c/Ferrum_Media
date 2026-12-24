@@ -464,3 +464,14 @@ no new third-party package/version. Full R03 OPEN.
 See [Wave21 report](docs/reports/R03_PREPARATION_21.md).
 Linux debug/release each 364/364 Rust tests and 1,594/1,594 scenario checks
 (1,162 grouped + 432 separate rejections); independent review passed.
+
+### R03 mainstream codec wave 22 (isolated)
+
+172 distinct mapped native Rust codec directions / 183 registered profiles.
+Added Alias PIX/VBN RAW D/E and IMA ISS mono D, expanded AVC two-reference
+I/P, MPEG wider motion vectors, AV1 Gray8 odd geometry and bounded short
+stereo Opus CELT. Longer stereo durations and out-of-frame MPEG motion
+remain unsupported. Full R03 OPEN.
+See [Wave22 report](docs/reports/R03_PREPARATION_22.md).
+Linux debug/release each 372/372 Rust tests and 1,681/1,681 scenario checks
+(1,223 grouped + 458 separate rejections); independent review passed.

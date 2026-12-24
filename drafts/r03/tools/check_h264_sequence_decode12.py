@@ -47,7 +47,16 @@ def main():
             coded=run([gen,'-v','error','-f','rawvideo','-pix_fmt','yuv420p','-s',f'{w}x{h}','-r','25','-i','pipe:','-c:v','libx264','-threads','1','-profile:v',profile,'-level','3.1','-x264-params',settings,*extra,'-f','h264','pipe:'],raw)
             path.write_bytes(coded);packets=json.loads(run([fp,'-v','error','-f','h264','-show_packets','-of','json',path]))['packets']
             require(len(packets)==5,'bad rejected source fixture')
-            au=coded[:int(packets[0]['size'])];run([fm,'h264-sequence-decode',64,64,1],pack([au]),False)
+            au=coded[:int(packets[0]['size'])]
+            if name=='weighted-pred-two-references':
+                # IDR and first P are valid now: only the subsequent P can have
+                # two active L0 references. Assert the admitted prefix first.
+                aus=[coded[int(x['pos']):int(x['pos'])+int(x['size'])] for x in packets]
+                require(b''.join(aus)==coded,'incomplete weighted fixture')
+                require(len(run([fm,'h264-sequence-decode',64,64,2],pack(aus[:2])))==2*64*64*3//2,'weighted single-ref prefix rejected')
+                run([fm,'h264-sequence-decode',64,64,3],pack(aus[:3]),False)
+            else:
+                run([fm,'h264-sequence-decode',64,64,1],pack([au]),False)
             forbidden.append(name)
     print(json.dumps({'profile':'h264-constrained-baseline-I-P','binary_sha256':pins,'positive_cases':cases,'negative_cases':len(cases)*3+len(forbidden),'rejected_profiles':forbidden},indent=2))
 if __name__=='__main__':main()

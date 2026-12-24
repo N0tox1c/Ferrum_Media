@@ -46,9 +46,9 @@ def main():
     fm,ff,fp=(bins[n] for n in ('candidate','ffmpeg','ffprobe'));gen=a.fixture_generator.resolve(strict=True)
     cases=[]
     with tempfile.TemporaryDirectory(prefix='r03-opus09-') as td:
-        for ch,n,ms,noise in [(1,120,'2.5',False),(1,240,'5',False),(1,480,'10',False),(1,960,'20',False),(1,120,'2.5',True),(1,240,'5',True),(1,480,'10',True),(1,960,'20',True)]:
+        for ch,n,ms,noise in [(ch,n,ms,noise) for ch in (1,2) for noise in (False,True) for n,ms in ((120,'2.5'),(240,'5'),(480,'10'),(960,'20')) if ch==1 or n<=240]:
             data=run([gen,'-v','error','-f','s16le','-ar',48000,'-ac',ch,'-i','pipe:','-c:a','libopus','-application','lowdelay',
-              '-frame_duration',ms,'-b:a',128000,'-vbr','off','-f','ogg','pipe:'],pcm(ch,9600,noise))
+              '-frame_duration',ms,'-b:a',128000*ch,'-vbr','off','-f','ogg','pipe:'],pcm(ch,9600,noise))
             qs=packets(data);need(qs[0][:8]==b'OpusHead' and qs[1][:8]==b'OpusTags','missing Ogg headers')
             head=bytearray(qs[0]);head[10:12]=b'\0\0';need(head[9]==ch and head[18]==0,'unexpected stream mapping')
             audio=qs[2:];need(len(audio)>=5,'short stream')
@@ -70,14 +70,27 @@ def main():
             # Opus decoder implementations can differ slightly; bounded signal error
             # is not RFC conformance-vector certification.
             row={'signal':'gated_noise' if noise else 'tone','channels':ch,'samples_per_packet':n,'packets':len(audio),'scalar_samples':len(vals),'snr_db':snr,'peak_abs':peak,'packet_sequence_sha256':sha(seq),'actual_sha256':sha(act),'reference_sha256':sha(ref)}
+            # Check every lane independently: a loud left channel must not mask errors on the right.
+            row['per_channel_snr_db']=[]
+            for lane in range(ch):
+                lane_values=vals[lane::ch]
+                lane_error=sum((x[0]-y[0])**2 for x,y in lane_values)
+                lane_energy=sum(x[0]**2 for x,y in lane_values)
+                lane_snr=10*math.log10(lane_energy/max(lane_error,1e-30))
+                need(lane_snr>=90,'channel quality below threshold')
+                row['per_channel_snr_db'].append(lane_snr)
             cases.append(row); print(json.dumps(row),file=sys.stderr)
             need(snr>=90 and peak<=0.0001,'PCM comparison below scoped signal-quality threshold')
-        # Stereo and a coded-frame duration mismatch must not silently decode.
-        stereo=run([gen,'-v','error','-f','s16le','-ar',48000,'-ac',2,'-i','pipe:','-c:a','libopus','-application','lowdelay',
-              '-frame_duration','20','-b:a',128000,'-vbr','off','-f','ogg','pipe:'],pcm(2,1920))
-        b=packets(stereo)[2];need((b[0]&7)==4,'stereo fixture not fullband single packet')
+        # Mismatched channels, out-of-profile stereo durations, and malformed packets must fail.
+        def stereo_packet(ms):
+            ogg=run([gen,'-v','error','-f','s16le','-ar',48000,'-ac',2,'-i','pipe:','-c:a','libopus','-application','lowdelay',
+              '-frame_duration',ms,'-b:a',256000,'-vbr','off','-f','ogg','pipe:'],pcm(2,1920))
+            b=packets(ogg)[2]
+            need(b[0]=={5:0xec,10:0xf4,20:0xfc}[ms],'unexpected stereo TOC')
+            return b
+        short,long10,long20=(stereo_packet(ms) for ms in (5,10,20))
         reject=[]
-        for tag,ch,packet,count in [('stereo',2,b,960),('wrong_duration',1,audio[0],120 if n!=120 else 960),
+        for tag,ch,packet,count in [('stereo_as_mono',1,short,240),('stereo_20ms',2,long20,960),('stereo_10ms',2,long10,480),('wrong_duration',ch,audio[0],120 if n!=120 else 960),
             ('no_data_dtx',1,bytes([0xf8]),960)]:
             data=struct.pack('>IqII',0,0,count,len(packet))+packet
             result=subprocess.run([str(fm),'audio-sequence-decode','opus','48000',str(ch)],input=data,capture_output=True,timeout=60)

@@ -143,8 +143,10 @@ struct Params {
     filter: bool,
     cabac: bool,
     weighted: bool,
+    max_refs: u32,
+    default_refs: u32,
 }
-fn sps(b: &mut Bits, shape: VideoShape) -> Result<(u32, usize, usize, u32)> {
+fn sps(b: &mut Bits, shape: VideoShape) -> Result<(u32, usize, usize, u32, u32)> {
     let profile = b.read(8)?;
     let constraints = b.read(8)?;
     let level = b.read(8)?;
@@ -169,7 +171,9 @@ fn sps(b: &mut Bits, shape: VideoShape) -> Result<(u32, usize, usize, u32)> {
     } else {
         return Err(unsupported("AVC POC type"));
     };
-    if b.ue()? != 1 || b.read(1)? != 0 {
+    let refs=b.ue()?;
+    let max_refs = if profile == 66 { 1 } else { 2 };
+    if !(1..=max_refs).contains(&refs) || b.read(1)? != 0 {
         return Err(unsupported("AVC reference profile"));
     }
     let w = b.ue()? + 1;
@@ -221,7 +225,7 @@ fn sps(b: &mut Bits, shape: VideoShape) -> Result<(u32, usize, usize, u32)> {
                     return Err(unsupported("AVC bitstream restriction"));
                 }
             }
-            if b.ue()? != 0 || b.ue()? > 1 {
+            if b.ue()? != 0 || b.ue()? != refs {
                 return Err(unsupported("AVC reorder or DPB restriction"));
             }
         }
@@ -230,19 +234,21 @@ fn sps(b: &mut Bits, shape: VideoShape) -> Result<(u32, usize, usize, u32)> {
     if b.read(1)? != 1 || b.read((8 - b.n % 8) % 8)? != 0 || b.n != b.raw.len() * 8 {
         return Err(bad("AVC SPS trailing bits"));
     }
-    Ok((id, (log_frame + 4) as usize, pb, profile))
+    Ok((id, (log_frame + 4) as usize, pb, profile, refs))
 }
-fn pps(b: &mut Bits, s: (u32, usize, usize, u32)) -> Result<Params> {
+fn pps(b: &mut Bits, s: (u32, usize, usize, u32, u32)) -> Result<Params> {
     let id = b.ue()?;
     if id > 255
         || b.ue()? != s.0
         || b.read(1)? != u32::from(s.3!=66)
         || b.read(1)? != 0
         || b.ue()? != 0
-        || b.ue()? != 0
-        || b.ue()? != 0
     {
-        return Err(unsupported("AVC entropy mode, one default reference, no FMO"));
+        return Err(unsupported("AVC entropy mode, parameter set or FMO"));
+    }
+    let default_minus1 = b.ue()?;
+    if default_minus1 >= s.4 || b.ue()? != 0 {
+        return Err(unsupported("AVC default references"));
     }
     let weighted=b.read(1)?!=0;
     if (weighted&&s.3==66)||b.read(2)?!=0{return Err(unsupported("AVC weighted prediction requires Main/High P-only profile"));}
@@ -272,6 +278,8 @@ fn pps(b: &mut Bits, s: (u32, usize, usize, u32)) -> Result<Params> {
         filter,
         cabac:s.3!=66,
         weighted,
+        max_refs: s.4,
+        default_refs: 1 + default_minus1,
     })
 }
 fn pred_weight_table(b:&mut Bits)->Result<()> {
@@ -291,6 +299,21 @@ struct Previous {
     params: Params,
     frame: u32,
     poc: u32,
+    retained: u32,
+}
+// Only sliding-window short-term references are supported. After an IDR or
+// reset, validate the active count against pictures actually retained, not
+// merely the count advertised by the SPS/PPS.
+fn active_l0(b: &mut Bits, default: u32, retained: u32) -> Result<u32> {
+    let count = if b.read(1)? == 0 {
+        default
+    } else {
+        b.ue()?.checked_add(1).ok_or_else(|| bad("reference count overflow"))?
+    };
+    if count > retained {
+        return Err(unsupported("active references exceed available pictures"));
+    }
+    Ok(count)
 }
 fn inspect(shape: VideoShape, bytes: &[u8], prev: Option<Previous>) -> Result<(bool, Previous)> {
     if bytes.is_empty() || bytes.len() > MAX_PACKET {
@@ -400,11 +423,9 @@ fn inspect(shape: VideoShape, bytes: &[u8], prev: Option<Previous>) -> Result<(b
                         return Err(unsupported("IDR reference marking"));
                     }
                 } else {
-                    if b.read(1)? != 0 && b.ue()? != 0 {
-                        return Err(unsupported("multiple active references"));
-                    }
+                    let active = active_l0(&mut b, params.default_refs, prev.unwrap().retained)?;
                     if b.read(1)?!=0{return Err(unsupported("reference reordering"));}
-                    if params.weighted{pred_weight_table(&mut b)?;}
+                    if params.weighted{if active!=1{return Err(unsupported("weighted multi-reference prediction"));}pred_weight_table(&mut b)?;}
                     if b.read(1)?!=0{return Err(unsupported("adaptive reference marking"));}
                 }
                 if params.cabac && !key && b.ue()?>2{return Err(bad("CABAC init idc"));}
@@ -420,7 +441,8 @@ fn inspect(shape: VideoShape, bytes: &[u8], prev: Option<Previous>) -> Result<(b
                 let identity=(key,hdr&96,params,frame,poc,idr_id,deblock);
                 if slice_identity.is_some_and(|id|id!=identity){return Err(unsupported("AVC slices differ in picture identity or deblock parameters"));}
                 slice_identity=Some(identity);
-                result=Some((key,Previous{params,frame,poc}));
+                let retained = if key { 1 } else { (prev.unwrap().retained + 1).min(params.max_refs) };
+                result = Some((key, Previous { params, frame, poc, retained }));
             }
             _ => return Err(unsupported("unexpected AVC NAL/order")),
         }
@@ -708,6 +730,15 @@ pub fn fixture_decode(w: u32, h: u32, count: usize, mut input: &[u8]) -> Result<
 }
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn active_l0_override_and_idr_warmup() {
+        let read = |byte, retained| active_l0(&mut Bits { raw: vec![byte], n: 0 }, 2, retained);
+        assert!(read(0, 1).is_err());          // default 2, just one retained
+        assert_eq!(read(0xc0, 1).unwrap(), 1); // override, ue(0)
+        assert_eq!(read(0, 2).unwrap(), 2);
+        assert_eq!(read(0xa0, 2).unwrap(), 2); // override, ue(1)
+        assert!(read(0xb0, 2).is_err());       // override, ue(2)
+    }
     #[test]
     fn bounded_prediction_weight_syntax(){
         fn ue(bits:&mut Vec<u8>,n:u32){
