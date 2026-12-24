@@ -1,5 +1,5 @@
 {
-  "codec_ffv1.strict.diff": "851ce1225221ce9d70c8a1fa78739e843d0911f07609b7150581d5497250bfc6",
+  "codec_ffv1.strict.diff": "220ad7eee73d26422d23891040bbd25d718f7880044537ae7954a600e5befc94",
   "codec_ffv1/.cargo_vcs_info.json": "cd6384d14beeae2344b936168bd9bea5ca2eed8e5a46014fd2aa4ed9ed7c88f4",
   "codec_ffv1/.gitignore": "44c92e3a70ad3307b7056871c2bdb096d8bfa9373f5bf06a79bb6324a20ff2fb",
   "codec_ffv1/Cargo.lock": "4fddd02857aa502c591b0a36d2fd5f106ee8eee17760417f7886723213fa43a0",
@@ -14,7 +14,7 @@
   "codec_ffv1/src/colorspace.rs": "b7dcf1ff3f512f6fc5fcd8ffa0ecd27008d7a76b7737cfabc7219cbbc049fae8",
   "codec_ffv1/src/config.rs": "431454c2c0dc155cbc75e5fa33ebfd51a88a61fa309756ba471826b03a989d1c",
   "codec_ffv1/src/crc.rs": "856f235b7bb221c9f1a7c2d59bc6637b377167b63c9000bdd7ae19e1672f5370",
-  "codec_ffv1/src/decoder.rs": "cda2f96565b75a9b00be92fc3f90fda0b1dac1391829ad6331cb99dfa60a261d",
+  "codec_ffv1/src/decoder.rs": "9599a4715a32209f0902dbe20d2207776a7b4c570bfc90f419be22897a907f49",
   "codec_ffv1/src/encoder.rs": "378580829356ad62cd3bf2b0a0030de84409c32f6e79d0efddefacbbcacb8935",
   "codec_ffv1/src/error.rs": "2a8d3334905cfeeecf1a83a85a1544348207c66302aa002646a3b74071e7fb89",
   "codec_ffv1/src/frame.rs": "28e1dc7476752626dd9422ffb0dcfae72a682f60f750fbce6c2b4baf1c6f8c6f",

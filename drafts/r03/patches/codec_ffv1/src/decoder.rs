@@ -38,18 +38,21 @@ impl Decoder {
     /// CRC precedes parsing; arithmetic parsing budgets remain fixed by the
     /// quant-table and context caps in Parameters::read.
     pub fn from_configuration_record_v3_420p8(bytes: &[u8]) -> Result<Self> {
-        Self::from_configuration_record_v3_yuv(bytes,8,1,1)
+        Self::from_configuration_record_v3_yuv(bytes,8,1,1,1)
     }
     pub fn from_configuration_record_v3_422p10(bytes: &[u8]) -> Result<Self> {
-        Self::from_configuration_record_v3_yuv(bytes,10,1,0)
+        Self::from_configuration_record_v3_yuv(bytes,10,1,0,1)
     }
     pub fn from_configuration_record_v3_420p10(bytes: &[u8]) -> Result<Self> {
-        Self::from_configuration_record_v3_yuv(bytes,10,1,1)
+        Self::from_configuration_record_v3_yuv(bytes,10,1,1,1)
     }
     pub fn from_configuration_record_v3_444p16(bytes: &[u8]) -> Result<Self> {
-        Self::from_configuration_record_v3_yuv(bytes,16,0,0)
+        Self::from_configuration_record_v3_yuv(bytes,16,0,0,1)
     }
-    fn from_configuration_record_v3_yuv(bytes: &[u8],depth:u32,horizontal:u32,vertical:u32) -> Result<Self> {
+    pub fn from_configuration_record_v3_420p8_grid2(bytes: &[u8]) -> Result<Self> {
+        Self::from_configuration_record_v3_yuv(bytes,8,1,1,2)
+    }
+    fn from_configuration_record_v3_yuv(bytes: &[u8],depth:u32,horizontal:u32,vertical:u32,grid:u32) -> Result<Self> {
         if !(4..=1024).contains(&bytes.len()) || !crate::crc::verify(bytes, 0) {
             return Err(Error::InvalidBitstream("Ferrum FFV1 v3 configuration extent or CRC"));
         }
@@ -65,30 +68,33 @@ impl Decoder {
             params.coder_type != 1 || params.colorspace_type != 0 ||
             params.bits_per_raw_sample != depth || !params.chroma_planes ||
             params.log2_h_chroma_subsample != horizontal || params.log2_v_chroma_subsample != vertical ||
-            params.extra_plane || params.num_h_slices != 1 || params.num_v_slices != 1 ||
+            params.extra_plane || params.num_h_slices != grid || params.num_v_slices != grid ||
             params.ec != 1 || params.initial_states.iter().any(|s|s.is_some()) {
-            return Err(Error::Unsupported("Ferrum FFV1 v3 single-slice range-default negotiated YUV CRC only"));
+            return Err(Error::Unsupported("Ferrum FFV1 v3 negotiated slice-grid range-default negotiated YUV CRC only"));
         }
         let transition = params.state_transition();
         Ok(Self{params:Some(params),transition:Some(transition),config_record_present:true})
     }
 
     pub fn decode_configured_v3_420p8_keyframe(&mut self, data:&[u8], width:u32, height:u32) -> Result<Frame>{
-        self.decode_configured_v3_yuv_keyframe(data,width,height,8,1,1)
+        self.decode_configured_v3_yuv_keyframe(data,width,height,8,1,1,1)
     }
     pub fn decode_configured_v3_422p10_keyframe(&mut self, data:&[u8], width:u32, height:u32) -> Result<Frame>{
-        self.decode_configured_v3_yuv_keyframe(data,width,height,10,1,0)
+        self.decode_configured_v3_yuv_keyframe(data,width,height,10,1,0,1)
     }
     pub fn decode_configured_v3_420p10_keyframe(&mut self, data:&[u8], width:u32, height:u32) -> Result<Frame>{
-        self.decode_configured_v3_yuv_keyframe(data,width,height,10,1,1)
+        self.decode_configured_v3_yuv_keyframe(data,width,height,10,1,1,1)
     }
     pub fn decode_configured_v3_444p16_keyframe(&mut self, data:&[u8], width:u32, height:u32) -> Result<Frame>{
-        self.decode_configured_v3_yuv_keyframe(data,width,height,16,0,0)
+        self.decode_configured_v3_yuv_keyframe(data,width,height,16,0,0,1)
     }
-    fn decode_configured_v3_yuv_keyframe(&mut self, data:&[u8], width:u32, height:u32, depth:u32,horizontal:u32,vertical:u32) -> Result<Frame>{
+    pub fn decode_configured_v3_420p8_grid2_keyframe(&mut self, data:&[u8], width:u32, height:u32) -> Result<Frame>{
+        self.decode_configured_v3_yuv_keyframe(data,width,height,8,1,1,2)
+    }
+    fn decode_configured_v3_yuv_keyframe(&mut self, data:&[u8], width:u32, height:u32, depth:u32,horizontal:u32,vertical:u32,grid:u32) -> Result<Frame>{
         geometry::check_dimensions(width,height)?;
-        if u64::from(width)*u64::from(height)>1_048_576 || !(9..=4*1024*1024).contains(&data.len()) ||
-            !self.config_record_present || !self.params.as_ref().is_some_and(|p|p.version==3&&p.micro_version==4&&p.coder_type==1&&p.colorspace_type==0&&p.bits_per_raw_sample==depth&&p.chroma_planes&&p.log2_h_chroma_subsample==horizontal&&p.log2_v_chroma_subsample==vertical&&!p.extra_plane&&p.num_h_slices==1&&p.num_v_slices==1&&p.ec==1&&p.initial_states.iter().all(|s|s.is_none())){
+        if (grid==2 && (width%4!=0 || height%4!=0)) || u64::from(width)*u64::from(height)>1_048_576 || !(9..=4*1024*1024).contains(&data.len()) ||
+            !self.config_record_present || !self.params.as_ref().is_some_and(|p|p.version==3&&p.micro_version==4&&p.coder_type==1&&p.colorspace_type==0&&p.bits_per_raw_sample==depth&&p.chroma_planes&&p.log2_h_chroma_subsample==horizontal&&p.log2_v_chroma_subsample==vertical&&!p.extra_plane&&p.num_h_slices==grid&&p.num_v_slices==grid&&p.ec==1&&p.initial_states.iter().all(|s|s.is_none())){
             return Err(Error::Unsupported("Ferrum FFV1 v3 keyframe profile or packet extent"));
         }
         self.decode_configured(data,width,height,true)
@@ -216,6 +222,7 @@ impl Decoder {
 
         let mut keyframe = false;
         let mut sample_aspect_ratio = (0u32, 0u32);
+        let mut picture_structure=0u32;
         for (si, &(start, end)) in ranges.iter().enumerate() {
             let slice_bytes = &data[start..end];
             slice::verify_slice_crc(slice_bytes, params.ec, params.version)?;
@@ -241,17 +248,15 @@ impl Decoder {
             }
 
             let header = SliceHeader::read(&mut dec, params)?;
-            if strict && (!keyframe || header.slice_x!=0 || header.slice_y!=0 ||
+            if strict && (!keyframe || header.slice_x!=(si as u32%params.num_h_slices) || header.slice_y!=(si as u32/params.num_h_slices) ||
                 header.slice_width!=1 || header.slice_height!=1 || !matches!(header.picture_structure,0|3) ||
                 !(header.sar_num==0 || header.sar_den==0 || (header.sar_num,header.sar_den)==(1,1))) {
                 return Err(Error::Unsupported("Ferrum FFV1 complete independent keyframe required"));
             }
-            if si == 0 {
-                sample_aspect_ratio = if header.sar_num == 0 || header.sar_den == 0 {
-                    (0, 0)
-                } else {
-                    (header.sar_num, header.sar_den)
-                };
+            let sar=if header.sar_num==0 || header.sar_den==0 {(0,0)}else{(header.sar_num,header.sar_den)};
+            if si==0{sample_aspect_ratio=sar;picture_structure=header.picture_structure;}
+            else if strict && (sample_aspect_ratio!=sar || picture_structure!=header.picture_structure) {
+                return Err(Error::Unsupported("Ferrum FFV1 inconsistent slice presentation metadata"));
             }
 
             let slice_planes = if params.coder_type == 0 {

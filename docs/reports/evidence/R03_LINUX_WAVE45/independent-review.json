@@ -1,0 +1,126 @@
+{
+  "tests": 543,
+  "checkers": 28,
+  "counts": {
+    "wavpack26": [
+      150,
+      8
+    ],
+    "ffv1_v3_42210_43": [
+      10,
+      52
+    ],
+    "temporal_av1_merge45": [
+      3,
+      9
+    ],
+    "xas44": [
+      108,
+      60
+    ],
+    "dtk42": [
+      54,
+      60
+    ],
+    "ffv1_v3_encode42": [
+      10,
+      27
+    ],
+    "wavpack24_37": [
+      12,
+      60
+    ],
+    "ffvhuff10_45": [
+      20,
+      22
+    ],
+    "wavpack_surround36": [
+      8,
+      40
+    ],
+    "wavpack32_surround44": [
+      56,
+      542
+    ],
+    "ffv1_v3_41": [
+      5,
+      35
+    ],
+    "dat445": [
+      48,
+      54
+    ],
+    "adpcm_thp41": [
+      108,
+      108
+    ],
+    "huffyuv43": [
+      16,
+      9
+    ],
+    "ffv1_v3_grid2_45": [
+      10,
+      63
+    ],
+    "aica41": [
+      60,
+      48
+    ],
+    "ffv1_v3_44416_44": [
+      10,
+      47
+    ],
+    "wavpack_71_45": [
+      84,
+      780
+    ],
+    "av1_td25": [
+      24,
+      0
+    ],
+    "av1_parser25": [
+      10,
+      11
+    ],
+    "ffvhuff44": [
+      30,
+      30
+    ],
+    "packet_bsf25": [
+      15,
+      0
+    ],
+    "wavpack32_43": [
+      28,
+      164
+    ],
+    "vp9_merge30": [
+      3,
+      5
+    ],
+    "adpcm_ea42": [
+      192,
+      96
+    ],
+    "ffv1_v3_42010_44": [
+      10,
+      52
+    ],
+    "maxis43": [
+      72,
+      60
+    ],
+    "ffv1_11": [
+      10,
+      0
+    ]
+  },
+  "positive": 1166,
+  "reject": 2442,
+  "registered": 320,
+  "unique_native": 252,
+  "parsers": 25,
+  "bsfs": 25,
+  "manifest_sha256": "4ac5c2350a4b1411ad65fcdac73c70047390458efe935ca681dd67ebd9e5d832",
+  "candidate": "80ef95c1ad3c65f2ba3299e8d6cf72b48587525c3ca99d263b35b0f743c20d50"
+}

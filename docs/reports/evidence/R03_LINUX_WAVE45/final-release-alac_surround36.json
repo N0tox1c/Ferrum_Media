@@ -1,0 +1,488 @@
+{
+  "profile": "ALAC native PCM24 3-7 channel; no container claim",
+  "candidate": "419106cec5a8d2ed946924bfa7e6be5bac1ac3a230f3d80769fc2d00e0ea6eb1",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "bits": 16,
+      "channels": 3,
+      "pattern": "smooth",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        0,
+        0
+      ],
+      "native_packet_bytes": [
+        7619,
+        495
+      ],
+      "raw_sha": "576f1ba432e6a6def3512ea9ea790113c7be458d4cbedfc823ee84b3326f1327"
+    },
+    {
+      "bits": 16,
+      "channels": 3,
+      "pattern": "noise",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        0,
+        0
+      ],
+      "native_packet_bytes": [
+        24583,
+        969
+      ],
+      "raw_sha": "e8a0894d07c4d4925b3198c8d8a9908d339a37e47fa509a46f766e40a59dfe36"
+    },
+    {
+      "bits": 16,
+      "channels": 3,
+      "pattern": "constant",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        0,
+        0
+      ],
+      "native_packet_bytes": [
+        187,
+        193
+      ],
+      "raw_sha": "04f7bb9eb942abd31d1408afea0046b1742203b70ee3f9cb5ec66645f161520a"
+    },
+    {
+      "bits": 24,
+      "channels": 3,
+      "pattern": "smooth",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        1,
+        1
+      ],
+      "native_packet_bytes": [
+        20105,
+        1001
+      ],
+      "raw_sha": "a17fe7161390be708b184d90d547f9b70e3be217c895568331fce3cb425d0e9f"
+    },
+    {
+      "bits": 24,
+      "channels": 3,
+      "pattern": "noise",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        0,
+        0
+      ],
+      "native_packet_bytes": [
+        36871,
+        1446
+      ],
+      "raw_sha": "5a6ccecbf2cb58ac366fb6ef1c81269447d321f526011d6b2b4e6fda2f95894c"
+    },
+    {
+      "bits": 24,
+      "channels": 3,
+      "pattern": "constant",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        1,
+        1
+      ],
+      "native_packet_bytes": [
+        151,
+        159
+      ],
+      "raw_sha": "9085c51227f815bd65d0ac33d156a1b2141f56042a8ff940ca31e199b2ae8392"
+    },
+    {
+      "bits": 16,
+      "channels": 4,
+      "pattern": "smooth",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        0,
+        0
+      ],
+      "native_packet_bytes": [
+        10161,
+        662
+      ],
+      "raw_sha": "a9ada5e87a7e3148fbb5504945c3511f2ad0972371544e971086a77cb5dd3aea"
+    },
+    {
+      "bits": 16,
+      "channels": 4,
+      "pattern": "noise",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        0,
+        0
+      ],
+      "native_packet_bytes": [
+        32777,
+        1293
+      ],
+      "raw_sha": "f0feb9f3e8a9b3fb7265cab7a520bb6a8bbbf33e23324a2fc270f6fb1e828323"
+    },
+    {
+      "bits": 16,
+      "channels": 4,
+      "pattern": "constant",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        0,
+        0
+      ],
+      "native_packet_bytes": [
+        272,
+        280
+      ],
+      "raw_sha": "f3da887c41b4c45e35e8c9df884baf21737bc05ff976634f734363835a848629"
+    },
+    {
+      "bits": 24,
+      "channels": 4,
+      "pattern": "smooth",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        1,
+        1
+      ],
+      "native_packet_bytes": [
+        26790,
+        1333
+      ],
+      "raw_sha": "b8da5e02ef20513284043a76400b123eaecc9c053a7685713e92efe5b092c2a3"
+    },
+    {
+      "bits": 24,
+      "channels": 4,
+      "pattern": "noise",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        0,
+        0
+      ],
+      "native_packet_bytes": [
+        49161,
+        1929
+      ],
+      "raw_sha": "c6ef07ce7f33a5cdf80af1299253bc6611db3ae8523c4c191c0045870a3db821"
+    },
+    {
+      "bits": 24,
+      "channels": 4,
+      "pattern": "constant",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        1,
+        1
+      ],
+      "native_packet_bytes": [
+        203,
+        215
+      ],
+      "raw_sha": "b0acd4a4ee43b1b5636f5e1a27d571fc801cfe43abaab78b0f123efeb17f64b5"
+    },
+    {
+      "bits": 16,
+      "channels": 5,
+      "pattern": "smooth",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        0,
+        0
+      ],
+      "native_packet_bytes": [
+        12713,
+        823
+      ],
+      "raw_sha": "bb895472e5690114c823871b2b2487a10db9425753f327c2411679d63bad267b"
+    },
+    {
+      "bits": 16,
+      "channels": 5,
+      "pattern": "noise",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        0,
+        0
+      ],
+      "native_packet_bytes": [
+        40969,
+        1611
+      ],
+      "raw_sha": "2f0b40e8e66638e612dc2f829969d72b90ab63ee2cbce647523344379d56d4f0"
+    },
+    {
+      "bits": 16,
+      "channels": 5,
+      "pattern": "constant",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        0,
+        0
+      ],
+      "native_packet_bytes": [
+        356,
+        363
+      ],
+      "raw_sha": "4b57279b42dd54b8ebc8ae05a988992214febf02e48300a935dffaf30d521e20"
+    },
+    {
+      "bits": 24,
+      "channels": 5,
+      "pattern": "smooth",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        1,
+        1
+      ],
+      "native_packet_bytes": [
+        33556,
+        1659
+      ],
+      "raw_sha": "b2dfb0dd412788db28acee0f32b3784f92fd2150d8de71e3a83fe025404b8665"
+    },
+    {
+      "bits": 24,
+      "channels": 5,
+      "pattern": "noise",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        0,
+        0
+      ],
+      "native_packet_bytes": [
+        61449,
+        2406
+      ],
+      "raw_sha": "33a00b91f38368bdb622a67379852a96b839acfb0c0cf9c9cecbba394538dcfd"
+    },
+    {
+      "bits": 24,
+      "channels": 5,
+      "pattern": "constant",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        1,
+        1
+      ],
+      "native_packet_bytes": [
+        250,
+        262
+      ],
+      "raw_sha": "95e1c77e7e6d3f4711c74006ab548d5a1336b2f530108c180d5595a9e51ec080"
+    },
+    {
+      "bits": 16,
+      "channels": 6,
+      "pattern": "smooth",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        0,
+        0
+      ],
+      "native_packet_bytes": [
+        15304,
+        993
+      ],
+      "raw_sha": "6631967a47eccb092a4ab5876f0fe6c957c757ab2542ccb00942551589f4f9c1"
+    },
+    {
+      "bits": 16,
+      "channels": 6,
+      "pattern": "noise",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        0,
+        0
+      ],
+      "native_packet_bytes": [
+        49164,
+        1936
+      ],
+      "raw_sha": "7296fc87d7dc91878b5534a7a8f42f3d012394e22e5e0f3419ccfd0cc847b93e"
+    },
+    {
+      "bits": 16,
+      "channels": 6,
+      "pattern": "constant",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        0,
+        0
+      ],
+      "native_packet_bytes": [
+        449,
+        458
+      ],
+      "raw_sha": "2f5fec80fbbe22b3b998bd57d4d99538b0e02dc9ab958fd253068ff7a8c2540f"
+    },
+    {
+      "bits": 24,
+      "channels": 6,
+      "pattern": "smooth",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        1,
+        1
+      ],
+      "native_packet_bytes": [
+        40235,
+        1983
+      ],
+      "raw_sha": "3ef0efb0d229c3acee8548bc53e0ce61a781706682fda64d5b2302f828327030"
+    },
+    {
+      "bits": 24,
+      "channels": 6,
+      "pattern": "noise",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        0,
+        0
+      ],
+      "native_packet_bytes": [
+        73740,
+        2890
+      ],
+      "raw_sha": "c1e6bb2bc82ab24b037daa21c3361422a550653dad651b5cf33f68de8935b99f"
+    },
+    {
+      "bits": 24,
+      "channels": 6,
+      "pattern": "constant",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        1,
+        1
+      ],
+      "native_packet_bytes": [
+        302,
+        318
+      ],
+      "raw_sha": "177764dd01b6d7ed324e35dbea9cf7b8f3e534b7999e2384bae0c1cc675096f0"
+    },
+    {
+      "bits": 16,
+      "channels": 7,
+      "pattern": "smooth",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        0,
+        0
+      ],
+      "native_packet_bytes": [
+        17832,
+        1160
+      ],
+      "raw_sha": "b8b452ade029a3074322e2e50401e174ef437747c6a4202fe9f69012a9833e97"
+    },
+    {
+      "bits": 16,
+      "channels": 7,
+      "pattern": "noise",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        0,
+        0
+      ],
+      "native_packet_bytes": [
+        57359,
+        2261
+      ],
+      "raw_sha": "33ed0020a7686920e160644402f948fd5c2d9520cd43c13ec03cc424f3181b7c"
+    },
+    {
+      "bits": 16,
+      "channels": 7,
+      "pattern": "constant",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        0,
+        0
+      ],
+      "native_packet_bytes": [
+        546,
+        556
+      ],
+      "raw_sha": "3ed42dc8469ee8c62a8745f8433922a07a15c02f41c76ffbb2c6a4d31a97abbe"
+    },
+    {
+      "bits": 24,
+      "channels": 7,
+      "pattern": "smooth",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        1,
+        1
+      ],
+      "native_packet_bytes": [
+        46917,
+        2311
+      ],
+      "raw_sha": "d3b80e7a42f5efd13fff14f040d4a845a3b22a83611df93474f2cd4cefc9a550"
+    },
+    {
+      "bits": 24,
+      "channels": 7,
+      "pattern": "noise",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        0,
+        0
+      ],
+      "native_packet_bytes": [
+        86031,
+        3374
+      ],
+      "raw_sha": "bc5fb6d04cf10c526dae903354af492b7529c5cea6c485f1ca808d1d88eaff37"
+    },
+    {
+      "bits": 24,
+      "channels": 7,
+      "pattern": "constant",
+      "frames": 4255,
+      "packets": 2,
+      "reference_shifted_bytes": [
+        1,
+        1
+      ],
+      "native_packet_bytes": [
+        354,
+        374
+      ],
+      "raw_sha": "5e508db4bfc4d95d97114dc47f0863594d6f0751ff957689f4d10f2f5eeda7b7"
+    }
+  ]
+}

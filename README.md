@@ -740,3 +740,15 @@ independently replayed. Prior MP4 clip draft preserved. Linux debug/release
 each 538/538 Rust tests, 7,416/7,416 checks (3,964 grouped + 3,452 rejections);
 independent review PASS in scoped checks. Full R03 OPEN.
 See [Wave44 report](docs/reports/R03_PREPARATION_44.md).
+
+### R03 mainstream and professional codec wave 45 (isolated)
+
+251 mapped FFmpeg codec directions / 320 registered native profiles
+(252 distinct native directions including PSX E extension), 25 parser
+and 25 BSF registrations. Added IMA DAT4 D (+1 direction), FFVHuff
+10-bit D/E, FFV1 v3 2x2 raster D/E, WavPack 6.1/7.1 PCM16/24/32 D/E
+and AV1 frame_merge BSF. No dependency lock change; FFV1 patch independently
+replayed. MP4 clip draft preserved. Linux debug/release each 543/543 Rust
+tests, 8,509/8,509 checks (4,129 grouped + 4,380 rejections); independent
+review PASS in scoped checks. Full R03 OPEN.
+See [Wave45 report](docs/reports/R03_PREPARATION_45.md).

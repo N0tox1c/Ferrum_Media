@@ -42,7 +42,7 @@ fn encode_int32_identity(pcm:&[i32],ch:u16,index:u32)->wp::Result<Vec<u8>>{
 struct Profile{rate:u32,ch:u16,base:TimeBase,sample:SampleId}
 impl Profile{
     fn new(rate:u32,ch:u16)->Option<Self>{
-        if !(matches!(ch,1|2)||(matches!(ch,3..=6)&&matches!(rate,44100|48000)))||wp::sample_rate_index_for(rate).is_none(){return None}
+        if !(matches!(ch,1|2)||(matches!(ch,3..=8)&&matches!(rate,44100|48000)))||wp::sample_rate_index_for(rate).is_none(){return None}
         Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?,sample:SampleId::S16Le})
     }
     fn width(self)->usize{match self.sample{SampleId::S32Le=>4,SampleId::S24Le=>3,_=>2}}
@@ -58,7 +58,7 @@ impl Profile{
             ||params.coding!=Default::default()||s.time_base()!=Some(profile.base){return None}
         Some(profile)
     }
-    fn layout(self)->ChannelLayout{use fm_core::frame::Speaker::*; match self.ch{1=>ChannelLayout::Mono,2=>ChannelLayout::Stereo,c=>{let lanes=[FrontLeft,FrontRight,FrontCenter,LowFrequency,BackLeft,BackRight];let v:Vec<_>=lanes.into_iter().enumerate().filter(|(i,_)|surround::mask(c)&(1<<i)!=0).map(|(_,s)|s).collect();ChannelLayout::ordered(&v).unwrap()}}}
+    fn layout(self)->ChannelLayout{use fm_core::frame::Speaker::*; match self.ch{1=>ChannelLayout::Mono,2=>ChannelLayout::Stereo,c=>{let lanes=[(0,FrontLeft),(1,FrontRight),(2,FrontCenter),(3,LowFrequency),(4,BackLeft),(5,BackRight),(8,BackCenter),(9,SideLeft),(10,SideRight)];let v:Vec<_>=lanes.into_iter().filter(|(i,_)|surround::mask(c)&(1<<i)!=0).map(|(_,s)|s).collect();ChannelLayout::ordered(&v).unwrap()}}}
     fn timing(self,pts:Option<Timestamp>,duration:Option<Timestamp>)->Result<(Timestamp,Timestamp,usize)>{
         let p=pts.ok_or_else(||bad("WavPack requires explicit PTS"))?;
         let d=duration.ok_or_else(||bad("WavPack requires explicit duration"))?;
@@ -217,11 +217,18 @@ mod tests{
             assert!(fixture("wavpack-decode",48000,ch,-17,&q[..q.len()-1]).is_err());
         }
     }
+    #[test]fn canonical_six_one_and_seven_one_layout_roundtrip_s16(){
+        use fm_core::frame::Speaker::*;
+        let seven=Profile::new(48000,7).unwrap();let eight=Profile::new(48000,8).unwrap();
+        assert_eq!(seven.layout().positions(),&[FrontLeft,FrontRight,FrontCenter,LowFrequency,BackCenter,SideLeft,SideRight]);
+        assert_eq!(eight.layout().positions(),&[FrontLeft,FrontRight,FrontCenter,LowFrequency,BackLeft,BackRight,SideLeft,SideRight]);
+        for ch in [7,8]{let raw:Vec<u8>=(0..128*usize::from(ch)).flat_map(|i|((i*73+11)as i16).to_le_bytes()).collect();let q=fixture("wavpack-encode",48000,ch,-17,&raw).unwrap();assert_eq!(fixture("wavpack-decode",48000,ch,-17,&q).unwrap(),raw);assert_eq!(&q[32..35],&[0x4d,2,ch as u8]);let mut wrong=q.clone();wrong[36]^=1;assert!(fixture("wavpack-decode",48000,ch,-17,&wrong).is_err());}
+    }
     #[test]fn full_32bit_roundtrip_and_depth_rejection(){
-        for ch in 1..=6{let raw:Vec<u8>=[i32::MIN,i32::MAX,0,-1,1,234567890,-123456789,0].into_iter().cycle().take(128*usize::from(ch)).flat_map(i32::to_le_bytes).collect();let q=fixture("wavpack32-encode",48000,ch,-17,&raw).unwrap();assert_eq!(fixture("wavpack32-decode",48000,ch,-17,&q).unwrap(),raw);assert!(fixture("wavpack24-decode",48000,ch,-17,&q).is_err());assert!(fixture("wavpack32-decode",32000,ch,-17,&q).is_err());assert!(fixture("wavpack32-encode",48000,7,-17,&[0;28]).is_err());}
+        for ch in 1..=8{let raw:Vec<u8>=[i32::MIN,i32::MAX,0,-1,1,234567890,-123456789,0].into_iter().cycle().take(128*usize::from(ch)).flat_map(i32::to_le_bytes).collect();let q=fixture("wavpack32-encode",48000,ch,-17,&raw).unwrap();assert_eq!(fixture("wavpack32-decode",48000,ch,-17,&q).unwrap(),raw);assert!(fixture("wavpack24-decode",48000,ch,-17,&q).is_err());assert!(fixture("wavpack32-decode",32000,ch,-17,&q).is_err());assert!(fixture("wavpack32-encode",48000,9,-17,&[0;36]).is_err());}
     }
     #[test]fn packed_24bit_roundtrip_and_depth_rejection(){
-        for ch in 1..=6{
+        for ch in 1..=8{
             let raw:Vec<u8>=[-8388608i32,8388607,0,-1,1,234567,-1234567,0].into_iter().cycle().take(128*usize::from(ch)).flat_map(|x|{let a=x.to_le_bytes();[a[0],a[1],a[2]]}).collect();
             let q=fixture("wavpack24-encode",48000,ch,-17,&raw).unwrap();
             assert_eq!(fixture("wavpack24-decode",48000,ch,-17,&q).unwrap(),raw);

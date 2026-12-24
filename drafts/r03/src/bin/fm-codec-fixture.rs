@@ -619,6 +619,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let pts=args[3].parse().map_err(|_|invalid("bad PTS"))?;
         return fm_r03_draft::psx_encode35::fixture(rate,channels,pts,&read_bound(114688)?);
     }
+    if args.len()==5&&args[0]=="dat4-decode45"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad DAT4 rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad DAT4 channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad DAT4 PTS"))?;
+        let packet=args[4].parse::<usize>().map_err(|_|invalid("bad DAT4 packet size"))?;
+        return fm_r03_draft::adpcm_dat445::fixture(rate,channels,pts,packet,&read_bound(fm_r03_draft::adpcm_dat445::MAX_FIXTURE_BYTES)?);
+    }
     if args.len()==5&&args[0]=="xas-decode44"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad XAS rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad XAS channels"))?;
@@ -762,6 +769,20 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
         return fm_r03_draft::ffv1_configured42210_43::fixture(w,h,&read_bound(4*1024*1024+1028)?);
     }
+    if args==["ffv1-v3-grid2-config45"]{
+        if read_bound(1)?!=[0]{return Err(invalid("unexpected FFV1 configuration fixture input"))}
+        return fm_r03_draft::ffv1_grid2_45::encoding_configuration();
+    }
+    if args.len()==3&&args[0]=="ffv1-v3-grid2-encode45"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        return fm_r03_draft::ffv1_grid2_45::fixture_encode(w,h,&read_bound(4*1024*1024+1028)?);
+    }
+    if args.len()==3&&args[0]=="ffv1-v3-grid2-decode45"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        return fm_r03_draft::ffv1_grid2_45::fixture(w,h,&read_bound(4*1024*1024+1028)?);
+    }
     if args==["ffv1-v3-single-config42"]{
         if read_bound(1)?!=[0]{return Err(invalid("unexpected FFV1 configuration fixture input"))}
         return fm_r03_draft::ffv1_configured41::encoding_configuration();
@@ -862,6 +883,7 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
         return fm_r03_draft::vp9_temporal_decode32::fixture_decode(w,h,n,&read_bound(16*1024*1024)?);
     }
+    if args==["av1-frame-merge45"]{return fm_r03_draft::av1_merge45::fixture(&read_bound(16*1024*1024)?);}
     if args==["vp9-superframe-merge"]{
         return fm_r03_draft::vp9_merge30::fixture(&read_bound(16*1024*1024)?);
     }
@@ -1157,6 +1179,12 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
         return fm_r03_draft::smc42::fixture(args[0]=="smc-encode42",w,h,&read_bound(1024+256*256*3)?)
+    }
+    if args.len()==4 && matches!(args[0].as_str(),"ffvhuff-decode45"|"ffvhuff-encode45"){
+        let format=match args[1].as_str(){"420"=>fm_core::layout::PixelId::Yuv420p10Le,"422"=>fm_core::layout::PixelId::Yuv422p10Le,_=>return Err(invalid("bad FFVHuff10 format"))};
+        let w=args[2].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[3].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        return fm_r03_draft::ffvhuff10_45::fixture(args[0]=="ffvhuff-encode45",format,w,h,&read_bound(6152+4+6*512*288)?)
     }
     if args.len()==4 && matches!(args[0].as_str(),"ffvhuff-decode44"|"ffvhuff-encode44"){
         let format=match args[1].as_str(){"420"=>fm_core::layout::PixelId::Yuv420p8,"422"=>fm_core::layout::PixelId::Yuv422p8,"444"=>fm_core::layout::PixelId::Yuv444p8,_=>return Err(invalid("bad FFVHuff format"))};

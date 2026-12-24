@@ -1,10 +1,10 @@
 //! Strict single member-set framing; never infer a speaker mask from count alone.
 use super::{bad,no,Profile,Result,wp,backend,MAX_CODED,encode_int32_identity};
-pub(super) fn mask(ch:u16)->u8 {match ch{3=>7,4=>0x33,5=>0x37,6=>0x3f,_=>0}}
+pub(super) fn mask(ch:u16)->u32 {match ch{3=>7,4=>0x33,5=>0x37,6=>0x3f,7=>0x70f,8=>0x63f,_=>0}}
 pub(super) fn check(p:Profile,b:&[u8],n:usize)->Result<()> {
  if b.len()>MAX_CODED{return Err(bad("WavPack set length"))}
  let info=backend(||wp::stream_channel_info(b))?.ok_or_else(||no("missing WavPack channel info"))?;
- if info.count!=p.ch as u8||info.mask!=u32::from(mask(p.ch)){return Err(no("WavPack channel mask"))}
+ if info.count!=p.ch as u8||info.mask!=mask(p.ch){return Err(no("WavPack channel mask"))}
  let mut off=0;let mut channels=0;let mut idx=None;let mut total=None;
  while off<b.len(){
   let (h,_)=backend(||wp::parse_block_header(&b[off..]))?;let end=off.checked_add(h.ck_size as usize+8).filter(|e|*e>=off+32&&*e<=b.len()).ok_or_else(||bad("member extent"))?;
@@ -23,7 +23,13 @@ pub(super) fn encode(samples:&[i32],ch:u16,index:u32,width:u8)->wp::Result<Vec<u
   let flags=u32::from_le_bytes(b[24..28].try_into().unwrap()) & !0x1800;
   let marker=if c==0{0x800}else if c+1==ch{0x1000}else{0};
   b[24..28].copy_from_slice(&(flags|marker).to_le_bytes());
-  if c==0{let size=(b.len()-8+4) as u32;b[4..8].copy_from_slice(&size.to_le_bytes());b.splice(32..32,[13,1,ch as u8,mask(ch)]);}
+  if c==0{
+   let m=mask(ch).to_le_bytes();
+   // Canonical 6.1/7.1 use the second speaker-mask byte. The
+   // three-byte metadata payload has the WavPack odd-length flag and pad.
+   let meta=if ch<=6{vec![13,1,ch as u8,m[0]]}else{vec![0x4d,2,ch as u8,m[0],m[1],0]};
+   let size=(b.len()-8+meta.len()) as u32;b[4..8].copy_from_slice(&size.to_le_bytes());b.splice(32..32,meta);
+  }
   set.extend_from_slice(&b);
  }Ok(set)
 }
