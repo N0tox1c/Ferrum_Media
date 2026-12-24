@@ -211,6 +211,29 @@ pub fn inflate(input:&[u8],expected:usize)->Result<Vec<u8>> {
     Err(limit("DEFLATE block count limit"))
 }
 
+/// Independent ZMBV keyframe uses a fresh zlib stream with Z_SYNC_FLUSH
+/// boundary (empty non-final stored block), not an Adler-32 member trailer.
+/// Strict exact output and no continuation history; no final block accepted.
+pub fn inflate_sync(input:&[u8],expected:usize)->Result<Vec<u8>> {
+    if expected>MAX_PLAIN||input.len()>crate::MAX_CODED_VIDEO_BYTES{return Err(limit("zlib sync input/output size limit"));}
+    if input.len()<7{return Err(bad("truncated zlib sync flush"));}
+    let cmf=input[0];let flg=input[1];
+    if cmf&15!=8||cmf>>4>7||u16::from_be_bytes([cmf,flg])%31!=0{return Err(bad("invalid zlib sync header"));}
+    if flg&0x20!=0{return Err(MediaError::new(ErrorKind::Unsupported,"zlib sync dictionary unsupported"));}
+    let window=1usize<<(8+(cmf>>4));let mut bits=Bits{data:&input[2..],pos:0};let mut out=Vec::new();out.try_reserve_exact(expected).map_err(|_|limit("zlib sync output allocation"))?;
+    let mut fixed_trees=None;
+    for _ in 0..MAX_BLOCKS{
+        if bits.get(1)?!=0{return Err(bad("ZMBV sync stream contains final block"));}
+        let empty=match bits.get(2)?{
+            0=>{bits.align();let h=bits.bytes(4)?;let n=u16::from_le_bytes([h[0],h[1]]);if n!=!u16::from_le_bytes([h[2],h[3]]){return Err(bad("zlib sync stored complement mismatch"))}let n=usize::from(n);if n>expected-out.len(){return Err(bad("zlib sync output extent"))}out.extend_from_slice(bits.bytes(n)?);n==0},
+            1=>{if fixed_trees.is_none(){fixed_trees=Some(fixed()?)}if let Some((l,d))=&fixed_trees{coded(&mut bits,&mut out,expected,window,l,d)?;}false},
+            2=>{let(l,d)=dynamic(&mut bits)?;coded(&mut bits,&mut out,expected,window,&l,&d)?;false},
+            _=>return Err(bad("reserved zlib sync DEFLATE block"))
+        };
+        if bits.left()==0{if !empty||out.len()!=expected{return Err(bad("zlib sync missing exact empty flush or output extent"))}return Ok(out)}
+    }
+    Err(limit("zlib sync block count limit"))
+}
 struct Put<'a>{out:&'a mut Vec<u8>,acc:u32,bits:u8,cap:usize}
 impl Put<'_>{
     // On overflow abandon this non-final attempt; caller reuses the allocation
@@ -247,9 +270,10 @@ fn hash3(s:&[u8])->usize{
     let key=(u32::from(s[0])<<16)|(u32::from(s[1])<<8)|u32::from(s[2]);
     (key.wrapping_mul(0x9e3779b1)>>20) as usize
 }
-fn try_fixed(out:&mut Vec<u8>,input:&[u8],cap:usize)->bool{
+fn try_fixed(out:&mut Vec<u8>,input:&[u8],cap:usize)->bool{try_fixed_mode(out,input,cap,false)}
+fn try_fixed_mode(out:&mut Vec<u8>,input:&[u8],cap:usize,sync:bool)->bool{
     let mut put=Put{out,acc:0,bits:0,cap};
-    if !put.field(3,3){return false;} // BFINAL followed by fixed BTYPE
+    if !put.field(if sync{2}else{3},3){return false;} // BFINAL followed by fixed BTYPE
     let mut prev=[u32::MAX;SLOTS];let mut at=0;
     while at<input.len(){
         let mut len=0;let mut distance=0;
@@ -274,7 +298,7 @@ fn try_fixed(out:&mut Vec<u8>,input:&[u8],cap:usize)->bool{
         }
         at+=take;
     }
-    put.literal(256) && put.finish()
+    if !put.literal(256){return false}if sync{put.field(0,3)&&put.finish()}else{put.finish()}
 }
 /// Emit one zlib member advertising a 32KiB window. Compressed bytes are not
 /// expected to match another encoder. The member never exceeds stored size.
@@ -295,6 +319,18 @@ pub fn encode(input:&[u8])->Result<Vec<u8>> {
         }
     }
     out.extend_from_slice(&adler(input).to_be_bytes());Ok(out)
+}
+
+/// Emit a fresh independent sync-flushed zlib stream for ZMBV keyframes.
+/// Use bounded fixed-code compression or stored blocks, and empty stored flush.
+pub fn encode_sync(input:&[u8])->Result<Vec<u8>>{
+    if input.len()>MAX_PLAIN{return Err(limit("zlib sync input size limit"))}
+    let blocks=input.len().div_ceil(65_535).max(1);let stored=2+5*blocks+input.len()+5;
+    if stored>crate::MAX_CODED_VIDEO_BYTES{return Err(limit("zlib sync encoded size limit"))}
+    let mut out=Vec::new();out.try_reserve_exact(stored).map_err(|_|limit("zlib sync allocation"))?;out.extend_from_slice(&[0x78,0x01]);
+    if try_fixed_mode(&mut out,input,stored-4,true)&&out.len()<stored-4{out.extend_from_slice(&[0,0,255,255]);}
+    else{out.truncate(2);for i in 0..blocks{let begin=i*65_535;let end=input.len().min(begin+65_535);let len=(end-begin)as u16;out.push(0);out.extend_from_slice(&len.to_le_bytes());out.extend_from_slice(&(!len).to_le_bytes());out.extend_from_slice(&input[begin..end]);}out.extend_from_slice(&[0,0,0,255,255]);}
+    Ok(out)
 }
 
 #[cfg(test)]

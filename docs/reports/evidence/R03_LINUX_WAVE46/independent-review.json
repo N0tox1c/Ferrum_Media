@@ -1,0 +1,166 @@
+{
+  "tests": 548,
+  "checkers": 38,
+  "counts": {
+    "wavpack26": [
+      150,
+      8
+    ],
+    "cunning46": [
+      60,
+      48
+    ],
+    "ffv1_v3_42210_43": [
+      10,
+      52
+    ],
+    "ffv1_v3_grid2_44416_46": [
+      10,
+      63
+    ],
+    "temporal_av1_merge45": [
+      3,
+      9
+    ],
+    "xas44": [
+      108,
+      60
+    ],
+    "dtk42": [
+      54,
+      60
+    ],
+    "ffv1_v3_grid2_42210_46": [
+      10,
+      68
+    ],
+    "ffv1_v3_encode42": [
+      10,
+      27
+    ],
+    "tiff16_18": [
+      48,
+      0
+    ],
+    "wavpack24_37": [
+      12,
+      60
+    ],
+    "ffvhuff10_45": [
+      20,
+      22
+    ],
+    "wavpack_surround36": [
+      8,
+      40
+    ],
+    "wavpack32_surround44": [
+      56,
+      542
+    ],
+    "ffv1_v3_41": [
+      5,
+      35
+    ],
+    "dat445": [
+      48,
+      54
+    ],
+    "adpcm_thp41": [
+      108,
+      108
+    ],
+    "huffyuv43": [
+      16,
+      9
+    ],
+    "sbc_parser36": [
+      40,
+      5
+    ],
+    "ffv1_v3_grid2_45": [
+      10,
+      63
+    ],
+    "aica41": [
+      60,
+      48
+    ],
+    "ffv1_v3_grid2_42010_46": [
+      10,
+      68
+    ],
+    "zmbv46": [
+      12,
+      8
+    ],
+    "ffv1_v3_44416_44": [
+      10,
+      47
+    ],
+    "temporal_av1_split46": [
+      3,
+      9
+    ],
+    "wavpack_71_45": [
+      84,
+      780
+    ],
+    "wavpack_float46": [
+      44,
+      328
+    ],
+    "av1_td25": [
+      24,
+      0
+    ],
+    "png_index19": [
+      8,
+      4
+    ],
+    "av1_parser25": [
+      10,
+      11
+    ],
+    "ffvhuff44": [
+      30,
+      30
+    ],
+    "packet_bsf25": [
+      15,
+      0
+    ],
+    "wavpack32_43": [
+      28,
+      164
+    ],
+    "vp9_merge30": [
+      3,
+      5
+    ],
+    "adpcm_ea42": [
+      192,
+      96
+    ],
+    "ffv1_v3_42010_44": [
+      10,
+      52
+    ],
+    "maxis43": [
+      72,
+      60
+    ],
+    "ffv1_11": [
+      10,
+      0
+    ]
+  },
+  "positive": 1411,
+  "reject": 3043,
+  "registered": 329,
+  "unique_native": 255,
+  "parsers": 25,
+  "bsfs": 26,
+  "manifest_sha256": "b3a188f8f9f0af3307bb656506582ebbeb5446b33ff4f44e352d5a1fc04caa7d",
+  "candidate": "fbc4c217e154ce4760178014af2382a8d6a304462c014a976fac7c04456a6281"
+}

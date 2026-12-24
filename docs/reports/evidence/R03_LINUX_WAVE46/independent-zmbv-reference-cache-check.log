@@ -1,0 +1,10 @@
+bin/ffmpeg: OK
+bin/ffprobe: OK
+licenses/COPYING.LGPLv2.1: OK
+licenses/COPYING.LGPLv3: OK
+licenses/LICENSE.md: OK
+licenses/ffmpeg-9.1.tar.xz.asc: OK
+licenses/ffmpeg-devel.asc: OK
+signature-status.txt: OK
+configure-output.txt: OK
+reference-profile.txt: OK

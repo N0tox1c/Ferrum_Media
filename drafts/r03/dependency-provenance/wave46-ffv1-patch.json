@@ -1,0 +1,22 @@
+{
+  "name": "codec_ffv1",
+  "version": "0.1.0",
+  "archive_sha256": "1b4c79f6d82b0846479d7c652fbf8839266ad2a416f919a6a462ca7227921583",
+  "prior_strict_diff_sha256": "220ad7eee73d26422d23891040bbd25d718f7880044537ae7954a600e5befc94",
+  "strict_diff_sha256": "7b2ec60841c6cdc4b213d6565f00faf63c118d98242a0e36e9e39de517a47002",
+  "changed_files": [
+    {
+      "path": "src/decoder.rs",
+      "prior_sha256": "9599a4715a32209f0902dbe20d2207776a7b4c570bfc90f419be22897a907f49",
+      "sha256": "f272113ea98f61c8a3d0acd7d311b8edc672bcafb6bf9dc401918023a72c287c",
+      "pristine_sha256": "cc121cb2c27af8421cbdc2204a31d5f0abc88bbc4964cc283102c16362f08d92"
+    }
+  ],
+  "reason": "Add explicit configured FFV1 v3 2x2 raster single-cell YUV420p10, YUV422p10 and YUV444p16 keyframe slice grid entry points; same prior strict preflight, complete aligned tile coverage and bounded CRC decode.",
+  "pristine_replay_changed_files": [
+    "src/decoder.rs",
+    "src/params.rs",
+    "src/quant.rs",
+    "src/slice.rs"
+  ]
+}

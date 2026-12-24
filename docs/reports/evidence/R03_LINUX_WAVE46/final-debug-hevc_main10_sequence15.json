@@ -1,0 +1,44 @@
+{
+  "profile": "HEVC Main10 consecutive single-reference IDR/P, 10-bit 420",
+  "binary_sha256": {
+    "candidate": "12c73d553653053bc516828bd273502470be3e4f9130862b1c4d0344e1b488d2",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+    "fixture_generator": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+  },
+  "positive_cases": [
+    {
+      "producer": "x265",
+      "width": 32,
+      "height": 32,
+      "frames": 3,
+      "bitstream_sha": "8a44e044c9b2a3e580383dc41bba71d44da0144f35783c5c7196e0e500c583e3",
+      "planes_sha": "f4209dee7b012719c604d5823b73639ec4be50732e1ac60e4024a3059936b381"
+    },
+    {
+      "producer": "x265",
+      "width": 96,
+      "height": 64,
+      "frames": 9,
+      "bitstream_sha": "f3427815a64aaebba4ef082392a54c4710eca462995feff68efc7fae1eb79de9",
+      "planes_sha": "f3e1de90f86588574b73c6110dede739c1884b472917c3a8fdc4e14e9c2a1c27"
+    },
+    {
+      "producer": "x265",
+      "width": 160,
+      "height": 96,
+      "frames": 12,
+      "bitstream_sha": "82a18a632029c99b7df8b1704f34b81547ef030450db84f3c381a9a40d49433b",
+      "planes_sha": "63df4e86401048bd28a70ca5bfb3d6d921ee8bdaa003dedfbbe5c79822a04235"
+    },
+    {
+      "producer": "x265",
+      "width": 320,
+      "height": 240,
+      "frames": 16,
+      "bitstream_sha": "6dd204e9db2c93a536dac7780602ec1954bfd415a15318564be08d2fc9d8c348",
+      "planes_sha": "44bdc984dac8ab39705fe789cdd9843580af2a9db4aabbf8567be6a7a169a223"
+    }
+  ],
+  "negative_cases": 21
+}

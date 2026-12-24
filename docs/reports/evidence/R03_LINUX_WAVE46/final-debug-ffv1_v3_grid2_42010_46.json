@@ -1,0 +1,452 @@
+{
+  "profile": "FFV1 v3 2x2 slice range-default keyframe YUV420p10LE D/E CRC, exact canonical encode extradata negotiated",
+  "hashes": {
+    "candidate": "12c73d553653053bc516828bd273502470be3e4f9130862b1c4d0344e1b488d2",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "config_sha": "49708c649f994cf006b60593728ba0756b7b8579d1e0ac20eec69381e888c856",
+  "cases": [
+    {
+      "w": 16,
+      "h": 16,
+      "pattern": "mixed",
+      "external_config_sha": "6816f2b9da6cb7c216368b4bccc06ae3fd460f2ca8af757e783dbe7aa956e43e",
+      "external_packet_sha": "16fdfc42a647523aca5a47f95b197887e0c51ba4943f8eabec1cb197a938db81",
+      "samples": 768,
+      "packet_bytes": 660,
+      "raw_sha": "cda09fa6622ebf68f7a66410b222883c4b838a7fc28c3ab7618902554ba878c6",
+      "packet_sha": "bf5b31c8c23a16c2e9b74d7003146df64ea119a0d8c4e621526c657b1e8d4c81"
+    },
+    {
+      "w": 16,
+      "h": 16,
+      "pattern": "flat",
+      "external_config_sha": "6816f2b9da6cb7c216368b4bccc06ae3fd460f2ca8af757e783dbe7aa956e43e",
+      "external_packet_sha": "4c8bdecfafebbde17218c25396bf5e022de8c7ce234a8d74cb79e8388e6cac03",
+      "samples": 768,
+      "packet_bytes": 55,
+      "raw_sha": "ef115a0e0c15cdc41958ca46b5b14b456115f4baec5e3ca68599d2a8f435e3b8",
+      "packet_sha": "4e5c8e43b17f454e56afa0dec006a51918c06a4fac0398d2b6b78968b3e3ebf1"
+    },
+    {
+      "w": 36,
+      "h": 28,
+      "pattern": "mixed",
+      "external_config_sha": "6816f2b9da6cb7c216368b4bccc06ae3fd460f2ca8af757e783dbe7aa956e43e",
+      "external_packet_sha": "fa704457c9b74000c945664005677f54301d43c1d5c90221880b763d94a0d024",
+      "samples": 3024,
+      "packet_bytes": 1888,
+      "raw_sha": "13bf1ad0970faa59f9ee9145faa31af80a4655f70da333413df3805ae30bd04d",
+      "packet_sha": "3a003106125681c0168a78f75b585a50cff3940f90fa99f6c4dbcf0d5967912d"
+    },
+    {
+      "w": 36,
+      "h": 28,
+      "pattern": "flat",
+      "external_config_sha": "6816f2b9da6cb7c216368b4bccc06ae3fd460f2ca8af757e783dbe7aa956e43e",
+      "external_packet_sha": "6097451c53fa54087f5e90616321dae42985e46305027684f19d61809fb46999",
+      "samples": 3024,
+      "packet_bytes": 60,
+      "raw_sha": "d44e6f5df89071a28ad85ee14d6623a9a81d6187fb543a98f2204b133c6cf32b",
+      "packet_sha": "cb277e669e1d1aa8d35708acdd167f499618912c43915ab2c44e975832adfc8d"
+    },
+    {
+      "w": 64,
+      "h": 48,
+      "pattern": "mixed",
+      "external_config_sha": "6816f2b9da6cb7c216368b4bccc06ae3fd460f2ca8af757e783dbe7aa956e43e",
+      "external_packet_sha": "8aad46e1ebad6f2a82557a7c6a7ac74d01556394680c354b94768992619c4a60",
+      "samples": 9216,
+      "packet_bytes": 4524,
+      "raw_sha": "d58991ccff08fbdfa6c700cf69b29fee3f554e312efc9bce7f33eed1adddb791",
+      "packet_sha": "4428f1d8ff429651d99c4f30ab5f2ed2fddfb7f26cc3330dd073fb05cb7914b1"
+    },
+    {
+      "w": 64,
+      "h": 48,
+      "pattern": "flat",
+      "external_config_sha": "6816f2b9da6cb7c216368b4bccc06ae3fd460f2ca8af757e783dbe7aa956e43e",
+      "external_packet_sha": "5fdba9ed43f525981f403d74c3f13d242287b2c9bf611e7ab91dc5f421abf0a6",
+      "samples": 9216,
+      "packet_bytes": 80,
+      "raw_sha": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+      "packet_sha": "828f58740e2d525c5d77989b3bf134b67858fe0cdce3bc48dca4f9c8b78f914a"
+    },
+    {
+      "w": 132,
+      "h": 100,
+      "pattern": "mixed",
+      "external_config_sha": "6816f2b9da6cb7c216368b4bccc06ae3fd460f2ca8af757e783dbe7aa956e43e",
+      "external_packet_sha": "a10a06379d9176cce26e95d50e8a4bf3718de211bf53e9cc2731b5ec45bd2edd",
+      "samples": 39600,
+      "packet_bytes": 16249,
+      "raw_sha": "02f9dc3571ed0b1078f976cf6753e2bcfab294e591ed8dd485f0c34695dbbd4a",
+      "packet_sha": "6c09e7d6050a1cc69a448bf3423ae64b2bce0a82d318f71a729ea0624f392917"
+    },
+    {
+      "w": 132,
+      "h": 100,
+      "pattern": "flat",
+      "external_config_sha": "6816f2b9da6cb7c216368b4bccc06ae3fd460f2ca8af757e783dbe7aa956e43e",
+      "external_packet_sha": "95bd89a2a278585a2e0b4d203e968d516ea101098f1ec4876b505d44781d720a",
+      "samples": 39600,
+      "packet_bytes": 168,
+      "raw_sha": "1f79a0cd4fb4e3836e6c687cbe0bdd4660d4dcb89344078e2ff251f8e095695c",
+      "packet_sha": "ba4dd9f93278cb776f36f7e78947cd3ddc940aa22decc8cfd9d12247950f6d3f"
+    },
+    {
+      "w": 256,
+      "h": 144,
+      "pattern": "mixed",
+      "external_config_sha": "6816f2b9da6cb7c216368b4bccc06ae3fd460f2ca8af757e783dbe7aa956e43e",
+      "external_packet_sha": "92260a380f0d48fd81f527ffa4633594c936adb1388b9fb01ecda4c01dffb09d",
+      "samples": 110592,
+      "packet_bytes": 51204,
+      "raw_sha": "873602bd9bb16c898496b040e8eaae06a1aba8107eb73f72601a57406e30da44",
+      "packet_sha": "2f78c10733a6bd4fc1428b7d72d4660db8bfd7a2e682f8f3595056bf0ff587bb"
+    },
+    {
+      "w": 256,
+      "h": 144,
+      "pattern": "flat",
+      "external_config_sha": "6816f2b9da6cb7c216368b4bccc06ae3fd460f2ca8af757e783dbe7aa956e43e",
+      "external_packet_sha": "b18d869b50838e779f05fc95dee0e1712832e8d7aefb9ac0a7a6385f54b5c9f2",
+      "samples": 110592,
+      "packet_bytes": 372,
+      "raw_sha": "7c98d2da7afa2bdee9765910c81cb588e14781b77538fb54df84f7e7039e4348",
+      "packet_sha": "11336153853ac3ac0474855a666d4ca677705accdfe13c476ad2316bb18a5834"
+    }
+  ],
+  "rejected": [
+    [
+      16,
+      16,
+      "config-crc"
+    ],
+    [
+      16,
+      16,
+      "config-empty"
+    ],
+    [
+      16,
+      16,
+      "config-trailing"
+    ],
+    [
+      16,
+      16,
+      "short-raw"
+    ],
+    [
+      16,
+      16,
+      "extra-raw"
+    ],
+    [
+      16,
+      16,
+      "high-sample"
+    ],
+    [
+      16,
+      16,
+      "packet-crc"
+    ],
+    [
+      16,
+      16,
+      "truncate"
+    ],
+    [
+      16,
+      16,
+      "invalid-status"
+    ],
+    [
+      16,
+      16,
+      "duplicate-slice"
+    ],
+    [
+      16,
+      16,
+      "reordered-slices"
+    ],
+    [
+      16,
+      16,
+      "missing-slice"
+    ],
+    [
+      16,
+      16,
+      "single-slice profile mismatch"
+    ],
+    [
+      36,
+      28,
+      "config-crc"
+    ],
+    [
+      36,
+      28,
+      "config-empty"
+    ],
+    [
+      36,
+      28,
+      "config-trailing"
+    ],
+    [
+      36,
+      28,
+      "short-raw"
+    ],
+    [
+      36,
+      28,
+      "extra-raw"
+    ],
+    [
+      36,
+      28,
+      "high-sample"
+    ],
+    [
+      36,
+      28,
+      "packet-crc"
+    ],
+    [
+      36,
+      28,
+      "truncate"
+    ],
+    [
+      36,
+      28,
+      "invalid-status"
+    ],
+    [
+      36,
+      28,
+      "duplicate-slice"
+    ],
+    [
+      36,
+      28,
+      "reordered-slices"
+    ],
+    [
+      36,
+      28,
+      "missing-slice"
+    ],
+    [
+      36,
+      28,
+      "single-slice profile mismatch"
+    ],
+    [
+      64,
+      48,
+      "config-crc"
+    ],
+    [
+      64,
+      48,
+      "config-empty"
+    ],
+    [
+      64,
+      48,
+      "config-trailing"
+    ],
+    [
+      64,
+      48,
+      "short-raw"
+    ],
+    [
+      64,
+      48,
+      "extra-raw"
+    ],
+    [
+      64,
+      48,
+      "high-sample"
+    ],
+    [
+      64,
+      48,
+      "packet-crc"
+    ],
+    [
+      64,
+      48,
+      "truncate"
+    ],
+    [
+      64,
+      48,
+      "invalid-status"
+    ],
+    [
+      64,
+      48,
+      "duplicate-slice"
+    ],
+    [
+      64,
+      48,
+      "reordered-slices"
+    ],
+    [
+      64,
+      48,
+      "missing-slice"
+    ],
+    [
+      64,
+      48,
+      "single-slice profile mismatch"
+    ],
+    [
+      132,
+      100,
+      "config-crc"
+    ],
+    [
+      132,
+      100,
+      "config-empty"
+    ],
+    [
+      132,
+      100,
+      "config-trailing"
+    ],
+    [
+      132,
+      100,
+      "short-raw"
+    ],
+    [
+      132,
+      100,
+      "extra-raw"
+    ],
+    [
+      132,
+      100,
+      "high-sample"
+    ],
+    [
+      132,
+      100,
+      "packet-crc"
+    ],
+    [
+      132,
+      100,
+      "truncate"
+    ],
+    [
+      132,
+      100,
+      "invalid-status"
+    ],
+    [
+      132,
+      100,
+      "duplicate-slice"
+    ],
+    [
+      132,
+      100,
+      "reordered-slices"
+    ],
+    [
+      132,
+      100,
+      "missing-slice"
+    ],
+    [
+      132,
+      100,
+      "single-slice profile mismatch"
+    ],
+    [
+      256,
+      144,
+      "config-crc"
+    ],
+    [
+      256,
+      144,
+      "config-empty"
+    ],
+    [
+      256,
+      144,
+      "config-trailing"
+    ],
+    [
+      256,
+      144,
+      "short-raw"
+    ],
+    [
+      256,
+      144,
+      "extra-raw"
+    ],
+    [
+      256,
+      144,
+      "high-sample"
+    ],
+    [
+      256,
+      144,
+      "packet-crc"
+    ],
+    [
+      256,
+      144,
+      "truncate"
+    ],
+    [
+      256,
+      144,
+      "invalid-status"
+    ],
+    [
+      256,
+      144,
+      "duplicate-slice"
+    ],
+    [
+      256,
+      144,
+      "reordered-slices"
+    ],
+    [
+      256,
+      144,
+      "missing-slice"
+    ],
+    [
+      256,
+      144,
+      "single-slice profile mismatch"
+    ],
+    "configuration-fixture-unexpected-input",
+    "geometry-cap",
+    "unaligned-luma-chroma-boundary"
+  ],
+  "samples": 326400
+}

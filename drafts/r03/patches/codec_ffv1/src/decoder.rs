@@ -52,6 +52,15 @@ impl Decoder {
     pub fn from_configuration_record_v3_420p8_grid2(bytes: &[u8]) -> Result<Self> {
         Self::from_configuration_record_v3_yuv(bytes,8,1,1,2)
     }
+    pub fn from_configuration_record_v3_420p10_grid2(bytes: &[u8]) -> Result<Self> {
+        Self::from_configuration_record_v3_yuv(bytes,10,1,1,2)
+    }
+    pub fn from_configuration_record_v3_422p10_grid2(bytes: &[u8]) -> Result<Self> {
+        Self::from_configuration_record_v3_yuv(bytes,10,1,0,2)
+    }
+    pub fn from_configuration_record_v3_444p16_grid2(bytes: &[u8]) -> Result<Self> {
+        Self::from_configuration_record_v3_yuv(bytes,16,0,0,2)
+    }
     fn from_configuration_record_v3_yuv(bytes: &[u8],depth:u32,horizontal:u32,vertical:u32,grid:u32) -> Result<Self> {
         if !(4..=1024).contains(&bytes.len()) || !crate::crc::verify(bytes, 0) {
             return Err(Error::InvalidBitstream("Ferrum FFV1 v3 configuration extent or CRC"));
@@ -90,6 +99,15 @@ impl Decoder {
     }
     pub fn decode_configured_v3_420p8_grid2_keyframe(&mut self, data:&[u8], width:u32, height:u32) -> Result<Frame>{
         self.decode_configured_v3_yuv_keyframe(data,width,height,8,1,1,2)
+    }
+    pub fn decode_configured_v3_420p10_grid2_keyframe(&mut self, data:&[u8], width:u32, height:u32) -> Result<Frame>{
+        self.decode_configured_v3_yuv_keyframe(data,width,height,10,1,1,2)
+    }
+    pub fn decode_configured_v3_422p10_grid2_keyframe(&mut self, data:&[u8], width:u32, height:u32) -> Result<Frame>{
+        self.decode_configured_v3_yuv_keyframe(data,width,height,10,1,0,2)
+    }
+    pub fn decode_configured_v3_444p16_grid2_keyframe(&mut self, data:&[u8], width:u32, height:u32) -> Result<Frame>{
+        self.decode_configured_v3_yuv_keyframe(data,width,height,16,0,0,2)
     }
     fn decode_configured_v3_yuv_keyframe(&mut self, data:&[u8], width:u32, height:u32, depth:u32,horizontal:u32,vertical:u32,grid:u32) -> Result<Frame>{
         geometry::check_dimensions(width,height)?;

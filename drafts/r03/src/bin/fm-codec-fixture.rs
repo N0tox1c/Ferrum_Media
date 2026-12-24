@@ -293,7 +293,7 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let input=read_bound(16*1024*1024)?;
         return fm_r03_draft::h263_ip27::fixture(w,h,&input);
     }
-    if args.len()==4&&matches!(args[0].as_str(),"wavpack-decode"|"wavpack-encode"|"wavpack24-decode"|"wavpack24-encode"|"wavpack32-decode"|"wavpack32-encode"){
+    if args.len()==4&&matches!(args[0].as_str(),"wavpack-decode"|"wavpack-encode"|"wavpack24-decode"|"wavpack24-encode"|"wavpack32-decode"|"wavpack32-encode"|"wavpackf32-decode"|"wavpackf32-encode"){
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad WavPack rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad WavPack channels"))?;
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad WavPack PTS"))?;
@@ -619,6 +619,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let pts=args[3].parse().map_err(|_|invalid("bad PTS"))?;
         return fm_r03_draft::psx_encode35::fixture(rate,channels,pts,&read_bound(114688)?);
     }
+    if args.len()==5&&args[0]=="cunning-decode46"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad CUNNING rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad CUNNING channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad CUNNING PTS"))?;
+        let packet=args[4].parse::<usize>().map_err(|_|invalid("bad CUNNING packet size"))?;
+        return fm_r03_draft::adpcm_cunning46::fixture(rate,channels,pts,packet,&read_bound(fm_r03_draft::adpcm_cunning46::MAX_FIXTURE_BYTES)?);
+    }
     if args.len()==5&&args[0]=="dat4-decode45"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad DAT4 rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad DAT4 channels"))?;
@@ -769,6 +776,17 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
         return fm_r03_draft::ffv1_configured42210_43::fixture(w,h,&read_bound(4*1024*1024+1028)?);
     }
+    if args.len()==2&&args[0]=="ffv1-v3-grid2-config46"{
+        if read_bound(1)?!=[0]{return Err(invalid("unexpected FFV1 configuration fixture input"))}
+        return fm_r03_draft::ffv1_grid2_high46::encoding_configuration(fm_r03_draft::ffv1_grid2_high46::fixture_format(&args[1])?);
+    }
+    if args.len()==4&&matches!(args[0].as_str(),"ffv1-v3-grid2-encode46"|"ffv1-v3-grid2-decode46"){
+        let fmt=fm_r03_draft::ffv1_grid2_high46::fixture_format(&args[1])?;
+        let w=args[2].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[3].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let input=read_bound(4*1024*1024+1028)?;
+        return if args[0]=="ffv1-v3-grid2-encode46"{fm_r03_draft::ffv1_grid2_high46::fixture_encode(fmt,w,h,&input)}else{fm_r03_draft::ffv1_grid2_high46::fixture(fmt,w,h,&input)};
+    }
     if args==["ffv1-v3-grid2-config45"]{
         if read_bound(1)?!=[0]{return Err(invalid("unexpected FFV1 configuration fixture input"))}
         return fm_r03_draft::ffv1_grid2_45::encoding_configuration();
@@ -883,6 +901,7 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
         return fm_r03_draft::vp9_temporal_decode32::fixture_decode(w,h,n,&read_bound(16*1024*1024)?);
     }
+    if args==["av1-frame-split46"]{return fm_r03_draft::av1_split46::fixture(&read_bound(16*1024*1024)?);}
     if args==["av1-frame-merge45"]{return fm_r03_draft::av1_merge45::fixture(&read_bound(16*1024*1024)?);}
     if args==["vp9-superframe-merge"]{
         return fm_r03_draft::vp9_merge30::fixture(&read_bound(16*1024*1024)?);

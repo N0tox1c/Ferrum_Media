@@ -1,6 +1,6 @@
 --- upstream/src/decoder.rs
 +++ patched/src/decoder.rs
-@@ -34,6 +34,72 @@
+@@ -34,6 +34,90 @@
          })
      }
  
@@ -21,6 +21,15 @@
 +    }
 +    pub fn from_configuration_record_v3_420p8_grid2(bytes: &[u8]) -> Result<Self> {
 +        Self::from_configuration_record_v3_yuv(bytes,8,1,1,2)
++    }
++    pub fn from_configuration_record_v3_420p10_grid2(bytes: &[u8]) -> Result<Self> {
++        Self::from_configuration_record_v3_yuv(bytes,10,1,1,2)
++    }
++    pub fn from_configuration_record_v3_422p10_grid2(bytes: &[u8]) -> Result<Self> {
++        Self::from_configuration_record_v3_yuv(bytes,10,1,0,2)
++    }
++    pub fn from_configuration_record_v3_444p16_grid2(bytes: &[u8]) -> Result<Self> {
++        Self::from_configuration_record_v3_yuv(bytes,16,0,0,2)
 +    }
 +    fn from_configuration_record_v3_yuv(bytes: &[u8],depth:u32,horizontal:u32,vertical:u32,grid:u32) -> Result<Self> {
 +        if !(4..=1024).contains(&bytes.len()) || !crate::crc::verify(bytes, 0) {
@@ -61,6 +70,15 @@
 +    pub fn decode_configured_v3_420p8_grid2_keyframe(&mut self, data:&[u8], width:u32, height:u32) -> Result<Frame>{
 +        self.decode_configured_v3_yuv_keyframe(data,width,height,8,1,1,2)
 +    }
++    pub fn decode_configured_v3_420p10_grid2_keyframe(&mut self, data:&[u8], width:u32, height:u32) -> Result<Frame>{
++        self.decode_configured_v3_yuv_keyframe(data,width,height,10,1,1,2)
++    }
++    pub fn decode_configured_v3_422p10_grid2_keyframe(&mut self, data:&[u8], width:u32, height:u32) -> Result<Frame>{
++        self.decode_configured_v3_yuv_keyframe(data,width,height,10,1,0,2)
++    }
++    pub fn decode_configured_v3_444p16_grid2_keyframe(&mut self, data:&[u8], width:u32, height:u32) -> Result<Frame>{
++        self.decode_configured_v3_yuv_keyframe(data,width,height,16,0,0,2)
++    }
 +    fn decode_configured_v3_yuv_keyframe(&mut self, data:&[u8], width:u32, height:u32, depth:u32,horizontal:u32,vertical:u32,grid:u32) -> Result<Frame>{
 +        geometry::check_dimensions(width,height)?;
 +        if (grid==2 && (width%4!=0 || height%4!=0)) || u64::from(width)*u64::from(height)>1_048_576 || !(9..=4*1024*1024).contains(&data.len()) ||
@@ -73,7 +91,7 @@
      pub fn parameters(&self) -> Option<&Parameters> {
          self.params.as_ref()
      }
-@@ -41,19 +107,30 @@
+@@ -41,19 +125,30 @@
      pub fn decode_frame(&mut self, data: &[u8], width: u32, height: u32) -> Result<Frame> {
          geometry::check_dimensions(width, height)?;
          if self.config_record_present {
@@ -111,7 +129,7 @@
              if params.version >= 3 {
                  return Err(Error::InvalidBitstream(
                      "version >= 3 requires a Configuration Record",
-@@ -86,6 +163,9 @@
+@@ -86,6 +181,9 @@
          } else {
              slice::decode_content_range(&mut dec, params, &header, width, height)?
          };
@@ -121,7 +139,7 @@
          place_slice(&mut planes, &slice_planes);
  
          Ok(Frame {
-@@ -117,7 +197,7 @@
+@@ -117,7 +215,7 @@
              .collect()
      }
  
@@ -130,7 +148,7 @@
          let params = self.params.as_ref().expect("configured decoder has params");
          let transition = self
              .transition
-@@ -142,10 +222,12 @@
+@@ -142,10 +240,12 @@
  
          let mut keyframe = false;
          let mut sample_aspect_ratio = (0u32, 0u32);
@@ -143,7 +161,7 @@
              let content_end = end - footer;
  
              let (range_region_start, mut dec) = if si == 0 {
-@@ -166,12 +248,15 @@
+@@ -166,12 +266,15 @@
              }
  
              let header = SliceHeader::read(&mut dec, params)?;
