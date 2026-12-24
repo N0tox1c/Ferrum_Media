@@ -1,0 +1,122 @@
+{
+  "tests": 512,
+  "checkers": 27,
+  "counts": {
+    "mpeg4_matrix37": [
+      6,
+      14
+    ],
+    "msvideo139": [
+      12,
+      7
+    ],
+    "hevc_multiref35": [
+      6,
+      48
+    ],
+    "av1_hierarchical10_decode34": [
+      5,
+      10
+    ],
+    "adpcm_dk3_39": [
+      36,
+      27
+    ],
+    "h261_ip_decode35": [
+      4,
+      24
+    ],
+    "av1_hierarchical444_37": [
+      5,
+      15
+    ],
+    "mjpegadump37": [
+      9,
+      6
+    ],
+    "adx38": [
+      36,
+      36
+    ],
+    "argo39": [
+      48,
+      36
+    ],
+    "wavpack24_37": [
+      12,
+      60
+    ],
+    "vp9_temporal_profile36-4448": [
+      3,
+      10
+    ],
+    "av1_hierarchical42012_39": [
+      5,
+      16
+    ],
+    "text18": [
+      5,
+      8
+    ],
+    "gsm_parser34": [
+      35,
+      6
+    ],
+    "adpcm_swf38": [
+      18,
+      30
+    ],
+    "vp9_temporal_profile36-4228": [
+      3,
+      10
+    ],
+    "sbc_parser36": [
+      40,
+      5
+    ],
+    "cinepak38": [
+      8,
+      7
+    ],
+    "ttml39": [
+      7,
+      10
+    ],
+    "ass38": [
+      6,
+      16
+    ],
+    "av1_hierarchical_decode31": [
+      5,
+      8
+    ],
+    "av1_hierarchical10_33": [
+      5,
+      6
+    ],
+    "av1_hierarchical44412_39": [
+      5,
+      16
+    ],
+    "alac32_surround37": [
+      96,
+      42
+    ],
+    "av1_hierarchical30": [
+      5,
+      5
+    ],
+    "av1_hierarchical42210_38": [
+      5,
+      16
+    ]
+  },
+  "positive": 430,
+  "reject": 494,
+  "registered": 274,
+  "unique_native": 224,
+  "parsers": 23,
+  "bsfs": 24,
+  "manifest_sha256": "10a7c51e81ad354856c99e0c89a8489a2cc39cc0ebfea6eaecd38f4973e37d3c",
+  "candidate": "31d4fa1aace935e9679dc014bc820ac2f0af02ec496e609ea443cc514ad321c0"
+}

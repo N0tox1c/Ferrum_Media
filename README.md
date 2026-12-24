@@ -651,3 +651,14 @@ D/E. One MIT archive admitted. Linux debug/release each 507/507 Rust tests,
 4,563/4,563 checks (2,875 grouped + 1,688 rejections); independent review
 PASS in scoped checks. Full R03 OPEN.
 See [Wave38 report](docs/reports/R03_PREPARATION_38.md).
+
+### R03 mainstream and professional codec wave 39 (isolated)
+
+223 mapped FFmpeg codec directions / 274 registered native profiles
+(224 distinct native directions including PSX E extension), 23 parser
+and 24 BSF registrations. Added native ARGO D/E, IMA DK3 stereo D,
+MS Video1 RGB555 intra D/E and elementary TTML E (+6 directions),
+AV1 Professional 42012/44412 hierarchical D/E. No dependency changes.
+Linux debug/release each 512/512 Rust tests, 4,788/4,788 checks
+(2,988 grouped + 1,800 rejections); independent review PASS in scoped
+checks. Full R03 OPEN. See [Wave39 report](docs/reports/R03_PREPARATION_39.md).

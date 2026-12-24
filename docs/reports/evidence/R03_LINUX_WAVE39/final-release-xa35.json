@@ -1,0 +1,114 @@
+{
+  "profile": "CD-XA 4-bit normal mono/stereo 18.9/37.8 kHz 2304-byte payload; no container claim",
+  "candidate": "aafe9bc6f8d9ed83b122f99fbaec7a6812b510d6e67db41faecf03afe3d29dfa",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "rate": 18900,
+      "channels": 1,
+      "pattern": "noise",
+      "packets": 4,
+      "samples_per_channel": 16128,
+      "pcm_sha": "bb53e60d09cd6e4f403614c80c90e32a0872026a53fad252bef07644acdeedcc"
+    },
+    {
+      "rate": 18900,
+      "channels": 1,
+      "pattern": "zero",
+      "packets": 4,
+      "samples_per_channel": 16128,
+      "pcm_sha": "47a22accc6fb0aedaf4a5cf8014bdd569ead0efad399fdb8de134235e7c9bb10"
+    },
+    {
+      "rate": 18900,
+      "channels": 1,
+      "pattern": "edges",
+      "packets": 4,
+      "samples_per_channel": 16128,
+      "pcm_sha": "5b92a46c151ce684f4047f4268ea261b0b919fe0d817d905d9b91519991035ff"
+    },
+    {
+      "rate": 18900,
+      "channels": 2,
+      "pattern": "noise",
+      "packets": 4,
+      "samples_per_channel": 8064,
+      "pcm_sha": "b1e0e5a58f07b39a3f0f7c23db1d18ecc0caa0af5144176993e46e830cd04aad"
+    },
+    {
+      "rate": 18900,
+      "channels": 2,
+      "pattern": "zero",
+      "packets": 4,
+      "samples_per_channel": 8064,
+      "pcm_sha": "47a22accc6fb0aedaf4a5cf8014bdd569ead0efad399fdb8de134235e7c9bb10"
+    },
+    {
+      "rate": 18900,
+      "channels": 2,
+      "pattern": "edges",
+      "packets": 4,
+      "samples_per_channel": 8064,
+      "pcm_sha": "dcb0d6c5c992a6993d7365647ba3759ed4d1308147bd61edd9688e5aac5de9ef"
+    },
+    {
+      "rate": 37800,
+      "channels": 1,
+      "pattern": "noise",
+      "packets": 4,
+      "samples_per_channel": 16128,
+      "pcm_sha": "d4e6bec7edd7aebd1af8929024e28ac55013b17e3e34404096d5fba0513e451b"
+    },
+    {
+      "rate": 37800,
+      "channels": 1,
+      "pattern": "zero",
+      "packets": 4,
+      "samples_per_channel": 16128,
+      "pcm_sha": "47a22accc6fb0aedaf4a5cf8014bdd569ead0efad399fdb8de134235e7c9bb10"
+    },
+    {
+      "rate": 37800,
+      "channels": 1,
+      "pattern": "edges",
+      "packets": 4,
+      "samples_per_channel": 16128,
+      "pcm_sha": "5b92a46c151ce684f4047f4268ea261b0b919fe0d817d905d9b91519991035ff"
+    },
+    {
+      "rate": 37800,
+      "channels": 2,
+      "pattern": "noise",
+      "packets": 4,
+      "samples_per_channel": 8064,
+      "pcm_sha": "574002acab7d5df3899f2e7b73cbcf35df12e60d536a61ede7bbc1c4e5cdb424"
+    },
+    {
+      "rate": 37800,
+      "channels": 2,
+      "pattern": "zero",
+      "packets": 4,
+      "samples_per_channel": 8064,
+      "pcm_sha": "47a22accc6fb0aedaf4a5cf8014bdd569ead0efad399fdb8de134235e7c9bb10"
+    },
+    {
+      "rate": 37800,
+      "channels": 2,
+      "pattern": "edges",
+      "packets": 4,
+      "samples_per_channel": 8064,
+      "pcm_sha": "dcb0d6c5c992a6993d7365647ba3759ed4d1308147bd61edd9688e5aac5de9ef"
+    }
+  ],
+  "rejected": [
+    "rate",
+    "channels",
+    "late_duplicate",
+    "shift",
+    "filter",
+    "partial",
+    "empty",
+    "pts_overflow"
+  ]
+}

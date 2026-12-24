@@ -1,0 +1,142 @@
+{
+  "scope": "R03 narrow native audio differential; not release acceptance",
+  "binary_sha256": {
+    "candidate": "66eb3744b98bbd71b5634ad1e630030b54ae48b495f0ebeec334841c1fbbbc84",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "checks": [
+    {
+      "name": "pcm_u8:1ch",
+      "result": "PASS",
+      "bytes": 77,
+      "sha256": "c2314607efc4b92f3275a19a4f4098112ec6939e647403e27778abb8647668a8"
+    },
+    {
+      "name": "pcm_u8:2ch",
+      "result": "PASS",
+      "bytes": 154,
+      "sha256": "dc33bccd093e17584d35b75a4dbdd354de6799c4b17a3105c10952b6fdc21b4b"
+    },
+    {
+      "name": "pcm_s16le:1ch",
+      "result": "PASS",
+      "bytes": 154,
+      "sha256": "825f4755c06b6e32cd1190992e393c8aab01ef1238358f051c2642f9508cb2ef"
+    },
+    {
+      "name": "pcm_s16le:2ch",
+      "result": "PASS",
+      "bytes": 308,
+      "sha256": "13755455fd2b51f74b91318a93bd5e0d462bab870e26ef153ac3ba8f864d5dd6"
+    },
+    {
+      "name": "pcm_s16be:1ch",
+      "result": "PASS",
+      "bytes": 154,
+      "sha256": "334726dbd39f3b53cda8abfedbdb10954c26ddc446f5e8849e7584279ff91437"
+    },
+    {
+      "name": "pcm_s16be:2ch",
+      "result": "PASS",
+      "bytes": 308,
+      "sha256": "ae67c256e1929e60046e275781f0395aaededf4f1cb30f21d767596178092da7"
+    },
+    {
+      "name": "pcm_s24le:1ch",
+      "result": "PASS",
+      "bytes": 231,
+      "sha256": "61bf872b868865876e2822754951367d7dad4f23fa6840b17b26dee68e944a93"
+    },
+    {
+      "name": "pcm_s24le:2ch",
+      "result": "PASS",
+      "bytes": 462,
+      "sha256": "a202ae64128410d8ecd2f455bbbcd21b8ede9aff1d7daad347332e76fe96aff2"
+    },
+    {
+      "name": "pcm_s32le:1ch",
+      "result": "PASS",
+      "bytes": 308,
+      "sha256": "2d51aced47378385460fc6a3497e9d4d836bc659b64ba7e6ea0b5f3d08932533"
+    },
+    {
+      "name": "pcm_s32le:2ch",
+      "result": "PASS",
+      "bytes": 616,
+      "sha256": "b3dfe911577f58c692950b89e051191f0ed5cc0a2196601c30eaaf8dcb5c7db6"
+    },
+    {
+      "name": "pcm_f32le:1ch",
+      "result": "PASS",
+      "bytes": 308,
+      "sha256": "b5c3a523acba898a1014eebfba01d8382e83ce75c2c6b90d48afbb0573d97d8a"
+    },
+    {
+      "name": "pcm_f32le:2ch",
+      "result": "PASS",
+      "bytes": 616,
+      "sha256": "1c0e91b34fc52728fbe367b37415be623b64e96cd39ac57e6a63cc89247fc983"
+    },
+    {
+      "name": "pcm_f64le:1ch",
+      "result": "PASS",
+      "bytes": 616,
+      "sha256": "cf97ec11689a2f041ca2bafbecbf16ebd906d57c91907ac49e455f3b9ad9343b"
+    },
+    {
+      "name": "pcm_f64le:2ch",
+      "result": "PASS",
+      "bytes": 1232,
+      "sha256": "dfbe877b74e797ec64f0ddf6808c6e2ccc10ad2db6695e63c75300cef0d969f6"
+    },
+    {
+      "name": "pcm_mulaw:all_decode_codes",
+      "result": "PASS",
+      "codes": 256,
+      "decoded_sha256": "3dab54339e520bb2c924826e3b72a917a2b612e9fd12fc867500f1d983a75827"
+    },
+    {
+      "name": "pcm_mulaw:all_encode_inputs",
+      "result": "PASS",
+      "inputs": 65536,
+      "encoded_sha256": "e0be5288dc67592c7281f521cafb4d38cdee27e7d1aced826a99b07b0a557b78"
+    },
+    {
+      "name": "pcm_alaw:all_decode_codes",
+      "result": "PASS",
+      "codes": 256,
+      "decoded_sha256": "e04788d110e58ff8c70c93b8480190d973e3b67876b6119abbaec766cc75c174"
+    },
+    {
+      "name": "pcm_alaw:all_encode_inputs",
+      "result": "PASS",
+      "inputs": 65536,
+      "encoded_sha256": "de19ff5b8d6a1950aa98385b61c7f7740a2ca88926fa86afd5986341f343a82c"
+    },
+    {
+      "name": "adpcm_ima_wav:1ch",
+      "result": "PASS",
+      "blocks": 2,
+      "decoded_bytes": 2020,
+      "decoded_sha256": "b3080e15675a7792dd4b8c092cf481bf0326410f76a625e233e187de93b764a3"
+    },
+    {
+      "name": "adpcm_ima_wav:2ch",
+      "result": "PASS",
+      "blocks": 2,
+      "decoded_bytes": 1992,
+      "decoded_sha256": "1b9fa18ba90c005329fee9bc3c964bb4ad12669af49056338e741fe3769fdc82"
+    },
+    {
+      "name": "aac_adtstoasc:lc-48k-stereo",
+      "result": "PASS",
+      "frames": 3,
+      "asc_hex": "1190",
+      "payload_bytes": 597
+    }
+  ],
+  "passed": 21,
+  "failed": 0,
+  "result": "PASS"
+}

@@ -1,0 +1,87 @@
+{
+  "profile": "progressive JPEG native planar YCbCr, full precision",
+  "result": "PASS",
+  "libjpeg": "6.2",
+  "cases": [
+    {
+      "width": 1,
+      "height": 1,
+      "quality": 80,
+      "scans": 10,
+      "pixel_format": "yuv444p",
+      "fixture_sha256": "8f2df7bdca70c18105e29b80e8916f06315d2cd5496d8434e866c5f7ba7d7749",
+      "candidate_output_sha256": "890ca8cb74cb3ae04a2f2f24209a218aefb2d604106263d6437ffb73a8e84b93",
+      "reference_output_sha256": "890ca8cb74cb3ae04a2f2f24209a218aefb2d604106263d6437ffb73a8e84b93",
+      "samples": 3,
+      "max_error": 0,
+      "sum_abs_error": 0
+    },
+    {
+      "width": 17,
+      "height": 19,
+      "quality": 95,
+      "scans": 10,
+      "pixel_format": "yuv444p",
+      "fixture_sha256": "ebb0b689b53ce5ee6a585a8bbf5260abba128f422253eb50627255bf86125400",
+      "candidate_output_sha256": "1b0b6161a5ce1711ff25780e7a63506d3e7f79290cb459f749a4c754f46927e8",
+      "reference_output_sha256": "242d215fb92fc9689d19cdd0c7a2d9a8d7ee7dd06f2249f1181cc52b6be37c3b",
+      "samples": 969,
+      "max_error": 1,
+      "sum_abs_error": 27
+    },
+    {
+      "width": 7,
+      "height": 9,
+      "quality": 65,
+      "scans": 10,
+      "pixel_format": "yuv422p",
+      "fixture_sha256": "aa0f294eea944855a1febcf86e0faea147857c5f073cb4d630e5c2df2448ea19",
+      "candidate_output_sha256": "1c725e5c3cdfbc0204b1a8c140b83f725daf570cf40819aea5bcb8baf4cdeaeb",
+      "reference_output_sha256": "010427fee6023d50febd7def70405225a3c9371403e8e1134e1c6e118910ab15",
+      "samples": 135,
+      "max_error": 1,
+      "sum_abs_error": 2
+    },
+    {
+      "width": 16,
+      "height": 19,
+      "quality": 86,
+      "scans": 10,
+      "pixel_format": "yuv422p",
+      "fixture_sha256": "d23c4232adc959baf82fa96f3f4c04e89ff5b7f1c84bf5e06e3ffb1f36960310",
+      "candidate_output_sha256": "7c035b1b0273ed083426a96c9b5db8538fedbcbeec845fec3b54623528f7c57d",
+      "reference_output_sha256": "602801a1d853b17e555432cbfc0618b93b3da8c541fc2d8d2661bb89a2733257",
+      "samples": 608,
+      "max_error": 1,
+      "sum_abs_error": 27
+    },
+    {
+      "width": 31,
+      "height": 29,
+      "quality": 92,
+      "scans": 10,
+      "pixel_format": "yuv420p",
+      "fixture_sha256": "f724611df1135623dfe3632be516b67db7a9b39d0935647747245e9da6ebb696",
+      "candidate_output_sha256": "f908829c7cab0dc74ec15f023bd6bc08df60e2c5acaac787bda36a61f3e1dfea",
+      "reference_output_sha256": "808f221d43bdcd500a48aacdeedfe34189ba61ba47034df2d97fdd38328df229",
+      "samples": 1379,
+      "max_error": 1,
+      "sum_abs_error": 42
+    },
+    {
+      "width": 64,
+      "height": 64,
+      "quality": 57,
+      "scans": 10,
+      "pixel_format": "yuv420p",
+      "fixture_sha256": "7476c51890a3410f510024f1fd8a3ecbb7dca786b44bbdc574ca56895abba402",
+      "candidate_output_sha256": "c51ffb849b853df4efcbe63954007b0fd7892f1bb906ce901a1e4829ee20c06f",
+      "reference_output_sha256": "6cca3835956830d935565ec8ff9d22c22c8e565aad9fd57b3ea16e8780d0aa64",
+      "samples": 6144,
+      "max_error": 1,
+      "sum_abs_error": 171
+    }
+  ],
+  "candidate_sha256": "66eb3744b98bbd71b5634ad1e630030b54ae48b495f0ebeec334841c1fbbbc84",
+  "ffmpeg_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651"
+}
