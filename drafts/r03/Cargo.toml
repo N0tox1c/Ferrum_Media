@@ -9,6 +9,7 @@ rust-version = "1.85.1"
 publish = false
 
 [dependencies]
+oxideav-gsm = { version = "=0.0.10", default-features = false }
 oxideav-h261 = { version = "=0.0.7", default-features = false }
 oxideav-jpeg2000 = { version = "=0.0.17", default-features = false }
 oxideav-prores = { version = "=0.1.1", default-features = false }

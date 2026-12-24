@@ -1,0 +1,88 @@
+{
+  "lock_sha256": "fd39584675b6a4c68416abbef2950b0fe162fce326cf7d32e1cc68294b18c2a9",
+  "new_registry_packages": [
+    {
+      "archive_sha256": "3799e07d2bf2218881aecd4db1eace092065f457683b869d3b57e33c8c5ec380",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": null,
+      "features_linux": [],
+      "intentional_omissions": [
+        "tests/fixtures/blackbox_hostile.gsm",
+        "tests/fixtures/blackbox_hostile.msgsm",
+        "tests/fixtures/blackbox_loud.gsm",
+        "tests/fixtures/blackbox_loud.msgsm",
+        "tests/fixtures/blackbox_quiet.gsm",
+        "tests/fixtures/blackbox_quiet.msgsm",
+        "tests/fixtures/blackbox_rand.gsm",
+        "tests/fixtures/blackbox_rand.msgsm"
+      ],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "oxideav-gsm-0.0.10",
+      "proc_macro": false,
+      "published_members_verified": 53,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "b30f82541c87161d7a3814fb2330767ede93c5983d490a6833f506ca77ae57a4"
+    }
+  ],
+  "omissions": [
+    {
+      "bytes": 1320,
+      "package": "oxideav-gsm-0.0.10",
+      "path": "tests/fixtures/blackbox_hostile.gsm",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "717b9bc11942a5749464c8420d811c790068be902b327ca73bd49da1982b3f31"
+    },
+    {
+      "bytes": 1300,
+      "package": "oxideav-gsm-0.0.10",
+      "path": "tests/fixtures/blackbox_hostile.msgsm",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "7461b4976cf5bc2d7285c5874bf8757e048abea1948c03bfe51e2f2c4f3ad67e"
+    },
+    {
+      "bytes": 6600,
+      "package": "oxideav-gsm-0.0.10",
+      "path": "tests/fixtures/blackbox_loud.gsm",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "b4687b4bb84f23e2abeb9d725409a6b790d67aac75e7bf4dec8cc783ab8dca21"
+    },
+    {
+      "bytes": 6500,
+      "package": "oxideav-gsm-0.0.10",
+      "path": "tests/fixtures/blackbox_loud.msgsm",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "75fec97010f36ddf7b22ffbc17d2983fb25437aefe6a9032edbe675a228cc49e"
+    },
+    {
+      "bytes": 6600,
+      "package": "oxideav-gsm-0.0.10",
+      "path": "tests/fixtures/blackbox_quiet.gsm",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "8213576d493069db34d877725122a53b70950c23718996191a327da74286ff76"
+    },
+    {
+      "bytes": 6500,
+      "package": "oxideav-gsm-0.0.10",
+      "path": "tests/fixtures/blackbox_quiet.msgsm",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "9e28d7bfa5f961d555a5ea726123b5aa255632afb33a868a12e99cc795ac3b99"
+    },
+    {
+      "bytes": 9900,
+      "package": "oxideav-gsm-0.0.10",
+      "path": "tests/fixtures/blackbox_rand.gsm",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "3b9feba3e4cf5a8df2d20943c812ec4df8399fb7185b41e67576b2e166f87b00"
+    },
+    {
+      "bytes": 9750,
+      "package": "oxideav-gsm-0.0.10",
+      "path": "tests/fixtures/blackbox_rand.msgsm",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "286bd330622a83e031d514613d3a2129ed526644057c54b39ae53954cec9864c"
+    }
+  ],
+  "prior_lock_sha256": "fb9a70e02627857ad59c0c41d12b5f2abce3f91dca716d86eeef6071b369ad9c",
+  "profile": "Linux x86_64 Rust 1.85.1 offline; Wave33 GSM full-rate raw encoder only"
+}

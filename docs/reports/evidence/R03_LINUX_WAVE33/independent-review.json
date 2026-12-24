@@ -1,0 +1,147 @@
+{
+  "result": "PASS_BOUNDED_LINUX_SCOPE",
+  "release": "OPEN",
+  "scope": "independent frozen Linux x86_64 Rust 1.85.1 debug offline",
+  "candidate_sha256": "488faaf80c7d83a7d6b7c01afca6d11a236d7cb2ffe20433d10afe1884e142e8",
+  "tests": {
+    "passed": 483,
+    "failed": 0,
+    "ignored": 0
+  },
+  "manifest_sha256": "9267f682326772fe29c99be99f00ec29b07476587dac950b4c4f94c5dad42931",
+  "manifest_paths": 7554,
+  "manifest_pre_post_match": true,
+  "catalog_rows": 234,
+  "unique_directions": 206,
+  "parser_profiles": 20,
+  "bsf_profiles": 21,
+  "catalog_diff": {
+    "catalog": {
+      "added": [
+        "h263\tEncode",
+        "hevc\tDecode",
+        "av1\tEncode",
+        "gsm\tEncode"
+      ],
+      "removed": []
+    },
+    "parser-catalog": {
+      "added": [
+        "h261\tnative.parser.h261",
+        "jpeg2000\tnative.parser.jpeg2000"
+      ],
+      "removed": []
+    },
+    "bsf-catalog": {
+      "added": [],
+      "removed": []
+    }
+  },
+  "oracle_invocations": 22,
+  "grouped": 242,
+  "separate_rejections": 220,
+  "counts": {
+    "av1_hierarchical10_33": [
+      5,
+      6
+    ],
+    "av1_hierarchical30": [
+      5,
+      5
+    ],
+    "av1_hierarchical_decode31": [
+      5,
+      8
+    ],
+    "av1_td25": [
+      24,
+      0
+    ],
+    "flac_residual32": [
+      13,
+      18
+    ],
+    "flac_surround33": [
+      54,
+      36
+    ],
+    "gsm_encode33": [
+      5,
+      5
+    ],
+    "h261_parser33": [
+      20,
+      9
+    ],
+    "h263_ip27": [
+      6,
+      24
+    ],
+    "h263_ip_encode33": [
+      3,
+      7
+    ],
+    "hevc_b32": [
+      3,
+      21
+    ],
+    "hevc_main10_b33": [
+      3,
+      27
+    ],
+    "j2k_parser33": [
+      24,
+      11
+    ],
+    "jpeg2000_32": [
+      4,
+      7
+    ],
+    "png_index19": [
+      8,
+      4
+    ],
+    "vp9_chroma18-422": [
+      9,
+      5
+    ],
+    "vp9_chroma18-42210": [
+      9,
+      5
+    ],
+    "vp9_chroma18-444": [
+      9,
+      5
+    ],
+    "vp9_chroma18-44412": [
+      9,
+      5
+    ],
+    "vvc_decode30": [
+      3,
+      7
+    ],
+    "vvc_parser30": [
+      9,
+      5
+    ],
+    "wave03": [
+      12,
+      0
+    ]
+  },
+  "dependency_provenance": {
+    "registry_packages": 124,
+    "prior_lock": "fb9a70e02627857ad59c0c41d12b5f2abce3f91dca716d86eeef6071b369ad9c",
+    "new_lock": "fd39584675b6a4c68416abbef2950b0fe162fce326cf7d32e1cc68294b18c2a9",
+    "archive_sha256": "3799e07d2bf2218881aecd4db1eace092065f457683b869d3b57e33c8c5ec380",
+    "archive_files": 53,
+    "vendor_files_exact": 43,
+    "test_omissions_exact": 8,
+    "registry_extras_exact": 2,
+    "prior_graph_unchanged_except_new_gsm_dependency_edge": true,
+    "local_provenance_verifier": "PASS",
+    "libgsm_reference_sha256": "48b02117a3edb6834a2063e1f17fb1e50ac8354e1a9c309b20303ef47294c2aa"
+  },
+  "findings": "No scoped blocker detected; full R03 remains OPEN."
+}

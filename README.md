@@ -584,3 +584,13 @@ ProRes parser/color metadata BSF. Two exact MIT source admissions.
 Linux debug/release each 474/474 Rust tests, 3,317/3,317 checks
 (2,288 grouped + 1,029 rejections); independent review PASS in scoped tests.
 Full R03 OPEN. See [Wave32 report](docs/reports/R03_PREPARATION_32.md).
+
+### R03 mainstream and professional codec wave 33 (isolated)
+
+206 distinct mapped native Rust codec directions / 234 registered profiles;
+20 parser and 21 BSF registrations. Added GSM full-rate raw E, 3–8-channel
+FLAC D/E 16/24/32-bit, H263 GOP8 P encode, HEVC Main10 B decode, AV1 Main10
+hierarchical encode, H261 and JPEG2000 elementary parsers. One exact MIT
+source admission. Linux debug/release each 483/483 Rust tests,
+3,532/3,532 checks (2,402 grouped + 1,130 rejections); independent review PASS
+in scoped tests. Full R03 OPEN. See [Wave33 report](docs/reports/R03_PREPARATION_33.md).

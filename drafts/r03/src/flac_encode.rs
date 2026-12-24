@@ -1,5 +1,5 @@
 //! Native frame-only FLAC encoder, variable blocking strategy. Input is
-//! interleaved signed PCM16. Each channel independently chooses constant,
+//! interleaved signed PCM16/24/32 in canonical FLAC order. Each channel independently chooses constant,
 //! verbatim or order 0..4 fixed prediction with Rice-4 coding and one
 //! partition. Bit costs include warmups and residual headers. No LPC search,
 //! SSE/quantization, channel decorrelation, or external runtime codec.
@@ -185,8 +185,8 @@ pub fn encode_frame32(samples:&[i32],rate:u32,channels:u16,sample_number:u64)->R
 }
 fn encode_width<T:Copy+Into<i32>>(samples:&[T],rate:u32,channels:u16,sample_number:u64,width:u8)->Result<Vec<u8>> {
     if rate==0 {return Err(invalid("FLAC rate is zero"));}
-    if rate>384_000 || !(1..=2).contains(&channels) {
-        return Err(MediaError::new(ErrorKind::Unsupported,"FLAC PCM16/24/32 encoder requires mono/stereo at <=384000 Hz"));
+    if rate>384_000 || !(1..=8).contains(&channels) {
+        return Err(MediaError::new(ErrorKind::Unsupported,"FLAC PCM16/24/32 encoder requires 1–8 channels at <=384000 Hz"));
     }
     let stride=usize::from(channels);
     if samples.is_empty() || samples.len()%stride!=0 {return Err(invalid("empty or incomplete FLAC sample frame"));}
@@ -198,7 +198,7 @@ fn encode_width<T:Copy+Into<i32>>(samples:&[T],rate:u32,channels:u16,sample_numb
 
     let (head,h)=header(n,rate,channels,sample_number,width);
     let lane=|index|Lane{data:samples,stride,index,n,width};
-    let mut plans=[Plan{coding:Coding::Constant,bits:0};2];
+    let mut plans=[Plan{coding:Coding::Constant,bits:0};8];
     let mut total_bits=0usize;
     for (i,p) in plans[..stride].iter_mut().enumerate() {*p=plan(lane(i));total_bits+=p.bits;}
     let size=h+total_bits.div_ceil(8)+2;
@@ -301,10 +301,18 @@ mod tests {
         assert!(out.len()<16*1024); // no better than verbatim lane, smooth other lane
     }
     #[test]
+    fn surround_keeps_frame_byte_limit_not_an_unbounded_channel_multiplier(){
+        let mut state=1u32;
+        let noise:Vec<i32>=(0..8*4096).map(|_|{state=state.wrapping_mul(1664525).wrapping_add(1013904223);state as i32}).collect();
+        assert_eq!(encode_frame32(&noise,48000,8,0).unwrap_err().kind,ErrorKind::ResourceLimit);
+        let small=encode_frame32(&vec![0;8*4096],48000,8,0).unwrap();
+        assert_eq!(crate::flac_decode::decode_frame_width(&small,48000,8,32).unwrap().pcm.len(),8*4096);
+    }
+    #[test]
     fn bounded_intake_and_short_final_block() {
         for (s,r,c,num) in [(&[][..],8000,1,0),(&[1,2,3],8000,2,0),
             (&[0],0,1,0),(&[0],500000,1,0),(&[0],8000,0,0),
-            (&[0,0,0],8000,3,0),(&[0,0],8000,1,LAST_SAMPLE),
+            (&[0;9],8000,9,0),(&[0,0],8000,1,LAST_SAMPLE),
             (&[0],8000,1,u64::MAX)] {
             assert!(encode_frame(s,r,c,num).is_err());
         }

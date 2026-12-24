@@ -17,21 +17,23 @@ const MAX_PACKET:usize=512*1024;
 pub const MAX_FRAMES:usize=32;
 const ENC:&str="rav1e.av1.hierarchical.encode";
 const PROFILE:&str="hierarchical-gop8";
+const ENC10:&str="rav1e.av1.hierarchical10.encode";
+const PROFILE10:&str="hierarchical-gop8-10bit";
 const GOP:usize=8;
 fn no(m:&'static str)->MediaError{MediaError::new(ErrorKind::Unsupported,m)}
 fn cap(m:&'static str)->MediaError{MediaError::new(ErrorKind::ResourceLimit,m)}
 fn internal(m:&'static str)->MediaError{MediaError::new(ErrorKind::Internal,m)}
 fn state(m:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidState,m)}
 fn clock()->TimeBase{TimeBase::new(1,25).unwrap()}
-fn profile(s:VideoShape)->bool{s.format==PixelId::Yuv420p8&&(16..=160).contains(&s.width)&&(16..=128).contains(&s.height)&&s.width%2==0&&s.height%2==0}
+fn profile(s:VideoShape)->bool{matches!(s.format,PixelId::Yuv420p8|PixelId::Yuv420p10Le)&&(16..=160).contains(&s.width)&&(16..=128).contains(&s.height)&&s.width%2==0&&s.height%2==0}
 fn shape_for(c:&OpenConfig)->Option<VideoShape>{
  let s=c.stream();if c.direction()!=Direction::Encode||c.threads()!=1||c.options().is_some()||s.kind()!=MediaKind::Video||s.codec_name()!="av1"||s.time_base()!=Some(clock())||s.codec_tag().is_some()||s.extradata().is_some()||!s.metadata().is_empty()||!s.side_data().is_empty(){return None}
- let p=s.params()?;if p.coding.level.is_some()||p.coding.bitrate_bps.is_some()||!matches!(&p.coding.profile,Some(ProfileId::Named(x)) if x==PROFILE){return None}let MediaParams::Video(v)=&p.media else{return None};if v.nominal_fps!=FrameRate::new(25,1).ok(){return None}
- let z=v.coded?;let shape=VideoShape{width:z.width,height:z.height,format:v.pixel_id?};profile(shape).then_some(shape)
+ let p=s.params()?;if p.coding.level.is_some()||p.coding.bitrate_bps.is_some(){return None}let MediaParams::Video(v)=&p.media else{return None};if v.nominal_fps!=FrameRate::new(25,1).ok(){return None}
+ let z=v.coded?;let shape=VideoShape{width:z.width,height:z.height,format:v.pixel_id?};(profile(shape)&&matches!(&p.coding.profile, Some(ProfileId::Named(x)) if x==if shape.format==PixelId::Yuv420p10Le {PROFILE10}else{PROFILE})).then_some(shape)
 }
-fn context(s:VideoShape)->Result<Context<u8>>{
+fn context<T:rav1e::prelude::Pixel>(s:VideoShape)->Result<Context<T>>{
  if !profile(s){return Err(no("AV1 hierarchical shape"))}
- let mut e=EncoderConfig::with_speed_preset(10);e.width=s.width as usize;e.height=s.height as usize;e.bit_depth=8;e.pixel_range=PixelRange::Limited;
+ let mut e=EncoderConfig::with_speed_preset(10);e.width=s.width as usize;e.height=s.height as usize;e.bit_depth=if s.format==PixelId::Yuv420p10Le{10}else{8};e.pixel_range=PixelRange::Limited;
  e.still_picture=false;e.enable_timing_info=true;e.time_base=Rational::new(1,25);e.low_latency=false;e.min_key_frame_interval=GOP as u64;e.max_key_frame_interval=GOP as u64;e.quantizer=24;e.bitrate=0;
  catch_unwind(AssertUnwindSafe(||Config::new().with_encoder_config(e).with_threads(1).new_context())).map_err(|_|internal("rav1e context panic"))?.map_err(|_|internal("rav1e hierarchical initialization"))
 }
@@ -62,11 +64,11 @@ fn inspect(mut bytes:&[u8])->Result<Tu>{
 }
 #[derive(Clone,Copy)]
 struct Meta{stream:StreamId,epoch:Epoch,pts:Timestamp,duration:Timestamp}
-struct Session{shape:VideoShape,budget:MemoryBudget,ctx:Context<u8>,queued:VecDeque<Meta>,sent:usize,returned:usize,origin:Option<(StreamId,Epoch,i64)>,draining:bool,ended:bool,failed:bool}
-impl Session{
+struct Session<T:rav1e::prelude::Pixel>{shape:VideoShape,budget:MemoryBudget,ctx:Context<T>,queued:VecDeque<Meta>,sent:usize,returned:usize,origin:Option<(StreamId,Epoch,i64)>,draining:bool,ended:bool,failed:bool}
+impl<T:rav1e::prelude::Pixel> Session<T>{
  fn new(s:VideoShape,b:MemoryBudget)->Result<Self>{Ok(Self{shape:s,budget:b,ctx:context(s)?,queued:VecDeque::new(),sent:0,returned:0,origin:None,draining:false,ended:false,failed:false})}
 }
-impl CodecBackend<Frame,Packet> for Session{
+impl<T:rav1e::prelude::Pixel> CodecBackend<Frame,Packet> for Session<T>{
  fn submit(&mut self,frame:&Frame)->Result<SubmitStatus>{
   if self.failed||self.draining||self.ended{return Err(state("AV1 hierarchical sealed or failed"))}
   if self.sent>=MAX_FRAMES{return Err(cap("AV1 hierarchical frame cap"))}
@@ -79,10 +81,12 @@ impl CodecBackend<Frame,Packet> for Session{
   if self.shape.bytes()?+MAX_PACKET>self.budget.limit().saturating_sub(self.budget.used()){return Err(cap("AV1 hierarchical quota"))}
   self.queued.try_reserve(1).map_err(|_|cap("AV1 hierarchical metadata allocation"))?;
   let raw=copy_tight(video,self.shape)?;let w=self.shape.width as usize;let h=self.shape.height as usize;
+  let bw=if self.shape.format==PixelId::Yuv420p10Le {2}else{1};
+  if bw==2 && raw.chunks_exact(2).any(|p|p[1]>3){return Err(no("AV1 10-bit sample exceeds 1023"))}
   self.failed=true;
   catch_unwind(AssertUnwindSafe(||{
-    let mut f=self.ctx.new_frame();let (y,uv)=raw.split_at(w*h);let(u,v)=uv.split_at(w*h/4);
-    for (p,(src,stride)) in f.planes.iter_mut().zip([(y,w),(u,w/2),(v,w/2)]){p.copy_from_raw_u8(src,stride,1);}
+    let mut f=self.ctx.new_frame();let (y,uv)=raw.split_at(w*h*bw);let(u,v)=uv.split_at(w*h*bw/4);
+    for (p,(src,stride)) in f.planes.iter_mut().zip([(y,w),(u,w/2),(v,w/2)]){p.copy_from_raw_u8(src,stride*bw,bw);}
     self.ctx.send_frame(f)
   })).map_err(|_|internal("rav1e hierarchical submit panic"))?.map_err(|_|internal("rav1e hierarchical submit"))?;
   self.queued.push_back(Meta{stream:frame.stream(),epoch:frame.epoch(),pts,duration});self.sent+=1;self.origin=Some(id);self.failed=false;Ok(SubmitStatus::Accepted)
@@ -111,20 +115,22 @@ impl CodecBackend<Frame,Packet> for Session{
  fn finish(&mut self)->Result<()>{if self.draining||self.failed||self.ended{return Err(state("AV1 hierarchical sealed or failed"))}self.failed=true;catch_unwind(AssertUnwindSafe(||self.ctx.send_frame(None))).map_err(|_|internal("rav1e hierarchical drain panic"))?.map_err(|_|internal("rav1e hierarchical drain"))?;self.draining=true;self.failed=false;Ok(())}
  fn discard(&mut self,_:Epoch)->Result<()>{self.ctx=context(self.shape)?;self.queued.clear();self.sent=0;self.returned=0;self.origin=None;self.draining=false;self.ended=false;self.failed=false;Ok(())}
 }
-struct Native(MemoryBudget);
+struct Native(MemoryBudget, PixelId);
 impl EncodeFactory for Native{
- fn probe(&self,c:&OpenConfig)->Result<Support>{Ok(if shape_for(c).is_some(){Support::Supported}else{Support::Unsupported})}
- fn open(&self,c:&OpenConfig)->Result<Box<EncodeBackend>>{let s=shape_for(c).ok_or_else(||no("AV1 hierarchical configuration"))?;Ok(Box::new(Session::new(s,self.0.clone())?))}
+ fn probe(&self,c:&OpenConfig)->Result<Support>{Ok(if shape_for(c).is_some_and(|s|s.format==self.1){Support::Supported}else{Support::Unsupported})}
+ fn open(&self,c:&OpenConfig)->Result<Box<EncodeBackend>>{let s=shape_for(c).filter(|s|s.format==self.1).ok_or_else(||no("AV1 hierarchical configuration"))?;if s.format==PixelId::Yuv420p10Le{Ok(Box::new(Session::<u16>::new(s,self.0.clone())?))}else{Ok(Box::new(Session::<u8>::new(s,self.0.clone())?))}}
 }
-pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{b.register(Capability::new(ENC.into(),"av1".into(),vec![],MediaKind::Video,Operation::Encode,Provider::NativeRust,"0.8.1".into(),0,Availability::DeclaredAvailable)?,Factory::Encode(Box::new(Native(budget.clone()))))?;Ok(())}
+pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{for (id,fmt) in [(ENC,PixelId::Yuv420p8),(ENC10,PixelId::Yuv420p10Le)]{b.register(Capability::new(id.into(),"av1".into(),vec![],MediaKind::Video,Operation::Encode,Provider::NativeRust,"0.8.1".into(),0,Availability::DeclaredAvailable)?,Factory::Encode(Box::new(Native(budget.clone(),fmt))))?;}Ok(())}
 fn cfg(s:VideoShape,profile:&str)->Result<OpenConfig>{
  use fm_core::params::{CodecParams,CodedSize,VideoParams,CodingHints};use fm_core::provider::BackendPolicy;use fm_core::stream::StreamOptions;
  OpenConfig::new(fm_core::StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Video,"av1",StreamOptions{time_base:Some(clock()),params:Some(CodecParams{media:MediaParams::Video(VideoParams{coded:Some(CodedSize{width:s.width,height:s.height}),pixel_id:Some(s.format),nominal_fps:FrameRate::new(25,1).ok()}),coding:CodingHints{profile:Some(ProfileId::Named(profile.into())),..Default::default()}}),..Default::default()})?,Direction::Encode,BackendPolicy::Exact(Provider::NativeRust),1)
 }
-pub fn fixture_encode(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>{
+pub fn fixture_encode(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>{fixture(w,h,count,input,PixelId::Yuv420p8,PROFILE,ENC)}
+pub fn fixture_encode10(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>{fixture(w,h,count,input,PixelId::Yuv420p10Le,PROFILE10,ENC10)}
+fn fixture(w:u32,h:u32,count:usize,input:&[u8],format:PixelId,profile_name:&str,id:&str)->Result<Vec<u8>>{
  use fm_core::codec::{Encoder,PushOutcome};use fm_core::provider::Instance;
- let s=VideoShape{width:w,height:h,format:PixelId::Yuv420p8};if !profile(s)||!(1..=MAX_FRAMES).contains(&count)||s.bytes()?.checked_mul(count)!=Some(input.len()){return Err(no("AV1 hierarchical fixture extent"))}
- let budget=MemoryBudget::new(64*1024*1024);let cat=crate::catalog(&budget)?;let c=cfg(s,PROFILE)?;let selected=cat.select(&c)?;if selected.capability().id()!=ENC{return Err(internal("AV1 hierarchical incorrect provider"))}
+ let s=VideoShape{width:w,height:h,format};if !profile(s)||!(1..=MAX_FRAMES).contains(&count)||s.bytes()?.checked_mul(count)!=Some(input.len()){return Err(no("AV1 hierarchical fixture extent"))}
+ let budget=MemoryBudget::new(64*1024*1024);let cat=crate::catalog(&budget)?;let c=cfg(s,profile_name)?;let selected=cat.select(&c)?;if selected.capability().id()!=id{return Err(internal("AV1 hierarchical incorrect provider"))}
  let Instance::Encode(mut e)=selected.open()?.instance else{return Err(internal("AV1 hierarchical encoder missing"))};
  let mut out=vec![];let mut emitted=0;
  let mut record=|p:Packet|->Result<()>{
@@ -155,7 +161,7 @@ mod tests{
   assert!(inspect(&tu[..5]).is_err());let mut trailing=tu.to_vec();trailing.extend([0x32,1,0x30]);assert!(inspect(&trailing).is_err());assert!(inspect(&[0x12,0,0x32,0xff,0xff,0xff,0xff]).is_err());
  }
  #[test]fn delayed_hidden_reference_drain_and_reset(){
-  let b=MemoryBudget::new(8*1024*1024);let mut e=Session::new(s(),b.clone()).unwrap();
+  let b=MemoryBudget::new(8*1024*1024);let mut e=Session::<u8>::new(s(),b.clone()).unwrap();
   assert!(matches!(e.receive().unwrap(),PullOutcome::NeedInput));assert!(matches!(e.submit(&frame(&b,0,-3)).unwrap(),SubmitStatus::Accepted));assert!(matches!(e.receive().unwrap(),PullOutcome::NeedInput));
   assert!(e.submit(&frame(&b,0,-1)).is_err());assert!(e.submit(&frame(&b,1,-2)).is_err());
   let mut out=vec![];for t in -2..14{e.submit(&frame(&b,0,t)).unwrap();loop{match e.receive().unwrap(){PullOutcome::Item(p)=>out.push(p),PullOutcome::NeedInput=>break,_=>panic!()}}}
@@ -164,8 +170,23 @@ mod tests{
   for (i,p) in out.iter().enumerate(){assert_eq!(p.flags().key,i%GOP==0);assert_eq!(p.pts().unwrap().ticks(),i as i64-3);assert_eq!(p.pts(),p.dts());}
   e.discard(Epoch(1)).unwrap();e.submit(&frame(&b,1,123)).unwrap();e.finish().unwrap();let PullOutcome::Item(p)=e.receive().unwrap()else{panic!()};assert!(p.flags().key);assert_eq!(p.epoch(),Epoch(1));assert_eq!(p.pts().unwrap().ticks(),123);assert!(matches!(e.receive().unwrap(),PullOutcome::Eof));
  }
+ #[test]fn ten_bit_negotiation_and_atomic_sample_rejection(){
+  let shape=VideoShape{format:PixelId::Yuv420p10Le,..s()};
+  assert!(shape_for(&cfg(shape,PROFILE).unwrap()).is_none());
+  assert!(shape_for(&cfg(s(),PROFILE10).unwrap()).is_none());
+  let budget=MemoryBudget::new(8*1024*1024);let mut e=Session::<u16>::new(shape,budget.clone()).unwrap();
+  let make=|word:u16| {
+   let data=word.to_le_bytes().repeat(shape.bytes().unwrap()/2);
+   canonical_frame(shape,"av1",StreamId(0),Epoch(0),Some(Timestamp::new(0,clock())),Some(Timestamp::new(1,clock())),SharedBytes::copy_from_slice(&budget,&data).unwrap()).unwrap()
+  };
+  assert_eq!(e.submit(&make(1024)).unwrap_err().kind,ErrorKind::Unsupported);
+  assert_eq!(e.sent,0); assert!(!e.failed);
+  assert!(matches!(e.submit(&make(771)).unwrap(),SubmitStatus::Accepted));
+  e.finish().unwrap();let PullOutcome::Item(p)=e.receive().unwrap()else{panic!()};assert!(p.flags().key);
+  assert!(matches!(e.receive().unwrap(),PullOutcome::Eof));
+ }
  #[test]fn preflight_limit_preserves_state(){
-  let b=MemoryBudget::new(8*1024*1024);let mut e=Session::new(s(),MemoryBudget::new(1024)).unwrap();
+  let b=MemoryBudget::new(8*1024*1024);let mut e=Session::<u8>::new(s(),MemoryBudget::new(1024)).unwrap();
   assert_eq!(e.submit(&frame(&b,0,0)).unwrap_err().kind,ErrorKind::ResourceLimit);assert_eq!(e.sent,0);assert!(e.queued.is_empty());assert!(matches!(e.receive().unwrap(),PullOutcome::NeedInput));
  }
 }

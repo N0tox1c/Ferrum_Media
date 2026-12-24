@@ -1,0 +1,10 @@
+dv <HTTPError 404: 'Not Found'>
+vc1 <HTTPError 404: 'Not Found'>
+mpc <HTTPError 404: 'Not Found'>
+atrac <HTTPError 404: 'Not Found'>
+g726 <HTTPError 404: 'Not Found'>
+atrac3 <HTTPError 404: 'Not Found'>
+amr <HTTPError 404: 'Not Found'>
+oxideav-gsm 0.0.10 MIT 1.80 3799e07d2bf2218881aecd4db1eace092065f457683b869d3b57e33c8c5ec380 https://github.com/OxideAV/oxideav-gsm
+oxideav-musepack 0.0.4 MIT 1.80 708d7555046637411a3ebe95fc0e4982fa44dba0e2553ce181b7c39756d1eb3b https://github.com/OxideAV/oxideav-musepack
+oxideav-adpcm 0.0.7 MIT 1.80 2fb6a4c97605fbc425d827fc29824d471b50c8e90a86f2469743a3b15e1b8eee https://github.com/OxideAV/oxideav-adpcm

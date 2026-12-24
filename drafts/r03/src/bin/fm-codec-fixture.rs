@@ -34,7 +34,7 @@ fn layout(channels:u16)->Result<ChannelLayout>{
     match channels{1=>Ok(ChannelLayout::Mono),2=>Ok(ChannelLayout::Stereo),_=>Err(unsupported("fixture requires mono/stereo"))}
 }
 fn stream(codec:&str,rate:u32,channels:u16,sample_id:SampleId)->Result<StreamDesc>{
-    layout(channels)?;
+    if codec=="flac"{fm_r03_draft::flac::channel_layout(channels)?;}else{layout(channels)?;}
     StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Audio,codec,StreamOptions{
         time_base:Some(TimeBase::new(1,rate)?),
         params:Some(CodecParams{media:MediaParams::Audio(AudioParams{
@@ -57,7 +57,7 @@ fn run_codec_typed(action:&str,codec:&str,rate:u32,channels:u16,pts_ticks:i64,ex
     let stream=stream(codec,rate,channels,sample_id)?;
     let c=usize::from(channels);
     let direction=match action{"decode"=>Direction::Decode,"encode"=>Direction::Encode,_=>return Err(invalid("expected encode or decode"))};
-    let budget=MemoryBudget::new(if codec=="tta"{2*1024*1024}else{128*1024});
+    let budget=MemoryBudget::new(if codec=="tta"{2*1024*1024}else if codec=="flac"{512*1024}else{128*1024});
     let registry=catalog(&budget)?;
     let cfg=OpenConfig::new(stream,direction,BackendPolicy::Exact(Provider::NativeRust),1)?;
     let selected=registry.select(&cfg)?;
@@ -100,7 +100,7 @@ fn run_codec_typed(action:&str,codec:&str,rate:u32,channels:u16,pts_ticks:i64,ex
             let frames=input.len()/(c*lane_bytes);
             let duration=Some(Timestamp::new(frames as i64,base));
             let frame=Frame::Audio(AudioFrame::with_typed_annotations(StreamId(0),Epoch(0),pts,
-                AudioDesc{rate,channels:layout(channels)?,samples_per_channel:frames,packing:PcmLayout::Interleaved},
+                AudioDesc{rate,channels:if codec=="flac"{fm_r03_draft::flac::channel_layout(channels)?}else{layout(channels)?},samples_per_channel:frames,packing:PcmLayout::Interleaved},
                 sample_id,SharedBytes::copy_from_slice(&budget,&input)?,FrameAnnotations::new(duration,Default::default())?)?);
             accepted(encoder.push(frame))?;encoder.finish()?;
             let PullOutcome::Item(packet)=encoder.pull()? else {return Err(state("no encoded packet"));};
@@ -279,6 +279,12 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let h=args[2].parse::<u16>().map_err(|_|invalid("bad MPEG4 height"))?;
         let input=read_bound(16*1024*1024)?;
         return fm_r03_draft::mpeg4_ip28::fixture(w,h,&input);
+    }
+    if args.len()==4&&args[0]=="h263-ip-encode33"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        return fm_r03_draft::h263_ip_encode33::fixture_encode(w,h,n,&read_bound(16*1024*1024)?);
     }
     if args.len()==3&&args[0]=="h263-ip-decode"{
         let w=args[1].parse::<u16>().map_err(|_|invalid("bad H263 width"))?;
@@ -600,12 +606,24 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let input=read_bound(16*1024*1024)?;
         return fm_r03_draft::h264_sequence11::fixture_encode(w,h,n,&input);
     }
+    if args.len()==4&&args[0]=="gsm-encode"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad GSM rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad GSM channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad PTS"))?;
+        return fm_r03_draft::gsm_encode33::fixture(rate,channels,pts,&read_bound(655360)?);
+    }
     if args.len()==4&&args[0]=="opus-sequence-encode"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad channels"))?;
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad PTS"))?;
         let input=read_bound(16*1024*1024)?;
         return fm_r03_draft::opus_encode11::fixture_encode(rate,channels,pts,&input);
+    }
+    if args.len()==4&&args[0]=="hevc-main10-b-decode"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        return fm_r03_draft::hevc_b32::fixture_decode_main10(w,h,n,&read_bound(16*1024*1024)?);
     }
     if args.len()==4&&args[0]=="hevc-b-decode"{
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
@@ -627,6 +645,14 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let t=args[2].parse::<u8>().map_err(|_|invalid("bad ProRes transfer"))?;
         let m=args[3].parse::<u8>().map_err(|_|invalid("bad ProRes matrix"))?;
         return fm_r03_draft::prores_bsf32::fixture_metadata(p,t,m,&read_bound(8*1024*1024)?);
+    }
+    if args.len()==2&&args[0]=="h261-parse33"{
+        let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad parser chunk"))?;
+        return fm_r03_draft::h261_parser33::fixture_parser(chunk,&read_bound(16*1024*1024)?);
+    }
+    if args.len()==2&&args[0]=="jpeg2000-parse33"{
+        let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad parser chunk"))?;
+        return fm_r03_draft::j2k_parser33::fixture_parser(chunk,&read_bound(16*1024*1024)?);
     }
     if args.len()==2&&args[0]=="prores-parse"{
         let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad parser chunk"))?;
@@ -664,6 +690,12 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
         let input=read_bound(16*1024*1024)?;
         return fm_r03_draft::av1_hierarchical_decode31::fixture_decode(w,h,n,&input);
+    }
+    if args.len()==4&&args[0]=="av1-hierarchical10-encode33"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        return fm_r03_draft::av1_hierarchical30::fixture_encode10(w,h,n,&read_bound(16*1024*1024)?);
     }
     if args.len()==4&&args[0]=="av1-hierarchical-encode"{
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;

@@ -184,6 +184,8 @@
   "oxideav-core-0.1.41/Cargo.lock": "f50f38cd2333ed04ae3354a000b470dae3e0ce282d4917a3c878f603d90bd4d9",
   "oxideav-dts-0.0.2/.cargo_vcs_info.json": "df3a7142fd304669bae37b2c16b9bb8f8600fe987d7e2032babb5c41e1c3fe86",
   "oxideav-dts-0.0.2/Cargo.toml.orig": "e70a1da9a46e3588ca2881c1a169235a203e92de3a7c8e4fb9cc80fe38a31ce2",
+  "oxideav-gsm-0.0.10/.cargo_vcs_info.json": "26afdefde6e4d441fb85657c05e38301672aef49161a91397e8a56f14310e3bb",
+  "oxideav-gsm-0.0.10/Cargo.toml.orig": "0b3eeb9093b30058e9a33c424cce064817059cd2cfc0afe47273c566386ead8d",
   "oxideav-h261-0.0.7/.cargo_vcs_info.json": "f80a18c1685187b0c9e3721e7056d6534af3457403e2bd605d3ccf233babf073",
   "oxideav-h261-0.0.7/Cargo.toml.orig": "cb535f0a27f1bbfc09d00b526f9b590c3519766f30fa62cc01792714621e240e",
   "oxideav-h263-0.0.10/.cargo_vcs_info.json": "cc17083c4cb9736769ea54f7148bf2662558c3efd2ab4a17d05988353833c7bd",

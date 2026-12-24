@@ -1,6 +1,6 @@
 //! One complete FLAC audio frame, per RFC 9639 section 9. This packet API
 //! has no stream sequencing or metadata parser; the caller supplies the rate,
-//! channel count and 16-bit profile for fields inherited from STREAMINFO.
+//! channel count and selected integer depth for fields inherited from STREAMINFO.
 //! Fixed/variable numbering is reported, not converted to an assumed PTS.
 use fm_core::bit_cursor::{BitCursor, BitOrder};
 use fm_core::{ErrorKind, MediaError, Result};
@@ -153,7 +153,7 @@ pub fn decode_frame_width(input:&[u8],rate:u32,channels:u16,width:u8)->Result<De
 
     if input.len()>MAX_FLAC_FRAME_BYTES {return Err(limit("FLAC packet exceeds 64 KiB"));}
     if input.len()<8 {return Err(bad("short FLAC frame"));}
-    if !(1..=0x0f_ffff).contains(&rate) || !matches!(channels,1|2) {return Err(unsupported("FLAC requires known positive rate and mono/stereo"));}
+    if !(1..=0x0f_ffff).contains(&rate) || !(1..=8).contains(&channels) {return Err(unsupported("FLAC requires known positive rate and 1–8 channels"));}
     let end=input.len()-2;
     if crc16(&input[..end])!=u16::from_be_bytes([input[end],input[end+1]]) {return Err(bad("FLAC frame CRC16 mismatch"));}
     let mut b=BitCursor::new(&input[..end],BitOrder::MsbFirst)?;
@@ -189,23 +189,28 @@ pub fn decode_frame_width(input:&[u8],rate:u32,channels:u16,width:u8)->Result<De
     let h=b.position_bits()/8;
     if b.read_bits(8)? as u8!=crc8(&input[..h]) {return Err(bad("FLAC header CRC8 mismatch"));}
 
-    let a=subframe(&mut b,frames,width+u8::from(assignment==9))?;
-    let stereo=if channels==2 {Some(subframe(&mut b,frames,width+u8::from(matches!(assignment,8|10)))?)}else{None};
+    let mut lanes=Vec::with_capacity(usize::from(channels));
+    for c in 0..channels {
+        let side=(assignment==9 && c==0) || (matches!(assignment,8|10) && c==1);
+        lanes.push(subframe(&mut b,frames,width+u8::from(side))?);
+    }
     let padding=((8-b.position_bits()%8)%8) as u8;
     if b.read_bits(padding)?!=0 || b.remaining_bits()!=0 {return Err(bad("nonzero FLAC padding or trailing data"));}
 
     let mut pcm=Vec::new();
     pcm.try_reserve_exact(frames*usize::from(channels)).map_err(|_|limit("FLAC PCM allocation"))?;
     let restored=|s:i64|if sample_ok(s,width){Ok(s as i32)}else{Err(bad("restored FLAC channel outside selected PCM width"))};
-    if let Some(other)=stereo {
-        for (x,y) in a.into_iter().zip(other) {
-            // Inputs fit up to 32/33 bits, so these intermediates safely fit i64.
+    for i in 0..frames {
+        if assignment<=7 {
+            for lane in &lanes {pcm.push(restored(lane[i])?);}
+        } else {
+            let (x,y)=(lanes[0][i],lanes[1][i]);
             let (left,right)=match assignment {
-                8=>(x,x-y),9=>(x+y,y),10=>{let l=x+((y+1)>>1);(l,l-y)},_=>(x,y),
+                8=>(x,x-y),9=>(x+y,y),10=>{let l=x+((y+1)>>1);(l,l-y)},_=>unreachable!(),
             };
             pcm.push(restored(left)?); pcm.push(restored(right)?);
         }
-    } else {for x in a {pcm.push(restored(x)?);}}
+    }
     Ok(DecodedFrameWide {pcm,frames,number,variable})
 }
 

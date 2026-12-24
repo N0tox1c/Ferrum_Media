@@ -2280,6 +2280,30 @@
       "LICENSE"
     ],
     "locked_registry": true,
+    "name": "oxideav-gsm",
+    "proc_macro": false,
+    "registry_archive_sha256": "3799e07d2bf2218881aecd4db1eace092065f457683b869d3b57e33c8c5ec380",
+    "registry_url": "https://crates.io/crates/oxideav-gsm/0.0.10",
+    "repository": "https://github.com/OxideAV/oxideav-gsm",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "b30f82541c87161d7a3814fb2330767ede93c5983d490a6833f506ca77ae57a4",
+    "verified_vendor_files": 43,
+    "version": "0.0.10"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT",
+    "license_files": [
+      "LICENSE"
+    ],
+    "locked_registry": true,
     "name": "oxideav-h261",
     "proc_macro": false,
     "registry_archive_sha256": "b681d9fc5539330914b3ae72989c781f1e886e42667bac4e3cd24ceb242b1b2b",
