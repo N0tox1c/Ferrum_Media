@@ -152,3 +152,7 @@ pub mod xpm21;
 pub mod alias_pix22;
 
 pub mod vbn22;
+
+pub mod dpx23;
+
+pub mod v210x23;

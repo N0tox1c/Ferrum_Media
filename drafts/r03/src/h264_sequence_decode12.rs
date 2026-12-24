@@ -282,7 +282,8 @@ fn pps(b: &mut Bits, s: (u32, usize, usize, u32, u32)) -> Result<Params> {
         default_refs: 1 + default_minus1,
     })
 }
-fn pred_weight_table(b:&mut Bits)->Result<()> {
+fn pred_weight_table(b: &mut Bits, active: u32) -> Result<()> {
+    if !(1..=2).contains(&active) { return Err(unsupported("AVC weighted reference count")); }
     if b.ue()?>7||b.ue()?>7{return Err(bad("AVC prediction weight denominator"));}
     let pair=|b:&mut Bits|->Result<()>{
         if !(-128..=127).contains(&b.se()?)||!(-128..=127).contains(&b.se()?){
@@ -290,8 +291,19 @@ fn pred_weight_table(b:&mut Bits)->Result<()> {
         }
         Ok(())
     };
-    if b.read(1)?!=0{pair(b)?;}
-    if b.read(1)?!=0{pair(b)?;pair(b)?;}
+    for index in 0..active {
+        // Explicit L0[1] weights have not yet been differentially qualified.
+        // Fail closed rather than claim parity for those tables.
+        if b.read(1)? != 0 {
+            if index != 0 { return Err(unsupported("AVC non-default second reference luma weight")); }
+            pair(b)?;
+        }
+        if b.read(1)? != 0 {
+            if index != 0 { return Err(unsupported("AVC non-default second reference chroma weights")); }
+            pair(b)?;
+            pair(b)?;
+        }
+    }
     Ok(())
 }
 #[derive(Copy, Clone)]
@@ -425,7 +437,7 @@ fn inspect(shape: VideoShape, bytes: &[u8], prev: Option<Previous>) -> Result<(b
                 } else {
                     let active = active_l0(&mut b, params.default_refs, prev.unwrap().retained)?;
                     if b.read(1)?!=0{return Err(unsupported("reference reordering"));}
-                    if params.weighted{if active!=1{return Err(unsupported("weighted multi-reference prediction"));}pred_weight_table(&mut b)?;}
+                    if params.weighted { pred_weight_table(&mut b, active)?; }
                     if b.read(1)?!=0{return Err(unsupported("adaptive reference marking"));}
                 }
                 if params.cabac && !key && b.ue()?>2{return Err(bad("CABAC init idc"));}
@@ -754,11 +766,22 @@ mod tests {
             for (i,&bit) in bits.iter().enumerate(){raw[i/8]|=bit<<(7-i%8);}
             Bits{raw,n:0}
         }
-        assert!(pred_weight_table(&mut table(7,254,256)).is_ok()); // -127/ -128
-        assert!(pred_weight_table(&mut table(8,0,0)).is_err());
-        assert!(pred_weight_table(&mut table(0,255,0)).is_err()); // +128
-        assert!(pred_weight_table(&mut table(0,0,258)).is_err()); // -129
-        assert!(pred_weight_table(&mut Bits{raw:vec![],n:0}).is_err());
+        assert!(pred_weight_table(&mut table(7,254,256),1).is_ok()); // -127/ -128
+        assert!(pred_weight_table(&mut table(8,0,0),1).is_err());
+        assert!(pred_weight_table(&mut table(0,255,0),1).is_err()); // +128
+        assert!(pred_weight_table(&mut table(0,0,258),1).is_err()); // -129
+        assert!(pred_weight_table(&mut Bits{raw:vec![],n:0},1).is_err());
+        let parse = |raw: Vec<u8>, count| {
+            let mut b = Bits { raw, n: 0 };
+            pred_weight_table(&mut b, count).map(|_| b.n)
+        };
+        // Two zero-denominator default entries are consumed in full.
+        assert_eq!(parse(vec![0xc0], 1).unwrap(), 4);
+        assert_eq!(parse(vec![0xc0], 2).unwrap(), 6);
+        assert!(parse(vec![0xc0], 3).is_err());
+        // Explicit second-entry luma/chroma weights are not admitted yet.
+        assert!(parse(vec![0xce, 0x00], 2).is_err());
+        assert!(parse(vec![0xc4, 0xff], 2).is_err());
     }
 
     use super::*;

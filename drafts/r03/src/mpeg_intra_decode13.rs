@@ -921,6 +921,16 @@ pub(crate) fn initial_packet(codec:&str, input:&[u8], shape:VideoShape) -> Resul
     let end=starts.last().map(|unit|unit.1)==Some(0xb7);
     Ok((decode_sequence(codec,input,shape,1)?,end,sequence_matrices(input)?))
 }
+/// Renewal requires a complete sequence header and closed, unbroken GOP;
+/// decoding the new anchor independently also validates geometry and matrices.
+pub(crate) fn renewal_packet(codec:&str,input:&[u8],shape:VideoShape)->Result<(Vec<u8>,bool,SequenceMatrices)> {
+    let starts=sequence_starts(input)?;
+    let gop=starts.iter().find(|(_,code,_)|*code==0xb8).ok_or_else(uns)?;
+    let mut b=Bits{d:gop.2,i:0};
+    b.get(25)?;
+    if b.get(1)?!=1 || b.get(1)?!=0{return Err(uns());}
+    initial_packet(codec,input,shape)
+}
 /// Exactly one progressive P picture referencing only the prior decoded frame.
 pub(crate) fn inter_packet(codec:&str,input:&[u8],shape:VideoShape,number:usize,previous:&[u8],matrices:&SequenceMatrices) -> Result<(Vec<u8>,bool)> {
     let m2=match codec {"mpeg1video"=>false,"mpeg2video"=>true,_=>return Err(uns())};

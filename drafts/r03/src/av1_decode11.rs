@@ -21,7 +21,7 @@ fn unsupported(s: &'static str) -> MediaError {
     MediaError::new(ErrorKind::Unsupported, s)
 }
 fn profile(s: VideoShape) -> bool {
-    matches!(s.format, PixelId::Yuv420p8 | PixelId::Yuv420p10Le | PixelId::Yuv444p8 | PixelId::Gray8 | PixelId::Yuv422p10Le | PixelId::Yuv420p12Le | PixelId::Yuv444p12Le)
+    matches!(s.format, PixelId::Yuv420p8 | PixelId::Yuv420p10Le | PixelId::Yuv444p8 | PixelId::Gray8 | PixelId::Gray10Le | PixelId::Gray12Le | PixelId::Yuv422p10Le | PixelId::Yuv420p12Le | PixelId::Yuv444p12Le)
         && (16..=640).contains(&s.width)
         && (16..=480).contains(&s.height)
         && crate::av1_encode::geometry_aligned(s)
@@ -47,7 +47,7 @@ impl<'a> Bits<'a> {
     }
 }
 pub(crate) fn sequence_profile(shape:VideoShape)->u32{
-    match shape.format{PixelId::Yuv444p8=>1,PixelId::Yuv422p10Le|PixelId::Yuv420p12Le|PixelId::Yuv444p12Le=>2,_=>0}
+    match shape.format{PixelId::Yuv444p8=>1,PixelId::Yuv422p10Le|PixelId::Yuv420p12Le|PixelId::Yuv444p12Le|PixelId::Gray12Le=>2,_=>0}
 }
 fn subsampling(shape:VideoShape)->(bool,bool){
     match shape.format{PixelId::Yuv422p10Le=>(true,false),PixelId::Yuv444p8|PixelId::Yuv444p12Le=>(false,false),_=>(true,true)}
@@ -55,7 +55,7 @@ fn subsampling(shape:VideoShape)->(bool,bool){
 /// Shared color_config preflight for still and persistent decode. Reject all
 /// unnegotiated bit depth/chroma, color signalling and noncanonical layouts.
 pub(crate) fn color_header(shape:VideoShape,mut f:impl FnMut(usize)->Result<u32>)->Result<()>{
-    let p=sequence_profile(shape);let depth=crate::av1_encode::bit_depth(shape);let mono=shape.format==PixelId::Gray8;
+    let p=sequence_profile(shape);let depth=crate::av1_encode::bit_depth(shape);let mono=crate::av1_encode::monochrome(shape);
     if f(1)?!=u32::from(depth>8)||(p==2&&f(1)?!=u32::from(depth==12))||
         (p!=1&&f(1)?!=u32::from(mono)){return Err(unsupported("AV1 negotiated bit depth/monochrome mismatch"))}
     if f(1)?!=0&&f(24)?!=0x020202{return Err(unsupported("AV1 explicit color metadata"))}
@@ -72,7 +72,7 @@ pub(crate) fn color_header(shape:VideoShape,mut f:impl FnMut(usize)->Result<u32>
 /// Convert native output without any scaling, color transform or depth change.
 pub(crate) fn picture_bytes(shape:VideoShape,f:fabric_av1::Picture)->Result<Vec<u8>>{
     let (w,h)=(shape.width as usize,shape.height as usize);let depth=crate::av1_encode::bit_depth(shape);
-    let mono=shape.format==PixelId::Gray8;let (sx,sy)=subsampling(shape);
+    let mono=crate::av1_encode::monochrome(shape);let (sx,sy)=subsampling(shape);
     if f.width!=w||f.height!=h||usize::from(f.bit_depth)!=depth||f.monochrome!=mono||
         f.subsampling_x!=sx||f.subsampling_y!=sy||f.full_range||f.matrix_coefficients!=2{return Err(bad("AV1 output geometry/color mismatch"))}
     let (cw,ch)=crate::av1_encode::chroma_extent(shape);

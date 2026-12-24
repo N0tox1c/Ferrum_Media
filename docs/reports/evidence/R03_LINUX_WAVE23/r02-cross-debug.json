@@ -1,0 +1,52 @@
+{
+  "scope": "PCM16 WAV identity cross-read, no release gate claim",
+  "result": "PASS",
+  "binaries": {
+    "rffmpeg": "aca64ed4c9e522fe5abe540362b033e5fb07bf795865d4847996fc1ba62c4542",
+    "rffprobe": "3e173e2104059880e819a6a31d853feeab1c7a627980441a7f9ad81b417e30a9",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "cases": [
+    {
+      "rate": 44100,
+      "channels": 1,
+      "frames": 73,
+      "samples": 73,
+      "pcm_sha256": "75b053e765f4a375da2ca53c08d01eb5d01edde8ba76cfa556fdb427ff8ded2a",
+      "native_sha256": "f3e8ac77553b76f06c6f358a11da8eb4dba5306eead26a7a29c7793994f8edbf",
+      "reference_sha256": "18d16a4472767ac2f220a32f5fd22038ac6d0e1c83cc77ea62dd0d1e1ed77a16",
+      "roundtrip_sha256": "f3e8ac77553b76f06c6f358a11da8eb4dba5306eead26a7a29c7793994f8edbf",
+      "native_probe": {
+        "format": "wav",
+        "codec": "pcm_s16le",
+        "header_only": true,
+        "sample_rate": 44100,
+        "channels": 1,
+        "frames": 73,
+        "skipped_chunks": 1
+      },
+      "metadata_loss_rejection": true
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "frames": 211,
+      "samples": 422,
+      "pcm_sha256": "e74c08ec1131c9166e5f8a3b3da5c5f904ce21f8094d80f37cdb00087bd6135e",
+      "native_sha256": "0ab2deca276f96a8eb561ce2411ba3b7256b4e4bd01a1b3c90ab07c4d2e44ec5",
+      "reference_sha256": "a6e29c9858dfa7283db9f8297fdd0cb189195e4a5af982ac5759dbf55199d998",
+      "roundtrip_sha256": "0ab2deca276f96a8eb561ce2411ba3b7256b4e4bd01a1b3c90ab07c4d2e44ec5",
+      "native_probe": {
+        "format": "wav",
+        "codec": "pcm_s16le",
+        "header_only": true,
+        "sample_rate": 48000,
+        "channels": 2,
+        "frames": 211,
+        "skipped_chunks": 1
+      },
+      "metadata_loss_rejection": true
+    }
+  ]
+}

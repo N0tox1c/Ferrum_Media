@@ -1,0 +1,92 @@
+{
+  "result": "PASS",
+  "profile": "ffv1-v0/v1-range-default-key-yuv420p8",
+  "binaries": {
+    "candidate": "7ee948f6d86fd7a9df022eacd2b39ca4bf04c295128432460e2a2a09f4b62705",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "passed": 10,
+  "cases": [
+    {
+      "name": "ffv1:16x16:v0",
+      "result": "PASS",
+      "samples": 384,
+      "sample_sha256": "8545bd95ddbf8a03e286ce203c0655837c31b6475afacf6ad958a1392a9628fc",
+      "native_bytes": 378,
+      "reference_bytes": 368
+    },
+    {
+      "name": "ffv1:16x16:v1",
+      "result": "PASS",
+      "samples": 384,
+      "sample_sha256": "8545bd95ddbf8a03e286ce203c0655837c31b6475afacf6ad958a1392a9628fc",
+      "native_bytes": 378,
+      "reference_bytes": 369
+    },
+    {
+      "name": "ffv1:33x29:v0",
+      "result": "PASS",
+      "samples": 1467,
+      "sample_sha256": "9bc2b7933bf10d8516054c359792f8ff6f8eff1b45f540dab5614ce9a1e7fd11",
+      "native_bytes": 1382,
+      "reference_bytes": 1320
+    },
+    {
+      "name": "ffv1:33x29:v1",
+      "result": "PASS",
+      "samples": 1467,
+      "sample_sha256": "9bc2b7933bf10d8516054c359792f8ff6f8eff1b45f540dab5614ce9a1e7fd11",
+      "native_bytes": 1382,
+      "reference_bytes": 1321
+    },
+    {
+      "name": "ffv1:64x48:v0",
+      "result": "PASS",
+      "samples": 4608,
+      "sample_sha256": "8305a0a319092115c7bbc6ddf51208709cd9e12d4d89a3067a9ced7b110b2b40",
+      "native_bytes": 3723,
+      "reference_bytes": 3422
+    },
+    {
+      "name": "ffv1:64x48:v1",
+      "result": "PASS",
+      "samples": 4608,
+      "sample_sha256": "8305a0a319092115c7bbc6ddf51208709cd9e12d4d89a3067a9ced7b110b2b40",
+      "native_bytes": 3723,
+      "reference_bytes": 3423
+    },
+    {
+      "name": "ffv1:129x97:v0",
+      "result": "PASS",
+      "samples": 18883,
+      "sample_sha256": "88b4c1954352f2ac7e2860af3c464a4604fd326cbe0bcb0776e487348c9a63dc",
+      "native_bytes": 14599,
+      "reference_bytes": 14304
+    },
+    {
+      "name": "ffv1:129x97:v1",
+      "result": "PASS",
+      "samples": 18883,
+      "sample_sha256": "88b4c1954352f2ac7e2860af3c464a4604fd326cbe0bcb0776e487348c9a63dc",
+      "native_bytes": 14599,
+      "reference_bytes": 14305
+    },
+    {
+      "name": "ffv1:256x144:v0",
+      "result": "PASS",
+      "samples": 55296,
+      "sample_sha256": "65ae62e7a45fa6508cd68c79c94df0e01a16d2fdc0a8b842809c6b04be101d8d",
+      "native_bytes": 37204,
+      "reference_bytes": 36035
+    },
+    {
+      "name": "ffv1:256x144:v1",
+      "result": "PASS",
+      "samples": 55296,
+      "sample_sha256": "65ae62e7a45fa6508cd68c79c94df0e01a16d2fdc0a8b842809c6b04be101d8d",
+      "native_bytes": 37204,
+      "reference_bytes": 36036
+    }
+  ]
+}

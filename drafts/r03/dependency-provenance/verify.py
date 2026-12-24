@@ -44,7 +44,17 @@ def verify():
     wave21 = json.loads((base / "wave21-patches.json").read_text())
     must(wave21["prior_lock_sha256"] == wave14["lock_sha256"], "wave21 previous lock digest differs")
     must(h(root / "Cargo.lock") == wave21["lock_sha256"], "wave21 lock digest differs")
-    for patch in wave21["local_patch_admissions"] + wave21["local_patch_updates"]:
+    wave23 = json.loads((base / "wave23-patches.json").read_text())
+    must(wave23["prior_lock_sha256"] == wave21["lock_sha256"] and
+         wave23["lock_sha256"] == wave21["lock_sha256"], "wave23 lock digest differs")
+    patch_map = {p["name"]: p for p in wave21["local_patch_admissions"] + wave21["local_patch_updates"]}
+    for patch in wave23["local_patch_updates"]:
+        old = patch_map.get(patch["name"])
+        must(old is not None and old["version"] == patch["version"] and
+             old["strict_diff_sha256"] == patch["prior_strict_diff_sha256"],
+             patch["name"] + " prior diff chain mismatch")
+        patch_map[patch["name"]] = {**old, **patch}
+    for patch in patch_map.values():
         row = next((p for p in packages if p["name"] == patch["name"] and p["version"] == patch["version"]), None)
         must(row is not None and not row["locked_registry"], patch["name"] + " not a pinned local patch")
         must(h(root / "patches" / (patch["name"] + ".strict.diff")) == patch["strict_diff_sha256"],

@@ -1,9 +1,9 @@
 //! Persistent bounded progressive MPEG-1/2 picture decoder. Initial packet
 //! contains full sequence configuration and I picture; subsequent packets each
-//! carry a single consecutive P picture. Retains only previous reconstructed
+//! carry a single consecutive P picture or a complete closed-GOP I renewal. Retains only previous reconstructed
 //! frame, no buffering/redecode of the elementary stream. Fixed 25 fps,
-//! YUV420p8; forward motion, coded residuals and intra refresh. No B/renewal within epoch.
-use crate::mpeg_intra_decode13::{initial_packet, inter_packet, supported,SequenceMatrices};
+//! YUV420p8; forward motion, coded residuals and intra refresh. No B or geometry changes within epoch.
+use crate::mpeg_intra_decode13::{initial_packet, renewal_packet, inter_packet, supported,SequenceMatrices};
 use crate::video::{canonical_frame, copy_tight, VideoShape};
 use fm_core::codec::{PullOutcome, SubmitStatus};
 use fm_core::layout::PixelId;
@@ -55,12 +55,12 @@ impl DecodeFactory for FactoryImpl{
 
 struct Session{
     codec:&'static str, shape:VideoShape, budget:MemoryBudget, stream:StreamId, epoch:Epoch,
-    previous:Option<SharedBytes>,matrices:Option<SequenceMatrices>,ready:Option<Frame>,origin:Option<i64>,sent:usize,
+    previous:Option<SharedBytes>,matrices:Option<SequenceMatrices>,ready:Option<Frame>,origin:Option<i64>,sent:usize,gop_index:usize,
     sequence_ended:bool,finished:bool,
 }
 impl Session{
     fn new(codec:&'static str,shape:VideoShape,stream:StreamId,epoch:Epoch,budget:MemoryBudget)->Self{
-        Self{codec,shape,budget,stream,epoch,previous:None,matrices:None,ready:None,origin:None,sent:0,sequence_ended:false,finished:false}
+        Self{codec,shape,budget,stream,epoch,previous:None,matrices:None,ready:None,origin:None,sent:0,gop_index:0,sequence_ended:false,finished:false}
     }
 }
 impl CodecBackend<Packet,Frame> for Session{
@@ -72,7 +72,7 @@ impl CodecBackend<Packet,Frame> for Session{
         let pts=p.pts().ok_or_else(||uns("MPEG missing PTS"))?;
         let flags=p.flags();
         if p.stream()!=self.stream||p.epoch()!=self.epoch||flags.corrupt||flags.discard||
-           flags.key!=(self.sent==0)||!p.metadata().is_empty()||!p.side_data().is_empty()||
+           (self.sent==0 && !flags.key)||!p.metadata().is_empty()||!p.side_data().is_empty()||
            p.dts()!=Some(pts)||pts.base()!=clock()||p.duration()!=Some(Timestamp::new(1,clock())){
             return Err(uns("MPEG sequence packet flags or timing"));
         }
@@ -91,8 +91,9 @@ impl CodecBackend<Packet,Frame> for Session{
         }
         let (raw,terminal,matrices)=match (&self.previous,&self.matrices){
             (None,None)=>initial_packet(self.codec,input,self.shape)?,
+            (Some(_),Some(_)) if flags.key=>renewal_packet(self.codec,input,self.shape)?,
             (Some(previous),Some(matrices))=>{
-                let (raw,terminal)=inter_packet(self.codec,input,self.shape,self.sent,previous.as_slice(),matrices)?;
+                let (raw,terminal)=inter_packet(self.codec,input,self.shape,self.gop_index,previous.as_slice(),matrices)?;
                 (raw,terminal,*matrices)
             },
             _=>return Err(state("MPEG reference/configuration invariant")),
@@ -108,6 +109,7 @@ impl CodecBackend<Packet,Frame> for Session{
         self.ready=Some(frame);
         self.origin=Some(origin);
         self.sent+=1;
+        self.gop_index=if flags.key{1}else{self.gop_index+1};
         self.sequence_ended=terminal;
         Ok(SubmitStatus::Accepted)
     }
@@ -171,7 +173,7 @@ pub fn fixture_decode(codec:&str,w:u32,h:u32,count:usize,mut input:&[u8])->Resul
         if n>MAX_PACKET{return Err(limit("MPEG packet cap"));}
         let bytes=input.get(4..4+n).ok_or_else(||bad("MPEG packet extent"))?;
         input=&input[4+n..];
-        let p=packet(&budget,bytes,i,-7,Epoch(0),i==0)?;
+        let p=packet(&budget,bytes,i,-7,Epoch(0),bytes.starts_with(&[0,0,1,0xb3]))?;
         if !matches!(dec.push(p).map_err(|e|e.error)?,PushOutcome::Accepted){return Err(bad("unexpected backpressure"));}
         let PullOutcome::Item(f)=dec.pull()? else{return Err(bad("missing MPEG frame"));};
         if f.pts()!=Some(Timestamp::new(-7+i as i64,clock()))||f.duration()!=Some(Timestamp::new(1,clock())){
@@ -261,6 +263,30 @@ mod tests{
             assert!(session.submit(&packet(&budget,&terminal,2,0,Epoch(0),false).unwrap()).is_err());
             session.finish().unwrap();assert_eq!(budget.used(),0);
             assert!(matches!(session.receive().unwrap(),PullOutcome::Eof));
+        }
+    }
+    #[test]
+    fn renewal_preserves_global_clock_and_atomically_resets_gop_index(){
+        for codec in ["mpeg1video","mpeg2video"]{
+            let budget=MemoryBudget::new(1<<20);
+            let mut s=Session::new(codec,shape(),StreamId(0),Epoch(0),budget.clone());
+            let first=anchor(codec);
+            let gop=first.windows(4).position(|x|x==[0,0,1,0xb8]).unwrap()+7;
+            for (i,key,bytes) in [(0,true,first),(1,false,&inter(codec))]{
+                s.submit(&packet(&budget,bytes,i,-7,Epoch(0),key).unwrap()).unwrap();
+                assert!(matches!(s.receive().unwrap(),PullOutcome::Item(_)));
+            }
+            let mut open=first.to_vec();open[gop]&=!0x40;
+            let charge=budget.used();
+            assert!(s.submit(&packet(&budget,&open,2,-7,Epoch(0),true).unwrap()).is_err());
+            assert_eq!(s.sent,2);assert_eq!(s.gop_index,2);assert_eq!(budget.used(),charge);
+            s.submit(&packet(&budget,first,2,-7,Epoch(0),true).unwrap()).unwrap();
+            let PullOutcome::Item(f)=s.receive().unwrap()else{panic!()};
+            assert_eq!(f.pts(),Some(Timestamp::new(-5,clock())));
+            s.submit(&packet(&budget,&inter(codec),3,-7,Epoch(0),false).unwrap()).unwrap();
+            let PullOutcome::Item(f)=s.receive().unwrap()else{panic!()};
+            assert_eq!(f.pts(),Some(Timestamp::new(-4,clock())));
+            assert_eq!(s.gop_index,2);assert_eq!(s.sent,4);
         }
     }
     #[test]

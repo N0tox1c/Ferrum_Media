@@ -1,0 +1,5 @@
+patching file src/symbol.rs
+patching file src/lib.rs
+patching file src/tile.rs
+patching file src/loop_filter.rs
+patching file src/sequence.rs

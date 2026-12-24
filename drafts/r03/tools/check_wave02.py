@@ -20,7 +20,7 @@ def hexdump(text):
 
 # Independent layout description: (plane family, stored lane width, alpha).
 LAYOUTS={
- "gray":("gray",1,False),"gray16le":("gray",2,False),"gray16be":("gray",2,False),
+ "gray":("gray",1,False),"gray10le":("gray",2,False),"gray12le":("gray",2,False),"gray16le":("gray",2,False),"gray16be":("gray",2,False),
  "rgb24":("rgb",1,False),"bgr24":("rgb",1,False),"rgba":("rgb",1,True),"bgra":("rgb",1,True),
  "rgb48le":("rgb",2,False),"rgb48be":("rgb",2,False),"rgba64le":("rgb",2,True),"rgba64be":("rgb",2,True),
  "yuv420p":("420",1,False),"yuv422p":("422",1,False),"yuv444p":("444",1,False),

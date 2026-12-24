@@ -40,6 +40,8 @@ impl PlaneDesc {
 }
 use Components as C;use Grid as G;
 const GREY8:&[PlaneDesc]=&[plane(C::Gray,G::Full,U8)];
+const GREY10:&[PlaneDesc]=&[plane(C::Gray,G::Full,LOW10)];
+const GREY12:&[PlaneDesc]=&[plane(C::Gray,G::Full,lane(2,12,0,Endian::Little,Number::Unsigned))];
 const GREY16:&[PlaneDesc]=&[plane(C::Gray,G::Full,U16)];
 const RGB:&[PlaneDesc]=&[plane(C::Rgb,G::Full,U8)];
 const BGR:&[PlaneDesc]=&[plane(C::Bgr,G::Full,U8)];
@@ -111,10 +113,12 @@ pub enum PixelId {
     Yuva420p10Be,
     Yuva444p16Be,
     P016Be,
+    Gray10Le,
+    Gray12Le,
 }
 impl PixelId {
     pub const MAX_PLANES:usize=4;
-    pub const ALL:[Self;36]=[
+    pub const ALL:[Self;38]=[
         Self::Gray8,
         Self::Gray16Le,
         Self::Rgb24,
@@ -151,10 +155,14 @@ impl PixelId {
         Self::Yuva420p10Be,
         Self::Yuva444p16Be,
         Self::P016Be,
+        Self::Gray10Le,
+        Self::Gray12Le,
     ];
     pub const fn planes(self)->&'static [PlaneDesc]{match self {
         Self::Gray8 => GREY8,
         Self::Gray16Le => GREY16,
+        Self::Gray10Le => GREY10,
+        Self::Gray12Le => GREY12,
         Self::Rgb24 => RGB,
         Self::Bgr24 => BGR,
         Self::Rgba8 => RGBA,
@@ -245,7 +253,7 @@ mod tests{
     }
     #[test] fn extended_layouts_match_independent_odd_size_table(){
         use PixelId::*;use Endian::{Big,Little,SingleByte};
-        let tbl=[(Gray16Be,Big,16,30),(Rgb48Le,Little,16,90),(Rgb48Be,Big,16,90),(Rgba64Le,Little,16,120),(Rgba64Be,Big,16,120),(Yuv420p10Be,Big,10,54),(Yuv420p12Le,Little,12,54),(Yuv420p12Be,Big,12,54),(Yuv420p16Be,Big,16,54),(Yuv422p10Le,Little,10,70),(Yuv422p10Be,Big,10,70),(Yuv444p12Le,Little,12,90),(Yuv444p12Be,Big,12,90),(Yuv444p16Le,Little,16,90),(Yuv444p16Be,Big,16,90),(Yuva420p8,SingleByte,8,42),(Yuva420p10Le,Little,10,84),(Yuva420p10Be,Big,10,84),(Yuva444p16Le,Little,16,120),(Yuva444p16Be,Big,16,120),(P016Le,Little,16,54),(P016Be,Big,16,54)];
+        let tbl=[(Gray10Le,Little,10,30),(Gray12Le,Little,12,30),(Gray16Be,Big,16,30),(Rgb48Le,Little,16,90),(Rgb48Be,Big,16,90),(Rgba64Le,Little,16,120),(Rgba64Be,Big,16,120),(Yuv420p10Be,Big,10,54),(Yuv420p12Le,Little,12,54),(Yuv420p12Be,Big,12,54),(Yuv420p16Be,Big,16,54),(Yuv422p10Le,Little,10,70),(Yuv422p10Be,Big,10,70),(Yuv444p12Le,Little,12,90),(Yuv444p12Be,Big,12,90),(Yuv444p16Le,Little,16,90),(Yuv444p16Be,Big,16,90),(Yuva420p8,SingleByte,8,42),(Yuva420p10Le,Little,10,84),(Yuva420p10Be,Big,10,84),(Yuva444p16Le,Little,16,120),(Yuva444p16Be,Big,16,120),(P016Le,Little,16,54),(P016Be,Big,16,54)];
         assert_eq!(PixelId::ALL.len(),14+tbl.len());
         for (i,(f,end,bits,size)) in tbl.iter().copied().enumerate(){
             assert!(PixelId::ALL.contains(&f));assert!(tbl[..i].iter().all(|row|row.0!=f));assert_eq!(f.tight_bytes(3,5).unwrap(),size);

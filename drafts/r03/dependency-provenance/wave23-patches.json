@@ -1,0 +1,13 @@
+{
+  "prior_lock_sha256": "923b252c84edc3f297ad1265328456baf6e7c60f62b892ea640474097830d067",
+  "lock_sha256": "923b252c84edc3f297ad1265328456baf6e7c60f62b892ea640474097830d067",
+  "local_patch_updates": [
+    {
+      "name": "fabric_av1",
+      "version": "0.1.1",
+      "prior_strict_diff_sha256": "128ecbba58239ee42efda4b1a11a06b15009a3da81d3884d769cfb9112467b67",
+      "strict_diff_sha256": "44f7af6ecb86ac82176926a3af4b9561d5c6e3f9ea4537f585035f309f4945b4",
+      "reason": "Narrow Professional monochrome 12-bit admission; source and full strict patch replay preserved."
+    }
+  ]
+}

@@ -475,3 +475,14 @@ remain unsupported. Full R03 OPEN.
 See [Wave22 report](docs/reports/R03_PREPARATION_22.md).
 Linux debug/release each 372/372 Rust tests and 1,681/1,681 scenario checks
 (1,223 grouped + 458 separate rejections); independent review passed.
+
+### R03 mainstream codec wave 23 (isolated)
+
+177 distinct mapped native Rust codec directions / 188 registered profiles.
+Added DPX D/E, v210x D, ADPCM 4XM/IMA Acorn D; expanded AVC two-reference
+weighted first/default-second P, MPEG closed GOP renewal and AV1
+Gray10/12 still/I/P; 38 rawvideo layouts. Exact patch replay preserved.
+Full R03 OPEN. See [Wave23 report](docs/reports/R03_PREPARATION_23.md).
+Linux debug/release each 378/378 Rust tests and 1,829/1,829 scenario checks
+(1,321 grouped + 508 separate rejections); independent review passed.
+Core and R02 separate full regression also passed.

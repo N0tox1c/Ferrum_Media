@@ -34,3 +34,7 @@ third-party package/version. See WAVE21_PATCHES.md and wave21-patches.json.
 The registry-to-local transition for rusty_h264-decoder preserves the
 pristine source and original notice. AV1 strict patch update retains the
 pinned pristine source. Independent replay receipts are in Wave21 evidence.
+
+Wave23: same 108 registry packages and 10 local patches, no version
+movement. Existing fabric_av1 strict diff is advanced through
+wave23-patches.json; historical Wave21 metadata is retained.

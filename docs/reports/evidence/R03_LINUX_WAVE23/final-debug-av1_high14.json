@@ -1,0 +1,56 @@
+{
+  "profile": "AV1 Main reduced-still 10-bit YUV420LE limited",
+  "passed": 4,
+  "binaries": {
+    "candidate": "e7dd6d146411fc05b7469a4129614d633cee4345c41b3a4c067789822428c146",
+    "ffmpeg": "6b3bba63212e6ae3632a617609e80ecb31cea45e617e2f94cf6a50d496f1a662",
+    "ffprobe": "4da69380320160561dc58818162fade986acf1ba6b73a6d91a12e7be37bf4678",
+    "fixture_generator": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+  },
+  "cases": [
+    {
+      "shape": [
+        16,
+        16
+      ],
+      "crf": 20,
+      "packet_sha256": "8d8b26fe80eae6b578ae65b73e052df2a51ebb5db8032f4fb6e9867d56a8f3ca",
+      "raw_sha256": "1177a3074806f23f032963ee70a92c3f4d34c5a6250c4626de5d856e4bfc473b",
+      "bytes": 768,
+      "result": "PASS"
+    },
+    {
+      "shape": [
+        30,
+        18
+      ],
+      "crf": 30,
+      "packet_sha256": "f55362d718d79511f44eb4ab905d83b5dae456e3f12741fe3f417ca59c951945",
+      "raw_sha256": "a130c954c756a3f4e0e5eb9fc02eafa4ec64e616db662886c5358263791659b3",
+      "bytes": 1620,
+      "result": "PASS"
+    },
+    {
+      "shape": [
+        64,
+        64
+      ],
+      "crf": 28,
+      "packet_sha256": "0766583b5f6b6f348bd42952a2a6cd166eb9386479b84de9a7bdd8cd25133c35",
+      "raw_sha256": "9913bb2bf702efeab3b59907702d0a0edbf0a5be04723d664e3947ec319843ef",
+      "bytes": 12288,
+      "result": "PASS"
+    },
+    {
+      "shape": [
+        128,
+        96
+      ],
+      "crf": 35,
+      "packet_sha256": "9e2dadabd524d962f40d45f08f4285631ac5e65929f65628d8bf3e3cf5359ae0",
+      "raw_sha256": "d3bef058d96f60ea6043b861ece03fb33ca95c5ce58068f6d01596fc0bfcd0ac",
+      "bytes": 36864,
+      "result": "PASS"
+    }
+  ]
+}

@@ -188,9 +188,9 @@ mod tests {
     }
 
     #[test]
-    fn all_36_tight_layouts_share_decode_storage_and_preserve_every_row_and_bit() {
+    fn all_38_tight_layouts_share_decode_storage_and_preserve_every_row_and_bit() {
         let budget=MemoryBudget::new(1024);let cat=catalog(&budget);
-        assert_eq!(PixelId::ALL.len(),36);
+        assert_eq!(PixelId::ALL.len(),38);
         for id in PixelId::ALL {
             let s=shape(id);let count=s.bytes().unwrap();
             let raw:Vec<u8>=(0..count).map(|i|(i.wrapping_mul(47)^0xeb) as u8).collect();

@@ -114,3 +114,11 @@ codec-patent or legal audit.
 - Both exact diffs, source identities and local lock transition are
   documented in drafts/r03/dependency-provenance/WAVE21_PATCHES.md;
   no FFmpeg runtime dependency or patent clearance is asserted.
+
+## Mainstream profile patch (Wave23)
+- fabric_av1 0.1.1 retains pristine source and existing notices. The
+  strict patch additionally admits selected 12-bit Professional
+  monochrome sequence headers; the native adapter independently
+  qualifies Gray10/Gray12 bounded profiles. No new dependency/version
+  or broad AV1 conformance claim. See
+  drafts/r03/dependency-provenance/WAVE23_PATCHES.md.

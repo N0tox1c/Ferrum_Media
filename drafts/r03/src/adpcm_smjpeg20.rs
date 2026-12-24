@@ -1,4 +1,4 @@
-//! Native independently anchored mono IMA packets: SMJPEG (BE, high nibble first) and Funcom ISS (LE, low nibble first).
+//! Native independently anchored mono IMA packets: SMJPEG (BE, high nibble first) Funcom ISS and Acorn (LE, low nibble first) and 4XM (half-step, channel blocks).
 use crate::MAX_PACKET_BYTES;
 use fm_core::codec::{PullOutcome, SubmitStatus};
 use fm_core::frame::{AudioDesc, AudioFrame, ChannelLayout, FrameAnnotations, PcmLayout};
@@ -10,9 +10,9 @@ use fm_core::session::{CodecBackend, DecodeBackend};
 use fm_core::{Epoch, ErrorKind, Frame, MediaError, MemoryBudget, Packet, Result, SharedBytes, TimeBase};
 
 #[derive(Clone,Copy,PartialEq,Eq)]
-enum Wire { Smjpeg, Iss }
+enum Wire { Smjpeg, Iss, Acorn, Xm }
 impl Wire {
-    fn codec(self)->&'static str { match self { Self::Smjpeg=>"adpcm_ima_smjpeg", Self::Iss=>"adpcm_ima_iss" } }
+    fn codec(self)->&'static str { match self { Self::Smjpeg=>"adpcm_ima_smjpeg", Self::Iss=>"adpcm_ima_iss",Self::Acorn=>"adpcm_ima_acorn",Self::Xm=>"adpcm_4xm" } }
 }
 const MAX_PCM_BYTES: usize = 16 * 1024;
 static ZERO_PCM: [u8; MAX_PCM_BYTES] = [0; MAX_PCM_BYTES];
@@ -29,27 +29,47 @@ impl State {
         let magnitude = usize::from(code & 7);
         // SMJPEG uses independent truncated step fractions.
         let step = STEP[self.index];
-        let delta=if wire==Wire::Iss {((2*magnitude as i32+1)*step)>>3} else {(step>>3)+(if magnitude&4!=0{step}else{0})+(if magnitude&2!=0{step>>1}else{0})+(if magnitude&1!=0{step>>2}else{0})};
+        let delta=if wire==Wire::Xm {((2*magnitude as i32+1)*step)>>4} else if wire!=Wire::Smjpeg {((2*magnitude as i32+1)*step)>>3} else {(step>>3)+(if magnitude&4!=0{step}else{0})+(if magnitude&2!=0{step>>1}else{0})+(if magnitude&1!=0{step>>2}else{0})};
         let next = i32::from(self.sample) + if code & 8 == 0 {delta} else {-delta};
         self.sample = next.clamp(i32::from(i16::MIN), i32::from(i16::MAX)) as i16;
         self.index = (self.index as i32 + INDEX_DELTA[magnitude]).clamp(0,88) as usize;
         self.sample
     }
 }
-struct Block<'a>{wire:Wire,state:State,groups:&'a [u8],frames:usize,bytes:usize}
+struct Block<'a>{wire:Wire,state:[State;2],channels:usize,groups:&'a [u8],frames:usize,bytes:usize}
 impl<'a> Block<'a>{
     fn parse(input:&'a [u8],channels:u16,wire:Wire)->Result<Self>{
-        if channels!=1{return Err(unsupported("IMA anchored mono only"))}
+        if !matches!(channels,1|2) || (channels==2 && !matches!(wire,Wire::Acorn|Wire::Xm)){return Err(unsupported("IMA anchored channel layout"))}
         if input.len()>MAX_PACKET_BYTES{return Err(limit("IMA anchored coded extent"))}
-        if input.len()<5{return Err(invalid("IMA anchored incomplete block"))}
-        let groups=&input[4..];let frames=groups.len()*2;
-        if input[2]>88 || input[3]!=0{return Err(invalid("IMA anchored index or reserved byte"))}
-        let predictor=[input[0],input[1]];
-        Ok(Self{wire,state:State{sample:match wire {Wire::Iss=>i16::from_le_bytes(predictor),Wire::Smjpeg=>i16::from_be_bytes(predictor)},index:usize::from(input[2])},groups,frames,bytes:frames*2})
+        let channels=usize::from(channels);
+        let head=4*channels;
+        if input.len()<=head{return Err(invalid("IMA anchored incomplete block"))}
+        let groups=&input[head..];
+        if groups.len()%channels!=0{return Err(invalid("IMA anchored incomplete channel group"))}
+        let frames=groups.len()*2/channels;
+        let mut state=[State::default();2];
+        for (c,dst) in state.iter_mut().take(channels).enumerate(){
+            let p=if wire==Wire::Xm {2*c} else {4*c};
+            let q=if wire==Wire::Xm {2*channels+2*c} else {p+2};
+            if input[q]>88 || input[q+1]!=0{return Err(invalid("IMA anchored index or reserved byte"))}
+            let predictor=[input[p],input[p+1]];
+            *dst=State{sample:if wire==Wire::Smjpeg{i16::from_be_bytes(predictor)}else{i16::from_le_bytes(predictor)},index:usize::from(input[q])};
+        }
+        Ok(Self{wire,state,channels,groups,frames,bytes:frames*channels*2})
     }
     fn visit(&self,mut emit:impl FnMut(i16)){
         let mut state=self.state;
-        for &g in self.groups{let pair=match self.wire {Wire::Iss=>[g&15,g>>4],Wire::Smjpeg=>[g>>4,g&15]};for code in pair{emit(state.next(code,self.wire))}}
+        for i in 0..self.frames {
+            for (c,lane) in state.iter_mut().take(self.channels).enumerate() {
+                let code=if self.channels==2 && self.wire==Wire::Acorn {
+                    if c==0 {self.groups[i]&15} else {self.groups[i]>>4}
+                } else {
+                    let g=self.groups[c*self.frames/2+i/2];
+                    if (i%2==0)==(self.wire==Wire::Smjpeg) {g>>4}else{g&15}
+                };
+                emit(lane.next(code,self.wire))
+            }
+        }
     }
 }
 pub fn decode_block(input:&[u8],channels:u16)->Result<Vec<i16>>{
@@ -68,7 +88,7 @@ impl Format {
         let params=s.params()?;
         let MediaParams::Audio(a)=&params.media else {return None};
         let rate=a.sample_rate_hz.filter(|r|(1..=384_000).contains(r))?;
-        let channels=a.channels.filter(|c|*c==1)?;
+        let channels=a.channels.filter(|c|*c==1 || (*c==2 && matches!(wire,Wire::Acorn|Wire::Xm)))?;
         let clock=s.time_base()?;
         if clock!=TimeBase::new(1,rate).ok()? || a.sample_id.is_some_and(|f|f!=SampleId::S16Le)
             || a.packing.is_some_and(|p|p!=SamplePacking::Interleaved)
@@ -130,7 +150,7 @@ impl DecodeFactory for ImaFactory {
     }
 }
 pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()> {
-    for wire in [Wire::Smjpeg,Wire::Iss] { b.register(Capability::new(format!("native.{}.decode",wire.codec()),wire.codec().into(),vec![],
+    for wire in [Wire::Smjpeg,Wire::Iss,Wire::Acorn,Wire::Xm] { b.register(Capability::new(format!("native.{}.decode",wire.codec()),wire.codec().into(),vec![],
         MediaKind::Audio,Operation::Decode,Provider::NativeRust,env!("CARGO_PKG_VERSION").into(),
         0,Availability::DeclaredAvailable)?,Factory::Decode(Box::new(ImaFactory(budget.clone(),wire))))?; }
     Ok(())
@@ -138,6 +158,18 @@ pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()> {
 #[cfg(test)]
 mod tests{
     use super::*;
+    #[test] fn acorn_and_xm_stereo_headers_and_order() {
+        let cases=[
+            (Wire::Acorn,[100,0,0,0,156,255,0,0],[104,-98,111,-92,125,-83,123,-63,149,-20,207,73,84,-127,-184,-558]),
+            (Wire::Xm,[100,0,156,255,0,0,0,0],[102,-94,103,-79,106,-48,109,20,115,-127,124,-442,123,-1120,140,-2575])
+        ];
+        for (wire,head,expected) in cases {
+            let buf=[head.as_slice(),&[0x12,0x34,0x56,0x78,0x77,0x77,0xff,0xff]].concat();
+            let b=Block::parse(&buf,2,wire).unwrap();let mut pcm=Vec::new();b.visit(|v|pcm.push(v));
+            assert_eq!(b.frames,8);assert_eq!(pcm,expected);
+        }
+        assert!(Block::parse(&[0;9],2,Wire::Xm).is_err());
+    }
     #[test] fn iss_anchor_nibble_order_and_rejections() {
         let input=[0x34,0x12,0,0,0x12,0x34,0x56,0x78];
         let b=Block::parse(&input,1,Wire::Iss).unwrap();let mut pcm=Vec::new();b.visit(|v|pcm.push(v));

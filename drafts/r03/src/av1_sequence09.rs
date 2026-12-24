@@ -19,7 +19,7 @@ fn unsupported(m:&'static str)->MediaError{MediaError::new(ErrorKind::Unsupporte
 fn limit(m:&'static str)->MediaError{MediaError::new(ErrorKind::ResourceLimit,m)}
 fn internal(m:&'static str)->MediaError{MediaError::new(ErrorKind::Internal,m)}
 fn clock()->TimeBase{TimeBase::new(1,25).expect("constant positive rate")}
-fn profile(s:VideoShape)->bool{matches!(s.format,PixelId::Yuv420p8|PixelId::Yuv420p10Le|PixelId::Yuv444p8|PixelId::Gray8|PixelId::Yuv422p10Le|PixelId::Yuv420p12Le|PixelId::Yuv444p12Le)&&(16..=320).contains(&s.width)&&(16..=240).contains(&s.height)&&crate::av1_encode::geometry_aligned(s)}
+fn profile(s:VideoShape)->bool{matches!(s.format,PixelId::Yuv420p8|PixelId::Yuv420p10Le|PixelId::Yuv444p8|PixelId::Gray8|PixelId::Gray10Le|PixelId::Gray12Le|PixelId::Yuv422p10Le|PixelId::Yuv420p12Le|PixelId::Yuv444p12Le)&&(16..=320).contains(&s.width)&&(16..=240).contains(&s.height)&&crate::av1_encode::geometry_aligned(s)}
 fn shape_for(cfg:&OpenConfig)->Option<VideoShape>{
     let s=cfg.stream();
     if cfg.direction()!=Direction::Encode||cfg.threads()!=1||cfg.options().is_some()||s.kind()!=MediaKind::Video||s.codec_name()!="av1"||s.time_base()!=Some(clock())||
@@ -75,7 +75,7 @@ impl<T:rav1e::Pixel> CodecBackend<Frame,Packet> for SequenceEncoder<T>{
         let lane=crate::av1_encode::component_bytes(self.shape,&raw)?;
         let w=self.shape.width as usize;let h=self.shape.height as usize;
         let mut f=self.ctx.new_frame();
-        if self.shape.format==PixelId::Gray8{f.planes[0].copy_from_raw_u8(&raw,w,1);}else{
+        if crate::av1_encode::monochrome(self.shape){f.planes[0].copy_from_raw_u8(&raw,w*lane,lane);}else{
         let (cw,ch)=crate::av1_encode::chroma_extent(self.shape);
         let (y,uv)=raw.split_at(w*h*lane);let(u,v)=uv.split_at(cw*ch*lane);
         for (plane,(src,stride)) in f.planes.iter_mut().zip([(y,w),(u,cw),(v,cw)]){

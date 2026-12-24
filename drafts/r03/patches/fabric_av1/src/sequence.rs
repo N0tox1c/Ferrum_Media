@@ -236,8 +236,8 @@ fn color_config(r: &mut BitReader, profile: u8) -> Result<ColorConfig, Av1Error>
         c.matrix_coefficients = 2;
     }
     if c.mono_chrome {
-        if profile == 2 {
-            return Err(Av1Error::Unsupported("Professional monochrome outside profile"));
+        if profile == 2 && c.bit_depth != 12 {
+            return Err(Av1Error::Unsupported("Professional monochrome depth outside profile"));
         }
         c.color_range = r.flag();
         c.subsampling_x = true;

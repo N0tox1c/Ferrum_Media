@@ -29,7 +29,7 @@ fn clock() -> TimeBase {
     TimeBase::new(1, 25).expect("fixed positive clock")
 }
 fn profile(s: VideoShape) -> bool {
-    matches!(s.format, PixelId::Yuv420p8 | PixelId::Yuv420p10Le | PixelId::Yuv444p8 | PixelId::Gray8 | PixelId::Yuv422p10Le | PixelId::Yuv420p12Le | PixelId::Yuv444p12Le)
+    matches!(s.format, PixelId::Yuv420p8 | PixelId::Yuv420p10Le | PixelId::Yuv444p8 | PixelId::Gray8 | PixelId::Gray10Le | PixelId::Gray12Le | PixelId::Yuv422p10Le | PixelId::Yuv420p12Le | PixelId::Yuv444p12Le)
         && (16..=320).contains(&s.width)
         && (16..=240).contains(&s.height)
         && crate::av1_encode::geometry_aligned(s)
@@ -442,6 +442,10 @@ pub fn fixture_decode_444(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>{
 }
 pub fn fixture_decode_gray(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>{
     fixture_decode_format(w,h,count,input,PixelId::Gray8)
+}
+pub fn fixture_decode_gray_high(w:u32,h:u32,count:usize,input:&[u8],format:PixelId)->Result<Vec<u8>>{
+    if !matches!(format,PixelId::Gray10Le|PixelId::Gray12Le){return Err(unsupported("AV1 high-depth monochrome fixture format"))}
+    fixture_decode_format(w,h,count,input,format)
 }
 pub fn fixture_decode_professional(w:u32,h:u32,count:usize,input:&[u8],format:PixelId)->Result<Vec<u8>>{
     if crate::av1_decode11::sequence_profile(VideoShape{width:w,height:h,format})!=2{return Err(unsupported("AV1 Professional fixture format"))}
