@@ -21,7 +21,7 @@ fn cap()->MediaError { MediaError::new(ErrorKind::ResourceLimit,"subtitle text e
 fn state()->MediaError { MediaError::new(ErrorKind::InvalidState,"invalid subtitle session state") }
 
 #[derive(Clone,Copy,Debug,Eq,PartialEq)]
-enum Syntax { SubRip, WebVtt, MovText, RawText, Ass, Ttml }
+enum Syntax { SubRip, WebVtt, MovText, RawText, Ass, Ttml, MicroDvd }
 /// Normal form of a supported tx3g sample description: default white Arial
 /// 16, black background, default positioning; no track-specific styling.
 pub const TX3G_DEFAULT:[u8;48]=[0,0,0,0,1,255,0,0,0,255,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,16,255,255,255,255,0,0,0,18,102,116,97,98,0,1,0,1,5,65,114,105,97,108];
@@ -30,7 +30,7 @@ fn tx3g_config(data:&[u8])->bool {
     tail.is_empty() || (tail.len()==20 && tail[..8]==*b"\0\0\0\x14btrt")
 }
 impl Syntax {
-    fn name(self)->&'static str { match self { Self::SubRip=>"subrip",Self::WebVtt=>"webvtt",Self::MovText=>"mov_text",Self::RawText=>"text",Self::Ass=>"ass",Self::Ttml=>"ttml" } }
+    fn name(self)->&'static str { match self { Self::SubRip=>"subrip",Self::WebVtt=>"webvtt",Self::MovText=>"mov_text",Self::RawText=>"text",Self::Ass=>"ass",Self::Ttml=>"ttml",Self::MicroDvd=>"microdvd" } }
 }
 fn checked_utf8(raw:&[u8])->Result<&str> {
     if raw.len()>MAX_TEXT_BYTES {return Err(cap());}
@@ -80,6 +80,13 @@ fn ttml_fragment(raw:&[u8])->Result<Vec<u8>> {
     out.extend_from_slice(suffix);Ok(out)
 }
 fn convert(syntax:Syntax,direction:Direction,raw:&[u8])->Result<Vec<u8>> {
+    if syntax==Syntax::MicroDvd {
+        if direction!=Direction::Decode{return Err(unsup("MicroDVD encode unsupported"))}
+        let v=checked_utf8(raw)?;
+        if v.contains(['<','>','&','/','\n']){return Err(unsup("MicroDVD styles, markup or physical newline unsupported"))}
+        for line in v.split('|'){plain(line)?;}
+        return Ok(raw.iter().map(|&b|if b==b'|'{b'\n'}else{b}).collect());
+    }
     if syntax==Syntax::Ttml {return if direction==Direction::Encode{ttml_fragment(raw)}else{Err(unsup("TTML decode unsupported"))}}
     if syntax==Syntax::Ass {return ass_event(raw)}
     if syntax==Syntax::MovText {
@@ -142,8 +149,8 @@ struct Native {syntax:Syntax,budget:MemoryBudget,clock:TimeBase}
 impl Native {
     fn supported(&self,c:&OpenConfig,d:Direction)->bool{
         let s=c.stream();
-        c.direction()==d&&(self.syntax!=Syntax::Ttml||d==Direction::Encode)&&c.threads()==1&&c.options().is_none()&&s.kind()==MediaKind::Subtitle
-          &&s.codec_name()==self.syntax.name()&&s.time_base().is_some_and(|x|x.num()==1 && (x.den()==1000 || (matches!(self.syntax,Syntax::MovText|Syntax::RawText|Syntax::Ttml) && x.den()==1_000_000)))
+        c.direction()==d&&(self.syntax!=Syntax::Ttml||d==Direction::Encode)&&(self.syntax!=Syntax::MicroDvd||d==Direction::Decode)&&c.threads()==1&&c.options().is_none()&&s.kind()==MediaKind::Subtitle
+          &&s.codec_name()==self.syntax.name()&&s.time_base().is_some_and(|x|x.num()==1 && if self.syntax==Syntax::MicroDvd{x.den()==25}else{x.den()==1000 || (matches!(self.syntax,Syntax::MovText|Syntax::RawText|Syntax::Ttml) && x.den()==1_000_000)})
           &&(if self.syntax==Syntax::MovText {s.extradata().is_some_and(|b|tx3g_config(b.as_slice()))
              &&s.codec_tag().is_none_or(|t|t==u32::from_le_bytes(*b"tx3g"))} else if self.syntax==Syntax::Ass {s.extradata().is_some_and(|b|ass_config(b.as_slice()))&&s.codec_tag().is_none()} else if self.syntax==Syntax::RawText {s.extradata().is_none()&&s.codec_tag().is_none_or(|t|t==u32::from_le_bytes(*b"UTF8"))}else{s.extradata().is_none()&&s.codec_tag().is_none()})&&s.metadata().is_empty()&&s.side_data().is_empty()
           &&s.params().is_some_and(|p|matches!(p.media,MediaParams::Subtitle)&&p.coding==Default::default())
@@ -201,10 +208,10 @@ macro_rules! factory {
 factory!(DecodeFactory,DecodeBackend,Packet,Decode,decode);
 factory!(EncodeFactory,EncodeBackend,Frame,Encode,encode);
 pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{
-    for syntax in [Syntax::SubRip,Syntax::WebVtt,Syntax::MovText,Syntax::RawText,Syntax::Ass,Syntax::Ttml] {
+    for syntax in [Syntax::SubRip,Syntax::WebVtt,Syntax::MovText,Syntax::RawText,Syntax::Ass,Syntax::Ttml,Syntax::MicroDvd] {
         let f=Native{syntax,budget:budget.clone(),clock:TimeBase::new(1,1000)?};
         for (dir,op,fac) in [("decode",Operation::Decode,Factory::Decode(Box::new(f.clone()))),("encode",Operation::Encode,Factory::Encode(Box::new(f)))] {
-            if syntax==Syntax::Ttml&&op==Operation::Decode{continue}
+            if syntax==Syntax::Ttml&&op==Operation::Decode||syntax==Syntax::MicroDvd&&op==Operation::Encode{continue}
             b.register(Capability::new(format!("native.{}.{}",syntax.name(),dir),syntax.name().into(),vec![],
                MediaKind::Subtitle,op,Provider::NativeRust,env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?,fac)?;
         }
@@ -215,7 +222,7 @@ pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{
 /// IO is a single *demuxed payload* on decode, a single plain cue on encode.
 pub fn fixture(codec:&str,direction:Direction,pts_ms:i64,duration_ms:i64,input:&[u8])->Result<Vec<u8>>{
     if input.len()>MAX_TEXT_BYTES{return Err(cap());}
-    let id=StreamId(0);let ep=Epoch(0);let ms=TimeBase::new(1,1000)?;
+    let id=StreamId(0);let ep=Epoch(0);let ms=TimeBase::new(1,if codec=="microdvd"{25}else{1000})?;
     let pts=Some(Timestamp::new(pts_ms,ms));let duration=Some(Timestamp::new(duration_ms,ms));
     let stream=StreamDesc::new(id,ep,MediaKind::Subtitle,codec,StreamOptions{
         time_base:Some(ms),params:Some(CodecParams::unspecified(MediaKind::Subtitle)),
@@ -274,6 +281,13 @@ mod tests{
             assert_eq!(fixture(n,Direction::Decode,-125,1625,&packet).unwrap(),text);
         }
         assert!(fixture("ass",Direction::Decode,0,100,text).is_err());
+    }
+    #[test]fn microdvd_plain_frame_ticks(){
+        assert_eq!(fixture("microdvd",Direction::Decode,25,30,b"hello|there").unwrap(),b"hello\nthere");
+        assert!(fixture("microdvd",Direction::Encode,25,30,b"x").is_err());
+        for v in [b"".as_slice(),b"/italic",b"{y:i}style",b"x||y",b"x\ny",b" x",b"x\\N"]{
+            assert!(fixture("microdvd",Direction::Decode,25,30,v).is_err());
+        }
     }
     #[test]fn ttml_fragment_plain_encode_only(){
         let text=b"Hello & < >\nsecond";

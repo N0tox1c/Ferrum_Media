@@ -18,6 +18,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     adpcm_yamaha14::register(&mut b,budget)?;
     adpcm_adx38::register(&mut b,budget)?;
     adpcm_argo39::register(&mut b,budget)?;
+    adpcm_afc40::register(&mut b,budget)?;
     adpcm_amv18::register(&mut b,budget)?;
     adpcm_swf38::register(&mut b,budget)?;
     adpcm_alp18::register(&mut b,budget)?;
@@ -53,6 +54,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     av1_hierarchical_decode31::register(&mut b,budget)?;
     vvc_geometry31::register(&mut b,budget)?;
     prores31::register(&mut b,budget)?;
+    msrle40::register(&mut b,budget)?;
     h264_encode09::register(&mut b,budget)?;
     h264_sequence11::register(&mut b,budget)?;
     h264_decode09::register(&mut b,budget)?;
@@ -163,6 +165,7 @@ pub mod hevc_parser14;
 pub mod adpcm_yamaha14;
 pub mod adpcm_adx38;
 pub mod adpcm_argo39;
+pub mod adpcm_afc40;
 pub mod pbm15;
 pub mod sunrast15;
 pub mod xbm15;
@@ -296,3 +299,5 @@ pub mod cinepak38;
 pub mod adpcm_dk3_39;
 
 pub mod msvideo1_39;
+
+pub mod msrle40;

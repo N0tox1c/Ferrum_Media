@@ -1,14 +1,15 @@
 //! Native Dialogic OKI, SSI and zero-initialized headerless CRYO APC ADPCM. Persistent
 //! predictor and explicit contiguous sample clock. No APC initial-state extradata.
+//! SSI also provides a bounded native encoder using the identical predictor.
 use fm_core::{Epoch, ErrorKind, Frame, MediaError, MemoryBudget, Packet, Result, SharedBytes,
               TimeBase, Timestamp};
 use fm_core::codec::{PullOutcome, SubmitStatus};
 use fm_core::frame::{AudioDesc, AudioFrame, ChannelLayout, FrameAnnotations, PcmLayout};
 use fm_core::layout::{SampleId, SamplePacking};
 use fm_core::params::MediaParams;
-use fm_core::provider::{CatalogBuilder, DecodeFactory, Factory, OpenConfig, Support};
+use fm_core::provider::{CatalogBuilder, DecodeFactory, Direction, EncodeFactory, Factory, OpenConfig, Support};
 use fm_core::registry::{Availability, Capability, MediaKind, Operation, Provider};
-use fm_core::session::{CodecBackend, DecodeBackend};
+use fm_core::session::{CodecBackend, DecodeBackend, EncodeBackend};
 use crate::MAX_PACKET_BYTES;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -86,7 +87,11 @@ pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()> {
         b.register(Capability::new(format!("native.{}.decode",wire.codec()),wire.codec().into(),vec![],
             MediaKind::Audio,Operation::Decode,Provider::NativeRust,env!("CARGO_PKG_VERSION").into(),
             0,Availability::DeclaredAvailable)?,Factory::Decode(Box::new(Native{budget:budget.clone(),wire})))?;
-    }Ok(())
+    }
+    b.register(Capability::new("native.adpcm_ima_ssi.encode".into(),"adpcm_ima_ssi".into(),vec![],
+        MediaKind::Audio,Operation::Encode,Provider::NativeRust,env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?,
+        Factory::Encode(Box::new(Native{budget:budget.clone(),wire:Wire::Ssi})))?;
+    Ok(())
 }
 
 struct Slot<T> { format: Format, budget: MemoryBudget, pending: Option<T>, ended: bool, history:History, next_pts:Option<i64> }
@@ -138,9 +143,69 @@ impl CodecBackend<Packet,Frame> for Slot<Frame> {
     fn discard(&mut self, _:Epoch) -> Result<()> { self.reset(); Ok(()) }
 }
 
+// Greedy minimum squared-error code selection; ties deterministically choose
+// the lowest nibble. State uses the same split-fraction quantizer as SSI decode.
+fn ssi_quantize(state:&mut Channel,target:i16)->u8{
+    let mut best=(i32::MAX,0u8,*state);
+    for code in 0..16{let mut candidate=*state;let decoded=candidate.advance(code,Wire::Ssi);let error=(i32::from(target)-i32::from(decoded)).abs();if error<best.0{best=(error,code,candidate)}}
+    *state=best.2;best.1
+}
+fn ssi_encode_inner(raw:&[u8],ch:usize,mut history:History,out:&mut[u8])->History{
+    for (samples,b) in raw.chunks_exact(4).zip(out){
+        let hi=ssi_quantize(&mut history[0],i16::from_le_bytes([samples[0],samples[1]]));
+        let lo=ssi_quantize(&mut history[ch-1],i16::from_le_bytes([samples[2],samples[3]]));
+        *b=(hi<<4)|lo;
+    }history
+}
+impl EncodeFactory for Native{
+    fn probe(&self,cfg:&OpenConfig)->Result<Support>{Ok(if cfg.direction()==Direction::Encode && self.wire==Wire::Ssi && self.format(cfg).is_some_and(|f|matches!(f.rate,8000|22050|44100|48000)){Support::Supported}else{Support::Unsupported})}
+    fn open(&self,cfg:&OpenConfig)->Result<Box<EncodeBackend>>{
+        if cfg.direction()!=Direction::Encode||self.wire!=Wire::Ssi||!self.format(cfg).is_some_and(|f|matches!(f.rate,8000|22050|44100|48000)){return Err(unsupported("SSI encoder profile"))}
+        Ok(Box::new(self.backend::<Packet>(cfg)?))
+    }
+}
+impl CodecBackend<Frame,Packet> for Slot<Packet>{
+    fn submit(&mut self,frame:&Frame)->Result<SubmitStatus>{
+        if self.ended{return Err(MediaError::new(ErrorKind::InvalidState,"SSI encoder draining"))}
+        if self.pending.is_some(){return Ok(SubmitStatus::NeedOutput)}
+        let Frame::Audio(a)=frame else{return Err(unsupported("SSI encoder requires AudioFrame"))};
+        let d=a.desc();let ch=self.format.layout.channels();let raw=a.bytes();
+        if self.format.wire!=Wire::Ssi||d.rate!=self.format.rate||d.channels!=self.format.layout||d.packing!=PcmLayout::Interleaved||a.format()!=SampleId::S16Le||!frame.annotations().metadata().is_empty()||!frame.annotations().side_data().is_empty(){return Err(unsupported("SSI encoder geometry or annotations"))}
+        if raw.is_empty()||raw.len()>MAX_PACKET_BYTES||raw.len()%4!=0||d.samples_per_channel.checked_mul(ch*2)!=Some(raw.len()){return Err(invalid("SSI encoder needs full nibble pairs and bounded PCM extent"))}
+        let (duration,next_pts)=self.duration(d.samples_per_channel,frame.pts(),frame.duration())?;
+        let mut scratch=[0u8;MAX_PACKET_BYTES/4];let count=raw.len()/4;
+        let history=ssi_encode_inner(raw,ch,self.history,&mut scratch[..count]);
+        let bytes=SharedBytes::copy_from_slice(&self.budget,&scratch[..count])?;
+        let header=fm_core::packet::PacketHeader{pts:frame.pts(),dts:frame.pts(),duration:Some(duration),flags:fm_core::packet::PacketFlags{key:self.next_pts.is_none(),..Default::default()},..Default::default()};
+        let packet=Packet::new(frame.stream(),frame.epoch(),bytes,header,Default::default())?;
+        self.pending=Some(packet);self.history=history;self.next_pts=Some(next_pts);Ok(SubmitStatus::Accepted)
+    }
+    fn receive(&mut self)->Result<PullOutcome<Packet>>{Ok(self.poll())}
+    fn finish(&mut self)->Result<()>{self.ended=true;Ok(())}
+    fn discard(&mut self,_:Epoch)->Result<()>{self.reset();Ok(())}
+}
+
 #[cfg(test)]
 mod tests{
     use super::*;
+    #[test]fn ssi_encoder_history_backpressure_budget_reset(){
+        use fm_core::StreamId;
+        for layout in [ChannelLayout::Mono,ChannelLayout::Stereo]{
+            let clock=TimeBase::new(1,8000).unwrap();let budget=MemoryBudget::new(16);
+            let mut slot=Slot::<Packet>{format:Format{wire:Wire::Ssi,rate:8000,layout,clock},budget:budget.clone(),pending:None,ended:false,history:Default::default(),next_pts:None};
+            let n=8/layout.channels();let make=|t:i64,seed:i16|{
+                let raw:Vec<u8>=(0..8).flat_map(|i|(seed+i*1000).to_le_bytes()).collect();
+                Frame::Audio(AudioFrame::with_typed_annotations(StreamId(0),Epoch(0),Some(Timestamp::new(t,clock)),AudioDesc{rate:8000,channels:layout,samples_per_channel:n,packing:PcmLayout::Interleaved},SampleId::S16Le,SharedBytes::copy_from_slice(&MemoryBudget::new(64),&raw).unwrap(),FrameAnnotations::new(Some(Timestamp::new(n as i64,clock)),Default::default()).unwrap()).unwrap())};
+            let a=make(-20,100);let b=make(-20+n as i64,8100);
+            assert!(matches!(slot.submit(&a).unwrap(),SubmitStatus::Accepted));assert!(matches!(slot.submit(&b).unwrap(),SubmitStatus::NeedOutput));
+            let PullOutcome::Item(p)=slot.receive().unwrap()else{panic!()};let first=p.payload().as_slice().to_vec();assert!(p.flags().key);drop(p);
+            let h=slot.history;assert!(slot.submit(&make(10,8100)).is_err());assert_eq!(slot.history,h);
+            let hold=SharedBytes::copy_from_slice(&budget,&[0;16]).unwrap();assert!(slot.submit(&b).is_err());assert_eq!(slot.history,h);drop(hold);
+            assert!(matches!(slot.submit(&b).unwrap(),SubmitStatus::Accepted));let PullOutcome::Item(p)=slot.receive().unwrap()else{panic!()};assert!(!p.flags().key);
+            let mut raw=Vec::new();for f in [&a,&b]{let Frame::Audio(x)=f else{panic!()};raw.extend(x.bytes())};let mut expected=[0;8];ssi_encode_inner(&raw,layout.channels(),Default::default(),&mut expected);assert_eq!([first.clone(),p.payload().as_slice().to_vec()].concat(),expected);
+            slot.finish().unwrap();assert!(matches!(slot.receive().unwrap(),PullOutcome::Eof));slot.discard(Epoch(1)).unwrap();assert!(matches!(slot.submit(&a).unwrap(),SubmitStatus::Accepted));let PullOutcome::Item(p)=slot.receive().unwrap()else{panic!()};assert_eq!(p.payload().as_slice(),first);assert!(p.flags().key);
+        }
+    }
     #[test]fn i16_ima_rounding_and_state(){
         let src=[0x12,0x34,0x56,0x78];
         for (wire,expected) in [(Wire::Ssi,[1,4,8,15,27,47,88,82]),(Wire::Apc,[2,6,12,19,31,52,95,89])]{

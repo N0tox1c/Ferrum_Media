@@ -1,0 +1,406 @@
+{
+  "status": "PASS_BOUNDED",
+  "candidate_sha256": "61664ffd78bced6986787d7e9e5f41b2d46061e4d3da89cc932c38ab5458b5e5",
+  "reference_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "fixture_generator_sha256": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983",
+  "reference_version": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "passed": 33,
+  "cases": [
+    {
+      "codec": "h264",
+      "size": [
+        64,
+        64
+      ],
+      "crf": 22,
+      "input_has_aud": false,
+      "mode": "pass",
+      "output_bytes": 1702,
+      "sha256": "b840aae6c720713ddc3d3902e71e11c9342b182d135766aed08727799d68f962"
+    },
+    {
+      "codec": "h264",
+      "size": [
+        64,
+        64
+      ],
+      "crf": 22,
+      "input_has_aud": false,
+      "mode": "insert",
+      "output_bytes": 1708,
+      "sha256": "1b3e17802004fd481713829a8772b095f6b31e1f88f24517e7e8a9e21b84d2e1"
+    },
+    {
+      "codec": "h264",
+      "size": [
+        64,
+        64
+      ],
+      "crf": 22,
+      "input_has_aud": false,
+      "mode": "remove",
+      "output_bytes": 1702,
+      "sha256": "b840aae6c720713ddc3d3902e71e11c9342b182d135766aed08727799d68f962"
+    },
+    {
+      "codec": "h264",
+      "size": [
+        64,
+        64
+      ],
+      "crf": 22,
+      "input_has_aud": true,
+      "mode": "pass",
+      "output_bytes": 1708,
+      "sha256": "1b3e17802004fd481713829a8772b095f6b31e1f88f24517e7e8a9e21b84d2e1"
+    },
+    {
+      "codec": "h264",
+      "size": [
+        64,
+        64
+      ],
+      "crf": 22,
+      "input_has_aud": true,
+      "mode": "remove",
+      "output_bytes": 1702,
+      "sha256": "b840aae6c720713ddc3d3902e71e11c9342b182d135766aed08727799d68f962"
+    },
+    {
+      "codec": "h264",
+      "size": [
+        96,
+        64
+      ],
+      "crf": 30,
+      "input_has_aud": false,
+      "mode": "pass",
+      "output_bytes": 1466,
+      "sha256": "bd07ffef7b4a3ab1f12a9073b4128e61b69f017ab2438bf4cce7c56c101ef68e"
+    },
+    {
+      "codec": "h264",
+      "size": [
+        96,
+        64
+      ],
+      "crf": 30,
+      "input_has_aud": false,
+      "mode": "insert",
+      "output_bytes": 1472,
+      "sha256": "1d41564b5449b849d9bc57bd84f8b75616984583ed4597af24545627eabe47a1"
+    },
+    {
+      "codec": "h264",
+      "size": [
+        96,
+        64
+      ],
+      "crf": 30,
+      "input_has_aud": false,
+      "mode": "remove",
+      "output_bytes": 1466,
+      "sha256": "bd07ffef7b4a3ab1f12a9073b4128e61b69f017ab2438bf4cce7c56c101ef68e"
+    },
+    {
+      "codec": "h264",
+      "size": [
+        96,
+        64
+      ],
+      "crf": 30,
+      "input_has_aud": true,
+      "mode": "pass",
+      "output_bytes": 1472,
+      "sha256": "1d41564b5449b849d9bc57bd84f8b75616984583ed4597af24545627eabe47a1"
+    },
+    {
+      "codec": "h264",
+      "size": [
+        96,
+        64
+      ],
+      "crf": 30,
+      "input_has_aud": true,
+      "mode": "remove",
+      "output_bytes": 1466,
+      "sha256": "bd07ffef7b4a3ab1f12a9073b4128e61b69f017ab2438bf4cce7c56c101ef68e"
+    },
+    {
+      "codec": "h264",
+      "size": [
+        128,
+        96
+      ],
+      "crf": 26,
+      "input_has_aud": false,
+      "mode": "pass",
+      "output_bytes": 2058,
+      "sha256": "714afe358aa3fe16ab68f62f80e22577005d22b9e8ba50e4385abdf6d4e5e398"
+    },
+    {
+      "codec": "h264",
+      "size": [
+        128,
+        96
+      ],
+      "crf": 26,
+      "input_has_aud": false,
+      "mode": "insert",
+      "output_bytes": 2064,
+      "sha256": "53e6e0299be8900a2ab398f1b191c7b7ddd6abc18fffaddf73b42e3260566c0d"
+    },
+    {
+      "codec": "h264",
+      "size": [
+        128,
+        96
+      ],
+      "crf": 26,
+      "input_has_aud": false,
+      "mode": "remove",
+      "output_bytes": 2058,
+      "sha256": "714afe358aa3fe16ab68f62f80e22577005d22b9e8ba50e4385abdf6d4e5e398"
+    },
+    {
+      "codec": "h264",
+      "size": [
+        128,
+        96
+      ],
+      "crf": 26,
+      "input_has_aud": true,
+      "mode": "pass",
+      "output_bytes": 2064,
+      "sha256": "53e6e0299be8900a2ab398f1b191c7b7ddd6abc18fffaddf73b42e3260566c0d"
+    },
+    {
+      "codec": "h264",
+      "size": [
+        128,
+        96
+      ],
+      "crf": 26,
+      "input_has_aud": true,
+      "mode": "remove",
+      "output_bytes": 2058,
+      "sha256": "714afe358aa3fe16ab68f62f80e22577005d22b9e8ba50e4385abdf6d4e5e398"
+    },
+    {
+      "codec": "hevc",
+      "size": [
+        64,
+        64
+      ],
+      "crf": 22,
+      "input_has_aud": false,
+      "mode": "pass",
+      "output_bytes": 3423,
+      "sha256": "ceaadb698b8c5229a391a80a1047af29a6043e1a2cbb25ee536f59097c846f87"
+    },
+    {
+      "codec": "hevc",
+      "size": [
+        64,
+        64
+      ],
+      "crf": 22,
+      "input_has_aud": false,
+      "mode": "insert",
+      "output_bytes": 3430,
+      "sha256": "0bfa9abf8738491d3d0514b845b3e445c7b303a0a156f39a7e9e12e47c52177c"
+    },
+    {
+      "codec": "hevc",
+      "size": [
+        64,
+        64
+      ],
+      "crf": 22,
+      "input_has_aud": false,
+      "mode": "remove",
+      "output_bytes": 3423,
+      "sha256": "ceaadb698b8c5229a391a80a1047af29a6043e1a2cbb25ee536f59097c846f87"
+    },
+    {
+      "codec": "hevc",
+      "size": [
+        64,
+        64
+      ],
+      "crf": 22,
+      "input_has_aud": true,
+      "mode": "pass",
+      "output_bytes": 3430,
+      "sha256": "0bfa9abf8738491d3d0514b845b3e445c7b303a0a156f39a7e9e12e47c52177c"
+    },
+    {
+      "codec": "hevc",
+      "size": [
+        64,
+        64
+      ],
+      "crf": 22,
+      "input_has_aud": true,
+      "mode": "insert",
+      "output_bytes": 3430,
+      "sha256": "0bfa9abf8738491d3d0514b845b3e445c7b303a0a156f39a7e9e12e47c52177c"
+    },
+    {
+      "codec": "hevc",
+      "size": [
+        64,
+        64
+      ],
+      "crf": 22,
+      "input_has_aud": true,
+      "mode": "remove",
+      "output_bytes": 3423,
+      "sha256": "ceaadb698b8c5229a391a80a1047af29a6043e1a2cbb25ee536f59097c846f87"
+    },
+    {
+      "codec": "hevc",
+      "size": [
+        96,
+        64
+      ],
+      "crf": 30,
+      "input_has_aud": false,
+      "mode": "pass",
+      "output_bytes": 3159,
+      "sha256": "81719866f3d24b269fbbc42bd09fe5d368cb90de328c945c976155d4d9f34453"
+    },
+    {
+      "codec": "hevc",
+      "size": [
+        96,
+        64
+      ],
+      "crf": 30,
+      "input_has_aud": false,
+      "mode": "insert",
+      "output_bytes": 3166,
+      "sha256": "e028a1de2b0af30e33a5f5224e3bf7772b6a65836c750ed96ed2a6b75172fbfd"
+    },
+    {
+      "codec": "hevc",
+      "size": [
+        96,
+        64
+      ],
+      "crf": 30,
+      "input_has_aud": false,
+      "mode": "remove",
+      "output_bytes": 3159,
+      "sha256": "81719866f3d24b269fbbc42bd09fe5d368cb90de328c945c976155d4d9f34453"
+    },
+    {
+      "codec": "hevc",
+      "size": [
+        96,
+        64
+      ],
+      "crf": 30,
+      "input_has_aud": true,
+      "mode": "pass",
+      "output_bytes": 3166,
+      "sha256": "e028a1de2b0af30e33a5f5224e3bf7772b6a65836c750ed96ed2a6b75172fbfd"
+    },
+    {
+      "codec": "hevc",
+      "size": [
+        96,
+        64
+      ],
+      "crf": 30,
+      "input_has_aud": true,
+      "mode": "insert",
+      "output_bytes": 3166,
+      "sha256": "e028a1de2b0af30e33a5f5224e3bf7772b6a65836c750ed96ed2a6b75172fbfd"
+    },
+    {
+      "codec": "hevc",
+      "size": [
+        96,
+        64
+      ],
+      "crf": 30,
+      "input_has_aud": true,
+      "mode": "remove",
+      "output_bytes": 3159,
+      "sha256": "81719866f3d24b269fbbc42bd09fe5d368cb90de328c945c976155d4d9f34453"
+    },
+    {
+      "codec": "hevc",
+      "size": [
+        128,
+        96
+      ],
+      "crf": 26,
+      "input_has_aud": false,
+      "mode": "pass",
+      "output_bytes": 3763,
+      "sha256": "f8808ef31b2fe6e26d6d9818624e1619d53629ba8318fc019dc21e85c70a88a4"
+    },
+    {
+      "codec": "hevc",
+      "size": [
+        128,
+        96
+      ],
+      "crf": 26,
+      "input_has_aud": false,
+      "mode": "insert",
+      "output_bytes": 3770,
+      "sha256": "fe79596e4fbf1f1f23d04cd8da8dba5683d8eee86763f8f340b7b2b0a0ef3a84"
+    },
+    {
+      "codec": "hevc",
+      "size": [
+        128,
+        96
+      ],
+      "crf": 26,
+      "input_has_aud": false,
+      "mode": "remove",
+      "output_bytes": 3763,
+      "sha256": "f8808ef31b2fe6e26d6d9818624e1619d53629ba8318fc019dc21e85c70a88a4"
+    },
+    {
+      "codec": "hevc",
+      "size": [
+        128,
+        96
+      ],
+      "crf": 26,
+      "input_has_aud": true,
+      "mode": "pass",
+      "output_bytes": 3770,
+      "sha256": "fe79596e4fbf1f1f23d04cd8da8dba5683d8eee86763f8f340b7b2b0a0ef3a84"
+    },
+    {
+      "codec": "hevc",
+      "size": [
+        128,
+        96
+      ],
+      "crf": 26,
+      "input_has_aud": true,
+      "mode": "insert",
+      "output_bytes": 3770,
+      "sha256": "fe79596e4fbf1f1f23d04cd8da8dba5683d8eee86763f8f340b7b2b0a0ef3a84"
+    },
+    {
+      "codec": "hevc",
+      "size": [
+        128,
+        96
+      ],
+      "crf": 26,
+      "input_has_aud": true,
+      "mode": "remove",
+      "output_bytes": 3763,
+      "sha256": "f8808ef31b2fe6e26d6d9818624e1619d53629ba8318fc019dc21e85c70a88a4"
+    }
+  ]
+}

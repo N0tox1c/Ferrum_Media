@@ -619,6 +619,14 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let pts=args[3].parse().map_err(|_|invalid("bad PTS"))?;
         return fm_r03_draft::psx_encode35::fixture(rate,channels,pts,&read_bound(114688)?);
     }
+    if args.len()==6&&args[0]=="afc-decode40"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad AFC rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad AFC channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad AFC PTS"))?;
+        let groups=args[4].parse::<usize>().map_err(|_|invalid("bad AFC packet groups"))?;
+        let extra=args[5].parse::<u8>().map_err(|_|invalid("bad AFC extradata"))?;
+        return fm_r03_draft::adpcm_afc40::fixture(rate,channels,pts,groups,extra,&read_bound(fm_r03_draft::adpcm_afc40::MAX_FIXTURE_BYTES)?);
+    }
     if args.len()==4&&args[0]=="psx-decode"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad PSX rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad PSX channels"))?;
@@ -675,6 +683,27 @@ fn run(args:&[String])->Result<Vec<u8>> {
     if args.len()==2&&args[0]=="gsm-parse34"{
         let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad parser chunk"))?;
         return fm_r03_draft::gsm_parser34::fixture_parser(chunk,&read_bound(16*1024*1024)?);
+    }
+    if args.len()==4&&matches!(args[0].as_str(),"av1-hierarchicalgray8-encode40"|"av1-hierarchicalgray8-decode40"){
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        let input=read_bound(16*1024*1024)?;
+        return if args[0]=="av1-hierarchicalgray8-encode40"{fm_r03_draft::av1_hierarchical30::fixture_encodegray8(w,h,n,&input)}else{fm_r03_draft::av1_hierarchical_decode31::fixture_decodegray8(w,h,n,&input)};
+    }
+    if args.len()==4&&matches!(args[0].as_str(),"av1-hierarchicalgray10-encode40"|"av1-hierarchicalgray10-decode40"){
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        let input=read_bound(16*1024*1024)?;
+        return if args[0]=="av1-hierarchicalgray10-encode40"{fm_r03_draft::av1_hierarchical30::fixture_encodegray10(w,h,n,&input)}else{fm_r03_draft::av1_hierarchical_decode31::fixture_decodegray10(w,h,n,&input)};
+    }
+    if args.len()==4&&matches!(args[0].as_str(),"av1-hierarchicalgray12-encode40"|"av1-hierarchicalgray12-decode40"){
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        let input=read_bound(16*1024*1024)?;
+        return if args[0]=="av1-hierarchicalgray12-encode40"{fm_r03_draft::av1_hierarchical30::fixture_encodegray12(w,h,n,&input)}else{fm_r03_draft::av1_hierarchical_decode31::fixture_decodegray12(w,h,n,&input)};
     }
     if args.len()==4&&matches!(args[0].as_str(),"av1-hierarchical42012-encode39"|"av1-hierarchical42012-decode39"){
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
@@ -1031,6 +1060,11 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let source=Packet::new(StreamId(0),Epoch(0),SharedBytes::copy_from_slice(&budget,sample)?,Default::default(),Default::default())?;
         let mut b=fm_r03_draft::bsf::BsfCatalog::new()?.open_h264("h264_mp4toannexb",avcc,budget,StreamId(0),Epoch(0))?;
         let packet=b.transform(&source)?;b.finish()?;return Ok(packet.payload().as_slice().to_vec())
+    }
+    if args.len()==3 && matches!(args[0].as_str(),"msrle-decode40"|"msrle-encode40"){
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        return fm_r03_draft::msrle40::fixture(args[0]=="msrle-encode40",w,h,&read_bound(1024+512*512*3)?)
     }
     if args.len()==5 && matches!(args[0].as_str(),"video-decode"|"video-encode"){
         let w=args[3].parse::<u32>().map_err(|_|invalid("bad video width"))?;

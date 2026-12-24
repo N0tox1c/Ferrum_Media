@@ -1,0 +1,130 @@
+{
+  "tests": 517,
+  "checkers": 29,
+  "counts": {
+    "msvideo139": [
+      12,
+      7
+    ],
+    "av1_hierarchical10_decode34": [
+      5,
+      10
+    ],
+    "av1_hierarchicalgray12_40": [
+      5,
+      16
+    ],
+    "adpcm_dk3_39": [
+      36,
+      27
+    ],
+    "av1_hierarchical444_37": [
+      5,
+      15
+    ],
+    "av1_gray20": [
+      16,
+      4
+    ],
+    "afc40": [
+      36,
+      48
+    ],
+    "av1_gray20-odd": [
+      16,
+      5
+    ],
+    "adx38": [
+      36,
+      36
+    ],
+    "argo39": [
+      48,
+      36
+    ],
+    "av1_hierarchical42012_39": [
+      5,
+      16
+    ],
+    "text18": [
+      5,
+      8
+    ],
+    "adpcm_swf38": [
+      18,
+      30
+    ],
+    "cinepak38": [
+      8,
+      7
+    ],
+    "av1_gray_high23-10": [
+      16,
+      7
+    ],
+    "av1_hierarchicalgray10_40": [
+      5,
+      16
+    ],
+    "ttml39": [
+      7,
+      10
+    ],
+    "ass38": [
+      6,
+      16
+    ],
+    "av1_hierarchical_decode31": [
+      5,
+      8
+    ],
+    "av1_gray_high23-12": [
+      16,
+      7
+    ],
+    "av1_hierarchical10_33": [
+      5,
+      6
+    ],
+    "oki21": [
+      16,
+      0
+    ],
+    "adpcm_ssi40": [
+      24,
+      44
+    ],
+    "av1_hierarchical44412_39": [
+      5,
+      16
+    ],
+    "av1_hierarchical30": [
+      5,
+      5
+    ],
+    "msrle40": [
+      12,
+      9
+    ],
+    "av1_hierarchicalgray8_40": [
+      5,
+      15
+    ],
+    "microdvd40": [
+      7,
+      11
+    ],
+    "av1_hierarchical42210_38": [
+      5,
+      16
+    ]
+  },
+  "positive": 390,
+  "reject": 451,
+  "registered": 285,
+  "unique_native": 229,
+  "parsers": 23,
+  "bsfs": 24,
+  "manifest_sha256": "c792ae461fc446f917007fd3a9adcaeefd5b5cd805a621dacdda5676c6f260e3",
+  "candidate": "ddbc17d9d6817f7b2feed9f4ef4b5450cc6e1d4fb210437a7b10d1833ad8ba1a"
+}

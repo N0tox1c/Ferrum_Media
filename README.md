@@ -662,3 +662,14 @@ AV1 Professional 42012/44412 hierarchical D/E. No dependency changes.
 Linux debug/release each 512/512 Rust tests, 4,788/4,788 checks
 (2,988 grouped + 1,800 rejections); independent review PASS in scoped
 checks. Full R03 OPEN. See [Wave39 report](docs/reports/R03_PREPARATION_39.md).
+
+### R03 mainstream and professional codec wave 40 (isolated)
+
+228 mapped FFmpeg codec directions / 285 registered native profiles
+(229 distinct native directions including PSX E extension), 23 parser
+and 24 BSF registrations. Added ADPCM IMA SSI E, AFC stereo D,
+MS RLE8 intra D/E and MicroDVD D (+5 directions), AV1 monochrome
+Gray8/Gray10/Gray12 hierarchical D/E. No dependency changes.
+Linux debug/release each 517/517 Rust tests, 5,041/5,041 checks
+(3,082 grouped + 1,959 rejections); independent review PASS in scoped
+checks. Full R03 OPEN. See [Wave40 report](docs/reports/R03_PREPARATION_40.md).
