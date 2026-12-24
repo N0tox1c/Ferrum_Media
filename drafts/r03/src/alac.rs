@@ -1,6 +1,7 @@
 //! Apple Lossless packet codec. One 16/24-bit SCE/CPE per packet, with optional shifted
 //! low bytes for 24-bit decode; no extra channel elements. Adaptive Rice zero runs and type-0 FIR;
-//! PCM escape packets use the same timing and signed integer contract. No muxer.
+//! PCM escape packets use the same timing and signed integer contract. Mono PCM32 decode
+//! also admits type-0 predictors of order 0/31 and 0/8/16 shifted low bits. No muxer.
 use fm_core::codec::{PullOutcome,SubmitStatus};
 use fm_core::frame::{AudioDesc,AudioFrame,ChannelLayout,FrameAnnotations,PcmLayout};
 use fm_core::layout::{SampleId,SamplePacking};
@@ -25,8 +26,8 @@ impl Config{
         let u32at=|i:usize|u32::from_be_bytes([h[i],h[i+1],h[i+2],h[i+3]]);
         let frames=u32at(0) as usize;let ch=u16::from(h[9]);let rate=u32at(20);
         if frames==0||frames>MAX_FRAMES{return Err(cap("ALAC configured block extent"))}
-        if h[4]!=0||!matches!(h[5],16|24)||!(1..=2).contains(&ch)||!(1..=384_000).contains(&rate)
-            ||!(1..=14).contains(&h[8]){return Err(unsup("ALAC requires v0 PCM16/24 one/two channels and bounded Rice parameters"))}
+        if h[4]!=0||!matches!(h[5],16|24|32)||(h[5]==32&&ch!=1)||!(1..=2).contains(&ch)||!(1..=384_000).contains(&rate)
+            ||!(1..=14).contains(&h[8]){return Err(unsup("ALAC requires v0 PCM16/24 one/two channels or PCM32 mono and bounded Rice parameters"))}
         // maxRun is informational; maxFrameBytes=0 denotes unknown.
         let stated=u32at(12) as usize;
         // A selected configuration must admit at least the canonical one-sample
@@ -73,7 +74,7 @@ fn vec_n<T:Default+Clone>(n:usize)->Result<Vec<T>>{
 fn entropy(bits:&mut Bits<'_>,n:usize,width:u8,c:Config,m:u8)->Result<Vec<i32>>{
     let mut out=vec_n(n)?;let mut p=0;let mut h=c.mb;let mut offset=0;
     while p<n{
-        let v=bits.rice(rice_k(h,c),width)?+offset;offset=0;
+        let v=bits.rice(rice_k(h,c),width)?.checked_add(offset).ok_or_else(||bad("ALAC Rice sign offset overflow"))?;offset=0;
         out[p]=((v>>1) as i32)^(-((v&1) as i32));p+=1;
         h=history(h,v,c.pb*u32::from(m)/4);
         if h<128&&p<n{
@@ -127,7 +128,7 @@ pub fn decode_wide(c:Config,buf:&[u8],expected:usize)->Result<Vec<i32>>{
     let mut b=Bits{buf,pos:0};
     if b.get(3)?!=u32::from(c.ch-1)||b.get(4)?!=0||b.get(12)?!=0{return Err(unsup("ALAC requires one matching element with instance zero"))}
     let partial=b.get(1)?!=0;let low_bits=b.get(2)? as u8*8;
-    if low_bits>8 || (c.bits==16&&low_bits!=0){return Err(unsup("ALAC unsupported shifted low-byte extent"))}
+    if low_bits>(if c.bits==32{16}else{8}) || (c.bits==16&&low_bits!=0){return Err(unsup("ALAC unsupported shifted low-byte extent"))}
     let escape=b.get(1)?!=0;
     if escape && low_bits!=0{return Err(unsup("ALAC escape must not signal shifted low bytes"))}
     let n=if partial{b.get(32)? as usize}else{c.frames};
@@ -139,7 +140,7 @@ pub fn decode_wide(c:Config,buf:&[u8],expected:usize)->Result<Vec<i32>>{
         if shift>31 || (channels==1&&(weight!=0||shift!=0)){return Err(unsup("unsupported ALAC interlacing parameters"))}
         let width=c.bits-low_bits-1+c.ch as u8;
         let mut preds=Vec::with_capacity(channels);
-        for _ in 0..channels{preds.push(Pred::read(&mut b,n)?)}
+        for _ in 0..channels{let p=Pred::read(&mut b,n)?;if c.bits==32 && (!matches!(p.taps.len(),0|31)||(p.taps.len()==31&&n<=31)||p.shift==0){return Err(unsup("ALAC PCM32 admits only type-zero order 0/31"))}preds.push(p)}
         let mut low=vec_n::<u32>(n*channels)?;
         if low_bits!=0{for x in &mut low{*x=b.get(low_bits)?}}
         let mut lanes=Vec::with_capacity(channels);
@@ -258,13 +259,14 @@ fn encode_wide_inner<T:Copy+Into<i32>>(c:Config,src:&[T])->Result<Vec<u8>>{
     }
 }
 impl Config{
-    fn sample(self)->SampleId{if self.bits==16{SampleId::S16Le}else{SampleId::S24Le}}
+    fn sample(self)->SampleId{match self.bits{16=>SampleId::S16Le,24=>SampleId::S24Le,_=>SampleId::S32Le}}
     fn probe(cfg:&OpenConfig,d:Direction)->Option<Self>{
         let s=cfg.stream();
         if s.kind()!=MediaKind::Audio||s.codec_name()!="alac"||cfg.direction()!=d||cfg.options().is_some()
             ||cfg.threads()!=1||s.codec_tag().is_some()||!s.metadata().is_empty()||!s.side_data().is_empty(){return None}
         let p=s.params()?;let MediaParams::Audio(a)=&p.media else{return None};
         let c=Self::parse(s.extradata()?.as_slice()).ok()?;
+        if c.bits==32 && d!=Direction::Decode{return None}
         if a.sample_rate_hz!=Some(c.rate)||a.channels!=Some(c.ch)||a.sample_id!=Some(c.sample())
             ||a.packing!=Some(SamplePacking::Interleaved)||p.coding!=Default::default()
             ||s.time_base()!=Some(TimeBase::new(1,c.rate).ok()?){return None}Some(c)
@@ -289,6 +291,7 @@ impl Config{
             SharedBytes::copy_from_slice(budget,&bytes)?,FrameAnnotations::new(Some(d),Default::default())?)?))
     }
     fn encode(self,f:&Frame,budget:&MemoryBudget)->Result<Packet>{
+        if self.bits==32{return Err(unsup("ALAC PCM32 encode not admitted"))}
         let Frame::Audio(a)=f else{return Err(unsup("ALAC expects audio"))};
         let (pts,d,n)=self.timing(f.pts(),f.duration())?;let desc=a.desc();
         if desc.samples_per_channel!=n||desc.rate!=self.rate||desc.channels.positions()!=self.layout().positions()
@@ -352,6 +355,19 @@ mod tests{
         a.extend_from_slice(&[0;4]);a.extend_from_slice(&44100u32.to_be_bytes());a
     }
     fn hex(s:&str)->Vec<u8>{(0..s.len()).step_by(2).map(|p|u8::from_str_radix(&s[p..p+2],16).unwrap()).collect()}
+    #[test]fn pcm32_mono_escape_preserves_extrema_rejects_stereo() {
+        let mut h=cookie(1,4,0);h[5]=32;
+        let c=Config::parse(&h).unwrap();
+        let data=[i32::MIN,i32::MAX,-123456789,12345];
+        let mut bits=Put::new(32);bits.preamble(c,4,true).unwrap();
+        for v in data{bits.write(32,v as u32).unwrap()}
+        let bytes=bits.end().unwrap();
+        assert_eq!(decode_wide(c,&bytes,4).unwrap(),data);
+        for n in 0..bytes.len(){assert!(decode_wide(c,&bytes[..n],4).is_err())}
+        assert!(encode_block24(c,&data).is_err());
+        assert!(decode_wide(c,&bytes,3).is_err());
+        h[9]=2;assert!(Config::parse(&h).is_err());
+    }
     #[test]fn pcm24_exact_width_and_preserves_signed_extrema(){
         let mut h=cookie(2,512,0);h[5]=24;
         let c=Config::parse(&h).unwrap();

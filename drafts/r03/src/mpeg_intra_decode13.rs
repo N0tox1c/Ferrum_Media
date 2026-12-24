@@ -20,7 +20,21 @@ fn uns() -> MediaError {
     MediaError::new(ErrorKind::Unsupported, "outside MPEG intra decoder profile")
 }
 pub fn supported(s: VideoShape) -> bool {
-    crate::mpeg1_encode12::supported(s)
+    s.format==fm_core::layout::PixelId::Yuv420p8 && (16..=256).contains(&s.width) && (16..=256).contains(&s.height) && s.width%2==0 && s.height%2==0
+}
+pub(crate) fn padded_shape(s:VideoShape)->VideoShape {
+    VideoShape{width:s.width.div_ceil(16)*16,height:s.height.div_ceil(16)*16,format:s.format}
+}
+pub(crate) fn crop_padded(raw:&[u8],s:VideoShape)->Result<Vec<u8>> {
+    if !supported(s){return Err(uns());}
+    let p=padded_shape(s);if raw.len()!=p.bytes()?{return Err(bad());}
+    let (w,h,pw,ph)=(s.width as usize,s.height as usize,p.width as usize,p.height as usize);
+    let mut out=Vec::with_capacity(s.bytes()?);
+    for plane in 0..3 {
+        let (w,h,pw,off)=if plane==0{(w,h,pw,0)}else{(w/2,h/2,pw/2,pw*ph+(plane-1)*pw*ph/4)};
+        for y in 0..h {out.extend_from_slice(&raw[off+y*pw..off+y*pw+w]);}
+    }
+    Ok(out)
 }
 struct Bits<'a> {
     d: &'a [u8],
@@ -439,6 +453,10 @@ fn idct(cf:&[i32;64],basis:&[[f64;8];8])->[i32;64] {
     out
 }
 pub fn decode(codec: &str, input: &[u8], shape: VideoShape) -> Result<Vec<u8>> {
+    let raw=decode_padded(codec,input,shape)?;
+    if padded_shape(shape)==shape {Ok(raw)}else{crop_padded(&raw,shape)}
+}
+fn decode_padded(codec: &str, input: &[u8], shape: VideoShape) -> Result<Vec<u8>> {
     let m2 = match codec {
         "mpeg1video" => false,
         "mpeg2video" => true,
@@ -453,7 +471,8 @@ pub fn decode(codec: &str, input: &[u8], shape: VideoShape) -> Result<Vec<u8>> {
             "MPEG intra input cap",
         ));
     }
-    let (w, h) = (shape.width as usize, shape.height as usize);
+    let padded=padded_shape(shape);
+    let (w, h) = (padded.width as usize, padded.height as usize);
     let mut mat = DEFAULT;
     let mut pic = false;
     let mut sequence = false;
@@ -467,7 +486,7 @@ pub fn decode(codec: &str, input: &[u8], shape: VideoShape) -> Result<Vec<u8>> {
     let mut frame_pred_frame_dct = true;
     let mut ended = false;
     let mut rows = 0;
-    let mut out = vec![0; shape.bytes()?];
+    let mut out = vec![0; padded.bytes()?];
     let mut basis = [[0.; 8]; 8];
     for u in 0..8 {
         for x in 0..8 {
@@ -495,7 +514,7 @@ pub fn decode(codec: &str, input: &[u8], shape: VideoShape) -> Result<Vec<u8>> {
         };
         match code {
             0xb3 if !sequence && !pic => {
-                if b.get(12)? != w as i32 || b.get(12)? != h as i32 {
+                if b.get(12)? != shape.width as i32 || b.get(12)? != shape.height as i32 {
                     return Err(bad());
                 }
                 if b.get(4)? != 1 || b.get(4)? != 3 {
@@ -551,7 +570,7 @@ pub fn decode(codec: &str, input: &[u8], shape: VideoShape) -> Result<Vec<u8>> {
                         return Err(uns());
                     }
                     progressive_sequence = b.get(1)? != 0;
-                    if (!progressive_sequence && h % 32 != 0) || b.get(2)? != 1 || b.get(4)? != 0 {
+                    if (!progressive_sequence && (shape.height % 32 != 0 || shape.width%16!=0)) || b.get(2)? != 1 || b.get(4)? != 0 {
                         return Err(uns());
                     }
                     b.get(12)?;
@@ -671,15 +690,15 @@ pub fn decode_sequence(codec: &str, data: &[u8], shape: VideoShape, count: usize
         starts[pictures[1]].0
     } else { data.len() };
     let matrices=sequence_matrices(&data[..next])?;
-    let mut previous = decode(codec, &data[..next], shape)?;
+    let mut previous = decode_padded(codec, &data[..next], shape)?;
     let mut output = Vec::with_capacity(frame_bytes*count);
-    output.extend_from_slice(&previous);
+    output.extend_from_slice(&crop_padded(&previous,shape)?);
     // Each subsequent picture uses the immediately preceding reconstructed picture.
     for number in 1..pictures.len() {
         let first = pictures[number];
         let last = pictures.get(number+1).copied().unwrap_or(starts.len());
         let frame = reconstruct_p(m2, shape, &starts[first..last], number, &previous, number+1==count,&matrices)?;
-        output.extend_from_slice(&frame);
+        output.extend_from_slice(&crop_padded(&frame,shape)?);
         previous=frame;
     }
     Ok(output)
@@ -814,8 +833,9 @@ fn write_tile(frame:&mut [u8],w:usize,h:usize,row:usize,col:usize,k:usize,tile:[
     for y in 0..8{for x in 0..8{let at=base+y*stride+x;frame[at]=(tile[y*8+x]+if add{i32::from(frame[at])}else{0}).clamp(0,255) as u8;}}
 }
 fn reconstruct_p(m2: bool, shape: VideoShape, starts: &[StartUnit<'_>], number: usize, previous: &[u8], allow_end: bool, matrices:&SequenceMatrices) -> Result<Vec<u8>> {
-    if starts.first().map(|unit|unit.1) != Some(0) || previous.len()!=shape.bytes()? {return Err(bad());}
-    let (w,h)=(shape.width as usize,shape.height as usize);
+    if starts.first().map(|unit|unit.1) != Some(0) || previous.len()!=padded_shape(shape).bytes()? {return Err(bad());}
+    let padded=padded_shape(shape);
+    let (w,h)=(padded.width as usize,padded.height as usize);
         let mut b = Bits{d:starts[0].2,i:0};
         if b.get(10)? != number as i32 || b.get(3)? != 2 { return Err(uns()); }
         b.get(16)?;
@@ -919,7 +939,15 @@ pub(crate) fn initial_packet(codec:&str, input:&[u8], shape:VideoShape) -> Resul
     if input.len()>512*1024 || !supported(shape) {return Err(uns());}
     let starts=sequence_starts(input)?;
     let end=starts.last().map(|unit|unit.1)==Some(0xb7);
-    Ok((decode_sequence(codec,input,shape,1)?,end,sequence_matrices(input)?))
+    let pictures:Vec<_>=starts.iter().enumerate().filter(|(_,u)|u.1==0).collect();
+    if pictures.len()!=1 || input.get(..4)!=Some(&[0,0,1,0xb3]){return Err(bad());}
+    let (i,u)=pictures[0];
+    let mut b=Bits{d:u.2,i:0};if b.get(10)?!=0||b.get(3)?!=1{return Err(uns());}
+    if codec=="mpeg2video" {
+        let ext=starts[..i].iter().find(|(_,code,d)|*code==0xb5&&d.first().map_or(false, |x|x>>4==1)).ok_or_else(bad)?;
+        if ext.2.get(1).map_or(true,|v|v&8==0){return Err(uns());}
+    }
+    Ok((decode_padded(codec,input,shape)?,end,sequence_matrices(input)?))
 }
 /// Renewal requires a complete sequence header and closed, unbroken GOP;
 /// decoding the new anchor independently also validates geometry and matrices.
@@ -1038,6 +1066,19 @@ mod tests {
             assert!(decode_sequence(c,b,shape(),33).is_err());
             assert!(decode_sequence(c,b,shape(),2).is_err());
         }
+    }
+    #[test]
+    fn padded_plane_crop_preserves_offsets(){
+        let s=VideoShape{width:18,height:20,format:PixelId::Yuv420p8};
+        let p=padded_shape(s);assert_eq!((p.width,p.height),(32,32));
+        let mut raw=vec![0;p.bytes().unwrap()];
+        for (off,w,h,k) in [(0usize,32usize,32usize,0usize),(1024,16,16,20),(1280,16,16,140)] {
+            for y in 0..h {for x in 0..w{raw[off+y*w+x]=((k+x+y)%256)as u8;}}
+        }
+        let cropped=crop_padded(&raw,s).unwrap();
+        assert_eq!(cropped.len(),540);
+        assert_eq!((cropped[18],cropped[359],cropped[360],cropped[449],cropped[450]),(1,36,20,37,140));
+        assert!(crop_padded(&raw[..raw.len()-1],s).is_err());
     }
     #[test]
     fn signed_motion_residual_and_zero_bit_consumption() {

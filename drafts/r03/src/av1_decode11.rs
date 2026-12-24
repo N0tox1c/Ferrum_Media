@@ -24,7 +24,6 @@ fn profile(s: VideoShape) -> bool {
     matches!(s.format, PixelId::Yuv420p8 | PixelId::Yuv420p10Le | PixelId::Yuv444p8 | PixelId::Gray8 | PixelId::Gray10Le | PixelId::Gray12Le | PixelId::Yuv422p10Le | PixelId::Yuv420p12Le | PixelId::Yuv444p12Le)
         && (16..=640).contains(&s.width)
         && (16..=480).contains(&s.height)
-        && crate::av1_encode::geometry_aligned(s)
 }
 
 struct Bits<'a> {

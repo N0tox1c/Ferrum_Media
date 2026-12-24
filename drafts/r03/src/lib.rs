@@ -156,3 +156,7 @@ pub mod vbn22;
 pub mod dpx23;
 
 pub mod v210x23;
+
+pub mod fits24;
+
+pub mod avui24;

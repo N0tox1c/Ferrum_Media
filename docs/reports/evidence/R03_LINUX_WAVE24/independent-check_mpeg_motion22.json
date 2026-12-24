@@ -1,0 +1,66 @@
+{
+  "result": "PASS",
+  "passed": 5,
+  "cases": [
+    {
+      "codec": "mpeg1video",
+      "kind": "encoder-ip-motion",
+      "frames": 3,
+      "max_abs_error": 1,
+      "coded_sha256": "f36e4d8d4e78c29f0056e5a86c992d126a14462285035a602169dc3ae946d03e",
+      "candidate_raw_sha256": "91caa09eaa827c819d8dc76f54edb9cfabdb68f9913644281034ae0e5f9b30e7",
+      "reference_raw_sha256": "d1a5016c72cf02236ac558e156f911710103e7726aadd4178b33083d32182989"
+    },
+    {
+      "codec": "mpeg1video",
+      "kind": "wide-motion-wrap",
+      "frames": 2,
+      "max_abs_error": 1,
+      "coded_sha256": "9cda2dedb819c9fbadb406efd5a2e4b61eb4f126574ea62438d7f086cd940df6",
+      "candidate_raw_sha256": "d3804bcb8b625cdff93c33cc2d6b5a7a8a17dd1a583c15447506d8a1f1177d2d",
+      "reference_raw_sha256": "9166387d5c5ca6a8548c2dc6ec0c5c3f48fe09d3c8dfed2b63cd633481d363c3"
+    },
+    {
+      "codec": "mpeg1video",
+      "kind": "full-pel-wide-wrap",
+      "frames": 2,
+      "max_abs_error": 1,
+      "coded_sha256": "d47a5438df7443cb4fe10a0450593e1bab8d6520b42a4f812d56933868d7d0a4",
+      "candidate_raw_sha256": "542ac6eab274f1cbfb9823e7be05843d6db8d92a9391ad4bcbc8a3e6dd9e1c47",
+      "reference_raw_sha256": "45a566fd99dfeffeefdd4c48684c0e4072c5f335e15b8c80d18b5954c1f10698"
+    },
+    {
+      "codec": "mpeg2video",
+      "kind": "encoder-ip-motion",
+      "frames": 3,
+      "max_abs_error": 2,
+      "coded_sha256": "8ecd84d1b5358c9e543aa9b9c2c95325836b061e643470bec3e27b500cb90121",
+      "candidate_raw_sha256": "e66134c0c4fe409895b74939f3eb84055651f650fd68507e964a527a0be01745",
+      "reference_raw_sha256": "ae6b5a04fefb2b6340cb5ebae631841f323762b9889a1b0e8b3a5ad81bceda0d"
+    },
+    {
+      "codec": "mpeg2video",
+      "kind": "wide-motion-wrap",
+      "frames": 2,
+      "max_abs_error": 1,
+      "coded_sha256": "e2b30ee16b641237fad6aa3d015b97af443b7dfb060c2ac5464016d320974344",
+      "candidate_raw_sha256": "3a18c2629045ce1975f5766047d3d729a7e64c3348bbbcefeee649e4a4566490",
+      "reference_raw_sha256": "440defe9cb65b015df6f2235fe85e8b9c138edb420a073ea3d27f3e31804f571"
+    }
+  ],
+  "rejected": [
+    {
+      "codec": "mpeg1video",
+      "kind": "zero-forward-f-code",
+      "exit_code": 1
+    },
+    {
+      "codec": "mpeg2video",
+      "kind": "zero-forward-f-code",
+      "exit_code": 1
+    }
+  ],
+  "fixture_generator_sha256": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983",
+  "ffmpeg_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "candidate_sha256": "73352e3d7776531ee31fbf98deb559deb08dbf1a9f5f4ebe8dcf5fd9360e8822"
+}

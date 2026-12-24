@@ -486,3 +486,14 @@ Full R03 OPEN. See [Wave23 report](docs/reports/R03_PREPARATION_23.md).
 Linux debug/release each 378/378 Rust tests and 1,829/1,829 scenario checks
 (1,321 grouped + 508 separate rejections); independent review passed.
 Core and R02 separate full regression also passed.
+
+### R03 mainstream codec wave 24 (isolated)
+
+183 distinct mapped native Rust codec directions / 194 registered profiles.
+Added FITS/AVUI D/E and IMA SSI/CRYO APC D; expanded AVC smart weighted P,
+MPEG partial macroblock extents, ALAC32 mono D and six AV1 odd chroma
+still D/E plus sequence D profiles. Odd chroma sequence encode remains
+unsupported due observed distortion. Full R03 OPEN.
+See [Wave24 report](docs/reports/R03_PREPARATION_24.md).
+Linux debug/release each 388/388 Rust tests and 2,128/2,128 scenario checks
+(1,525 grouped + 603 separate rejections); independent review passed.

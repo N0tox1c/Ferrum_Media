@@ -71,7 +71,7 @@ def main():
             cases.append({'result':'PASS','shape':[w,h],'frames':count,'key_frames':keys,'inter_frames':inter,
                           'sequence_headers':seq,'sample_values':len(raw),'peak':peak,'rms':rms,'coded_bytes':len(encoded),
                           'source_sha256':sha(raw),'coded_sha256':sha(encoded),'decoded_sha256':sha(dec)})
-        for tag,w,h,count,raw in [('odd',17,16,2,bytes(17*16*3)),('frame-cap',16,16,33,bytes(16*16*3*33//2)),
+        for tag,w,h,count,raw in [('odd',17,16,2,bytes(2*(17*16+2*9*8))),('frame-cap',16,16,33,bytes(16*16*3*33//2)),
                                    ('extent',16,16,2,bytes(3)),('geometry-cap',322,16,1,bytes(322*16*3//2))]:
             run([fm,'av1-sequence-encode',w,h,count],raw,success=False);cases.append({'result':'PASS','reject':tag})
     print(json.dumps({'profile':'AV1 Main bounded low-delay 25-fps sequence encoder','passed':len(cases),'binaries':pins,'cases':cases},indent=2))

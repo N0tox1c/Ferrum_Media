@@ -26,7 +26,7 @@ fn format(codec:&str)->Result<(SampleId,usize)> {
         "pcm_s16le"|"pcm_vidc"|"pcm_s24daud"|"pcm_s16le_planar"|"pcm_s16be_planar"|"pcm_u16le"|"pcm_u16be"=>(SampleId::S16Le,2),"pcm_s16be"=>(SampleId::S16Be,2),
         "pcm_s24le"|"pcm_s24le_planar"|"pcm_s24be"|"pcm_u24le"|"pcm_u24be"=>(SampleId::S24Le,3),"pcm_s32le"|"pcm_s32le_planar"|"pcm_s32be"|"pcm_u32le"|"pcm_u32be"=>(SampleId::S32Le,4),
         "pcm_f32le"|"pcm_f32be"=>(SampleId::F32Le,4),"pcm_f64le"|"pcm_f64be"=>(SampleId::F64Le,8),"pcm_s64le"|"pcm_s64be"=>(SampleId::S64Le,8),
-        "pcm_mulaw"|"pcm_alaw"|"adpcm_ima_wav"|"adpcm_ima_amv"|"adpcm_ima_alp"|"adpcm_ima_ws"|"adpcm_ima_apm"|"adpcm_ima_smjpeg"|"adpcm_ima_iss"|"adpcm_4xm"|"adpcm_ima_acorn"|"adpcm_ima_oki"|"adpcm_ct"|"adpcm_ima_dk4"|"adpcm_yamaha"|"adpcm_ms"|"flac"|"tta"|"adpcm_ima_qt"|"alac"=>(SampleId::S16Le,2),
+        "pcm_mulaw"|"pcm_alaw"|"adpcm_ima_wav"|"adpcm_ima_amv"|"adpcm_ima_alp"|"adpcm_ima_ws"|"adpcm_ima_apm"|"adpcm_ima_smjpeg"|"adpcm_ima_iss"|"adpcm_4xm"|"adpcm_ima_acorn"|"adpcm_ima_oki"|"adpcm_ima_ssi"|"adpcm_ima_apc"|"adpcm_ct"|"adpcm_ima_dk4"|"adpcm_yamaha"|"adpcm_ms"|"flac"|"tta"|"adpcm_ima_qt"|"alac"=>(SampleId::S16Le,2),
         _=>return Err(unsupported("fixture codec not registered in this wave"))
     })
 }
@@ -74,7 +74,7 @@ fn run_codec_typed(action:&str,codec:&str,rate:u32,channels:u16,pts_ticks:i64,ex
                 let header=7*c;
                 if input.len()<header||(2*(input.len()-header))%c!=0{return Err(invalid("invalid MS ADPCM block length"));}
                 2+(2*(input.len()-header))/c
-            }else if matches!(codec,"adpcm_yamaha"|"adpcm_ima_oki"|"adpcm_ct"){if (2*input.len())%c!=0{return Err(invalid("Yamaha frame extent"))}2*input.len()/c}else if matches!(codec,"adpcm_ima_alp"|"adpcm_ima_ws"|"adpcm_ima_apm"){if input.len()%c!=0{return Err(invalid("IMA incomplete channel group"))}2*input.len()/c}else if matches!(codec,"adpcm_ima_smjpeg"|"adpcm_ima_iss"){if input.len()<4{return Err(invalid("SMJPEG block header extent"))}2*(input.len()-4)}else if matches!(codec,"adpcm_4xm"|"adpcm_ima_acorn"){if input.len()<=4*c||(input.len()-4*c)%c!=0{return Err(invalid("ADPCM anchored block extent"))}2*(input.len()-4*c)/c}else if codec=="adpcm_ima_amv"{if input.len()<8{return Err(invalid("AMV block header extent"))}2*(input.len()-8)}else if codec=="adpcm_ima_dk4"{if input.len()<4*c||(2*(input.len()-4*c))%c!=0{return Err(invalid("DK4 frame extent"))}1+2*(input.len()-4*c)/c}else if codec=="adpcm_ima_wav"{
+            }else if matches!(codec,"adpcm_yamaha"|"adpcm_ima_oki"|"adpcm_ima_ssi"|"adpcm_ima_apc"|"adpcm_ct"){if (2*input.len())%c!=0{return Err(invalid("Yamaha frame extent"))}2*input.len()/c}else if matches!(codec,"adpcm_ima_alp"|"adpcm_ima_ws"|"adpcm_ima_apm"){if input.len()%c!=0{return Err(invalid("IMA incomplete channel group"))}2*input.len()/c}else if matches!(codec,"adpcm_ima_smjpeg"|"adpcm_ima_iss"){if input.len()<4{return Err(invalid("SMJPEG block header extent"))}2*(input.len()-4)}else if matches!(codec,"adpcm_4xm"|"adpcm_ima_acorn"){if input.len()<=4*c||(input.len()-4*c)%c!=0{return Err(invalid("ADPCM anchored block extent"))}2*(input.len()-4*c)/c}else if codec=="adpcm_ima_amv"{if input.len()<8{return Err(invalid("AMV block header extent"))}2*(input.len()-8)}else if codec=="adpcm_ima_dk4"{if input.len()<4*c||(2*(input.len()-4*c))%c!=0{return Err(invalid("DK4 frame extent"))}1+2*(input.len()-4*c)/c}else if codec=="adpcm_ima_wav"{
                 let header=4*c;
                 if input.len()<header || (input.len()-header)%(4*c)!=0 {return Err(invalid("invalid IMA block length"));}
                 1+((input.len()-header)/(4*c))*8
@@ -561,7 +561,7 @@ fn run(args:&[String])->Result<Vec<u8>> {
         if !matches!(n,24|36){return Err(invalid("wrong ALAC cookie size"));}
         let extra=input.get(4..4+n).ok_or_else(||invalid("truncated ALAC cookie"))?;
         let data=input.get(4+n..).ok_or_else(||invalid("missing ALAC packet"))?;
-        let (sample_id,lane_bytes)=match extra[if n==24{5}else{17}]{16=>(SampleId::S16Le,2),24=>(SampleId::S24Le,3),_=>return Err(unsupported("unsupported ALAC cookie sample depth"))};
+        let (sample_id,lane_bytes)=match extra[if n==24{5}else{17}]{16=>(SampleId::S16Le,2),24=>(SampleId::S24Le,3),32=>(SampleId::S32Le,4),_=>return Err(unsupported("unsupported ALAC cookie sample depth"))};
         let frames=if direction==Direction::Decode{args[3].parse::<usize>().map_err(|_|invalid("bad frames"))?}else{
             if data.len()%(usize::from(channels)*lane_bytes)!=0{return Err(invalid("incomplete ALAC PCM"));}data.len()/(usize::from(channels)*lane_bytes)
         };

@@ -1,0 +1,82 @@
+{
+  "status": "PASS_BOUNDED",
+  "candidate_sha256": "ff598fa322d1a428f6cb267bddb4a33e5f55f2b6787626a0879e74172a84363f",
+  "reference_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "reference_version": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "passed": 9,
+  "cases": [
+    {
+      "width": 1,
+      "height": 1,
+      "samples_per_direction": 1,
+      "wire_sha256": "750eb88149748868efb0f52fd85a49ff994b73d658bdd50f0e00530ba8f11d30",
+      "raster_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "width": 3,
+      "height": 2,
+      "samples_per_direction": 6,
+      "wire_sha256": "dcde715539ce00f11d92de66fa245d7646527047583d60ee28fd01c01e8e8f5e",
+      "raster_sha256": "d7095d9e1db1854f989a95465275d923c8f964ad79cbfa4fbc5219e8e75add0b"
+    },
+    {
+      "width": 17,
+      "height": 19,
+      "samples_per_direction": 323,
+      "wire_sha256": "96a1088694bba57ba50780847b31a303447287d74e06cda6fbcbe21a0dbdf75a",
+      "raster_sha256": "f4c9c6dbc34fb1ad4d175e17a5357ea7137e57aa5827aa9d5ef2deeeb055cef8"
+    },
+    {
+      "width": 127,
+      "height": 3,
+      "samples_per_direction": 381,
+      "wire_sha256": "f721968639833cb893ae1bba8e8859504418dc45dc79264b1284dd5fb0a5e8c2",
+      "raster_sha256": "7cefb57b6c00562fdfd45b95905d4f035100208e9f71de47a2c6195f2160f019"
+    },
+    {
+      "width": 128,
+      "height": 3,
+      "samples_per_direction": 384,
+      "wire_sha256": "544e9ebc1bf331ad2ae7d56cda9222fc784116d3b3bde58367718d1097781127",
+      "raster_sha256": "f51782ddd9d5c2b64975fe54181ffe05875812c45f9a0bbef4cb73defdef4f84"
+    },
+    {
+      "width": 255,
+      "height": 2,
+      "samples_per_direction": 510,
+      "wire_sha256": "e2665a777689fd0a80b0d29d6d481acbdb866b7584d2f62822212fa3b6dfa01b",
+      "raster_sha256": "324505cf3961088002aaee22c24119628322189ab7dbfff40a09fe2f96e9d1ee"
+    },
+    {
+      "width": 4096,
+      "height": 1,
+      "samples_per_direction": 4096,
+      "wire_sha256": "6125e808ce9770cb90cd2828e06055edc6020a528c55ab57efe12fcc2255809a",
+      "raster_sha256": "c3f0a0eab2472a7d6bfdeab2c6cf956fe7d4234f321f11875997c95dc43c4041"
+    },
+    {
+      "width": 2,
+      "height": 128,
+      "samples_per_direction": 256,
+      "wire_sha256": "42da9e47e29f9fddf16eeda6dc35e71efb23d7e7cb7d81758fe679a47bf762b8",
+      "raster_sha256": "b4b8868b8dbbe0e497492d5b01faa59813760910557b898c169177175b451636"
+    },
+    {
+      "width": 129,
+      "height": 7,
+      "samples_per_direction": 903,
+      "wire_sha256": "af36a61d761743f14645e96da5988fa9b9a701954e6fd8c5a8b57b640919af98",
+      "raster_sha256": "875c82051ea93d2ba75291c676d65a5914788abee45d3ebad4db3396b06b3458"
+    }
+  ],
+  "rejected": [
+    "overlong-width",
+    "long-varint",
+    "zero-width",
+    "excessive-height",
+    "extension",
+    "wrong-type",
+    "trailing",
+    "truncated"
+  ]
+}

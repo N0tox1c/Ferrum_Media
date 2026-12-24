@@ -1,0 +1,71 @@
+{
+  "status": "PASS_BOUNDED",
+  "candidate_sha256": "6061fb9c547f7f81527f0dd23dbe379ce6805cabc50768d676db1bc0d845d6d9",
+  "reference_sha256": "5669c5ca7d6a3143a68f44ea261c2f0e5c19a1d2cb6d9484f28df5c5901b491a",
+  "reference_version": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "passed": 8,
+  "cases": [
+    {
+      "width": 1,
+      "height": 1,
+      "operation": "ffmpeg-palette-opaque",
+      "components": 4,
+      "raster_sha256": "7a7bf454c5f3cb1b9d9a20f81417f98d976fe3b3dd52c1b9968f02e89e7e8a2f"
+    },
+    {
+      "width": 17,
+      "height": 19,
+      "operation": "ffmpeg-palette-opaque",
+      "components": 1292,
+      "raster_sha256": "afe79a42ced415eb839b7c52019f14bc47ef2c096fdfebfb07829097f90bece9"
+    },
+    {
+      "width": 64,
+      "height": 13,
+      "operation": "ffmpeg-palette-opaque",
+      "components": 3328,
+      "raster_sha256": "6d41904092d169ae7a20d481aabe8ba7dbc3cfa0a21286b6804795d413ab7cfd"
+    },
+    {
+      "width": 1,
+      "height": 1,
+      "operation": "ffmpeg-palette-alpha",
+      "components": 4,
+      "raster_sha256": "e890f350f4385cfe5b486628906ccb2370663d40763f50d39c272d49b3d583a6"
+    },
+    {
+      "width": 17,
+      "height": 19,
+      "operation": "ffmpeg-palette-alpha",
+      "components": 1292,
+      "raster_sha256": "0b934cde18ad54ba2d122f7e50fa565d09d6e58bd88b3251ef61c08370506563"
+    },
+    {
+      "width": 64,
+      "height": 13,
+      "operation": "ffmpeg-palette-alpha",
+      "components": 3328,
+      "raster_sha256": "32cc5707c92f5a464e4abede5f29839daa4ea11b19a32e8e3eabaf7a881bf6c1"
+    },
+    {
+      "width": 3,
+      "height": 1,
+      "operation": "independent-short-trns",
+      "components": 12,
+      "raster_sha256": "29d45eee433ddd653f76a792092b0a9d95672875a3bafad08a3409da698db392"
+    },
+    {
+      "width": 3,
+      "height": 1,
+      "operation": "independent-short-palette",
+      "components": 12,
+      "raster_sha256": "94c8e071e1a01f3b9d460f2cac6dac36887c3706f4e7e4cb85582a702266750d"
+    }
+  ],
+  "rejected": [
+    "index-out-of-range",
+    "nontriplet-palette",
+    "alpha-too-long",
+    "alpha-empty"
+  ]
+}

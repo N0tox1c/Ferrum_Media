@@ -3,7 +3,7 @@
 //! carry a single consecutive P picture or a complete closed-GOP I renewal. Retains only previous reconstructed
 //! frame, no buffering/redecode of the elementary stream. Fixed 25 fps,
 //! YUV420p8; forward motion, coded residuals and intra refresh. No B or geometry changes within epoch.
-use crate::mpeg_intra_decode13::{initial_packet, renewal_packet, inter_packet, supported,SequenceMatrices};
+use crate::mpeg_intra_decode13::{initial_packet, renewal_packet, inter_packet, supported,padded_shape,crop_padded,SequenceMatrices};
 use crate::video::{canonical_frame, copy_tight, VideoShape};
 use fm_core::codec::{PullOutcome, SubmitStatus};
 use fm_core::layout::PixelId;
@@ -85,7 +85,7 @@ impl CodecBackend<Packet,Frame> for Session{
         // Output/reference allocations use the real shared budget. Uncharged
         // bounded temporary reconstruction/syntax allocations are preflighted,
         // not claimed as byte-exact process accounting.
-        let need=self.shape.bytes()?*2+128*1024;
+        let need=padded_shape(self.shape).bytes()?*2+if padded_shape(self.shape)==self.shape{0}else{self.shape.bytes()?*2}+128*1024;
         if need>self.budget.limit().saturating_sub(self.budget.used()){
             return Err(limit("MPEG sequence scratch and output budget"));
         }
@@ -99,11 +99,12 @@ impl CodecBackend<Packet,Frame> for Session{
             _=>return Err(state("MPEG reference/configuration invariant")),
         };
         let payload=SharedBytes::copy_from_slice(&self.budget,&raw)?;
+        let visible=if padded_shape(self.shape)==self.shape{payload.clone()}else{SharedBytes::copy_from_slice(&self.budget,&crop_padded(&raw,self.shape)?)?};
         let frame=canonical_frame(self.shape,self.codec,self.stream,self.epoch,Some(pts),
-            Some(Timestamp::new(1,clock())),payload.clone())?;
+            Some(Timestamp::new(1,clock())),visible)?;
         // Commit only after all fallible operations. The core guarded session
         // handles error/epoch lifecycle. A pending frame and its reference share
-        // storage (not two separate payload charges).
+        // storage for aligned extents; partial-MB reference and visible output are charged separately.
         self.previous=Some(payload);
         self.matrices=Some(matrices);
         self.ready=Some(frame);
@@ -287,6 +288,26 @@ mod tests{
             let PullOutcome::Item(f)=s.receive().unwrap()else{panic!()};
             assert_eq!(f.pts(),Some(Timestamp::new(-4,clock())));
             assert_eq!(s.gop_index,2);assert_eq!(s.sent,4);
+        }
+    }
+    #[test]
+    fn partial_macroblock_reference_and_crop_are_separately_charged(){
+        let budget=MemoryBudget::new(1<<20);
+        for codec in ["mpeg1video","mpeg2video"]{
+            let shape=VideoShape{width:30,height:30,format:PixelId::Yuv420p8};
+            let mut first=anchor(codec).to_vec();
+            // The original 32x32 coded macroblock array remains valid.
+            first[4]=1;first[5]=0xe0;first[6]=30;
+            let mut session=Session::new(codec,shape,StreamId(0),Epoch(0),budget.clone());
+            session.submit(&packet(&budget,&first,0,0,Epoch(0),true).unwrap()).unwrap();
+            assert_eq!(budget.used(),padded_shape(shape).bytes().unwrap()+shape.bytes().unwrap());
+            let PullOutcome::Item(frame)=session.receive().unwrap()else{panic!()};
+            let Frame::Video(video)=frame else{panic!()};
+            assert_eq!(copy_tight(&video,shape).unwrap().len(),1350);
+            drop(video);assert_eq!(budget.used(),1536);
+            session.submit(&packet(&budget,&inter(codec),1,0,Epoch(0),false).unwrap()).unwrap();
+            assert_eq!(budget.used(),1536+1350);
+            session.discard(Epoch(1)).unwrap();assert_eq!(budget.used(),0);
         }
     }
     #[test]

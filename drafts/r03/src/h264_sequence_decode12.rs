@@ -283,7 +283,7 @@ fn pps(b: &mut Bits, s: (u32, usize, usize, u32, u32)) -> Result<Params> {
     })
 }
 fn pred_weight_table(b: &mut Bits, active: u32) -> Result<()> {
-    if !(1..=2).contains(&active) { return Err(unsupported("AVC weighted reference count")); }
+    if !(1..=4).contains(&active) { return Err(unsupported("AVC weighted reference count")); }
     if b.ue()?>7||b.ue()?>7{return Err(bad("AVC prediction weight denominator"));}
     let pair=|b:&mut Bits|->Result<()>{
         if !(-128..=127).contains(&b.se()?)||!(-128..=127).contains(&b.se()?){
@@ -292,10 +292,11 @@ fn pred_weight_table(b: &mut Bits, active: u32) -> Result<()> {
         Ok(())
     };
     for index in 0..active {
-        // Explicit L0[1] weights have not yet been differentially qualified.
-        // Fail closed rather than claim parity for those tables.
+        // x264 smart weighted prediction can duplicate the newest picture
+        // in L0 with distinct luma weights. Chroma weights for later
+        // entries and explicit weights beyond the first two remain blocked.
         if b.read(1)? != 0 {
-            if index != 0 { return Err(unsupported("AVC non-default second reference luma weight")); }
+            if index != 0 && !(index == 1 && active == 4) { return Err(unsupported("AVC explicit luma weight outside qualified list entries")); }
             pair(b)?;
         }
         if b.read(1)? != 0 {
@@ -316,16 +317,48 @@ struct Previous {
 // Only sliding-window short-term references are supported. After an IDR or
 // reset, validate the active count against pictures actually retained, not
 // merely the count advertised by the SPS/PPS.
-fn active_l0(b: &mut Bits, default: u32, retained: u32) -> Result<u32> {
+fn active_l0(b: &mut Bits, default: u32, cap: u32) -> Result<u32> {
     let count = if b.read(1)? == 0 {
         default
     } else {
         b.ue()?.checked_add(1).ok_or_else(|| bad("reference count overflow"))?
     };
-    if count > retained {
+    if count > cap {
         return Err(unsupported("active references exceed available pictures"));
     }
     Ok(count)
+}
+// Validate bounded short-term list modification against the exact
+// sliding-window DPB. Duplicate entries are legal (smart weighted x264),
+// but every target must name a currently retained picture.
+fn list_l0(b: &mut Bits, frame: u32, frame_bits: usize, retained: u32, active: u32, smart: bool) -> Result<()> {
+    if b.read(1)? == 0 {
+        return if active <= retained { Ok(()) } else { Err(unsupported("active references exceed available pictures")) };
+    }
+    if !smart || active != 4 || retained != 2 { return Err(unsupported("AVC reordering requires bounded smart-weighted list")); }
+    let modulus = 1u32 << frame_bits;
+    let original: Vec<u32> = (1..=retained).map(|d| (frame + modulus - d) % modulus).collect();
+    let mut list = original.clone();
+    let mut predictor = frame;
+    let mut index = 0usize;
+    loop {
+        let idc = b.ue()?;
+        if idc == 3 { break; }
+        if idc != 0 || index >= active as usize || index > list.len() {
+            return Err(unsupported("AVC short-term list modification command"));
+        }
+        let diff = b.ue()?.checked_add(1).ok_or_else(||bad("reference difference overflow"))?;
+        if diff > modulus { return Err(bad("reference difference exceeds frame number modulus")); }
+        predictor = (predictor + modulus - diff) % modulus;
+        if !original.contains(&predictor) { return Err(bad("reference picture not retained")); }
+        list.insert(index, predictor);
+        if let Some(pos) = list.iter().enumerate().skip(index + 1).find_map(|(i,&r)| (r == predictor).then_some(i)) {
+            list.remove(pos);
+        }
+        index += 1;
+    }
+    if index != 4 || list.as_slice() != [original[0], original[0], original[0], original[1]] { return Err(unsupported("AVC reference list is not the qualified smart-weight pattern")); }
+    Ok(())
 }
 fn inspect(shape: VideoShape, bytes: &[u8], prev: Option<Previous>) -> Result<(bool, Previous)> {
     if bytes.is_empty() || bytes.len() > MAX_PACKET {
@@ -435,8 +468,9 @@ fn inspect(shape: VideoShape, bytes: &[u8], prev: Option<Previous>) -> Result<(b
                         return Err(unsupported("IDR reference marking"));
                     }
                 } else {
-                    let active = active_l0(&mut b, params.default_refs, prev.unwrap().retained)?;
-                    if b.read(1)?!=0{return Err(unsupported("reference reordering"));}
+                    let cap = if params.cabac && params.weighted { 4 } else { prev.unwrap().retained };
+                    let active = active_l0(&mut b, params.default_refs, cap)?;
+                    list_l0(&mut b, frame, params.fb, prev.unwrap().retained, active, params.cabac && params.weighted)?;
                     if params.weighted { pred_weight_table(&mut b, active)?; }
                     if b.read(1)?!=0{return Err(unsupported("adaptive reference marking"));}
                 }
@@ -752,6 +786,26 @@ mod tests {
         assert!(read(0xb0, 2).is_err());       // override, ue(2)
     }
     #[test]
+    fn short_term_l0_modification_checks_actual_dpb_and_command_extent() {
+        fn bits(s: &str) -> Bits {
+            let mut raw = vec![0; s.len().div_ceil(8)];
+            for (i,c) in s.bytes().enumerate() { if c == b'1' { raw[i/8] |= 1 << (7-i%8); } }
+            Bits{raw, n:0}
+        }
+        // flag=1, newest, duplicate twice (diff=16), older,
+        // terminator=3. Four entries from two retained pictures.
+        let smart = ["1", "11", "1000010000", "1000010000", "11", "00100"].concat();
+        assert!(list_l0(&mut bits(&smart),2,4,2,4,true).is_ok());
+        // no commands cannot create extra list entries.
+        assert!(list_l0(&mut bits("0"),2,4,2,3,true).is_err());
+        // absent third-past picture, long-term idc 2, empty modifications.
+        assert!(list_l0(&mut bits("1101100100"),2,4,2,4,true).is_err());
+        assert!(list_l0(&mut bits("101100100"),2,4,2,4,true).is_err());
+        assert!(list_l0(&mut bits("100100"),2,4,2,4,true).is_err());
+        assert!(list_l0(&mut bits(&smart),2,4,2,4,false).is_err());
+        assert!(list_l0(&mut bits(&smart),0,4,2,4,true).is_ok()); // frame-number wrap
+    }
+    #[test]
     fn bounded_prediction_weight_syntax(){
         fn ue(bits:&mut Vec<u8>,n:u32){
             let k=n+1;let width=32-k.leading_zeros();
@@ -778,10 +832,12 @@ mod tests {
         // Two zero-denominator default entries are consumed in full.
         assert_eq!(parse(vec![0xc0], 1).unwrap(), 4);
         assert_eq!(parse(vec![0xc0], 2).unwrap(), 6);
-        assert!(parse(vec![0xc0], 3).is_err());
-        // Explicit second-entry luma/chroma weights are not admitted yet.
+        assert!(parse(vec![0xc0], 5).is_err());
+        // Explicit second-entry luma is admitted only in the four-entry
+        // smart-weight list; chroma stays rejected.
         assert!(parse(vec![0xce, 0x00], 2).is_err());
-        assert!(parse(vec![0xc4, 0xff], 2).is_err());
+        assert_eq!(parse(vec![0xce, 0x00], 4).unwrap(), 12);
+        assert!(parse(vec![0xc4, 0xff], 4).is_err());
     }
 
     use super::*;

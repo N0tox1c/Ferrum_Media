@@ -107,7 +107,7 @@ def main():
             cases.append({'name':f'av1-still:{w}x{h}','result':'PASS','sample_bytes':len(raw),'coded_bytes':len(output),
                           'sequence_obu_types':units,'planes':metrics,'source_sha256':sha(raw),'av1_sha256':sha(output),
                           'decoded_sha256':sha(decoded)})
-        for tag,w,h,fmt,bytes_in in [('odd',17,16,'yuv420p',bytes(17*16+2*9*8)),
+        for tag,w,h,fmt,bytes_in in [('odd-truncated-chroma',17,16,'yuv420p',bytes(17*16+2*9*8-1)),
                                     ('over-limit',642,16,'yuv420p',bytes(642*16*3//2)),
                                     ('unsupported-chroma-422',16,16,'yuv422p',bytes(16*16*2)),
                                     ('extent',16,16,'yuv420p',bytes(16*16*3//2-1))]:

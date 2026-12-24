@@ -19,18 +19,13 @@ const MAX_PACKET: usize = 2 * 1024 * 1024;
 const DRAIN_LIMIT: usize = 8;
 fn unsupported(s: &'static str) -> MediaError { MediaError::new(ErrorKind::Unsupported,s) }
 fn internal(s: &'static str) -> MediaError { MediaError::new(ErrorKind::Internal,s) }
-// Monochrome has no chroma planes to align. Other negotiated layouts keep their
-// previously qualified even-geometry contract.
 pub(crate) fn monochrome(shape: VideoShape) -> bool {
     matches!(shape.format, PixelId::Gray8|PixelId::Gray10Le|PixelId::Gray12Le)
 }
-pub(crate) fn geometry_aligned(shape: VideoShape) -> bool {
-    monochrome(shape) || (shape.width % 2 == 0 && shape.height % 2 == 0)
-}
+
 fn profile(shape: VideoShape) -> bool {
     matches!(shape.format, PixelId::Yuv420p8|PixelId::Yuv420p10Le|PixelId::Yuv444p8|PixelId::Gray8|PixelId::Gray10Le|PixelId::Gray12Le|PixelId::Yuv422p10Le|PixelId::Yuv420p12Le|PixelId::Yuv444p12Le)
         && (16..=640).contains(&shape.width) && (16..=480).contains(&shape.height)
-        && crate::av1_encode::geometry_aligned(shape)
 }
 
 pub(crate) fn color() -> ColorInfo {
@@ -46,9 +41,11 @@ pub(crate) fn sampling(shape:VideoShape)->ChromaSampling{
     match shape.format{PixelId::Gray8|PixelId::Gray10Le|PixelId::Gray12Le=>ChromaSampling::Cs400,PixelId::Yuv422p10Le=>ChromaSampling::Cs422,
         PixelId::Yuv444p8|PixelId::Yuv444p12Le=>ChromaSampling::Cs444,_=>ChromaSampling::Cs420}
 }
+/// The coded frame may have odd dimensions. Chroma uses ceiling division,
+/// matching the core logical layout, AV1's cropped output and rav1e input.
 pub(crate) fn chroma_extent(shape:VideoShape)->(usize,usize){
     let (w,h)=(shape.width as usize,shape.height as usize);
-    match sampling(shape){ChromaSampling::Cs420=>(w/2,h/2),ChromaSampling::Cs422=>(w/2,h),
+    match sampling(shape){ChromaSampling::Cs420=>(w.div_ceil(2),h.div_ceil(2)),ChromaSampling::Cs422=>(w.div_ceil(2),h),
         ChromaSampling::Cs444=>(w,h),ChromaSampling::Cs400=>(0,0)}
 }
 pub(crate) fn component_bytes(shape:VideoShape, bytes:&[u8])->Result<usize>{
@@ -217,7 +214,7 @@ mod tests {
     #[test] fn bounded_shape_and_exact_planes() {
         let s=shape();
         for bad in [VideoShape{width:15,..s},VideoShape{height:481,..s},VideoShape{width:641,..s},
-                    VideoShape{width:17,..s},VideoShape{format:PixelId::Yuv422p8,..s}] {
+                    VideoShape{format:PixelId::Yuv422p8,..s}] {
             assert_eq!(encode_picture(bad,&[]).unwrap_err().kind,ErrorKind::Unsupported);
         }
         assert_eq!(encode_picture(s,&[0;32]).unwrap_err().kind,ErrorKind::InvalidData);
@@ -229,9 +226,25 @@ mod tests {
         assert!(profile(gray));
         assert!(!profile(VideoShape { width: 641, ..gray }));
         assert!(!profile(VideoShape { width: 15, ..gray }));
-        assert!(!profile(VideoShape { format: PixelId::Yuv444p8, ..gray }));
+        assert!(profile(VideoShape { format: PixelId::Yuv444p8, ..gray }));
         assert_eq!(encode_picture(gray, &[0; 322]).unwrap_err().kind, ErrorKind::InvalidData);
         assert!(!encode_picture(gray, &[32; 323]).unwrap().is_empty());
+    }
+    #[test] fn odd_chroma_extent_matches_typed_planes_and_rejects_short_input() {
+        for (format,cw,ch) in [(PixelId::Yuv420p8,9,10),(PixelId::Yuv420p10Le,9,10),
+            (PixelId::Yuv420p12Le,9,10),(PixelId::Yuv422p10Le,9,19),
+            (PixelId::Yuv444p8,17,19),(PixelId::Yuv444p12Le,17,19)] {
+            let shape = VideoShape { width:17,height:19,format };
+            assert_eq!(chroma_extent(shape),(cw,ch));
+            let lane=bit_depth(shape).div_ceil(8);
+            let bytes=shape.bytes().unwrap();
+            assert_eq!(bytes,(17*19+2*cw*ch)*lane);
+            let raw=vec![16;bytes];
+            let mut raw = raw;
+            if lane==2{for p in raw.chunks_exact_mut(2){p[1]=0;}}
+            assert_eq!(encode_picture(shape,&raw[..bytes-1]).unwrap_err().kind,ErrorKind::InvalidData);
+            assert!(!encode_picture(shape,&raw).unwrap().is_empty());
+        }
     }
     #[test] fn gray_high_depth_rejects_out_of_range_and_wrong_extent() {
         for (format,depth) in [(PixelId::Gray10Le,10),(PixelId::Gray12Le,12)] {
