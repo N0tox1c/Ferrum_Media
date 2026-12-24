@@ -1,0 +1,113 @@
+{
+  "scope": "AVC aligned constrained Baseline single-slice IDR/P Annex-B AU framing (no entropy decode or PTS synthesis)",
+  "passed": 5,
+  "binaries": {
+    "candidate": "1bef56943177d4b832974fa96b2c4a9407e7b5d441acc9739e1a5a6aa90d896f",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "fixture_generator_sha256": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983",
+  "cases": [
+    {
+      "name": "x264:32x32:aud0",
+      "result": "PASS",
+      "pictures": 12,
+      "keyframes": 3,
+      "bytes": 1230,
+      "chunks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        17,
+        257,
+        65536
+      ],
+      "fixture_sha256": "9929fec3888af151a6a3f4a694e34bba7acade36f7e10d1fc9884b8e9d876504",
+      "decoded_sha256": "2708b63124c8201d44a53465c98df058beda044914bc6fea5a516a3e97bb748b"
+    },
+    {
+      "name": "x264:64x48:aud1",
+      "result": "PASS",
+      "pictures": 17,
+      "keyframes": 4,
+      "bytes": 4308,
+      "chunks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        17,
+        257,
+        65536
+      ],
+      "fixture_sha256": "28108e4b24354b863b55c6bbab3d410c8f713056fe81597264823ef043cf3807",
+      "decoded_sha256": "860c85002065645c34445c83c718eb93682fa00b3129a337c7faa062c30c9741"
+    },
+    {
+      "name": "x264:96x64:aud0",
+      "result": "PASS",
+      "pictures": 11,
+      "keyframes": 3,
+      "bytes": 3383,
+      "chunks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        17,
+        257,
+        65536
+      ],
+      "fixture_sha256": "e7e0f2fab8d3db5082545d3c803fe3bbe21f4bf0944f58908d805f97c093dfa2",
+      "decoded_sha256": "516b1edf1978968b1ac04dfb052f4f218371c7ceda6a2e6a367db513964c9389"
+    },
+    {
+      "name": "ferrum:32x32",
+      "result": "PASS",
+      "pictures": 12,
+      "keyframes": 2,
+      "bytes": 599,
+      "chunks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        17,
+        257,
+        65536
+      ],
+      "fixture_sha256": "a9e1a47793141e0dbb216e35544c144a3bbaee6e061e18271080024241ad2e76",
+      "decoded_sha256": "83ca2e1ffe536c728de1eae88bd794fb3852f5c59a1874a87bf5daf418e01e09"
+    },
+    {
+      "name": "ferrum:96x64",
+      "result": "PASS",
+      "pictures": 18,
+      "keyframes": 3,
+      "bytes": 5688,
+      "chunks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        17,
+        257,
+        65536
+      ],
+      "fixture_sha256": "96b67a5e47b452d83834ff34ad07110d8b456e0bede29afbd42358d5a80d6c09",
+      "decoded_sha256": "33b5f04d3956ee10a66bf04e581c76fd218491fbe9e2c62f0942118f06f11611"
+    }
+  ],
+  "rejected": [
+    "bad-alignment",
+    "missing-config",
+    "truncated-prefix",
+    "unsupported-nal"
+  ]
+}

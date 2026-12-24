@@ -497,3 +497,13 @@ unsupported due observed distortion. Full R03 OPEN.
 See [Wave24 report](docs/reports/R03_PREPARATION_24.md).
 Linux debug/release each 388/388 Rust tests and 2,128/2,128 scenario checks
 (1,525 grouped + 603 separate rejections); independent review passed.
+
+### R03 mainstream parser and BSF wave 25 (isolated)
+
+183 distinct mapped codec directions / 194 codec profiles unchanged;
+13 parser and 9 BSF registrations. Added bounded AV1, VP8, VP9, MPEG-4
+Part 2, H.263, DTS Core and Opus parsers; AVC/HEVC extradata extraction,
+chomp, remove_extra and AV1 temporal-delimiter BSFs.
+Linux debug/release each 411/411 tests and 2,328/2,328 scenario checks
+(1,665 grouped + 663 separate rejections). Independent review passed.
+Full R03 OPEN. See [Wave25 report](docs/reports/R03_PREPARATION_25.md).

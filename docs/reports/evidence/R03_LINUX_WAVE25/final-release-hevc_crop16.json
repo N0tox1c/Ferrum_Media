@@ -1,0 +1,218 @@
+{
+  "profile": "HEVC Main/Main10 cropped single IDR",
+  "passed": 6,
+  "binaries": {
+    "candidate": "1bef56943177d4b832974fa96b2c4a9407e7b5d441acc9739e1a5a6aa90d896f",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "fixture_generator_sha256": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983",
+  "cases": [
+    {
+      "shape": [
+        30,
+        26
+      ],
+      "qp": 20,
+      "preset": "ultrafast",
+      "depth": 8,
+      "samples": 1170,
+      "packet_sha256": "9be69dd3b3a9b458e4488cc8d30498fd7116aeefb724edfbb5111f94e497247e",
+      "raw_sha256": "f197f0a80bdab4c4c5fe10dc5e160c6da306fc46256966ad194988b5702c73bc",
+      "result": "PASS"
+    },
+    {
+      "shape": [
+        62,
+        48
+      ],
+      "qp": 28,
+      "preset": "veryfast",
+      "depth": 8,
+      "samples": 4464,
+      "packet_sha256": "6a9a91763e79c78835b7558fe48effb145d8c51806c4f35037f7143509e2079e",
+      "raw_sha256": "5e2f7725877a3a296019c69e39d88448410daafe6311f300269e0d325e0a36a2",
+      "result": "PASS"
+    },
+    {
+      "shape": [
+        96,
+        66
+      ],
+      "qp": 20,
+      "preset": "medium",
+      "depth": 8,
+      "samples": 9504,
+      "packet_sha256": "cb6f9211aad0e03ed30a8d27e963b281b29a924f64cc56c085ee7172ec2b7461",
+      "raw_sha256": "304613d70f8d55c1d2abdf90db1dcc49e01298c7c0a8a35d6ef0ef3ae4339c6b",
+      "result": "PASS"
+    },
+    {
+      "shape": [
+        126,
+        90
+      ],
+      "qp": 35,
+      "preset": "fast",
+      "depth": 10,
+      "samples": 17010,
+      "packet_sha256": "2e58c515f14811ce87cc3bae67c94625189683aed2d6187301f90792f9c7081f",
+      "raw_sha256": "8724a778a004f9d2b84c7fc322480ad9b035101c4ddf3968d95fb0272bca802b",
+      "result": "PASS"
+    },
+    {
+      "shape": [
+        38,
+        64
+      ],
+      "qp": 20,
+      "preset": "fast",
+      "depth": 10,
+      "samples": 3648,
+      "packet_sha256": "037de1669ee480ef27be811216acc4d57f754a799c237df1fa048dfcf459a821",
+      "raw_sha256": "77e516b854482213f9d60bba8285c0fe91a0d1a8c77d23144d9375cad3a2ff30",
+      "result": "PASS"
+    },
+    {
+      "shape": [
+        64,
+        30
+      ],
+      "qp": 28,
+      "preset": "ultrafast",
+      "depth": 10,
+      "samples": 2880,
+      "packet_sha256": "acfadf031ff4103b13cc50bf806bf389424eda820f7ecf188363fb4e74e9554d",
+      "raw_sha256": "9acd772bcb0f27fb107516935df61c701dac8f56bbb98135f4113fe033de90b3",
+      "result": "PASS"
+    }
+  ],
+  "rejected": [
+    {
+      "shape": [
+        30,
+        26
+      ],
+      "case": "wrong-depth"
+    },
+    {
+      "shape": [
+        30,
+        26
+      ],
+      "case": "wrong-geometry"
+    },
+    {
+      "shape": [
+        30,
+        26
+      ],
+      "case": "missing-slice"
+    },
+    {
+      "shape": [
+        62,
+        48
+      ],
+      "case": "wrong-depth"
+    },
+    {
+      "shape": [
+        62,
+        48
+      ],
+      "case": "wrong-geometry"
+    },
+    {
+      "shape": [
+        62,
+        48
+      ],
+      "case": "missing-slice"
+    },
+    {
+      "shape": [
+        96,
+        66
+      ],
+      "case": "wrong-depth"
+    },
+    {
+      "shape": [
+        96,
+        66
+      ],
+      "case": "wrong-geometry"
+    },
+    {
+      "shape": [
+        96,
+        66
+      ],
+      "case": "missing-slice"
+    },
+    {
+      "shape": [
+        126,
+        90
+      ],
+      "case": "wrong-depth"
+    },
+    {
+      "shape": [
+        126,
+        90
+      ],
+      "case": "wrong-geometry"
+    },
+    {
+      "shape": [
+        126,
+        90
+      ],
+      "case": "missing-slice"
+    },
+    {
+      "shape": [
+        38,
+        64
+      ],
+      "case": "wrong-depth"
+    },
+    {
+      "shape": [
+        38,
+        64
+      ],
+      "case": "wrong-geometry"
+    },
+    {
+      "shape": [
+        38,
+        64
+      ],
+      "case": "missing-slice"
+    },
+    {
+      "shape": [
+        64,
+        30
+      ],
+      "case": "wrong-depth"
+    },
+    {
+      "shape": [
+        64,
+        30
+      ],
+      "case": "wrong-geometry"
+    },
+    {
+      "shape": [
+        64,
+        30
+      ],
+      "case": "missing-slice"
+    }
+  ]
+}

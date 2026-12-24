@@ -310,3 +310,106 @@ mod tests {
         assert_eq!(budget.used(),0);
     }
 }
+
+/// Parser registry provides typed constructors because each framing profile
+/// returns different structured facts. No codec Decode/Encode factory or
+/// claim of generic parser parity. Canonical names follow the reference
+/// parser registrations; aliases select the corresponding bounded profile.
+pub struct ParserCatalog { registry:fm_core::registry::Registry }
+impl ParserCatalog {
+    pub fn new()->Result<Self>{
+        use fm_core::registry::{Availability,Capability,MediaKind,Operation,Provider,RegistryBuilder};
+        let mut b=RegistryBuilder::new();
+        for (name,media,aliases) in [
+            ("aac",MediaKind::Audio,vec!["adts"]),("ac3",MediaKind::Audio,vec!["eac3"]),
+            ("mpegaudio",MediaKind::Audio,vec!["mp1","mp2","mp3"]),
+            ("mpegvideo",MediaKind::Video,vec!["mpeg2video"]),
+            ("h264",MediaKind::Video,vec![]),("hevc",MediaKind::Video,vec![]),
+            ("av1",MediaKind::Video,vec![]),("mpeg4video",MediaKind::Video,vec!["mpeg4"]),
+            ("dca",MediaKind::Audio,vec!["dts"]),("h263",MediaKind::Video,vec![]),
+            ("vp8",MediaKind::Video,vec![]),("vp9",MediaKind::Video,vec![]),("opus",MediaKind::Audio,vec![]),
+        ]{
+            b.register(Capability::new(format!("native.parser.{name}"),name.into(),aliases.into_iter().map(str::to_owned).collect(),
+                media,Operation::Parse,Provider::NativeRust,env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?)?;
+        }
+        Ok(Self{registry:b.freeze()})
+    }
+    pub fn descriptors(&self)->&[fm_core::registry::Capability]{self.registry.list()}
+    fn check(&self,name:&str,media:fm_core::registry::MediaKind,canonical:&str)->Result<()>{
+        use fm_core::registry::{Operation,Provider};
+        let row=self.registry.select(name,media,Operation::Parse,Some(Provider::NativeRust))?;
+        if row.id()!=format!("native.parser.{canonical}"){return Err(MediaError::new(ErrorKind::Unsupported,"wrong parser profile constructor"));}
+        Ok(())
+    }
+    pub fn open_adts(&self,name:&str)->Result<crate::adts::AdtsParser>{
+        self.check(name,fm_core::registry::MediaKind::Audio,"aac")?;Ok(crate::adts::AdtsParser::new())
+    }
+    pub fn open_ac3(&self,name:&str,s:StreamId,e:Epoch,a:Option<i64>,b:MemoryBudget)->Result<crate::ac3_parser::Ac3Parser>{
+        self.check(name,fm_core::registry::MediaKind::Audio,"ac3")?;
+        if name!="ac3"{return Err(MediaError::new(ErrorKind::Unsupported,"AC3 constructor requires ac3"));}
+        Ok(crate::ac3_parser::Ac3Parser::new(s,e,a,b))
+    }
+    pub fn open_eac3(&self,name:&str,s:StreamId,e:Epoch,a:Option<i64>,b:MemoryBudget)->Result<crate::eac3_parser13::Parser>{
+        self.check(name,fm_core::registry::MediaKind::Audio,"ac3")?;
+        if name!="eac3"{return Err(MediaError::new(ErrorKind::Unsupported,"EAC3 constructor requires eac3"));}
+        Ok(crate::eac3_parser13::Parser::new(s,e,a,b))
+    }
+    pub fn open_mpegaudio(&self,name:&str,s:StreamId,e:Epoch,a:Option<i64>,b:MemoryBudget,l:crate::mpeg_audio::MpegLayer)->Result<crate::mpeg_audio::MpegAudioParser>{
+        use crate::mpeg_audio::MpegLayer;
+        self.check(name,fm_core::registry::MediaKind::Audio,"mpegaudio")?;
+        if name!="mpegaudio" && !matches!((name,l),("mp1",MpegLayer::I)|("mp2",MpegLayer::II)|("mp3",MpegLayer::III)){return Err(MediaError::new(ErrorKind::Unsupported,"MPEG audio layer alias mismatch"));}
+        Ok(crate::mpeg_audio::MpegAudioParser::new_layer(s,e,a,b,l))
+    }
+    pub fn open_mpegvideo(&self,name:&str,s:StreamId,e:Epoch,b:MemoryBudget)->Result<crate::mpeg_video_parser08::Mpeg2VideoParser>{
+        self.check(name,fm_core::registry::MediaKind::Video,"mpegvideo")?;Ok(crate::mpeg_video_parser08::Mpeg2VideoParser::new(s,e,b))
+    }
+    pub fn open_h264(&self,name:&str,s:StreamId,e:Epoch,b:MemoryBudget)->Result<crate::h264_parser12::Parser>{
+        self.check(name,fm_core::registry::MediaKind::Video,"h264")?;Ok(crate::h264_parser12::Parser::new(s,e,b))
+    }
+    pub fn open_hevc(&self,name:&str,s:StreamId,e:Epoch,b:MemoryBudget)->Result<crate::hevc_parser14::Parser>{
+        self.check(name,fm_core::registry::MediaKind::Video,"hevc")?;Ok(crate::hevc_parser14::Parser::new(s,e,b))
+    }
+    pub fn open_av1(&self,name:&str,s:StreamId,e:Epoch,b:MemoryBudget)->Result<crate::av1_parser25::Parser>{
+        self.check(name,fm_core::registry::MediaKind::Video,"av1")?;Ok(crate::av1_parser25::Parser::new(s,e,b))
+    }
+    pub fn open_mpeg4(&self,name:&str,s:StreamId,e:Epoch,b:MemoryBudget)->Result<crate::mpeg4_parser25::Parser>{
+        self.check(name,fm_core::registry::MediaKind::Video,"mpeg4video")?;Ok(crate::mpeg4_parser25::Parser::new(s,e,b))
+    }
+    pub fn open_h263(&self,name:&str,s:StreamId,e:Epoch,b:MemoryBudget)->Result<crate::h263_parser25::Parser>{
+        self.check(name,fm_core::registry::MediaKind::Video,"h263")?;Ok(crate::h263_parser25::Parser::new(s,e,b))
+    }
+    pub fn open_vp8(&self,name:&str,s:StreamId,e:Epoch)->Result<crate::vp_parser25::Parser>{
+        self.check(name,fm_core::registry::MediaKind::Video,"vp8")?;Ok(crate::vp_parser25::Parser::new(crate::vp_parser25::Kind::Vp8,s,e))
+    }
+    pub fn open_vp9(&self,name:&str,s:StreamId,e:Epoch)->Result<crate::vp_parser25::Parser>{
+        self.check(name,fm_core::registry::MediaKind::Video,"vp9")?;Ok(crate::vp_parser25::Parser::new(crate::vp_parser25::Kind::Vp9,s,e))
+    }
+    pub fn open_opus(&self,name:&str,s:StreamId,e:Epoch)->Result<crate::opus_parser25::Parser>{
+        self.check(name,fm_core::registry::MediaKind::Audio,"opus")?;Ok(crate::opus_parser25::Parser::new(s,e))
+    }
+    pub fn open_dts(&self,name:&str,s:StreamId,e:Epoch,a:Option<i64>,b:MemoryBudget)->Result<crate::dts_parser25::DtsParser>{
+        self.check(name,fm_core::registry::MediaKind::Audio,"dca")?;Ok(crate::dts_parser25::DtsParser::new(s,e,a,b))
+    }
+}
+
+#[cfg(test)]
+mod registry_tests{
+    use super::*;
+    #[test]fn parser_catalog_is_typed_and_separate(){
+        let c=ParserCatalog::new().unwrap();
+        assert_eq!(c.descriptors().len(),13);
+        assert!(c.descriptors().iter().all(|x|x.operation()==fm_core::registry::Operation::Parse));
+        let b=MemoryBudget::new(1024);
+        assert!(c.open_av1("av1",StreamId(0),Epoch(0),b.clone()).is_ok());
+        assert!(c.open_adts("adts").is_ok());
+        assert!(c.open_h263("h263",StreamId(0),Epoch(0),b.clone()).is_ok());
+        assert!(c.open_vp8("vp8",StreamId(0),Epoch(0)).is_ok());
+        assert!(c.open_vp9("vp9",StreamId(0),Epoch(0)).is_ok());
+        assert!(c.open_vp8("vp9",StreamId(0),Epoch(0)).is_err());
+        assert!(c.open_av1("h264",StreamId(0),Epoch(0),b.clone()).is_err());
+        assert!(c.open_mpeg4("mpeg4",StreamId(0),Epoch(0),b.clone()).is_ok());
+        assert!(c.open_dts("dts",StreamId(0),Epoch(0),None,b.clone()).is_ok());
+        assert!(c.open_ac3("eac3",StreamId(0),Epoch(0),None,b.clone()).is_err());
+        assert!(c.open_mpegaudio("mp2",StreamId(0),Epoch(0),None,b,crate::mpeg_audio::MpegLayer::III).is_err());
+    }
+}

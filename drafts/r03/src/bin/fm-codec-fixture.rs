@@ -222,6 +222,44 @@ fn run_audio_sequence(codec:&str,rate:u32,channels:u16)->Result<Vec<u8>> {
     Ok(output)
 }
 fn run(args:&[String])->Result<Vec<u8>> {
+    if args==["parser-catalog"]||args==["bsf-catalog"] {
+        use std::fmt::Write;
+        let mut out=String::new();
+        if args[0]=="parser-catalog"{
+            let c=fm_r03_draft::parser::ParserCatalog::new()?;
+            for d in c.descriptors(){writeln!(&mut out,"{}\t{}",d.name(),d.id()).map_err(|_|state("parser catalog output"))?;}
+        }else{
+            let c=fm_r03_draft::bsf::BsfCatalog::new()?;
+            for d in c.descriptors(){writeln!(&mut out,"{}\t{}",d.name(),d.id()).map_err(|_|state("BSF catalog output"))?;}
+        }
+        return Ok(out.into_bytes())
+    }
+    if args==["opus-parse"] {
+        let input=read_bound(16*1024*1024)?;
+        return fm_r03_draft::opus_parser25::fixture(&input);
+    }
+    if args.len()==2&&args[0]=="dts-parse"{
+        let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad DTS chunk"))?;
+        let input=read_bound(16*1024*1024)?;
+        return fm_r03_draft::dts_parser25::fixture(&input,chunk);
+    }
+    if args==["chomp"] {
+        let input=read_bound(fm_r03_draft::MAX_CODED_VIDEO_BYTES)?;
+        let budget=MemoryBudget::new(64*1024*1024);
+        let source=Packet::new(StreamId(0),Epoch(0),SharedBytes::copy_from_slice(&budget,&input)?,Default::default(),Default::default())?;
+        let mut b=fm_r03_draft::bsf::BsfCatalog::new()?.open_chomp("chomp",StreamId(0),Epoch(0))?;
+        let packet=b.transform(&source)?;b.finish()?;return Ok(packet.payload().as_slice().to_vec())
+    }
+    if args.len()==2&&args[0]=="av1-td" {
+        use fm_r03_draft::av1_td25::Mode;
+        let mode=match args[1].as_str(){"pass"=>Mode::Pass,"insert"=>Mode::Insert,"remove"=>Mode::Remove,_=>return Err(invalid("bad AV1 temporal delimiter mode"))};
+        let input=read_bound(fm_r03_draft::MAX_CODED_VIDEO_BYTES)?;
+        let budget=MemoryBudget::new(64*1024*1024);
+        let source=Packet::new(StreamId(0),Epoch(0),SharedBytes::copy_from_slice(&budget,&input)?,Default::default(),Default::default())?;
+        let mut b=fm_r03_draft::bsf::BsfCatalog::new()?.open_av1_td("av1_metadata",mode,budget,StreamId(0),Epoch(0))?;
+        let packet=b.transform(&source)?;b.finish()?;return Ok(packet.payload().as_slice().to_vec())
+    }
+
     if args.len()==3&&args[0]=="bmp-indexed-encode" {
         let width=args[1].parse::<u32>().map_err(|_|invalid("bad BMP width"))?;
         let height=args[2].parse::<u32>().map_err(|_|invalid("bad BMP height"))?;
@@ -243,12 +281,46 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let input=read_bound(fm_r03_draft::MAX_CODED_VIDEO_BYTES)?;
         return fm_r03_draft::mpeg_intra_decode13::decode_sequence(&args[1],&input,VideoShape{width,height,format:PixelId::Yuv420p8},count);
     }
+    if args.len()==1&&matches!(args[0].as_str(),"vp8-parse"|"vp9-parse"){
+        use fm_r03_draft::parser::ParserCatalog;use fm_core::cancellation::CancellationSource;
+        let input=read_bound(16*1024*1024)?;let mut pos=0;let mut out=Vec::new();let mut count=0usize;
+        let token=CancellationSource::new(None).token();let c=ParserCatalog::new()?;
+        let p=if args[0]=="vp8-parse"{c.open_vp8("vp8",StreamId(0),Epoch(0))?}else{c.open_vp9("vp9",StreamId(0),Epoch(0))?};
+        let budget=MemoryBudget::new(4*1024*1024);
+        while pos<input.len(){
+            let header=input.get(pos..pos+12).ok_or_else(||invalid("VP caller extent header"))?;
+            let off=u64::from_be_bytes(header[..8].try_into().unwrap());let n=u32::from_be_bytes(header[8..].try_into().unwrap())as usize;pos+=12;
+            let data=input.get(pos..pos.checked_add(n).ok_or_else(||invalid("VP caller extent overflow"))?).ok_or_else(||invalid("VP caller extent truncated"))?;pos+=n;
+            count+=1;if count>8192{return Err(invalid("VP packet count cap"))}
+            let q=Packet::new(StreamId(0),Epoch(0),SharedBytes::copy_from_slice(&budget,data)?,PacketHeader{position:Some(off),..Default::default()},Default::default())?;
+            let a=p.parse(&q,&token)?;if a.packet.position()!=Some(off)||a.packet.pts().is_some()||a.packet.dts().is_some()||a.packet.duration().is_some()||a.packet.payload().as_slice()!=data{return Err(state("VP parser altered caller packet"))}
+            out.extend_from_slice(&off.to_be_bytes());out.extend_from_slice(&(n as u32).to_be_bytes());out.push(u8::from(a.key));out.extend_from_slice(a.packet.payload().as_slice());
+        }
+        return Ok(out);
+    }
+    if (args.len()==1||args.len()==2)&&args[0]=="av1-parse"{
+        use fm_r03_draft::av1_parser25::AccessUnit;use fm_r03_draft::parser::ParserCatalog;use fm_core::cancellation::CancellationSource;
+        let chunk=if args.len()==2{args[1].parse::<usize>().map_err(|_|invalid("bad AV1 chunk"))?}else{17};
+        if !(1..=65536).contains(&chunk){return Err(invalid("AV1 chunk outside 1..65536"))}
+        let input=read_bound(16*1024*1024)?;let mut pos=0;let mut out=Vec::new();let mut count=0usize;
+        let token=CancellationSource::new(None).token();let mut p=ParserCatalog::new()?.open_av1("av1",StreamId(0),Epoch(0),MemoryBudget::new(2*1024*1024))?;
+        let mut record=|a:AccessUnit|->Result<()>{
+            count+=1;if count>8192{return Err(invalid("AV1 output count cap"))}
+            let q=a.packet;if q.pts().is_some()||q.dts().is_some()||q.duration().is_some()||q.position()!=Some(a.epoch_byte_offset){return Err(state("AV1 parser invented timing"))}
+            out.extend_from_slice(&a.epoch_byte_offset.to_be_bytes());out.extend_from_slice(&(q.payload().len() as u32).to_be_bytes());out.push(u8::from(q.flags().key));out.extend_from_slice(q.payload().as_slice());Ok(())
+        };
+        while pos<input.len(){let end=(pos+chunk).min(input.len());let fed=p.feed(&input[pos..end],&token)?;pos+=fed.consumed;
+            match p.pull(&token)?{PullOutcome::Item(a)=>record(a)?,PullOutcome::NeedInput if fed.consumed>0=>{},_=>return Err(state("AV1 parser failed to progress"))}
+        }
+        p.finish(&token)?;loop{match p.pull(&token)?{PullOutcome::Item(a)=>record(a)?,PullOutcome::Eof=>break,PullOutcome::NeedInput=>return Err(state("AV1 parser input after finish"))}}
+        return Ok(out);
+    }
     if (args.len()==1||args.len()==2)&&args[0]=="hevc-parse"{
-        use fm_r03_draft::hevc_parser14::{Parser,AccessUnit};use fm_core::cancellation::CancellationSource;
+        use fm_r03_draft::hevc_parser14::AccessUnit;use fm_core::cancellation::CancellationSource;
         let chunk=if args.len()==2{args[1].parse::<usize>().map_err(|_|invalid("bad HEVC chunk"))?}else{17};
         if !(1..=65536).contains(&chunk){return Err(invalid("HEVC chunk outside 1..65536"))}
         let input=read_bound(16*1024*1024)?;let mut pos=0;let mut out=Vec::new();let mut count=0usize;
-        let token=CancellationSource::new(None).token();let mut p=Parser::new(StreamId(0),Epoch(0),MemoryBudget::new(2*1024*1024));
+        let token=CancellationSource::new(None).token();let mut p=fm_r03_draft::parser::ParserCatalog::new()?.open_hevc("hevc",StreamId(0),Epoch(0),MemoryBudget::new(2*1024*1024))?;
         let mut record=|a:AccessUnit|->Result<()>{
             count+=1;if count>8192{return Err(invalid("HEVC output count cap"))}
             let q=a.packet;if q.pts().is_some()||q.dts().is_some()||q.duration().is_some(){return Err(state("HEVC parser invented timing"))}
@@ -291,12 +363,12 @@ fn run(args:&[String])->Result<Vec<u8>> {
     }
 
     if (args.len()==1||args.len()==2)&&args[0]=="eac3-parse"{
-        use fm_r03_draft::eac3_parser13::{Parser,AccessUnit};
+        use fm_r03_draft::eac3_parser13::AccessUnit;
         use fm_core::cancellation::CancellationSource;
         let chunk=if args.len()==2{args[1].parse::<usize>().map_err(|_|invalid("bad EAC3 chunk"))?}else{17};
         if !(1..=65536).contains(&chunk){return Err(invalid("EAC3 chunk outside 1..65536"))}
         let input=read_bound(16*1024*1024)?;let mut pos=0;let mut out=Vec::new();let mut count=0usize;
-        let token=CancellationSource::new(None).token();let mut p=Parser::new(StreamId(0),Epoch(0),Some(0),MemoryBudget::new(8192));
+        let token=CancellationSource::new(None).token();let mut p=fm_r03_draft::parser::ParserCatalog::new()?.open_eac3("eac3",StreamId(0),Epoch(0),Some(0),MemoryBudget::new(8192))?;
         let mut record=|a:AccessUnit|->Result<()>{
             count+=1;if count>8192{return Err(invalid("EAC3 record cap"))}
             let q=a.packet;let h=a.header;let pts=q.pts().ok_or_else(||state("missing EAC3 PTS"))?;
@@ -341,13 +413,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         return fm_r03_draft::dolby12::fixture_encode(&args[1],rate,channels,pts,&input);
     }
     if (args.len()==1||args.len()==2)&&args[0]=="h264-parse"{
-        use fm_r03_draft::h264_parser12::{Parser,AccessUnit};
+        use fm_r03_draft::h264_parser12::AccessUnit;
         use fm_core::cancellation::CancellationSource;
         let chunk=if args.len()==2{args[1].parse::<usize>().map_err(|_|invalid("bad AVC chunk"))?}else{17};
         if !(1..=65536).contains(&chunk){return Err(invalid("AVC chunk outside 1..65536"))}
         let input=read_bound(16*1024*1024)?;let mut pos=0;let mut out=Vec::new();let mut count=0usize;
         let token=CancellationSource::new(None).token();
-        let mut p=Parser::new(StreamId(0),Epoch(0),MemoryBudget::new(2*1024*1024));
+        let mut p=fm_r03_draft::parser::ParserCatalog::new()?.open_h264("h264",StreamId(0),Epoch(0),MemoryBudget::new(2*1024*1024))?;
         let mut record=|a:AccessUnit|->Result<()>{
             count+=1;if count>8192{return Err(invalid("AVC output count cap"))}
             let q=a.packet;if q.pts().is_some()||q.dts().is_some()||q.duration().is_some(){return Err(state("AVC parser invented timing"))}
@@ -443,14 +515,56 @@ fn run(args:&[String])->Result<Vec<u8>> {
     if args.len()==4&&args[0]=="audio-sequence-decode" {
         return run_audio_sequence(&args[1],args[2].parse().map_err(|_|invalid("bad rate"))?,args[3].parse().map_err(|_|invalid("bad channels"))?)
     }
+    if (args.len()==1||args.len()==2)&&args[0]=="h263-parse" {
+        use fm_r03_draft::h263_parser25::AccessUnit;use fm_core::cancellation::CancellationSource;
+        let chunk=if args.len()==2{args[1].parse::<usize>().map_err(|_|invalid("bad H263 chunk"))?}else{17};
+        if !(1..=65536).contains(&chunk){return Err(invalid("H263 chunk outside 1..65536"));}
+        let input=read_bound(16*1024*1024)?;let token=CancellationSource::new(None).token();
+        let mut p=fm_r03_draft::parser::ParserCatalog::new()?.open_h263("h263",StreamId(0),Epoch(0),MemoryBudget::new(2*1024*1024))?;let mut pos=0;let mut out=Vec::new();let mut count=0usize;
+        let mut record=|a:AccessUnit|->Result<()>{
+            count+=1;if count>8192{return Err(invalid("H263 AU count cap"));}
+            let q=a.packet;if q.pts().is_some()||q.dts().is_some()||q.duration().is_some(){return Err(state("H263 parser invented timing"));}
+            out.extend_from_slice(&a.epoch_byte_offset.to_be_bytes());
+            out.extend_from_slice(&(q.payload().len() as u32).to_be_bytes());
+            out.push(u8::from(a.intra));out.push(u8::from(q.flags().key));out.push(a.temporal_reference);out.push(a.quantizer);
+            for v in [a.width,a.height]{out.extend_from_slice(&v.to_be_bytes());}
+            out.extend_from_slice(q.payload().as_slice());Ok(())
+        };
+        while pos<input.len(){let end=(pos+chunk).min(input.len());let fed=p.feed(&input[pos..end],&token)?;pos+=fed.consumed;
+            match p.pull(&token)?{PullOutcome::Item(a)=>record(a)?,PullOutcome::NeedInput if fed.consumed>0=>{},_=>return Err(state("H263 parser failed to progress"))}
+        }
+        p.finish(&token)?;loop{match p.pull(&token)?{PullOutcome::Item(a)=>record(a)?,PullOutcome::Eof=>break,PullOutcome::NeedInput=>return Err(state("H263 parser requested input after finish"))}}
+        return Ok(out);
+    }
+    if (args.len()==1||args.len()==2)&&args[0]=="mpeg4-parse" {
+        use fm_r03_draft::mpeg4_parser25::AccessUnit;use fm_core::cancellation::CancellationSource;
+        let chunk=if args.len()==2{args[1].parse::<usize>().map_err(|_|invalid("bad MPEG4 chunk"))?}else{17};
+        if !(1..=65536).contains(&chunk){return Err(invalid("MPEG4 chunk outside 1..65536"));}
+        let input=read_bound(16*1024*1024)?;let token=CancellationSource::new(None).token();
+        let mut p=fm_r03_draft::parser::ParserCatalog::new()?.open_mpeg4("mpeg4",StreamId(0),Epoch(0),MemoryBudget::new(2*1024*1024))?;let mut pos=0;let mut out=Vec::new();let mut count=0usize;
+        let mut record=|a:AccessUnit|->Result<()>{
+            count+=1;if count>8192{return Err(invalid("MPEG4 AU count cap"));}
+            let q=a.packet;if q.pts().is_some()||q.dts().is_some()||q.duration().is_some(){return Err(state("MPEG4 parser invented timing"));}
+            out.extend_from_slice(&a.epoch_byte_offset.to_be_bytes());
+            out.extend_from_slice(&(q.payload().len() as u32).to_be_bytes());
+            out.push(a.picture_type);out.push(u8::from(q.flags().key));out.push(u8::from(a.vop_coded));
+            for v in [a.width,a.height,a.time_increment_resolution,a.modulo_time_base,a.vop_time_increment]{out.extend_from_slice(&v.to_be_bytes());}
+            out.extend_from_slice(q.payload().as_slice());Ok(())
+        };
+        while pos<input.len(){let end=(pos+chunk).min(input.len());let fed=p.feed(&input[pos..end],&token)?;pos+=fed.consumed;
+            match p.pull(&token)?{PullOutcome::Item(a)=>record(a)?,PullOutcome::NeedInput if fed.consumed>0=>{},_=>return Err(state("MPEG4 parser failed to progress"))}
+        }
+        p.finish(&token)?;loop{match p.pull(&token)?{PullOutcome::Item(a)=>record(a)?,PullOutcome::Eof=>break,PullOutcome::NeedInput=>return Err(state("MPEG4 parser requested input after finish"))}}
+        return Ok(out);
+    }
     if (args.len()==1||args.len()==2)&&args[0]=="mpeg2-parse" {
-        use fm_r03_draft::mpeg_video_parser08::{Mpeg2VideoParser,Mpeg2AccessUnit};
+        use fm_r03_draft::mpeg_video_parser08::Mpeg2AccessUnit;
         use fm_core::cancellation::CancellationSource;
         let chunk=if args.len()==2 {args[1].parse::<usize>().map_err(|_|invalid("bad MPEG-2 fixture chunk"))?}else{17};
         if !(1..=65536).contains(&chunk){return Err(invalid("MPEG-2 fixture chunk outside 1..65536"));}
         let input=read_bound(16*1024*1024)?;
         let token=CancellationSource::new(None).token();
-        let mut parser=Mpeg2VideoParser::new(StreamId(0),Epoch(0),MemoryBudget::new(2*1024*1024));
+        let mut parser=fm_r03_draft::parser::ParserCatalog::new()?.open_mpegvideo("mpegvideo",StreamId(0),Epoch(0),MemoryBudget::new(2*1024*1024))?;
         let mut pos=0;let mut output=Vec::new();let mut count=0usize;
         let mut record=|au:Mpeg2AccessUnit|->Result<()>{
             count+=1;if count>8192{return Err(invalid("MPEG-2 fixture access-unit count limit"));}
@@ -485,11 +599,10 @@ fn run(args:&[String])->Result<Vec<u8>> {
         return Ok(output)
     }
     if args==["ac3-parse"] {
-        use fm_r03_draft::ac3_parser::Ac3Parser;
         use fm_core::cancellation::CancellationSource;
         let input=read_bound(16*1024*1024)?;
         let token=CancellationSource::new(None).token();
-        let mut parser=Ac3Parser::new(StreamId(0),Epoch(0),Some(0),MemoryBudget::new(8192));
+        let mut parser=fm_r03_draft::parser::ParserCatalog::new()?.open_ac3("ac3",StreamId(0),Epoch(0),Some(0),MemoryBudget::new(8192))?;
         let mut p=0;let mut output=String::new();
         while p<input.len(){
             let end=(p+17).min(input.len());
@@ -509,6 +622,19 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let mut out=String::new();
         for row in c.descriptors(){out.push_str(row.name());out.push('\t');out.push_str(&format!("{:?}",row.operation()));out.push('\n');}
         return Ok(out.into_bytes())
+    }
+    if args.len()==3 && args[0]=="extract-extradata" {
+        use fm_r03_draft::extract_extra25::{Codec,Mode};
+        let codec=match args[1].as_str(){"h264"=>Codec::Avc,"hevc"=>Codec::Hevc,_=>return Err(invalid("extract codec"))};
+        let mode=match args[2].as_str(){"keep"=>Mode::Keep,"remove"=>Mode::Remove,_=>return Err(invalid("extract mode"))};
+        let input=read_bound(fm_r03_draft::MAX_CODED_VIDEO_BYTES)?;
+        let budget=MemoryBudget::new(64*1024*1024);
+        let p=Packet::new(StreamId(0),Epoch(0),SharedBytes::copy_from_slice(&budget,&input)?,Default::default(),Default::default())?;
+        let mut f=fm_r03_draft::bsf::BsfCatalog::new()?.open_extract_extra("extract_extradata",codec,mode,budget,StreamId(0),Epoch(0))?;
+        let out=f.transform(&p)?;f.finish()?;
+        let extra=out.side_data().first().map_or(&[] as &[u8],|s|s.data.as_slice());
+        let mut record=(extra.len() as u32).to_be_bytes().to_vec();
+        record.extend_from_slice(extra);record.extend_from_slice(out.payload().as_slice());return Ok(record)
     }
     if args==["hevc-bsf"] {
         let input=read_bound(fm_r03_draft::MAX_CODED_VIDEO_BYTES)?;
@@ -618,7 +744,7 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad PTS"))?;
         return run_codec("encode","tta",rate,channels,pts,None)
     }
-    if args.len()==3 && args[0]=="mpeg2-dump-extra" {
+    if args.len()==3 && matches!(args[0].as_str(),"mpeg2-dump-extra"|"mpeg2-remove-extra") {
         use fm_r03_draft::mpeg2_extra::Frequency;
         let frequency=match args[1].as_str(){"key"=>Frequency::Keyframes,"all"=>Frequency::All,_=>return Err(invalid("bad dump_extra frequency"))};
         let key=match args[2].as_str(){"0"=>false,"1"=>true,_=>return Err(invalid("bad key flag"))};
@@ -630,18 +756,22 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let sample=input.get(end..).ok_or_else(||invalid("missing sample"))?;
         let budget=MemoryBudget::new(64*1024*1024);
         let source=Packet::new(StreamId(0),Epoch(0),SharedBytes::copy_from_slice(&budget,sample)?,PacketHeader{flags:fm_core::packet::PacketFlags{key,..Default::default()},..Default::default()},Default::default())?;
+        if args[0]=="mpeg2-remove-extra" {
+            let mut b=fm_r03_draft::bsf::BsfCatalog::new()?.open_remove_extra("remove_extra",config,frequency,budget,StreamId(0),Epoch(0))?;
+            let packet=b.transform(&source)?;b.finish()?;return Ok(packet.payload().as_slice().to_vec())
+        }
         let mut b=fm_r03_draft::bsf::BsfCatalog::new()?.open_dump_extra("dump_extra",config,frequency,budget,StreamId(0),Epoch(0))?;
         let packet=b.transform(&source)?;b.finish()?;return Ok(packet.payload().as_slice().to_vec())
     }
     if (args.len()==1||args.len()==2) && matches!(args[0].as_str(),"mp1-parse"|"mp2-parse"|"mp3-parse") {
-        use fm_r03_draft::mpeg_audio::{MpegAudioParser,MpegLayer};
+        use fm_r03_draft::mpeg_audio::MpegLayer;
         use fm_core::cancellation::CancellationSource;
         let input=read_bound(16*1024*1024)?;
         let token=CancellationSource::new(None).token();
         let layer=match args[0].as_str(){"mp1-parse"=>MpegLayer::I,"mp2-parse"=>MpegLayer::II,_=>MpegLayer::III};
         let chunk=if args.len()==2{args[1].parse::<usize>().map_err(|_|invalid("bad MPEG audio chunk"))?}else{17};
         if !(1..=65536).contains(&chunk){return Err(invalid("MPEG audio chunk outside 1..65536"));}
-        let mut parser=MpegAudioParser::new_layer(StreamId(0),Epoch(0),Some(0),MemoryBudget::new(4096),layer);
+        let mut parser=fm_r03_draft::parser::ParserCatalog::new()?.open_mpegaudio("mpegaudio",StreamId(0),Epoch(0),Some(0),MemoryBudget::new(4096),layer)?;
         let mut p=0;let mut output=String::new();
         while p<input.len(){
             let end=(p+chunk).min(input.len());

@@ -1,0 +1,81 @@
+{
+  "status": "PASS_BOUNDED",
+  "passed": 12,
+  "candidate_sha256": "1bef56943177d4b832974fa96b2c4a9407e7b5d441acc9739e1a5a6aa90d896f",
+  "reference_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "reference_version": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "cases": [
+    {
+      "channels": 1,
+      "rate": 8000,
+      "frames": 5,
+      "pcm_sha256": "d3359bf7a52c09b2fcb8edb88bc607a917ebd543e795bf18bf924d14b9defa10"
+    },
+    {
+      "channels": 1,
+      "rate": 8000,
+      "frames": 129,
+      "pcm_sha256": "180863a625b9cdb44b81f10a01ca65b73f6eadaf8bd3a264d056e27b052fb167"
+    },
+    {
+      "channels": 1,
+      "rate": 8000,
+      "frames": 401,
+      "pcm_sha256": "e67676cc5645768d5a158fbdfdab3dd4db00dde1dccfa456b8c1d9951a15b8fd"
+    },
+    {
+      "channels": 1,
+      "rate": 44100,
+      "frames": 5,
+      "pcm_sha256": "d3359bf7a52c09b2fcb8edb88bc607a917ebd543e795bf18bf924d14b9defa10"
+    },
+    {
+      "channels": 1,
+      "rate": 44100,
+      "frames": 129,
+      "pcm_sha256": "180863a625b9cdb44b81f10a01ca65b73f6eadaf8bd3a264d056e27b052fb167"
+    },
+    {
+      "channels": 1,
+      "rate": 44100,
+      "frames": 401,
+      "pcm_sha256": "e67676cc5645768d5a158fbdfdab3dd4db00dde1dccfa456b8c1d9951a15b8fd"
+    },
+    {
+      "channels": 2,
+      "rate": 8000,
+      "frames": 5,
+      "pcm_sha256": "398889ce653e86c6bf72494ffcaabfdc29f50e2c0eddb048650366fca44c9106"
+    },
+    {
+      "channels": 2,
+      "rate": 8000,
+      "frames": 129,
+      "pcm_sha256": "9767432be6b2bd32b6958a0520f271ad613763ec718c8bc0b43de7cde2bcb4ee"
+    },
+    {
+      "channels": 2,
+      "rate": 8000,
+      "frames": 401,
+      "pcm_sha256": "e535aa234c8edf74810f2c49993c9f5cf78bddac86567d267464cd62c3c77801"
+    },
+    {
+      "channels": 2,
+      "rate": 44100,
+      "frames": 5,
+      "pcm_sha256": "398889ce653e86c6bf72494ffcaabfdc29f50e2c0eddb048650366fca44c9106"
+    },
+    {
+      "channels": 2,
+      "rate": 44100,
+      "frames": 129,
+      "pcm_sha256": "9767432be6b2bd32b6958a0520f271ad613763ec718c8bc0b43de7cde2bcb4ee"
+    },
+    {
+      "channels": 2,
+      "rate": 44100,
+      "frames": 401,
+      "pcm_sha256": "e535aa234c8edf74810f2c49993c9f5cf78bddac86567d267464cd62c3c77801"
+    }
+  ]
+}

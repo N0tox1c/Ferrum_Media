@@ -1,0 +1,73 @@
+{
+  "status": "PASS_BOUNDED",
+  "candidate_sha256": "8f03efba8ffb7eadde8cce72f3021af6eb210c44da5a153480be08572d0e20df",
+  "reference_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "reference_version": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "passed": 8,
+  "cases": [
+    {
+      "fmt": "gray",
+      "width": 1,
+      "height": 1,
+      "operation": "native-decodes-reference",
+      "samples": 1,
+      "raster_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "fmt": "gray",
+      "width": 1,
+      "height": 1,
+      "operation": "reference-decodes-native",
+      "samples": 1,
+      "raster_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "fmt": "gray",
+      "width": 17,
+      "height": 19,
+      "operation": "native-decodes-reference",
+      "samples": 323,
+      "raster_sha256": "f360f2d8849fce9a5d4c19ff03ab641a16f5702cfde4f30c13bacf583c9e7639"
+    },
+    {
+      "fmt": "gray",
+      "width": 17,
+      "height": 19,
+      "operation": "reference-decodes-native",
+      "samples": 323,
+      "raster_sha256": "f360f2d8849fce9a5d4c19ff03ab641a16f5702cfde4f30c13bacf583c9e7639"
+    },
+    {
+      "fmt": "gray",
+      "width": 24,
+      "height": 3,
+      "operation": "native-decodes-reference",
+      "samples": 72,
+      "raster_sha256": "dc63dad33ebe08420f38f4e0acd2415e12d4ab41644a0ff3192240c48bf0fe43"
+    },
+    {
+      "fmt": "gray",
+      "width": 24,
+      "height": 3,
+      "operation": "reference-decodes-native",
+      "samples": 72,
+      "raster_sha256": "dc63dad33ebe08420f38f4e0acd2415e12d4ab41644a0ff3192240c48bf0fe43"
+    },
+    {
+      "fmt": "gray",
+      "width": 256,
+      "height": 3,
+      "operation": "native-decodes-reference",
+      "samples": 768,
+      "raster_sha256": "efad86ea8d8164f41eb571d15b31ca02157a9e218917d0be5a8b30654801e504"
+    },
+    {
+      "fmt": "gray",
+      "width": 256,
+      "height": 3,
+      "operation": "reference-decodes-native",
+      "samples": 768,
+      "raster_sha256": "efad86ea8d8164f41eb571d15b31ca02157a9e218917d0be5a8b30654801e504"
+    }
+  ]
+}

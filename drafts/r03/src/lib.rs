@@ -94,6 +94,7 @@ pub mod ac3_parser;
 pub mod lossless_video08;
 pub mod packed_video;
 pub mod mpeg_video_parser08;
+pub mod mpeg4_parser25;
 pub mod av1_encode;
 pub mod av1_sequence09;
 pub mod h264_encode09;
@@ -160,3 +161,19 @@ pub mod v210x23;
 pub mod fits24;
 
 pub mod avui24;
+
+pub mod av1_parser25;
+
+pub mod dts_parser25;
+
+pub mod packet_bsf25;
+
+pub mod h263_parser25;
+
+pub mod extract_extra25;
+
+pub mod av1_td25;
+
+pub mod vp_parser25;
+
+pub mod opus_parser25;

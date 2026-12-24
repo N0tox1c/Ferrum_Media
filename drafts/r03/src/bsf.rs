@@ -24,9 +24,37 @@ impl BsfCatalog {
         b.register(Capability::new("native.vp9_superframe_split".into(),"vp9_superframe_split".into(),vec![],
             MediaKind::Video,Operation::BitstreamFilter,Provider::NativeRust,
             env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?)?;
+        b.register(Capability::new("native.extract_extradata".into(),"extract_extradata".into(),vec![],
+            MediaKind::Video,Operation::BitstreamFilter,Provider::NativeRust,
+            env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?)?;
+        for (name,media) in [("chomp",MediaKind::Data),("remove_extra",MediaKind::Video),("av1_metadata",MediaKind::Video)] {
+            b.register(Capability::new(format!("native.{name}"),name.into(),vec![],
+                media,Operation::BitstreamFilter,Provider::NativeRust,
+                env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?)?;
+        }
         Ok(Self{registry:b.freeze()})
     }
     pub fn descriptors(&self)->&[Capability]{self.registry.list()}
+    pub fn open_chomp(&self,name:&str,stream:StreamId,epoch:Epoch)->Result<crate::packet_bsf25::PacketFilter>{
+        let d=self.registry.select(name,MediaKind::Data,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
+        if d.id()!="native.chomp"{return Err(MediaError::new(ErrorKind::Unsupported,"wrong chomp BSF profile"));}
+        Ok(crate::packet_bsf25::PacketFilter::chomp(stream,epoch))
+    }
+    pub fn open_remove_extra(&self,name:&str,extra:&[u8],frequency:crate::mpeg2_extra::Frequency,budget:fm_core::MemoryBudget,stream:StreamId,epoch:Epoch)->Result<crate::packet_bsf25::PacketFilter>{
+        let d=self.registry.select(name,MediaKind::Video,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
+        if d.id()!="native.remove_extra"{return Err(MediaError::new(ErrorKind::Unsupported,"wrong remove_extra BSF profile"));}
+        crate::packet_bsf25::PacketFilter::remove_extra(extra,frequency,budget,stream,epoch)
+    }
+    pub fn open_av1_td(&self,name:&str,mode:crate::av1_td25::Mode,budget:fm_core::MemoryBudget,stream:StreamId,epoch:Epoch)->Result<crate::av1_td25::TemporalDelimiter>{
+        let d=self.registry.select(name,MediaKind::Video,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
+        if d.id()!="native.av1_metadata"{return Err(MediaError::new(ErrorKind::Unsupported,"wrong AV1 TD BSF profile"));}
+        Ok(crate::av1_td25::TemporalDelimiter::new(mode,budget,stream,epoch))
+    }
+    pub fn open_extract_extra(&self,name:&str,codec:crate::extract_extra25::Codec,mode:crate::extract_extra25::Mode,budget:fm_core::MemoryBudget,stream:StreamId,epoch:Epoch)->Result<crate::extract_extra25::ExtractExtra>{
+        let d=self.registry.select(name,MediaKind::Video,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
+        if d.id()!="native.extract_extradata"{return Err(MediaError::new(ErrorKind::Internal,"no executable extradata extractor for descriptor"));}
+        Ok(crate::extract_extra25::ExtractExtra::new(codec,mode,budget,stream,epoch))
+    }
     pub fn open_vp9_split(&self,name:&str,stream:StreamId,epoch:Epoch)->Result<crate::vp9_superframe11::Split>{
         let d=self.registry.select(name,MediaKind::Video,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
         if d.id()!="native.vp9_superframe_split"{return Err(MediaError::new(ErrorKind::Internal,"no executable VP9 splitter for descriptor"));}
@@ -149,7 +177,8 @@ mod tests{
     #[test]
     fn registered_exact_selection_configuration_epoch_and_zero_copy(){
         let c=BsfCatalog::new().unwrap();
-        assert_eq!(c.descriptors().len(),5);
+        assert!(c.descriptors().iter().any(|d|d.id()=="native.extract_extradata"));
+        assert_eq!(c.descriptors().len(),9);
         assert!(c.open("unknown",StreamId(1),Epoch(0)).is_err());
         let mut f=c.open("aac_adtstoasc",StreamId(1),Epoch(0)).unwrap();
         let p=packet(Epoch(0),3);
