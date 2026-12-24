@@ -1,5 +1,5 @@
-//! Apple Lossless packet codec. One 16/24-bit SCE/CPE per packet, with optional shifted
-//! low bytes for 24-bit decode; no extra channel elements. Adaptive Rice zero runs and type-0 FIR;
+//! Apple Lossless packet codec. Canonical 16/24-bit SCE/CPE groups for 1–7 channels, with optional shifted
+//! low bytes for 24-bit decode; no extra or reordered channel elements. Adaptive Rice zero runs and type-0 FIR;
 //! PCM escape packets use the same timing and signed integer contract. Mono PCM32 decode
 //! also admits type-0 predictors of order 0/31 and 0/8/16 shifted low bits. No muxer.
 use fm_core::codec::{PullOutcome,SubmitStatus};
@@ -19,6 +19,12 @@ fn cap(s:&'static str)->MediaError{MediaError::new(ErrorKind::ResourceLimit,s)}
 fn unsup(s:&'static str)->MediaError{MediaError::new(ErrorKind::Unsupported,s)}
 #[derive(Clone,Copy,Debug,Eq,PartialEq)]
 pub struct Config{frames:usize,pb:u32,mb:u32,kb:u8,ch:u16,rate:u32,max_packet:usize,bits:u8}
+pub fn channel_layout(ch:u16)->Result<ChannelLayout>{
+    use fm_core::frame::Speaker::*; match ch{
+      4=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,BackCenter]),
+      7=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,LowFrequency,BackLeft,BackRight,BackCenter]),
+      1|2|3|5|6=>crate::flac::channel_layout(ch),_=>Err(unsup("ALAC layout"))}
+}
 impl Config{
     pub fn parse(h:&[u8])->Result<Self>{
         let h=match h.len(){24=>h,36 if h[..12]==[0,0,0,36,b'a',b'l',b'a',b'c',0,0,0,0]=>&h[12..],
@@ -26,15 +32,15 @@ impl Config{
         let u32at=|i:usize|u32::from_be_bytes([h[i],h[i+1],h[i+2],h[i+3]]);
         let frames=u32at(0) as usize;let ch=u16::from(h[9]);let rate=u32at(20);
         if frames==0||frames>MAX_FRAMES{return Err(cap("ALAC configured block extent"))}
-        if h[4]!=0||!matches!(h[5],16|24|32)||(h[5]==32&&ch!=1)||!(1..=2).contains(&ch)||!(1..=384_000).contains(&rate)
-            ||!(1..=14).contains(&h[8]){return Err(unsup("ALAC requires v0 PCM16/24 one/two channels or PCM32 mono and bounded Rice parameters"))}
+        if h[4]!=0||!matches!(h[5],16|24|32)||(h[5]==32&&ch!=1)||!(1..=7).contains(&ch)||!(1..=384_000).contains(&rate)
+            ||!(1..=14).contains(&h[8]){return Err(unsup("ALAC requires v0 PCM16/24 one to seven canonical channels or PCM32 mono and bounded Rice parameters"))}
         // maxRun is informational; maxFrameBytes=0 denotes unknown.
         let stated=u32at(12) as usize;
         // A selected configuration must admit at least the canonical one-sample
         // escape frame (23 header bits, optional explicit 32-bit count, PCM,
         // three END bits, then byte alignment). More constrained bespoke
         // descriptors are unsupported, not declared intrinsically malformed.
-        let min_escape=(23+32*usize::from(frames!=1)+usize::from(h[5])*usize::from(ch)+3+7)/8;
+        let min_escape=((23+32*usize::from(frames!=1))*elements(ch)?.len()+usize::from(h[5])*usize::from(ch)+3+7)/8;
         if stated!=0 && stated<min_escape{return Err(unsup("ALAC configured packet cap below supported one-sample escape"))}
         Ok(Self{frames,ch,rate,bits:h[5],pb:h[6].into(),mb:h[7].into(),kb:h[8],max_packet:if stated==0{MAX_CODED_BYTES}else{stated.min(MAX_CODED_BYTES)}})
     }
@@ -125,8 +131,24 @@ pub fn decode_block(c:Config,buf:&[u8],expected:usize)->Result<Vec<i16>>{
 pub fn decode_wide(c:Config,buf:&[u8],expected:usize)->Result<Vec<i32>>{
     if buf.is_empty()||buf.len()>c.max_packet{return Err(cap("ALAC packet size outside configured cap"))}
     if expected==0||expected>c.frames{return Err(bad("ALAC sample count outside configuration"))}
-    let mut b=Bits{buf,pos:0};
-    if b.get(3)?!=u32::from(c.ch-1)||b.get(4)?!=0||b.get(12)?!=0{return Err(unsup("ALAC requires one matching element with instance zero"))}
+    let mut b=Bits{buf,pos:0};let ch=c.ch as usize;let mut out=vec_n(expected*ch)?;
+    for &(instance,lanes) in elements(c.ch)?{
+        let part=element(Config{ch:lanes.len() as u16,..c},&mut b,expected,instance)?;
+        for (frame,x) in part.chunks_exact(lanes.len()).enumerate(){for (j,&k) in lanes.iter().enumerate(){out[frame*ch+k]=x[j];}}
+    }
+    if b.get(3)?!=7{return Err(bad("missing ALAC end element"))}
+    let pad=(8-b.pos%8)%8;
+    if b.get(pad as u8)?!=0||b.pos!=buf.len()*8{return Err(bad("ALAC trailing data or nonzero padding"))}
+    Ok(out)
+}
+fn elements(ch:u16)->Result<&'static [(u32,&'static [usize])]>{
+    Ok(match ch{1=>&[(0,&[0])],2=>&[(0,&[0,1])],3=>&[(0,&[2]),(0,&[0,1])],
+    4=>&[(0,&[2]),(0,&[0,1]),(1,&[3])],5=>&[(0,&[2]),(0,&[0,1]),(1,&[3,4])],
+    6=>&[(0,&[2]),(0,&[0,1]),(1,&[4,5]),(1,&[3])],
+    7=>&[(0,&[2]),(0,&[0,1]),(1,&[4,5]),(1,&[6]),(2,&[3])],_=>return Err(unsup("ALAC layout"))})
+}
+fn element(c:Config,b:&mut Bits<'_>,expected:usize,instance:u32)->Result<Vec<i32>>{
+    if b.get(3)?!=u32::from(c.ch-1)||b.get(4)?!=instance||b.get(12)?!=0{return Err(unsup("ALAC requires one matching element with instance zero"))}
     let partial=b.get(1)?!=0;let low_bits=b.get(2)? as u8*8;
     if low_bits>(if c.bits==32{16}else{8}) || (c.bits==16&&low_bits!=0){return Err(unsup("ALAC unsupported shifted low-byte extent"))}
     let escape=b.get(1)?!=0;
@@ -140,12 +162,12 @@ pub fn decode_wide(c:Config,buf:&[u8],expected:usize)->Result<Vec<i32>>{
         if shift>31 || (channels==1&&(weight!=0||shift!=0)){return Err(unsup("unsupported ALAC interlacing parameters"))}
         let width=c.bits-low_bits-1+c.ch as u8;
         let mut preds=Vec::with_capacity(channels);
-        for _ in 0..channels{let p=Pred::read(&mut b,n)?;if c.bits==32 && (!matches!(p.taps.len(),0|31)||(p.taps.len()==31&&n<=31)||p.shift==0){return Err(unsup("ALAC PCM32 admits only type-zero order 0/31"))}preds.push(p)}
+        for _ in 0..channels{let p=Pred::read(b,n)?;if c.bits==32 && (!matches!(p.taps.len(),0|31)||(p.taps.len()==31&&n<=31)||p.shift==0){return Err(unsup("ALAC PCM32 admits only type-zero order 0/31"))}preds.push(p)}
         let mut low=vec_n::<u32>(n*channels)?;
         if low_bits!=0{for x in &mut low{*x=b.get(low_bits)?}}
         let mut lanes=Vec::with_capacity(channels);
         for mut pred in preds{
-            let mut lane=entropy(&mut b,n,width,c,pred.modifier)?;
+            let mut lane=entropy(b,n,width,c,pred.modifier)?;
             for i in 0..n{
                 let e=lane[i];let (a,p)=pred.center(&lane,i);pred.learn(&lane,i,a,e);
                 lane[i]=sign_extend(p+i64::from(e),width);
@@ -164,9 +186,6 @@ pub fn decode_wide(c:Config,buf:&[u8],expected:usize)->Result<Vec<i32>>{
         }
         if low_bits!=0{for (dst,l) in out.iter_mut().zip(low){*dst=(*dst<<low_bits)|l as i32;}}
     }
-    if b.get(3)?!=7{return Err(bad("missing ALAC end element"))}
-    let pad=(8-b.pos%8)%8;
-    if b.get(pad as u8)?!=0||b.pos!=buf.len()*8{return Err(bad("ALAC trailing data or nonzero padding"))}
     Ok(out)
 }
 struct Put{buf:Vec<u8>,pos:usize,limit:usize}
@@ -230,6 +249,18 @@ pub fn encode_block24(c:Config,src:&[i32])->Result<Vec<u8>>{
 fn encode_wide_inner<T:Copy+Into<i32>>(c:Config,src:&[T])->Result<Vec<u8>>{
     let ch=usize::from(c.ch);let n=src.len()/ch;
     if n==0||n>c.frames||n*ch!=src.len(){return Err(bad("invalid ALAC input extent"))}
+    if ch>2{
+        let mut w=Put::new(c.max_packet);
+        for &(instance,lanes) in elements(c.ch)?{
+            let sub=Config{ch:lanes.len() as u16,..c};let mut pcm=Vec::with_capacity(n*lanes.len());
+            for frame in src.chunks_exact(ch){for &k in lanes{pcm.push(frame[k]);}}
+            let coded=encode_wide_inner(sub,&pcm)?;let mut r=Bits{buf:&coded,pos:0};
+            element(sub,&mut r,n,0)?;let end=r.pos;
+            r.pos=0;w.write(3,r.get(3)?)?;r.get(4)?;w.write(4,instance)?;
+            while r.pos<end{let count=(end-r.pos).min(24) as u8;w.write(count,r.get(count)?)?;}
+        }
+        return w.end()
+    }
     // Encoded choice is based on actual packet size, including end and padding.
     // Even when maxFrameBytes is smaller than the escape representation,
     // a compressible frame may still be admitted.
@@ -271,7 +302,7 @@ impl Config{
             ||a.packing!=Some(SamplePacking::Interleaved)||p.coding!=Default::default()
             ||s.time_base()!=Some(TimeBase::new(1,c.rate).ok()?){return None}Some(c)
     }
-    fn layout(self)->ChannelLayout{if self.ch==1{ChannelLayout::Mono}else{ChannelLayout::Stereo}}
+    fn layout(self)->ChannelLayout{channel_layout(self.ch).expect("validated ALAC channels")}
     fn timing(self,pts:Option<Timestamp>,duration:Option<Timestamp>)->Result<(Option<Timestamp>,Timestamp,usize)>{
         let clock=TimeBase::new(1,self.rate)?;let d=duration.ok_or_else(||bad("ALAC requires sample duration"))?;
         if pts.is_some_and(|p|p.base()!=clock)||d.base()!=clock||d.ticks()<=0||d.ticks()>self.frames as i64{
@@ -379,6 +410,16 @@ mod tests{
         let mut bad=p.clone();bad[2]|=8;
         assert!(decode_wide(c,&bad,3).is_err());
     }
+    #[test]fn surround_strict_elements(){
+        for ch in 3..=7 {
+            let c=Config::parse(&cookie(ch,8,0)).unwrap();
+            let pcm:Vec<i16>=(0..8*i16::from(ch)).map(|i|i*97-987).collect();
+            let wire=encode_block(c,&pcm).unwrap();assert_eq!(decode_block(c,&wire,8).unwrap(),pcm);
+            let mut wrong=wire.clone();wrong[0]^=2;assert!(decode_block(c,&wrong,8).is_err());
+            assert!(decode_block(c,&wire[..wire.len()-1],8).is_err());
+            assert!(decode_block(c,&wire,7).is_err());
+        }
+    }
     #[test]fn config_matches_36_byte_box_and_rejects_impossible_caps(){
         for ch in [1,2]{for frames in [1,4096]{
             let min=4+2*u32::from(ch)+4*u32::from(frames!=1);
@@ -391,7 +432,7 @@ mod tests{
                 assert_eq!(decode_block(c,&p,1).unwrap(),samples);
             }
         }}
-        for (i,v) in [(4,1),(5,20),(8,0),(8,15),(9,3)]{
+        for (i,v) in [(4,1),(5,20),(8,0),(8,15),(9,8)]{
             let mut a=cookie(2,4096,0);a[i]=v;assert!(Config::parse(&a).is_err())
         }
         assert!(Config::parse(&cookie(1,(MAX_FRAMES+1) as u32,0)).is_err());

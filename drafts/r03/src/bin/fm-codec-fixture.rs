@@ -269,10 +269,10 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let input=read_bound(16*1024*1024)?;
         return fm_r03_draft::mpeg4_ip_encode30::fixture_encode(w,h,n,&input);
     }
-    if args.len()==3&&args[0]=="mpeg4-ipb-decode"{
+    if args.len()==3&&matches!(args[0].as_str(),"mpeg4-ipb-decode"|"mpeg4-qpel-ipb-decode"){
         let w=args[1].parse::<u16>().map_err(|_|invalid("bad video width"))?;
         let h=args[2].parse::<u16>().map_err(|_|invalid("bad video height"))?;
-        return fm_r03_draft::mpeg4_ipb32::fixture(w,h,&read_bound(16*1024*1024)?);
+        return fm_r03_draft::mpeg4_ipb32::fixture_mode(w,h,&read_bound(16*1024*1024)?,args[0]=="mpeg4-qpel-ipb-decode");
     }
     if args.len()==3&&args[0]=="mpeg4-ip-decode"{
         let w=args[1].parse::<u16>().map_err(|_|invalid("bad MPEG4 width"))?;
@@ -667,6 +667,10 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let input=read_bound(16*1024*1024)?;
         return if args[0]=="hevc-pyramid-decode"{fm_r03_draft::hevc_b_pyramid34::fixture_decode(w,h,n,&input)}else{fm_r03_draft::hevc_b_pyramid34::fixture_decode_main10(w,h,n,&input)};
     }
+    if args.len()==2&&args[0]=="sbc-parse36"{
+        let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad parser chunk"))?;
+        return fm_r03_draft::sbc_parser36::fixture_parser(chunk,&read_bound(16*1024*1024)?);
+    }
     if args.len()==2&&args[0]=="gsm-parse34"{
         let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad parser chunk"))?;
         return fm_r03_draft::gsm_parser34::fixture_parser(chunk,&read_bound(16*1024*1024)?);
@@ -1018,7 +1022,7 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad channels"))?;
         let direction=if args[0]=="alac-encode"{Direction::Encode}else{Direction::Decode};
         let pts=args.last().ok_or_else(||invalid("missing PTS"))?.parse::<i64>().map_err(|_|invalid("bad PTS"))?;
-        layout(channels)?;
+        alac::channel_layout(channels)?;
         let input=read_bound(alac::MAX_CODED_BYTES+40)?;
         let prefix=input.get(..4).ok_or_else(||invalid("missing ALAC cookie length"))?;
         let n=u32::from_be_bytes(prefix.try_into().map_err(|_|invalid("ALAC cookie length"))?) as usize;
@@ -1052,7 +1056,7 @@ fn run(args:&[String])->Result<Vec<u8>> {
             }
             Instance::Encode(mut enc)=>{
                 let f=Frame::Audio(AudioFrame::with_typed_annotations(StreamId(0),Epoch(0),pts,
-                    AudioDesc{rate,channels:layout(channels)?,samples_per_channel:frames,packing:PcmLayout::Interleaved},
+                    AudioDesc{rate,channels:alac::channel_layout(channels)?,samples_per_channel:frames,packing:PcmLayout::Interleaved},
                     sample_id,SharedBytes::copy_from_slice(&budget,data)?,FrameAnnotations::new(duration,Default::default())?)?);
                 accepted(enc.push(f))?;enc.finish()?;
                 let PullOutcome::Item(packet)=enc.pull()? else{return Err(state("missing encoded ALAC packet"));};

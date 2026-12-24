@@ -1,7 +1,7 @@
 //! Bounded progressive MPEG-4 Part 2 Advanced Simple I/P/B decode.
 //! One AU per packet, two retained references + one delayed shown anchor.
 //! Fixed 25fps, contiguous decode DTS and display PTS; maximum 2 B pictures
-//! between anchors. No GMC, quarter pel, interlace, uncoded or packed VOPs.
+//! between anchors. Separate half-pel and QPEL selection. No GMC, interlace, uncoded or packed VOPs.
 use crate::video::{VideoShape,canonical_frame,copy_tight};
 use fm_core::{Epoch, ErrorKind, Frame, MediaError, MemoryBudget, Packet, Result, SharedBytes, StreamId, TimeBase, Timestamp};
 use fm_core::codec::{PullOutcome,SubmitStatus};
@@ -13,6 +13,8 @@ use fm_core::registry::{Availability,Capability,MediaKind,Operation,Provider};
 use fm_core::session::{CodecBackend,DecodeBackend};
 use oxideav_mpeg4video::{decoder::Mpeg4VideoDecoder,compat::DecodeOptions,framestore::DecodedFrame,vol::{self,AspectRatio,SpriteEnable,VolHeader},vop::{VopHeader,parse_group_of_vop_header},VopCodingType};
 const ID:&str="oxideav-mpeg4video.mpeg4.ipb.decode";
+const QID:&str="oxideav-mpeg4video.mpeg4.qpel-ipb.decode";
+const QPROFILE:&str="advanced-simple-qpel-ipb";
 const PROFILE:&str="advanced-simple-ipb";
 pub const MAX_FRAMES:usize=32;
 pub const MAX_PACKET:usize=512*1024;
@@ -23,24 +25,24 @@ fn cap(m:&'static str)->MediaError{MediaError::new(ErrorKind::ResourceLimit,m)}
 fn state(m:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidState,m)}
 fn clock()->TimeBase{TimeBase::new(1,25).unwrap()}
 fn profile(s:VideoShape)->bool{s.format==PixelId::Yuv420p8&&(32..=256).contains(&s.width)&&(32..=256).contains(&s.height)&&s.width%16==0&&s.height%16==0}
-fn shape_for(c:&OpenConfig)->Option<VideoShape>{
+fn shape_for(c:&OpenConfig,q:bool)->Option<VideoShape>{
  let s=c.stream();if c.direction()!=Direction::Decode||c.threads()!=1||c.options().is_some()||s.kind()!=MediaKind::Video||s.codec_name()!="mpeg4"||s.time_base()!=Some(clock())||s.codec_tag().is_some()||s.extradata().is_some()||!s.metadata().is_empty()||!s.side_data().is_empty(){return None}
- let p=s.params()?;if p.coding.level.is_some()||p.coding.bitrate_bps.is_some()||!matches!(&p.coding.profile,Some(ProfileId::Named(x)) if x==PROFILE){return None}
+ let p=s.params()?;if p.coding.level.is_some()||p.coding.bitrate_bps.is_some()||!matches!(&p.coding.profile,Some(ProfileId::Named(x)) if x==(if q{QPROFILE}else{PROFILE})){return None}
  let MediaParams::Video(v)=&p.media else{return None};if v.nominal_fps!=FrameRate::new(25,1).ok(){return None}
  let z=v.coded?;let shape=VideoShape{width:z.width,height:z.height,format:v.pixel_id?};profile(shape).then_some(shape)
 }
-fn vol_gate(v:&VolHeader,s:VideoShape)->Result<()>{
+fn vol_gate(v:&VolHeader,s:VideoShape,q:bool)->Result<()>{
  if u32::from(v.width)!=s.width||u32::from(v.height)!=s.height||v.aspect_ratio!=AspectRatio::Square||
  v.video_object_type_indication!=17||!matches!(v.video_object_layer_verid,2|5)||v.video_object_layer_shape!=0||
  v.not_8_bit||v.bits_per_pixel!=8||v.quant_precision!=5||v.quant_type||v.sprite_enable!=SpriteEnable::NotUsed||
- v.interlaced||!v.obmc_disable||v.quarter_sample||v.data_partitioned||v.reversible_vlc||!v.complexity_estimation_disable||v.newpred_enable||v.reduced_resolution_vop_enable||v.scalability||
+ v.interlaced||!v.obmc_disable||v.quarter_sample!=q||v.data_partitioned||v.reversible_vlc||!v.complexity_estimation_disable||v.newpred_enable||v.reduced_resolution_vop_enable||v.scalability||
  !v.vol_control.as_ref().is_some_and(|v|!v.low_delay&&v.chroma_format==1)||v.time_increment_resolution!=25||v.fixed_vop_time_increment.is_some_and(|x|x!=1){
  return Err(no("MPEG4 IPB requires progressive half-pel Advanced Simple 420 at 25Hz"))}Ok(())
 }
 // All prefix parsing/clock checks happen before the stateful codec receives
 // the packet. One immutable raw VOL, bounded start-code units, no extra VOP.
 #[derive(Clone,Default)]
-struct Header{level:Option<u8>,vol:Option<VolHeader>,vol_wire:Vec<u8>,visual_wire:Vec<u8>,sync:u32,b_base:u32}
+struct Header{q:bool,level:Option<u8>,vol:Option<VolHeader>,vol_wire:Vec<u8>,visual_wire:Vec<u8>,sync:u32,b_base:u32}
 impl Header{
  fn inspect(&mut self,s:VideoShape,b:&[u8])->Result<(VopCodingType,usize)>{
   if b.len()>MAX_PACKET{return Err(cap("MPEG4 IPB packet cap"))}
@@ -66,7 +68,7 @@ impl Header{
     0x20..=0x2f=>{
      if code!=0x20||unit.len()>256||(!self.vol_wire.is_empty()&&self.vol_wire!=unit){return Err(no("MPEG4 IPB VOL change or extent"))}
      let v=vol::parse_video_object_layer(unit,self.level.ok_or_else(||bad("MPEG4 IPB missing VOS"))?).map_err(|_|bad("MPEG4 IPB VOL"))?;
-     vol_gate(&v,s)?;self.vol=Some(v);self.vol_wire=unit.to_vec();
+     vol_gate(&v,s,self.q)?;self.vol=Some(v);self.vol_wire=unit.to_vec();
     },
     0xb2=>{if unit.len()>1024{return Err(cap("MPEG4 IPB user-data cap"))}},
     0xb3=>{
@@ -97,7 +99,7 @@ struct Session{
  before:Option<usize>,anchor:Option<usize>,ended:bool,flushed:bool,failed:bool
 }
 impl Session{
- fn new(s:VideoShape,budget:MemoryBudget)->Self{Self{shape:s,budget,d:Mpeg4VideoDecoder::with_options(DecodeOptions::ecosystem()),header:Header::default(),pending:None,origin:None,sent:0,shown:0,kind:[None;MAX_FRAMES],before:None,anchor:None,ended:false,flushed:false,failed:false}}
+ fn new(s:VideoShape,budget:MemoryBudget,q:bool)->Self{Self{shape:s,budget,d:Mpeg4VideoDecoder::with_options(DecodeOptions::ecosystem()),header:Header{q,..Header::default()},pending:None,origin:None,sent:0,shown:0,kind:[None;MAX_FRAMES],before:None,anchor:None,ended:false,flushed:false,failed:false}}
  fn budget(&self)->Result<()>{if self.shape.bytes()?>self.budget.limit().saturating_sub(self.budget.used()){return Err(cap("MPEG4 IPB output quota"))}Ok(())}
  fn show(&mut self,v:DecodedFrame)->Result<Frame>{
   let (s,e,origin)=self.origin.ok_or_else(||state("MPEG4 IPB origin missing"))?;
@@ -151,23 +153,24 @@ impl CodecBackend<Packet,Frame> for Session{
   let f=self.show(frames.pop().unwrap())?;self.flushed=true;self.failed=false;Ok(PullOutcome::Item(f))
  }
  fn finish(&mut self)->Result<()>{if self.failed||self.ended{return Err(state("MPEG4 IPB sealed or failed"))}if self.kind[..self.sent].iter().any(Option::is_none){return Err(bad("MPEG4 IPB missing display picture at drain"))}self.ended=true;Ok(())}
- fn discard(&mut self,_:Epoch)->Result<()>{*self=Self::new(self.shape,self.budget.clone());Ok(())}
+ fn discard(&mut self,_:Epoch)->Result<()>{*self=Self::new(self.shape,self.budget.clone(),self.header.q);Ok(())}
 }
-struct Native(MemoryBudget);
+struct Native(MemoryBudget,bool);
 impl DecodeFactory for Native{
- fn probe(&self,c:&OpenConfig)->Result<Support>{Ok(if shape_for(c).is_some(){Support::Supported}else{Support::Unsupported})}
- fn open(&self,c:&OpenConfig)->Result<Box<DecodeBackend>>{Ok(Box::new(Session::new(shape_for(c).ok_or_else(||no("MPEG4 IPB decode configuration"))?,self.0.clone())))}
+ fn probe(&self,c:&OpenConfig)->Result<Support>{Ok(if shape_for(c,self.1).is_some(){Support::Supported}else{Support::Unsupported})}
+ fn open(&self,c:&OpenConfig)->Result<Box<DecodeBackend>>{Ok(Box::new(Session::new(shape_for(c,self.1).ok_or_else(||no("MPEG4 IPB decode configuration"))?,self.0.clone(),self.1)))}
 }
-pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{b.register(Capability::new(ID.into(),"mpeg4".into(),vec![],MediaKind::Video,Operation::Decode,Provider::NativeRust,"0.1.8".into(),0,Availability::DeclaredAvailable)?,Factory::Decode(Box::new(Native(budget.clone()))))?;Ok(())}
-fn cfg(s:VideoShape)->Result<OpenConfig>{
+pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{for q in [false,true]{b.register(Capability::new((if q{QID}else{ID}).into(),"mpeg4".into(),vec![],MediaKind::Video,Operation::Decode,Provider::NativeRust,"0.1.8".into(),0,Availability::DeclaredAvailable)?,Factory::Decode(Box::new(Native(budget.clone(),q))))?;}Ok(())}
+fn cfg(s:VideoShape,q:bool)->Result<OpenConfig>{
  use fm_core::params::{CodecParams,CodedSize,VideoParams,CodingHints};use fm_core::provider::BackendPolicy;use fm_core::stream::StreamOptions;
- OpenConfig::new(fm_core::StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Video,"mpeg4",StreamOptions{time_base:Some(clock()),params:Some(CodecParams{media:MediaParams::Video(VideoParams{coded:Some(CodedSize{width:s.width,height:s.height}),pixel_id:Some(s.format),nominal_fps:FrameRate::new(25,1).ok()}),coding:CodingHints{profile:Some(ProfileId::Named(PROFILE.into())),..Default::default()}}),..Default::default()})?,Direction::Decode,BackendPolicy::Exact(Provider::NativeRust),1)
+ OpenConfig::new(fm_core::StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Video,"mpeg4",StreamOptions{time_base:Some(clock()),params:Some(CodecParams{media:MediaParams::Video(VideoParams{coded:Some(CodedSize{width:s.width,height:s.height}),pixel_id:Some(s.format),nominal_fps:FrameRate::new(25,1).ok()}),coding:CodingHints{profile:Some(ProfileId::Named((if q{QPROFILE}else{PROFILE}).into())),..Default::default()}}),..Default::default()})?,Direction::Decode,BackendPolicy::Exact(Provider::NativeRust),1)
 }
-pub fn fixture(w:u16,h:u16,mut input:&[u8])->Result<Vec<u8>>{
+pub fn fixture(w:u16,h:u16,input:&[u8])->Result<Vec<u8>>{fixture_mode(w,h,input,false)}
+pub fn fixture_mode(w:u16,h:u16,mut input:&[u8],q:bool)->Result<Vec<u8>>{
  use fm_core::codec::{Decoder,PushOutcome};use fm_core::provider::Instance;
  let s=VideoShape{width:w.into(),height:h.into(),format:PixelId::Yuv420p8};if !profile(s)||input.is_empty(){return Err(no("MPEG4 IPB fixture shape/count"))}
- let budget=MemoryBudget::new(16*1024*1024);let cat=crate::catalog(&budget)?;let c=cfg(s)?;
- let chosen=cat.select(&c)?;if chosen.capability().id()!=ID{return Err(state("wrong MPEG4 IPB provider"))}
+ let budget=MemoryBudget::new(16*1024*1024);let cat=crate::catalog(&budget)?;let c=cfg(s,q)?;
+ let chosen=cat.select(&c)?;if chosen.capability().id()!=(if q{QID}else{ID}){return Err(state("wrong MPEG4 IPB provider"))}
  let Instance::Decode(mut dec)=chosen.open()?.instance else{return Err(state("MPEG4 IPB decoder missing"))};
  let mut out=Vec::new();let mut count=0usize;let mut expected=None::<i64>;let mut shown=0usize;
  let push_frame=|f:Frame,out:&mut Vec<u8>,expected:&mut Option<i64>,shown:&mut usize|->Result<()>{
@@ -206,7 +209,7 @@ mod tests{
   Packet::new(StreamId(3),Epoch(ep),SharedBytes::copy_from_slice(budget,bytes).unwrap(),PacketHeader{pts:Some(Timestamp::new(pts,clock())),dts:Some(Timestamp::new(dts,clock())),duration:Some(Timestamp::new(1,clock())),flags:PacketFlags{key,..Default::default()},..Default::default()},Default::default()).unwrap()
  }
  #[test]fn delayed_anchor_display_pressure_and_reset(){
-  let b=MemoryBudget::new(1<<20);let s=VideoShape{width:32,height:32,format:PixelId::Yuv420p8};let mut d=Session::new(s,b.clone());
+  let b=MemoryBudget::new(1<<20);let s=VideoShape{width:32,height:32,format:PixelId::Yuv420p8};let mut d=Session::new(s,b.clone(),false);
   assert!(matches!(d.submit(&p(&b,I,-5,-6,true,7)).unwrap(),SubmitStatus::Accepted));assert!(matches!(d.receive().unwrap(),PullOutcome::NeedInput));
   assert!(d.submit(&p(&b,B,-4,-5,false,7)).is_err());
   assert!(d.submit(&p(&b,P,-3,-4,false,7)).is_err());

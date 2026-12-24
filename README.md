@@ -618,3 +618,14 @@ and abbreviated AVI1 mjpeg2jpeg BSF. No dependency changes.
 Linux debug/release each 500/500 Rust tests, 3,953/3,953 checks
 (2,584 grouped + 1,369 rejections); independent review PASS in scoped tests.
 Full R03 OPEN. See [Wave35 report](docs/reports/R03_PREPARATION_35.md).
+
+### R03 mainstream and professional codec wave 36 (isolated)
+
+209 mapped FFmpeg codec directions / 251 registered native profiles
+(210 distinct native directions including PSX E extension), 23 parser
+and 23 BSF registrations. Added multichannel ALAC and WavPack D/E,
+MPEG4 ASP QPEL I/P/B decode, VP9 Profile1 4228/4448 temporal decode and
+SBC elementary framing. No dependency changes. Linux debug/release each
+501/501 Rust tests, 4,120/4,120 checks (2,674 grouped + 1,446 rejections);
+independent review PASS in scoped tests. Full R03 OPEN.
+See [Wave36 report](docs/reports/R03_PREPARATION_36.md).

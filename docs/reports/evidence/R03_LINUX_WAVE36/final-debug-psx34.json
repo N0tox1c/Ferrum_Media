@@ -1,0 +1,103 @@
+{
+  "profile": "PSX ADPCM flag-zero mono elementary block; no VAG container claim",
+  "candidate": "0354720b75d124b38ce876c771301ca82a30e24ca34d4e679c5a42c4d1a9c772",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "rate": 8000,
+      "pattern": "noise",
+      "blocks": 65,
+      "samples": 1820,
+      "pcm_sha": "793119b49e7ffbc176c5ee8d3607cc488718587c02e736adc17108b167a360ef"
+    },
+    {
+      "rate": 8000,
+      "pattern": "zero",
+      "blocks": 65,
+      "samples": 1820,
+      "pcm_sha": "f25aa50390750f51d705195701ba474d3eb27d313cead39016b7b1e656e18082"
+    },
+    {
+      "rate": 8000,
+      "pattern": "edges",
+      "blocks": 65,
+      "samples": 1820,
+      "pcm_sha": "4e27c6d6f824a18d6e6cfb750f0d09bb67d0031d90e5260dc2b8f194a6fbfe0e"
+    },
+    {
+      "rate": 22050,
+      "pattern": "noise",
+      "blocks": 65,
+      "samples": 1820,
+      "pcm_sha": "060ebe09809df3c2efe3e74ed8511fdd8927a7fd7baf4f9504e6c3f68a65ae38"
+    },
+    {
+      "rate": 22050,
+      "pattern": "zero",
+      "blocks": 65,
+      "samples": 1820,
+      "pcm_sha": "f25aa50390750f51d705195701ba474d3eb27d313cead39016b7b1e656e18082"
+    },
+    {
+      "rate": 22050,
+      "pattern": "edges",
+      "blocks": 65,
+      "samples": 1820,
+      "pcm_sha": "4e27c6d6f824a18d6e6cfb750f0d09bb67d0031d90e5260dc2b8f194a6fbfe0e"
+    },
+    {
+      "rate": 44100,
+      "pattern": "noise",
+      "blocks": 65,
+      "samples": 1820,
+      "pcm_sha": "799704667aee8994b25a4e671d736802a482b1ccd82d90c2ed9768fe1453a7eb"
+    },
+    {
+      "rate": 44100,
+      "pattern": "zero",
+      "blocks": 65,
+      "samples": 1820,
+      "pcm_sha": "f25aa50390750f51d705195701ba474d3eb27d313cead39016b7b1e656e18082"
+    },
+    {
+      "rate": 44100,
+      "pattern": "edges",
+      "blocks": 65,
+      "samples": 1820,
+      "pcm_sha": "4e27c6d6f824a18d6e6cfb750f0d09bb67d0031d90e5260dc2b8f194a6fbfe0e"
+    },
+    {
+      "rate": 48000,
+      "pattern": "noise",
+      "blocks": 65,
+      "samples": 1820,
+      "pcm_sha": "9bff1da8533c9a982ee0f56b671b2baa2a72430b367d5e50963f409029ffe024"
+    },
+    {
+      "rate": 48000,
+      "pattern": "zero",
+      "blocks": 65,
+      "samples": 1820,
+      "pcm_sha": "f25aa50390750f51d705195701ba474d3eb27d313cead39016b7b1e656e18082"
+    },
+    {
+      "rate": 48000,
+      "pattern": "edges",
+      "blocks": 65,
+      "samples": 1820,
+      "pcm_sha": "4e27c6d6f824a18d6e6cfb750f0d09bb67d0031d90e5260dc2b8f194a6fbfe0e"
+    }
+  ],
+  "rejected": [
+    "rate",
+    "stereo",
+    "filter",
+    "shift",
+    "flags",
+    "partial",
+    "late_invalid",
+    "empty",
+    "pts_overflow"
+  ]
+}

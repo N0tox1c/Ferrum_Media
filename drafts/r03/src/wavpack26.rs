@@ -16,6 +16,7 @@ use fm_core::session::{CodecBackend,DecodeBackend,EncodeBackend};
 use fm_core::stream::StreamOptions;
 use oxideav_wavpack as wp;
 
+#[path="wavpack_surround36.rs"] mod surround;
 pub const MAX_CODED:usize=2*1024*1024;
 pub const MAX_FRAMES:usize=32768;
 fn bad(s:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidData,s)}
@@ -30,7 +31,7 @@ fn backend<T>(f:impl FnOnce()->wp::Result<T>)->Result<T>{
 struct Profile{rate:u32,ch:u16,base:TimeBase}
 impl Profile{
     fn new(rate:u32,ch:u16)->Option<Self>{
-        if !matches!(ch,1|2)||wp::sample_rate_index_for(rate).is_none(){return None}
+        if !(matches!(ch,1|2)||(matches!(ch,3..=6)&&matches!(rate,44100|48000)))||wp::sample_rate_index_for(rate).is_none(){return None}
         Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?})
     }
     fn probe(cfg:&OpenConfig,d:Direction)->Option<Self>{
@@ -44,7 +45,7 @@ impl Profile{
             ||params.coding!=Default::default()||s.time_base()!=Some(profile.base){return None}
         Some(profile)
     }
-    fn layout(self)->ChannelLayout{if self.ch==1{ChannelLayout::Mono}else{ChannelLayout::Stereo}}
+    fn layout(self)->ChannelLayout{use fm_core::frame::Speaker::*; match self.ch{1=>ChannelLayout::Mono,2=>ChannelLayout::Stereo,c=>{let lanes=[FrontLeft,FrontRight,FrontCenter,LowFrequency,BackLeft,BackRight];let v:Vec<_>=lanes.into_iter().enumerate().filter(|(i,_)|surround::mask(c)&(1<<i)!=0).map(|(_,s)|s).collect();ChannelLayout::ordered(&v).unwrap()}}}
     fn timing(self,pts:Option<Timestamp>,duration:Option<Timestamp>)->Result<(Timestamp,Timestamp,usize)>{
         let p=pts.ok_or_else(||bad("WavPack requires explicit PTS"))?;
         let d=duration.ok_or_else(||bad("WavPack requires explicit duration"))?;
@@ -74,14 +75,14 @@ impl Profile{
             return Err(no("WavPack packet flags or annotations"))
         }
         let (pts,d,n)=self.timing(p.pts(),p.duration())?;
-        let input=p.payload().as_slice();self.admit(input,n)?;
+        let input=p.payload().as_slice();if self.ch>2{surround::check(self,input,n)?}else{self.admit(input,n)?; }
         let samples=n*usize::from(self.ch);let bytes=samples*2;
         if bytes>budget.limit().saturating_sub(budget.used()){return Err(cap("WavPack decoded output quota"))}
-        let (pcm,crc)=backend(||{
+        let (pcm,crc)=if self.ch>2{let (d,ok)=backend(||wp::decode_multichannel_stream_muted_bounded(input,samples as u64))?;(d.samples,ok&&d.channels==self.ch as usize)}else{backend(||{
             let (block,tail)=wp::parse_block(input)?;
             debug_assert!(tail.is_empty());
             block.decode_samples_muted()
-        })?;
+        })?};
         if !crc||pcm.len()!=samples{return Err(bad("WavPack CRC or decoded extent mismatch"))}
         let mut raw=Vec::new();raw.try_reserve_exact(bytes).map_err(|_|cap("WavPack PCM allocation"))?;
         for v in pcm{let v=i16::try_from(v).map_err(|_|bad("WavPack S16 sample overflow"))?;raw.extend(v.to_le_bytes());}
@@ -116,11 +117,11 @@ impl CodecBackend<Frame,Packet> for EncodeSlot{
         let mut pcm=Vec::new();pcm.try_reserve_exact(samples).map_err(|_|cap("WavPack encoder scratch allocation"))?;
         for v in a.bytes().chunks_exact(2){pcm.push(i32::from(i16::from_le_bytes([v[0],v[1]])))}
         let coded=backend(||{
-            let b=if self.profile.ch==1{wp::encode_block_mono_auto(&pcm,wp::DecorrProfile::Fast,2,self.index,wp::TOTAL_SAMPLES_UNKNOWN)?}
+            let b=if self.profile.ch>2{surround::encode(&pcm,self.profile.ch,self.index)?}else if self.profile.ch==1{wp::encode_block_mono_auto(&pcm,wp::DecorrProfile::Fast,2,self.index,wp::TOTAL_SAMPLES_UNKNOWN)?}
                 else{wp::encode_block_stereo_auto(&pcm,wp::DecorrProfile::Fast,2,self.index,wp::TOTAL_SAMPLES_UNKNOWN)?};
             wp::set_stream_sample_rate(&b,self.profile.rate)
         })?;
-        self.profile.admit(&coded,n)?;
+        if self.profile.ch>2{surround::check(self.profile,&coded,n)?}else{self.profile.admit(&coded,n)?;}
         self.pending=Some(Packet::new(f.stream(),f.epoch(),SharedBytes::copy_from_slice(&self.budget,&coded)?,PacketHeader{
             pts:Some(pts),dts:Some(pts),duration:Some(d),flags:PacketFlags{key:true,..Default::default()},..Default::default()},Default::default())?);
         self.index=next_idx;self.next=Some(pts.ticks()+d.ticks());Ok(SubmitStatus::Accepted)

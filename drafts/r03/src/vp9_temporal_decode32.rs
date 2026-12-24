@@ -1,4 +1,4 @@
-//! VP9 Profile 0/2/3 fixed-geometry temporal packets with hidden ALTREF pictures and show-existing.
+//! VP9 Profile 0/1/2/3 fixed-geometry temporal packets with hidden ALTREF pictures and show-existing.
 use crate::video::{VideoShape,canonical_frame,copy_tight};
 use fm_core::{Epoch, ErrorKind, Frame, MediaError, MemoryBudget, Packet, Result, SharedBytes, StreamId, TimeBase, Timestamp};
 use fm_core::codec::{PullOutcome,SubmitStatus};
@@ -21,7 +21,9 @@ fn unsupported(m:&'static str)->MediaError{MediaError::new(ErrorKind::Unsupporte
 fn limit(m:&'static str)->MediaError{MediaError::new(ErrorKind::ResourceLimit,m)}
 fn state(m:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidState,m)}
 fn clock()->TimeBase{TimeBase::new(1,25).unwrap()}
-const EXTRA:[(PixelId,&str,&str,&str);3]=[
+const EXTRA:[(PixelId,&str,&str,&str);5]=[
+ (PixelId::Yuv422p8,"4228","rusty_vp9.vp9.temporal4228.decode","altref-temporal-4228"),
+ (PixelId::Yuv444p8,"4448","rusty_vp9.vp9.temporal4448.decode","altref-temporal-4448"),
  (PixelId::Yuv422p10Le,"42210","rusty_vp9.vp9.temporal42210.decode","altref-temporal-42210"),
  (PixelId::Yuv420p12Le,"42012","rusty_vp9.vp9.temporal42012.decode","altref-temporal-42012"),
  (PixelId::Yuv444p12Le,"44412","rusty_vp9.vp9.temporal44412.decode","altref-temporal-44412")
@@ -64,7 +66,7 @@ fn split(data:&[u8])->Result<Vec<&[u8]>>{
  if len==0{return Err(bad("VP9 empty superframe component"))}out.push(&data[pos..next]);pos=next;}
  if pos!=end{return Err(bad("VP9 superframe index incomplete coverage"))}Ok(out)
 }
-/// Explicit negotiated Profile 0/2/3, BT.601 limited-range, fixed geometry. Parse allocation-driving
+/// Explicit negotiated Profile 0/1/2/3, BT.601 limited-range, fixed geometry. Parse allocation-driving
 /// fields of every hidden and shown frame before submitting the superframe.
 fn frame_header(data:&[u8],s:VideoShape,refs:u8)->Result<(bool,bool,bool,u8)>{
  let mut b=Bits(data,0);if b.take(2)?!=2{return Err(bad("VP9 frame marker"))}
