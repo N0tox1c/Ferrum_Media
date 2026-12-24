@@ -640,3 +640,14 @@ hierarchical temporal D/E and MJPEG-A header-insertion BSF. No dependency
 changes. Linux debug/release each 502/502 Rust tests, 4,385/4,385 checks
 (2,802 grouped + 1,583 rejections); independent review PASS in scoped
 checks. Full R03 OPEN. See [Wave37 report](docs/reports/R03_PREPARATION_37.md).
+
+### R03 mainstream and professional codec wave 38 (isolated)
+
+217 mapped FFmpeg codec directions / 264 registered native profiles
+(218 distinct native directions including PSX E extension), 23 parser
+and 24 BSF registrations. Added native ADPCM SWF, ADPCM ADX, ASS event
+and Cinepak intra D/E (+8 directions), AV1 Professional 42210 hierarchical
+D/E. One MIT archive admitted. Linux debug/release each 507/507 Rust tests,
+4,563/4,563 checks (2,875 grouped + 1,688 rejections); independent review
+PASS in scoped checks. Full R03 OPEN.
+See [Wave38 report](docs/reports/R03_PREPARATION_38.md).

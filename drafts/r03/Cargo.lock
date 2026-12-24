@@ -254,6 +254,7 @@ dependencies = [
  "opus-rs",
  "oxideav-ac3",
  "oxideav-ape",
+ "oxideav-cinepak",
  "oxideav-core",
  "oxideav-dts",
  "oxideav-gsm",
@@ -509,6 +510,12 @@ name = "oxideav-ape"
 version = "0.0.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5136f03c1de1d4ba34762d43f75c3a974bebd7680920e6a77997a2f3d14a667c"
+
+[[package]]
+name = "oxideav-cinepak"
+version = "0.0.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "992a0ea3442dfa3a0ec893c117297f5dc76d50f19c8600853875896956618835"
 
 [[package]]
 name = "oxideav-core"

@@ -1,0 +1,114 @@
+{
+  "tests": 507,
+  "checkers": 25,
+  "counts": {
+    "mpeg4_matrix37": [
+      6,
+      14
+    ],
+    "hevc_multiref35": [
+      6,
+      48
+    ],
+    "av1_hierarchical10_decode34": [
+      5,
+      10
+    ],
+    "h261_ip_decode35": [
+      4,
+      24
+    ],
+    "av1_hierarchical444_37": [
+      5,
+      15
+    ],
+    "mpeg4_qpel36": [
+      6,
+      12
+    ],
+    "mjpegadump37": [
+      9,
+      6
+    ],
+    "adx38": [
+      36,
+      36
+    ],
+    "wavpack24_37": [
+      12,
+      60
+    ],
+    "vp9_temporal_profile36-4448": [
+      3,
+      10
+    ],
+    "wavpack_surround36": [
+      8,
+      40
+    ],
+    "text18": [
+      5,
+      8
+    ],
+    "gsm_parser34": [
+      35,
+      6
+    ],
+    "adpcm_swf38": [
+      18,
+      30
+    ],
+    "vp9_temporal_profile36-4228": [
+      3,
+      10
+    ],
+    "sbc_parser36": [
+      40,
+      5
+    ],
+    "cinepak38": [
+      8,
+      7
+    ],
+    "ass38": [
+      6,
+      16
+    ],
+    "av1_hierarchical_decode31": [
+      5,
+      8
+    ],
+    "av1_hierarchical10_33": [
+      5,
+      6
+    ],
+    "alac_surround36": [
+      30,
+      0
+    ],
+    "alac32_surround37": [
+      96,
+      42
+    ],
+    "av1_hierarchical30": [
+      5,
+      5
+    ],
+    "vp9_temporal_decode32": [
+      3,
+      9
+    ],
+    "av1_hierarchical42210_38": [
+      5,
+      16
+    ]
+  },
+  "positive": 364,
+  "reject": 443,
+  "registered": 264,
+  "unique_native": 218,
+  "parsers": 23,
+  "bsfs": 24,
+  "manifest_sha256": "7375d3ba573d9f3aa29694c61e2cd34518bceddc856a191e71576da44a5f99b2",
+  "candidate": "94e87eed32321aa94e4a7cce76d568046ff392b631671d4120f36b69bf8ece84"
+}

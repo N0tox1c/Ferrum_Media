@@ -1,0 +1,58 @@
+[package]
+name = "oxideav-cinepak"
+version = "0.0.3"
+edition = "2021"
+rust-version = "1.80"
+license = "MIT"
+repository = "https://github.com/OxideAV/oxideav-cinepak"
+authors = ["Mark Karpeles"]
+description = "Pure-Rust Cinepak (CVID) video decoder for the oxideav framework"
+
+readme = "README.md"
+homepage = "https://github.com/OxideAV/oxideav-cinepak"
+keywords = ["multimedia", "video", "cinepak", "cvid", "codec"]
+categories = ["multimedia::encoding", "multimedia::video"]
+
+[dependencies]
+# `oxideav-core` is gated behind the default-on `registry` feature so
+# image-library consumers can depend on `oxideav-cinepak` with
+# `default-features = false` and avoid the framework dependency tree
+# entirely. Without `registry` the crate exposes a free-standing
+# `CinepakDecoder` plus crate-local `CinepakFrame` / `CinepakPlane` /
+# `CinepakPixelFormat` / `CinepakError` types and never references
+# `oxideav-core`.
+oxideav-core = { version = "0.1", optional = true }
+
+[features]
+default = ["registry"]
+
+# Wires up the framework `Decoder` trait implementation, the
+# `register_codecs` / `register` entry points, and the
+# `From<CinepakError> for oxideav_core::Error` /
+# `From<CinepakFrame> for oxideav_core::VideoFrame` conversions
+# against `oxideav-core`. Default-on; turn off for image-library
+# use-cases that just want the standalone `CinepakDecoder` API.
+registry = ["dep:oxideav-core"]
+
+[dev-dependencies]
+# Round 126 (depth-mode benchmarks): Criterion drives the three bench
+# harnesses (`decode`, `encode`, `roundtrip`) that future encoder-
+# optimisation rounds use to A/B their picker / codebook-training
+# tweaks. Pinned to the same 0.5 line the other OxideAV crates with
+# benches (magicyuv, h264, pixfmt) already track.
+criterion = "0.5"
+
+# Round 126 benches. Each binary lives in `benches/<name>.rs` and is
+# self-contained (no committed fixture files). Run with:
+#     cargo bench -p oxideav-cinepak --bench <name>
+[[bench]]
+name = "decode"
+harness = false
+
+[[bench]]
+name = "encode"
+harness = false
+
+[[bench]]
+name = "roundtrip"
+harness = false

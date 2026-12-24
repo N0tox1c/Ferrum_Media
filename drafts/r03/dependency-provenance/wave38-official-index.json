@@ -1,0 +1,38 @@
+{
+  "cksum": "992a0ea3442dfa3a0ec893c117297f5dc76d50f19c8600853875896956618835",
+  "deps": [
+    {
+      "default_features": true,
+      "features": [],
+      "kind": "dev",
+      "name": "criterion",
+      "optional": false,
+      "req": "^0.5",
+      "target": null
+    },
+    {
+      "default_features": true,
+      "features": [],
+      "kind": "normal",
+      "name": "oxideav-core",
+      "optional": true,
+      "req": "^0.1",
+      "target": null
+    }
+  ],
+  "features": {},
+  "features2": {
+    "default": [
+      "registry"
+    ],
+    "registry": [
+      "dep:oxideav-core"
+    ]
+  },
+  "name": "oxideav-cinepak",
+  "pubtime": "2026-07-09T10:39:00Z",
+  "rust_version": "1.80",
+  "v": 2,
+  "vers": "0.0.3",
+  "yanked": false
+}

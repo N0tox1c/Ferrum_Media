@@ -1,0 +1,22 @@
+{
+  "lock_sha256": "a4d5b960eab28777341c4e92ecd889c6bc66b527c1fefac0ed01d5e46f1fecf4",
+  "new_registry_packages": [
+    {
+      "archive_sha256": "992a0ea3442dfa3a0ec893c117297f5dc76d50f19c8600853875896956618835",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": null,
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "oxideav-cinepak-0.0.3",
+      "proc_macro": false,
+      "published_members_verified": 59,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "ceba79b586cd16445de96639bd7617114f5fa3826fc592667893b671c4c17c7d"
+    }
+  ],
+  "omissions": [],
+  "prior_lock_sha256": "fd39584675b6a4c68416abbef2950b0fe162fce326cf7d32e1cc68294b18c2a9",
+  "profile": "Linux x86_64 Rust 1.85.1 offline; Wave38 Cinepak bounded RGB24 intra encoder/decoder"
+}

@@ -34,8 +34,10 @@ const PROFILE10:&str="hierarchical-gop8-10bit";
 const DEC10:&str="rust.fabric_av1.av1.hierarchical10.decode";
 const DEC444:&str="rust.fabric_av1.av1.hierarchical444.decode";
 const PROFILE444:&str="hierarchical-gop8-444";
+const DEC42210:&str="rust.fabric_av1.av1.hierarchical42210.decode";
+const PROFILE42210:&str="hierarchical-gop8-42210";
 const DEC:&str="rust.fabric_av1.av1.hierarchical.decode";
-fn profile(s:VideoShape)->bool{matches!(s.format,PixelId::Yuv420p8|PixelId::Yuv420p10Le|PixelId::Yuv444p8)&&(16..=160).contains(&s.width)&&(16..=128).contains(&s.height)&&s.width%2==0&&s.height%2==0}
+fn profile(s:VideoShape)->bool{matches!(s.format,PixelId::Yuv420p8|PixelId::Yuv420p10Le|PixelId::Yuv444p8|PixelId::Yuv422p10Le)&&(16..=160).contains(&s.width)&&(16..=128).contains(&s.height)&&s.width%2==0&&s.height%2==0}
 fn shape_for(c: &OpenConfig) -> Option<VideoShape> {
     let s = c.stream();
     if c.direction() != Direction::Decode
@@ -67,7 +69,7 @@ fn shape_for(c: &OpenConfig) -> Option<VideoShape> {
         height: z.height,
         format: v.pixel_id?,
     };
-    (profile(shape)&&matches!(&p.coding.profile,Some(ProfileId::Named(x)) if x==match shape.format{PixelId::Yuv420p10Le=>PROFILE10,PixelId::Yuv444p8=>PROFILE444,_=>PROFILE})).then_some(shape)
+    (profile(shape)&&matches!(&p.coding.profile,Some(ProfileId::Named(x)) if x==match shape.format{PixelId::Yuv420p10Le=>PROFILE10,PixelId::Yuv444p8=>PROFILE444,PixelId::Yuv422p10Le=>PROFILE42210,_=>PROFILE})).then_some(shape)
 }
 fn bad(s: &'static str) -> MediaError {
     MediaError::new(ErrorKind::InvalidData, s)
@@ -362,7 +364,7 @@ impl CodecBackend<Packet, Frame> for Session {
     }
 }
 pub fn register(b: &mut CatalogBuilder, budget: &MemoryBudget) -> Result<()> {
-    for (id,fmt) in [(DEC,PixelId::Yuv420p8),(DEC10,PixelId::Yuv420p10Le),(DEC444,PixelId::Yuv444p8)] { b.register(
+    for (id,fmt) in [(DEC,PixelId::Yuv420p8),(DEC10,PixelId::Yuv420p10Le),(DEC444,PixelId::Yuv444p8),(DEC42210,PixelId::Yuv422p10Le)] { b.register(
         Capability::new(
             id.into(),
             "av1".into(),
@@ -401,7 +403,7 @@ fn fixture_config(s: VideoShape, rate: Option<FrameRate>) -> Result<OpenConfig> 
                         pixel_id: Some(s.format),
                         nominal_fps: rate,
                     }),
-                    coding: fm_core::params::CodingHints{profile:Some(ProfileId::Named(match s.format{PixelId::Yuv420p10Le=>PROFILE10,PixelId::Yuv444p8=>PROFILE444,_=>PROFILE}.into())),..Default::default()},
+                    coding: fm_core::params::CodingHints{profile:Some(ProfileId::Named(match s.format{PixelId::Yuv420p10Le=>PROFILE10,PixelId::Yuv444p8=>PROFILE444,PixelId::Yuv422p10Le=>PROFILE42210,_=>PROFILE}.into())),..Default::default()},
                 }),
                 ..Default::default()
             },
@@ -420,6 +422,7 @@ pub fn fixture_decode10(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>> {
     fixture(w,h,count,input,PixelId::Yuv420p10Le,DEC10)
 }
 pub fn fixture_decode444(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>{fixture(w,h,count,input,PixelId::Yuv444p8,DEC444)}
+pub fn fixture_decode42210(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>{fixture(w,h,count,input,PixelId::Yuv422p10Le,DEC42210)}
 fn fixture(w:u32,h:u32,count:usize,mut input:&[u8],format:PixelId,id:&str)->Result<Vec<u8>> {
     use fm_core::codec::{Decoder as _, PushOutcome};
     use fm_core::provider::Instance;

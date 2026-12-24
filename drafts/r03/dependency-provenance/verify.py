@@ -60,7 +60,9 @@ def verify():
     must(wave32["prior_lock_sha256"] == wave31["lock_sha256"], "wave32 previous lock digest differs")
     wave33 = json.loads((base / "wave33-vendor.json").read_text())
     must(wave33["prior_lock_sha256"] == wave32["lock_sha256"], "wave33 previous lock digest differs")
-    must(h(root / "Cargo.lock") == wave33["lock_sha256"], "wave33 current lock digest differs")
+    wave38 = json.loads((base / "wave38-vendor.json").read_text())
+    must(wave38["prior_lock_sha256"] == wave33["lock_sha256"], "wave38 previous lock digest differs")
+    must(h(root / "Cargo.lock") == wave38["lock_sha256"], "wave38 current lock digest differs")
     patch_map = {p["name"]: p for p in wave21["local_patch_admissions"] + wave21["local_patch_updates"]}
     for patch in wave23["local_patch_updates"]:
         old = patch_map.get(patch["name"])
@@ -77,8 +79,8 @@ def verify():
             must(row["registry_archive_sha256"] == patch["archive_sha256"] and
                  row["vendor_manifest_sha256"] == patch["vendor_manifest_sha256"],
                  patch["name"] + " pristine provenance differs")
-    admission = {"new_registry_packages": wave08["new_registry_packages"] + wave09["new_registry_packages"] + wave10["new_registry_packages"] + wave11["new_registry_packages"] + wave12["new_registry_packages"] + wave13["new_registry_packages"] + wave14["new_registry_packages"] + wave26["new_registry_packages"] + wave27["new_registry_packages"] + wave28["new_registry_packages"] + wave29["new_registry_packages"] + wave31["new_registry_packages"] + wave32["new_registry_packages"] + wave33["new_registry_packages"],
-                 "omissions": wave08["omissions"] + wave09["omissions"] + wave10["omissions"] + wave11["omissions"] + wave12["omissions"] + wave13["omissions"] + wave14["omissions"] + wave26["omissions"] + wave27["omissions"] + wave28["omissions"] + wave29["omissions"] + wave31["omissions"] + wave32["omissions"] + wave33["omissions"]}
+    admission = {"new_registry_packages": wave08["new_registry_packages"] + wave09["new_registry_packages"] + wave10["new_registry_packages"] + wave11["new_registry_packages"] + wave12["new_registry_packages"] + wave13["new_registry_packages"] + wave14["new_registry_packages"] + wave26["new_registry_packages"] + wave27["new_registry_packages"] + wave28["new_registry_packages"] + wave29["new_registry_packages"] + wave31["new_registry_packages"] + wave32["new_registry_packages"] + wave33["new_registry_packages"] + wave38["new_registry_packages"],
+                 "omissions": wave08["omissions"] + wave09["omissions"] + wave10["omissions"] + wave11["omissions"] + wave12["omissions"] + wave13["omissions"] + wave14["omissions"] + wave26["omissions"] + wave27["omissions"] + wave28["omissions"] + wave29["omissions"] + wave31["omissions"] + wave32["omissions"] + wave33["omissions"] + wave38["omissions"]}
     rows = {r["name"] + "-" + r["version"]: r for r in packages}
     new = {r["package"]: r for r in admission["new_registry_packages"]}
     must(len(new) == len(admission["new_registry_packages"]), "duplicate wave08 package")

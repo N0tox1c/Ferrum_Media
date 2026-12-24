@@ -15,7 +15,9 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     ima::register(&mut b,budget)?;
     adpcm_dk4_14::register(&mut b,budget)?;
     adpcm_yamaha14::register(&mut b,budget)?;
+    adpcm_adx38::register(&mut b,budget)?;
     adpcm_amv18::register(&mut b,budget)?;
+    adpcm_swf38::register(&mut b,budget)?;
     adpcm_alp18::register(&mut b,budget)?;
     adpcm_ws19::register(&mut b,budget)?;
     adpcm_apm20::register(&mut b,budget)?;
@@ -157,6 +159,7 @@ pub mod pam13;
 pub mod adpcm_dk4_14;
 pub mod hevc_parser14;
 pub mod adpcm_yamaha14;
+pub mod adpcm_adx38;
 pub mod pbm15;
 pub mod sunrast15;
 pub mod xbm15;
@@ -282,3 +285,7 @@ pub mod hevc_multiref35;
 pub mod sbc_parser36;
 
 pub mod mjpegadump37;
+
+pub mod adpcm_swf38;
+
+pub mod cinepak38;

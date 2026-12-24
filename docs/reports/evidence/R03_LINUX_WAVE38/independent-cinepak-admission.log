@@ -1,0 +1,4 @@
+Cinepak 0.0.3 archive: 992a0ea3442dfa3a0ec893c117297f5dc76d50f19c8600853875896956618835 index non-yanked: True members vendor/extras [57, 2]
+LICENSE MIT, copyright 2026 Karpelès Lab Inc.; README clean-room declaration; Cargo build=false optional registry, Rust1.80; no binary fixtures; all published bytes verified.
+No additional third-party origin claims beyond source package metadata and readme.
+Lock: a4d5b960eab28777341c4e92ecd889c6bc66b527c1fefac0ed01d5e46f1fecf4

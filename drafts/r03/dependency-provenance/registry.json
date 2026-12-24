@@ -2219,6 +2219,30 @@
   },
   {
     "build_scripts": [],
+    "features": [],
+    "license": "MIT",
+    "license_files": [
+      "LICENSE"
+    ],
+    "locked_registry": true,
+    "name": "oxideav-cinepak",
+    "proc_macro": false,
+    "registry_archive_sha256": "992a0ea3442dfa3a0ec893c117297f5dc76d50f19c8600853875896956618835",
+    "registry_url": "https://crates.io/crates/oxideav-cinepak/0.0.3",
+    "repository": "https://github.com/OxideAV/oxideav-cinepak",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "ceba79b586cd16445de96639bd7617114f5fa3826fc592667893b671c4c17c7d",
+    "verified_vendor_files": 57,
+    "version": "0.0.3"
+  },
+  {
+    "build_scripts": [],
     "features": [
       "default"
     ],
