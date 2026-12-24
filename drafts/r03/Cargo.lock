@@ -255,9 +255,11 @@ dependencies = [
  "oxideav-ac3",
  "oxideav-ape",
  "oxideav-core",
+ "oxideav-dts",
  "oxideav-h263",
  "oxideav-h265",
  "oxideav-mpeg4video",
+ "oxideav-theora",
  "oxideav-vp8",
  "oxideav-wavpack",
  "rav1e",
@@ -512,6 +514,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "oxideav-dts"
+version = "0.0.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9762858ba5165eedaed243808cebbefca285c619bd1a2c337d0f7f02204a2918"
+
+[[package]]
 name = "oxideav-h263"
 version = "0.0.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -534,6 +542,15 @@ name = "oxideav-mpeg4video"
 version = "0.1.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d97ea47f6613029b60f1f743dda10dddc4bc993f7259f2ec52577e6c3dbeb384"
+dependencies = [
+ "oxideav-core",
+]
+
+[[package]]
+name = "oxideav-theora"
+version = "0.0.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a281972a3686302a189a2170646890066808e15309e0440539f0f4da068792f5"
 dependencies = [
  "oxideav-core",
 ]

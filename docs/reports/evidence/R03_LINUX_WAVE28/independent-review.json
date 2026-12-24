@@ -1,0 +1,133 @@
+{
+  "result": "PASS_BOUNDED_LINUX_SCOPE",
+  "release": "OPEN",
+  "scope": "independent Linux x86_64 Rust 1.85.1 debug offline",
+  "candidate_sha256": "5c1e8eccbbf55ec489104e6052dc62e78c6afb2e6ee68470e20bf7ef37ea03e2",
+  "tests": {
+    "passed": 435,
+    "failed": 0,
+    "ignored": 0
+  },
+  "manifest_sha256": "91a3bce47ff08762d12e7f94b617d041ee66b587622fd3b429e66aac1b1387ec",
+  "manifest_paths": 6937,
+  "catalog_rows": 211,
+  "unique_directions": 195,
+  "parser_profiles": 13,
+  "bsf_profiles": 16,
+  "oracle_invocations": 27,
+  "grouped": 507,
+  "separate_rejections": 279,
+  "counts": {
+    "wavpack26": [
+      150,
+      8
+    ],
+    "hevc_encode27": [
+      5,
+      4
+    ],
+    "hevc_crop16": [
+      6,
+      18
+    ],
+    "alac24_17": [
+      6,
+      0
+    ],
+    "dts28": [
+      6,
+      5
+    ],
+    "alac32_24": [
+      28,
+      7
+    ],
+    "pcm_rechunk28": [
+      96,
+      6
+    ],
+    "dts_parser25": [
+      45,
+      8
+    ],
+    "theora28": [
+      6,
+      7
+    ],
+    "hevc_main10_15": [
+      4,
+      12
+    ],
+    "mpeg4_h263_parse25": [
+      6,
+      10
+    ],
+    "h263_ip27": [
+      6,
+      24
+    ],
+    "hevc_sequence_encode28": [
+      4,
+      4
+    ],
+    "mpeg4_ip28": [
+      6,
+      31
+    ],
+    "wave07": [
+      15,
+      0
+    ],
+    "extract_extra25": [
+      8,
+      16
+    ],
+    "hevc_gop17": [
+      4,
+      21
+    ],
+    "hevc_parser14": [
+      4,
+      4
+    ],
+    "hevc_sequence13": [
+      3,
+      16
+    ],
+    "hevc_main10_sequence15": [
+      4,
+      21
+    ],
+    "packet_bsf25": [
+      15,
+      0
+    ],
+    "hevc_main10_parser17": [
+      4,
+      5
+    ],
+    "wave06": [
+      16,
+      0
+    ],
+    "framing27": [
+      22,
+      6
+    ],
+    "hevc_crop_sequence16": [
+      4,
+      21
+    ],
+    "hevc_decode10": [
+      4,
+      0
+    ],
+    "mpeg4_h263_codec26": [
+      30,
+      25
+    ]
+  },
+  "admission": "PASS",
+  "findings": [],
+  "review_closure": "Theora encoder discard Life reset sufficient: pristine FrameEncoder has immutable ident/setup/geometry/qi, encode_intra_frame(&self) uses local coefficient, coded block and BitWriter state only; actual lifecycle_transaction_and_reset passes."
+}

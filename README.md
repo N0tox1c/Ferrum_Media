@@ -529,3 +529,13 @@ codec sources, pinned Rust MSRV and offline admission. Linux debug/release
 each 429/429 tests and 2,715/2,715 scenario checks (1,945 grouped + 770
 separate rejections); independent review PASS. Full R03 OPEN.
 See [Wave27 report](docs/reports/R03_PREPARATION_27.md).
+
+### R03 mainstream codec wave 28 (isolated)
+
+195 distinct mapped native Rust codec directions / 211 registered profiles;
+13 parser and 16 BSF registrations. Added bounded DTS Core decode, Theora
+intra encode and I/P decode, HEVC Main I/P encode, MPEG4 Part2 I/P decode,
+and PCM rechunk BSF. Two exact MIT source admissions, unchanged prior lock
+graph. Linux debug/release each 435/435 tests, 2,886/2,886 scenario checks
+(2,063 grouped + 823 separate rejections); independent review PASS.
+Full R03 OPEN. See [Wave28 report](docs/reports/R03_PREPARATION_28.md).

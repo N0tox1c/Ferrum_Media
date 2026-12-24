@@ -234,12 +234,25 @@ fn run(args:&[String])->Result<Vec<u8>> {
         }
         return Ok(out.into_bytes())
     }
+    if args.len()==4&&args[0]=="dts-decode"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad DTS rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad DTS channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad DTS PTS"))?;
+        let input=read_bound(fm_r03_draft::dts28::MAX_CODED)?;
+        return fm_r03_draft::dts28::fixture(rate,channels,pts,&input);
+    }
     if args.len()==4&&args[0]=="ape-decode"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad APE rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad APE channels"))?;
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad APE PTS"))?;
         let input=read_bound(fm_r03_draft::ape27::MAX_CODED)?;
         return fm_r03_draft::ape27::fixture(rate,channels,pts,&input);
+    }
+    if args.len()==3&&args[0]=="mpeg4-ip-decode"{
+        let w=args[1].parse::<u16>().map_err(|_|invalid("bad MPEG4 width"))?;
+        let h=args[2].parse::<u16>().map_err(|_|invalid("bad MPEG4 height"))?;
+        let input=read_bound(16*1024*1024)?;
+        return fm_r03_draft::mpeg4_ip28::fixture(w,h,&input);
     }
     if args.len()==3&&args[0]=="h263-ip-decode"{
         let w=args[1].parse::<u16>().map_err(|_|invalid("bad H263 width"))?;
@@ -272,6 +285,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let result=f.transform(&source)?;
         f.finish()?;
         return Ok(result.payload().as_slice().to_vec());
+    }
+    if args.len()==4&&args[0]=="pcm-rechunk"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad PCM rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad PCM channels"))?;
+        let samples=args[3].parse::<usize>().map_err(|_|invalid("bad PCM sample count"))?;
+        let input=read_bound(2*1024*1024)?;
+        return fm_r03_draft::pcm_rechunk28::fixture(rate,channels,samples,&input);
     }
     if args.len()==2&&args[0]=="text-bsf"{
         let input=read_bound(65537)?;
@@ -453,6 +473,20 @@ fn run(args:&[String])->Result<Vec<u8>> {
         return Ok(out);
     }
 
+    if args.len()==4&&matches!(args[0].as_str(),"theora-encode"|"theora-decode"){
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        let input=read_bound(16*1024*1024)?;
+        return if args[0]=="theora-encode"{fm_r03_draft::theora28::fixture_encode(w,h,n,&input)}else{fm_r03_draft::theora28::fixture_decode(w,h,n,&input)};
+    }
+    if args.len()==4&&args[0]=="hevc-sequence-encode"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        let input=read_bound(16*1024*1024)?;
+        return fm_r03_draft::hevc_sequence_encode28::fixture_encode(w,h,n,&input);
+    }
     if args.len()==4&&args[0]=="vp8-sequence-encode"{
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;

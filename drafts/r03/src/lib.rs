@@ -57,6 +57,10 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     h263_ip27::register(&mut b,budget)?;
     ape27::register(&mut b,budget)?;
     vp8_sequence_encode27::register(&mut b,budget)?;
+    hevc_sequence_encode28::register(&mut b,budget)?;
+    mpeg4_ip28::register(&mut b,budget)?;
+    dts28::register(&mut b,budget)?;
+    theora28::register(&mut b,budget)?;
     Ok(b.freeze())
 }
 
@@ -197,3 +201,13 @@ pub mod vp8_sequence_encode27;
 pub mod h263_ip27;
 
 pub mod text_bsf27;
+
+pub mod hevc_sequence_encode28;
+
+pub mod mpeg4_ip28;
+
+pub mod pcm_rechunk28;
+
+pub mod dts28;
+
+pub mod theora28;

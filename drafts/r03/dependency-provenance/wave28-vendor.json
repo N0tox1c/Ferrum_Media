@@ -1,0 +1,246 @@
+{
+  "lock_sha256": "c77a19c14003843a41e8c72361719fa6ce168da28cb86ed49206f829a71c9c8e",
+  "new_registry_packages": [
+    {
+      "archive_sha256": "9762858ba5165eedaed243808cebbefca285c619bd1a2c337d0f7f02204a2918",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": null,
+      "features_linux": [],
+      "intentional_omissions": [
+        "tests/fixtures/dts_51_lfe.bin",
+        "tests/fixtures/dts_51_lfe_ffmpeg_ref.s32",
+        "tests/fixtures/dts_5_frames.bin",
+        "tests/fixtures/dts_5_frames_ffmpeg_ref.s32",
+        "tests/fixtures/dts_d10_5_frames.bin",
+        "tests/fixtures/dts_d10_5_frames_ffmpeg_ref.s32",
+        "tests/fixtures/dts_d10_coverage_12_frames.bin",
+        "tests/fixtures/dts_d10_coverage_12_frames_ffmpeg_ref.s32",
+        "tests/fixtures/dts_d10_stress_6_frames.bin",
+        "tests/fixtures/dts_d10_stress_6_frames_ffmpeg_ref.s32",
+        "tests/fixtures/dts_joint_5_frames.bin",
+        "tests/fixtures/dts_joint_5_frames_ffmpeg_ref.s32",
+        "tests/fixtures/dts_term_5_frames.bin",
+        "tests/fixtures/dts_term_5_frames_ffmpeg_ref.s32",
+        "tests/fixtures/enc_51_lfe_768k.dts",
+        "tests/fixtures/enc_51_lfe_768k_ffmpeg_ref.s32",
+        "tests/fixtures/enc_mono_transient_768k.dts",
+        "tests/fixtures/enc_mono_transient_768k_ffmpeg_ref.s32",
+        "tests/fixtures/enc_stereo_128k_hfvq.dts",
+        "tests/fixtures/enc_stereo_128k_hfvq_ffmpeg_ref.s32",
+        "tests/fixtures/enc_stereo_192k.dts",
+        "tests/fixtures/enc_stereo_192k_ffmpeg_ref.s32",
+        "tests/fixtures/enc_stereo_768k.dts",
+        "tests/fixtures/enc_stereo_768k_ffmpeg_ref.s32",
+        "tests/fixtures/enc_stereo_joint_aux_192k.dts",
+        "tests/fixtures/enc_stereo_joint_aux_192k_ffmpeg_ref.s32"
+      ],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "oxideav-dts-0.0.2",
+      "proc_macro": false,
+      "published_members_verified": 104,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "b3ea19fb4993c2d29ee1cfae7682d09d7103c18f30bae20ed4dd73bc08acf6ce"
+    },
+    {
+      "archive_sha256": "a281972a3686302a189a2170646890066808e15309e0440539f0f4da068792f5",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": null,
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "oxideav-theora-0.0.12",
+      "proc_macro": false,
+      "published_members_verified": 16,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "6a01a213368b638b88f50da3e089598f065e9c17fdc16eb94c5de5385ae93c8f"
+    }
+  ],
+  "omissions": [
+    {
+      "bytes": 10240,
+      "package": "oxideav-dts-0.0.2",
+      "path": "tests/fixtures/dts_51_lfe.bin",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "66a05fbbded0aec7d329940a4fd24a31eb15a0d45f2998dc0a5c06d0a96195d9"
+    },
+    {
+      "bytes": 122880,
+      "package": "oxideav-dts-0.0.2",
+      "path": "tests/fixtures/dts_51_lfe_ffmpeg_ref.s32",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "4a8151f03a851204481ea0b2443bc98d422426d29a3de32b1ea0b94063e580d1"
+    },
+    {
+      "bytes": 5120,
+      "package": "oxideav-dts-0.0.2",
+      "path": "tests/fixtures/dts_5_frames.bin",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "8d4dd33e58cf969bf4d7fdd3c9fc60f1f92764546d7156c705bbb3dbac5becd3"
+    },
+    {
+      "bytes": 20480,
+      "package": "oxideav-dts-0.0.2",
+      "path": "tests/fixtures/dts_5_frames_ffmpeg_ref.s32",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "c8b2352b026ed56f1f6aa5d3878b3b9dee1f509142c541caaf1a72aebf86f62f"
+    },
+    {
+      "bytes": 10000,
+      "package": "oxideav-dts-0.0.2",
+      "path": "tests/fixtures/dts_d10_5_frames.bin",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "a9c113d725e32dd34b27198a2baf4bcbf1e4b348dd5c7864cb2f0fe5e4b450f9"
+    },
+    {
+      "bytes": 20480,
+      "package": "oxideav-dts-0.0.2",
+      "path": "tests/fixtures/dts_d10_5_frames_ffmpeg_ref.s32",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "ac4d7eadb927ae774ae66985b9d0260990ef56b79f4dccb2977c0fe9485e074a"
+    },
+    {
+      "bytes": 24000,
+      "package": "oxideav-dts-0.0.2",
+      "path": "tests/fixtures/dts_d10_coverage_12_frames.bin",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "b44765c85e1238c6c223a1fdb5382758f50a0a0541e6c68897bef2c59b47ed18"
+    },
+    {
+      "bytes": 49152,
+      "package": "oxideav-dts-0.0.2",
+      "path": "tests/fixtures/dts_d10_coverage_12_frames_ffmpeg_ref.s32",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "86efc058d47ff53c46de7611448b3877782c0eb2589fbf17035cdfce3ee1d0a8"
+    },
+    {
+      "bytes": 12000,
+      "package": "oxideav-dts-0.0.2",
+      "path": "tests/fixtures/dts_d10_stress_6_frames.bin",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "55f4c2381ae0add457cf33ec739830eb1b9b69f8f231b8595d7a1b97c11c596a"
+    },
+    {
+      "bytes": 24576,
+      "package": "oxideav-dts-0.0.2",
+      "path": "tests/fixtures/dts_d10_stress_6_frames_ffmpeg_ref.s32",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "16c8ba57dce96fb2244ea866b46574f5b717816576b20e9a4d0a5790aab61081"
+    },
+    {
+      "bytes": 3040,
+      "package": "oxideav-dts-0.0.2",
+      "path": "tests/fixtures/dts_joint_5_frames.bin",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "5f8ad5b286cca8507f48a40d44eab2223c026831dd363c8295fd82487d790fb6"
+    },
+    {
+      "bytes": 20480,
+      "package": "oxideav-dts-0.0.2",
+      "path": "tests/fixtures/dts_joint_5_frames_ffmpeg_ref.s32",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "eea053c492c40773674ddfc0a22632061307dd9773b67d8a2fd6220037f8e29a"
+    },
+    {
+      "bytes": 10000,
+      "package": "oxideav-dts-0.0.2",
+      "path": "tests/fixtures/dts_term_5_frames.bin",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "0eabcd66382fbb9a6a27fcc1bcd5883b27873e4f5d0cff8a881a4eeb0245a103"
+    },
+    {
+      "bytes": 16384,
+      "package": "oxideav-dts-0.0.2",
+      "path": "tests/fixtures/dts_term_5_frames_ffmpeg_ref.s32",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "92ae0a7c32d3a5e16e006687e3ce87b28b94d19502206503f33e9ac81c108023"
+    },
+    {
+      "bytes": 8192,
+      "package": "oxideav-dts-0.0.2",
+      "path": "tests/fixtures/enc_51_lfe_768k.dts",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "ac9ad652cb7e1da9155573d831a18f8919a1d42896b222c9a4fbe2eade40793c"
+    },
+    {
+      "bytes": 98304,
+      "package": "oxideav-dts-0.0.2",
+      "path": "tests/fixtures/enc_51_lfe_768k_ffmpeg_ref.s32",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "47b2f0884d5249192c0e4e5c8a45ef93783cb94e8d2979ab950979fa74d51428"
+    },
+    {
+      "bytes": 8192,
+      "package": "oxideav-dts-0.0.2",
+      "path": "tests/fixtures/enc_mono_transient_768k.dts",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "ba9b701e137d4a5c998edaf65814dd8578240d97fb64a3982838a41a8c64de38"
+    },
+    {
+      "bytes": 16384,
+      "package": "oxideav-dts-0.0.2",
+      "path": "tests/fixtures/enc_mono_transient_768k_ffmpeg_ref.s32",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "078c6e68b37084eb2d6f65b0918dba40f03d5324621c8cf7aea51ac2ea29e2d3"
+    },
+    {
+      "bytes": 1360,
+      "package": "oxideav-dts-0.0.2",
+      "path": "tests/fixtures/enc_stereo_128k_hfvq.dts",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "c4d02889f46092bc32b44c9c3d1e8c7ae9bd0e371868e44ca4381b289d26940a"
+    },
+    {
+      "bytes": 32768,
+      "package": "oxideav-dts-0.0.2",
+      "path": "tests/fixtures/enc_stereo_128k_hfvq_ffmpeg_ref.s32",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "e57c146bfabf7e7f4d4de14b0796c93dafdacfa3fbda5a80605d6f3b46980ad4"
+    },
+    {
+      "bytes": 2048,
+      "package": "oxideav-dts-0.0.2",
+      "path": "tests/fixtures/enc_stereo_192k.dts",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "163a2247abdeca02feaca5c838022a101480055aa9ad4c8b7e1a11be5ad8e3c3"
+    },
+    {
+      "bytes": 32768,
+      "package": "oxideav-dts-0.0.2",
+      "path": "tests/fixtures/enc_stereo_192k_ffmpeg_ref.s32",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "a5984e09a589e528dcb4a0d7430d2143c9b9cb7647992eebef29cfb2e72f58b5"
+    },
+    {
+      "bytes": 8192,
+      "package": "oxideav-dts-0.0.2",
+      "path": "tests/fixtures/enc_stereo_768k.dts",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "5a76392f0cbe78980c011e3245a9656adcd55fc9c8f661567c9fa8dfce473e1a"
+    },
+    {
+      "bytes": 32768,
+      "package": "oxideav-dts-0.0.2",
+      "path": "tests/fixtures/enc_stereo_768k_ffmpeg_ref.s32",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "4367975b022eff2e6a756532d4a9dd69d590afc01aae693307c8a3fbe83c3ea0"
+    },
+    {
+      "bytes": 2048,
+      "package": "oxideav-dts-0.0.2",
+      "path": "tests/fixtures/enc_stereo_joint_aux_192k.dts",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "eb4d6e3dd5ff10dfc3344389da2fc4600a24362449ac5de53f176d087ee0c729"
+    },
+    {
+      "bytes": 32768,
+      "package": "oxideav-dts-0.0.2",
+      "path": "tests/fixtures/enc_stereo_joint_aux_192k_ffmpeg_ref.s32",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "91102c0f3701d1566e77bf20a93e4088c761527ae1e1169bf6e87b6b993d16ac"
+    }
+  ],
+  "prior_lock_sha256": "2011334f0381458406bb0ffebc7dec64afb6652781fceb492cd3cc80e0ae922e",
+  "profile": "Linux x86_64 Rust 1.85.1"
+}

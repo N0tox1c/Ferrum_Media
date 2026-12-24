@@ -9,6 +9,8 @@ rust-version = "1.85.1"
 publish = false
 
 [dependencies]
+oxideav-theora = { version = "=0.0.12", default-features = false }
+oxideav-dts = { version = "=0.0.2", default-features = false }
 oxideav-ape = { version = "=0.0.4", default-features = false }
 oxideav-h265 = { version = "=0.0.15", default-features = false }
 oxideav-h263 = { version = "=0.0.10", default-features = false }

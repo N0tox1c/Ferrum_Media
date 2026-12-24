@@ -2254,6 +2254,32 @@
       "LICENSE"
     ],
     "locked_registry": true,
+    "name": "oxideav-dts",
+    "proc_macro": false,
+    "registry_archive_sha256": "9762858ba5165eedaed243808cebbefca285c619bd1a2c337d0f7f02204a2918",
+    "registry_url": "https://crates.io/crates/oxideav-dts/0.0.2",
+    "repository": "https://github.com/OxideAV/oxideav-dts",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "src/lib.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "b3ea19fb4993c2d29ee1cfae7682d09d7103c18f30bae20ed4dd73bc08acf6ce",
+    "verified_vendor_files": 76,
+    "version": "0.0.2"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT",
+    "license_files": [
+      "LICENSE"
+    ],
+    "locked_registry": true,
     "name": "oxideav-h263",
     "proc_macro": false,
     "registry_archive_sha256": "dfd668342020a198294e4bb01da443adf3d928de1de540fb30a738dd8a05431c",
@@ -2317,6 +2343,30 @@
     "vendor_manifest_sha256": "ba64aef9ce9fc1b4c820bdaa5cb18c4bd7ae064df7c9c358088840a13872bb8e",
     "verified_vendor_files": 80,
     "version": "0.1.8"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT",
+    "license_files": [
+      "LICENSE"
+    ],
+    "locked_registry": true,
+    "name": "oxideav-theora",
+    "proc_macro": false,
+    "registry_archive_sha256": "a281972a3686302a189a2170646890066808e15309e0440539f0f4da068792f5",
+    "registry_url": "https://crates.io/crates/oxideav-theora/0.0.12",
+    "repository": "https://github.com/OxideAV/oxideav-theora",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "6a01a213368b638b88f50da3e089598f065e9c17fdc16eb94c5de5385ae93c8f",
+    "verified_vendor_files": 14,
+    "version": "0.0.12"
   },
   {
     "build_scripts": [],

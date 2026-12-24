@@ -1,0 +1,20 @@
+{
+  "result": "PASS",
+  "unchanged_prior_packages": 125,
+  "new": [
+    {
+      "package": "oxideav-theora-0.0.12",
+      "archive_sha256": "a281972a3686302a189a2170646890066808e15309e0440539f0f4da068792f5",
+      "checked_members": 16,
+      "omissions": 0,
+      "result": "PASS"
+    },
+    {
+      "package": "oxideav-dts-0.0.2",
+      "archive_sha256": "9762858ba5165eedaed243808cebbefca285c619bd1a2c337d0f7f02204a2918",
+      "checked_members": 78,
+      "omissions": 26,
+      "result": "PASS"
+    }
+  ]
+}

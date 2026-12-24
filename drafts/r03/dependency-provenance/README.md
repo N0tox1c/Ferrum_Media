@@ -45,3 +45,6 @@ and wave26-vendor.json / wave26-independent-admission.json.
 
 Wave27 adds exact historical HEVC/APE Rust packages, compatibility and
 independent source verification in [Wave27 source admission](WAVE27_CODECS.md).
+
+Wave28 adds exact historical DTS and Theora Rust packages, see
+[Wave28 source admission](WAVE28_CODECS.md).

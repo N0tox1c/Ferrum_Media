@@ -110,6 +110,21 @@ pub(crate) fn single_intra_geometry(bytes:&[u8])->Result<(u16,u16)>{
     if p.kind!=0||!p.coded{return Err(uns("requires a coded MPEG4 I-VOP"));}
     Ok((p.vol.w,p.vol.h))
 }
+/// Retain immutable VOL for the restricted I/P decoder. A VOP without
+/// in-band VOL is accepted only after the first validated I-VOP.
+#[derive(Clone,Copy,Default)]
+pub(crate) struct IpHeader(Option<Vol>);
+impl IpHeader {
+    pub(crate) fn picture(&mut self,bytes:&[u8])->Result<(u16,u16,bool)> {
+        let p=inspect(bytes,self.0)?;
+        if p.kind>1||!p.coded||p.vol.res!=25||p.vol.fixed.is_some_and(|v|v!=1)||
+           p.vol.object_type!=1||p.vol.ver!=1||self.0.is_none()&&p.kind!=0{
+            return Err(uns("requires progressive simple MPEG4 I/P, 25Hz"));
+        }
+        self.0=Some(p.vol);
+        Ok((p.vol.w,p.vol.h,p.kind==0))
+    }
+}
 #[derive(Debug)]
 pub struct AccessUnit{
     pub packet:Packet,pub epoch_byte_offset:u64,

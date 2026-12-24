@@ -1,0 +1,41 @@
+{
+  "status": "PASS_BOUNDED",
+  "candidate_sha256": "b991a9a24769720cc99a2fa22e82fb08827f921f89d2be73f294c9fbad107e2b",
+  "reference_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "reference_version": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "passed": 4,
+  "cases": [
+    {
+      "fmt": "yuv422p10le",
+      "width": 2,
+      "height": 1,
+      "bytes_each_direction": 8,
+      "raw_sha256": "66a75d2ce85bd3bdb44774020cd7ba61763e5bbba398b185028b5af7ce3468b6",
+      "packet_sha256": "9fe4290fc05229f76c70c550aaf1a2df38aeea88ab249304bfeaf00200829148"
+    },
+    {
+      "fmt": "yuv422p10le",
+      "width": 18,
+      "height": 19,
+      "bytes_each_direction": 1368,
+      "raw_sha256": "c367b0776eee53e3bf2e8ca9e765dfe097e2657be2fb0b9541f0622a2796df3c",
+      "packet_sha256": "bbe6d95e30cd016ff9e21ad42b43f0de09db3d8e0ee00aa38cd8604896885417"
+    },
+    {
+      "fmt": "yuv422p10le",
+      "width": 128,
+      "height": 32,
+      "bytes_each_direction": 16384,
+      "raw_sha256": "620907d879dc679d3c1df28170ec5bc67c53b2395d9a43245af84e1a7966c6a2",
+      "packet_sha256": "0737da7237c1ef845dca3172aa9ab8c3ced7be3c3a98ce536f755f851a195743"
+    },
+    {
+      "fmt": "yuv422p10le",
+      "width": 1920,
+      "height": 1080,
+      "bytes_each_direction": 8294400,
+      "raw_sha256": "696787be1539dd2e0568875c6ab8265018b27503b271eba48e6c8d2d87a9688c",
+      "packet_sha256": "aa440408d4866ba40f116c989b1390dbe442e5122780df04c51a026b633a182d"
+    }
+  ]
+}

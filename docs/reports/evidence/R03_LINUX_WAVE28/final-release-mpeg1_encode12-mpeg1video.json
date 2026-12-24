@@ -1,0 +1,107 @@
+{
+  "profile": "mpeg1video-intra-yuv420p8-25fps",
+  "result": "PASS",
+  "binaries": {
+    "candidate": "b991a9a24769720cc99a2fa22e82fb08827f921f89d2be73f294c9fbad107e2b",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "passed": 5,
+  "cases": [
+    {
+      "case": "16x16:flat",
+      "coded_sha256": "7e729c242ecd7b556e0f79de1b120fdc2cb892093680cbe10944baa996290c05",
+      "planes": [
+        {
+          "peak": 0,
+          "psnr_db": null
+        },
+        {
+          "peak": 0,
+          "psnr_db": null
+        },
+        {
+          "peak": 0,
+          "psnr_db": null
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "case": "32x48:blocks",
+      "coded_sha256": "2819533a67a5de9ff9c51c1a0a4389f6bb04ed938a739bff7092dc1ceb5ae4e9",
+      "planes": [
+        {
+          "peak": 0,
+          "psnr_db": null
+        },
+        {
+          "peak": 0,
+          "psnr_db": null
+        },
+        {
+          "peak": 0,
+          "psnr_db": null
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "case": "64x48:check",
+      "coded_sha256": "3416cc115ead328ecf9f9528c3f54a7f444aae48ae56d51046f803f0d1643fe0",
+      "planes": [
+        {
+          "peak": 1,
+          "psnr_db": 52.390490931401914
+        },
+        {
+          "peak": 1,
+          "psnr_db": 52.390490931401914
+        },
+        {
+          "peak": 1,
+          "psnr_db": 52.390490931401914
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "case": "80x64:ramp",
+      "coded_sha256": "9c5bc440e5be752fc364f5a1f440e80a6f0bd7e6484072c59b0ed12b7f97ef3a",
+      "planes": [
+        {
+          "peak": 6,
+          "psnr_db": 48.03184827754528
+        },
+        {
+          "peak": 11,
+          "psnr_db": 46.97833993836532
+        },
+        {
+          "peak": 7,
+          "psnr_db": 47.547492537934055
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "case": "256x256:noise",
+      "coded_sha256": "a9b3925ec69d69791a753e9dedd69951b260e083e53d55bc263232807cb0f36b",
+      "planes": [
+        {
+          "peak": 7,
+          "psnr_db": 44.326466258604626
+        },
+        {
+          "peak": 6,
+          "psnr_db": 44.31860806839311
+        },
+        {
+          "peak": 7,
+          "psnr_db": 44.31321207920747
+        }
+      ],
+      "result": "PASS"
+    }
+  ]
+}
