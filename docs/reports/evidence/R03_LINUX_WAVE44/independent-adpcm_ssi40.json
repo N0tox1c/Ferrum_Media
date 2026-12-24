@@ -1,0 +1,446 @@
+{
+  "profile": "SSI zero-initialized persistent 4-bit packed native E",
+  "cases": [
+    {
+      "rate": 8000,
+      "channels": 1,
+      "pattern": "silence",
+      "frames": 2048,
+      "bytes": 1024,
+      "pcm_sha": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      "rms": 0.0
+    },
+    {
+      "rate": 8000,
+      "channels": 1,
+      "pattern": "tone",
+      "frames": 2048,
+      "bytes": 1024,
+      "pcm_sha": "085671ffd1440f7b0b557be8bab83c047a911b718b57ace834aa3d14818f31aa",
+      "rms": 561.9926809465583
+    },
+    {
+      "rate": 8000,
+      "channels": 1,
+      "pattern": "chirp",
+      "frames": 2048,
+      "bytes": 1024,
+      "pcm_sha": "2cbfe55737c894600d4ba873f725b7aa215bb5cb372265d58a024012a75b0eee",
+      "rms": 564.5902893463708
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "pattern": "silence",
+      "frames": 1024,
+      "bytes": 1024,
+      "pcm_sha": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      "rms": 0.0
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "pattern": "tone",
+      "frames": 1024,
+      "bytes": 1024,
+      "pcm_sha": "599682edd9403b5881f8e2fbc50bfd447dffe598196fab087f785a5b80e2babd",
+      "rms": 774.9391697397125
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "pattern": "chirp",
+      "frames": 1024,
+      "bytes": 1024,
+      "pcm_sha": "76deaf5ee300f39643d8bb7d2931eb28f5050d7bdf696b5d07cce267ac738b61",
+      "rms": 777.5203499145537
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "silence",
+      "frames": 2048,
+      "bytes": 1024,
+      "pcm_sha": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      "rms": 0.0
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "tone",
+      "frames": 2048,
+      "bytes": 1024,
+      "pcm_sha": "bcfaf45fd614dc9c8567f8b8e51847c2c422f03cb3deab74ed54373dfd0578ad",
+      "rms": 247.7801434976555
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "chirp",
+      "frames": 2048,
+      "bytes": 1024,
+      "pcm_sha": "373c9088b1eb2a894e881a86d8e512515fcbe5c69a0c5dcf4637f5ca99e1d3ba",
+      "rms": 253.90346536934564
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "silence",
+      "frames": 1024,
+      "bytes": 1024,
+      "pcm_sha": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      "rms": 0.0
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "tone",
+      "frames": 1024,
+      "bytes": 1024,
+      "pcm_sha": "581714866e9c9477415168395a7556b599acf5e25d3a72529e0b6ef5f5f01eb0",
+      "rms": 429.20027319623034
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "chirp",
+      "frames": 1024,
+      "bytes": 1024,
+      "pcm_sha": "23d4bffb7a37003e4b2f305edd11c437e9da7fdcf4b98ce8481677568a843618",
+      "rms": 431.1494300758004
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "silence",
+      "frames": 2048,
+      "bytes": 1024,
+      "pcm_sha": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      "rms": 0.0
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "tone",
+      "frames": 2048,
+      "bytes": 1024,
+      "pcm_sha": "0641255a53907545033aba8dea38ce2d81432fc97ff72fc9998cfdd62ae41b68",
+      "rms": 103.5703899944079
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "chirp",
+      "frames": 2048,
+      "bytes": 1024,
+      "pcm_sha": "88ef639759c42ed3d79fb80740979c2ec490c06bc5910114f8686ee1e7477618",
+      "rms": 110.69200389622775
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "silence",
+      "frames": 1024,
+      "bytes": 1024,
+      "pcm_sha": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      "rms": 0.0
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "tone",
+      "frames": 1024,
+      "bytes": 1024,
+      "pcm_sha": "9bf3ae0563645198c420e5e96bb114a3f1dbeb6c4d9df34a2755c8dd6deec1a4",
+      "rms": 188.23466488003743
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "chirp",
+      "frames": 1024,
+      "bytes": 1024,
+      "pcm_sha": "ab0d453b23de3ab1f726f37dfd3dcbbc27613a5876182ec96a2bf7e44cf2aea0",
+      "rms": 190.18799550132627
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "silence",
+      "frames": 2048,
+      "bytes": 1024,
+      "pcm_sha": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      "rms": 0.0
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "tone",
+      "frames": 2048,
+      "bytes": 1024,
+      "pcm_sha": "4817e0d04296917909220a26fac56ba92234d0396931f79f8c85d4d960bce60b",
+      "rms": 92.01982367522093
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "chirp",
+      "frames": 2048,
+      "bytes": 1024,
+      "pcm_sha": "1a90db4d3652b3834b4f74664741147c9a3457cd60ddbb58c63e0afc79475e99",
+      "rms": 100.45354424200896
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "silence",
+      "frames": 1024,
+      "bytes": 1024,
+      "pcm_sha": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      "rms": 0.0
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "tone",
+      "frames": 1024,
+      "bytes": 1024,
+      "pcm_sha": "5cb1cd8b397141d0571d64ddd1763c0dce0a98d21d4ff404a5d8386ece2a1bd8",
+      "rms": 168.3416007148857
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "chirp",
+      "frames": 1024,
+      "bytes": 1024,
+      "pcm_sha": "9644beed47591bfcd8ecf1e5b1c58ba77daed198b7b43609aededc966305ac82",
+      "rms": 171.08201443770324
+    }
+  ],
+  "rejected": [
+    [
+      8000,
+      1,
+      "empty"
+    ],
+    [
+      8000,
+      1,
+      "partial"
+    ],
+    [
+      8000,
+      1,
+      "oversized"
+    ],
+    [
+      8000,
+      1,
+      "unsupported_rate"
+    ],
+    [
+      8000,
+      1,
+      "unsupported_channels"
+    ],
+    [
+      8000,
+      1,
+      "odd_mono_sample"
+    ],
+    [
+      8000,
+      2,
+      "empty"
+    ],
+    [
+      8000,
+      2,
+      "partial"
+    ],
+    [
+      8000,
+      2,
+      "oversized"
+    ],
+    [
+      8000,
+      2,
+      "unsupported_rate"
+    ],
+    [
+      8000,
+      2,
+      "unsupported_channels"
+    ],
+    [
+      22050,
+      1,
+      "empty"
+    ],
+    [
+      22050,
+      1,
+      "partial"
+    ],
+    [
+      22050,
+      1,
+      "oversized"
+    ],
+    [
+      22050,
+      1,
+      "unsupported_rate"
+    ],
+    [
+      22050,
+      1,
+      "unsupported_channels"
+    ],
+    [
+      22050,
+      1,
+      "odd_mono_sample"
+    ],
+    [
+      22050,
+      2,
+      "empty"
+    ],
+    [
+      22050,
+      2,
+      "partial"
+    ],
+    [
+      22050,
+      2,
+      "oversized"
+    ],
+    [
+      22050,
+      2,
+      "unsupported_rate"
+    ],
+    [
+      22050,
+      2,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      1,
+      "empty"
+    ],
+    [
+      44100,
+      1,
+      "partial"
+    ],
+    [
+      44100,
+      1,
+      "oversized"
+    ],
+    [
+      44100,
+      1,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      1,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      1,
+      "odd_mono_sample"
+    ],
+    [
+      44100,
+      2,
+      "empty"
+    ],
+    [
+      44100,
+      2,
+      "partial"
+    ],
+    [
+      44100,
+      2,
+      "oversized"
+    ],
+    [
+      44100,
+      2,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      2,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      1,
+      "empty"
+    ],
+    [
+      48000,
+      1,
+      "partial"
+    ],
+    [
+      48000,
+      1,
+      "oversized"
+    ],
+    [
+      48000,
+      1,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      1,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      1,
+      "odd_mono_sample"
+    ],
+    [
+      48000,
+      2,
+      "empty"
+    ],
+    [
+      48000,
+      2,
+      "partial"
+    ],
+    [
+      48000,
+      2,
+      "oversized"
+    ],
+    [
+      48000,
+      2,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      2,
+      "unsupported_channels"
+    ]
+  ],
+  "candidate": "66431ad643237ef1a9de0465113ec479a57f2209eea907687df7b90de4c0818f",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+}

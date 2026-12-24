@@ -619,6 +619,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let pts=args[3].parse().map_err(|_|invalid("bad PTS"))?;
         return fm_r03_draft::psx_encode35::fixture(rate,channels,pts,&read_bound(114688)?);
     }
+    if args.len()==5&&args[0]=="xas-decode44"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad XAS rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad XAS channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad XAS PTS"))?;
+        let groups=args[4].parse::<usize>().map_err(|_|invalid("bad XAS packet groups"))?;
+        return fm_r03_draft::adpcm_xas44::fixture(rate,channels,pts,groups,&read_bound(fm_r03_draft::adpcm_xas44::MAX_FIXTURE_BYTES)?);
+    }
     if args.len()==5&&args[0]=="maxis-xa-decode43"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad MAXIS XA rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad MAXIS XA channels"))?;
@@ -712,6 +719,34 @@ fn run(args:&[String])->Result<Vec<u8>> {
     if args.len()==2&&args[0]=="gsm-parse34"{
         let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad parser chunk"))?;
         return fm_r03_draft::gsm_parser34::fixture_parser(chunk,&read_bound(16*1024*1024)?);
+    }
+    if args==["ffv1-v3-single-42010-config44"]{
+        if read_bound(1)?!=[0]{return Err(invalid("unexpected FFV1 configuration fixture input"))}
+        return fm_r03_draft::ffv1_configured42010_44::encoding_configuration();
+    }
+    if args.len()==3&&args[0]=="ffv1-v3-single-42010-encode44"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        return fm_r03_draft::ffv1_configured42010_44::fixture_encode(w,h,&read_bound(4*1024*1024+1028)?);
+    }
+    if args.len()==3&&args[0]=="ffv1-v3-single-42010-decode44"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        return fm_r03_draft::ffv1_configured42010_44::fixture(w,h,&read_bound(4*1024*1024+1028)?);
+    }
+    if args==["ffv1-v3-single-44416-config44"]{
+        if read_bound(1)?!=[0]{return Err(invalid("unexpected FFV1 configuration fixture input"))}
+        return fm_r03_draft::ffv1_configured44416_44::encoding_configuration();
+    }
+    if args.len()==3&&args[0]=="ffv1-v3-single-44416-encode44"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        return fm_r03_draft::ffv1_configured44416_44::fixture_encode(w,h,&read_bound(4*1024*1024+1028)?);
+    }
+    if args.len()==3&&args[0]=="ffv1-v3-single-44416-decode44"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        return fm_r03_draft::ffv1_configured44416_44::fixture(w,h,&read_bound(4*1024*1024+1028)?);
     }
     if args==["ffv1-v3-single-42210-config43"]{
         if read_bound(1)?!=[0]{return Err(invalid("unexpected FFV1 configuration fixture input"))}
@@ -1122,6 +1157,12 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
         return fm_r03_draft::smc42::fixture(args[0]=="smc-encode42",w,h,&read_bound(1024+256*256*3)?)
+    }
+    if args.len()==4 && matches!(args[0].as_str(),"ffvhuff-decode44"|"ffvhuff-encode44"){
+        let format=match args[1].as_str(){"420"=>fm_core::layout::PixelId::Yuv420p8,"422"=>fm_core::layout::PixelId::Yuv422p8,"444"=>fm_core::layout::PixelId::Yuv444p8,_=>return Err(invalid("bad FFVHuff format"))};
+        let w=args[2].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[3].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        return fm_r03_draft::ffvhuff44::fixture(args[0]=="ffvhuff-encode44",format,w,h,&read_bound(1544+4+6*512*288)?)
     }
     if args.len()==3 && matches!(args[0].as_str(),"huffyuv-decode43"|"huffyuv-encode43"){
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;

@@ -23,9 +23,9 @@ fn supported(s:VideoShape)->bool{s.format==PixelId::Yuv422p8&&(2..=512).contains
 // V2 length-table stream metadata: all 256 symbols, reverse canonical ordering
 // (longest lengths first, ascending symbol order for equal lengths).
 #[derive(Clone,Copy)]
-struct Table{first:[u32;17],count:[u16;17],offset:[usize;17],symbols:[u8;256],codes:[(u8,u16);256]}
+pub(crate) struct Table{first:[u32;17],count:[u16;17],offset:[usize;17],symbols:[u8;256],codes:[(u8,u16);256]}
 #[derive(Clone,Copy)]
-struct Tables([Table;3]);
+pub(crate) struct Tables(pub(crate) [Table;3]);
 fn table(extra:&[u8],p:&mut usize)->Option<Table>{
  let mut lens=[0u8;256];let mut k=0;
  while k<256{
@@ -45,8 +45,9 @@ fn table(extra:&[u8],p:&mut usize)->Option<Table>{
  }
  if at!=256||code!=1{return None}Some(t)
 }
-fn parse(extra:&[u8])->Option<Tables>{
- if !(10..=1540).contains(&extra.len())||extra.get(..4)!=Some(&[0,16,0x20,0][..]){return None}
+fn parse(extra:&[u8])->Option<Tables>{if extra.get(..4)!=Some(&[0,16,0x20,0][..]){return None}parse_tables(extra)}
+pub(crate) fn parse_tables(extra:&[u8])->Option<Tables>{
+ if !(10..=1540).contains(&extra.len()){return None}
  let mut p=4;let x=Tables([table(extra,&mut p)?,table(extra,&mut p)?,table(extra,&mut p)?]);(p==extra.len()).then_some(x)
 }
 fn config(c:&OpenConfig,d:Direction)->Option<(VideoShape,Tables)>{
@@ -55,13 +56,13 @@ fn config(c:&OpenConfig,d:Direction)->Option<(VideoShape,Tables)>{
  let MediaParams::Video(v)=&p.media else{return None};if v.nominal_fps!=FrameRate::new(25,1).ok(){return None}let z=v.coded?;let shape=VideoShape{width:z.width,height:z.height,format:v.pixel_id?};
  if !supported(shape){return None}Some((shape,parse(s.extradata()?.as_slice())?))
 }
-struct Reader<'a>{b:&'a[u8],at:usize}
+pub(crate) struct Reader<'a>{pub(crate) b:&'a[u8],pub(crate) at:usize}
 impl Reader<'_>{
- fn bit(&mut self)->Result<u32>{
+ pub(crate) fn bit(&mut self)->Result<u32>{
   let p=self.at;if p>=self.b.len()*8{return Err(bad("HuffYUV truncated entropy"))}self.at+=1;
   let byte=p/8;let j=(byte&!3)+3-(byte&3);Ok(u32::from((self.b[j]>>(7-(p&7)))&1))
  }
- fn get(&mut self,t:&Table)->Result<u8>{
+ pub(crate) fn get(&mut self,t:&Table)->Result<u8>{
   let mut code=0;for len in 1..=16{code=code*2+self.bit()?;if let Some(i)=code.checked_sub(t.first[len]){if i<u32::from(t.count[len]){return Ok(t.symbols[t.offset[len]+i as usize])}}}Err(bad("HuffYUV invalid code"))
  }
 }
@@ -72,10 +73,10 @@ fn decode(s:VideoShape,b:&[u8],ts:&Tables)->Result<Vec<u8>>{
  for i in 1..n/2{let y=2*i;let u=n+i;let v=n+n/2+i;raw[y]=raw[y-1].wrapping_add(r.get(&ts.0[0])?);raw[u]=raw[u-1].wrapping_add(r.get(&ts.0[1])?);raw[y+1]=raw[y].wrapping_add(r.get(&ts.0[0])?);raw[v]=raw[v-1].wrapping_add(r.get(&ts.0[2])?);}
  let rem=r.b.len()*8-r.at;if rem>=32{return Err(bad("HuffYUV extra entropy words"))}for _ in 0..rem{if r.bit()?!=0{return Err(bad("HuffYUV nonzero tail padding"))}}Ok(raw)
 }
-struct Writer{out:Vec<u8>,word:u32,at:u8}
+pub(crate) struct Writer{pub(crate) out:Vec<u8>,pub(crate) word:u32,pub(crate) at:u8}
 impl Writer{
- fn put(&mut self,t:&Table,v:u8){let(len,code)=t.codes[v as usize];for i in (0..len).rev(){self.word|=u32::from((code>>i)&1)<<(31-self.at);self.at+=1;if self.at==32{self.out.extend_from_slice(&self.word.to_le_bytes());self.word=0;self.at=0}}}
- fn finish(mut self)->Vec<u8>{if self.at!=0{self.out.extend_from_slice(&self.word.to_le_bytes())}self.out}
+ pub(crate) fn put(&mut self,t:&Table,v:u8){let(len,code)=t.codes[v as usize];for i in (0..len).rev(){self.word|=u32::from((code>>i)&1)<<(31-self.at);self.at+=1;if self.at==32{self.out.extend_from_slice(&self.word.to_le_bytes());self.word=0;self.at=0}}}
+ pub(crate) fn finish(mut self)->Vec<u8>{if self.at!=0{self.out.extend_from_slice(&self.word.to_le_bytes())}self.out}
 }
 fn encode(s:VideoShape,b:&[u8],ts:&Tables)->Result<Vec<u8>>{
  if !supported(s)||b.len()!=s.bytes()?{return Err(bad("HuffYUV YUV422P input extent"))}

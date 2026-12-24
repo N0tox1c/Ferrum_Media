@@ -1,0 +1,22 @@
+{
+  "name": "codec_ffv1",
+  "version": "0.1.0",
+  "archive_sha256": "1b4c79f6d82b0846479d7c652fbf8839266ad2a416f919a6a462ca7227921583",
+  "prior_strict_diff_sha256": "a6ddc9af2633ba28841875e5559fb2c89b33947b96d3b452c327683d92e0c7ea",
+  "strict_diff_sha256": "851ce1225221ce9d70c8a1fa78739e843d0911f07609b7150581d5497250bfc6",
+  "changed_files": [
+    {
+      "path": "src/decoder.rs",
+      "prior_sha256": "c8366b9939b97a6a974320a003230673117d1dd1e4521bbdbaa8e4541c15195b",
+      "sha256": "cda2f96565b75a9b00be92fc3f90fda0b1dac1391829ad6331cb99dfa60a261d",
+      "pristine_sha256": "cc121cb2c27af8421cbdc2204a31d5f0abc88bbc4964cc283102c16362f08d92"
+    }
+  ],
+  "reason": "Add strictly negotiated 10-bit 4:2:0 and 16-bit 4:4:4 configured single-slice FFV1 v3 profiles; preserve prior wrappers, bounds, and preflight, private horizontal subsampling parameter.",
+  "pristine_replay_changed_files": [
+    "src/decoder.rs",
+    "src/params.rs",
+    "src/quant.rs",
+    "src/slice.rs"
+  ]
+}

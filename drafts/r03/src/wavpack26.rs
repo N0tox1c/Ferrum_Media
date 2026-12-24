@@ -28,6 +28,16 @@ fn backend<T>(f:impl FnOnce()->wp::Result<T>)->Result<T>{
     std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)).map_err(|_|bad("WavPack backend bounded failure"))?
         .map_err(|_|bad("WavPack invalid/unsupported coded operation"))
 }
+// Use the pinned int32 reduction path with one identity decorrelation term.
+// Term 1, adaptation delta zero, zero weights/history preserve residuals and
+// provide the explicit terms/weights/samples required by foreign decoders.
+fn encode_int32_identity(pcm:&[i32],ch:u16,index:u32)->wp::Result<Vec<u8>>{
+    let mut b=if ch==1{wp::encode_block_mono_int32(pcm,index,wp::TOTAL_SAMPLES_UNKNOWN)?}else{wp::encode_block_stereo_int32(pcm,index,wp::TOTAL_SAMPLES_UNKNOWN)?};
+    let mut meta=vec![0x42,1,6,0];
+    if ch==1{meta.extend([0x43,1,0,0]);}else{meta.extend([3,1,0,0]);}
+    meta.extend([4,ch as u8]);meta.resize(meta.len()+2*usize::from(ch),0);
+    let size=(b.len()-8+meta.len())as u32;b[4..8].copy_from_slice(&size.to_le_bytes());b.splice(32..32,meta);Ok(b)
+}
 #[derive(Clone,Copy)]
 struct Profile{rate:u32,ch:u16,base:TimeBase,sample:SampleId}
 impl Profile{
@@ -44,7 +54,7 @@ impl Profile{
         let params=s.params()?;let MediaParams::Audio(a)=&params.media else{return None};
         let mut profile=Self::new(a.sample_rate_hz?,a.channels?)?;
         profile.sample=a.sample_id?;
-        if !matches!(profile.sample,SampleId::S16Le|SampleId::S24Le|SampleId::S32Le)|| (profile.sample!=SampleId::S16Le&&!matches!(profile.rate,44100|48000))||(profile.sample==SampleId::S32Le&&profile.ch>2)||a.packing!=Some(SamplePacking::Interleaved)
+        if !matches!(profile.sample,SampleId::S16Le|SampleId::S24Le|SampleId::S32Le)|| (profile.sample!=SampleId::S16Le&&!matches!(profile.rate,44100|48000))||a.packing!=Some(SamplePacking::Interleaved)
             ||params.coding!=Default::default()||s.time_base()!=Some(profile.base){return None}
         Some(profile)
     }
@@ -120,17 +130,9 @@ impl CodecBackend<Frame,Packet> for EncodeSlot{
         let mut pcm=Vec::new();pcm.try_reserve_exact(samples).map_err(|_|cap("WavPack encoder scratch allocation"))?;
         for v in a.bytes().chunks_exact(self.profile.width()){let mut bytes=[if v[v.len()-1]&0x80!=0{255}else{0};4];bytes[..v.len()].copy_from_slice(v);pcm.push(i32::from_le_bytes(bytes));}
         let coded=backend(||{
-            let b=if self.profile.sample==SampleId::S32Le{
-                let mut b=if self.profile.ch==1{wp::encode_block_mono_int32(&pcm,self.index,wp::TOTAL_SAMPLES_UNKNOWN)?}else{wp::encode_block_stereo_int32(&pcm,self.index,wp::TOTAL_SAMPLES_UNKNOWN)?};
-                // The raw int32 path emits no decorrelation metadata. Add a
-                // single term 1 (delta 0) with zero weights/history; this is
-                // an identity pass and supplies normative metadata even for
-                // decoders which require explicit terms/weights/samples.
-                let mut meta=vec![0x42,1,6,0];
-                if self.profile.ch==1{meta.extend([0x43,1,0,0]);}else{meta.extend([3,1,0,0]);}
-                meta.extend([4,self.profile.ch as u8]);meta.resize(meta.len()+2*usize::from(self.profile.ch),0);
-                let size=(b.len()-8+meta.len())as u32;b[4..8].copy_from_slice(&size.to_le_bytes());b.splice(32..32,meta);b
-            }else if self.profile.ch>2{surround::encode(&pcm,self.profile.ch,self.index,self.profile.width() as u8)?}else if self.profile.ch==1{wp::encode_block_mono_auto(&pcm,wp::DecorrProfile::Fast,self.profile.width() as u8,self.index,wp::TOTAL_SAMPLES_UNKNOWN)?}
+            let b=if self.profile.ch>2{surround::encode(&pcm,self.profile.ch,self.index,self.profile.width() as u8)?}
+                else if self.profile.sample==SampleId::S32Le{encode_int32_identity(&pcm,self.profile.ch,self.index)?}
+                else if self.profile.ch==1{wp::encode_block_mono_auto(&pcm,wp::DecorrProfile::Fast,self.profile.width() as u8,self.index,wp::TOTAL_SAMPLES_UNKNOWN)?}
                 else{wp::encode_block_stereo_auto(&pcm,wp::DecorrProfile::Fast,self.profile.width() as u8,self.index,wp::TOTAL_SAMPLES_UNKNOWN)?};
             wp::set_stream_sample_rate(&b,self.profile.rate)
         })?;
@@ -216,7 +218,7 @@ mod tests{
         }
     }
     #[test]fn full_32bit_roundtrip_and_depth_rejection(){
-        for ch in [1,2]{let raw:Vec<u8>=[i32::MIN,i32::MAX,0,-1,1,234567890,-123456789,0].into_iter().cycle().take(128*usize::from(ch)).flat_map(i32::to_le_bytes).collect();let q=fixture("wavpack32-encode",48000,ch,-17,&raw).unwrap();assert_eq!(fixture("wavpack32-decode",48000,ch,-17,&q).unwrap(),raw);assert!(fixture("wavpack24-decode",48000,ch,-17,&q).is_err());assert!(fixture("wavpack32-decode",32000,ch,-17,&q).is_err());assert!(fixture("wavpack32-encode",48000,3,-17,&[0;12]).is_err());}
+        for ch in 1..=6{let raw:Vec<u8>=[i32::MIN,i32::MAX,0,-1,1,234567890,-123456789,0].into_iter().cycle().take(128*usize::from(ch)).flat_map(i32::to_le_bytes).collect();let q=fixture("wavpack32-encode",48000,ch,-17,&raw).unwrap();assert_eq!(fixture("wavpack32-decode",48000,ch,-17,&q).unwrap(),raw);assert!(fixture("wavpack24-decode",48000,ch,-17,&q).is_err());assert!(fixture("wavpack32-decode",32000,ch,-17,&q).is_err());assert!(fixture("wavpack32-encode",48000,7,-17,&[0;28]).is_err());}
     }
     #[test]fn packed_24bit_roundtrip_and_depth_rejection(){
         for ch in 1..=6{

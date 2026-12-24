@@ -21,7 +21,7 @@ fn cap()->MediaError { MediaError::new(ErrorKind::ResourceLimit,"subtitle text e
 fn state()->MediaError { MediaError::new(ErrorKind::InvalidState,"invalid subtitle session state") }
 
 #[derive(Clone,Copy,Debug,Eq,PartialEq)]
-enum Syntax { SubRip, WebVtt, MovText, RawText, Ass, Ttml, MicroDvd, SubViewer, Mpl2, Pjs }
+enum Syntax { SubRip, WebVtt, MovText, RawText, Ass, Ttml, MicroDvd, SubViewer, Mpl2, Pjs, SubViewer1, VPlayer, Stl }
 /// Normal form of a supported tx3g sample description: default white Arial
 /// 16, black background, default positioning; no track-specific styling.
 pub const TX3G_DEFAULT:[u8;48]=[0,0,0,0,1,255,0,0,0,255,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,16,255,255,255,255,0,0,0,18,102,116,97,98,0,1,0,1,5,65,114,105,97,108];
@@ -30,7 +30,7 @@ fn tx3g_config(data:&[u8])->bool {
     tail.is_empty() || (tail.len()==20 && tail[..8]==*b"\0\0\0\x14btrt")
 }
 impl Syntax {
-    fn name(self)->&'static str { match self { Self::SubRip=>"subrip",Self::WebVtt=>"webvtt",Self::MovText=>"mov_text",Self::RawText=>"text",Self::Ass=>"ass",Self::Ttml=>"ttml",Self::MicroDvd=>"microdvd",Self::SubViewer=>"subviewer",Self::Mpl2=>"mpl2",Self::Pjs=>"pjs" } }
+    fn name(self)->&'static str { match self { Self::SubRip=>"subrip",Self::WebVtt=>"webvtt",Self::MovText=>"mov_text",Self::RawText=>"text",Self::Ass=>"ass",Self::Ttml=>"ttml",Self::MicroDvd=>"microdvd",Self::SubViewer=>"subviewer",Self::Mpl2=>"mpl2",Self::Pjs=>"pjs",Self::SubViewer1=>"subviewer1",Self::VPlayer=>"vplayer",Self::Stl=>"stl" } }
 }
 fn checked_utf8(raw:&[u8])->Result<&str> {
     if raw.len()>MAX_TEXT_BYTES {return Err(cap());}
@@ -80,8 +80,9 @@ fn ttml_fragment(raw:&[u8])->Result<Vec<u8>> {
     out.extend_from_slice(suffix);Ok(out)
 }
 fn convert(syntax:Syntax,direction:Direction,raw:&[u8])->Result<Vec<u8>> {
-    if matches!(syntax,Syntax::SubViewer|Syntax::Mpl2|Syntax::Pjs) {
+    if matches!(syntax,Syntax::SubViewer|Syntax::Mpl2|Syntax::Pjs|Syntax::SubViewer1|Syntax::VPlayer|Syntax::Stl) {
         if direction!=Direction::Decode{return Err(unsup("legacy subtitle encoder unsupported"))}
+        let raw=if syntax==Syntax::SubViewer1{raw.strip_suffix(&[0]).ok_or_else(||bad("SubViewer1 missing packet terminator"))?}else{raw};
         let v=checked_utf8(raw)?;
         if v.contains(['<','>','&','/','\n','"']){return Err(unsup("legacy subtitle markup, slash, quotes, physical newline unsupported"))}
         let sep=if syntax==Syntax::SubViewer{"[br]"}else{"|"};
@@ -162,8 +163,8 @@ struct Native {syntax:Syntax,budget:MemoryBudget,clock:TimeBase}
 impl Native {
     fn supported(&self,c:&OpenConfig,d:Direction)->bool{
         let s=c.stream();
-        c.direction()==d&&(self.syntax!=Syntax::Ttml||d==Direction::Encode)&&(!matches!(self.syntax,Syntax::MicroDvd|Syntax::SubViewer|Syntax::Mpl2|Syntax::Pjs)||d==Direction::Decode)&&c.threads()==1&&c.options().is_none()&&s.kind()==MediaKind::Subtitle
-          &&s.codec_name()==self.syntax.name()&&s.time_base().is_some_and(|x|x.num()==1 && if self.syntax==Syntax::MicroDvd{x.den()==25}else if matches!(self.syntax,Syntax::Mpl2|Syntax::Pjs){x.den()==10}else{x.den()==1000 || (matches!(self.syntax,Syntax::MovText|Syntax::RawText|Syntax::Ttml) && x.den()==1_000_000)})
+        c.direction()==d&&(self.syntax!=Syntax::Ttml||d==Direction::Encode)&&(!matches!(self.syntax,Syntax::MicroDvd|Syntax::SubViewer|Syntax::Mpl2|Syntax::Pjs|Syntax::SubViewer1|Syntax::VPlayer|Syntax::Stl)||d==Direction::Decode)&&c.threads()==1&&c.options().is_none()&&s.kind()==MediaKind::Subtitle
+          &&s.codec_name()==self.syntax.name()&&s.time_base().is_some_and(|x|x.num()==1 && if self.syntax==Syntax::MicroDvd{x.den()==25}else if matches!(self.syntax,Syntax::Mpl2|Syntax::Pjs){x.den()==10}else if self.syntax==Syntax::SubViewer1{x.den()==1}else if matches!(self.syntax,Syntax::VPlayer|Syntax::Stl){x.den()==100}else{x.den()==1000 || (matches!(self.syntax,Syntax::MovText|Syntax::RawText|Syntax::Ttml) && x.den()==1_000_000)})
           &&(if self.syntax==Syntax::MovText {s.extradata().is_some_and(|b|tx3g_config(b.as_slice()))
              &&s.codec_tag().is_none_or(|t|t==u32::from_le_bytes(*b"tx3g"))} else if self.syntax==Syntax::Ass {s.extradata().is_some_and(|b|ass_config(b.as_slice()))&&s.codec_tag().is_none()} else if self.syntax==Syntax::RawText {s.extradata().is_none()&&s.codec_tag().is_none_or(|t|t==u32::from_le_bytes(*b"UTF8"))}else{s.extradata().is_none()&&s.codec_tag().is_none()})&&s.metadata().is_empty()&&s.side_data().is_empty()
           &&s.params().is_some_and(|p|matches!(p.media,MediaParams::Subtitle)&&p.coding==Default::default())
@@ -221,10 +222,10 @@ macro_rules! factory {
 factory!(DecodeFactory,DecodeBackend,Packet,Decode,decode);
 factory!(EncodeFactory,EncodeBackend,Frame,Encode,encode);
 pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{
-    for syntax in [Syntax::SubRip,Syntax::WebVtt,Syntax::MovText,Syntax::RawText,Syntax::Ass,Syntax::Ttml,Syntax::MicroDvd,Syntax::SubViewer,Syntax::Mpl2,Syntax::Pjs] {
+    for syntax in [Syntax::SubRip,Syntax::WebVtt,Syntax::MovText,Syntax::RawText,Syntax::Ass,Syntax::Ttml,Syntax::MicroDvd,Syntax::SubViewer,Syntax::Mpl2,Syntax::Pjs,Syntax::SubViewer1,Syntax::VPlayer,Syntax::Stl] {
         let f=Native{syntax,budget:budget.clone(),clock:TimeBase::new(1,1000)?};
         for (dir,op,fac) in [("decode",Operation::Decode,Factory::Decode(Box::new(f.clone()))),("encode",Operation::Encode,Factory::Encode(Box::new(f)))] {
-            if syntax==Syntax::Ttml&&op==Operation::Decode||matches!(syntax,Syntax::MicroDvd|Syntax::SubViewer|Syntax::Mpl2|Syntax::Pjs)&&op==Operation::Encode{continue}
+            if syntax==Syntax::Ttml&&op==Operation::Decode||matches!(syntax,Syntax::MicroDvd|Syntax::SubViewer|Syntax::Mpl2|Syntax::Pjs|Syntax::SubViewer1|Syntax::VPlayer|Syntax::Stl)&&op==Operation::Encode{continue}
             b.register(Capability::new(format!("native.{}.{}",syntax.name(),dir),syntax.name().into(),vec![],
                MediaKind::Subtitle,op,Provider::NativeRust,env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?,fac)?;
         }
@@ -235,7 +236,7 @@ pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{
 /// IO is a single *demuxed payload* on decode, a single plain cue on encode.
 pub fn fixture(codec:&str,direction:Direction,pts_ms:i64,duration_ms:i64,input:&[u8])->Result<Vec<u8>>{
     if input.len()>MAX_TEXT_BYTES{return Err(cap());}
-    let id=StreamId(0);let ep=Epoch(0);let ms=TimeBase::new(1,if codec=="microdvd"{25}else if matches!(codec,"mpl2"|"pjs"){10}else{1000})?;
+    let id=StreamId(0);let ep=Epoch(0);let ms=TimeBase::new(1,if codec=="microdvd"{25}else if matches!(codec,"mpl2"|"pjs"){10}else if codec=="subviewer1"{1}else if matches!(codec,"vplayer"|"stl"){100}else{1000})?;
     let pts=Some(Timestamp::new(pts_ms,ms));let duration=Some(Timestamp::new(duration_ms,ms));
     let stream=StreamDesc::new(id,ep,MediaKind::Subtitle,codec,StreamOptions{
         time_base:Some(ms),params:Some(CodecParams::unspecified(MediaKind::Subtitle)),
@@ -294,6 +295,16 @@ mod tests{
             assert_eq!(fixture(n,Direction::Decode,-125,1625,&packet).unwrap(),text);
         }
         assert!(fixture("ass",Direction::Decode,0,100,text).is_err());
+    }
+    #[test]fn older_subtitle_plain_packets(){
+        for n in ["subviewer1","vplayer","stl"]{
+            let raw=if n=="subviewer1"{b"hello|there\0".as_slice()}else{b"hello|there"};
+            assert_eq!(fixture(n,Direction::Decode,10,20,raw).unwrap(),b"hello\nthere");
+            assert!(fixture(n,Direction::Encode,10,20,b"x").is_err());
+            assert!(fixture(n,Direction::Decode,10,-1,raw).is_err());
+        }
+        assert!(fixture("subviewer1",Direction::Decode,1,1,b"x").is_err());
+        assert!(fixture("subviewer1",Direction::Decode,1,1,b"x\0\0").is_err());
     }
     #[test]fn legacy_subtitles_plain_delimiters(){
         for n in ["subviewer","mpl2","pjs"]{

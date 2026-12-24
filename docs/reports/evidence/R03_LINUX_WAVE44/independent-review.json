@@ -1,0 +1,150 @@
+{
+  "tests": 538,
+  "checkers": 34,
+  "counts": {
+    "msvideo139": [
+      12,
+      7
+    ],
+    "wavpack26": [
+      150,
+      8
+    ],
+    "dvdsub_parser41": [
+      24,
+      7
+    ],
+    "ffv1_v3_42210_43": [
+      10,
+      52
+    ],
+    "afc40": [
+      36,
+      48
+    ],
+    "dvbsub_parser42": [
+      18,
+      10
+    ],
+    "xas44": [
+      108,
+      60
+    ],
+    "dtk42": [
+      54,
+      60
+    ],
+    "ffv1_v3_encode42": [
+      10,
+      27
+    ],
+    "wavpack24_37": [
+      12,
+      60
+    ],
+    "rpza41": [
+      14,
+      8
+    ],
+    "wavpack_surround36": [
+      8,
+      40
+    ],
+    "wavpack32_surround44": [
+      56,
+      542
+    ],
+    "text18": [
+      5,
+      8
+    ],
+    "ffv1_v3_41": [
+      5,
+      35
+    ],
+    "adpcm_thp41": [
+      108,
+      108
+    ],
+    "huffyuv43": [
+      16,
+      9
+    ],
+    "aica41": [
+      60,
+      48
+    ],
+    "cinepak38": [
+      8,
+      7
+    ],
+    "ttml39": [
+      7,
+      10
+    ],
+    "ass38": [
+      6,
+      16
+    ],
+    "ffv1_v3_44416_44": [
+      10,
+      47
+    ],
+    "older_sub44": [
+      21,
+      35
+    ],
+    "legacy_sub43": [
+      21,
+      33
+    ],
+    "adpcm_ssi40": [
+      24,
+      44
+    ],
+    "smc42": [
+      15,
+      10
+    ],
+    "ffvhuff44": [
+      30,
+      30
+    ],
+    "wavpack32_43": [
+      28,
+      164
+    ],
+    "adpcm_ea42": [
+      192,
+      96
+    ],
+    "msrle40": [
+      12,
+      9
+    ],
+    "ffv1_v3_42010_44": [
+      10,
+      52
+    ],
+    "maxis43": [
+      72,
+      60
+    ],
+    "microdvd40": [
+      7,
+      11
+    ],
+    "ffv1_11": [
+      10,
+      0
+    ]
+  },
+  "positive": 1179,
+  "reject": 1761,
+  "registered": 315,
+  "unique_native": 251,
+  "parsers": 25,
+  "bsfs": 24,
+  "manifest_sha256": "9867047badaf1eb9cfa2913528b4553b54493eec6c44cb860f1e85ec8d1386d5",
+  "candidate": "66431ad643237ef1a9de0465113ec479a57f2209eea907687df7b90de4c0818f"
+}

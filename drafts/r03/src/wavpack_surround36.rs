@@ -1,5 +1,5 @@
 //! Strict single member-set framing; never infer a speaker mask from count alone.
-use super::{bad,no,Profile,Result,wp,backend,MAX_CODED};
+use super::{bad,no,Profile,Result,wp,backend,MAX_CODED,encode_int32_identity};
 pub(super) fn mask(ch:u16)->u8 {match ch{3=>7,4=>0x33,5=>0x37,6=>0x3f,_=>0}}
 pub(super) fn check(p:Profile,b:&[u8],n:usize)->Result<()> {
  if b.len()>MAX_CODED{return Err(bad("WavPack set length"))}
@@ -19,7 +19,7 @@ pub(super) fn encode(samples:&[i32],ch:u16,index:u32,width:u8)->wp::Result<Vec<u
  let mut set=Vec::new();
  for c in 0..ch{
   let lane:Vec<i32>=samples.iter().skip(usize::from(c)).step_by(usize::from(ch)).copied().collect();
-  let mut b=wp::encode_block_mono_auto(&lane,wp::DecorrProfile::Fast,width,index,wp::TOTAL_SAMPLES_UNKNOWN)?;
+  let mut b=if width==4{encode_int32_identity(&lane,1,index)?}else{wp::encode_block_mono_auto(&lane,wp::DecorrProfile::Fast,width,index,wp::TOTAL_SAMPLES_UNKNOWN)?};
   let flags=u32::from_le_bytes(b[24..28].try_into().unwrap()) & !0x1800;
   let marker=if c==0{0x800}else if c+1==ch{0x1000}else{0};
   b[24..28].copy_from_slice(&(flags|marker).to_le_bytes());

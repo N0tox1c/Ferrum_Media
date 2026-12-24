@@ -728,3 +728,15 @@ Five synthetic 20-second AVC/HEVC AAC profiles, eight rejects, 63/63 tests
 and 43 WAV regression checks each in debug/release. Independent: eight clips,
 14 rejects and eight no-clobber replays. Windows/macOS/mobile NOT_RUN.
 See [MP4 clip qualification](docs/reports/MP4_CLIP_PREPARATION_01.md).
+
+### R03 mainstream and professional codec wave 44 (isolated)
+
+250 mapped FFmpeg codec directions / 315 registered native profiles
+(251 distinct native directions including PSX E extension), 25 parser
+and 24 BSF registrations. Added FFVHuff v2/v3 8-bit left D/E, EA XAS D,
+SubViewer1/VPlayer/Spruce STL D (+6 directions), FFV1 v3 42010/44416 D/E,
+WavPack full S32LE surround D/E. No dependency lock change; FFV1 patch
+independently replayed. Prior MP4 clip draft preserved. Linux debug/release
+each 538/538 Rust tests, 7,416/7,416 checks (3,964 grouped + 3,452 rejections);
+independent review PASS in scoped checks. Full R03 OPEN.
+See [Wave44 report](docs/reports/R03_PREPARATION_44.md).
