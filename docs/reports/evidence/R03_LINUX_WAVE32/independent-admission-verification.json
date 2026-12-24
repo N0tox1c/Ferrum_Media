@@ -1,0 +1,20 @@
+{
+  "result": "PASS",
+  "unchanged_prior_packages": 132,
+  "new": [
+    {
+      "package": "oxideav-h261-0.0.7",
+      "archive_sha256": "b681d9fc5539330914b3ae72989c781f1e886e42667bac4e3cd24ceb242b1b2b",
+      "checked_members": 49,
+      "omissions": 0,
+      "result": "PASS"
+    },
+    {
+      "package": "oxideav-jpeg2000-0.0.17",
+      "archive_sha256": "7ff7a682a941fb351fbb7c45ff7abdd81f2946a61dd56af7fadec5d17f8023f0",
+      "checked_members": 34,
+      "omissions": 0,
+      "result": "PASS"
+    }
+  ]
+}

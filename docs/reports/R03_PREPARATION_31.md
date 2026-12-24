@@ -51,11 +51,15 @@ claim. [Dependency evidence](../../drafts/r03/dependency-provenance/WAVE31_CODEC
 ## Existing FLAC decoder limitation discovered (next required fix)
 
 Wave31 parser qualification revealed a separate previously existing
-FLAC decoding limitation, not a parser failure. A valid FFmpeg 9.1
+FLAC decoding limitation, not a parser failure. A FFmpeg 9.1-generated, reference-decodable
 24-bit mono frame (44,100 Hz, block1024, LPC order8, precision15,
 shift12, Rice5 method1 partition order7: 128×8, first residual count0)
-is rejected by `flac_decode.rs: per<=order`. RFC 9639 permits equality;
-correct boundary is `per < order || per == 0`. First frame 1314 bytes,
+is rejected by `flac_decode.rs: per<=order`. **Wave32 correction:**
+RFC 9639 §9.2.7 actually requires partition size strictly greater than
+predictor order. This FFmpeg-generated and FFmpeg-decodable sample is
+therefore a reference interoperability case, not strict RFC conformance.
+The proposed compatibility extension `per < order || per == 0` accepts
+only equality beyond the strict rule. First frame 1314 bytes,
 SHA256 `e5977ebfa9d566006c6abfe51aa768136e31636c9498e49134baeab7f980e6ff`.
 Synthetic reproducible source: s32le 44.1k mono, 10000 samples,
 `(((i*73+((i%17)*31))%(1<<24))-(1<<23))*256`, FFmpeg9.1 FLAC,

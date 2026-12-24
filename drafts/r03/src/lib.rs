@@ -47,11 +47,13 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     h264_decode09::register(&mut b,budget)?;
     h264_sequence_decode12::register(&mut b,budget)?;
     vp9_sequence12::register(&mut b,budget)?;
+    vp9_temporal_decode32::register(&mut b,budget)?;
     dolby12::register(&mut b,budget)?;
     opus09::register(&mut b,budget)?;
     opus_encode11::register(&mut b,budget)?;
     hevc_decode10::register(&mut b,budget)?;
     hevc_sequence13::register(&mut b,budget)?;
+    hevc_b32::register(&mut b,budget)?;
     av1_sequence_decode13::register(&mut b,budget)?;
     vp8_sequence13::register(&mut b,budget)?;
     aac_encode10::register(&mut b,budget)?;
@@ -64,6 +66,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     hevc_sequence_encode28::register(&mut b,budget)?;
     mpeg4_ip28::register(&mut b,budget)?;
     mpeg4_ip_encode30::register(&mut b,budget)?;
+    mpeg4_ipb32::register(&mut b,budget)?;
     dts28::register(&mut b,budget)?;
     dts_encode29::register(&mut b,budget)?;
     vorbis_encode29::register(&mut b,budget)?;
@@ -240,3 +243,10 @@ pub mod vvc_geometry31;
 pub mod prores31;
 pub mod vorbis_parser31;
 pub mod flac_parser31;
+
+pub mod prores_bsf32;
+pub mod vp9_temporal_decode32;
+pub mod hevc_b32;
+pub mod mpeg4_ipb32;
+pub mod jpeg2000_32;
+pub mod h26132;

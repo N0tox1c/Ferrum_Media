@@ -572,3 +572,15 @@ admission. Linux debug/release each 466/466 Rust tests, 3,167/3,167 checks
 (2,214 grouped + 953 rejections); independent review PASS in scoped tests.
 Existing broader FLAC decoder partition bug identified for next fix.
 Full R03 OPEN. See [Wave31 report](docs/reports/R03_PREPARATION_31.md).
+
+### R03 mainstream and professional codec wave 32 (isolated)
+
+205 distinct mapped native Rust codec directions / 230 registered profiles;
+18 parser and 21 BSF registrations. Corrected FLAC interoperability
+with the FFmpeg-generated empty first residual partition (not strict
+RFC9639), added H.261 QCIF/CIF intra and raw lossless JPEG2000 D/E,
+HEVC/MPEG4 B-frame and VP9 temporal ALTREF/show-existing decoders,
+ProRes parser/color metadata BSF. Two exact MIT source admissions.
+Linux debug/release each 474/474 Rust tests, 3,317/3,317 checks
+(2,288 grouped + 1,029 rejections); independent review PASS in scoped tests.
+Full R03 OPEN. See [Wave32 report](docs/reports/R03_PREPARATION_32.md).

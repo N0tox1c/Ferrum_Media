@@ -2280,6 +2280,30 @@
       "LICENSE"
     ],
     "locked_registry": true,
+    "name": "oxideav-h261",
+    "proc_macro": false,
+    "registry_archive_sha256": "b681d9fc5539330914b3ae72989c781f1e886e42667bac4e3cd24ceb242b1b2b",
+    "registry_url": "https://crates.io/crates/oxideav-h261/0.0.7",
+    "repository": "https://github.com/OxideAV/oxideav-h261",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "d912710f176d0d08d26a5adfdcf2d3018bf50183b933852edd26004199940a96",
+    "verified_vendor_files": 47,
+    "version": "0.0.7"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT",
+    "license_files": [
+      "LICENSE"
+    ],
+    "locked_registry": true,
     "name": "oxideav-h263",
     "proc_macro": false,
     "registry_archive_sha256": "dfd668342020a198294e4bb01da443adf3d928de1de540fb30a738dd8a05431c",
@@ -2343,6 +2367,30 @@
     "vendor_manifest_sha256": "b306dfa54b2de10b77bc041f840ab5a1c25053daa138bc238980b87aabd90dba",
     "verified_vendor_files": 121,
     "version": "0.0.10"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT",
+    "license_files": [
+      "LICENSE"
+    ],
+    "locked_registry": true,
+    "name": "oxideav-jpeg2000",
+    "proc_macro": false,
+    "registry_archive_sha256": "7ff7a682a941fb351fbb7c45ff7abdd81f2946a61dd56af7fadec5d17f8023f0",
+    "registry_url": "https://crates.io/crates/oxideav-jpeg2000/0.0.17",
+    "repository": "https://github.com/OxideAV/oxideav-jpeg2000",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "aa8b07d6d0c548668f8de1d556580917b2e9a127c77eccd15fafa85fdc2e601d",
+    "verified_vendor_files": 32,
+    "version": "0.0.17"
   },
   {
     "build_scripts": [],

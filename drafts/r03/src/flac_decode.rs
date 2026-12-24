@@ -70,7 +70,12 @@ fn residual(b:&mut BitCursor<'_>,n:usize,order:usize,mut emit:impl FnMut(i64)->R
     let param_bits=match b.read_bits(2)? {0=>4,1=>5,_=>return Err(bad("reserved FLAC residual method"))};
     let partitions=1usize<<(b.read_bits(4)? as usize);
     let per=n/partitions;
-    if n%partitions!=0 || per<=order {return Err(bad("invalid FLAC residual partition geometry"));}
+    // RFC 9639 §9.2.7 strictly requires per > order. The pinned FFmpeg
+    // encoder emits per == order on some LPC inputs, and its decoder
+    // accepts that case: partition 0 still includes its coding parameter,
+    // but no residual values. Admit only this bounded interoperability
+    // extension; negative residual counts and zero-size partitions fail.
+    if n%partitions!=0 || per==0 || per<order {return Err(bad("invalid FLAC residual partition geometry"));}
     for p in 0..partitions {
         let k=b.read_bits(param_bits)? as u8;
         let count=per-if p==0 {order}else{0};
@@ -259,7 +264,27 @@ mod tests {
             assert_eq!(decode_frame(&mono(8,&b),8000,1).unwrap().pcm,[1,2,1,1,3,1,1,2]);
         }
         let mut b=fixed(2);b.u(2,0);b.u(4,2);b.u(4,15);b.u(5,0);
-        assert!(decode_frame(&mono(8,&b),8000,1).is_err()); // partition equals warm-up
+        assert!(decode_frame(&mono(8,&b),8000,1).is_err()); // truncated later partitions
+    }
+    #[test]
+    fn ffmpeg_empty_first_residual_partition_consumes_its_parameter() {
+        // FFmpeg-compatible extension, not strict RFC 9639 conformance.
+        for method in [0u64,1] {
+            for escaped in [false,true] {
+                let mut b=fixed(2); b.u(2,method); b.u(4,2); // 4 partitions, per=order=2
+                let w=4+method as u8;
+                if escaped { b.u(w,(1<<w)-1);b.u(5,3); } else {b.u(w,1);}
+                // No residual samples in partition 0. Remaining 3 partitions are all zeros.
+                for _ in 0..3 { b.u(w,(1<<w)-1);b.u(5,0); }
+                assert_eq!(decode_frame(&mono(8,&b),8000,1).unwrap().pcm,[1,2,3,4,5,6,7,8]);
+                b.v.pop();assert!(decode_frame(&mono(8,&b),8000,1).is_err());
+            }
+        }
+        // Predictor order 3 cannot fit 2 samples/partition. Ensure checked rejection.
+        let mut b=fixed(3);b.u(2,0);b.u(4,2);
+        assert!(decode_frame(&mono(8,&b),8000,1).unwrap_err().message.contains("geometry"));
+        let mut b=fixed(0);b.u(2,0);b.u(4,4);
+        assert!(decode_frame(&mono(8,&b),8000,1).unwrap_err().message.contains("geometry"));
     }
     #[test]
     fn assignments_and_odd_side_include_both_pcm_extremes(){

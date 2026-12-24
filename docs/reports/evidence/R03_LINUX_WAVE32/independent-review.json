@@ -1,0 +1,170 @@
+{
+  "result": "PASS_BOUNDED_LINUX_SCOPE",
+  "release": "OPEN",
+  "scope": "independent Linux x86_64 Rust 1.85.1 debug offline",
+  "candidate_sha256": "cde2ada6d6efec753bc4c0ee13b5146c47e2f46acb21884670c609882259f009",
+  "tests": {
+    "passed": 474,
+    "failed": 0,
+    "ignored": 0
+  },
+  "manifest_sha256": "be53e3fb5c7877e5e6118dfbc65c131f20b6d17e4c9162e57a2acd21381f3542",
+  "manifest_paths": 7495,
+  "catalog_rows": 230,
+  "unique_directions": 205,
+  "parser_profiles": 18,
+  "bsf_profiles": 21,
+  "oracle_invocations": 36,
+  "grouped": 278,
+  "separate_rejections": 350,
+  "counts": {
+    "mpeg4_unpack31": [
+      6,
+      6
+    ],
+    "vvc_geometry31": [
+      6,
+      8
+    ],
+    "mpeg4_ip_encode30": [
+      4,
+      7
+    ],
+    "hevc_encode27": [
+      5,
+      4
+    ],
+    "hevc_crop16": [
+      6,
+      18
+    ],
+    "hevc_b32": [
+      3,
+      21
+    ],
+    "jpeg2000_32": [
+      4,
+      7
+    ],
+    "flac_residual32": [
+      13,
+      18
+    ],
+    "wave03": [
+      12,
+      0
+    ],
+    "prores31": [
+      6,
+      11
+    ],
+    "flac_parser31": [
+      7,
+      10
+    ],
+    "flac32_19": [
+      8,
+      0
+    ],
+    "flac24_17": [
+      8,
+      0
+    ],
+    "hevc_main10_15": [
+      4,
+      12
+    ],
+    "mpeg4_h263_parse25": [
+      6,
+      10
+    ],
+    "hevc_main10_encode29": [
+      4,
+      4
+    ],
+    "h263_ip27": [
+      6,
+      24
+    ],
+    "hevc_sequence_encode28": [
+      4,
+      4
+    ],
+    "mpeg4_ip28": [
+      6,
+      31
+    ],
+    "vp9_superframe11": [
+      6,
+      3
+    ],
+    "wave07": [
+      15,
+      0
+    ],
+    "hevc_gop17": [
+      4,
+      21
+    ],
+    "mpeg4_ipb32": [
+      6,
+      11
+    ],
+    "hevc_parser14": [
+      4,
+      4
+    ],
+    "hevc_sequence13": [
+      3,
+      16
+    ],
+    "h26132": [
+      12,
+      4
+    ],
+    "hevc_main10_sequence15": [
+      4,
+      21
+    ],
+    "vp9_temporal_decode32": [
+      3,
+      9
+    ],
+    "hevc_main10_parser17": [
+      4,
+      5
+    ],
+    "vp9_merge30": [
+      3,
+      5
+    ],
+    "wave06": [
+      16,
+      0
+    ],
+    "hevc_crop_sequence16": [
+      4,
+      21
+    ],
+    "prores_bsf32": [
+      33,
+      6
+    ],
+    "hevc_decode10": [
+      4,
+      0
+    ],
+    "mpeg4_h263_codec26": [
+      30,
+      25
+    ],
+    "vp9_sequence12": [
+      9,
+      4
+    ]
+  },
+  "admission": "PASS",
+  "lock_sha256": "fb9a70e02627857ad59c0c41d12b5f2abce3f91dca716d86eeef6071b369ad9c",
+  "findings": [],
+  "review_closure": "RFC 9639 section 9.2.7 strictly requires per > predictor order. Independent FFmpeg9.1 encoder+decoder reproduction confirmed 36 actual equality subframes (24/32bit mono/stereo, order8 block1024 partitions128); see flac-equality-repro.json. Decoder admits equality only, first partition coding parameter still consumed, zero/negative/incomplete partitions rejected. Compatibility extension, not strict RFC conformance."
+}

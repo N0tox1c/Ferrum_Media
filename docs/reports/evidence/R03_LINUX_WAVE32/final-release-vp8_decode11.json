@@ -1,0 +1,83 @@
+{
+  "result": "PASS",
+  "profile": "vp8-v0-shown-key-single-packet",
+  "binaries": {
+    "candidate": "e89fde21c624cf97edbc4cb90afc802040fa932d3e898729b7c2a7223001659d",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "fixture_generator_sha256": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983",
+  "passed": 10,
+  "cases": [
+    {
+      "name": "vp8:16x16:crf=10",
+      "result": "PASS",
+      "samples": 384,
+      "sample_sha256": "01c9ed4c8d9eab4e406dd7b628aee35b2c2e24db67392e82c42d7e07f18f7c57",
+      "packet_bytes": 407
+    },
+    {
+      "name": "vp8:16x16:crf=45",
+      "result": "PASS",
+      "samples": 384,
+      "sample_sha256": "60bac63fb37bb4e9127eb1348a33b97e7631d50147a0b68366db1cbd3d174305",
+      "packet_bytes": 185
+    },
+    {
+      "name": "vp8:33x29:crf=10",
+      "result": "PASS",
+      "samples": 1467,
+      "sample_sha256": "3ea35914c6180c6e8bbde9df3c3383317f65c903f41aaef942379746587c914e",
+      "packet_bytes": 1346
+    },
+    {
+      "name": "vp8:33x29:crf=45",
+      "result": "PASS",
+      "samples": 1467,
+      "sample_sha256": "13875ab6d02bd53ff9127d04b2f2ce02932e12a173eb8a6036abf4f3479f6a47",
+      "packet_bytes": 635
+    },
+    {
+      "name": "vp8:64x48:crf=10",
+      "result": "PASS",
+      "samples": 4608,
+      "sample_sha256": "d585a9df678cd9af192c95daa519ef1925be1ced11f5711a937fb044d2b65e40",
+      "packet_bytes": 3443
+    },
+    {
+      "name": "vp8:64x48:crf=45",
+      "result": "PASS",
+      "samples": 4608,
+      "sample_sha256": "e279a1bd031d5cfd13e37b4f382efd46c7484497c6ee04e985393b70c915dfba",
+      "packet_bytes": 1726
+    },
+    {
+      "name": "vp8:129x97:crf=10",
+      "result": "PASS",
+      "samples": 18883,
+      "sample_sha256": "cd429ca3dfe6e7190435e742ca5cbc58054345d7b995fe26a2bca3b0756768ca",
+      "packet_bytes": 13924
+    },
+    {
+      "name": "vp8:129x97:crf=45",
+      "result": "PASS",
+      "samples": 18883,
+      "sample_sha256": "f16088ee0a506d95e6e566c165699274c9adc9428ab0aaa2b5d3657cbad03ce8",
+      "packet_bytes": 7293
+    },
+    {
+      "name": "vp8:256x144:crf=10",
+      "result": "PASS",
+      "samples": 55296,
+      "sample_sha256": "346ae4190538c51efdfea2f12a4508c09ab7dff5e627062384e58692c148fbb3",
+      "packet_bytes": 35589
+    },
+    {
+      "name": "vp8:256x144:crf=45",
+      "result": "PASS",
+      "samples": 55296,
+      "sample_sha256": "b301e4d769bbd49808b3a23a53cae0f7be3f37e481237e21ad8b0494d111e4ba",
+      "packet_bytes": 17127
+    }
+  ]
+}

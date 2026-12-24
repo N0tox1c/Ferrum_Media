@@ -1,0 +1,36 @@
+{
+  "lock_sha256": "fb9a70e02627857ad59c0c41d12b5f2abce3f91dca716d86eeef6071b369ad9c",
+  "new_registry_packages": [
+    {
+      "archive_sha256": "7ff7a682a941fb351fbb7c45ff7abdd81f2946a61dd56af7fadec5d17f8023f0",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": null,
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "oxideav-jpeg2000-0.0.17",
+      "proc_macro": false,
+      "published_members_verified": 34,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "aa8b07d6d0c548668f8de1d556580917b2e9a127c77eccd15fafa85fdc2e601d"
+    },
+    {
+      "archive_sha256": "b681d9fc5539330914b3ae72989c781f1e886e42667bac4e3cd24ceb242b1b2b",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": null,
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "oxideav-h261-0.0.7",
+      "proc_macro": false,
+      "published_members_verified": 49,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "d912710f176d0d08d26a5adfdcf2d3018bf50183b933852edd26004199940a96"
+    }
+  ],
+  "omissions": [],
+  "prior_lock_sha256": "b75e4c9c151c02042190aa75c2a5e9567586d6bb473aefc8541445deab69709f",
+  "profile": "Linux x86_64 Rust 1.85.1 offline; Wave32 exact native codec admissions"
+}

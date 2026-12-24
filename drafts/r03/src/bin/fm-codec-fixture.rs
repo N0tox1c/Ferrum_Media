@@ -269,6 +269,11 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let input=read_bound(16*1024*1024)?;
         return fm_r03_draft::mpeg4_ip_encode30::fixture_encode(w,h,n,&input);
     }
+    if args.len()==3&&args[0]=="mpeg4-ipb-decode"{
+        let w=args[1].parse::<u16>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u16>().map_err(|_|invalid("bad video height"))?;
+        return fm_r03_draft::mpeg4_ipb32::fixture(w,h,&read_bound(16*1024*1024)?);
+    }
     if args.len()==3&&args[0]=="mpeg4-ip-decode"{
         let w=args[1].parse::<u16>().map_err(|_|invalid("bad MPEG4 width"))?;
         let h=args[2].parse::<u16>().map_err(|_|invalid("bad MPEG4 height"))?;
@@ -602,8 +607,30 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let input=read_bound(16*1024*1024)?;
         return fm_r03_draft::opus_encode11::fixture_encode(rate,channels,pts,&input);
     }
+    if args.len()==4&&args[0]=="hevc-b-decode"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        return fm_r03_draft::hevc_b32::fixture_decode(w,h,n,&read_bound(16*1024*1024)?);
+    }
+    if args.len()==4&&args[0]=="vp9-temporal-decode"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        return fm_r03_draft::vp9_temporal_decode32::fixture_decode(w,h,n,&read_bound(16*1024*1024)?);
+    }
     if args==["vp9-superframe-merge"]{
         return fm_r03_draft::vp9_merge30::fixture(&read_bound(16*1024*1024)?);
+    }
+    if args.len()==4&&args[0]=="prores-metadata"{
+        let p=args[1].parse::<u8>().map_err(|_|invalid("bad ProRes primaries"))?;
+        let t=args[2].parse::<u8>().map_err(|_|invalid("bad ProRes transfer"))?;
+        let m=args[3].parse::<u8>().map_err(|_|invalid("bad ProRes matrix"))?;
+        return fm_r03_draft::prores_bsf32::fixture_metadata(p,t,m,&read_bound(8*1024*1024)?);
+    }
+    if args.len()==2&&args[0]=="prores-parse"{
+        let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad parser chunk"))?;
+        return fm_r03_draft::prores_bsf32::fixture_parser(chunk,&read_bound(16*1024*1024)?);
     }
     if args.len()==3&&matches!(args[0].as_str(),"prores-encode"|"prores-decode"){
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad ProRes width"))?;

@@ -256,9 +256,11 @@ dependencies = [
  "oxideav-ape",
  "oxideav-core",
  "oxideav-dts",
+ "oxideav-h261",
  "oxideav-h263",
  "oxideav-h265",
  "oxideav-h266",
+ "oxideav-jpeg2000",
  "oxideav-mpeg4video",
  "oxideav-ogg",
  "oxideav-pixfmt",
@@ -525,6 +527,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9762858ba5165eedaed243808cebbefca285c619bd1a2c337d0f7f02204a2918"
 
 [[package]]
+name = "oxideav-h261"
+version = "0.0.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b681d9fc5539330914b3ae72989c781f1e886e42667bac4e3cd24ceb242b1b2b"
+dependencies = [
+ "oxideav-core",
+ "oxideav-pixfmt",
+]
+
+[[package]]
 name = "oxideav-h263"
 version = "0.0.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -551,6 +563,12 @@ dependencies = [
  "oxideav-core",
  "oxideav-pixfmt",
 ]
+
+[[package]]
+name = "oxideav-jpeg2000"
+version = "0.0.17"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7ff7a682a941fb351fbb7c45ff7abdd81f2946a61dd56af7fadec5d17f8023f0"
 
 [[package]]
 name = "oxideav-mpeg4video"

@@ -1,0 +1,88 @@
+{
+  "profile": "AV1 Main bounded 10-bit I/P",
+  "passed": 4,
+  "binaries": {
+    "candidate": "27938b342db85daaa02338b8cae649592221cd772a3b6e3d332d89917311b309",
+    "ffmpeg": "6b3bba63212e6ae3632a617609e80ecb31cea45e617e2f94cf6a50d496f1a662",
+    "ffprobe": "4da69380320160561dc58818162fade986acf1ba6b73a6d91a12e7be37bf4678",
+    "fixture_generator": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+  },
+  "cases": [
+    {
+      "origin": "libaom",
+      "shape": [
+        16,
+        16
+      ],
+      "frames": 2,
+      "types": [
+        "I",
+        "P"
+      ],
+      "obu_sha256": "c832e5cc891cfbc23141191bb8426dcb9a6f8c8aecf448877940463716d61fab",
+      "decoded_sha256": "c935da5f4a830eb5de98e934063d9feb505744696a76f681e0f5490836cdc297",
+      "bytes": 1536
+    },
+    {
+      "origin": "libaom",
+      "shape": [
+        34,
+        18
+      ],
+      "frames": 6,
+      "types": [
+        "I",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P"
+      ],
+      "obu_sha256": "328a0a7a97e48ab3fbee44acecf47940425a5b49a9cd05d1e0a0b1c06bdfee44",
+      "decoded_sha256": "e91c8dc29826aebd0c1130245825ee7cf0446d28ba4a2877f5aa540dd40bd873",
+      "bytes": 11016
+    },
+    {
+      "origin": "libaom",
+      "shape": [
+        96,
+        64
+      ],
+      "frames": 12,
+      "types": [
+        "I",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "P",
+        "I",
+        "P",
+        "P",
+        "P"
+      ],
+      "obu_sha256": "7d21f6242e6ca909adfa2b6692246e9f14e15ecf3480293cea2e45faf133703d",
+      "decoded_sha256": "9ba20ac6277c75fb5c7800427034aafd5d200b057e99c755f2eb9c50706dee2a",
+      "bytes": 221184
+    },
+    {
+      "origin": "libaom",
+      "shape": [
+        320,
+        240
+      ],
+      "frames": 4,
+      "types": [
+        "I",
+        "P",
+        "P",
+        "P"
+      ],
+      "obu_sha256": "8f299b60af2081eb99f22546fd9d3c05488c173dfe766905fc879dd13c6b2f6e",
+      "decoded_sha256": "991204facf1a26d5477123607c6a51bcdf0fe7af73fa213916229f2a139468e3",
+      "bytes": 921600
+    }
+  ]
+}
