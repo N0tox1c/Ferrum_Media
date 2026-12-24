@@ -708,3 +708,23 @@ No dependency lock changes; FFV1 patch independently replayed.
 Linux debug/release each 534/534 Rust tests, 6,415/6,415 checks
 (3,729 grouped + 2,686 rejections); independent review PASS in scoped
 checks. Full R03 OPEN. See [Wave43 report](docs/reports/R03_PREPARATION_43.md).
+
+### MP4 clip draft profile (R04 / CLI, Linux-qualified slice)
+
+Native seekable, non-fragmented MP4 stream-copy clip with one AVC `avc1`
+or HEVC `hvc1` video track and optional AAC-LC audio. No FFmpeg runtime.
+This narrow profile is outside full R04/R09 acceptance; other gates unchanged.
+
+```sh
+cd drafts/r02
+cargo build --release --locked --offline --bin rffmpeg
+./target/release/rffmpeg clip -i input.mp4 --start-ms 3200 --duration-ms 20000 --allow-metadata-loss clip.mp4
+```
+
+The requested visible timeline uses edit lists and preceding verified IDR
+preroll, not arbitrary frame-exact cutting by re-encoding. Metadata loss
+requires opt-in; the existing destination and input are never overwritten.
+Five synthetic 20-second AVC/HEVC AAC profiles, eight rejects, 63/63 tests
+and 43 WAV regression checks each in debug/release. Independent: eight clips,
+14 rejects and eight no-clobber replays. Windows/macOS/mobile NOT_RUN.
+See [MP4 clip qualification](docs/reports/MP4_CLIP_PREPARATION_01.md).

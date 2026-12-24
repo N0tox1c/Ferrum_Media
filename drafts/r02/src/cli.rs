@@ -1,4 +1,4 @@
-//! Small native CLI for the isolated WAV/PCM profile, not FFmpeg command compatibility.
+//! Small native CLI for isolated WAV/PCM and bounded MP4 clip profiles, not FFmpeg command compatibility.
 //! Local output requires a caller-controlled directory supporting hard links: no
 //! overwrite fallback, no crash durability guarantee. A killed process may leave a
 //! private staging directory. Standard output is a stream and cannot be rolled back.
@@ -13,12 +13,15 @@ use std::time::{Duration, Instant};
 
 pub const ENCODE_USAGE: &str =
     "rffmpeg -i <WAV|-> [-ar HZ] [-c:a pcm_s16le] [--resampler linear|bandlimited] [--allow-metadata-loss] [--timeout-ms 0..86400000] [--explain-plan] [--] <WAV|->";
+pub const CLIP_USAGE: &str = "rffmpeg clip -i INPUT --start-ms N --duration-ms N --allow-metadata-loss [--] OUTPUT  (regular MP4 files; stream-copy using preceding video sync sample, with preroll or aligned visible start; actual visible range reported, no overwrite)";
 pub const PROBE_USAGE: &str = "rffprobe [-i] <WAV|->  (header-only JSON; payload not verified)";
 
 type Outcome<T> = Result<T, String>;
 
 #[derive(Debug)]
 struct Encode { input: OsString, output: OsString, spec: JobSpec, timeout_ms: Option<u64>, explain: bool }
+#[derive(Debug)]
+struct Clip { input: OsString, output: OsString, start_ms: u64, duration_ms: u64 }
 
 fn looks_like_option(value: &OsStr) -> bool {
     value != OsStr::new("-") && value.as_encoded_bytes().starts_with(b"-")
@@ -81,6 +84,41 @@ fn parse_encode(mut it: impl Iterator<Item=OsString>) -> Outcome<Encode> {
     };
     if it.next().is_some() { return Err("unexpected argument after the single output".into()); }
     Ok(Encode { input, output, spec, timeout_ms, explain })
+}
+
+fn clip_ms(value: Option<OsString>, name: &str, positive: bool) -> Outcome<u64> {
+    value.and_then(|v| v.to_str().and_then(|s| {
+        if s.is_empty() || !s.bytes().all(|b| b.is_ascii_digit()) { return None; }
+        s.parse::<u64>().ok().filter(|n| !positive || *n > 0)
+    })).ok_or_else(|| format!("{name} requires {}integer milliseconds", if positive { "positive " } else { "nonnegative " }))
+}
+
+fn parse_clip(mut it: impl Iterator<Item=OsString>) -> Outcome<Clip> {
+    if it.next().as_deref() != Some(OsStr::new("-i")) { return Err(CLIP_USAGE.into()); }
+    let input = file_arg(it.next(), "input after -i", false)?;
+    let mut start = None;
+    let mut duration = None;
+    let mut allow_metadata_loss = false;
+    let output = loop {
+        let v = it.next().ok_or("missing clip output")?;
+        match v.to_str() {
+            Some("--start-ms") if start.is_none() => start = Some(clip_ms(it.next(), "--start-ms", false)?),
+            Some("--duration-ms") if duration.is_none() => duration = Some(clip_ms(it.next(), "--duration-ms", true)?),
+            Some("--allow-metadata-loss") if !allow_metadata_loss => allow_metadata_loss = true,
+            Some("--timeout-ms") => return Err("clip does not implement cooperative deadlines; --timeout-ms unsupported".into()),
+            Some("--") => break file_arg(it.next(), "output after --", true)?,
+            _ if looks_like_option(&v) => return Err(format!("unsupported or repeated clip option: {v:?}")),
+            _ => break file_arg(Some(v), "clip output", false)?,
+        }
+    };
+    if it.next().is_some() { return Err("unexpected argument after the single clip output".into()); }
+    if !allow_metadata_loss { return Err("clip requires explicit --allow-metadata-loss (unmodeled MP4 metadata may be dropped)".into()); }
+    let start_ms = start.ok_or("clip requires --start-ms")?;
+    let duration_ms = duration.ok_or("clip requires --duration-ms")?;
+    start_ms.checked_add(duration_ms).ok_or("clip requested end overflows milliseconds")?;
+    if input == OsStr::new("-") || output == OsStr::new("-") { return Err("clip requires regular seekable input and new local output files; pipes are unsupported".into()); }
+    if Path::new(&input) == Path::new(&output) { return Err("clip input and output must be distinct files".into()); }
+    Ok(Clip { input, output, start_ms, duration_ms })
 }
 
 fn parse_probe(mut it: impl Iterator<Item=OsString>) -> Outcome<OsString> {
@@ -171,11 +209,40 @@ fn job_token(ms: Option<u64>) -> Outcome<CancellationToken> {
     Ok(CancellationSource::new(deadline).token())
 }
 
+fn run_clip(cmd: Clip) -> Outcome<()> {
+    let input_path = Path::new(&cmd.input);
+    let meta = fs::metadata(input_path).map_err(|e| format!("cannot inspect clip input {input_path:?}: {e}"))?;
+    if !meta.is_file() { return Err(format!("expected a regular clip input file: {input_path:?}")); }
+    let source = File::open(input_path).map_err(|e| format!("cannot open clip input {input_path:?}: {e}"))?;
+    if !source.metadata().map_err(|e| format!("cannot inspect open clip input: {e}"))?.is_file() {
+        return Err("expected a regular clip input file".into());
+    }
+    // Never open the destination for writing. The existing no-clobber stage
+    // rejects aliases referring to an existing input, even with other spelling,
+    // and publishes only once MP4 parsing, trimming and writing succeed.
+    let mut source = BufReader::new(source);
+    let report = stage_output(Path::new(&cmd.output), || Ok(()), |file| {
+        crate::mp4::clip(&mut source, file, cmd.start_ms, cmd.duration_ms)
+    })?;
+    let mut out = io::stdout().lock();
+    writeln!(out, "{{\"profile\":\"mp4-stream-copy-clip\",\"requested_start_ms\":{},\"requested_duration_ms\":{},\"movie_timescale\":{},\"actual_start_ticks\":{},\"actual_duration_ticks\":{},\"actual_range_kind\":\"visible_movie_timeline\",\"start_policy\":\"preceding_sync_sample_preroll_or_aligned_visible_start\",\"metadata_loss_allowed\":true,\"metadata_loss_note\":\"Unmodeled original metadata, rotation, chapters, and track attributes may be omitted; codec sample descriptors and selected sample payloads are preserved.\"}}",
+        cmd.start_ms, cmd.duration_ms, report.movie_timescale, report.actual_start, report.duration)
+        .and_then(|_| out.flush()).map_err(|e| format!("clip already published; cannot write clip report: {e}"))
+}
+
 pub fn rffmpeg(args: impl Iterator<Item=OsString>) -> Outcome<()> {
     let mut it = args.peekable();
     if it.peek().map(|s| s.as_os_str()) == Some(OsStr::new("--help")) {
         it.next(); if it.next().is_some() { return Err(ENCODE_USAGE.into()); }
-        return writeln!(io::stdout().lock(), "{ENCODE_USAGE}").map_err(|e| e.to_string());
+        return writeln!(io::stdout().lock(), "{ENCODE_USAGE}\n{CLIP_USAGE}").map_err(|e| e.to_string());
+    }
+    if it.peek().map(|s| s.as_os_str()) == Some(OsStr::new("clip")) {
+        it.next();
+        if it.peek().map(|s| s.as_os_str()) == Some(OsStr::new("--help")) {
+            it.next(); if it.next().is_some() { return Err(CLIP_USAGE.into()); }
+            return writeln!(io::stdout().lock(), "{CLIP_USAGE}").map_err(|e| e.to_string());
+        }
+        return run_clip(parse_clip(it)?);
     }
     let cmd = parse_encode(it)?;
     let token = job_token(cmd.timeout_ms)?;
@@ -293,6 +360,28 @@ mod tests {
     }
 
     #[test]
+    fn clip_options_require_consent_timing_distinct_files_and_no_pipes() {
+        let c = parse_clip(args(&["-i","source.mp4","--duration-ms","2000","--start-ms","0","--allow-metadata-loss","--","-dest.mp4"])).unwrap();
+        assert_eq!(c.start_ms,0); assert_eq!(c.duration_ms,2000); assert_eq!(c.output,OsString::from("-dest.mp4"));
+        for argv in [
+            &["-i","a","--start-ms","1","--duration-ms","2","b"][..],
+            &["-i","a","--start-ms","1","--allow-metadata-loss","b"][..],
+            &["-i","a","--duration-ms","2","--allow-metadata-loss","b"][..],
+            &["-i","a","--start-ms","-1","--duration-ms","2","--allow-metadata-loss","b"][..],
+            &["-i","a","--start-ms","1.5","--duration-ms","2","--allow-metadata-loss","b"][..],
+            &["-i","a","--start-ms","1","--duration-ms","0","--allow-metadata-loss","b"][..],
+            &["-i","a","--start-ms","18446744073709551615","--duration-ms","1","--allow-metadata-loss","b"][..],
+            &["-i","a","--start-ms","1","--start-ms","2","--duration-ms","3","--allow-metadata-loss","b"][..],
+            &["-i","a","--start-ms","1","--duration-ms","2","--allow-metadata-loss","--allow-metadata-loss","b"][..],
+            &["-i","a","--start-ms","1","--duration-ms","2","--allow-metadata-loss","--timeout-ms","0","b"][..],
+            &["-i","-","--start-ms","1","--duration-ms","2","--allow-metadata-loss","b"][..],
+            &["-i","a","--start-ms","1","--duration-ms","2","--allow-metadata-loss","-"][..],
+            &["-i","a","--start-ms","1","--duration-ms","2","--allow-metadata-loss","a"][..],
+            &["-i","a","--start-ms","1","--duration-ms","2","--allow-metadata-loss","b","c"][..],
+        ] { assert!(parse_clip(args(argv)).is_err(), "{argv:?}"); }
+    }
+
+    #[test]
     fn bounded_timeout_reaches_real_cancellation_token() {
         let c = parse_encode(args(&["-i", "-", "--timeout-ms", "0", "-"])).unwrap();
         assert_eq!(job_token(c.timeout_ms).unwrap().check().unwrap_err().kind, fm_core::ErrorKind::Timeout);
@@ -322,6 +411,23 @@ mod tests {
         }
     }
     impl Drop for Sandbox { fn drop(&mut self) { let _ = fs::remove_dir_all(&self.0); } }
+
+    #[test]
+    fn clip_input_and_existing_output_are_preserved_on_errors() {
+        let s = Sandbox::new();
+        let input = s.0.join("source.mp4");
+        let dest = s.0.join("clip.mp4");
+        fs::write(&input, b"not an MP4").unwrap();
+        let make = |src: &Path, dst: &Path| Clip {input: src.as_os_str().to_os_string(),output: dst.as_os_str().to_os_string(),start_ms: 0,duration_ms: 1000};
+        assert!(run_clip(make(&s.0,&dest)).is_err());
+        assert!(run_clip(make(&input,&dest)).is_err());
+        assert_eq!(fs::read(&input).unwrap(),b"not an MP4");
+        assert!(!dest.exists());
+        fs::write(&dest,b"existing content").unwrap();
+        assert!(run_clip(make(&input,&dest)).is_err());
+        assert_eq!(fs::read(&dest).unwrap(),b"existing content");
+        assert_eq!(s.names().len(),2);
+    }
 
     #[test]
     fn stage_commits_complete_bytes_and_preserves_existing_output() {

@@ -88,3 +88,23 @@ reference FFmpeg 9.1 also cross-read multi-block PCM16 in both directions.
 See ../../docs/reports/R02_PREPARATION_02.md (relative to this folder).
 The formal R02 gate is still OPEN; promotion into the production workspace
 awaits R00/R01 acceptance. No generalized graph or resampler parity claim.
+
+## Native MP4 clip profile (Linux qualification 01)
+
+Build `cargo build --release --locked --offline --bin rffmpeg` from this
+folder. Use `rffmpeg clip -i input.mp4 --start-ms 3200 --duration-ms 20000
+--allow-metadata-loss clip.mp4` with a new output file. On Windows the binary
+would be `target\release\rffmpeg.exe` after local build (Windows NOT_RUN).
+
+Regular unencrypted non-fragmented MP4, one `avc1` or `hvc1` video and
+optional AAC-LC, closed IDR access points, exact sample-table indexing and
+simple unit-rate edits; scene/track metadata beyond preserved sample
+entries is not guaranteed. Stream-copy compressed samples, rebuild timing
+and offsets, retain decoded preroll and postroll with edit-window visibility.
+Reject clips overlapping leading empty edits, unsupported GOP/codec/grouping,
+multiple video/audio tracks, pipe output and pre-existing destinations.
+The output is seekable-file oriented, not network-optimized interleaving.
+No runtime FFmpeg. Use the existing staging/no-clobber semantics.
+
+See the repository `docs/reports/MP4_CLIP_PREPARATION_01.md` for exact
+qualification, limits and commands. This is not a full R04 or R09 gate.

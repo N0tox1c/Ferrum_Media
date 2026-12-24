@@ -1,0 +1,74 @@
+[
+  {
+    "label": "bad-top-size",
+    "rc": 1,
+    "preserved": true,
+    "stderr": "rffmpeg: MP4 top-level box exceeds input\n"
+  },
+  {
+    "label": "truncated",
+    "rc": 1,
+    "preserved": true,
+    "stderr": "rffmpeg: MP4 top-level box exceeds input\n"
+  },
+  {
+    "label": "chunk-out-of-mdat",
+    "rc": 1,
+    "preserved": true,
+    "stderr": "rffmpeg: MP4 chunk offset outside mdat\n"
+  },
+  {
+    "label": "invalid-sync-index",
+    "rc": 1,
+    "preserved": true,
+    "stderr": "rffmpeg: AVC sync sample not IDR\n"
+  },
+  {
+    "label": "invalid-roll-distance",
+    "rc": 1,
+    "preserved": true,
+    "stderr": "rffmpeg: unsupported AAC roll group descriptor\n"
+  },
+  {
+    "label": "invalid-sample-count",
+    "rc": 1,
+    "preserved": true,
+    "stderr": "rffmpeg: MP4 sample count exceeds cap or empty track\n"
+  },
+  {
+    "label": "inband-parameter-entry",
+    "rc": 1,
+    "preserved": true,
+    "stderr": "rffmpeg: only AVC/HEVC visual sample entries supported\n"
+  },
+  {
+    "label": "fragmented",
+    "rc": 1,
+    "preserved": true,
+    "stderr": "rffmpeg: fragmented/indexed MP4 unsupported\n"
+  },
+  {
+    "label": "no-consent",
+    "rc": 1,
+    "preserved": true,
+    "stderr": "rffmpeg: clip requires explicit --allow-metadata-loss (unmodeled MP4 metadata may be dropped)\n"
+  },
+  {
+    "label": "out-of-range",
+    "rc": 1,
+    "preserved": true,
+    "stderr": "rffmpeg: requested clip extends beyond movie presentation duration\n"
+  },
+  {
+    "label": "source-as-output",
+    "rc": 1,
+    "preserved": true,
+    "stderr": "rffmpeg: clip input and output must be distinct files\n"
+  },
+  {
+    "label": "source-hardlink",
+    "rc": 1,
+    "preserved": true,
+    "stderr": "rffmpeg: refusing existing output: \"/workspace/scratch/1d9c1485472d/reviewer-mp4/negative/input-alias.mp4\"\n"
+  }
+]

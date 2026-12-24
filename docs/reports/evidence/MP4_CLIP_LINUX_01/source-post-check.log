@@ -1,0 +1,13 @@
+src/cli.rs: OK
+src/dsp.rs: OK
+src/lib.rs: OK
+src/mp4.rs: OK
+src/mp4_parse.rs: OK
+src/mp4_trim.rs: OK
+src/mp4_write.rs: OK
+src/pcm.rs: OK
+src/pipeline.rs: OK
+src/plan.rs: OK
+src/wav.rs: OK
+src/bin/rffmpeg.rs: OK
+src/bin/rffprobe.rs: OK

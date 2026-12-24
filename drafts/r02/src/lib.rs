@@ -7,3 +7,5 @@ pub mod pipeline;
 pub mod cli;
 
 pub mod pcm;
+
+pub mod mp4;

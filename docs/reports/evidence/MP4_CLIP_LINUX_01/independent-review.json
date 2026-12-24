@@ -1,0 +1,462 @@
+{
+  "positive": [
+    {
+      "name": "video",
+      "start": 0,
+      "duration": 1000,
+      "rc": 0,
+      "stderr": "",
+      "stdout": "{\"profile\":\"mp4-stream-copy-clip\",\"requested_start_ms\":0,\"requested_duration_ms\":1000,\"movie_timescale\":1000,\"actual_start_ticks\":0,\"actual_duration_ticks\":1000,\"actual_range_kind\":\"visible_movie_timeline\",\"start_policy\":\"preceding_sync_sample_preroll_or_aligned_visible_start\",\"metadata_loss_allowed\":true,\"metadata_loss_note\":\"Unmodeled original metadata, rotation, chapters, and track attributes may be omitted; codec sample descriptors and selected sample payloads are preserved.\"}\n",
+      "actual_start_ms": "0",
+      "actual_duration_ms": "1000",
+      "tracks": [
+        {
+          "kind": "video",
+          "codec": "h264",
+          "packet_count": 50,
+          "source_first": 0,
+          "source_first_dts": 0,
+          "output_first_dts": 0,
+          "time_base": "1/12800",
+          "visible_start": [
+            "0.000000"
+          ],
+          "visible_duration": [
+            "1.000000"
+          ]
+        }
+      ],
+      "format_duration": "1.000000",
+      "reference_frames": 25,
+      "native_visible_frames": 25,
+      "visible_frame_exact": true
+    },
+    {
+      "name": "video",
+      "start": 2400,
+      "duration": 1200,
+      "rc": 0,
+      "stderr": "",
+      "stdout": "{\"profile\":\"mp4-stream-copy-clip\",\"requested_start_ms\":2400,\"requested_duration_ms\":1200,\"movie_timescale\":1000,\"actual_start_ticks\":2400,\"actual_duration_ticks\":1200,\"actual_range_kind\":\"visible_movie_timeline\",\"start_policy\":\"preceding_sync_sample_preroll_or_aligned_visible_start\",\"metadata_loss_allowed\":true,\"metadata_loss_note\":\"Unmodeled original metadata, rotation, chapters, and track attributes may be omitted; codec sample descriptors and selected sample payloads are preserved.\"}\n",
+      "actual_start_ms": "2400",
+      "actual_duration_ms": "1200",
+      "tracks": [
+        {
+          "kind": "video",
+          "codec": "h264",
+          "packet_count": 50,
+          "source_first": 50,
+          "source_first_dts": 25600,
+          "output_first_dts": 0,
+          "time_base": "1/12800",
+          "visible_start": [
+            "0.000000"
+          ],
+          "visible_duration": [
+            "1.200000"
+          ]
+        }
+      ],
+      "format_duration": "1.200000",
+      "reference_frames": 30,
+      "native_visible_frames": 30,
+      "visible_frame_exact": true
+    },
+    {
+      "name": "bframes-aac",
+      "start": 2400,
+      "duration": 1200,
+      "rc": 0,
+      "stderr": "",
+      "stdout": "{\"profile\":\"mp4-stream-copy-clip\",\"requested_start_ms\":2400,\"requested_duration_ms\":1200,\"movie_timescale\":1000,\"actual_start_ticks\":2400,\"actual_duration_ticks\":1200,\"actual_range_kind\":\"visible_movie_timeline\",\"start_policy\":\"preceding_sync_sample_preroll_or_aligned_visible_start\",\"metadata_loss_allowed\":true,\"metadata_loss_note\":\"Unmodeled original metadata, rotation, chapters, and track attributes may be omitted; codec sample descriptors and selected sample payloads are preserved.\"}\n",
+      "actual_start_ms": "2400",
+      "actual_duration_ms": "1200",
+      "tracks": [
+        {
+          "kind": "video",
+          "codec": "h264",
+          "packet_count": 50,
+          "source_first": 50,
+          "source_first_dts": 25600,
+          "output_first_dts": 0,
+          "time_base": "1/12800",
+          "visible_start": [
+            "0.000000"
+          ],
+          "visible_duration": [
+            "1.200000"
+          ]
+        },
+        {
+          "kind": "audio",
+          "codec": "aac",
+          "packet_count": 58,
+          "source_first": 1,
+          "source_first_dts": 1024,
+          "output_first_dts": 0,
+          "time_base": "1/48000",
+          "visible_start": [
+            "0.000000"
+          ],
+          "visible_duration": [
+            "1.200000"
+          ]
+        }
+      ],
+      "format_duration": "1.200000",
+      "audio_frames": 57600,
+      "audio_expected": 57600,
+      "audio_full_exact": true,
+      "audio_interior_exact": true,
+      "reference_frames": 30,
+      "native_visible_frames": 30,
+      "visible_frame_exact": true
+    },
+    {
+      "name": "faststart-aac",
+      "start": 800,
+      "duration": 1600,
+      "rc": 0,
+      "stderr": "",
+      "stdout": "{\"profile\":\"mp4-stream-copy-clip\",\"requested_start_ms\":800,\"requested_duration_ms\":1600,\"movie_timescale\":1000,\"actual_start_ticks\":800,\"actual_duration_ticks\":1600,\"actual_range_kind\":\"visible_movie_timeline\",\"start_policy\":\"preceding_sync_sample_preroll_or_aligned_visible_start\",\"metadata_loss_allowed\":true,\"metadata_loss_note\":\"Unmodeled original metadata, rotation, chapters, and track attributes may be omitted; codec sample descriptors and selected sample payloads are preserved.\"}\n",
+      "actual_start_ms": "800",
+      "actual_duration_ms": "1600",
+      "tracks": [
+        {
+          "kind": "video",
+          "codec": "h264",
+          "packet_count": 100,
+          "source_first": 0,
+          "source_first_dts": 0,
+          "output_first_dts": 0,
+          "time_base": "1/12800",
+          "visible_start": [
+            "0.000000"
+          ],
+          "visible_duration": [
+            "1.600000"
+          ]
+        },
+        {
+          "kind": "audio",
+          "codec": "aac",
+          "packet_count": 71,
+          "source_first": 1,
+          "source_first_dts": 1024,
+          "output_first_dts": 0,
+          "time_base": "1/44100",
+          "visible_start": [
+            "0.000000"
+          ],
+          "visible_duration": [
+            "1.600000"
+          ]
+        }
+      ],
+      "format_duration": "1.600000",
+      "audio_frames": 70560,
+      "audio_expected": 70560,
+      "audio_full_exact": true,
+      "audio_interior_exact": true,
+      "reference_frames": 40,
+      "native_visible_frames": 40,
+      "visible_frame_exact": true
+    },
+    {
+      "name": "noise-aac",
+      "start": 2400,
+      "duration": 1200,
+      "rc": 0,
+      "stderr": "",
+      "stdout": "{\"profile\":\"mp4-stream-copy-clip\",\"requested_start_ms\":2400,\"requested_duration_ms\":1200,\"movie_timescale\":1000,\"actual_start_ticks\":2400,\"actual_duration_ticks\":1200,\"actual_range_kind\":\"visible_movie_timeline\",\"start_policy\":\"preceding_sync_sample_preroll_or_aligned_visible_start\",\"metadata_loss_allowed\":true,\"metadata_loss_note\":\"Unmodeled original metadata, rotation, chapters, and track attributes may be omitted; codec sample descriptors and selected sample payloads are preserved.\"}\n",
+      "actual_start_ms": "2400",
+      "actual_duration_ms": "1200",
+      "tracks": [
+        {
+          "kind": "video",
+          "codec": "h264",
+          "packet_count": 50,
+          "source_first": 50,
+          "source_first_dts": 25600,
+          "output_first_dts": 0,
+          "time_base": "1/12800",
+          "visible_start": [
+            "0.000000"
+          ],
+          "visible_duration": [
+            "1.200000"
+          ]
+        },
+        {
+          "kind": "audio",
+          "codec": "aac",
+          "packet_count": 58,
+          "source_first": 112,
+          "source_first_dts": 114688,
+          "output_first_dts": 0,
+          "time_base": "1/48000",
+          "visible_start": [
+            "0.000000"
+          ],
+          "visible_duration": [
+            "1.200000"
+          ]
+        }
+      ],
+      "format_duration": "1.200000",
+      "audio_frames": 57600,
+      "audio_expected": 57600,
+      "audio_full_exact": true,
+      "audio_interior_exact": true,
+      "reference_frames": 30,
+      "native_visible_frames": 30,
+      "visible_frame_exact": true
+    },
+    {
+      "name": "hevc-aac",
+      "start": 2400,
+      "duration": 1200,
+      "rc": 0,
+      "stderr": "",
+      "stdout": "{\"profile\":\"mp4-stream-copy-clip\",\"requested_start_ms\":2400,\"requested_duration_ms\":1200,\"movie_timescale\":1000,\"actual_start_ticks\":2400,\"actual_duration_ticks\":1200,\"actual_range_kind\":\"visible_movie_timeline\",\"start_policy\":\"preceding_sync_sample_preroll_or_aligned_visible_start\",\"metadata_loss_allowed\":true,\"metadata_loss_note\":\"Unmodeled original metadata, rotation, chapters, and track attributes may be omitted; codec sample descriptors and selected sample payloads are preserved.\"}\n",
+      "actual_start_ms": "2400",
+      "actual_duration_ms": "1200",
+      "tracks": [
+        {
+          "kind": "video",
+          "codec": "hevc",
+          "packet_count": 50,
+          "source_first": 50,
+          "source_first_dts": 25600,
+          "output_first_dts": 0,
+          "time_base": "1/12800",
+          "visible_start": [
+            "0.000000"
+          ],
+          "visible_duration": [
+            "1.200000"
+          ]
+        },
+        {
+          "kind": "audio",
+          "codec": "aac",
+          "packet_count": 58,
+          "source_first": 112,
+          "source_first_dts": 114688,
+          "output_first_dts": 0,
+          "time_base": "1/48000",
+          "visible_start": [
+            "0.000000"
+          ],
+          "visible_duration": [
+            "1.200000"
+          ]
+        }
+      ],
+      "format_duration": "1.200000",
+      "audio_frames": 57600,
+      "audio_expected": 57600,
+      "audio_full_exact": true,
+      "audio_interior_exact": true,
+      "reference_frames": 30,
+      "native_visible_frames": 30,
+      "visible_frame_exact": true
+    },
+    {
+      "name": "delayed-aac",
+      "start": 2400,
+      "duration": 1200,
+      "rc": 0,
+      "stderr": "",
+      "stdout": "{\"profile\":\"mp4-stream-copy-clip\",\"requested_start_ms\":2400,\"requested_duration_ms\":1200,\"movie_timescale\":1000,\"actual_start_ticks\":2400,\"actual_duration_ticks\":1200,\"actual_range_kind\":\"visible_movie_timeline\",\"start_policy\":\"preceding_sync_sample_preroll_or_aligned_visible_start\",\"metadata_loss_allowed\":true,\"metadata_loss_note\":\"Unmodeled original metadata, rotation, chapters, and track attributes may be omitted; codec sample descriptors and selected sample payloads are preserved.\"}\n",
+      "actual_start_ms": "2400",
+      "actual_duration_ms": "1200",
+      "tracks": [
+        {
+          "kind": "video",
+          "codec": "h264",
+          "packet_count": 50,
+          "source_first": 50,
+          "source_first_dts": 25600,
+          "output_first_dts": 0,
+          "time_base": "1/12800",
+          "visible_start": [
+            "0.000000"
+          ],
+          "visible_duration": [
+            "1.200000"
+          ]
+        },
+        {
+          "kind": "audio",
+          "codec": "aac",
+          "packet_count": 59,
+          "source_first": 93,
+          "source_first_dts": 95232,
+          "output_first_dts": 0,
+          "time_base": "1/48000",
+          "visible_start": [
+            "0.000000"
+          ],
+          "visible_duration": [
+            "1.200000"
+          ]
+        }
+      ],
+      "format_duration": "1.200000",
+      "audio_frames": 57600,
+      "audio_expected": 57600,
+      "audio_full_exact": true,
+      "audio_interior_exact": true,
+      "reference_frames": 30,
+      "native_visible_frames": 30,
+      "visible_frame_exact": true
+    },
+    {
+      "name": "twenty-second",
+      "start": 3200,
+      "duration": 20000,
+      "rc": 0,
+      "stderr": "",
+      "stdout": "{\"profile\":\"mp4-stream-copy-clip\",\"requested_start_ms\":3200,\"requested_duration_ms\":20000,\"movie_timescale\":1000,\"actual_start_ticks\":3200,\"actual_duration_ticks\":20000,\"actual_range_kind\":\"visible_movie_timeline\",\"start_policy\":\"preceding_sync_sample_preroll_or_aligned_visible_start\",\"metadata_loss_allowed\":true,\"metadata_loss_note\":\"Unmodeled original metadata, rotation, chapters, and track attributes may be omitted; codec sample descriptors and selected sample payloads are preserved.\"}\n",
+      "actual_start_ms": "3200",
+      "actual_duration_ms": "20000",
+      "tracks": [
+        {
+          "kind": "video",
+          "codec": "h264",
+          "packet_count": 550,
+          "source_first": 50,
+          "source_first_dts": 25600,
+          "output_first_dts": 0,
+          "time_base": "1/12800",
+          "visible_start": [
+            "0.000000"
+          ],
+          "visible_duration": [
+            "20.000000"
+          ]
+        },
+        {
+          "kind": "audio",
+          "codec": "aac",
+          "packet_count": 939,
+          "source_first": 150,
+          "source_first_dts": 153600,
+          "output_first_dts": 0,
+          "time_base": "1/48000",
+          "visible_start": [
+            "0.000000"
+          ],
+          "visible_duration": [
+            "20.000000"
+          ]
+        }
+      ],
+      "format_duration": "20.000000",
+      "audio_frames": 960000,
+      "audio_expected": 960000,
+      "audio_full_exact": true,
+      "audio_interior_exact": true,
+      "reference_frames": 500,
+      "native_visible_frames": 500,
+      "visible_frame_exact": true
+    }
+  ],
+  "rejected": [
+    {
+      "name": "open-gop",
+      "start": 2400,
+      "duration": 1200,
+      "rc": 1,
+      "stderr": "rffmpeg: AVC sync sample not IDR\n",
+      "stdout": "",
+      "output_exists": false
+    },
+    {
+      "name": "delayed-aac",
+      "start": 0,
+      "duration": 1000,
+      "rc": 1,
+      "stderr": "rffmpeg: MP4 clip overlaps leading empty edit (exact visible playback duration unsupported)\n",
+      "stdout": "",
+      "output_exists": false
+    },
+    {
+      "label": "bad-top-size",
+      "rc": 1,
+      "preserved": true,
+      "stderr": "rffmpeg: MP4 top-level box exceeds input\n"
+    },
+    {
+      "label": "truncated",
+      "rc": 1,
+      "preserved": true,
+      "stderr": "rffmpeg: MP4 top-level box exceeds input\n"
+    },
+    {
+      "label": "chunk-out-of-mdat",
+      "rc": 1,
+      "preserved": true,
+      "stderr": "rffmpeg: MP4 chunk offset outside mdat\n"
+    },
+    {
+      "label": "invalid-sync-index",
+      "rc": 1,
+      "preserved": true,
+      "stderr": "rffmpeg: AVC sync sample not IDR\n"
+    },
+    {
+      "label": "invalid-roll-distance",
+      "rc": 1,
+      "preserved": true,
+      "stderr": "rffmpeg: unsupported AAC roll group descriptor\n"
+    },
+    {
+      "label": "invalid-sample-count",
+      "rc": 1,
+      "preserved": true,
+      "stderr": "rffmpeg: MP4 sample count exceeds cap or empty track\n"
+    },
+    {
+      "label": "inband-parameter-entry",
+      "rc": 1,
+      "preserved": true,
+      "stderr": "rffmpeg: only AVC/HEVC visual sample entries supported\n"
+    },
+    {
+      "label": "fragmented",
+      "rc": 1,
+      "preserved": true,
+      "stderr": "rffmpeg: fragmented/indexed MP4 unsupported\n"
+    },
+    {
+      "label": "no-consent",
+      "rc": 1,
+      "preserved": true,
+      "stderr": "rffmpeg: clip requires explicit --allow-metadata-loss (unmodeled MP4 metadata may be dropped)\n"
+    },
+    {
+      "label": "out-of-range",
+      "rc": 1,
+      "preserved": true,
+      "stderr": "rffmpeg: requested clip extends beyond movie presentation duration\n"
+    },
+    {
+      "label": "source-as-output",
+      "rc": 1,
+      "preserved": true,
+      "stderr": "rffmpeg: clip input and output must be distinct files\n"
+    },
+    {
+      "label": "source-hardlink",
+      "rc": 1,
+      "preserved": true,
+      "stderr": "rffmpeg: refusing existing output: \"/workspace/scratch/1d9c1485472d/reviewer-mp4/negative/input-alias.mp4\"\n"
+    }
+  ],
+  "visible_frames": 715,
+  "decoded_audio_frames": 1260960,
+  "raw_copied_packets": 2193,
+  "no_clobber_replays": 8
+}
