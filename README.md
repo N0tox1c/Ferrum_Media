@@ -507,3 +507,14 @@ chomp, remove_extra and AV1 temporal-delimiter BSFs.
 Linux debug/release each 411/411 tests and 2,328/2,328 scenario checks
 (1,665 grouped + 663 separate rejections). Independent review passed.
 Full R03 OPEN. See [Wave25 report](docs/reports/R03_PREPARATION_25.md).
+
+### R03 mainstream codec wave 26 (isolated)
+
+190 distinct mapped native Rust codec directions / 202 registered profiles;
+13 parser and 12 BSF registrations. Added bounded WavPack PCM16 D/E,
+MPEG-4 Part 2 I-picture D/E, H.263 baseline I-picture D/E and VP8 intra
+encode; AVC Main/High B-picture display reorder and three BSF operations.
+Four exact MIT codec packages, pinned MSRV and offline admission.
+Linux debug/release each 423/423 tests and 2,630/2,630 scenario checks
+(1,902 grouped + 728 separate rejections); independent review PASS.
+Full R03 OPEN. See [Wave26 report](docs/reports/R03_PREPARATION_26.md).

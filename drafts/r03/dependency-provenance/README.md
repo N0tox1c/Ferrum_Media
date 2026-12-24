@@ -38,3 +38,7 @@ pinned pristine source. Independent replay receipts are in Wave21 evidence.
 Wave23: same 108 registry packages and 10 local patches, no version
 movement. Existing fabric_av1 strict diff is advanced through
 wave23-patches.json; historical Wave21 metadata is retained.
+
+Wave26 adds four pinned historical MIT Rust codec dependencies without
+updating previous packages or the MSRV. See [Wave26 source admission](WAVE26_CODECS.md)
+and wave26-vendor.json / wave26-independent-admission.json.

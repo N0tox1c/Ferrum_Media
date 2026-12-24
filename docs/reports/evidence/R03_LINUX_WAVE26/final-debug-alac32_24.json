@@ -1,0 +1,269 @@
+{
+  "profile": "ALAC32 mono decode only",
+  "candidate": "f99b347740c2fd6ab3b10d4946506375fddfe55782aa90371c69fede82ca3624",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "rate": 8000,
+      "mode": "escape",
+      "shift": 0,
+      "order": 0,
+      "frames": 64,
+      "configured_frames": 64,
+      "pcm_sha256": "5b96fb9957958c8b808ada59e577661d274b89a125936907d9f7b717f06c746e"
+    },
+    {
+      "rate": 8000,
+      "mode": "escape",
+      "shift": 0,
+      "order": 0,
+      "frames": 171,
+      "configured_frames": 256,
+      "pcm_sha256": "a19900da8702819602596cb43739813e0cba6e4c62a83a3ee37d28f3f12728a1"
+    },
+    {
+      "rate": 8000,
+      "mode": "rice",
+      "shift": 0,
+      "order": 0,
+      "frames": 64,
+      "configured_frames": 64,
+      "pcm_sha256": "5b96fb9957958c8b808ada59e577661d274b89a125936907d9f7b717f06c746e"
+    },
+    {
+      "rate": 8000,
+      "mode": "rice",
+      "shift": 0,
+      "order": 0,
+      "frames": 171,
+      "configured_frames": 256,
+      "pcm_sha256": "a19900da8702819602596cb43739813e0cba6e4c62a83a3ee37d28f3f12728a1"
+    },
+    {
+      "rate": 8000,
+      "mode": "rice",
+      "shift": 0,
+      "order": 31,
+      "frames": 64,
+      "configured_frames": 64,
+      "pcm_sha256": "5b96fb9957958c8b808ada59e577661d274b89a125936907d9f7b717f06c746e"
+    },
+    {
+      "rate": 8000,
+      "mode": "rice",
+      "shift": 0,
+      "order": 31,
+      "frames": 171,
+      "configured_frames": 256,
+      "pcm_sha256": "a19900da8702819602596cb43739813e0cba6e4c62a83a3ee37d28f3f12728a1"
+    },
+    {
+      "rate": 8000,
+      "mode": "rice",
+      "shift": 8,
+      "order": 0,
+      "frames": 64,
+      "configured_frames": 64,
+      "pcm_sha256": "5b96fb9957958c8b808ada59e577661d274b89a125936907d9f7b717f06c746e"
+    },
+    {
+      "rate": 8000,
+      "mode": "rice",
+      "shift": 8,
+      "order": 0,
+      "frames": 171,
+      "configured_frames": 256,
+      "pcm_sha256": "a19900da8702819602596cb43739813e0cba6e4c62a83a3ee37d28f3f12728a1"
+    },
+    {
+      "rate": 8000,
+      "mode": "rice",
+      "shift": 8,
+      "order": 31,
+      "frames": 64,
+      "configured_frames": 64,
+      "pcm_sha256": "5b96fb9957958c8b808ada59e577661d274b89a125936907d9f7b717f06c746e"
+    },
+    {
+      "rate": 8000,
+      "mode": "rice",
+      "shift": 8,
+      "order": 31,
+      "frames": 171,
+      "configured_frames": 256,
+      "pcm_sha256": "a19900da8702819602596cb43739813e0cba6e4c62a83a3ee37d28f3f12728a1"
+    },
+    {
+      "rate": 8000,
+      "mode": "rice",
+      "shift": 16,
+      "order": 0,
+      "frames": 64,
+      "configured_frames": 64,
+      "pcm_sha256": "5b96fb9957958c8b808ada59e577661d274b89a125936907d9f7b717f06c746e"
+    },
+    {
+      "rate": 8000,
+      "mode": "rice",
+      "shift": 16,
+      "order": 0,
+      "frames": 171,
+      "configured_frames": 256,
+      "pcm_sha256": "a19900da8702819602596cb43739813e0cba6e4c62a83a3ee37d28f3f12728a1"
+    },
+    {
+      "rate": 8000,
+      "mode": "rice",
+      "shift": 16,
+      "order": 31,
+      "frames": 64,
+      "configured_frames": 64,
+      "pcm_sha256": "5b96fb9957958c8b808ada59e577661d274b89a125936907d9f7b717f06c746e"
+    },
+    {
+      "rate": 8000,
+      "mode": "rice",
+      "shift": 16,
+      "order": 31,
+      "frames": 171,
+      "configured_frames": 256,
+      "pcm_sha256": "a19900da8702819602596cb43739813e0cba6e4c62a83a3ee37d28f3f12728a1"
+    },
+    {
+      "rate": 48000,
+      "mode": "escape",
+      "shift": 0,
+      "order": 0,
+      "frames": 64,
+      "configured_frames": 64,
+      "pcm_sha256": "5b96fb9957958c8b808ada59e577661d274b89a125936907d9f7b717f06c746e"
+    },
+    {
+      "rate": 48000,
+      "mode": "escape",
+      "shift": 0,
+      "order": 0,
+      "frames": 171,
+      "configured_frames": 256,
+      "pcm_sha256": "a19900da8702819602596cb43739813e0cba6e4c62a83a3ee37d28f3f12728a1"
+    },
+    {
+      "rate": 48000,
+      "mode": "rice",
+      "shift": 0,
+      "order": 0,
+      "frames": 64,
+      "configured_frames": 64,
+      "pcm_sha256": "5b96fb9957958c8b808ada59e577661d274b89a125936907d9f7b717f06c746e"
+    },
+    {
+      "rate": 48000,
+      "mode": "rice",
+      "shift": 0,
+      "order": 0,
+      "frames": 171,
+      "configured_frames": 256,
+      "pcm_sha256": "a19900da8702819602596cb43739813e0cba6e4c62a83a3ee37d28f3f12728a1"
+    },
+    {
+      "rate": 48000,
+      "mode": "rice",
+      "shift": 0,
+      "order": 31,
+      "frames": 64,
+      "configured_frames": 64,
+      "pcm_sha256": "5b96fb9957958c8b808ada59e577661d274b89a125936907d9f7b717f06c746e"
+    },
+    {
+      "rate": 48000,
+      "mode": "rice",
+      "shift": 0,
+      "order": 31,
+      "frames": 171,
+      "configured_frames": 256,
+      "pcm_sha256": "a19900da8702819602596cb43739813e0cba6e4c62a83a3ee37d28f3f12728a1"
+    },
+    {
+      "rate": 48000,
+      "mode": "rice",
+      "shift": 8,
+      "order": 0,
+      "frames": 64,
+      "configured_frames": 64,
+      "pcm_sha256": "5b96fb9957958c8b808ada59e577661d274b89a125936907d9f7b717f06c746e"
+    },
+    {
+      "rate": 48000,
+      "mode": "rice",
+      "shift": 8,
+      "order": 0,
+      "frames": 171,
+      "configured_frames": 256,
+      "pcm_sha256": "a19900da8702819602596cb43739813e0cba6e4c62a83a3ee37d28f3f12728a1"
+    },
+    {
+      "rate": 48000,
+      "mode": "rice",
+      "shift": 8,
+      "order": 31,
+      "frames": 64,
+      "configured_frames": 64,
+      "pcm_sha256": "5b96fb9957958c8b808ada59e577661d274b89a125936907d9f7b717f06c746e"
+    },
+    {
+      "rate": 48000,
+      "mode": "rice",
+      "shift": 8,
+      "order": 31,
+      "frames": 171,
+      "configured_frames": 256,
+      "pcm_sha256": "a19900da8702819602596cb43739813e0cba6e4c62a83a3ee37d28f3f12728a1"
+    },
+    {
+      "rate": 48000,
+      "mode": "rice",
+      "shift": 16,
+      "order": 0,
+      "frames": 64,
+      "configured_frames": 64,
+      "pcm_sha256": "5b96fb9957958c8b808ada59e577661d274b89a125936907d9f7b717f06c746e"
+    },
+    {
+      "rate": 48000,
+      "mode": "rice",
+      "shift": 16,
+      "order": 0,
+      "frames": 171,
+      "configured_frames": 256,
+      "pcm_sha256": "a19900da8702819602596cb43739813e0cba6e4c62a83a3ee37d28f3f12728a1"
+    },
+    {
+      "rate": 48000,
+      "mode": "rice",
+      "shift": 16,
+      "order": 31,
+      "frames": 64,
+      "configured_frames": 64,
+      "pcm_sha256": "5b96fb9957958c8b808ada59e577661d274b89a125936907d9f7b717f06c746e"
+    },
+    {
+      "rate": 48000,
+      "mode": "rice",
+      "shift": 16,
+      "order": 31,
+      "frames": 171,
+      "configured_frames": 256,
+      "pcm_sha256": "a19900da8702819602596cb43739813e0cba6e4c62a83a3ee37d28f3f12728a1"
+    }
+  ],
+  "rejected": [
+    "stereo32",
+    "encode32",
+    "wrong_duration",
+    "truncated",
+    "trailing",
+    "unsupported_order",
+    "short_order31"
+  ]
+}

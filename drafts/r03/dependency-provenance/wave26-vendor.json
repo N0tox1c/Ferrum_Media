@@ -1,0 +1,1572 @@
+{
+  "lock_sha256": "a8fb0c319761983eca551fc61a16f930b6eec9b407be77f8c204be6de9b6a553",
+  "new_registry_packages": [
+    {
+      "archive_sha256": "506f2495a728488c2fee1ee54bc7f819ca934dc3246369b4100c83848f057852",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": null,
+      "features_linux": [],
+      "intentional_omissions": [
+        "tests/fixtures/altref-arnr-on/expected.yuv",
+        "tests/fixtures/altref-arnr-on/input.ivf",
+        "tests/fixtures/golden-update-cycle/expected.yuv",
+        "tests/fixtures/golden-update-cycle/input.ivf",
+        "tests/fixtures/gradient-and-noise-128x128/expected.yuv",
+        "tests/fixtures/gradient-and-noise-128x128/input.ivf",
+        "tests/fixtures/i-frame-then-p-frame-64x64/expected.yuv",
+        "tests/fixtures/i-frame-then-p-frame-64x64/input.ivf",
+        "tests/fixtures/i-only-64x64/expected.yuv",
+        "tests/fixtures/i-only-64x64/input.ivf",
+        "tests/fixtures/i-only-loopfilter-high/expected.yuv",
+        "tests/fixtures/i-only-loopfilter-high/input.ivf",
+        "tests/fixtures/i-only-loopfilter-off/expected.yuv",
+        "tests/fixtures/i-only-loopfilter-off/input.ivf",
+        "tests/fixtures/partition-padding-16x16-4parts/expected.yuv",
+        "tests/fixtures/partition-padding-16x16-4parts/input.ivf",
+        "tests/fixtures/q-high/expected.yuv",
+        "tests/fixtures/q-high/input.ivf",
+        "tests/fixtures/q-low/expected.yuv",
+        "tests/fixtures/q-low/input.ivf",
+        "tests/fixtures/segment-4-partitions/expected.yuv",
+        "tests/fixtures/segment-4-partitions/input.ivf",
+        "tests/fixtures/tiny-i-only-16x16/expected.yuv",
+        "tests/fixtures/tiny-i-only-16x16/input.ivf",
+        "tests/fixtures/vp8-with-loopfilter-mode-simple/expected.yuv",
+        "tests/fixtures/vp8-with-loopfilter-mode-simple/input.ivf"
+      ],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "oxideav-vp8-0.2.7",
+      "proc_macro": false,
+      "published_members_verified": 138,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "494ffe79288ccaf1807726239bee0b8ef709b4b05332bcca9813b9aa5c0fa4e5"
+    },
+    {
+      "archive_sha256": "9065d45b34cb4ff12f4e5c049ca8b861da5965e473a567e5098ddad0ca35eaea",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": null,
+      "features_linux": [],
+      "intentional_omissions": [
+        "tests/data/foreign_custom_rate_mono16.pcm32le",
+        "tests/data/foreign_custom_rate_mono16.wv",
+        "tests/data/foreign_default_5dot1_16.pcm32le",
+        "tests/data/foreign_default_5dot1_16.wv",
+        "tests/data/foreign_default_mono16.pcm32le",
+        "tests/data/foreign_default_mono16.wv",
+        "tests/data/foreign_default_mono8.pcm32le",
+        "tests/data/foreign_default_mono8.wv",
+        "tests/data/foreign_default_stereo16.pcm32le",
+        "tests/data/foreign_default_stereo16.wv",
+        "tests/data/foreign_default_stereo24.pcm32le",
+        "tests/data/foreign_default_stereo24.wv",
+        "tests/data/foreign_fast_stereo16.pcm32le",
+        "tests/data/foreign_fast_stereo16.wv",
+        "tests/data/foreign_float_exc_mix.pcm32le",
+        "tests/data/foreign_float_exc_mix.wv",
+        "tests/data/foreign_float_exc_stereo.pcm32le",
+        "tests/data/foreign_float_exc_stereo.wv",
+        "tests/data/foreign_float_exc_tiny.pcm32le",
+        "tests/data/foreign_float_exc_tiny.wv",
+        "tests/data/foreign_float_exceptions.pcm32le",
+        "tests/data/foreign_float_exceptions.wv",
+        "tests/data/foreign_float_high_mono.pcm32le",
+        "tests/data/foreign_float_high_mono.wv",
+        "tests/data/foreign_float_intvalued_mono.pcm32le",
+        "tests/data/foreign_float_intvalued_mono.wv",
+        "tests/data/foreign_float_mono.pcm32le",
+        "tests/data/foreign_float_mono.wv",
+        "tests/data/foreign_float_shift_ones.pcm32le",
+        "tests/data/foreign_float_shift_ones.wv",
+        "tests/data/foreign_float_shift_same.pcm32le",
+        "tests/data/foreign_float_shift_same.wv",
+        "tests/data/foreign_float_shift_same_zeros.pcm32le",
+        "tests/data/foreign_float_shift_same_zeros.wv",
+        "tests/data/foreign_float_stereo.pcm32le",
+        "tests/data/foreign_float_stereo.wv",
+        "tests/data/foreign_float_zeros_mono.pcm32le",
+        "tests/data/foreign_float_zeros_mono.wv",
+        "tests/data/foreign_high_stereo16.pcm32le",
+        "tests/data/foreign_high_stereo16.wv",
+        "tests/data/foreign_hybrid_5dot1_b4.pcm32le",
+        "tests/data/foreign_hybrid_5dot1_b4.wv",
+        "tests/data/foreign_hybrid_clip16_b2.pcm32le",
+        "tests/data/foreign_hybrid_clip16_b2.wv",
+        "tests/data/foreign_hybrid_false_stereo_b4.pcm32le",
+        "tests/data/foreign_hybrid_false_stereo_b4.wv",
+        "tests/data/foreign_hybrid_float_b4.pcm32le",
+        "tests/data/foreign_hybrid_float_b4.wv",
+        "tests/data/foreign_hybrid_imbalance_js_b4.pcm32le",
+        "tests/data/foreign_hybrid_imbalance_js_b4.wv",
+        "tests/data/foreign_hybrid_imbalance_mid_b4.pcm32le",
+        "tests/data/foreign_hybrid_imbalance_mid_b4.wv",
+        "tests/data/foreign_hybrid_int32_b4.pcm32le",
+        "tests/data/foreign_hybrid_int32_b4.wv",
+        "tests/data/foreign_hybrid_int32_ones_b4.pcm32le",
+        "tests/data/foreign_hybrid_int32_ones_b4.wv",
+        "tests/data/foreign_hybrid_int32_ones_only_b4.pcm32le",
+        "tests/data/foreign_hybrid_int32_ones_only_b4.wv",
+        "tests/data/foreign_hybrid_lr_b4.pcm32le",
+        "tests/data/foreign_hybrid_lr_b4.wv",
+        "tests/data/foreign_hybrid_mono_b2.pcm32le",
+        "tests/data/foreign_hybrid_mono_b2.wv",
+        "tests/data/foreign_hybrid_mono_b4.pcm32le",
+        "tests/data/foreign_hybrid_mono_b4.wv",
+        "tests/data/foreign_hybrid_multiblock_b3.pcm32le",
+        "tests/data/foreign_hybrid_multiblock_b3.wv",
+        "tests/data/foreign_hybrid_pair_5dot1.pcm32le",
+        "tests/data/foreign_hybrid_pair_5dot1.wv",
+        "tests/data/foreign_hybrid_pair_5dot1.wvc",
+        "tests/data/foreign_hybrid_pair_float.pcm32le",
+        "tests/data/foreign_hybrid_pair_float.wv",
+        "tests/data/foreign_hybrid_pair_float.wvc",
+        "tests/data/foreign_hybrid_pair_float_js.pcm32le",
+        "tests/data/foreign_hybrid_pair_float_js.wv",
+        "tests/data/foreign_hybrid_pair_float_js.wvc",
+        "tests/data/foreign_hybrid_pair_int32.pcm32le",
+        "tests/data/foreign_hybrid_pair_int32.wv",
+        "tests/data/foreign_hybrid_pair_int32.wvc",
+        "tests/data/foreign_hybrid_pair_int32_js.pcm32le",
+        "tests/data/foreign_hybrid_pair_int32_js.wv",
+        "tests/data/foreign_hybrid_pair_int32_js.wvc",
+        "tests/data/foreign_hybrid_pair_js.pcm32le",
+        "tests/data/foreign_hybrid_pair_js.wv",
+        "tests/data/foreign_hybrid_pair_js.wvc",
+        "tests/data/foreign_hybrid_pair_js24.pcm32le",
+        "tests/data/foreign_hybrid_pair_js24.wv",
+        "tests/data/foreign_hybrid_pair_js24.wvc",
+        "tests/data/foreign_hybrid_pair_js_cc.pcm32le",
+        "tests/data/foreign_hybrid_pair_js_cc.wv",
+        "tests/data/foreign_hybrid_pair_js_cc.wvc",
+        "tests/data/foreign_hybrid_pair_js_cc_s0.pcm32le",
+        "tests/data/foreign_hybrid_pair_js_cc_s0.wv",
+        "tests/data/foreign_hybrid_pair_js_cc_s0.wvc",
+        "tests/data/foreign_hybrid_pair_js_multi.pcm32le",
+        "tests/data/foreign_hybrid_pair_js_multi.wv",
+        "tests/data/foreign_hybrid_pair_js_multi.wvc",
+        "tests/data/foreign_hybrid_pair_js_s0.pcm32le",
+        "tests/data/foreign_hybrid_pair_js_s0.wv",
+        "tests/data/foreign_hybrid_pair_js_s0.wvc",
+        "tests/data/foreign_hybrid_pair_js_sp.pcm32le",
+        "tests/data/foreign_hybrid_pair_js_sp.wv",
+        "tests/data/foreign_hybrid_pair_js_sp.wvc",
+        "tests/data/foreign_hybrid_pair_lr.pcm32le",
+        "tests/data/foreign_hybrid_pair_lr.wv",
+        "tests/data/foreign_hybrid_pair_lr.wvc",
+        "tests/data/foreign_hybrid_pair_lr_cc.pcm32le",
+        "tests/data/foreign_hybrid_pair_lr_cc.wv",
+        "tests/data/foreign_hybrid_pair_lr_cc.wvc",
+        "tests/data/foreign_hybrid_pair_mono.pcm32le",
+        "tests/data/foreign_hybrid_pair_mono.wv",
+        "tests/data/foreign_hybrid_pair_mono.wvc",
+        "tests/data/foreign_hybrid_pair_mono_s0.pcm32le",
+        "tests/data/foreign_hybrid_pair_mono_s0.wv",
+        "tests/data/foreign_hybrid_pair_mono_s0.wvc",
+        "tests/data/foreign_hybrid_pair_mono_sn.pcm32le",
+        "tests/data/foreign_hybrid_pair_mono_sn.wv",
+        "tests/data/foreign_hybrid_pair_mono_sn.wvc",
+        "tests/data/foreign_hybrid_pair_multi.pcm32le",
+        "tests/data/foreign_hybrid_pair_multi.wv",
+        "tests/data/foreign_hybrid_pair_multi.wvc",
+        "tests/data/foreign_hybrid_stereo24_b4.pcm32le",
+        "tests/data/foreign_hybrid_stereo24_b4.wv",
+        "tests/data/foreign_hybrid_stereo_b4.pcm32le",
+        "tests/data/foreign_hybrid_stereo_b4.wv",
+        "tests/data/foreign_int32_high_stereo.pcm32le",
+        "tests/data/foreign_int32_high_stereo.wv",
+        "tests/data/foreign_int32_mono.pcm32le",
+        "tests/data/foreign_int32_mono.wv",
+        "tests/data/foreign_int32_stereo.pcm32le",
+        "tests/data/foreign_int32_stereo.wv",
+        "tests/data/foreign_int32_zeros_mono.pcm32le",
+        "tests/data/foreign_int32_zeros_mono.wv",
+        "tests/data/foreign_vhigh_stereo16.pcm32le",
+        "tests/data/foreign_vhigh_stereo16.wv",
+        "tests/data/foreign_vhigh_x4_stereo16.pcm32le",
+        "tests/data/foreign_vhigh_x4_stereo16.wv"
+      ],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "oxideav-wavpack-0.0.4",
+      "proc_macro": false,
+      "published_members_verified": 168,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "1c9f65fd0adde60bc072b871a6ce2a0dba83b9dfabe4cc09e5987efacba6432d"
+    },
+    {
+      "archive_sha256": "d97ea47f6613029b60f1f743dda10dddc4bc993f7259f2ec52577e6c3dbeb384",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": null,
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "oxideav-mpeg4video-0.1.8",
+      "proc_macro": false,
+      "published_members_verified": 82,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "ba64aef9ce9fc1b4c820bdaa5cb18c4bd7ae064df7c9c358088840a13872bb8e"
+    },
+    {
+      "archive_sha256": "dfd668342020a198294e4bb01da443adf3d928de1de540fb30a738dd8a05431c",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": null,
+      "features_linux": [],
+      "intentional_omissions": [
+        "tests/fixtures/advanced-intra-coding/expected.yuv",
+        "tests/fixtures/advanced-intra-coding/input.h263",
+        "tests/fixtures/advanced-prediction-mode/expected.yuv",
+        "tests/fixtures/advanced-prediction-mode/input.h263",
+        "tests/fixtures/alt-inter-vlc/expected.yuv",
+        "tests/fixtures/alt-inter-vlc/input.h263",
+        "tests/fixtures/deblocking-filter/expected.yuv",
+        "tests/fixtures/deblocking-filter/input.h263",
+        "tests/fixtures/h263p-modern/expected.yuv",
+        "tests/fixtures/h263p-modern/input.h263",
+        "tests/fixtures/i-frame-then-p-frame-qcif/expected.yuv",
+        "tests/fixtures/i-frame-then-p-frame-qcif/input.h263",
+        "tests/fixtures/i-only-cif-baseline/expected.yuv",
+        "tests/fixtures/i-only-cif-baseline/input.h263",
+        "tests/fixtures/i-only-qcif-baseline/expected.yuv",
+        "tests/fixtures/i-only-qcif-baseline/input.h263",
+        "tests/fixtures/qp-high/expected.yuv",
+        "tests/fixtures/qp-high/input.h263",
+        "tests/fixtures/qp-low/expected.yuv",
+        "tests/fixtures/qp-low/input.h263",
+        "tests/fixtures/slice-structured-mode/expected.yuv",
+        "tests/fixtures/slice-structured-mode/input.h263",
+        "tests/fixtures/tiny-i-only-sqcif-baseline/expected.yuv",
+        "tests/fixtures/tiny-i-only-sqcif-baseline/input.h263",
+        "tests/fixtures/unrestricted-mv-mode/expected.yuv",
+        "tests/fixtures/unrestricted-mv-mode/input.h263"
+      ],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "oxideav-h263-0.0.10",
+      "proc_macro": false,
+      "published_members_verified": 90,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "ef75a4431773034a45ddb3b9ef24768848bc930078e35d71c6fcb6b7b59f4064"
+    }
+  ],
+  "omissions": [
+    {
+      "bytes": 61440,
+      "package": "oxideav-vp8-0.2.7",
+      "path": "tests/fixtures/altref-arnr-on/expected.yuv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "6b1ed83ec09bec530f69eae78378653cfa9dbcf2c3fc271d05d3de1b8c6766eb"
+    },
+    {
+      "bytes": 2270,
+      "package": "oxideav-vp8-0.2.7",
+      "path": "tests/fixtures/altref-arnr-on/input.ivf",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "75f0e291069980fcdce1722e30047d5c1bf37cdac0c7114ad96c78b9fd92bbe8"
+    },
+    {
+      "bytes": 30720,
+      "package": "oxideav-vp8-0.2.7",
+      "path": "tests/fixtures/golden-update-cycle/expected.yuv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "8eafff443661fe23ef2dcb5112485d4eee1dd9dbcc1d11af93d2ae50963ed31c"
+    },
+    {
+      "bytes": 2443,
+      "package": "oxideav-vp8-0.2.7",
+      "path": "tests/fixtures/golden-update-cycle/input.ivf",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "43d42e6b4d85d7b7a45a1f8e2227d8534d808872f8e156f2f0e11f147b9f5735"
+    },
+    {
+      "bytes": 24576,
+      "package": "oxideav-vp8-0.2.7",
+      "path": "tests/fixtures/gradient-and-noise-128x128/expected.yuv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "e49d1429ca847cb413671516a94c55bb5a05bb8bc5a64c8afc0f7ab3d40a1770"
+    },
+    {
+      "bytes": 659,
+      "package": "oxideav-vp8-0.2.7",
+      "path": "tests/fixtures/gradient-and-noise-128x128/input.ivf",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "d6589e7407a9b39a2bb66bde0beebfffab13ebd452a42bb33c5fda115ef7da46"
+    },
+    {
+      "bytes": 12288,
+      "package": "oxideav-vp8-0.2.7",
+      "path": "tests/fixtures/i-frame-then-p-frame-64x64/expected.yuv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "3d4577c2a5cc9b70deb2605e695698037645da71a1c8852ea2834e87be2d941a"
+    },
+    {
+      "bytes": 1446,
+      "package": "oxideav-vp8-0.2.7",
+      "path": "tests/fixtures/i-frame-then-p-frame-64x64/input.ivf",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "2e4b5f2757023db55c914ef36944fa38c1c27a2f126d7a96961c973bb8eb78d8"
+    },
+    {
+      "bytes": 6144,
+      "package": "oxideav-vp8-0.2.7",
+      "path": "tests/fixtures/i-only-64x64/expected.yuv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "c8a2264d22a8cc35e5395628089adb4ae26cf902a54cdb34ab39210a9022e188"
+    },
+    {
+      "bytes": 1398,
+      "package": "oxideav-vp8-0.2.7",
+      "path": "tests/fixtures/i-only-64x64/input.ivf",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "e0ea1a7f758f7daa3247ad0b85cc4ada27ef06eb4837d8cb8fc09699cd6b925a"
+    },
+    {
+      "bytes": 6144,
+      "package": "oxideav-vp8-0.2.7",
+      "path": "tests/fixtures/i-only-loopfilter-high/expected.yuv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "cb722b3cb46636b59b482f5280e9bbec0ae0cb78acde961e6de5c03ed93908dc"
+    },
+    {
+      "bytes": 456,
+      "package": "oxideav-vp8-0.2.7",
+      "path": "tests/fixtures/i-only-loopfilter-high/input.ivf",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "6bbe593f602d48f22ade6602d3198eb7bda2eb8beb1ef1a551f35e3eca8ebe3f"
+    },
+    {
+      "bytes": 6144,
+      "package": "oxideav-vp8-0.2.7",
+      "path": "tests/fixtures/i-only-loopfilter-off/expected.yuv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "ea9e3dd5ac3926c3b532515984de59fece80f298e98b6e0d0791d0a6d43bc3c5"
+    },
+    {
+      "bytes": 83,
+      "package": "oxideav-vp8-0.2.7",
+      "path": "tests/fixtures/i-only-loopfilter-off/input.ivf",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "2b61301471c5c8bb71adc5b7dde92bc5662fd7f7feed36983db48e8e3534bf2d"
+    },
+    {
+      "bytes": 384,
+      "package": "oxideav-vp8-0.2.7",
+      "path": "tests/fixtures/partition-padding-16x16-4parts/expected.yuv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "60f1c4d1f9b512182fd3d3309bb6fd4b94ffaf6bcd391d226b44a78fe61acef1"
+    },
+    {
+      "bytes": 112,
+      "package": "oxideav-vp8-0.2.7",
+      "path": "tests/fixtures/partition-padding-16x16-4parts/input.ivf",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "346dc4cc8234e728a4a89dba6b1d2ebbb2153f06f5a06e659dc0ff3ee073a893"
+    },
+    {
+      "bytes": 24576,
+      "package": "oxideav-vp8-0.2.7",
+      "path": "tests/fixtures/q-high/expected.yuv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "f02a45b2f203aa428624465d727483f15fe0d228c7dd1498737090284b2f4adb"
+    },
+    {
+      "bytes": 792,
+      "package": "oxideav-vp8-0.2.7",
+      "path": "tests/fixtures/q-high/input.ivf",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "d9ca2685d21c28ffe1463589064f50fcc062b725c4b16464dd138f4efe090a27"
+    },
+    {
+      "bytes": 1536,
+      "package": "oxideav-vp8-0.2.7",
+      "path": "tests/fixtures/q-low/expected.yuv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "a4ceb05a9c5f289813c0da642cdfdf5880692256f4b036511e503a8763c3b0d1"
+    },
+    {
+      "bytes": 802,
+      "package": "oxideav-vp8-0.2.7",
+      "path": "tests/fixtures/q-low/input.ivf",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "aa58bc7d90ed84979ab37b546ff50f9cc237375d97fa121a6990fe626056fbf3"
+    },
+    {
+      "bytes": 24576,
+      "package": "oxideav-vp8-0.2.7",
+      "path": "tests/fixtures/segment-4-partitions/expected.yuv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "67034af6774d108549ad998696356a34d53884c4e538b603bdaf6b20e320ffbf"
+    },
+    {
+      "bytes": 2950,
+      "package": "oxideav-vp8-0.2.7",
+      "path": "tests/fixtures/segment-4-partitions/input.ivf",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "69dfcf9fb8ac5adbd14309617d1806023d46a4ced3281f6e14cc0be73c5adfcd"
+    },
+    {
+      "bytes": 384,
+      "package": "oxideav-vp8-0.2.7",
+      "path": "tests/fixtures/tiny-i-only-16x16/expected.yuv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "1147e360837592a641cfdd363eac7916af4b89e621bdf6b65de95703999e04bf"
+    },
+    {
+      "bytes": 101,
+      "package": "oxideav-vp8-0.2.7",
+      "path": "tests/fixtures/tiny-i-only-16x16/input.ivf",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "8e06ce94b5db9a1389f238ba6bab9ca236f0a9e4cc39df0a1efcfcce705060fc"
+    },
+    {
+      "bytes": 6144,
+      "package": "oxideav-vp8-0.2.7",
+      "path": "tests/fixtures/vp8-with-loopfilter-mode-simple/expected.yuv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "69319b1fcc29604fa4c611be6743758d3251123399013ec422f5532055518d85"
+    },
+    {
+      "bytes": 1470,
+      "package": "oxideav-vp8-0.2.7",
+      "path": "tests/fixtures/vp8-with-loopfilter-mode-simple/input.ivf",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "6270a41d49c4c05e464ffdc30b3b244912a885d36ea6c3507015cf5fd4cce6da"
+    },
+    {
+      "bytes": 6400,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_custom_rate_mono16.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "74cadfe2d4a65c4c7a280645a9fd48c1e2077722c330b55678ddafa5f95b4a8f"
+    },
+    {
+      "bytes": 2334,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_custom_rate_mono16.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "f4c40e68d57e73e96ccd4e2bd372896695de5200faf3eda2f73b64b111587ae6"
+    },
+    {
+      "bytes": 38400,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_default_5dot1_16.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "e6fc73fe78989648d8284a3d9ba68bdf8f4aacf928601ffdabe2b8a4fc78a6c9"
+    },
+    {
+      "bytes": 13354,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_default_5dot1_16.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "eec47181a2931701804652f8b283902d8c621731ddf45c59e9ebd8a8a75d8b64"
+    },
+    {
+      "bytes": 8000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_default_mono16.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "7d0ec490de18ccfd6a149e4e64dd18c8f829178ce65146e3bb0e3b214bff1bda"
+    },
+    {
+      "bytes": 3066,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_default_mono16.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "e7362847b849b497e7dbbd078ffc63ef24b0d61115d0cb01cf9d7f7629a1fe1d"
+    },
+    {
+      "bytes": 6400,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_default_mono8.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "874bb8a8054a218f7c9b36bce48ff93a8034d17e84b6a7682f28616d4eb28090"
+    },
+    {
+      "bytes": 994,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_default_mono8.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "c99a4ec9ca8a5d98a1ea4517d8605e7531c539081bbeda48562f9e0197ae579b"
+    },
+    {
+      "bytes": 16000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_default_stereo16.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "f2307ed25e6ab13f784e7756e7f3be9b5c964f0cb92d15c4268149f2dd4d68e6"
+    },
+    {
+      "bytes": 5614,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_default_stereo16.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "8040c4f1731708459b42e4fa30470a9caf43795b63c1584cec04915cedb49f1d"
+    },
+    {
+      "bytes": 12800,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_default_stereo24.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "ac5054100b5547783128381c4456e060d2db9fb9ca3cae85b12bdae9551c8aa3"
+    },
+    {
+      "bytes": 7968,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_default_stereo24.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "16ace5ce377e1b34a0f8d0bc4f34fdfac83ddd72011aae62259e434b60a7e64d"
+    },
+    {
+      "bytes": 16000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_fast_stereo16.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "f2307ed25e6ab13f784e7756e7f3be9b5c964f0cb92d15c4268149f2dd4d68e6"
+    },
+    {
+      "bytes": 5672,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_fast_stereo16.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "7d0e01edc3be68ea75dcf5e5855f3c20b3b35473859405906d664831b0e1241e"
+    },
+    {
+      "bytes": 256,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_float_exc_mix.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "68f52be55f01edb052eec1d49b10610db6dd565413a8d0b6d4ed4afb920bb2b6"
+    },
+    {
+      "bytes": 286,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_float_exc_mix.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "1fce67372617eec8c62d4982af6acc531a82d497d191e01d48a64e517b0dc9bd"
+    },
+    {
+      "bytes": 12000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_float_exc_stereo.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "bddd1da57c7d2935ef3b1708470688692ddb5b546dbecdd4f629c0e1dfe6f160"
+    },
+    {
+      "bytes": 10618,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_float_exc_stereo.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "a2fa0bc024cab3b44ccbc3d58688085a4c841ee4512e6ce1640f974fd4f8a80c"
+    },
+    {
+      "bytes": 256,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_float_exc_tiny.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "13162f9b6a2efd133d9775fb914b5955ba052149d5f4e2379f032fb0259f96ea"
+    },
+    {
+      "bytes": 158,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_float_exc_tiny.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "4efd4a70828ac964d71c18868b6db594988326d54b2ba06128762ff3a4ca8487"
+    },
+    {
+      "bytes": 6400,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_float_exceptions.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "87cc8c3267087bfa1060c19724a95bae025a6207feedfc2f6d968216fa76f976"
+    },
+    {
+      "bytes": 5772,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_float_exceptions.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "4660d971b6097359eb1c48b181beffe47156817422c29ba36ac1437fe757107e"
+    },
+    {
+      "bytes": 6400,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_float_high_mono.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "9bf90a5fbb81afb333d43e5198be33a38e6e5e29a999bba40ebe3268ec14864b"
+    },
+    {
+      "bytes": 3742,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_float_high_mono.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "d44207bcc3c2a54b35b167a4cf386ba566da4cda2506238d0509e310d07da43a"
+    },
+    {
+      "bytes": 6400,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_float_intvalued_mono.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "184c0c1d7afa90235f3345e6de84dec97acafa983241f3c26187e0c6d79a7065"
+    },
+    {
+      "bytes": 1232,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_float_intvalued_mono.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "5be36bebe4ec9b05f98b450b9404179ed215f253b18479106c1dfeac60b6796e"
+    },
+    {
+      "bytes": 6400,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_float_mono.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "9bf90a5fbb81afb333d43e5198be33a38e6e5e29a999bba40ebe3268ec14864b"
+    },
+    {
+      "bytes": 3784,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_float_mono.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "d640686c57af85da24a8474f33862a446e801dd9b1e77e82431f63ef5d55edc7"
+    },
+    {
+      "bytes": 6400,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_float_shift_ones.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "0e4b2ae53f44fd5aa41561e2b813d3a73ecdecdf6dd6fddc426aed3b5eff7717"
+    },
+    {
+      "bytes": 4748,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_float_shift_ones.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "6184d7141f92445e7643b4bf0210600ebd7e667e010e72ff9824376627e3756d"
+    },
+    {
+      "bytes": 6400,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_float_shift_same.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "e046b4703a97cf051fad57d6ecc35a699ececb0114ee20a5c2b48fb8eeab93a7"
+    },
+    {
+      "bytes": 5050,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_float_shift_same.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "1c9b81de96b49c71ce5e9054f989054b14911bbdec2483dba2d7a07909de391c"
+    },
+    {
+      "bytes": 2048,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_float_shift_same_zeros.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "d710785e7d9a7ec84a26b8ae24188186938451069a365846cb1fadff0d22d934"
+    },
+    {
+      "bytes": 1662,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_float_shift_same_zeros.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "cfca0ac185a71c37f2345ddb21e18798110395f484510abde0d252d48c16bf07"
+    },
+    {
+      "bytes": 12800,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_float_stereo.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "7e3baec5ef62a6eb807b2261be93ccc306c09022fcc016dfde4b99a9901414d9"
+    },
+    {
+      "bytes": 9412,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_float_stereo.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "997b008a9d101eadd63d9d0bbccb69eae516601269b456c9b22b581feec0c61e"
+    },
+    {
+      "bytes": 6400,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_float_zeros_mono.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "60adc12d62545b50630ba42ef976d05f5ef0532489a7c5125b7712e6022fe0d9"
+    },
+    {
+      "bytes": 4812,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_float_zeros_mono.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "df95f1070285481e83184b1ab1d2b35958ffb0d5d9d78e6b9579e5267c587233"
+    },
+    {
+      "bytes": 16000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_high_stereo16.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "f2307ed25e6ab13f784e7756e7f3be9b5c964f0cb92d15c4268149f2dd4d68e6"
+    },
+    {
+      "bytes": 5550,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_high_stereo16.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "7c07ee141772982caf1c0843b6bda70385a42866c45cb6d4863ec82bb29e1924"
+    },
+    {
+      "bytes": 48000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_5dot1_b4.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "7a8977b92eb131291d5ddddd4e7483159e516112dbf6a852275e56f8b6150c02"
+    },
+    {
+      "bytes": 6448,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_5dot1_b4.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "74b4208e75966eb3427db00ed03bf05fdd28a212bd0673d06d182bf9bb692b6b"
+    },
+    {
+      "bytes": 32000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_clip16_b2.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "3714837345a5b4f6d8bcc394bf3101a037f3739ffd10e7edc0b97756d926d6ee"
+    },
+    {
+      "bytes": 2470,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_clip16_b2.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "36f3b3c465732a216c00d6c1c20dfed850f220db4edbef301dd2c63810a37be2"
+    },
+    {
+      "bytes": 24000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_false_stereo_b4.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "be57a7f0fedf6eb56f6ff38fdc8511beea1cc1ead671fea53785065a9f90f83a"
+    },
+    {
+      "bytes": 2392,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_false_stereo_b4.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "ea05393b76750a082d520b991d6036db133a5aeee37db53ccd87acc72af24f96"
+    },
+    {
+      "bytes": 12000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_float_b4.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "afb20226341d1c23803e063046bb8bbc29129cfb9a10a89e31143fdb91a67436"
+    },
+    {
+      "bytes": 1660,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_float_b4.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "d4783214203d129505e470fe0f02e0f1be349be4c7ae76833bd610702e42bb7b"
+    },
+    {
+      "bytes": 72000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_imbalance_js_b4.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "78e3e528713fd6bf24df1976a4493a234118b0f64c6b7d31be73c8591d5253ad"
+    },
+    {
+      "bytes": 8766,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_imbalance_js_b4.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "82bd1c775ae8a4675b036089f7563976e410e126bac9268c757c4424404b75f8"
+    },
+    {
+      "bytes": 72000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_imbalance_mid_b4.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "558085f1a086457d488ff7a2dfb1b32979cb14bae7172511d428ba62b86fe745"
+    },
+    {
+      "bytes": 9606,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_imbalance_mid_b4.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "0675085bc05294f2bc65342484d7124341ed8346ffa147fb6d9bbf57e9a5d7e3"
+    },
+    {
+      "bytes": 12000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_int32_b4.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "ec2bcbcda63c7dc0dfe86f671da24ad7ebf8b162900311019fc0eb7270351ac0"
+    },
+    {
+      "bytes": 1670,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_int32_b4.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "13168e374a7d92946e00f222cf2addb9692cb1560f16cd9febdc520d7648ebfe"
+    },
+    {
+      "bytes": 24000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_int32_ones_b4.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "58100cc5b4a15cfb30bf8b1ab461ec1ffa3e43a20c8c6c9d5ca33034918bd992"
+    },
+    {
+      "bytes": 3490,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_int32_ones_b4.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "281097af151aa27394ca17dd573b2911411703fba5851a2897d7d24c52b74914"
+    },
+    {
+      "bytes": 24000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_int32_ones_only_b4.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "440209e954077bfa2c794b681c9a90a7f8c39c9f380f7211d84baa206b8b0450"
+    },
+    {
+      "bytes": 3028,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_int32_ones_only_b4.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "e29f46c0aa07bba613dd4faaffd68069d693282b6c4f1f6eed02a2da80254697"
+    },
+    {
+      "bytes": 48000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_lr_b4.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "816bd5efbeb56d94202f2aca25c6bc59be53086c42cc19a12d9636e283c17b02"
+    },
+    {
+      "bytes": 6394,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_lr_b4.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "caacbfe04b57387170e6ec46bfa013ac7e05433f79568a020e520a70ecf08158"
+    },
+    {
+      "bytes": 16000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_mono_b2.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "467c362fb1ce9678fa3b37b975e089adbaddfa0ce0c6be28d5e03ad4cff25225"
+    },
+    {
+      "bytes": 1260,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_mono_b2.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "dd7ea5272b7353b866ae253799e48b1df083e8ff78a531245daea200ea493fc2"
+    },
+    {
+      "bytes": 16000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_mono_b4.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "31a108c6ba124794cdf6780f1858854181c397b0f0646e21cd001e09437f9dce"
+    },
+    {
+      "bytes": 2130,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_mono_b4.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "5c27bedb96fd6911bb5047111afe16a42f7863b3c2403cd6ac890bcb24617179"
+    },
+    {
+      "bytes": 64000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_multiblock_b3.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "2144eb973ebcf8e781c501119bc93f837e335091c195fbca75d6aa08208fd39f"
+    },
+    {
+      "bytes": 5838,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_multiblock_b3.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "8108ae34a509189de6672b0fa0bf850fe1f2d76706a28e320bdd26eab38d72bc"
+    },
+    {
+      "bytes": 72000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_5dot1.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "f7a33d825674902c7f10f6476367f8b22fcb8d95a0c287afc5258ad5fdd94bab"
+    },
+    {
+      "bytes": 13720,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_5dot1.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "9ca88b4e29a27cf6b48092d1d665c5086e5666558f857564359254b2da618d57"
+    },
+    {
+      "bytes": 19048,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_5dot1.wvc",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "3dd67d928eaef9f5336540b4869af6595628427e1ff8a1e2e1782535903e16a6"
+    },
+    {
+      "bytes": 12000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_float.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "5f2b3ed13bf57369126d94941541331d3f56b5271543c1b294fd5e3fecb0409f"
+    },
+    {
+      "bytes": 1630,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_float.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "ffa4fc53b004275004031bcd1ca4109c712db19326b2eefbb03a532f5bfe733d"
+    },
+    {
+      "bytes": 6274,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_float.wvc",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "492b63e15656f76781509fdd1337ac890324fef12e5c678cdbcc7b847f9e88e2"
+    },
+    {
+      "bytes": 24000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_float_js.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "4902336bb9d95d62b8ff441ba5a3a68523e29db0c04487e4439eb28e5a0ab45a"
+    },
+    {
+      "bytes": 3834,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_float_js.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "de324504ad88c8cd1ab01fbf3f41061d86e6d438a625a6225f2f281cfdf8133d"
+    },
+    {
+      "bytes": 13094,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_float_js.wvc",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "fd118d561e67f380dba1f1740107bbea47c5ab0d479257e7a3b6909fc4565cac"
+    },
+    {
+      "bytes": 12000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_int32.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "01ce3f8876503b92e25d03fcbfa0a1e243faa9b87a00bc6d3cabd8a114e7573f"
+    },
+    {
+      "bytes": 1670,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_int32.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "13168e374a7d92946e00f222cf2addb9692cb1560f16cd9febdc520d7648ebfe"
+    },
+    {
+      "bytes": 8784,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_int32.wvc",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "672d38e6648176a0b0479be13da010005397f24f817420bd53cda984c687ea49"
+    },
+    {
+      "bytes": 24000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_int32_js.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "13c9212ee7c993a671aee8dcc3fceb5bedff04ddcc40d1ea7a15dcc4b38070ca"
+    },
+    {
+      "bytes": 3200,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_int32_js.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "c8075ce47e889741e7a2c6396f432a9b952fc08fb0ef3099529501836fd41ae5"
+    },
+    {
+      "bytes": 16934,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_int32_js.wvc",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "754008bc9df0e347addfc669d8449246e3e01ef10318fa31ab73cfaf0c200f34"
+    },
+    {
+      "bytes": 24000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_js.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "65156a816c05caa6a874566b6d49ffcc78e9267d44ad7cf90846ccc74cf58c7c"
+    },
+    {
+      "bytes": 3236,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_js.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "d798efa2ec40ec1863eed132feb8f9cf0e56376b86841bec4273259c2c933346"
+    },
+    {
+      "bytes": 5488,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_js.wvc",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "bf67cdfba8e4e7a9be52f6a3dd45f83a9f0d330462f0caae04eeb379eac9b14f"
+    },
+    {
+      "bytes": 24000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_js24.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "f9340e594aeafb0df1813a9111138269f7f6a7b4ed3dc2d6a9f3b28c013a0a63"
+    },
+    {
+      "bytes": 3240,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_js24.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "6d957b2cf1f4f36e2879955b3be25163c737c6ea057da53fc4a2ec5071834f51"
+    },
+    {
+      "bytes": 10732,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_js24.wvc",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "111dd82ad7b1efb13720c45d052708e2566035b3678c266e6b1dde7b87fb14f5"
+    },
+    {
+      "bytes": 24000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_js_cc.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "642e1456445c01c5311dd191fa301907b351924be717e1b0ded1fdd96fcd7ec1"
+    },
+    {
+      "bytes": 3208,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_js_cc.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "875e78f37f3b869ce249ec21c13b8b9d4e5db482627910aac607146af38eeb97"
+    },
+    {
+      "bytes": 5508,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_js_cc.wvc",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "ccbd303ef0eab170e9aff83a71a655acab08c2e0278ade6c82148bd2a86eb041"
+    },
+    {
+      "bytes": 24000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_js_cc_s0.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "168001ea402726a84285788824103c8872f3aa1faa0a7edd861628a23e62022b"
+    },
+    {
+      "bytes": 3218,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_js_cc_s0.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "9bcc5cb2cb21c20422dc3ae417e4a7a9dd41beb4a4f4c8d4ff94e56d0fe2ac66"
+    },
+    {
+      "bytes": 5482,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_js_cc_s0.wvc",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "daf1ccca7ce2ba297c67089ba8de1fb3f1370bbbdbae47443c0761ff14f1285c"
+    },
+    {
+      "bytes": 72000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_js_multi.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "569a94762ea48636f179ecc2feed486e3c13cfaa884660cdbacb243edd9eafa2"
+    },
+    {
+      "bytes": 7572,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_js_multi.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "57ac1c3d3862bd35e6c0f5a0e7883a3b372de6abf29014af0458b9ccd643f409"
+    },
+    {
+      "bytes": 16070,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_js_multi.wvc",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "b19b2f1edfd9813eef566d5068efca44825e4e671ffce289b4af929b1b26fb92"
+    },
+    {
+      "bytes": 24000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_js_s0.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "c18e1bc9635a0afb98ae39b50bee63f90ee490b5354d4e466f6412be1071a089"
+    },
+    {
+      "bytes": 3210,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_js_s0.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "d2bbf3223458d3de970a10d7dd2f3699be7b283d7f6de9f46eca55bfd4891b2e"
+    },
+    {
+      "bytes": 5498,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_js_s0.wvc",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "ece9cc2ddd0085b407f81fc214e306828d3a97cc7d8b6eabf92d30b02c7161a9"
+    },
+    {
+      "bytes": 24000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_js_sp.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "03bb457fd9d5aa532c4e01c77e013e0c18e9bec9fdca33741f57a52317481804"
+    },
+    {
+      "bytes": 3234,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_js_sp.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "7b02c9e453eabcabc8e59a46436f67b37b66fe0b31e9feabff83b2d980eb2e23"
+    },
+    {
+      "bytes": 5462,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_js_sp.wvc",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "342b29eed7925a76feb3cf9828425a5fc61fe634c21795d4e233e05404b2cef6"
+    },
+    {
+      "bytes": 48000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_lr.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "52b910b9ed4c9485279765e1646d72bfc107c28e3016db0d26afe61b1517f908"
+    },
+    {
+      "bytes": 6390,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_lr.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "5a29d229e27a443d045457386ad7163657e8ad44c29004f955901a7e65c31e04"
+    },
+    {
+      "bytes": 8138,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_lr.wvc",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "5556dbb2352d91abe7bea0e0a80d110e7ad4e273d2e577aa0a02a8a6386141af"
+    },
+    {
+      "bytes": 24000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_lr_cc.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "96f9eeafd397109cfd192894ca4cecdb01608efd6797952f0848a96665bd19ec"
+    },
+    {
+      "bytes": 3230,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_lr_cc.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "bb0ba5ae8e693698b711405780d1878c197ed2d7aa0be974c0844f00e166e166"
+    },
+    {
+      "bytes": 5498,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_lr_cc.wvc",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "141ec854ac92ed9ce9d5fa7bf2043c0b86418b73026ac243a380cc2b980f86f7"
+    },
+    {
+      "bytes": 16000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_mono.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "957a78540d6347f9c752bbbd1e108f5b34c1c588a5a4a2ecf1ca8c9de0d7abea"
+    },
+    {
+      "bytes": 2130,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_mono.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "47728c975b55f755d00029bd2ae2a43a0fd9df4b97b8fb181485a72aad763b84"
+    },
+    {
+      "bytes": 2934,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_mono.wvc",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "b3011d1e2536130c9edfc39d2fabd357fb84bf6a427832cdaea67cc0c704190e"
+    },
+    {
+      "bytes": 16000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_mono_s0.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "957a78540d6347f9c752bbbd1e108f5b34c1c588a5a4a2ecf1ca8c9de0d7abea"
+    },
+    {
+      "bytes": 2144,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_mono_s0.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "e1a1535424ef6ae568a2e088eb4c2f5129a99e9c6738a3137a9c730dbdafa4db"
+    },
+    {
+      "bytes": 2932,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_mono_s0.wvc",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "2278599d243c11f782c06663f3efd372c60825d848e05cd19e2eb0db488e2a33"
+    },
+    {
+      "bytes": 16000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_mono_sn.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "957a78540d6347f9c752bbbd1e108f5b34c1c588a5a4a2ecf1ca8c9de0d7abea"
+    },
+    {
+      "bytes": 2130,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_mono_sn.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "70c98799fb47c4aa583bb76fe014fc27e71df38dbf444d27e6026dcfc3362452"
+    },
+    {
+      "bytes": 2950,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_mono_sn.wvc",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "df21483e29f858bf9b87eff0f836bed5c24d44aa1bd996ebe3f56016e8e4abd7"
+    },
+    {
+      "bytes": 64000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_multi.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "41377b5f89d5865b8cdab197dcaea3af890908047c975528b6d6c59c15109a46"
+    },
+    {
+      "bytes": 6402,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_multi.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "303a7903b65e14fc7b7392ce60e41e505337bcd7078d195a323906b2f231e7b0"
+    },
+    {
+      "bytes": 12832,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_pair_multi.wvc",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "4101c9f5cea94ec895460cba7cf353e57169f3cf959b710e87d6ace4a4c13036"
+    },
+    {
+      "bytes": 24000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_stereo24_b4.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "bb01f89833424a85eb67365409594ab7d5718d2fe43b0111f0660f1e3b380775"
+    },
+    {
+      "bytes": 3372,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_stereo24_b4.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "df461faaa1702713db57739990e4ba61a9e0c394266a70035eec1c52136daf30"
+    },
+    {
+      "bytes": 64000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_stereo_b4.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "778fe273cd7b69f180902594ff4955e358bed5f6407b8436238c65cac0133a0a"
+    },
+    {
+      "bytes": 8296,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_hybrid_stereo_b4.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "df3e92a84056c4504f5de4d7d4da7dfeb9eda8f3ccf7b83396dfba62a7afdab6"
+    },
+    {
+      "bytes": 12800,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_int32_high_stereo.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "10efc7edfe35fc122975d8fd4b8cb1685b9aa840b56d97f9ea3a6e3aeb81cac1"
+    },
+    {
+      "bytes": 9506,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_int32_high_stereo.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "9aa8acfe13a88871f244b433ac33a45fbbc23df088985dc14ecd8c3af9b24452"
+    },
+    {
+      "bytes": 6400,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_int32_mono.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "3ca5fffbd1500785b9fa506c70808e05defcf7bb3013c908acc5eb06db843daf"
+    },
+    {
+      "bytes": 4930,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_int32_mono.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "a606b4c063355e604ba8b7861d8c690a0e8425c3aad2014e604bdbcd72e8f5ad"
+    },
+    {
+      "bytes": 12800,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_int32_stereo.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "10efc7edfe35fc122975d8fd4b8cb1685b9aa840b56d97f9ea3a6e3aeb81cac1"
+    },
+    {
+      "bytes": 9550,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_int32_stereo.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "a8a2e58ec00aa6429c7aa59dcf774957b393a01907f74b2cabf9af47bf27f088"
+    },
+    {
+      "bytes": 6400,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_int32_zeros_mono.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "53a9381a3555502be52c92631143e8a802ffd7ceb0637fae57338f84794f1132"
+    },
+    {
+      "bytes": 2524,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_int32_zeros_mono.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "f16bb1d48f370be45decd3c57f47315fe8ed1c056f7a1896d2a7224a974b0bd4"
+    },
+    {
+      "bytes": 16000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_vhigh_stereo16.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "f2307ed25e6ab13f784e7756e7f3be9b5c964f0cb92d15c4268149f2dd4d68e6"
+    },
+    {
+      "bytes": 5530,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_vhigh_stereo16.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "55a2298ee579125ff03a839e66d746320f4f4177305701e1a4f8b6e0adadf60f"
+    },
+    {
+      "bytes": 16000,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_vhigh_x4_stereo16.pcm32le",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "f2307ed25e6ab13f784e7756e7f3be9b5c964f0cb92d15c4268149f2dd4d68e6"
+    },
+    {
+      "bytes": 5538,
+      "package": "oxideav-wavpack-0.0.4",
+      "path": "tests/data/foreign_vhigh_x4_stereo16.wv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "102bd15ff064767e1d5269715b45fd30b3b2b8a75ebedb8982cdbe6b2a029170"
+    },
+    {
+      "bytes": 38016,
+      "package": "oxideav-h263-0.0.10",
+      "path": "tests/fixtures/advanced-intra-coding/expected.yuv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "f436bb1f59ed0fe60b15615c6590cccb40ed17af266caf098ac270cfdb9ebef4"
+    },
+    {
+      "bytes": 5086,
+      "package": "oxideav-h263-0.0.10",
+      "path": "tests/fixtures/advanced-intra-coding/input.h263",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "45e8d95978eedd62e5f02f8605b6a834ea58389bb5f25471498e815cfe994d50"
+    },
+    {
+      "bytes": 114048,
+      "package": "oxideav-h263-0.0.10",
+      "path": "tests/fixtures/advanced-prediction-mode/expected.yuv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "2be573789863f4b7eec47fa5551c33922d2e72966c68b725db1d0df4f80631d3"
+    },
+    {
+      "bytes": 4769,
+      "package": "oxideav-h263-0.0.10",
+      "path": "tests/fixtures/advanced-prediction-mode/input.h263",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "42112826fcfe56218e59d2314765f385560900c9cd188e561048d7e33b89a120"
+    },
+    {
+      "bytes": 114048,
+      "package": "oxideav-h263-0.0.10",
+      "path": "tests/fixtures/alt-inter-vlc/expected.yuv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "7989d00f44949eb5e5dfd19774f569b7a1c32ad931a4efc1127a6a74208c76c0"
+    },
+    {
+      "bytes": 4953,
+      "package": "oxideav-h263-0.0.10",
+      "path": "tests/fixtures/alt-inter-vlc/input.h263",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "515f5e7ae518917ded0dd6f1a532f0cff235e7289acefcbe75489f6ed5ac3d2c"
+    },
+    {
+      "bytes": 114048,
+      "package": "oxideav-h263-0.0.10",
+      "path": "tests/fixtures/deblocking-filter/expected.yuv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "59ee29e472c6849e9d4b86f70f5c3d12939a1fe177ba19a0fc6283b4b8d531ad"
+    },
+    {
+      "bytes": 4957,
+      "package": "oxideav-h263-0.0.10",
+      "path": "tests/fixtures/deblocking-filter/input.h263",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "d4ac676496928c755c61225be75e5ec5914ebd526b3211c15c6b9676a4ad7462"
+    },
+    {
+      "bytes": 114048,
+      "package": "oxideav-h263-0.0.10",
+      "path": "tests/fixtures/h263p-modern/expected.yuv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "7418cf95376076df42caef4294262da252d02f85205a864abd62d16ff6b36a78"
+    },
+    {
+      "bytes": 4769,
+      "package": "oxideav-h263-0.0.10",
+      "path": "tests/fixtures/h263p-modern/input.h263",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "60004a0d82498822dbe7820ffe40e37192f987ec44e238651bb87e59918f279e"
+    },
+    {
+      "bytes": 114048,
+      "package": "oxideav-h263-0.0.10",
+      "path": "tests/fixtures/i-frame-then-p-frame-qcif/expected.yuv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "363058c8e5a4fa1956ff7d2736ffd0358021302fa778ecb898540175726a16f1"
+    },
+    {
+      "bytes": 5567,
+      "package": "oxideav-h263-0.0.10",
+      "path": "tests/fixtures/i-frame-then-p-frame-qcif/input.h263",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "a24581e4754a20f861b13bffbcad48d5ace5de02e2147ce6ac939805223425b0"
+    },
+    {
+      "bytes": 152064,
+      "package": "oxideav-h263-0.0.10",
+      "path": "tests/fixtures/i-only-cif-baseline/expected.yuv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "22ef59432c795c38c79ed6affd21afcd389ebf9059a394b602fcb9e6e4b94e79"
+    },
+    {
+      "bytes": 8294,
+      "package": "oxideav-h263-0.0.10",
+      "path": "tests/fixtures/i-only-cif-baseline/input.h263",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "9e0a0e909068b1e159b77e1a324769ffa4263ebdf59487e565e8b868a8bc08b0"
+    },
+    {
+      "bytes": 38016,
+      "package": "oxideav-h263-0.0.10",
+      "path": "tests/fixtures/i-only-qcif-baseline/expected.yuv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "fd75b42a1dd03143591c09573ab7537f869c691fdd1af35cf86c3787d8b2e5c1"
+    },
+    {
+      "bytes": 5410,
+      "package": "oxideav-h263-0.0.10",
+      "path": "tests/fixtures/i-only-qcif-baseline/input.h263",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "ee92b74c851c2d618b4d38043e27a3186533d744c2502762373133a08c7dc4ec"
+    },
+    {
+      "bytes": 38016,
+      "package": "oxideav-h263-0.0.10",
+      "path": "tests/fixtures/qp-high/expected.yuv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "1c8b87565eba7c92153b63cd9a0eaa7c0b5d5d532519b5bc7cb7c1ce351af10c"
+    },
+    {
+      "bytes": 1829,
+      "package": "oxideav-h263-0.0.10",
+      "path": "tests/fixtures/qp-high/input.h263",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "9f0d293560753cbd4f46165df7dedbe46d9efecf4729f79de3c07ccc49ab70f2"
+    },
+    {
+      "bytes": 38016,
+      "package": "oxideav-h263-0.0.10",
+      "path": "tests/fixtures/qp-low/expected.yuv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "963c0243f04890c22c4aee11ed373fbebd35192e0ed7d6bd6cf1cb38c5873ede"
+    },
+    {
+      "bytes": 10907,
+      "package": "oxideav-h263-0.0.10",
+      "path": "tests/fixtures/qp-low/input.h263",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "5a591b6dcd036c0ca25bc83c96e399216e5aec8b09fd70279a46cb16d04fc495"
+    },
+    {
+      "bytes": 114048,
+      "package": "oxideav-h263-0.0.10",
+      "path": "tests/fixtures/slice-structured-mode/expected.yuv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "0633dfd408e39596186b46d5eeca95550840efce77ede281b23a56f3d153f8ac"
+    },
+    {
+      "bytes": 4884,
+      "package": "oxideav-h263-0.0.10",
+      "path": "tests/fixtures/slice-structured-mode/input.h263",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "ae6ef935f867ad69f256ab7cc60ac175286029f5375aa23417f83bdca6d85824"
+    },
+    {
+      "bytes": 18432,
+      "package": "oxideav-h263-0.0.10",
+      "path": "tests/fixtures/tiny-i-only-sqcif-baseline/expected.yuv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "11da3e53f759280e82f71a46843e55dd3260f0aa0dfb38e79bbea11a4b87205d"
+    },
+    {
+      "bytes": 325,
+      "package": "oxideav-h263-0.0.10",
+      "path": "tests/fixtures/tiny-i-only-sqcif-baseline/input.h263",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "e30e85ef116b35ba13d56abeddf8a41b0a4d4bb0d5727a1cc192088110e5c89d"
+    },
+    {
+      "bytes": 114048,
+      "package": "oxideav-h263-0.0.10",
+      "path": "tests/fixtures/unrestricted-mv-mode/expected.yuv",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "81458b7846c4e7740f91c5c79d764fa9e9a60eca79b41b9321f5bb3b6d29f68f"
+    },
+    {
+      "bytes": 4892,
+      "package": "oxideav-h263-0.0.10",
+      "path": "tests/fixtures/unrestricted-mv-mode/input.h263",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "5d2e9cd7997265b4e31b77d02243fda8c39795c03c4b1deee249e4e4129143c0"
+    }
+  ],
+  "prior_lock_sha256": "923b252c84edc3f297ad1265328456baf6e7c60f62b892ea640474097830d067",
+  "profile": "Linux x86_64 Rust 1.85.1"
+}

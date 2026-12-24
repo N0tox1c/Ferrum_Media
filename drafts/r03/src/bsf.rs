@@ -27,7 +27,7 @@ impl BsfCatalog {
         b.register(Capability::new("native.extract_extradata".into(),"extract_extradata".into(),vec![],
             MediaKind::Video,Operation::BitstreamFilter,Provider::NativeRust,
             env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?)?;
-        for (name,media) in [("chomp",MediaKind::Data),("remove_extra",MediaKind::Video),("av1_metadata",MediaKind::Video)] {
+        for (name,media) in [("chomp",MediaKind::Data),("remove_extra",MediaKind::Video),("av1_metadata",MediaKind::Video),("h264_metadata",MediaKind::Video),("hevc_metadata",MediaKind::Video),("filter_units",MediaKind::Video)] {
             b.register(Capability::new(format!("native.{name}"),name.into(),vec![],
                 media,Operation::BitstreamFilter,Provider::NativeRust,
                 env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?)?;
@@ -35,6 +35,16 @@ impl BsfCatalog {
         Ok(Self{registry:b.freeze()})
     }
     pub fn descriptors(&self)->&[Capability]{self.registry.list()}
+    pub fn open_filter_units(&self,name:&str,codec:crate::aud_bsf26::Codec,budget:fm_core::MemoryBudget,stream:StreamId,epoch:Epoch)->Result<crate::aud_bsf26::SeiFilter>{
+        let d=self.registry.select(name,MediaKind::Video,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
+        if d.id()!="native.filter_units"{return Err(MediaError::new(ErrorKind::Unsupported,"wrong filter_units profile"));}
+        Ok(crate::aud_bsf26::SeiFilter::new(codec,budget,stream,epoch))
+    }
+    pub fn open_aud(&self,name:&str,mode:crate::aud_bsf26::Mode,budget:fm_core::MemoryBudget,stream:StreamId,epoch:Epoch)->Result<crate::aud_bsf26::AudFilter>{
+        let d=self.registry.select(name,MediaKind::Video,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
+        let codec=match d.id(){"native.h264_metadata"=>crate::aud_bsf26::Codec::H264,"native.hevc_metadata"=>crate::aud_bsf26::Codec::Hevc,_=>return Err(MediaError::new(ErrorKind::Unsupported,"wrong AUD BSF profile"))};
+        Ok(crate::aud_bsf26::AudFilter::new(codec,mode,budget,stream,epoch))
+    }
     pub fn open_chomp(&self,name:&str,stream:StreamId,epoch:Epoch)->Result<crate::packet_bsf25::PacketFilter>{
         let d=self.registry.select(name,MediaKind::Data,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
         if d.id()!="native.chomp"{return Err(MediaError::new(ErrorKind::Unsupported,"wrong chomp BSF profile"));}
@@ -178,7 +188,8 @@ mod tests{
     fn registered_exact_selection_configuration_epoch_and_zero_copy(){
         let c=BsfCatalog::new().unwrap();
         assert!(c.descriptors().iter().any(|d|d.id()=="native.extract_extradata"));
-        assert_eq!(c.descriptors().len(),9);
+        assert_eq!(c.descriptors().len(),12);
+        for id in ["native.h264_metadata","native.hevc_metadata","native.filter_units"]{assert!(c.descriptors().iter().any(|d|d.id()==id));}
         assert!(c.open("unknown",StreamId(1),Epoch(0)).is_err());
         let mut f=c.open("aac_adtstoasc",StreamId(1),Epoch(0)).unwrap();
         let p=packet(Epoch(0),3);

@@ -89,7 +89,9 @@ fn inspect(bytes:&[u8],known:Option<Vol>)->Result<Parsed>{
                 config=Some(v);seen_vol=true;
             }
             0xb6 if parsed.is_none()=>{parsed=Some(vop(d,config.ok_or_else(||bad("missing MPEG4 VOL"))?)?);}
-            0xb0 if parsed.is_none()&&d.len()==1=>{}
+            // VOS profile byte can be followed by the byte-aligned
+            // next_start_code() stuffing pattern 0 followed by seven 1s.
+            0xb0 if parsed.is_none()&&(d.len()==1||(d.len()==2&&d[1]==0x7f))=>{}
             0x00..=0x1f if parsed.is_none()&&d.is_empty()=>{}
             0xb5 if parsed.is_none()&&!d.is_empty()=>{}
             0xb2 if parsed.is_none()=>{}
@@ -100,6 +102,13 @@ fn inspect(bytes:&[u8],known:Option<Vol>)->Result<Parsed>{
         at=end;
     }
     parsed.ok_or_else(||bad("missing MPEG4 VOP"))
+}
+/// Independent coded intra picture preflight: one in-band VOL and
+/// one coded I-VOP, no concatenated access units. Entropy is decoder-owned.
+pub(crate) fn single_intra_geometry(bytes:&[u8])->Result<(u16,u16)>{
+    let p=inspect(bytes,None)?;
+    if p.kind!=0||!p.coded{return Err(uns("requires a coded MPEG4 I-VOP"));}
+    Ok((p.vol.w,p.vol.h))
 }
 #[derive(Debug)]
 pub struct AccessUnit{
@@ -185,6 +194,11 @@ mod tests{
         // does not inspect entropy after validated VOP header.
         vec![0,0,1,0x20,0x08,0xd4,0x8d,0x08,0x00,0xcd,0x02,0x04,0x06,0x14,0x10,0x3f,
             0,0,1,0xb6,0x10,0x60,0x4d,0x82]
+    }
+    #[test]fn vos_next_start_code_stuffing_is_exact(){
+        let a=anchor();let mut d=vec![0,0,1,0xb0,0x03,0x7f];d.extend(a);
+        assert!(inspect(&d,None).is_ok());
+        d[5]=0xff;assert!(inspect(&d,None).is_err());
     }
     #[test]fn rectangular_vol_and_coded_order_headers(){
         let a=anchor();let p=inspect(&a,None).unwrap();

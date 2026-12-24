@@ -254,6 +254,10 @@ dependencies = [
  "opus-rs",
  "oxideav-ac3",
  "oxideav-core",
+ "oxideav-h263",
+ "oxideav-mpeg4video",
+ "oxideav-vp8",
+ "oxideav-wavpack",
  "rav1e",
  "rust-motion-aacenc",
  "rust-motion-media-core",
@@ -497,6 +501,39 @@ dependencies = [
  "bytemuck",
  "serde_json",
  "thiserror 2.0.24",
+]
+
+[[package]]
+name = "oxideav-h263"
+version = "0.0.10"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "dfd668342020a198294e4bb01da443adf3d928de1de540fb30a738dd8a05431c"
+dependencies = [
+ "oxideav-core",
+]
+
+[[package]]
+name = "oxideav-mpeg4video"
+version = "0.1.8"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d97ea47f6613029b60f1f743dda10dddc4bc993f7259f2ec52577e6c3dbeb384"
+dependencies = [
+ "oxideav-core",
+]
+
+[[package]]
+name = "oxideav-vp8"
+version = "0.2.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "506f2495a728488c2fee1ee54bc7f819ca934dc3246369b4100c83848f057852"
+
+[[package]]
+name = "oxideav-wavpack"
+version = "0.0.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9065d45b34cb4ff12f4e5c049ca8b861da5965e473a567e5098ddad0ca35eaea"
+dependencies = [
+ "oxideav-core",
 ]
 
 [[package]]

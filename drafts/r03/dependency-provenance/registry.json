@@ -2223,6 +2223,102 @@
     "version": "0.1.41"
   },
   {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT",
+    "license_files": [
+      "LICENSE"
+    ],
+    "locked_registry": true,
+    "name": "oxideav-h263",
+    "proc_macro": false,
+    "registry_archive_sha256": "dfd668342020a198294e4bb01da443adf3d928de1de540fb30a738dd8a05431c",
+    "registry_url": "https://crates.io/crates/oxideav-h263/0.0.10",
+    "repository": "https://github.com/OxideAV/oxideav-h263",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "ef75a4431773034a45ddb3b9ef24768848bc930078e35d71c6fcb6b7b59f4064",
+    "verified_vendor_files": 62,
+    "version": "0.0.10"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT",
+    "license_files": [
+      "LICENSE"
+    ],
+    "locked_registry": true,
+    "name": "oxideav-mpeg4video",
+    "proc_macro": false,
+    "registry_archive_sha256": "d97ea47f6613029b60f1f743dda10dddc4bc993f7259f2ec52577e6c3dbeb384",
+    "registry_url": "https://crates.io/crates/oxideav-mpeg4video/0.1.8",
+    "repository": "https://github.com/OxideAV/oxideav-mpeg4video",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "ba64aef9ce9fc1b4c820bdaa5cb18c4bd7ae064df7c9c358088840a13872bb8e",
+    "verified_vendor_files": 80,
+    "version": "0.1.8"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT",
+    "license_files": [
+      "LICENSE"
+    ],
+    "locked_registry": true,
+    "name": "oxideav-vp8",
+    "proc_macro": false,
+    "registry_archive_sha256": "506f2495a728488c2fee1ee54bc7f819ca934dc3246369b4100c83848f057852",
+    "registry_url": "https://crates.io/crates/oxideav-vp8/0.2.7",
+    "repository": "https://github.com/OxideAV/oxideav-vp8",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "494ffe79288ccaf1807726239bee0b8ef709b4b05332bcca9813b9aa5c0fa4e5",
+    "verified_vendor_files": 110,
+    "version": "0.2.7"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT",
+    "license_files": [
+      "LICENSE"
+    ],
+    "locked_registry": true,
+    "name": "oxideav-wavpack",
+    "proc_macro": false,
+    "registry_archive_sha256": "9065d45b34cb4ff12f4e5c049ca8b861da5965e473a567e5098ddad0ca35eaea",
+    "registry_url": "https://crates.io/crates/oxideav-wavpack/0.0.4",
+    "repository": "https://github.com/OxideAV/oxideav-wavpack",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "1c9f65fd0adde60bc072b871a6ce2a0dba83b9dfabe4cc09e5987efacba6432d",
+    "verified_vendor_files": 30,
+    "version": "0.0.4"
+  },
+  {
     "build_scripts": [
       "build.rs"
     ],

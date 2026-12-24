@@ -1,0 +1,79 @@
+{
+  "profile": "VP8 shown v0 fixed geometry, 25fps",
+  "result": "PASS",
+  "binaries": {
+    "candidate": "87c5b58546e650ce1f47babb70ee524b11a94a077407b49b20ede0588cdddb39",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "generator": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+  },
+  "cases": [
+    {
+      "width": 16,
+      "height": 16,
+      "frames": 5,
+      "key_positions": [
+        0
+      ],
+      "inter": 4,
+      "samples": 1920,
+      "input_sha256": "38386d3e5c303f727f0b850881e44116957d9b49569170d3501ab00e4ad90cda",
+      "output_sha256": "a54b98fb69ab2bb8512c0492d2b7a96be5824c0371c3c1285295feb67b930262"
+    },
+    {
+      "width": 63,
+      "height": 47,
+      "frames": 9,
+      "key_positions": [
+        0,
+        4,
+        8
+      ],
+      "inter": 6,
+      "samples": 40473,
+      "input_sha256": "3039deb1106cd2d6c75adb701111384cb6e6e5ed3891ffd5f0f1d53d2aa6df19",
+      "output_sha256": "1fa950147cf51d7f8ddd7c32113e41d657aee3dd65c911c85e11664d2fed903f"
+    },
+    {
+      "width": 96,
+      "height": 64,
+      "frames": 16,
+      "key_positions": [
+        0,
+        6,
+        12
+      ],
+      "inter": 13,
+      "samples": 147456,
+      "input_sha256": "56716af16b412887aad1797938c75076d93baf721434a2aa4b55aadd460a2bfa",
+      "output_sha256": "026c22f9559c97d7950ace7ccd4ed62b797df1ebb44c7c817d7c90f075f4f74a"
+    },
+    {
+      "width": 160,
+      "height": 120,
+      "frames": 23,
+      "key_positions": [
+        0,
+        10,
+        20
+      ],
+      "inter": 20,
+      "samples": 662400,
+      "input_sha256": "1ef4dc0d049ef99ccf981c7cd1c7d1feec8930c1a38548365acd18da68efe944",
+      "output_sha256": "3ad664f6b671897a300dac44414068814f89c074b56565b9ed9d94724091358a"
+    },
+    {
+      "width": 320,
+      "height": 240,
+      "frames": 32,
+      "key_positions": [
+        0,
+        12,
+        24
+      ],
+      "inter": 29,
+      "samples": 3686400,
+      "input_sha256": "2a0f1d67b222e646bc3ccfb4a92bc5d3940f8950c1c79a76f6a024ce5dae98e6",
+      "output_sha256": "8cf3f624f6775aae3a5cfad1ff3a105d142b17d433bf1031a8482577e7dc9cb4"
+    }
+  ]
+}

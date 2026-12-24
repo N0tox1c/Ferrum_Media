@@ -1,0 +1,50 @@
+{
+  "result": "PASS",
+  "admitted": [
+    {
+      "package": "oxideav-wavpack-0.0.4",
+      "pinned_sha": "9065d45b34cb4ff12f4e5c049ca8b861da5965e473a567e5098ddad0ca35eaea",
+      "member_count": 168,
+      "omissions": 136,
+      "shipped_files": 32,
+      "license_sha": "4ecae6b086e0d2663c8629e7d3d7ab7d8b39958e8853f9e1371159499a0c3bf2"
+    },
+    {
+      "package": "oxideav-vp8-0.2.7",
+      "pinned_sha": "506f2495a728488c2fee1ee54bc7f819ca934dc3246369b4100c83848f057852",
+      "member_count": 138,
+      "omissions": 26,
+      "shipped_files": 112,
+      "license_sha": "4ecae6b086e0d2663c8629e7d3d7ab7d8b39958e8853f9e1371159499a0c3bf2"
+    },
+    {
+      "package": "oxideav-mpeg4video-0.1.8",
+      "pinned_sha": "d97ea47f6613029b60f1f743dda10dddc4bc993f7259f2ec52577e6c3dbeb384",
+      "member_count": 82,
+      "omissions": 0,
+      "shipped_files": 82,
+      "license_sha": "4ecae6b086e0d2663c8629e7d3d7ab7d8b39958e8853f9e1371159499a0c3bf2"
+    },
+    {
+      "package": "oxideav-h263-0.0.10",
+      "pinned_sha": "dfd668342020a198294e4bb01da443adf3d928de1de540fb30a738dd8a05431c",
+      "member_count": 90,
+      "omissions": 26,
+      "shipped_files": 64,
+      "license_sha": "4ecae6b086e0d2663c8629e7d3d7ab7d8b39958e8853f9e1371159499a0c3bf2"
+    }
+  ],
+  "new_locked_packages": [
+    "oxideav-h263-0.0.10",
+    "oxideav-mpeg4video-0.1.8",
+    "oxideav-vp8-0.2.7",
+    "oxideav-wavpack-0.0.4"
+  ],
+  "changed_existing_packages": [
+    [
+      "fm-r03-draft",
+      "0.0.1"
+    ]
+  ],
+  "no_removed_or_version_changed_packages": true
+}

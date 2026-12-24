@@ -1,0 +1,139 @@
+{
+  "result": "PASS_BOUNDED_LINUX_SCOPE",
+  "release": "OPEN",
+  "scope": "independent Linux x86_64 Rust 1.85.1 debug offline",
+  "candidate_sha256": "87c5b58546e650ce1f47babb70ee524b11a94a077407b49b20ede0588cdddb39",
+  "tests": {
+    "passed": 423,
+    "failed": 0,
+    "ignored": 0
+  },
+  "manifest_sha256": "910758fc1d3bbce8c5cbbece7ac86309f2d07ce535ed74605bcbee0cf0afe1d7",
+  "manifest_paths": 6674,
+  "catalog_rows": 202,
+  "unique_directions": 190,
+  "check_positive_counts": {
+    "aud_bsf26": 33,
+    "extract_extra25": 8,
+    "filter_units26": 12,
+    "h264_b26": 4,
+    "h264_cabac_parser18": 4,
+    "h264_decode09": 4,
+    "h264_multiref22": 4,
+    "h264_multislice21": 6,
+    "h264_parser12": 5,
+    "h264_sequence_decode12": 6,
+    "h264_smart_weight24": 4,
+    "h264_weighted20": 6,
+    "h264_weighted_multiref23": 4,
+    "hevc_main10_parser17": 4,
+    "hevc_parser14": 4,
+    "mpeg4_h263_codec26": 30,
+    "mpeg4_h263_parse25": 6,
+    "packet_bsf25": 15,
+    "vp8_decode11": 10,
+    "vp8_encode26": 8,
+    "vp8_sequence13": 5,
+    "vp_parser25": 6,
+    "wave02": 44,
+    "wave04": 10,
+    "wavpack26": 150
+  },
+  "checked_positive": 392,
+  "check_separate_rejections": {
+    "aud_bsf26": 0,
+    "extract_extra25": 16,
+    "filter_units26": 0,
+    "h264_b26": 28,
+    "h264_cabac_parser18": 5,
+    "h264_decode09": 0,
+    "h264_multiref22": 12,
+    "h264_multislice21": 46,
+    "h264_parser12": 4,
+    "h264_sequence_decode12": 24,
+    "h264_smart_weight24": 12,
+    "h264_weighted20": 24,
+    "h264_weighted_multiref23": 12,
+    "hevc_main10_parser17": 5,
+    "hevc_parser14": 4,
+    "mpeg4_h263_codec26": 25,
+    "mpeg4_h263_parse25": 10,
+    "packet_bsf25": 0,
+    "vp8_decode11": 0,
+    "vp8_encode26": 4,
+    "vp8_sequence13": 0,
+    "vp_parser25": 6,
+    "wave02": 0,
+    "wave04": 0,
+    "wavpack26": 8
+  },
+  "checked_separate_rejections": 245,
+  "oracle_pins": [
+    "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651  ferrum-qualification-downloads/reference-rebuilt/ffmpeg",
+    "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154  ferrum-qualification-downloads/reference-rebuilt/ffprobe",
+    "6b3bba63212e6ae3632a617609e80ecb31cea45e617e2f94cf6a50d496f1a662  ferrum-qualification-downloads/reference-av1/ffmpeg",
+    "4da69380320160561dc58818162fade986acf1ba6b73a6d91a12e7be37bf4678  ferrum-qualification-downloads/reference-av1/ffprobe",
+    "5669c5ca7d6a3143a68f44ea261c2f0e5c19a1d2cb6d9484f28df5c5901b491a  ferrum-qualification-downloads/reference-png/ffmpeg",
+    "8da96b2bfceb4b7790556f69f60a61f9ba4ec4e4c8be724c761857879fb2fe6a  ferrum-qualification-downloads/reference-png/ffprobe",
+    "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983  /usr/bin/ffmpeg"
+  ],
+  "provenance": "Verified 112 locked registry packages, 10 pristine upstreams (AAC decode, WebP, Opus, HEVC, AAC encode, AV1 decode, FFV1, AC3, JPEG, AVC decode), registry extras, local patch and 194 declared non-product exclusions.",
+  "dependency_changes": "Four pristine verified registry packages; lock delta only four new rows plus root dependency list, no existing version movement. No core/local patch changes.",
+  "scope_limitations": [
+    "Only listed R03 checker groups independently replayed. R01/R02 unchanged, not rerun.",
+    "VP8 independent keyframes only, AVC bounded closed GOP I/P/nonreference B with one display-reorder gap, MPEG4/H263 baseline independent intra pictures, WavPack standalone S16 lossless blocks, AUD and SEI filtering only on scoped single IDR AUs. No APE or HEVC encoder claim.",
+    "No complete R03 or release qualification."
+  ],
+  "parser_catalog_rows": 13,
+  "bsf_catalog_rows": 12,
+  "admission": {
+    "result": "PASS",
+    "admitted": [
+      {
+        "package": "oxideav-wavpack-0.0.4",
+        "pinned_sha": "9065d45b34cb4ff12f4e5c049ca8b861da5965e473a567e5098ddad0ca35eaea",
+        "member_count": 168,
+        "omissions": 136,
+        "shipped_files": 32,
+        "license_sha": "4ecae6b086e0d2663c8629e7d3d7ab7d8b39958e8853f9e1371159499a0c3bf2"
+      },
+      {
+        "package": "oxideav-vp8-0.2.7",
+        "pinned_sha": "506f2495a728488c2fee1ee54bc7f819ca934dc3246369b4100c83848f057852",
+        "member_count": 138,
+        "omissions": 26,
+        "shipped_files": 112,
+        "license_sha": "4ecae6b086e0d2663c8629e7d3d7ab7d8b39958e8853f9e1371159499a0c3bf2"
+      },
+      {
+        "package": "oxideav-mpeg4video-0.1.8",
+        "pinned_sha": "d97ea47f6613029b60f1f743dda10dddc4bc993f7259f2ec52577e6c3dbeb384",
+        "member_count": 82,
+        "omissions": 0,
+        "shipped_files": 82,
+        "license_sha": "4ecae6b086e0d2663c8629e7d3d7ab7d8b39958e8853f9e1371159499a0c3bf2"
+      },
+      {
+        "package": "oxideav-h263-0.0.10",
+        "pinned_sha": "dfd668342020a198294e4bb01da443adf3d928de1de540fb30a738dd8a05431c",
+        "member_count": 90,
+        "omissions": 26,
+        "shipped_files": 64,
+        "license_sha": "4ecae6b086e0d2663c8629e7d3d7ab7d8b39958e8853f9e1371159499a0c3bf2"
+      }
+    ],
+    "new_locked_packages": [
+      "oxideav-h263-0.0.10",
+      "oxideav-mpeg4video-0.1.8",
+      "oxideav-vp8-0.2.7",
+      "oxideav-wavpack-0.0.4"
+    ],
+    "changed_existing_packages": [
+      [
+        "fm-r03-draft",
+        "0.0.1"
+      ]
+    ],
+    "no_removed_or_version_changed_packages": true
+  }
+}

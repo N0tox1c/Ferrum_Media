@@ -234,6 +234,44 @@ fn run(args:&[String])->Result<Vec<u8>> {
         }
         return Ok(out.into_bytes())
     }
+    if args.len()==4&&matches!(args[0].as_str(),"wavpack-decode"|"wavpack-encode"){
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad WavPack rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad WavPack channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad WavPack PTS"))?;
+        let input=read_bound(fm_r03_draft::wavpack26::MAX_CODED)?;
+        return fm_r03_draft::wavpack26::fixture(&args[0],rate,channels,pts,&input);
+    }
+    if args.len()==5&&args[0]=="h264-b-decode" {
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad B-picture width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad B-picture height"))?;
+        let profile=args[3].parse::<u16>().map_err(|_|invalid("bad AVC profile"))?;
+        let count=args[4].parse::<usize>().map_err(|_|invalid("bad B-picture count"))?;
+        let input=read_bound(16*1024*1024)?;
+        return fm_r03_draft::h264_b26::fixture_decode(w,h,profile,count,&input);
+    }
+    if args.len()==2&&args[0]=="filter-units" {
+        use fm_r03_draft::aud_bsf26::Codec;
+        let codec=match args[1].as_str(){"h264"=>Codec::H264,"hevc"=>Codec::Hevc,_=>return Err(invalid("bad SEI codec"))};
+        let input=read_bound(fm_r03_draft::MAX_CODED_VIDEO_BYTES)?;
+        let budget=MemoryBudget::new(64*1024*1024);
+        let source=Packet::new(StreamId(0),Epoch(0),SharedBytes::copy_from_slice(&budget,&input)?,Default::default(),Default::default())?;
+        let mut f=fm_r03_draft::bsf::BsfCatalog::new()?.open_filter_units("filter_units",codec,budget,StreamId(0),Epoch(0))?;
+        let result=f.transform(&source)?;
+        f.finish()?;
+        return Ok(result.payload().as_slice().to_vec());
+    }
+    if args.len()==3&&args[0]=="aud-bsf" {
+        use fm_r03_draft::aud_bsf26::Mode;
+        let name=match args[1].as_str(){"h264"=>"h264_metadata","hevc"=>"hevc_metadata",_=>return Err(invalid("bad AUD codec"))};
+        let mode=match args[2].as_str(){"pass"=>Mode::Pass,"insert"=>Mode::Insert,"remove"=>Mode::Remove,_=>return Err(invalid("bad AUD mode"))};
+        let input=read_bound(fm_r03_draft::MAX_CODED_VIDEO_BYTES)?;
+        let budget=MemoryBudget::new(64*1024*1024);
+        let source=Packet::new(StreamId(0),Epoch(0),SharedBytes::copy_from_slice(&budget,&input)?,Default::default(),Default::default())?;
+        let mut f=fm_r03_draft::bsf::BsfCatalog::new()?.open_aud(name,mode,budget,StreamId(0),Epoch(0))?;
+        let result=f.transform(&source)?;
+        f.finish()?;
+        return Ok(result.payload().as_slice().to_vec());
+    }
     if args==["opus-parse"] {
         let input=read_bound(16*1024*1024)?;
         return fm_r03_draft::opus_parser25::fixture(&input);

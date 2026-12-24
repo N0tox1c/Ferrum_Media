@@ -1,0 +1,19 @@
+{
+  "profile": "pcm_s8 signed byte wire, U8 decoded lane, 48kHz mono/stereo",
+  "candidate": "fd1be12e669f4497abe2339625eba22108e6e98ee38b902b09e0179c47b69103",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "cases": [
+    {
+      "channels": 1,
+      "lanes": 256,
+      "raw_sha": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+      "wire_sha": "2bae3a9530e35152c19d73f13f6c0e22cb92f22ce8aa895796711f52b8f7f516"
+    },
+    {
+      "channels": 2,
+      "lanes": 256,
+      "raw_sha": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+      "wire_sha": "2bae3a9530e35152c19d73f13f6c0e22cb92f22ce8aa895796711f52b8f7f516"
+    }
+  ]
+}

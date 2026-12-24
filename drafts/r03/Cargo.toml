@@ -9,6 +9,10 @@ rust-version = "1.85.1"
 publish = false
 
 [dependencies]
+oxideav-h263 = { version = "=0.0.10", default-features = false }
+oxideav-mpeg4video = { version = "=0.1.8", default-features = false }
+oxideav-wavpack = { version = "=0.0.4", default-features = false }
+oxideav-vp8 = { version = "=0.2.7", default-features = false }
 jpeg-decoder = { version = "=0.3.2", default-features = false }
 fabric_vp8 = { version = "=0.1.3", default-features = false }
 oxideav-ac3 = { version = "=0.0.11", default-features = false }

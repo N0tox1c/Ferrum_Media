@@ -52,6 +52,8 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     vp8_sequence13::register(&mut b,budget)?;
     aac_encode10::register(&mut b,budget)?;
     mp3_encode10::register(&mut b,budget)?;
+    h264_b26::register(&mut b,budget)?;
+    wavpack26::register(&mut b,budget)?;
     Ok(b.freeze())
 }
 
@@ -177,3 +179,11 @@ pub mod av1_td25;
 pub mod vp_parser25;
 
 pub mod opus_parser25;
+
+pub mod h264_b26;
+pub mod aud_bsf26;
+
+pub mod vp8_encode26;
+pub mod wavpack26;
+
+pub mod mpeg4_h263_codec26;

@@ -41,6 +41,13 @@ fn inspect(d:&[u8])->Result<Parsed>{
     if b.i>=d.len()*8{return Err(bad("H263 lacks picture payload"));}
     Ok(Parsed{w,h,tr,intra,quant})
 }
+/// Independent baseline I-picture preflight, without accepting
+/// a concatenated PSC as trailing bytes. Entropy is decoder-owned.
+pub(crate) fn single_intra_geometry(bytes:&[u8])->Result<(u16,u16)>{
+    let p=inspect(bytes)?;
+    if !p.intra||bytes[3..].windows(3).any(psc){return Err(uns("requires one H263 I-picture"));}
+    Ok((p.w,p.h))
+}
 #[derive(Debug)]
 pub struct AccessUnit{
     pub packet:Packet,pub epoch_byte_offset:u64,
