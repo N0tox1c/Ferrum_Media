@@ -327,7 +327,7 @@ impl ParserCatalog {
             ("h264",MediaKind::Video,vec![]),("hevc",MediaKind::Video,vec![]),
             ("av1",MediaKind::Video,vec![]),("mpeg4video",MediaKind::Video,vec!["mpeg4"]),
             ("dca",MediaKind::Audio,vec!["dts"]),("h263",MediaKind::Video,vec![]),
-            ("vp8",MediaKind::Video,vec![]),("vp9",MediaKind::Video,vec![]),("opus",MediaKind::Audio,vec![]),("mlp",MediaKind::Audio,vec!["truehd"]),("vvc",MediaKind::Video,vec![]),
+            ("vp8",MediaKind::Video,vec![]),("vp9",MediaKind::Video,vec![]),("opus",MediaKind::Audio,vec![]),("mlp",MediaKind::Audio,vec!["truehd"]),("vvc",MediaKind::Video,vec![]),("vorbis",MediaKind::Audio,vec![]),("flac",MediaKind::Audio,vec![]),
         ]{
             b.register(Capability::new(format!("native.parser.{name}"),name.into(),aliases.into_iter().map(str::to_owned).collect(),
                 media,Operation::Parse,Provider::NativeRust,env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?)?;
@@ -387,6 +387,14 @@ impl ParserCatalog {
     pub fn open_opus(&self,name:&str,s:StreamId,e:Epoch)->Result<crate::opus_parser25::Parser>{
         self.check(name,fm_core::registry::MediaKind::Audio,"opus")?;Ok(crate::opus_parser25::Parser::new(s,e))
     }
+    pub fn open_flac(&self,name:&str,s:StreamId,e:Epoch,a:Option<i64>,b:MemoryBudget,format:crate::flac_parser31::Format)->Result<crate::flac_parser31::Parser>{
+        self.check(name,fm_core::registry::MediaKind::Audio,"flac")?;
+        crate::flac_parser31::Parser::new(s,e,a,b,format)
+    }
+    pub fn open_vorbis(&self,name:&str,extra:&[u8],s:StreamId,e:Epoch)->Result<crate::vorbis_parser31::Parser>{
+        self.check(name,fm_core::registry::MediaKind::Audio,"vorbis")?;
+        crate::vorbis_parser31::Parser::new(extra,s,e)
+    }
     pub fn open_mlp(&self,name:&str,s:StreamId,e:Epoch,a:Option<i64>,b:MemoryBudget)->Result<crate::mlp_parser30::Parser>{
         self.check(name,fm_core::registry::MediaKind::Audio,"mlp")?;
         let kind=match name{"mlp"=>crate::mlp_parser30::Kind::Mlp,"truehd"=>crate::mlp_parser30::Kind::TrueHd,_=>return Err(MediaError::new(ErrorKind::Unsupported,"wrong MLP parser profile"))};
@@ -406,12 +414,14 @@ mod registry_tests{
     use super::*;
     #[test]fn parser_catalog_is_typed_and_separate(){
         let c=ParserCatalog::new().unwrap();
-        assert_eq!(c.descriptors().len(),15);
+        assert_eq!(c.descriptors().len(),17);
         assert!(c.descriptors().iter().all(|x|x.operation()==fm_core::registry::Operation::Parse));
         let b=MemoryBudget::new(1024);
         assert!(c.open_av1("av1",StreamId(0),Epoch(0),b.clone()).is_ok());
         assert!(c.open_adts("adts").is_ok());
         assert!(c.open_mlp("mlp",StreamId(0),Epoch(0),None,b.clone()).is_ok());
+        assert!(c.descriptors().iter().any(|d|d.id()=="native.parser.vorbis"));
+        assert!(c.descriptors().iter().any(|d|d.id()=="native.parser.flac"));
         assert!(c.open_mlp("truehd",StreamId(0),Epoch(0),None,b.clone()).is_ok());
         assert!(c.open_vvc("vvc",StreamId(0),Epoch(0),b.clone()).is_ok());
         assert!(c.open_h263("h263",StreamId(0),Epoch(0),b.clone()).is_ok());

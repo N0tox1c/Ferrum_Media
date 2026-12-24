@@ -561,3 +561,14 @@ No dependency changes. Linux debug/release each 457/457 Rust tests,
 3,086/3,086 scenario checks (2,180 grouped + 906 separate rejections);
 independent review PASS. Full R03 OPEN.
 See [Wave30 report](docs/reports/R03_PREPARATION_30.md).
+
+### R03 mainstream and professional codec wave 31 (isolated)
+
+201 distinct mapped native Rust codec directions / 223 registered profiles;
+17 parser and 20 BSF registrations. Added bounded ProRes progressive 422
+10-bit D/E, AV1 hierarchical hidden-reference decode, extended VVC IDR
+D/E, FLAC/Vorbis parsers and MPEG4 packed B unpack. One exact MIT source
+admission. Linux debug/release each 466/466 Rust tests, 3,167/3,167 checks
+(2,214 grouped + 953 rejections); independent review PASS in scoped tests.
+Existing broader FLAC decoder partition bug identified for next fix.
+Full R03 OPEN. See [Wave31 report](docs/reports/R03_PREPARATION_31.md).

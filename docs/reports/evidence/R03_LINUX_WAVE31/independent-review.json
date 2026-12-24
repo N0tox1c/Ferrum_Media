@@ -1,0 +1,126 @@
+{
+  "result": "PASS_BOUNDED_LINUX_SCOPE",
+  "release": "OPEN",
+  "scope": "independent Linux x86_64 Rust 1.85.1 debug offline",
+  "candidate_sha256": "2c4b481274a96053905be61efc02a06d7197d06b666e56f2aa98d5554d182e8d",
+  "tests": {
+    "passed": 466,
+    "failed": 0,
+    "ignored": 0
+  },
+  "manifest_sha256": "fbeba688b7f8f3d531596089163e3517cc22638bde582e207d025c4741d42d53",
+  "manifest_paths": 7395,
+  "catalog_rows": 223,
+  "unique_directions": 201,
+  "parser_profiles": 17,
+  "bsf_profiles": 20,
+  "oracle_invocations": 25,
+  "grouped": 230,
+  "separate_rejections": 197,
+  "counts": {
+    "mpeg4_unpack31": [
+      6,
+      6
+    ],
+    "vvc_geometry31": [
+      6,
+      8
+    ],
+    "mpeg4_ip_encode30": [
+      4,
+      7
+    ],
+    "vvc_decode30": [
+      3,
+      7
+    ],
+    "wave03": [
+      12,
+      0
+    ],
+    "prores31": [
+      6,
+      11
+    ],
+    "flac_parser31": [
+      7,
+      10
+    ],
+    "flac32_19": [
+      8,
+      0
+    ],
+    "flac24_17": [
+      8,
+      0
+    ],
+    "mpeg4_h263_parse25": [
+      6,
+      10
+    ],
+    "h263_ip27": [
+      6,
+      24
+    ],
+    "vvc_encode29": [
+      3,
+      5
+    ],
+    "vorbis_parser31": [
+      4,
+      4
+    ],
+    "mpeg4_ip28": [
+      6,
+      31
+    ],
+    "av1_hierarchical_decode31": [
+      5,
+      8
+    ],
+    "wave07": [
+      15,
+      0
+    ],
+    "vorbis_encode29": [
+      6,
+      9
+    ],
+    "vvc_parser30": [
+      9,
+      5
+    ],
+    "av1_td25": [
+      24,
+      0
+    ],
+    "av1_parser25": [
+      10,
+      11
+    ],
+    "av1_hierarchical30": [
+      5,
+      5
+    ],
+    "vp9_merge30": [
+      3,
+      5
+    ],
+    "wave06": [
+      16,
+      0
+    ],
+    "framing27": [
+      22,
+      6
+    ],
+    "mpeg4_h263_codec26": [
+      30,
+      25
+    ]
+  },
+  "admission": "PASS",
+  "lock_sha256": "b75e4c9c151c02042190aa75c2a5e9567586d6bb473aefc8541445deab69709f",
+  "findings": [],
+  "review_closure": "Initial manifest drift detected in FLAC checker; refrozen all 7395 paths before fresh independent run. FLAC structural grammar no PCM reconstruction; valid empty first residual partition, variable-block cases qualified. WMA provenance rejected; Speex/G722 oracle failures explicitly excluded."
+}

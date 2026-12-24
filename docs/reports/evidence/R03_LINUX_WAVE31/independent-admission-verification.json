@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "unchanged_prior_packages": 131,
+  "new": [
+    {
+      "package": "oxideav-prores-0.1.1",
+      "archive_sha256": "62324df6b4a40e1af30e6a885946b1b56d0e83aa3b6cb5706701de3fca042b09",
+      "checked_members": 66,
+      "omissions": 0,
+      "result": "PASS"
+    }
+  ]
+}

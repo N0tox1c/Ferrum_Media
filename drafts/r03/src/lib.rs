@@ -39,6 +39,9 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     av1_decode11::register(&mut b,budget)?;
     av1_sequence09::register(&mut b,budget)?;
     av1_hierarchical30::register(&mut b,budget)?;
+    av1_hierarchical_decode31::register(&mut b,budget)?;
+    vvc_geometry31::register(&mut b,budget)?;
+    prores31::register(&mut b,budget)?;
     h264_encode09::register(&mut b,budget)?;
     h264_sequence11::register(&mut b,budget)?;
     h264_decode09::register(&mut b,budget)?;
@@ -230,3 +233,10 @@ pub mod vp9_merge30;
 pub mod vvc_decode30;
 pub mod mlp_parser30;
 pub mod vvc_parser30;
+
+pub mod av1_hierarchical_decode31;
+pub mod mpeg4_unpack31;
+pub mod vvc_geometry31;
+pub mod prores31;
+pub mod vorbis_parser31;
+pub mod flac_parser31;

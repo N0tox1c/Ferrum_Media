@@ -27,7 +27,7 @@ fn unsupported(m:&'static str)->MediaError{MediaError::new(ErrorKind::Unsupporte
 fn resource(m:&'static str)->MediaError{MediaError::new(ErrorKind::ResourceLimit,m)}
 pub fn color_for(codec:&str)->ColorInfo {
     if codec=="av1" {return crate::av1_encode::color();}
-    if matches!(codec,"vvc"|"hevc"|"mpeg1video"|"mpeg2video"|"mpeg4"|"h263") {return ColorInfo{matrix:Matrix::Unspecified,range:ColorRange::Limited,primaries:Primaries::Unspecified,transfer:Transfer::Unspecified};}
+    if matches!(codec,"prores"|"vvc"|"hevc"|"mpeg1video"|"mpeg2video"|"mpeg4"|"h263") {return ColorInfo{matrix:Matrix::Unspecified,range:ColorRange::Limited,primaries:Primaries::Unspecified,transfer:Transfer::Unspecified};}
     if matches!(codec,"vp9"|"vp8") {return ColorInfo{matrix:Matrix::Bt601,range:ColorRange::Limited,primaries:Primaries::Unspecified,transfer:Transfer::Unspecified};}
     if codec=="mjpeg" {ColorInfo{matrix:Matrix::Unspecified,range:ColorRange::Full,primaries:Primaries::Unspecified,transfer:Transfer::Unspecified}}
     else if codec=="qoi" {ColorInfo{matrix:Matrix::Rgb,range:ColorRange::Full,primaries:Primaries::Bt709,transfer:Transfer::Srgb}}

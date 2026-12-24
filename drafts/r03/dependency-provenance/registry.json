@@ -2433,6 +2433,30 @@
       "LICENSE"
     ],
     "locked_registry": true,
+    "name": "oxideav-prores",
+    "proc_macro": false,
+    "registry_archive_sha256": "62324df6b4a40e1af30e6a885946b1b56d0e83aa3b6cb5706701de3fca042b09",
+    "registry_url": "https://crates.io/crates/oxideav-prores/0.1.1",
+    "repository": "https://github.com/OxideAV/oxideav-prores",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "b9eb7ab1374586bd9aedfdd6a2b31d1f5a743131f5d55025158cec386481ef2a",
+    "verified_vendor_files": 64,
+    "version": "0.1.1"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT",
+    "license_files": [
+      "LICENSE"
+    ],
+    "locked_registry": true,
     "name": "oxideav-theora",
     "proc_macro": false,
     "registry_archive_sha256": "a281972a3686302a189a2170646890066808e15309e0440539f0f4da068792f5",

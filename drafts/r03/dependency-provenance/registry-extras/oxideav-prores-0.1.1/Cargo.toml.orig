@@ -1,0 +1,28 @@
+[package]
+name = "oxideav-prores"
+version = "0.1.1"
+edition = "2021"
+rust-version = "1.80"
+license = "MIT"
+repository = "https://github.com/OxideAV/oxideav-prores"
+authors = ["Mark Karpeles"]
+description = "Pure-Rust Apple ProRes codec — decoder + encoder for 422 Proxy/LT/Standard/HQ and 4444 / 4444 XQ"
+
+readme = "README.md"
+homepage = "https://github.com/OxideAV/oxideav-prores"
+keywords = ["multimedia", "video", "prores", "apple", "codec"]
+categories = ["multimedia::encoding", "multimedia::video"]
+
+[dependencies]
+oxideav-core = "0.1"
+
+[dev-dependencies]
+criterion = "0.5"
+
+[[bench]]
+name = "decode"
+harness = false
+
+[[bench]]
+name = "encode"
+harness = false

@@ -1,0 +1,226 @@
+{
+  "status": "PASS_BOUNDED",
+  "binaries": {
+    "candidate": "80dd3afd4bfd3e47fe1f11fe8c1173319bdf47357d3c7f18cdd5555551851fe5",
+    "ffmpeg": "6b3bba63212e6ae3632a617609e80ecb31cea45e617e2f94cf6a50d496f1a662",
+    "ffprobe": "4da69380320160561dc58818162fade986acf1ba6b73a6d91a12e7be37bf4678",
+    "fixture_generator": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+  },
+  "passed": 16,
+  "cases": [
+    {
+      "origin": "libaom",
+      "operation": "decode",
+      "shape": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "inter_frames": 0,
+      "bytes": 256,
+      "decoded_sha256": "2a44096683a0b5375627c323f4613b608a9af25b847041555152c628f7739bef"
+    },
+    {
+      "origin": "rav1e",
+      "operation": "encode",
+      "shape": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "inter_frames": 0,
+      "bytes": 256,
+      "peak": 1,
+      "rms": 0.46351240544347894,
+      "decoded_sha256": "6a94ec73565b7403cba05aa16bbcf5dbcb1d1d9956f49a7c8730f7e725f244af"
+    },
+    {
+      "origin": "libaom",
+      "operation": "decode",
+      "shape": [
+        34,
+        18
+      ],
+      "frames": 1,
+      "inter_frames": 0,
+      "bytes": 612,
+      "decoded_sha256": "4185e9751bf01e584bca9af7d6d2b382e130667aed045c3f626aa4353ecb281a"
+    },
+    {
+      "origin": "rav1e",
+      "operation": "encode",
+      "shape": [
+        34,
+        18
+      ],
+      "frames": 1,
+      "inter_frames": 0,
+      "bytes": 612,
+      "peak": 1,
+      "rms": 0.38134608507405343,
+      "decoded_sha256": "d80664e0294157b88dce1ab0a14c143a718515dc0c665c505c35436a45a120c0"
+    },
+    {
+      "origin": "libaom",
+      "operation": "decode",
+      "shape": [
+        96,
+        64
+      ],
+      "frames": 1,
+      "inter_frames": 0,
+      "bytes": 6144,
+      "decoded_sha256": "a553b1120bdd238c63bb7a645c26c1f8148254ec5daa3c9d5461d45635534d9a"
+    },
+    {
+      "origin": "rav1e",
+      "operation": "encode",
+      "shape": [
+        96,
+        64
+      ],
+      "frames": 1,
+      "inter_frames": 0,
+      "bytes": 6144,
+      "peak": 7,
+      "rms": 1.3011663437726426,
+      "decoded_sha256": "a9f2d0621f1efe02690558312c9cda0478b0da259aefbaa989f49e2a325c6949"
+    },
+    {
+      "origin": "libaom",
+      "operation": "decode",
+      "shape": [
+        320,
+        240
+      ],
+      "frames": 1,
+      "inter_frames": 0,
+      "bytes": 76800,
+      "decoded_sha256": "e8d97d2c98b3b16a9a6274465dbc6ee699f6c48bef61b90ddd4273e5e505ee45"
+    },
+    {
+      "origin": "rav1e",
+      "operation": "encode",
+      "shape": [
+        320,
+        240
+      ],
+      "frames": 1,
+      "inter_frames": 0,
+      "bytes": 76800,
+      "peak": 10,
+      "rms": 1.3662315110063399,
+      "decoded_sha256": "d16e52f3b18837bbffce18f8a0c3556b9f9a95bcceadae40ae9fb5d742a4a2bb"
+    },
+    {
+      "origin": "libaom",
+      "operation": "decode",
+      "shape": [
+        16,
+        16
+      ],
+      "frames": 2,
+      "inter_frames": 1,
+      "bytes": 512,
+      "decoded_sha256": "627a2dc94d5c5ff2ee028f9fb34b7ec12fb0c8ef32097022c5eecf9b5797ca88"
+    },
+    {
+      "origin": "rav1e",
+      "operation": "encode",
+      "shape": [
+        16,
+        16
+      ],
+      "frames": 2,
+      "inter_frames": 1,
+      "bytes": 512,
+      "peak": 1,
+      "rms": 0.46351240544347894,
+      "decoded_sha256": "960e66e9ff4c1d6695c05e4823536f2d7e9c4d79d401fa9666cce50fee97f018"
+    },
+    {
+      "origin": "libaom",
+      "operation": "decode",
+      "shape": [
+        34,
+        18
+      ],
+      "frames": 9,
+      "inter_frames": 7,
+      "bytes": 5508,
+      "decoded_sha256": "93a4d17c349c76e2196149f33030574ab1dafa42a25625350c874ebb547e6814"
+    },
+    {
+      "origin": "rav1e",
+      "operation": "encode",
+      "shape": [
+        34,
+        18
+      ],
+      "frames": 9,
+      "inter_frames": 7,
+      "bytes": 5508,
+      "peak": 2,
+      "rms": 0.32673201960653564,
+      "decoded_sha256": "b8c59cec4a790734dd0b13b351b1dcf284147b5965cd7c0b0abbc7bb2c7b6e3d"
+    },
+    {
+      "origin": "libaom",
+      "operation": "decode",
+      "shape": [
+        96,
+        64
+      ],
+      "frames": 12,
+      "inter_frames": 10,
+      "bytes": 73728,
+      "decoded_sha256": "b7333fe074469116e7698b9b31911f9e1b009d967963ac32418e86c2ff76f513"
+    },
+    {
+      "origin": "rav1e",
+      "operation": "encode",
+      "shape": [
+        96,
+        64
+      ],
+      "frames": 12,
+      "inter_frames": 10,
+      "bytes": 73728,
+      "peak": 8,
+      "rms": 1.3222449492167352,
+      "decoded_sha256": "b3df7b76c69eaa46abea1d91c2438e3d2e69a5a9d1799d6377c75da5542ed91f"
+    },
+    {
+      "origin": "libaom",
+      "operation": "decode",
+      "shape": [
+        160,
+        96
+      ],
+      "frames": 4,
+      "inter_frames": 3,
+      "bytes": 61440,
+      "decoded_sha256": "aa1a64e8141967d0675018982bbe45778db0c6964eea0eb51b50e8b1abc78916"
+    },
+    {
+      "origin": "rav1e",
+      "operation": "encode",
+      "shape": [
+        160,
+        96
+      ],
+      "frames": 4,
+      "inter_frames": 3,
+      "bytes": 61440,
+      "peak": 8,
+      "rms": 1.287876664158231,
+      "decoded_sha256": "12d66287ea083b0e552c9506bec9f0827343c4fe8fa01dfd5b3796206782a41d"
+    }
+  ],
+  "rejected": [
+    "monochrome negotiated chroma",
+    "truncated still input",
+    "truncated series input",
+    "truncated series packet"
+  ]
+}

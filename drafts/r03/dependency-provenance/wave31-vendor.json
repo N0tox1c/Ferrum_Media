@@ -1,0 +1,22 @@
+{
+  "lock_sha256": "b75e4c9c151c02042190aa75c2a5e9567586d6bb473aefc8541445deab69709f",
+  "new_registry_packages": [
+    {
+      "archive_sha256": "62324df6b4a40e1af30e6a885946b1b56d0e83aa3b6cb5706701de3fca042b09",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": null,
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "oxideav-prores-0.1.1",
+      "proc_macro": false,
+      "published_members_verified": 66,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "b9eb7ab1374586bd9aedfdd6a2b31d1f5a743131f5d55025158cec386481ef2a"
+    }
+  ],
+  "omissions": [],
+  "prior_lock_sha256": "3ba5ff67a7845fe05f70f4799abeced9fad8acd70c928a4d1b4bd3c6c4b8c739",
+  "profile": "Linux x86_64 Rust 1.85.1 offline; Wave31 exact native codec admissions"
+}

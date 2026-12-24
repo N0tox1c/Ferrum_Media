@@ -605,6 +605,39 @@ fn run(args:&[String])->Result<Vec<u8>> {
     if args==["vp9-superframe-merge"]{
         return fm_r03_draft::vp9_merge30::fixture(&read_bound(16*1024*1024)?);
     }
+    if args.len()==3&&matches!(args[0].as_str(),"prores-encode"|"prores-decode"){
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad ProRes width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad ProRes height"))?;
+        let encode=args[0]=="prores-encode";
+        let input=read_bound(if encode{fm_r03_draft::prores31::MAX_RAW}else{fm_r03_draft::prores31::MAX_PACKET})?;
+        return fm_r03_draft::prores31::fixture(encode,w,h,&input);
+    }
+    if args.len()==5&&args[0]=="flac-parse"{
+        let rate=args[1].parse().map_err(|_|invalid("bad FLAC rate"))?;
+        let channels=args[2].parse().map_err(|_|invalid("bad FLAC channels"))?;
+        let width=args[3].parse().map_err(|_|invalid("bad FLAC width"))?;
+        let chunk=args[4].parse::<usize>().map_err(|_|invalid("bad parser chunk"))?;
+        let format=fm_r03_draft::flac_parser31::Format{rate,channels,width};
+        return fm_r03_draft::flac_parser31::fixture(format,&read_bound(16*1024*1024)?,chunk);
+    }
+    if args==["vorbis-parse"]{
+        return fm_r03_draft::vorbis_parser31::fixture(&read_bound(16*1024*1024)?);
+    }
+    if args.len()==3&&matches!(args[0].as_str(),"vvc-extended-encode"|"vvc-extended-decode"){
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        return fm_r03_draft::vvc_geometry31::fixture(&args[0],w,h,&read_bound(64*1024)?);
+    }
+    if args==["mpeg4-unpack-b"]{
+        return fm_r03_draft::mpeg4_unpack31::fixture(&read_bound(16*1024*1024)?);
+    }
+    if args.len()==4&&args[0]=="av1-hierarchical-decode"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        let input=read_bound(16*1024*1024)?;
+        return fm_r03_draft::av1_hierarchical_decode31::fixture_decode(w,h,n,&input);
+    }
     if args.len()==4&&args[0]=="av1-hierarchical-encode"{
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
