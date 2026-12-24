@@ -1,0 +1,66 @@
+{
+  "profile": "h264-main-high-cabac-cropped-I-P",
+  "binary_sha256": {
+    "candidate": "533fdacb18a4e1c29a8a17347d3c9a4ed1d9c7c3b33240e4f00270e3a9283f5a",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+    "producer": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+  },
+  "positive_cases": [
+    {
+      "producer": "x264",
+      "profile": "main",
+      "width": 30,
+      "height": 26,
+      "frames": 12,
+      "bitstream_sha": "18607fbe737240e8cadffc8c1001002664f73461398c28bc07b5892fe4c40051",
+      "planes_sha": "d2a68d57973a6837203a21a5242b110acc25252f15baaeb138d3200f7158bf04"
+    },
+    {
+      "producer": "x264",
+      "profile": "main",
+      "width": 94,
+      "height": 66,
+      "frames": 18,
+      "bitstream_sha": "09b5738241b7b365beb3f0f12cde71c51dbbffd94c37b15b7f7c2602ea33dd9b",
+      "planes_sha": "0ee58becade7104dc84a3df36158bdc0c5f6ff9c779ea67c3c50f9f71d460e40"
+    },
+    {
+      "producer": "x264",
+      "profile": "main",
+      "width": 318,
+      "height": 234,
+      "frames": 32,
+      "bitstream_sha": "c11c32fa81c559cb6481a8a14fb4a12ccdf424e6f568a53d0ddc6c0d0ec2c785",
+      "planes_sha": "3d9b1aef1c2d6d55f4a47456a72763fa18fe5ab01d1bc4ff6515a3d76ed15665"
+    },
+    {
+      "producer": "x264",
+      "profile": "high",
+      "width": 30,
+      "height": 26,
+      "frames": 12,
+      "bitstream_sha": "306126009520ad8dd4bf4615854a500fe94d1beb2539c8281526d03e778612d6",
+      "planes_sha": "d2a68d57973a6837203a21a5242b110acc25252f15baaeb138d3200f7158bf04"
+    },
+    {
+      "producer": "x264",
+      "profile": "high",
+      "width": 94,
+      "height": 66,
+      "frames": 18,
+      "bitstream_sha": "a88738980aeaddaa4b5b594bf8281774b0e7400c2fbe76f7f937b8f35c3864c6",
+      "planes_sha": "7c551c385cfcf335e4a0223048d9d527e341a510d06c49b41fd4a8a77d50dc77"
+    },
+    {
+      "producer": "x264",
+      "profile": "high",
+      "width": 318,
+      "height": 234,
+      "frames": 32,
+      "bitstream_sha": "338e7a9033f683e4976f989a1b15d6d3369e59feb592f044e785a0ea97372d2e",
+      "planes_sha": "2a4ed899390d7925edaa2c737cb67cd276f59eccbf811aeb0d861d7afbd5d46b"
+    }
+  ],
+  "negative_cases": 24
+}

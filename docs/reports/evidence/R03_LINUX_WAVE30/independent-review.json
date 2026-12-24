@@ -1,0 +1,117 @@
+{
+  "result": "PASS_BOUNDED_LINUX_SCOPE",
+  "release": "OPEN",
+  "scope": "independent Linux x86_64 Rust 1.85.1 debug offline",
+  "candidate_sha256": "3f4aa3fa3955ae629f8869970e48e1817d7686e999a02b1dd6d1bc19a1d747f2",
+  "tests": {
+    "passed": 457,
+    "failed": 0,
+    "ignored": 0
+  },
+  "manifest_sha256": "f1a6289f8476850d158657f12516e0d9901965f984c45564f7711f7b9d79ee62",
+  "manifest_paths": 7314,
+  "catalog_rows": 218,
+  "unique_directions": 199,
+  "parser_profiles": 15,
+  "bsf_profiles": 19,
+  "oracle_invocations": 23,
+  "grouped": 307,
+  "separate_rejections": 184,
+  "counts": {
+    "mpeg4_ip_encode30": [
+      4,
+      7
+    ],
+    "av1_sequence09": [
+      8,
+      0
+    ],
+    "vp_parser25": [
+      6,
+      6
+    ],
+    "vvc_decode30": [
+      3,
+      7
+    ],
+    "mlp_parser30": [
+      12,
+      20
+    ],
+    "dts_parser25": [
+      45,
+      8
+    ],
+    "mpeg4_h263_parse25": [
+      6,
+      10
+    ],
+    "h263_ip27": [
+      6,
+      24
+    ],
+    "vvc_encode29": [
+      3,
+      5
+    ],
+    "mpeg4_ip28": [
+      6,
+      31
+    ],
+    "av1_sequence_high14": [
+      4,
+      0
+    ],
+    "av1_sequence_decode13": [
+      8,
+      0
+    ],
+    "vp9_superframe11": [
+      6,
+      3
+    ],
+    "metadata29": [
+      56,
+      6
+    ],
+    "wave07": [
+      15,
+      0
+    ],
+    "vvc_parser30": [
+      9,
+      5
+    ],
+    "av1_td25": [
+      24,
+      0
+    ],
+    "av1_parser25": [
+      10,
+      11
+    ],
+    "av1_hierarchical30": [
+      5,
+      5
+    ],
+    "vp9_merge30": [
+      3,
+      5
+    ],
+    "wave06": [
+      16,
+      0
+    ],
+    "framing27": [
+      22,
+      6
+    ],
+    "mpeg4_h263_codec26": [
+      30,
+      25
+    ]
+  },
+  "admission": "PASS_UNCHANGED_LOCK",
+  "lock_sha256": "3ba5ff67a7845fe05f70f4799abeced9fad8acd70c928a4d1b4bd3c6c4b8c739",
+  "findings": []
+}

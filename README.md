@@ -550,3 +550,14 @@ Four exact MIT source admissions, unchanged prior lock graph. Linux
 debug/release each 446/446 tests, 3,001/3,001 scenario checks (2,144 grouped
 + 857 separate rejections); independent review PASS. Full R03 OPEN.
 See [Wave29 report](docs/reports/R03_PREPARATION_29.md).
+
+### R03 mainstream codec wave 30 (isolated)
+
+199 distinct mapped native Rust codec directions / 218 registered profiles;
+15 parser and 19 BSF registrations. Added bounded VVC canonical IDR decode
+and VVC AU parser, MLP/TrueHD framing (one parser with alias), MPEG4 and
+AV1 GOP8 inter/hidden-reference encoder profiles, and VP9 superframe merge.
+No dependency changes. Linux debug/release each 457/457 Rust tests,
+3,086/3,086 scenario checks (2,180 grouped + 906 separate rejections);
+independent review PASS. Full R03 OPEN.
+See [Wave30 report](docs/reports/R03_PREPARATION_30.md).

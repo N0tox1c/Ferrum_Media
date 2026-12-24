@@ -262,6 +262,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let input=read_bound(fm_r03_draft::ape27::MAX_CODED)?;
         return fm_r03_draft::ape27::fixture(rate,channels,pts,&input);
     }
+    if args.len()==4&&args[0]=="mpeg4-ip-encode"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        let input=read_bound(16*1024*1024)?;
+        return fm_r03_draft::mpeg4_ip_encode30::fixture_encode(w,h,n,&input);
+    }
     if args.len()==3&&args[0]=="mpeg4-ip-decode"{
         let w=args[1].parse::<u16>().map_err(|_|invalid("bad MPEG4 width"))?;
         let h=args[2].parse::<u16>().map_err(|_|invalid("bad MPEG4 height"))?;
@@ -339,6 +346,15 @@ fn run(args:&[String])->Result<Vec<u8>> {
     if args==["opus-parse"] {
         let input=read_bound(16*1024*1024)?;
         return fm_r03_draft::opus_parser25::fixture(&input);
+    }
+    if args.len()==2&&matches!(args[0].as_str(),"mlp-parse"|"truehd-parse"){
+        let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad parser chunk"))?;
+        let kind=if args[0]=="mlp-parse"{fm_r03_draft::mlp_parser30::Kind::Mlp}else{fm_r03_draft::mlp_parser30::Kind::TrueHd};
+        return fm_r03_draft::mlp_parser30::fixture(kind,&read_bound(16*1024*1024)?,chunk);
+    }
+    if args.len()==2&&args[0]=="vvc-parse"{
+        let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad parser chunk"))?;
+        return fm_r03_draft::vvc_parser30::fixture(chunk,&read_bound(16*1024*1024)?);
     }
     if args.len()==2&&args[0]=="dts-parse"{
         let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad DTS chunk"))?;
@@ -585,6 +601,16 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad PTS"))?;
         let input=read_bound(16*1024*1024)?;
         return fm_r03_draft::opus_encode11::fixture_encode(rate,channels,pts,&input);
+    }
+    if args==["vp9-superframe-merge"]{
+        return fm_r03_draft::vp9_merge30::fixture(&read_bound(16*1024*1024)?);
+    }
+    if args.len()==4&&args[0]=="av1-hierarchical-encode"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        let input=read_bound(16*1024*1024)?;
+        return fm_r03_draft::av1_hierarchical30::fixture_encode(w,h,n,&input);
     }
     if args==["vp9-superframe-split"]{
         use fm_core::packet::PacketFlags;

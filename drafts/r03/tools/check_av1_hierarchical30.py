@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""AV1 hierarchical temporal-unit encoder: hidden refs, show-existing, closed-GOP and true FFmpeg 9.1/libdav1d read."""
+import argparse,hashlib,json,math,struct,subprocess
+from pathlib import Path
+def need(test,msg):
+    if not test:raise ValueError(msg)
+def sha(x):return hashlib.sha256(x).hexdigest()
+def run(cmd,b=b'',success=True):
+    p=subprocess.run(list(map(str,cmd)),input=b,capture_output=True,timeout=240)
+    need((p.returncode==0)==success,str(cmd[1:])+' '+str(p.returncode)+' '+repr(p.stderr[:500]))
+    if not success:need(p.returncode>0 and not p.stdout,'unclean negative result')
+    return p.stdout
+def frame(w,h,t):
+    return b''.join(bytes(lo+((x*dx+y*dy+2*t+(16 if (x-t)%17<3 else 0))%span)
+                           for y in range(ph) for x in range(pw))
+        for pw,ph,lo,span,dx,dy in [(w,h,16,200,2,3),(w//2,h//2,16,210,4,1),(w//2,h//2,16,210,1,5)])
+def unpack(data,n):
+    packets=[]
+    for _ in range(n):
+        need(len(data)>=4,'missing TU')
+        k=int.from_bytes(data[:4],'big');need(0<k<=524288 and len(data)>=4+k,'TU extent')
+        packets.append(data[4:4+k]);data=data[4+k:]
+    need(not data,'trailing TU');return packets
+def inspect(data):
+    i=0;types=[];seq=0;hidden=0;existing=0;visible=0;key=0
+    while i<len(data):
+        h=data[i];i+=1;need(h&0x87==2,'OBU framing')
+        t=h>>3&15;n=0
+        for j in range(4):
+            need(i<len(data),'truncated OBU length');b=data[i];i+=1;n|=(b&127)<<(7*j)
+            if b<128:break
+        else:raise ValueError('bad OBU size')
+        need(i+n<=len(data),'truncated OBU');p=data[i:i+n];i+=n;types.append(t)
+        if t==2:need(len(types)==1 and not p,'TD first')
+        elif t==1:need(len(types)==2 and p and p[0]>>3==0,'Main sequence');seq+=1
+        elif t==3:need(p and p[0]&128,'show-existing header');existing+=1;visible+=1
+        elif t==6:
+            need(p and p[0]&128==0 and p[0]>>5&3<=1,'I/P frame OBU')
+            if p[0]&16:visible+=1;key+=int(p[0]>>5&3==0)
+            else:hidden+=1
+        else:raise ValueError('unknown OBU')
+    need(types[0]==2 and visible==1 and seq==key and types[-1] in (3,6),'one shown frame per TU')
+    return key,hidden,existing
+def ivf(w,h,packets):
+    return b'DKIF'+struct.pack('<HH4sHHIIII',0,32,b'AV01',w,h,25,1,len(packets),0)+b''.join(struct.pack('<IQ',len(p),i)+p for i,p in enumerate(packets))
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    for name in ['candidate','ffmpeg','ffprobe']:
+        parser.add_argument('--'+name,required=True,type=Path);parser.add_argument('--'+name+'-sha',required=True)
+    parser.add_argument('--fixture-generator',type=Path)
+    a=parser.parse_args();fm,ff,fp=[getattr(a,x).resolve(strict=True) for x in ('candidate','ffmpeg','ffprobe')]
+    hashes={n:sha(p.read_bytes()) for n,p in [('candidate',fm),('ffmpeg',ff),('ffprobe',fp)]}
+    for n in ('candidate','ffmpeg','ffprobe'):need(hashes[n]==getattr(a,n+'_sha'),'binary hash mismatch: '+n)
+    for p in (ff,fp):need(run([p,'-version']).splitlines()[0].startswith((p.name+' version 9.1 ').encode()),'wrong oracle')
+    cases=[];neg=[]
+    for w,h,n in [(32,32,1),(64,48,9),(96,64,17),(160,128,12),(32,32,32)]:
+        raw=b''.join(frame(w,h,i)for i in range(n))
+        packed=run([fm,'av1-hierarchical-encode',w,h,n],raw);packets=unpack(packed,n);stats=[inspect(x) for x in packets]
+        keys=[i for i,(k,_,_) in enumerate(stats)if k];hidden=sum(x[1] for x in stats);existing=sum(x[2] for x in stats)
+        need(keys==list(range(0,n,8)),'GOP key locations')
+        if n>8:need(hidden>0 and existing>0,'hierarchical must emit hidden references and show-existing')
+        data=ivf(w,h,packets)
+        probe=json.loads(run([fp,'-v','error','-f','ivf','-show_packets','-show_frames','-show_streams','-show_entries','packet=pts,flags:frame=pts,key_frame,width,height:stream=codec_name,profile,width,height,pix_fmt,color_range','-of','json','-i','pipe:0'],data))
+        stream=probe['streams'][0]
+        need((stream['codec_name'],stream['profile'],stream['width'],stream['height'],stream['pix_fmt'],stream['color_range'])==('av1','Main',w,h,'yuv420p','tv'),'oracle stream format')
+        # ffprobe emits interleaved packets_and_frames when both requested.
+        records=probe.get('packets_and_frames',[]);p=[r for r in records if r['type']=='packet'];f=[r for r in records if r['type']=='frame']
+        if not records:p=probe['packets'];f=probe['frames']
+        need([int(x['pts']) for x in p]==list(range(n)) and [i for i,x in enumerate(p)if 'K'in x['flags']]==keys,'oracle packet timing/key')
+        need(len(f)==n and [int(x['pts']) for x in f]==list(range(n)) and [i for i,x in enumerate(f)if x['key_frame']]==keys,'oracle display timing/key/count')
+        decode=lambda buf:run([ff,'-v','error','-xerror','-c:v','libdav1d','-threads','1','-f','ivf','-i','pipe:0','-fps_mode','passthrough','-pix_fmt','yuv420p','-f','rawvideo','pipe:1'],buf)
+        dec=decode(data);need(len(dec)==len(raw),'decoded frame extent')
+        e=[abs(x-y)for x,y in zip(raw,dec)];peak=max(e);rms=math.sqrt(sum(x*x for x in e)/len(e));need(peak<=50 and rms<=8,f'quality limit {peak}/{rms}')
+        for start in keys[1:]:
+            need(decode(ivf(w,h,packets[start:]))==dec[start*w*h*3//2:],'closed GOP decode restart mismatch')
+        cases.append(dict(w=w,h=h,n=n,keys=len(keys),hidden=hidden,show_existing=existing,closed_restarts=len(keys)-1,plane_bytes=len(dec),peak=peak,rms=rms,decoded_sha=sha(dec),ivf_sha=sha(data)))
+    for name,w,h,n,data in [('short',32,32,2,bytes(1536)),('odd',31,32,1,bytes(1536)),('excess',32,32,33,bytes(1536*33)),('zero',32,32,0,b''),('geometry',162,128,1,bytes(162*128*3//2))]:
+        run([fm,'av1-hierarchical-encode',w,h,n],data,False);neg.append(name)
+    print(json.dumps(dict(profile='AV1 Main I420 hierarchical GOP8 fixed 25fps, hidden refs/show-existing per bounded temporal unit',hashes=hashes,cases=cases,rejected=neg,frames=sum(x['n'] for x in cases),hidden=sum(x['hidden'] for x in cases),show_existing=sum(x['show_existing'] for x in cases),plane_bytes=sum(x['plane_bytes'] for x in cases)),indent=2))
+if __name__=='__main__':main()

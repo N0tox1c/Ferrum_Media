@@ -38,6 +38,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     av1_encode::register(&mut b,budget)?;
     av1_decode11::register(&mut b,budget)?;
     av1_sequence09::register(&mut b,budget)?;
+    av1_hierarchical30::register(&mut b,budget)?;
     h264_encode09::register(&mut b,budget)?;
     h264_sequence11::register(&mut b,budget)?;
     h264_decode09::register(&mut b,budget)?;
@@ -59,6 +60,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     vp8_sequence_encode27::register(&mut b,budget)?;
     hevc_sequence_encode28::register(&mut b,budget)?;
     mpeg4_ip28::register(&mut b,budget)?;
+    mpeg4_ip_encode30::register(&mut b,budget)?;
     dts28::register(&mut b,budget)?;
     dts_encode29::register(&mut b,budget)?;
     vorbis_encode29::register(&mut b,budget)?;
@@ -221,3 +223,10 @@ pub mod metadata_bsf29;
 pub mod dts_encode29;
 pub mod vorbis_encode29;
 pub mod vvc_encode29;
+
+pub mod mpeg4_ip_encode30;
+pub mod av1_hierarchical30;
+pub mod vp9_merge30;
+pub mod vvc_decode30;
+pub mod mlp_parser30;
+pub mod vvc_parser30;
