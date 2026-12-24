@@ -18,7 +18,7 @@ use fm_core::{Epoch,Frame,MemoryBudget,Packet,SharedBytes,StreamId,TimeBase,Time
 use fm_core::codec::{PullOutcome,SubmitStatus};
 use fm_core::frame::{ColorInfo,ColorRange,FrameAnnotations,Matrix,PlaneLayout,Primaries,Rect,Transfer,VideoDesc,VideoFrame};
 use fm_core::packet::{PacketFlags,PacketHeader};
-use fm_core::params::MediaParams;
+use fm_core::params::{MediaParams,ProfileId};
 use fm_core::provider::{CatalogBuilder,DecodeFactory,Direction,EncodeFactory,Factory,OpenConfig,Support};
 use fm_core::registry::{Availability,Capability,MediaKind,Operation,Provider};
 use fm_core::session::{CodecBackend,DecodeBackend,EncodeBackend};
@@ -65,7 +65,7 @@ pub fn copy_tight(frame:&VideoFrame,shape:VideoShape)->Result<Vec<u8>> {
     Ok(bytes)
 }
 #[derive(Clone,Copy)]
-struct ImageCodec {name:&'static str}
+struct ImageCodec {name:&'static str,indexed_bmp:bool}
 impl ImageCodec{
     fn shape(self,cfg:&OpenConfig,direction:Direction)->Option<VideoShape>{
         let s=cfg.stream();
@@ -73,7 +73,10 @@ impl ImageCodec{
             ||cfg.options().is_some()||s.extradata().is_some()||s.codec_tag().is_some()
             ||!s.metadata().is_empty()||!s.side_data().is_empty(){return None;}
         let p=s.params()?;
-        if p.coding!=Default::default(){return None;}
+        if self.indexed_bmp {
+            if self.name!="bmp" || direction!=Direction::Encode || p.coding.level.is_some() ||
+                p.coding.bitrate_bps.is_some() || !matches!(&p.coding.profile,Some(ProfileId::Named(name)) if name=="adaptive-lossless") {return None;}
+        } else if p.coding!=Default::default(){return None;}
         let MediaParams::Video(v)=&p.media else{return None;};
         let sz=v.coded?;let format=v.pixel_id?;
         let valid=match self.name{
@@ -82,12 +85,13 @@ impl ImageCodec{
             "pbm"=>crate::pbm15::supported(VideoShape{width:sz.width,height:sz.height,format}),
             "wbmp"=>crate::wbmp20::supported(VideoShape{width:sz.width,height:sz.height,format}),
             "xbm"=>crate::xbm15::supported(VideoShape{width:sz.width,height:sz.height,format}),
+            "xpm"=>direction==Direction::Decode&&crate::xpm21::supported(VideoShape{width:sz.width,height:sz.height,format}),
             "sunrast"=>crate::sunrast15::supported(VideoShape{width:sz.width,height:sz.height,format}),
             "xwd"=>crate::xwd16::supported(VideoShape{width:sz.width,height:sz.height,format}),
             "pgmyuv"=>crate::pgmyuv16::supported(VideoShape{width:sz.width,height:sz.height,format}),
             "mjpeg"=>matches!(format,PixelId::Gray8|PixelId::Yuv444p8|PixelId::Yuv422p8|PixelId::Yuv420p8),
             "ppm"=>matches!(format,PixelId::Rgb24|PixelId::Rgb48Le|PixelId::Rgb48Be),
-            "bmp"=>matches!(format,PixelId::Bgr24|PixelId::Gray8),
+            "bmp"=>if self.indexed_bmp{format==PixelId::Bgr24}else{matches!(format,PixelId::Bgr24|PixelId::Gray8)},
             "qoi"|"qtrle"=>matches!(format,PixelId::Rgb24|PixelId::Rgba8),
             "v210"|"yuv4"|"bitpacked"=>crate::packed_video::supports(self.name,VideoShape{width:sz.width,height:sz.height,format}),
             "webp"=>crate::webp09::supported(VideoShape{width:sz.width,height:sz.height,format})||(direction==Direction::Decode&&crate::webp_lossy13::supported(VideoShape{width:sz.width,height:sz.height,format})),
@@ -107,10 +111,10 @@ impl ImageCodec{
     }
     fn decode(self,shape:VideoShape,input:&[u8])->Result<Vec<u8>>{
         if input.len()>crate::MAX_CODED_VIDEO_BYTES{return Err(resource("coded image limit"));}
-        match self.name{"pgm"|"ppm"=>crate::pnm::decode(self.name,input,shape),"pam"=>crate::pam13::decode(input,shape),"pbm"=>crate::pbm15::decode(input,shape),"wbmp"=>crate::wbmp20::decode(input,shape),"xbm"=>crate::xbm15::decode(input,shape),"sunrast"=>crate::sunrast15::decode(input,shape),"xwd"=>crate::xwd16::decode(input,shape),"pgmyuv"=>crate::pgmyuv16::decode(input,shape),"bmp"=>crate::bmp::decode(input,shape),"qoi"=>crate::qoi::decode(input,shape),"png"=>crate::png::decode(input,shape),"targa"=>crate::tga::decode(input,shape),"gif"=>crate::gif::decode(input,shape),"tiff"=>crate::tiff::decode(input,shape),"sgi"=>crate::sgi::decode(input,shape),"pcx"=>crate::pcx::decode(input,shape),"mjpeg"=>crate::jpeg_progressive13::decode_or_baseline(input,shape),"qtrle"=>crate::lossless_video08::decode(input,shape),"v210"|"yuv4"|"bitpacked"=>crate::packed_video::decode(self.name,input,shape),"webp"=>if shape.format==PixelId::Yuv420p8{crate::webp_lossy13::decode(input,shape)}else{crate::webp09::decode(input,shape)},"vp9"=>crate::vp9_decode10::decode(input,shape),"vp8"=>crate::vp8_decode11::decode(input,shape),"ffv1"=>crate::ffv1_11::decode(input,shape),"mpeg1video"|"mpeg2video"=>crate::mpeg_intra_decode13::decode(self.name,input,shape),_=>Err(unsupported("image provider unavailable"))}
+        match self.name{"pgm"|"ppm"=>crate::pnm::decode(self.name,input,shape),"pam"=>crate::pam13::decode(input,shape),"pbm"=>crate::pbm15::decode(input,shape),"wbmp"=>crate::wbmp20::decode(input,shape),"xbm"=>crate::xbm15::decode(input,shape),"xpm"=>crate::xpm21::decode(input,shape),"sunrast"=>crate::sunrast15::decode(input,shape),"xwd"=>crate::xwd16::decode(input,shape),"pgmyuv"=>crate::pgmyuv16::decode(input,shape),"bmp"=>crate::bmp::decode(input,shape),"qoi"=>crate::qoi::decode(input,shape),"png"=>crate::png::decode(input,shape),"targa"=>crate::tga::decode(input,shape),"gif"=>crate::gif::decode(input,shape),"tiff"=>crate::tiff::decode(input,shape),"sgi"=>crate::sgi::decode(input,shape),"pcx"=>crate::pcx::decode(input,shape),"mjpeg"=>crate::jpeg_progressive13::decode_or_baseline(input,shape),"qtrle"=>crate::lossless_video08::decode(input,shape),"v210"|"yuv4"|"bitpacked"=>crate::packed_video::decode(self.name,input,shape),"webp"=>if shape.format==PixelId::Yuv420p8{crate::webp_lossy13::decode(input,shape)}else{crate::webp09::decode(input,shape)},"vp9"=>crate::vp9_decode10::decode(input,shape),"vp8"=>crate::vp8_decode11::decode(input,shape),"ffv1"=>crate::ffv1_11::decode(input,shape),"mpeg1video"|"mpeg2video"=>crate::mpeg_intra_decode13::decode(self.name,input,shape),_=>Err(unsupported("image provider unavailable"))}
     }
     fn encode(self,shape:VideoShape,input:&[u8])->Result<Vec<u8>>{
-        let output=match self.name{"pgm"|"ppm"=>crate::pnm::encode(self.name,shape,input),"pam"=>crate::pam13::encode(shape,input),"pbm"=>crate::pbm15::encode(shape,input),"wbmp"=>crate::wbmp20::encode(shape,input),"xbm"=>crate::xbm15::encode(shape,input),"sunrast"=>crate::sunrast15::encode(shape,input),"xwd"=>crate::xwd16::encode(shape,input),"pgmyuv"=>crate::pgmyuv16::encode(shape,input),"bmp"=>crate::bmp::encode(shape,input),"qoi"=>crate::qoi::encode(shape,input),"png"=>crate::png::encode(shape,input),"targa"=>crate::tga::encode(shape,input),"gif"=>crate::gif::encode(shape,input),"tiff"=>crate::tiff::encode(shape,input),"sgi"=>crate::sgi::encode(shape,input),"pcx"=>crate::pcx::encode(shape,input),"mjpeg"=>crate::jpeg_encode::encode(shape,input),"qtrle"=>crate::lossless_video08::encode(shape,input),"v210"|"yuv4"|"bitpacked"=>crate::packed_video::encode(self.name,shape,input),"webp"=>crate::webp09::encode(shape,input),"vp9"=>crate::vp9_decode10::encode(shape,input),"ffv1"=>crate::ffv1_11::encode(shape,input),"mpeg1video"=>crate::mpeg1_encode12::encode(shape,input),"mpeg2video"=>crate::mpeg1_encode12::encode_mpeg2(shape,input),_=>Err(unsupported("image provider unavailable"))}?;
+        let output=match self.name{"pgm"|"ppm"=>crate::pnm::encode(self.name,shape,input),"pam"=>crate::pam13::encode(shape,input),"pbm"=>crate::pbm15::encode(shape,input),"wbmp"=>crate::wbmp20::encode(shape,input),"xbm"=>crate::xbm15::encode(shape,input),"sunrast"=>crate::sunrast15::encode(shape,input),"xwd"=>crate::xwd16::encode(shape,input),"pgmyuv"=>crate::pgmyuv16::encode(shape,input),"bmp"=>if self.indexed_bmp{crate::bmp::encode_indexed(shape,input)}else{crate::bmp::encode(shape,input)},"qoi"=>crate::qoi::encode(shape,input),"png"=>crate::png::encode(shape,input),"targa"=>crate::tga::encode(shape,input),"gif"=>crate::gif::encode(shape,input),"tiff"=>crate::tiff::encode(shape,input),"sgi"=>crate::sgi::encode(shape,input),"pcx"=>crate::pcx::encode(shape,input),"mjpeg"=>crate::jpeg_encode::encode(shape,input),"qtrle"=>crate::lossless_video08::encode(shape,input),"v210"|"yuv4"|"bitpacked"=>crate::packed_video::encode(self.name,shape,input),"webp"=>crate::webp09::encode(shape,input),"vp9"=>crate::vp9_decode10::encode(shape,input),"ffv1"=>crate::ffv1_11::encode(shape,input),"mpeg1video"=>crate::mpeg1_encode12::encode(shape,input),"mpeg2video"=>crate::mpeg1_encode12::encode_mpeg2(shape,input),_=>Err(unsupported("image provider unavailable"))}?;
         if output.len()>crate::MAX_CODED_VIDEO_BYTES{return Err(resource("coded image limit"));}
         Ok(output)
     }
@@ -172,13 +176,17 @@ impl EncodeFactory for ImageFactory{
 /// Fixed native image profiles. No hardware/native OS wrapper.
 pub fn register_images(builder:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{
     for name in ["pgm","ppm","pam","pbm","wbmp","xbm","sunrast","xwd","pgmyuv","bmp","qoi","png","targa","gif","tiff","sgi","pcx","mjpeg","qtrle","v210","yuv4","bitpacked","webp"]{
-        let f=ImageFactory{codec:ImageCodec{name},budget:budget.clone()};
+        let f=ImageFactory{codec:ImageCodec{name,indexed_bmp:false},budget:budget.clone()};
         for (op,label,factory) in [(Operation::Decode,"decode",Factory::Decode(Box::new(f.clone()))),(Operation::Encode,"encode",Factory::Encode(Box::new(f)))]{
             builder.register(Capability::new(if name=="webp"{format!("image-webp.{name}.{label}")}else{format!("native.{name}.{label}")},name.into(),vec![],MediaKind::Video,op,Provider::NativeRust,env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?,factory)?;
         }
     }
+    let bmp=ImageFactory{codec:ImageCodec{name:"bmp",indexed_bmp:true},budget:budget.clone()};
+    builder.register(Capability::new("native.bmp.adaptive-lossless.encode".into(),"bmp".into(),vec![],
+        MediaKind::Video,Operation::Encode,Provider::NativeRust,env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?,
+        Factory::Encode(Box::new(bmp)))?;
     for name in ["mpeg1video","mpeg2video"]{
-        let f=ImageFactory{codec:ImageCodec{name},budget:budget.clone()};
+        let f=ImageFactory{codec:ImageCodec{name,indexed_bmp:false},budget:budget.clone()};
         builder.register(Capability::new(format!("native.{name}.encode"),name.into(),vec![],
             MediaKind::Video,Operation::Encode,Provider::NativeRust,env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?,
             Factory::Encode(Box::new(f.clone())))?;
@@ -186,18 +194,22 @@ pub fn register_images(builder:&mut CatalogBuilder,budget:&MemoryBudget)->Result
             MediaKind::Video,Operation::Decode,Provider::NativeRust,env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?,
             Factory::Decode(Box::new(f)))?;
     }
-    let f=ImageFactory{codec:ImageCodec{name:"ffv1"},budget:budget.clone()};
+    let xpm=ImageFactory{codec:ImageCodec{name:"xpm",indexed_bmp:false},budget:budget.clone()};
+    builder.register(Capability::new("native.xpm.decode".into(),"xpm".into(),vec![],
+        MediaKind::Video,Operation::Decode,Provider::NativeRust,env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?,
+        Factory::Decode(Box::new(xpm)))?;
+    let f=ImageFactory{codec:ImageCodec{name:"ffv1",indexed_bmp:false},budget:budget.clone()};
     builder.register(Capability::new("codec-ffv1.ffv1.decode".into(),"ffv1".into(),vec![],
         MediaKind::Video,Operation::Decode,Provider::NativeRust,"0.1.0".into(),0,Availability::DeclaredAvailable)?,
         Factory::Decode(Box::new(f.clone())))?;
     builder.register(Capability::new("codec-ffv1.ffv1.encode".into(),"ffv1".into(),vec![],
         MediaKind::Video,Operation::Encode,Provider::NativeRust,"0.1.0".into(),0,Availability::DeclaredAvailable)?,
         Factory::Encode(Box::new(f)))?;
-    let f=ImageFactory{codec:ImageCodec{name:"vp8"},budget:budget.clone()};
+    let f=ImageFactory{codec:ImageCodec{name:"vp8",indexed_bmp:false},budget:budget.clone()};
     builder.register(Capability::new("image-webp.vp8.decode".into(),"vp8".into(),vec![],
         MediaKind::Video,Operation::Decode,Provider::NativeRust,"0.2.4".into(),0,Availability::DeclaredAvailable)?,
         Factory::Decode(Box::new(f)))?;
-    let f=ImageFactory{codec:ImageCodec{name:"vp9"},budget:budget.clone()};
+    let f=ImageFactory{codec:ImageCodec{name:"vp9",indexed_bmp:false},budget:budget.clone()};
     builder.register(Capability::new("rusty-vp9.vp9.decode".into(),"vp9".into(),vec![],
         MediaKind::Video,Operation::Decode,Provider::NativeRust,"0.4.0".into(),0,Availability::DeclaredAvailable)?,
         Factory::Decode(Box::new(f.clone())))?;
@@ -240,6 +252,34 @@ mod tests{
             assert!(matches!(dec.pull().unwrap(),PullOutcome::Eof));drop(v);
             assert_eq!(budget.used(),0);
         }
+    }
+    #[test]
+    fn bmp_adaptive_profile_is_explicit_and_default_unchanged(){
+        use fm_core::params::{CodingHints,ProfileId};
+        let shape=VideoShape{width:128,height:4,format:PixelId::Bgr24};
+        let budget=MemoryBudget::new(32768);
+        let cat=crate::catalog(&budget).unwrap();
+        let explicit=|name:&str,direction:Direction|OpenConfig::new(fm_core::StreamDesc::new(
+            StreamId(3),Epoch(1),MediaKind::Video,"bmp",StreamOptions{
+                time_base:Some(TimeBase::new(1,25).unwrap()),params:Some(CodecParams{
+                    media:MediaParams::Video(VideoParams{coded:Some(CodedSize{width:shape.width,height:shape.height}),pixel_id:Some(shape.format),nominal_fps:None}),
+                    coding:CodingHints{profile:Some(ProfileId::Named(name.into())),..Default::default()}}),..Default::default()}).unwrap(),
+            direction,BackendPolicy::Exact(Provider::NativeRust),1).unwrap();
+        let legacy=cfg("bmp",shape,Direction::Encode);
+        assert_eq!(cat.select(&legacy).unwrap().capability().id(),"native.bmp.encode");
+        let selected=explicit("adaptive-lossless",Direction::Encode);
+        assert_eq!(cat.select(&selected).unwrap().capability().id(),"native.bmp.adaptive-lossless.encode");
+        assert!(cat.select(&explicit("adaptive-lossless",Direction::Decode)).is_err());
+        assert!(cat.select(&explicit("unknown",Direction::Encode)).is_err());
+        let raw=vec![7;shape.bytes().unwrap()];
+        let frame=canonical_frame(shape,"bmp",StreamId(3),Epoch(1),None,None,SharedBytes::copy_from_slice(&budget,&raw).unwrap()).unwrap();
+        let Instance::Encode(mut enc)=cat.select(&selected).unwrap().open().unwrap().instance else{panic!("encoder")};
+        assert!(matches!(enc.push(frame.clone()).unwrap(),PushOutcome::Accepted));
+        assert!(matches!(enc.push(frame).unwrap(),PushOutcome::NeedOutput(_)));
+        let PullOutcome::Item(p)=enc.pull().unwrap() else{panic!("packet")};
+        assert_eq!(crate::bmp::decode(p.payload().as_slice(),shape).unwrap(),raw);
+        assert!(p.payload().len()<crate::bmp::encode(shape,&raw).unwrap().len());
+        enc.finish().unwrap();assert!(matches!(enc.pull().unwrap(),PullOutcome::Eof));
     }
     #[test]
     fn qoi_srgb_metadata_is_explicit_and_unrepresentable_primaries_are_rejected(){

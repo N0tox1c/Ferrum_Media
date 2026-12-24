@@ -2,8 +2,8 @@
 //! contains full sequence configuration and I picture; subsequent packets each
 //! carry a single consecutive P picture. Retains only previous reconstructed
 //! frame, no buffering/redecode of the elementary stream. Fixed 25 fps,
-//! YUV420p8; forward uncoded motion only, no residuals/B/renewal within epoch.
-use crate::mpeg_intra_decode13::{initial_packet, inter_packet, supported};
+//! YUV420p8; forward motion, coded residuals and intra refresh. No B/renewal within epoch.
+use crate::mpeg_intra_decode13::{initial_packet, inter_packet, supported,SequenceMatrices};
 use crate::video::{canonical_frame, copy_tight, VideoShape};
 use fm_core::codec::{PullOutcome, SubmitStatus};
 use fm_core::layout::PixelId;
@@ -55,12 +55,12 @@ impl DecodeFactory for FactoryImpl{
 
 struct Session{
     codec:&'static str, shape:VideoShape, budget:MemoryBudget, stream:StreamId, epoch:Epoch,
-    previous:Option<SharedBytes>,ready:Option<Frame>,origin:Option<i64>,sent:usize,
+    previous:Option<SharedBytes>,matrices:Option<SequenceMatrices>,ready:Option<Frame>,origin:Option<i64>,sent:usize,
     sequence_ended:bool,finished:bool,
 }
 impl Session{
     fn new(codec:&'static str,shape:VideoShape,stream:StreamId,epoch:Epoch,budget:MemoryBudget)->Self{
-        Self{codec,shape,budget,stream,epoch,previous:None,ready:None,origin:None,sent:0,sequence_ended:false,finished:false}
+        Self{codec,shape,budget,stream,epoch,previous:None,matrices:None,ready:None,origin:None,sent:0,sequence_ended:false,finished:false}
     }
 }
 impl CodecBackend<Packet,Frame> for Session{
@@ -89,9 +89,13 @@ impl CodecBackend<Packet,Frame> for Session{
         if need>self.budget.limit().saturating_sub(self.budget.used()){
             return Err(limit("MPEG sequence scratch and output budget"));
         }
-        let (raw,terminal)=match &self.previous{
-            None=>initial_packet(self.codec,input,self.shape)?,
-            Some(previous)=>inter_packet(self.codec,input,self.shape,self.sent,previous.as_slice())?,
+        let (raw,terminal,matrices)=match (&self.previous,&self.matrices){
+            (None,None)=>initial_packet(self.codec,input,self.shape)?,
+            (Some(previous),Some(matrices))=>{
+                let (raw,terminal)=inter_packet(self.codec,input,self.shape,self.sent,previous.as_slice(),matrices)?;
+                (raw,terminal,*matrices)
+            },
+            _=>return Err(state("MPEG reference/configuration invariant")),
         };
         let payload=SharedBytes::copy_from_slice(&self.budget,&raw)?;
         let frame=canonical_frame(self.shape,self.codec,self.stream,self.epoch,Some(pts),
@@ -100,6 +104,7 @@ impl CodecBackend<Packet,Frame> for Session{
         // handles error/epoch lifecycle. A pending frame and its reference share
         // storage (not two separate payload charges).
         self.previous=Some(payload);
+        self.matrices=Some(matrices);
         self.ready=Some(frame);
         self.origin=Some(origin);
         self.sent+=1;
@@ -112,6 +117,7 @@ impl CodecBackend<Packet,Frame> for Session{
     fn finish(&mut self)->Result<()>{
         if self.finished{return Err(state("MPEG sequence decoder already finished"));}
         self.previous=None;
+        self.matrices=None;
         self.finished=true;
         Ok(())
     }

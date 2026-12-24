@@ -28,3 +28,9 @@ Reproduce from drafts/r03 (Cargo config discovery depends on the working directo
   cargo check --lib --offline --locked
 
 Rust/Cargo 1.85.1 on x86_64-unknown-linux-gnu successfully checked this graph from an empty target directory. That only establishes local compilation, not acceptance of packets, media parity or a production gate.
+
+Wave21: 108 registry-locked packages and 10 local patches; no new
+third-party package/version. See WAVE21_PATCHES.md and wave21-patches.json.
+The registry-to-local transition for rusty_h264-decoder preserves the
+pristine source and original notice. AV1 strict patch update retains the
+pinned pristine source. Independent replay receipts are in Wave21 evidence.

@@ -3130,7 +3130,7 @@
     ],
     "license": "BSD-2-Clause",
     "license_files": [],
-    "locked_registry": true,
+    "locked_registry": false,
     "name": "rusty_h264-decoder",
     "proc_macro": false,
     "registry_archive_sha256": "91d8f5c7d6bcc0fe2d91252d7c88059540e772abc8041717c9342ebf7c69c312",

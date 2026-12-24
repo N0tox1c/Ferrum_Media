@@ -102,3 +102,15 @@ codec-patent or legal audit.
   reuse previously attributed pinned Rust backends. PCM S8/S64, Yamaha
   ADPCM, IMA DK4 and HEVC framing are project-owned Rust implementations.
   No external codec runtime or broad patent/security clearance is claimed.
+
+## Mainstream profile patches (Wave21)
+- rusty_h264-decoder 0.17.4 (BSD-2-Clause) uses an exact local source
+  patch rejecting gaps and overlapping macroblock coverage in admitted
+  multislice pictures. The original source and Wave09 license notice
+  remain preserved. No new third-party source package/version.
+- fabric_av1 0.1.1 retains original attribution, notices and pinned
+  pristine source. Its existing strict patch admits the separately
+  qualified Professional chroma/depth profiles, not full AV1 parity.
+- Both exact diffs, source identities and local lock transition are
+  documented in drafts/r03/dependency-provenance/WAVE21_PATCHES.md;
+  no FFmpeg runtime dependency or patent clearance is asserted.

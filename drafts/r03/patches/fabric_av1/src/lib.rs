@@ -17,7 +17,7 @@
 //! identity, Walsh-Hadamard for lossless, reduced sets), quantizer matrices, the loop filter, CDEF, loop
 //! restoration (Wiener and self-guided), super-resolution, film grain synthesis (applied, as libaom and dav1d
 //! output it), the eight reference slots with `show_existing_frame` and short reference signalling, and order
-//! hints. The professional profile (12-bit and 4:2:2) and the length-delimited format of Annex B are refused.
+//! hints. Local qualification permits selected Professional non-monochrome layouts (10-bit 4:2:2, 12-bit 4:2:0 and 4:4:4); the length-delimited format of Annex B remains refused.
 //!
 //! [`Decoder::decode`] takes one temporal unit as WebM, MP4 or IVF carry it (the [`ivf`] module reads IVF files)
 //! and gives the pictures it shows. [`read_av1c`] reads the configuration record Matroska and MP4 carry, whose

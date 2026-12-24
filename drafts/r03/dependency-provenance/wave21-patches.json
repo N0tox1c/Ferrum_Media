@@ -1,0 +1,24 @@
+{
+  "prior_lock_sha256": "cf746bd19627b8d79d8ca91892d0785d0db0badbc286674e357973d47be9e329",
+  "lock_sha256": "923b252c84edc3f297ad1265328456baf6e7c60f62b892ea640474097830d067",
+  "new_registry_packages": [],
+  "omissions": [],
+  "local_patch_admissions": [
+    {
+      "name": "rusty_h264-decoder",
+      "version": "0.17.4",
+      "archive_sha256": "91d8f5c7d6bcc0fe2d91252d7c88059540e772abc8041717c9342ebf7c69c312",
+      "vendor_manifest_sha256": "a351a2d20f8aa2de9808403d1a907fa9c2934342cbb5bd14919f897a898c855a",
+      "strict_diff_sha256": "b72982cc162d12b8176d3f0b63c073e6d49f13e296544b62572755ae817d978a",
+      "reason": "Reject noncontiguous, overlapping or out-of-range macroblock start in a multislice picture; no new upstream source package."
+    }
+  ],
+  "local_patch_updates": [
+    {
+      "name": "fabric_av1",
+      "version": "0.1.1",
+      "strict_diff_sha256": "128ecbba58239ee42efda4b1a11a06b15009a3da81d3884d769cfb9112467b67",
+      "reason": "Admit only separately qualified limited-range Professional 10-bit 4:2:2, 12-bit 4:2:0 and 4:4:4; no new upstream source package."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -1716,7 +1716,11 @@
+             filter_offset_b,
+             deblock_idc2,
+         );
+-        let first = first_mb_in_slice.min(pic.total_mb);
++        // Ferrum strict AU contract: no gaps, overlap, or out-of-range start.
++        if first_mb_in_slice != pic.next_mb || first_mb_in_slice >= pic.total_mb {
++            return Err(DecodeError::Unsupported("noncontiguous slice macroblock coverage"));
++        }
++        let first = first_mb_in_slice;
+         pic.route_bits += r.data().len() as u64;
+         let next = if cabac {
+             // cabac_alignment_one_bit → the slice data is byte-aligned from here.
+@@ -1731,6 +1735,9 @@
+             mb16::MbError::Truncated => DecodeError::Truncated,
+             mb16::MbError::Unsupported(s) => DecodeError::Unsupported(s),
+         })?;
++        if next <= first || next > pic.total_mb {
++            return Err(DecodeError::Unsupported("invalid slice macroblock coverage extent"));
++        }
+         pic.next_mb = next;
+         pic.slice_count += 1;
+         if crate::mb16::dump_mb_on() {

@@ -1,0 +1,120 @@
+{
+  "profile": "Dialogic OKI headerless persistent 12-bit predictor, S16LE output; no WAV mux",
+  "candidate": "79239db726624a3744bf2391539f749c2242a85cf1490385277dae033e9c776c",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "rate": 8000,
+      "channels": 1,
+      "pattern": "octets",
+      "frames": 512,
+      "pcm_sha": "8229bdd28f9d31189bc7165b1cd0ec30b031d98e8e4302f9aa1329e15231be1d"
+    },
+    {
+      "rate": 8000,
+      "channels": 1,
+      "pattern": "positive",
+      "frames": 256,
+      "pcm_sha": "2fe672f0c631931bb5824964c531bc3610d57953bb501594e1f71d0f02222bb5"
+    },
+    {
+      "rate": 8000,
+      "channels": 1,
+      "pattern": "negative",
+      "frames": 256,
+      "pcm_sha": "e96a94afad0dfba6f01d78eaf7b75a0609e47cfcd823a582b289f447beb08c60"
+    },
+    {
+      "rate": 8000,
+      "channels": 1,
+      "pattern": "vary",
+      "frames": 254,
+      "pcm_sha": "01b3e21f111f36fe86d26b37392e95c5a45bb8ddb28f5b6d8537893e3fcf14f4"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "pattern": "octets",
+      "frames": 512,
+      "pcm_sha": "8229bdd28f9d31189bc7165b1cd0ec30b031d98e8e4302f9aa1329e15231be1d"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "pattern": "positive",
+      "frames": 256,
+      "pcm_sha": "2fe672f0c631931bb5824964c531bc3610d57953bb501594e1f71d0f02222bb5"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "pattern": "negative",
+      "frames": 256,
+      "pcm_sha": "e96a94afad0dfba6f01d78eaf7b75a0609e47cfcd823a582b289f447beb08c60"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "pattern": "vary",
+      "frames": 254,
+      "pcm_sha": "01b3e21f111f36fe86d26b37392e95c5a45bb8ddb28f5b6d8537893e3fcf14f4"
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "pattern": "octets",
+      "frames": 256,
+      "pcm_sha": "14dbd29a5dd5f24aa69f42bfbeaeaf9121b154052155dc657f2b5225ba3c01cf"
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "pattern": "positive",
+      "frames": 128,
+      "pcm_sha": "f8231931bc633a20410376aff922b9c78a59951aa373f7b45d26d9dc13efae19"
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "pattern": "negative",
+      "frames": 128,
+      "pcm_sha": "a35d78dd1ff4185404cfd2223bd55223ec0f41642adaf71b0cb6f4e0f68f9e6c"
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "pattern": "vary",
+      "frames": 127,
+      "pcm_sha": "0b574ce7086bfe7810f0d4e6ed340a25095640baba4a9bc13ec4dd3b6be3a711"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "pattern": "octets",
+      "frames": 256,
+      "pcm_sha": "14dbd29a5dd5f24aa69f42bfbeaeaf9121b154052155dc657f2b5225ba3c01cf"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "pattern": "positive",
+      "frames": 128,
+      "pcm_sha": "f8231931bc633a20410376aff922b9c78a59951aa373f7b45d26d9dc13efae19"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "pattern": "negative",
+      "frames": 128,
+      "pcm_sha": "a35d78dd1ff4185404cfd2223bd55223ec0f41642adaf71b0cb6f4e0f68f9e6c"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "pattern": "vary",
+      "frames": 127,
+      "pcm_sha": "0b574ce7086bfe7810f0d4e6ed340a25095640baba4a9bc13ec4dd3b6be3a711"
+    }
+  ]
+}

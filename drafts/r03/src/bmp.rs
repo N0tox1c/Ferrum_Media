@@ -3,7 +3,9 @@
 //! meaning and may contain arbitrary bytes; it is always zeroed by the encoder.
 //! Indexed BI_RGB (1/4/8 bits) and dense BI_RLE8 decode into BGR24 by exact
 //! palette lookup, no alpha or color conversion. Extension headers, density, gaps
-//! and trailers remain unsupported. Indexed encode is not provided.
+//! and trailers remain unsupported. The explicit indexed encoder preserves exact
+//! colors when BI_RGB or dense BI_RLE8 is smaller than the 24-bit representation.
+//! The original encode() retains its canonical 24-bit BGR or Gray8 profile.
 use crate::video::VideoShape;
 use fm_core::layout::PixelId;
 use fm_core::{ErrorKind, MediaError, Result};
@@ -152,9 +154,95 @@ pub fn decode(input: &[u8], shape: VideoShape) -> Result<Vec<u8>> {
     Ok(pixels)
 }
 
+// Deterministic dense RLE8 packets. Repeats of three or more are coded
+// runs; literals 1/2 use individual count-1 packets (absolute mode reserved).
+// Each packet stays in the row; complete rows end with EOL and frame with EOB.
+fn visit_bmp_rle8(row:&[u8],mut emit:impl FnMut(&[u8])){
+    let mut i=0;
+    while i<row.len(){
+        let start=i;
+        let mut run=1usize;
+        while run<255&&i+run<row.len()&&row[i+run]==row[i]{run+=1;}
+        if run>=3 {emit(&[run as u8,row[i]]);i+=run;continue;}
+        i+=run;
+        while i<row.len()&&i-start<255 {
+            if i+2<row.len()&&row[i]==row[i+1]&&row[i]==row[i+2]{break;}
+            i+=1;
+        }
+        let count=i-start;
+        if count<=2{
+            for &v in &row[start..i]{emit(&[1,v]);}
+        }else{
+            emit(&[0,count as u8]);emit(&row[start..i]);if count&1!=0{emit(&[0]);}
+        }
+    }
+    emit(&[0,0]);
+}
+
+fn try_indexed_encode(s:VideoShape,l:&Layout,pixels:&[u8])->Result<Option<Vec<u8>>>{
+    use std::collections::HashMap;
+    // The palette order is deterministic first occurrence, independent of
+    // randomized hash iteration; no quantizer or approximated colors.
+    let mut map=HashMap::<[u8;3],u8>::new();
+    map.try_reserve(256).map_err(|_|limit("BMP palette map allocation"))?;
+    let mut palette=[[0u8;4];256];let mut entries=0usize;
+    for triplet in pixels.chunks_exact(3){
+        let key=[triplet[0],triplet[1],triplet[2]];
+        if !map.contains_key(&key){
+            if entries==256{return Ok(None);}
+            map.insert(key,entries as u8);palette[entries]=[key[0],key[1],key[2],0];entries+=1;
+        }
+    }
+    let bits=if entries<=2{1usize}else if entries<=16{4}else{8};
+    let width=s.width as usize;let height=s.height as usize;
+    let offset=HEADER+entries*4;
+    let stride=(width*bits).div_ceil(32)*4;
+    let raw_len=stride*height;
+    // Even if raw indexed would not win, a dense RLE8 representation can.
+    let mut indices=Vec::new();indices.try_reserve_exact(width*height).map_err(|_|limit("BMP palette indices allocation"))?;
+    for p in pixels.chunks_exact(3){indices.push(map[&[p[0],p[1],p[2]]]);}
+    let mut rle_len=2;
+    for row in indices.chunks_exact(width){visit_bmp_rle8(row,|p|rle_len+=p.len());if rle_len>=raw_len{break;}}
+    let compress=rle_len<raw_len;
+    let bits=if compress{8}else{bits};
+    let image=if compress{rle_len}else{raw_len};
+    let file=offset+image;
+    // Strictly smaller than lossless 24-bit, ties preserve existing encoding.
+    if file>=l.file{return Ok(None);}
+    let mut out=zeroed(file)?;
+    out[..2].copy_from_slice(b"BM");out[2..6].copy_from_slice(&(file as u32).to_le_bytes());
+    out[10..14].copy_from_slice(&(offset as u32).to_le_bytes());out[14..18].copy_from_slice(&40u32.to_le_bytes());
+    out[18..22].copy_from_slice(&s.width.to_le_bytes());out[22..26].copy_from_slice(&s.height.to_le_bytes());
+    out[26..28].copy_from_slice(&1u16.to_le_bytes());out[28..30].copy_from_slice(&(bits as u16).to_le_bytes());
+    out[30..34].copy_from_slice(&u32::from(compress).to_le_bytes());out[34..38].copy_from_slice(&(image as u32).to_le_bytes());
+    out[46..50].copy_from_slice(&(entries as u32).to_le_bytes());
+    for (p,dst) in palette[..entries].iter().zip(out[HEADER..offset].chunks_exact_mut(4)){dst.copy_from_slice(p);}
+    if compress{
+        let mut pos=offset;
+        for row in indices.chunks_exact(width).rev(){visit_bmp_rle8(row,|b|{out[pos..pos+b.len()].copy_from_slice(b);pos+=b.len();});}
+        out[pos..pos+2].copy_from_slice(&[0,1]);
+    }else{
+        for (row,dst) in indices.chunks_exact(width).rev().zip(out[offset..].chunks_exact_mut(stride)){
+            for (x,&v) in row.iter().enumerate(){dst[x*bits/8]|=v<<(8-bits-x*bits%8);}
+        }
+    }
+    Ok(Some(out))
+}
+
+/// Explicit adaptive indexed encoder; never quantizes, falls back to
+/// canonical 24-bit if indexing cannot be smaller or >256 colors exist.
+pub fn encode_indexed(shape:VideoShape,pixels:&[u8])->Result<Vec<u8>>{
+    if shape.format!=PixelId::Bgr24{return Err(unsupported("BMP indexed encoder requires Bgr24"));}
+    let l=layout(shape)?;
+    if pixels.len()!=l.pixels{return Err(bad("BMP packed frame size mismatch"));}
+    if let Some(indexed)=try_indexed_encode(shape,&l,pixels)?{return Ok(indexed);}
+    encode(shape,pixels)
+}
+
 pub fn encode(shape: VideoShape, pixels: &[u8]) -> Result<Vec<u8>> {
     let l = layout(shape)?;
     if pixels.len() != l.pixels { return Err(bad("BMP packed frame size mismatch")); }
+
     let mut out = zeroed(l.file)?;
     out[..2].copy_from_slice(b"BM");
     out[2..6].copy_from_slice(&(l.file as u32).to_le_bytes());
@@ -195,6 +283,15 @@ mod tests {
         f[30..34].copy_from_slice(&compression.to_le_bytes());f[34..38].copy_from_slice(&(raster.len() as u32).to_le_bytes());
         f[46..50].copy_from_slice(&(palette.len() as u32).to_le_bytes());
         for v in palette{f.extend_from_slice(v);}f.extend_from_slice(raster);f
+    }
+    #[test]
+    fn adaptive_indexed_encode_exact_no_quantization(){
+      for (w,h,colors,expected_bits,compression) in [(129,3,2,1,0),(129,3,9,4,0),(129,3,40,8,0),(129,3,1,8,1),(257,2,257,24,0)]{
+        let s=shape(w,h);
+        let raw:Vec<u8>=(0..w*h).flat_map(|i|{let v=i%colors;[(v%256)as u8,(v/256)as u8,(v*13%256)as u8]}).collect();
+        let b=encode_indexed(s,&raw).unwrap();assert_eq!(u16le(&b,28),expected_bits);assert_eq!(u32le(&b,30),compression);
+        assert_eq!(decode(&b,s).unwrap(),raw);assert_eq!(encode_indexed(s,&raw).unwrap(),b);assert_eq!(u16le(&encode(s,&raw).unwrap(),28),24);
+      }
     }
     #[test]
     fn indexed_exact_palette_and_dense_rle(){

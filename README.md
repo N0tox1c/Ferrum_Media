@@ -452,3 +452,15 @@ and BMP indexed/RLE8 decode. Full R03 OPEN.
 See [Wave20 report](docs/reports/R03_PREPARATION_20.md).
 Linux debug/release each 355/355 Rust tests and 1,409/1,409 scenario checks
 (1,044 grouped + 365 separate rejections); independent review passed.
+
+### R03 mainstream codec wave 21 (isolated)
+
+167 distinct mapped native Rust codec directions / 178 registered profiles.
+Added IMA OKI, Creative CT and XPM decode; expanded registered MPEG-1/2
+I/P residual/intra refresh, AVC Main/High multislice, bounded AV1
+Professional D, explicit adaptive-lossless BMP encode.
+Two exact local dependency patches verified from preserved pristine sources;
+no new third-party package/version. Full R03 OPEN.
+See [Wave21 report](docs/reports/R03_PREPARATION_21.md).
+Linux debug/release each 364/364 Rust tests and 1,594/1,594 scenario checks
+(1,162 grouped + 432 separate rejections); independent review passed.

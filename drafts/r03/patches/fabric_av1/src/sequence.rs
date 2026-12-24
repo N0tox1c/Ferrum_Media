@@ -236,6 +236,9 @@ fn color_config(r: &mut BitReader, profile: u8) -> Result<ColorConfig, Av1Error>
         c.matrix_coefficients = 2;
     }
     if c.mono_chrome {
+        if profile == 2 {
+            return Err(Av1Error::Unsupported("Professional monochrome outside profile"));
+        }
         c.color_range = r.flag();
         c.subsampling_x = true;
         c.subsampling_y = true;
@@ -266,10 +269,13 @@ fn color_config(r: &mut BitReader, profile: u8) -> Result<ColorConfig, Av1Error>
         }
     }
     c.separate_uv_delta_q = r.flag();
-    if profile == 2 || c.bit_depth == 12 {
-        return Err(Av1Error::Unsupported(
-            "it uses the professional profile (12-bit or 4:2:2)",
-        ));
+    // Ferrum Media: selected non-monochrome Professional profiles verified
+    // against an independent decoder. Other Professional chroma/depth
+    // combinations remain deliberately refused by this backend.
+    if profile == 2 && !matches!((c.bit_depth, c.subsampling_x, c.subsampling_y),
+        (10, true, false) | (12, true, true) | (12, false, false))
+    {
+        return Err(Av1Error::Unsupported("Professional chroma/depth outside profile"));
     }
     if profile == 1 && (c.subsampling_x || c.subsampling_y) {
         return Err(Av1Error::Corrupt(

@@ -1,0 +1,7 @@
+patching file src/lib.rs
+patching file src/symbol.rs
+patching file src/lib.rs
+patching file src/tile.rs
+patching file src/loop_filter.rs
+patching file src/sequence.rs
+exact lock delta: one registry row moved to local path patch; no version or dependency movement

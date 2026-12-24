@@ -19,6 +19,8 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     adpcm_alp18::register(&mut b,budget)?;
     adpcm_ws19::register(&mut b,budget)?;
     adpcm_apm20::register(&mut b,budget)?;
+    adpcm_oki21::register(&mut b,budget)?;
+    adpcm_ct21::register(&mut b,budget)?;
     adpcm_smjpeg20::register(&mut b,budget)?;
     ima_encode::register(&mut b,budget)?;
     flac::register(&mut b,budget)?;
@@ -140,3 +142,9 @@ pub mod mpeg_sequence20;
 
 pub mod adpcm_smjpeg20;
 pub mod wbmp20;
+
+pub mod adpcm_oki21;
+
+pub mod adpcm_ct21;
+
+pub mod xpm21;

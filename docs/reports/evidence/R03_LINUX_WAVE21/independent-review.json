@@ -1,0 +1,82 @@
+{
+  "result": "PASS_BOUNDED_LINUX_SCOPE",
+  "release": "OPEN",
+  "scope": "independent Linux x86_64 Rust 1.85.1 debug offline",
+  "candidate_sha256": "d713887488d70105a8caee5cd5b3df28cff32c2fdf20c3bb80b1337dc97dc3f8",
+  "tests": {
+    "passed": 364,
+    "failed": 0,
+    "ignored": 0
+  },
+  "manifest_sha256": "eec3e4a0b23455fbe0018dd583ce9369311379aa185247861f8add462fae5d04",
+  "manifest_paths": 6322,
+  "catalog_rows": 178,
+  "unique_directions": 167,
+  "positive_groups": {
+    "check_av1_professional_decode21_42012": 16,
+    "check_av1_professional_decode21_42210": 16,
+    "check_av1_professional_decode21_44412": 16,
+    "check_bmp_encode_index21": 8,
+    "check_ct21": 16,
+    "check_h264_multislice21": 6,
+    "check_mpeg_residual21": 20,
+    "check_oki21": 16,
+    "check_xpm21": 4
+  },
+  "separate_rejections": {
+    "check_av1_professional_decode21_42012": 4,
+    "check_av1_professional_decode21_42210": 4,
+    "check_av1_professional_decode21_44412": 4,
+    "check_bmp_encode_index21": 0,
+    "check_ct21": 0,
+    "check_h264_multislice21": 46,
+    "check_mpeg_residual21": 3,
+    "check_oki21": 0,
+    "check_xpm21": 6
+  },
+  "modified_existing_checker_regression": {
+    "check_av1_professional20_42012": {
+      "positive_groups": 8,
+      "separate_rejections": 4
+    },
+    "check_av1_professional20_44412": {
+      "positive_groups": 8,
+      "separate_rejections": 4
+    },
+    "check_h264_sequence_decode12": {
+      "positive_groups": 6,
+      "separate_rejections": 24
+    },
+    "check_h264_weighted20": {
+      "positive_groups": 6,
+      "separate_rejections": 24
+    },
+    "check_mpeg_packet20": {
+      "positive_groups": 10,
+      "separate_rejections": 22
+    },
+    "check_mpeg_seq19": {
+      "positive_groups": 10,
+      "separate_rejections": 8
+    },
+    "check_av1_professional20_42210": {
+      "positive_groups": 8,
+      "separate_rejections": 4
+    }
+  },
+  "dependency_changes": {
+    "registry_locked": 108,
+    "local_pristine_patches": 10,
+    "new_registry_packages": 0,
+    "exact_lock_delta": "rusty_h264-decoder 0.17.4 registry to local patch, unchanged dependencies",
+    "zero_fuzz_pristine_replay": [
+      "rusty_h264-decoder",
+      "fabric_av1"
+    ]
+  },
+  "provenance": "Verified 108 locked registry packages, 10 pristine upstreams (AAC decode, WebP, Opus, HEVC, AAC encode, AV1 decode, FFV1, AC3, JPEG, AVC decode), registry extras, local patch and 6 declared non-product exclusions.",
+  "outstanding_scoped_findings": [],
+  "scope_limitations": [
+    "MPEG1/2 progressive 25fps persistent I/P adds coded residuals and intra refresh, no B/renewal within epoch. AVC Main/High CABAC multislice ordered contiguous coverage only. AV1 Professional selected layouts only."
+  ]
+}

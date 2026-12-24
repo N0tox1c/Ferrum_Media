@@ -41,7 +41,18 @@ def verify():
     wave12 = json.loads((base / "wave12-vendor.json").read_text())
     wave13 = json.loads((base / "wave13-vendor.json").read_text())
     wave14 = json.loads((base / "wave14-vendor.json").read_text())
-    must(h(root / "Cargo.lock") == wave14["lock_sha256"], "wave14 lock digest differs")
+    wave21 = json.loads((base / "wave21-patches.json").read_text())
+    must(wave21["prior_lock_sha256"] == wave14["lock_sha256"], "wave21 previous lock digest differs")
+    must(h(root / "Cargo.lock") == wave21["lock_sha256"], "wave21 lock digest differs")
+    for patch in wave21["local_patch_admissions"] + wave21["local_patch_updates"]:
+        row = next((p for p in packages if p["name"] == patch["name"] and p["version"] == patch["version"]), None)
+        must(row is not None and not row["locked_registry"], patch["name"] + " not a pinned local patch")
+        must(h(root / "patches" / (patch["name"] + ".strict.diff")) == patch["strict_diff_sha256"],
+             patch["name"] + " strict diff digest")
+        if "archive_sha256" in patch:
+            must(row["registry_archive_sha256"] == patch["archive_sha256"] and
+                 row["vendor_manifest_sha256"] == patch["vendor_manifest_sha256"],
+                 patch["name"] + " pristine provenance differs")
     admission = {"new_registry_packages": wave08["new_registry_packages"] + wave09["new_registry_packages"] + wave10["new_registry_packages"] + wave11["new_registry_packages"] + wave12["new_registry_packages"] + wave13["new_registry_packages"] + wave14["new_registry_packages"],
                  "omissions": wave08["omissions"] + wave09["omissions"] + wave10["omissions"] + wave11["omissions"] + wave12["omissions"] + wave13["omissions"] + wave14["omissions"]}
     rows = {r["name"] + "-" + r["version"]: r for r in packages}
@@ -66,7 +77,7 @@ def verify():
         for path in r["intentional_omissions"]:
             must(not (root / "vendor" / name / path).exists() and not (extra / path).exists(),
                  name + " excluded file present")
-    print(f"Verified {len(live)} locked registry packages, 9 pristine upstreams (AAC decode, WebP, Opus, HEVC, AAC encode, AV1 decode, FFV1, AC3, JPEG), registry extras, "
+    print(f"Verified {len(live)} locked registry packages, 10 pristine upstreams (AAC decode, WebP, Opus, HEVC, AAC encode, AV1 decode, FFV1, AC3, JPEG, AVC decode), registry extras, "
           f"local patch and {len(omitted)} declared non-product exclusions.")
 
 if __name__ == "__main__":

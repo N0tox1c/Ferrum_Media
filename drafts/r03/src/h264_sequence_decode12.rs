@@ -297,6 +297,11 @@ fn inspect(shape: VideoShape, bytes: &[u8], prev: Option<Previous>) -> Result<(b
         return Err(limit("AVC AU size"));
     }
     let (mut at, mut s, mut p, mut sei) = (0, None, None, false);
+    let mut result=None;
+    let mut first_mb=None;
+    let mut slice_identity=None;
+    let mut slices=0;
+    let total_mb=shape.width.div_ceil(16)*shape.height.div_ceil(16);
     while at < bytes.len() {
         let n = if bytes[at..].starts_with(&[0, 0, 0, 1]) {
             4
@@ -321,13 +326,13 @@ fn inspect(shape: VideoShape, bytes: &[u8], prev: Option<Previous>) -> Result<(b
         let mut b = Bits::new(&bytes[off + 1..end])?;
         at = end;
         match hdr & 31 {
-            7 if s.is_none() && p.is_none() && hdr & 96 != 0 => {
+            7 if slices==0 && s.is_none() && p.is_none() && hdr & 96 != 0 => {
                 s = Some(sps(&mut b, shape)?);
             }
-            8 if s.is_some() && p.is_none() && hdr & 96 != 0 => {
+            8 if slices==0 && s.is_some() && p.is_none() && hdr & 96 != 0 => {
                 p = Some(pps(&mut b, s.unwrap())?);
             }
-            6 if p.is_some() && !sei && hdr & 96 == 0 => {
+            6 if slices==0 && p.is_some() && !sei && hdr & 96 == 0 => {
                 if b.raw.first() != Some(&5) {
                     return Err(unsupported("unexpected SEI"));
                 }
@@ -346,7 +351,7 @@ fn inspect(shape: VideoShape, bytes: &[u8], prev: Option<Previous>) -> Result<(b
                 }
                 sei = true;
             }
-            k @ (1 | 5) if hdr & 96 != 0 && at == bytes.len() => {
+            k @ (1 | 5) if hdr & 96 != 0 => {
                 let key = k == 5;
                 let params = if key {
                     p.ok_or_else(|| unsupported("IDR requires SPS/PPS"))?
@@ -357,9 +362,13 @@ fn inspect(shape: VideoShape, bytes: &[u8], prev: Option<Previous>) -> Result<(b
                     prev.ok_or_else(|| bad("no active reference"))?.params
                 };
                 let ty = if key { 2 } else { 0 };
-                if b.ue()? != 0 || !matches!(b.ue()?,v if v==ty||v==ty+5) || b.ue()? != params.pps {
-                    return Err(unsupported("single I/P slice required"));
+                let mb=b.ue()?;
+                slices+=1;
+                if slices>16||mb>=total_mb||first_mb.map_or(mb!=0,|prev|mb<=prev)||(!params.cabac&&slices!=1)||
+                    !matches!(b.ue()?,v if v==ty||v==ty+5)||b.ue()?!=params.pps {
+                    return Err(unsupported("bounded ordered I/P slices; multi-slice requires Main/High CABAC"));
                 }
+                first_mb=Some(mb);
                 let frame = b.read(params.fb)?;
                 if frame
                     != if key {
@@ -370,9 +379,7 @@ fn inspect(shape: VideoShape, bytes: &[u8], prev: Option<Previous>) -> Result<(b
                 {
                     return Err(bad("AVC frame_num discontinuity"));
                 }
-                if key && b.ue()? > 65535 {
-                    return Err(bad("IDR id"));
-                }
+                let idr_id=if key{let id=b.ue()?;if id>65535{return Err(bad("IDR id"));}Some(id)}else{None};
                 let poc = if params.pb == 0 {
                     0
                 } else {
@@ -404,21 +411,21 @@ fn inspect(shape: VideoShape, bytes: &[u8], prev: Option<Previous>) -> Result<(b
                 if !(0..=51).contains(&(params.qp + b.se()?)) {
                     return Err(bad("slice QP"));
                 }
-                if params.filter {
-                    let d = b.ue()?;
-                    if d > 2 {
-                        return Err(bad("deblock idc"));
-                    }
-                    if d != 1 && (!(-6..=6).contains(&b.se()?) || !(-6..=6).contains(&b.se()?)) {
-                        return Err(bad("deblock offsets"));
-                    }
-                }
-                return Ok((key, Previous { params, frame, poc }));
+                let deblock=if params.filter {
+                    let d=b.ue()?;if d>2{return Err(bad("deblock idc"));}
+                    let (a,c)=if d!=1{(b.se()?,b.se()?)}else{(0,0)};
+                    if !(-6..=6).contains(&a)||!(-6..=6).contains(&c){return Err(bad("deblock offsets"));}
+                    (d,a,c)
+                }else{(0,0,0)};
+                let identity=(key,hdr&96,params,frame,poc,idr_id,deblock);
+                if slice_identity.is_some_and(|id|id!=identity){return Err(unsupported("AVC slices differ in picture identity or deblock parameters"));}
+                slice_identity=Some(identity);
+                result=Some((key,Previous{params,frame,poc}));
             }
             _ => return Err(unsupported("unexpected AVC NAL/order")),
         }
     }
-    Err(bad("missing VCL"))
+    result.ok_or_else(||bad("missing VCL"))
 }
 struct FactoryImpl(MemoryBudget);
 struct Session {

@@ -1,8 +1,8 @@
 //! Single frame I-picture, 8-bit 4:2:0, one slice per macroblock row.
 //! Tables B.14/B.15: EOB, escape, and all 111 signed run/level codewords each.
 //! Single-picture provider excludes inter pictures, scalability and field pictures.
-//! Separate bounded sequence helper supports progressive I/P with uncoded forward
-//! motion and no residuals; it is not a persistent packet provider.
+//! Separate bounded sequence helpers support progressive I/P with forward motion,
+//! coded residuals and intra refresh; the persistent packet provider is separate.
 //! Square-pixel 25 Hz sequences only. MPEG-2 Main Profile Main/High Level.
 //! MPEG-2 linear/nonlinear quantiser scales, intra MB quantiser updates, and
 //! normal/alternate vertical scan plus frame-picture frame/field DCT.
@@ -415,6 +415,9 @@ fn block(
     if m2 && cf.iter().sum::<i32>() % 2 == 0 {
         cf[63] ^= 1
     }
+    Ok(idct(&cf,basis).map(|v|v.clamp(0,255) as u8))
+}
+fn idct(cf:&[i32;64],basis:&[[f64;8];8])->[i32;64] {
     let mut t = [[0.; 8]; 8];
     for v in 0..8 {
         for u in 0..8 {
@@ -424,17 +427,16 @@ fn block(
             }
         }
     }
-    let mut out = [0; 64];
+    let mut out = [0i32; 64];
     for y in 0..8 {
         for x in 0..8 {
             out[y * 8 + x] = (0..8)
                 .map(|v| t[v][x] * basis[v][y])
                 .sum::<f64>()
-                .round()
-                .clamp(0., 255.) as u8
+                .round() as i32
         }
     }
-    Ok(out)
+    out
 }
 pub fn decode(codec: &str, input: &[u8], shape: VideoShape) -> Result<Vec<u8>> {
     let m2 = match codec {
@@ -643,9 +645,9 @@ pub fn decode(codec: &str, input: &[u8], shape: VideoShape) -> Result<Vec<u8>> {
     }
     Ok(out)
 }
-// Bounded one-GOP progressive I/P sequence, forward-only uncoded-motion
-// macroblocks and skipped macroblocks. No coded residuals, intra refresh,
-// reordered B frames, full-pel MPEG1 vectors or edge extension.
+// Bounded one-GOP progressive I/P sequence, forward motion, coded residuals,
+// intra refresh and skipped macroblocks. No reordered B frames,
+// full-pel MPEG1 vectors or edge extension.
 pub fn decode_sequence(codec: &str, data: &[u8], shape: VideoShape, count: usize) -> Result<Vec<u8>> {
     let m2 = match codec { "mpeg1video" => false, "mpeg2video" => true, _ => return Err(uns()) };
     if !supported(shape) || !(1..=32).contains(&count) || data.len() > 2 * 1024 * 1024 {
@@ -668,6 +670,7 @@ pub fn decode_sequence(codec: &str, data: &[u8], shape: VideoShape, count: usize
         if starts[..pictures[1]].iter().any(|(_,code,_)| *code==0xb7) { return Err(bad()); }
         starts[pictures[1]].0
     } else { data.len() };
+    let matrices=sequence_matrices(&data[..next])?;
     let mut previous = decode(codec, &data[..next], shape)?;
     let mut output = Vec::with_capacity(frame_bytes*count);
     output.extend_from_slice(&previous);
@@ -675,7 +678,7 @@ pub fn decode_sequence(codec: &str, data: &[u8], shape: VideoShape, count: usize
     for number in 1..pictures.len() {
         let first = pictures[number];
         let last = pictures.get(number+1).copied().unwrap_or(starts.len());
-        let frame = reconstruct_p(m2, shape, &starts[first..last], number, &previous, number+1==count)?;
+        let frame = reconstruct_p(m2, shape, &starts[first..last], number, &previous, number+1==count,&matrices)?;
         output.extend_from_slice(&frame);
         previous=frame;
     }
@@ -697,7 +700,120 @@ fn sequence_starts(data: &[u8]) -> Result<Vec<StartUnit<'_>>> {
     }
     Ok(starts)
 }
-fn reconstruct_p(m2: bool, shape: VideoShape, starts: &[StartUnit<'_>], number: usize, previous: &[u8], allow_end: bool) -> Result<Vec<u8>> {
+#[derive(Clone,Copy)]
+pub(crate) struct SequenceMatrices { intra:[i32;64], inter:[i32;64] }
+fn sequence_matrices(data:&[u8])->Result<SequenceMatrices> {
+    let starts=sequence_starts(data)?;
+    let Some((_,0xb3,payload))=starts.first() else{return Err(bad());};
+    let mut b=Bits{d:payload,i:0};
+    b.get(12)?;b.get(12)?;b.get(4)?;b.get(4)?;b.get(18)?;b.get(1)?;b.get(10)?;b.get(1)?;
+    let mut intra=DEFAULT;
+    let mut inter=[16;64];
+    if b.get(1)?!=0 {for idx in ZZ {intra[idx]=b.get(8)?;if intra[idx]==0{return Err(bad());}}}
+    if b.get(1)?!=0 {for idx in ZZ {inter[idx]=b.get(8)?;if inter[idx]==0{return Err(bad());}}}
+    b.finish()?;
+    Ok(SequenceMatrices{intra,inter})
+}
+// Normative Table B.9 coded_block_pattern for 4:2:0 (zero forbidden).
+fn coded_pattern(b:&mut Bits<'_>)->Result<u8>{
+    let mut code=0;
+    for n in 1..=9 {
+        code=(code<<1)|b.get(1)?;
+        match (n,code) {
+            (3, 7) => return Ok(60),
+            (8, 28) => return Ok(35),
+            (4, 13) => return Ok(4),
+            (8, 27) => return Ok(13),
+            (4, 12) => return Ok(8),
+            (8, 26) => return Ok(49),
+            (4, 11) => return Ok(16),
+            (8, 25) => return Ok(21),
+            (4, 10) => return Ok(32),
+            (8, 24) => return Ok(41),
+            (5, 19) => return Ok(12),
+            (8, 23) => return Ok(14),
+            (5, 18) => return Ok(48),
+            (8, 22) => return Ok(50),
+            (5, 17) => return Ok(20),
+            (8, 21) => return Ok(22),
+            (5, 16) => return Ok(40),
+            (8, 20) => return Ok(42),
+            (5, 15) => return Ok(28),
+            (8, 19) => return Ok(15),
+            (5, 14) => return Ok(44),
+            (8, 18) => return Ok(51),
+            (5, 13) => return Ok(52),
+            (8, 17) => return Ok(23),
+            (5, 12) => return Ok(56),
+            (8, 16) => return Ok(43),
+            (5, 11) => return Ok(1),
+            (8, 15) => return Ok(25),
+            (5, 10) => return Ok(61),
+            (8, 14) => return Ok(37),
+            (5, 9) => return Ok(2),
+            (8, 13) => return Ok(26),
+            (5, 8) => return Ok(62),
+            (8, 12) => return Ok(38),
+            (6, 15) => return Ok(24),
+            (8, 11) => return Ok(29),
+            (6, 14) => return Ok(36),
+            (8, 10) => return Ok(45),
+            (6, 13) => return Ok(3),
+            (8, 9) => return Ok(53),
+            (6, 12) => return Ok(63),
+            (8, 8) => return Ok(57),
+            (7, 23) => return Ok(5),
+            (8, 7) => return Ok(30),
+            (7, 22) => return Ok(9),
+            (8, 6) => return Ok(46),
+            (7, 21) => return Ok(17),
+            (8, 5) => return Ok(54),
+            (7, 20) => return Ok(33),
+            (8, 4) => return Ok(58),
+            (7, 19) => return Ok(6),
+            (9, 7) => return Ok(31),
+            (7, 18) => return Ok(10),
+            (9, 6) => return Ok(47),
+            (7, 17) => return Ok(18),
+            (9, 5) => return Ok(55),
+            (7, 16) => return Ok(34),
+            (9, 4) => return Ok(59),
+            (8, 31) => return Ok(7),
+            (9, 3) => return Ok(27),
+            (8, 30) => return Ok(11),
+            (9, 2) => return Ok(39),
+            (8, 29) => return Ok(19),
+            _=>{}
+        }
+    }
+    Err(bad())
+}
+fn residual_block(b:&mut Bits<'_>,m2:bool,q:i32,mat:&[i32;64],alt:bool,basis:&[[f64;8];8])->Result<[i32;64]>{
+    let mut cf=[0i32;64];
+    let mut seq:usize=0;
+    // In a non-intra block the special first coefficient 1s means run=0,level=±1.
+    let first=if b.get(1)?!=0 {Some((0,if b.get(1)?==0{1}else{-1}))}
+        else {b.i-=1;level(b,m2)?};
+    let mut next=Some(first.ok_or_else(bad)?);
+    while let Some((run,v))=next{
+        seq+=run;
+        if seq>=64 {return Err(bad());}
+        let idx=if alt{ALT_SCAN[seq]}else{ZZ[seq]};
+        let mut a=(2*v.abs()+1)*q*mat[idx]/32;
+        if !m2 {a=(a-1).max(0)|1;}
+        cf[idx]=(a*v.signum()).clamp(-2048,2047);
+        seq+=1;
+        next=level(b,m2)?;
+    }
+    if m2 && cf.iter().sum::<i32>()%2==0{cf[63]^=1;}
+    Ok(idct(&cf,basis))
+}
+fn write_tile(frame:&mut [u8],w:usize,h:usize,row:usize,col:usize,k:usize,tile:[i32;64],add:bool){
+    let (base,stride)=if k<4{((row*16+(k/2)*8)*w+col*16+(k%2)*8,w)}
+        else{(w*h+(k-4)*w*h/4+row*8*(w/2)+col*8,w/2)};
+    for y in 0..8{for x in 0..8{let at=base+y*stride+x;frame[at]=(tile[y*8+x]+if add{i32::from(frame[at])}else{0}).clamp(0,255) as u8;}}
+}
+fn reconstruct_p(m2: bool, shape: VideoShape, starts: &[StartUnit<'_>], number: usize, previous: &[u8], allow_end: bool, matrices:&SequenceMatrices) -> Result<Vec<u8>> {
     if starts.first().map(|unit|unit.1) != Some(0) || previous.len()!=shape.bytes()? {return Err(bad());}
     let (w,h)=(shape.width as usize,shape.height as usize);
         let mut b = Bits{d:starts[0].2,i:0};
@@ -709,6 +825,12 @@ fn reconstruct_p(m2: bool, shape: VideoShape, starts: &[StartUnit<'_>], number: 
         let mut rows = 0;
         let mut ended = false;
         let mut frame = previous.to_vec(); // skipped MBs are zero-motion copies
+        let mut nonlinear=false;
+        let mut table_one=false;
+        let mut alt=false;
+        let mut basis=[[0.;8];8];
+        for u in 0..8{for x in 0..8{basis[u][x]=if u==0{1./8f64.sqrt()}else{0.5*((2*x+1) as f64*u as f64*std::f64::consts::PI/16.).cos()};}}
+
         for (_, code, payload) in &starts[1..] {
             if ended { return Err(bad()); }
             let mut b = Bits{d:payload,i:0};
@@ -718,26 +840,62 @@ fn reconstruct_p(m2: bool, shape: VideoShape, starts: &[StartUnit<'_>], number: 
                        b.get(2)? != 0 || b.get(2)? != 3 { return Err(uns()); }
                     b.get(1)?; // top field first, not used in progressive samples
                     if b.get(1)? != 1 || b.get(1)? != 0 { return Err(uns()); }
-                    b.get(3)?; // quantizer, VLC, scan are unused (no residual)
+                    nonlinear=b.get(1)?!=0;
+                    table_one=b.get(1)?!=0;
+                    alt=b.get(1)?!=0;
                     if b.get(1)? != 0 || b.get(1)? != 1 || b.get(1)? != 1 || b.get(1)? != 0 { return Err(uns()); }
                     picext = true;
                 }
                 1..=0xaf if picext == m2 => {
-                    if *code as usize != rows+1 || rows>=h/16 || b.get(5)?==0 || b.get(1)?!=0 { return Err(bad()); }
+                    if *code as usize != rows+1 || rows>=h/16 {return Err(bad());}
+                    let scale=|code:i32|if nonlinear{NONLINEAR_Q[code as usize]}else{code*2};
+                    let qcode=b.get(5)?;
+                    if qcode==0||b.get(1)?!=0{return Err(bad());}
+                    let mut q=scale(qcode);
+                    let mut pred=[128;3];
                     let mut col = 0;
                     let mut motion = [0i32;2];
                     while col<w/16 {
                         let inc = mb_increment(&mut b)?;
                         if (col==0 && inc!=1) || inc > w/16-col { return Err(bad()); }
-                        if inc>1 { motion=[0,0]; }
+                        if inc>1 { motion=[0,0]; pred=[128;3]; }
                         col += inc-1;
-                        // Table B.3 forward motion, not coded (no residual).
-                        if b.get(3)? != 1 { return Err(uns()); }
-                        for mv in &mut motion {
-                            let delta = motion_delta(&mut b)?;
-                            *mv = (*mv + delta + 16).rem_euclid(32)-16;
+                        // H.262 Table B.3: P-picture macroblock modes.
+                        let (forward,coded,intra,quant)=if b.get(1)?==1 {(true,true,false,false)}
+                        else if b.get(1)?==1 {(false,true,false,false)}
+                        else if b.get(1)?==1 {(true,false,false,false)}
+                        else if b.get(1)?==1 {
+                            if b.get(1)?==1 {(false,false,true,false)} else {(true,true,false,true)}
+                        } else if b.get(1)?==1 {(false,true,false,true)}
+                        else if b.get(1)?==1 {(false,false,true,true)}
+                        else {return Err(bad());};
+                        if quant{
+                            let qcode=b.get(5)?;if qcode==0{return Err(bad());}q=scale(qcode);
                         }
-                        copy_motion(previous, &mut frame, w,h,col,rows,motion)?;
+                        if intra{
+                            motion=[0,0];
+                            for k in 0..6{
+                                let ch=if k<4{0}else{k-3};
+                                let tile=block(&mut b,&mut pred[ch],ch==0,m2,table_one,alt,q,&matrices.intra,&basis)?;
+                                write_tile(&mut frame,w,h,rows,col,k,tile.map(i32::from),false);
+                            }
+                        }else{
+                            pred=[128;3];
+                            if forward{
+                                for mv in &mut motion {
+                                    let delta=motion_delta(&mut b)?;
+                                    *mv=(*mv+delta+16).rem_euclid(32)-16;
+                                }
+                            }else{motion=[0,0];}
+                            copy_motion(previous,&mut frame,w,h,col,rows,motion)?;
+                            if coded{
+                                let cbp=coded_pattern(&mut b)?;
+                                for k in 0..6{if cbp&(1<<(5-k))!=0{
+                                    let tile=residual_block(&mut b,m2,q,&matrices.inter,alt,&basis)?;
+                                    write_tile(&mut frame,w,h,rows,col,k,tile,true);
+                                }}
+                            }
+                        }
                         col+=1;
                     }
                     rows+=1;
@@ -751,19 +909,19 @@ fn reconstruct_p(m2: bool, shape: VideoShape, starts: &[StartUnit<'_>], number: 
     Ok(frame)
 }
 /// Exactly one first progressive I picture (sequence configuration in-band).
-pub(crate) fn initial_packet(codec:&str, input:&[u8], shape:VideoShape) -> Result<(Vec<u8>,bool)> {
+pub(crate) fn initial_packet(codec:&str, input:&[u8], shape:VideoShape) -> Result<(Vec<u8>,bool,SequenceMatrices)> {
     if input.len()>512*1024 || !supported(shape) {return Err(uns());}
     let starts=sequence_starts(input)?;
     let end=starts.last().map(|unit|unit.1)==Some(0xb7);
-    Ok((decode_sequence(codec,input,shape,1)?,end))
+    Ok((decode_sequence(codec,input,shape,1)?,end,sequence_matrices(input)?))
 }
 /// Exactly one progressive P picture referencing only the prior decoded frame.
-pub(crate) fn inter_packet(codec:&str,input:&[u8],shape:VideoShape,number:usize,previous:&[u8]) -> Result<(Vec<u8>,bool)> {
+pub(crate) fn inter_packet(codec:&str,input:&[u8],shape:VideoShape,number:usize,previous:&[u8],matrices:&SequenceMatrices) -> Result<(Vec<u8>,bool)> {
     let m2=match codec {"mpeg1video"=>false,"mpeg2video"=>true,_=>return Err(uns())};
     if input.len()>512*1024 || !supported(shape) || !(1..32).contains(&number) {return Err(uns());}
     let starts=sequence_starts(input)?;
     let end=starts.last().map(|unit|unit.1)==Some(0xb7);
-    Ok((reconstruct_p(m2,shape,&starts,number,previous,true)?,end))
+    Ok((reconstruct_p(m2,shape,&starts,number,previous,true,matrices)?,end))
 }
 // H.262 Annex B.1; geometry bounds mean increments above sixteen are unnecessary.
 fn mb_increment(b: &mut Bits<'_>) -> Result<usize> {
@@ -836,6 +994,23 @@ mod tests {
     }
     const REF1: &[u8] = include_bytes!("../tools/fixtures/wave13-intra-ac.m1v");
     const REF2: &[u8] = include_bytes!("../tools/fixtures/wave13-intra-ac.m2v");
+    #[test]
+    fn coded_block_pattern_all_63_nonzero_codes() {
+        let codes=["01011","01001","001101","1101","0010111","0010011","00011111","1100","0010110","0010010","00011110","10011","00011011","00010111","00010011","1011","0010101","0010001","00011101","10001","00011001","00010101","00010001","001111","00001111","00001101","000000011","01111","00001011","00000111","000000111","1010","0010100","0010000","00011100","001110","00001110","00001100","000000010","10000","00011000","00010100","00010000","01110","00001010","00000110","000000110","10010","00011010","00010110","00010010","01101","00001001","00000101","000000101","01100","00001000","00000100","000000100","111","01010","01000","001100"];
+        for (i,word) in codes.iter().enumerate(){
+            let n=word.len();
+            let bits=u16::from_str_radix(word,2).unwrap()<<(16-n);
+            let data=bits.to_be_bytes();
+            let mut b=Bits{d:&data,i:0};
+            assert_eq!(coded_pattern(&mut b).unwrap(),(i+1) as u8);
+            assert_eq!(b.i,n);
+            for (j,other) in codes.iter().enumerate(){
+                if j!=i{assert!(!other.starts_with(word));}
+            }
+        }
+        let mut b=Bits{d:&[0,0x80],i:0};
+        assert!(coded_pattern(&mut b).is_err()); // forbidden CBP zero
+    }
     #[test]
     fn bounded_sequence_first_i_and_count() {
         for (c,b) in [("mpeg1video",REF1),("mpeg2video",REF2)] {
