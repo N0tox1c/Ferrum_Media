@@ -696,3 +696,15 @@ and configured FFV1 v3 restricted E. No dependency or backend patch change.
 Linux debug/release each 529/529 Rust tests, 5,950/5,950 checks
 (3,582 grouped + 2,368 rejections); independent review PASS in scoped
 checks. Full R03 OPEN. See [Wave42 report](docs/reports/R03_PREPARATION_42.md).
+
+### R03 mainstream and professional codec wave 43 (isolated)
+
+244 mapped FFmpeg codec directions / 305 registered native profiles
+(245 distinct native directions including PSX E extension), 25 parser
+and 24 BSF registrations. Added native HuffYUV v2 left YUV422P8 D/E,
+ADPCM EA MAXIS XA D, SubViewer/MPL2/PJS D (+6 directions), configured
+FFV1 v3 422p10 D/E, and WavPack full S32LE D/E within existing row.
+No dependency lock changes; FFV1 patch independently replayed.
+Linux debug/release each 534/534 Rust tests, 6,415/6,415 checks
+(3,729 grouped + 2,686 rejections); independent review PASS in scoped
+checks. Full R03 OPEN. See [Wave43 report](docs/reports/R03_PREPARATION_43.md).

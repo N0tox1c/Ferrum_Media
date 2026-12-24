@@ -1,0 +1,130 @@
+{
+  "tests": 534,
+  "checkers": 29,
+  "counts": {
+    "msvideo139": [
+      12,
+      7
+    ],
+    "wavpack26": [
+      150,
+      8
+    ],
+    "dvdsub_parser41": [
+      24,
+      7
+    ],
+    "ffv1_v3_42210_43": [
+      10,
+      52
+    ],
+    "afc40": [
+      36,
+      48
+    ],
+    "dvbsub_parser42": [
+      18,
+      10
+    ],
+    "dtk42": [
+      54,
+      60
+    ],
+    "adx38": [
+      36,
+      36
+    ],
+    "ffv1_v3_encode42": [
+      10,
+      27
+    ],
+    "wavpack24_37": [
+      12,
+      60
+    ],
+    "rpza41": [
+      14,
+      8
+    ],
+    "wavpack_surround36": [
+      8,
+      40
+    ],
+    "text18": [
+      5,
+      8
+    ],
+    "ffv1_v3_41": [
+      5,
+      35
+    ],
+    "adpcm_thp41": [
+      108,
+      108
+    ],
+    "huffyuv43": [
+      16,
+      9
+    ],
+    "aica41": [
+      60,
+      48
+    ],
+    "cinepak38": [
+      8,
+      7
+    ],
+    "ttml39": [
+      7,
+      10
+    ],
+    "ass38": [
+      6,
+      16
+    ],
+    "legacy_sub43": [
+      21,
+      33
+    ],
+    "adpcm_ssi40": [
+      24,
+      44
+    ],
+    "smc42": [
+      15,
+      10
+    ],
+    "wavpack32_43": [
+      28,
+      164
+    ],
+    "adpcm_ea42": [
+      192,
+      96
+    ],
+    "msrle40": [
+      12,
+      9
+    ],
+    "maxis43": [
+      72,
+      60
+    ],
+    "microdvd40": [
+      7,
+      11
+    ],
+    "ffv1_11": [
+      10,
+      0
+    ]
+  },
+  "positive": 980,
+  "reject": 1031,
+  "registered": 305,
+  "unique_native": 245,
+  "parsers": 25,
+  "bsfs": 24,
+  "manifest_sha256": "be055e9c809947f4a68c72fc50b24911495464f17cd9f5c484abecac1bd222b9",
+  "candidate": "e5102a3fb2a22b9474680caa51fac700e784160e1fe6ac55a91ede950985cf8a"
+}

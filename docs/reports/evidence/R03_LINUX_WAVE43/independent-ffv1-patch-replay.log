@@ -1,0 +1,5 @@
+patching file src/decoder.rs
+patching file src/params.rs
+patching file src/quant.rs
+patching file src/slice.rs
+Prior strict diff and file hashes exact, Wave41 receipt immutable, updated strict diff a6ddc9af2633ba28841875e5559fb2c89b33947b96d3b452c327683d92e0c7ea replay 0 fuzz, all 34 files byte-exact. Changed: ['src/params.rs', 'src/quant.rs', 'src/slice.rs', 'src/decoder.rs']

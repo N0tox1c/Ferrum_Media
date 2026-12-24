@@ -293,7 +293,7 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let input=read_bound(16*1024*1024)?;
         return fm_r03_draft::h263_ip27::fixture(w,h,&input);
     }
-    if args.len()==4&&matches!(args[0].as_str(),"wavpack-decode"|"wavpack-encode"|"wavpack24-decode"|"wavpack24-encode"){
+    if args.len()==4&&matches!(args[0].as_str(),"wavpack-decode"|"wavpack-encode"|"wavpack24-decode"|"wavpack24-encode"|"wavpack32-decode"|"wavpack32-encode"){
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad WavPack rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad WavPack channels"))?;
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad WavPack PTS"))?;
@@ -619,6 +619,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let pts=args[3].parse().map_err(|_|invalid("bad PTS"))?;
         return fm_r03_draft::psx_encode35::fixture(rate,channels,pts,&read_bound(114688)?);
     }
+    if args.len()==5&&args[0]=="maxis-xa-decode43"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad MAXIS XA rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad MAXIS XA channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad MAXIS XA PTS"))?;
+        let packet=args[4].parse::<usize>().map_err(|_|invalid("bad MAXIS XA packet size"))?;
+        return fm_r03_draft::adpcm_maxis43::fixture(rate,channels,pts,packet,&read_bound(fm_r03_draft::adpcm_maxis43::MAX_FIXTURE_BYTES)?);
+    }
     if args.len()==5&&args[0]=="dtk-decode42"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad DTK rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad DTK channels"))?;
@@ -705,6 +712,20 @@ fn run(args:&[String])->Result<Vec<u8>> {
     if args.len()==2&&args[0]=="gsm-parse34"{
         let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad parser chunk"))?;
         return fm_r03_draft::gsm_parser34::fixture_parser(chunk,&read_bound(16*1024*1024)?);
+    }
+    if args==["ffv1-v3-single-42210-config43"]{
+        if read_bound(1)?!=[0]{return Err(invalid("unexpected FFV1 configuration fixture input"))}
+        return fm_r03_draft::ffv1_configured42210_43::encoding_configuration();
+    }
+    if args.len()==3&&args[0]=="ffv1-v3-single-42210-encode43"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        return fm_r03_draft::ffv1_configured42210_43::fixture_encode(w,h,&read_bound(4*1024*1024+1028)?);
+    }
+    if args.len()==3&&args[0]=="ffv1-v3-single-42210-decode43"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        return fm_r03_draft::ffv1_configured42210_43::fixture(w,h,&read_bound(4*1024*1024+1028)?);
     }
     if args==["ffv1-v3-single-config42"]{
         if read_bound(1)?!=[0]{return Err(invalid("unexpected FFV1 configuration fixture input"))}
@@ -1101,6 +1122,11 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
         return fm_r03_draft::smc42::fixture(args[0]=="smc-encode42",w,h,&read_bound(1024+256*256*3)?)
+    }
+    if args.len()==3 && matches!(args[0].as_str(),"huffyuv-decode43"|"huffyuv-encode43"){
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        return fm_r03_draft::huffyuv43::fixture(args[0]=="huffyuv-encode43",w,h,&read_bound(1544+4+4*512*288)?)
     }
     if args.len()==3 && matches!(args[0].as_str(),"msrle-decode40"|"msrle-encode40"){
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;

@@ -1,0 +1,158 @@
+{
+  "passed": 6,
+  "cases": [
+    {
+      "w": 64,
+      "h": 128,
+      "pattern": "ramp",
+      "profile": "0",
+      "bytes": 24576,
+      "plane_peak_rms": [
+        [
+          12,
+          2.2469054239942987
+        ],
+        [
+          12,
+          2.8524078370299715
+        ],
+        [
+          12,
+          2.905661902863098
+        ]
+      ],
+      "packet_sha": "edbb46195811ef4df19283089b40b42ae733b48244b2f030193620fa6abf130c",
+      "decoded_sha": "77226b5c931ee2c53730e802846134d5955a90c10b05765d9fe9fb8181044d91"
+    },
+    {
+      "w": 128,
+      "h": 64,
+      "pattern": "ramp",
+      "profile": "0",
+      "bytes": 24576,
+      "plane_peak_rms": [
+        [
+          12,
+          2.728319186960628
+        ],
+        [
+          8,
+          2.2143442172571093
+        ],
+        [
+          7,
+          2.1581739604929906
+        ]
+      ],
+      "packet_sha": "2b7653682865ba2f913f8c63bdbf6d7e9b44e4c928045d1270b11597cb6484a4",
+      "decoded_sha": "d1ae43f1c4c822090c1c444cbfac4650537ac726367d0663a7691749a2b0cbd0"
+    },
+    {
+      "w": 128,
+      "h": 128,
+      "pattern": "flat",
+      "profile": "0",
+      "bytes": 49152,
+      "plane_peak_rms": [
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          0.0
+        ]
+      ],
+      "packet_sha": "b0fd76e16ab92b9b2cc4b3fa780d79910fda41478c7af25c8826cbe9183da598",
+      "decoded_sha": "d58bbd82cba801e13d613c37863408173ce87b820ff5c15acb6c6abe5e6de727"
+    },
+    {
+      "w": 128,
+      "h": 128,
+      "pattern": "noise",
+      "profile": "0",
+      "bytes": 49152,
+      "plane_peak_rms": [
+        [
+          14,
+          3.4864763842775415
+        ],
+        [
+          14,
+          3.28678848051179
+        ],
+        [
+          16,
+          3.29791156690488
+        ]
+      ],
+      "packet_sha": "eec08cc7c1320966fa3132093c8c9366d4790ab87c4758649109ce1b6dfcd9dd",
+      "decoded_sha": "27a156a759067c4fba7df452d258adb47e5110be95e692be15a135e232776bb9"
+    },
+    {
+      "w": 64,
+      "h": 128,
+      "pattern": "noise",
+      "profile": "0",
+      "bytes": 24576,
+      "plane_peak_rms": [
+        [
+          13,
+          3.3927844505840627
+        ],
+        [
+          11,
+          3.303274298896475
+        ],
+        [
+          11,
+          3.2930591068564197
+        ]
+      ],
+      "packet_sha": "c41a065cd25ca8b17ba09d2a5d93d7efc345c81d9e757b964e800e7f87953b7b",
+      "decoded_sha": "7b4229f65abd6df23bcc939ab9cf9a4323318d1af57d39ecb54e8ea8e1fb9d10"
+    },
+    {
+      "w": 128,
+      "h": 64,
+      "pattern": "noise",
+      "profile": "0",
+      "bytes": 24576,
+      "plane_peak_rms": [
+        [
+          14,
+          3.481325739750591
+        ],
+        [
+          13,
+          3.324198094089761
+        ],
+        [
+          12,
+          3.2122203185647153
+        ]
+      ],
+      "packet_sha": "cbfe90e25623416ca303b7f24341a0ad90a527b170eb69ef31e8dffa1c1fbcc2",
+      "decoded_sha": "2d9b3fc07db14683618636324f7102b4680282c084692ecf2d862bf2c9e3256b"
+    }
+  ],
+  "rejected": [
+    "bad_sps",
+    "truncated",
+    "merged",
+    "wrong_geometry",
+    "legacy_geometry",
+    "odd_geometry",
+    "short",
+    "noncanonical_sample"
+  ],
+  "decoded_bytes": 196608,
+  "fixture_origin": "native VVC encoder; no independent external VVC encoder available",
+  "candidate_sha": "f044ba144f39245ab7e518a75861ec094289b3aa42a276d42fdd7d8221d66290",
+  "reference_sha": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "probe_sha": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+}
