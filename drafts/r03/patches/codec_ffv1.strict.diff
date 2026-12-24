@@ -1,3 +1,125 @@
+--- upstream/src/decoder.rs
++++ patched/src/decoder.rs
+@@ -34,6 +34,42 @@
+         })
+     }
+ 
++    /// Bounded configured v3 single-slice YUV420p8 range-default profile.
++    /// CRC precedes parsing; arithmetic parsing budgets remain fixed by the
++    /// quant-table and context caps in Parameters::read.
++    pub fn from_configuration_record_v3_420p8(bytes: &[u8]) -> Result<Self> {
++        if !(4..=1024).contains(&bytes.len()) || !crate::crc::verify(bytes, 0) {
++            return Err(Error::InvalidBitstream("Ferrum FFV1 v3 configuration extent or CRC"));
++        }
++        let params = config::parse(bytes)?;
++        let mut cfg_dec=RangeDecoder::new(&bytes[..bytes.len()-4],StateTransition::default_tables());
++        let params2=Parameters::read(&mut cfg_dec)?;
++        let region=bytes.len()-4;
++        if params!=params2 || cfg_dec.read_pos()>region+1 || cfg_dec.read_pos()+2<region {
++            return Err(Error::InvalidBitstream("Ferrum FFV1 v3 configuration arithmetic extent"));
++        }
++        params.validate()?;
++        if params.version != 3 || params.micro_version != 4 ||
++            params.coder_type != 1 || params.colorspace_type != 0 ||
++            params.bits_per_raw_sample != 8 || !params.chroma_planes ||
++            params.log2_h_chroma_subsample != 1 || params.log2_v_chroma_subsample != 1 ||
++            params.extra_plane || params.num_h_slices != 1 || params.num_v_slices != 1 ||
++            params.ec != 1 || params.initial_states.iter().any(|s|s.is_some()) {
++            return Err(Error::Unsupported("Ferrum FFV1 v3 single-slice range-default YUV420p8 CRC only"));
++        }
++        let transition = params.state_transition();
++        Ok(Self{params:Some(params),transition:Some(transition),config_record_present:true})
++    }
++
++    pub fn decode_configured_v3_420p8_keyframe(&mut self, data:&[u8], width:u32, height:u32) -> Result<Frame>{
++        geometry::check_dimensions(width,height)?;
++        if u64::from(width)*u64::from(height)>1_048_576 || !(9..=4*1024*1024).contains(&data.len()) ||
++            !self.config_record_present || !self.params.as_ref().is_some_and(|p|p.version==3&&p.micro_version==4&&p.coder_type==1&&p.colorspace_type==0&&p.bits_per_raw_sample==8&&p.chroma_planes&&p.log2_h_chroma_subsample==1&&p.log2_v_chroma_subsample==1&&!p.extra_plane&&p.num_h_slices==1&&p.num_v_slices==1&&p.ec==1&&p.initial_states.iter().all(|s|s.is_none())){
++            return Err(Error::Unsupported("Ferrum FFV1 v3 keyframe profile or packet extent"));
++        }
++        self.decode_configured(data,width,height,true)
++    }
++
+     pub fn parameters(&self) -> Option<&Parameters> {
+         self.params.as_ref()
+     }
+@@ -41,19 +77,30 @@
+     pub fn decode_frame(&mut self, data: &[u8], width: u32, height: u32) -> Result<Frame> {
+         geometry::check_dimensions(width, height)?;
+         if self.config_record_present {
+-            self.decode_configured(data, width, height)
++            self.decode_configured(data, width, height, false)
+         } else {
+-            self.decode_embedded(data, width, height)
+-        }
+-    }
+-
+-    fn decode_embedded(&mut self, data: &[u8], width: u32, height: u32) -> Result<Frame> {
++            self.decode_embedded(data, width, height, false)
++        }
++    }
++
++    /// Strict bounded independent legacy keyframe profile used by Ferrum.
++    pub fn decode_embedded_420p8_keyframe(&mut self, data: &[u8], width: u32, height: u32) -> Result<Frame> {
++        geometry::check_dimensions(width,height)?;
++        if u64::from(width)*u64::from(height)>1_048_576 || data.len()>4*1024*1024 || data.len()<2 || self.config_record_present {
++            return Err(Error::InvalidArgument("Ferrum FFV1 frame/packet extent"));
++        }
++        self.decode_embedded(data,width,height,true)
++    }
++
++    fn decode_embedded(&mut self, data: &[u8], width: u32, height: u32, strict: bool) -> Result<Frame> {
+         let mut dec = RangeDecoder::new(data, StateTransition::default_tables());
+         let mut keystate = 128u8;
+         let keyframe = dec.get_rac(&mut keystate);
++        if strict && !keyframe { return Err(Error::Unsupported("Ferrum FFV1 independent keyframes only")); }
+ 
+         if keyframe {
+-            let params = Parameters::read(&mut dec)?;
++            let params = Parameters::read_profile(&mut dec, strict)?;
++            if strict {params.validate()?;}
+             if params.version >= 3 {
+                 return Err(Error::InvalidBitstream(
+                     "version >= 3 requires a Configuration Record",
+@@ -86,6 +133,9 @@
+         } else {
+             slice::decode_content_range(&mut dec, params, &header, width, height)?
+         };
++        if strict && dec.read_pos() > data.len()+1 {
++            return Err(Error::InvalidBitstream("Ferrum FFV1 truncated range-coded frame"));
++        }
+         place_slice(&mut planes, &slice_planes);
+ 
+         Ok(Frame {
+@@ -117,7 +167,7 @@
+             .collect()
+     }
+ 
+-    fn decode_configured(&mut self, data: &[u8], width: u32, height: u32) -> Result<Frame> {
++    fn decode_configured(&mut self, data: &[u8], width: u32, height: u32, strict:bool) -> Result<Frame> {
+         let params = self.params.as_ref().expect("configured decoder has params");
+         let transition = self
+             .transition
+@@ -146,6 +196,7 @@
+             let slice_bytes = &data[start..end];
+             slice::verify_slice_crc(slice_bytes, params.ec, params.version)?;
+             slice::read_footer_fields(slice_bytes, params.ec)?;
++            if strict && slice_bytes[slice_bytes.len()-5]!=0{return Err(Error::InvalidBitstream("Ferrum FFV1 slice error status"));}
+             let content_end = end - footer;
+ 
+             let (range_region_start, mut dec) = if si == 0 {
+@@ -166,6 +217,11 @@
+             }
+ 
+             let header = SliceHeader::read(&mut dec, params)?;
++            if strict && (!keyframe || header.slice_x!=0 || header.slice_y!=0 ||
++                header.slice_width!=1 || header.slice_height!=1 || !matches!(header.picture_structure,0|3) ||
++                !(header.sar_num==0 || header.sar_den==0 || (header.sar_num,header.sar_den)==(1,1))) {
++                return Err(Error::Unsupported("Ferrum FFV1 complete independent keyframe required"));
++            }
+             if si == 0 {
+                 sample_aspect_ratio = if header.sar_num == 0 || header.sar_den == 0 {
+                     (0, 0)
 --- upstream/src/params.rs
 +++ patched/src/params.rs
 @@ -179,12 +179,18 @@
@@ -73,50 +195,3 @@
  }
  
  #[inline]
---- upstream/src/decoder.rs
-+++ patched/src/decoder.rs
-@@ -43,17 +43,28 @@
-         if self.config_record_present {
-             self.decode_configured(data, width, height)
-         } else {
--            self.decode_embedded(data, width, height)
--        }
--    }
--
--    fn decode_embedded(&mut self, data: &[u8], width: u32, height: u32) -> Result<Frame> {
-+            self.decode_embedded(data, width, height, false)
-+        }
-+    }
-+
-+    /// Strict bounded independent legacy keyframe profile used by Ferrum.
-+    pub fn decode_embedded_420p8_keyframe(&mut self, data: &[u8], width: u32, height: u32) -> Result<Frame> {
-+        geometry::check_dimensions(width,height)?;
-+        if u64::from(width)*u64::from(height)>1_048_576 || data.len()>4*1024*1024 || data.len()<2 || self.config_record_present {
-+            return Err(Error::InvalidArgument("Ferrum FFV1 frame/packet extent"));
-+        }
-+        self.decode_embedded(data,width,height,true)
-+    }
-+
-+    fn decode_embedded(&mut self, data: &[u8], width: u32, height: u32, strict: bool) -> Result<Frame> {
-         let mut dec = RangeDecoder::new(data, StateTransition::default_tables());
-         let mut keystate = 128u8;
-         let keyframe = dec.get_rac(&mut keystate);
-+        if strict && !keyframe { return Err(Error::Unsupported("Ferrum FFV1 independent keyframes only")); }
- 
-         if keyframe {
--            let params = Parameters::read(&mut dec)?;
-+            let params = Parameters::read_profile(&mut dec, strict)?;
-+            if strict {params.validate()?;}
-             if params.version >= 3 {
-                 return Err(Error::InvalidBitstream(
-                     "version >= 3 requires a Configuration Record",
-@@ -86,6 +97,9 @@
-         } else {
-             slice::decode_content_range(&mut dec, params, &header, width, height)?
-         };
-+        if strict && dec.read_pos() > data.len()+1 {
-+            return Err(Error::InvalidBitstream("Ferrum FFV1 truncated range-coded frame"));
-+        }
-         place_slice(&mut planes, &slice_planes);
- 
-         Ok(Frame {

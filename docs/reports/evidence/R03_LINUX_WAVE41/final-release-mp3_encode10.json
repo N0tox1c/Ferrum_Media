@@ -1,0 +1,156 @@
+{
+  "scope": "MPEG-1 Layer III CBR128 48kHz mono/stereo finite epoch; elementary audio packets and Ferrum gapless side data, no muxing/VBR/codec-wide parity",
+  "reference_decoder": "mp3float",
+  "sha256": {
+    "candidate": "94b7e53e1977fd93b4f71b6cac35336c5a910ae4ee1d3a4c855387b556786934",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "cases": [
+    {
+      "name": "mp3-cbr:1152x1",
+      "result": "PASS",
+      "input_samples_per_channel": 1152,
+      "coded_frames": 2,
+      "leading": 1057,
+      "trailing": 95,
+      "coded_bytes": 768,
+      "decoded_samples_per_channel": 2304,
+      "snr_db": [
+        47.4084
+      ],
+      "interior_silence_rms": [],
+      "source_sha256": "657c839ddfd65ab95559af671d9316169c01a62890d9e80956f7884e9aa26572",
+      "coded_sha256": "82cc403c59516dfea88bf661fe2a0d66f20045ab040b7a3f52e293035daf8637",
+      "decoded_sha256": "60b9b28b8903dd860bf1ce9bfa2ad46ad69a286bd75c74ceba1400ed8f6c515a",
+      "transcript_sha256": "b846d1fd6308893e5ededf520cace3dd7e22e128533542ccfd76ad8efd1a5c3b"
+    },
+    {
+      "name": "mp3-cbr:2305x2",
+      "result": "PASS",
+      "input_samples_per_channel": 2305,
+      "coded_frames": 3,
+      "leading": 1057,
+      "trailing": 94,
+      "coded_bytes": 1152,
+      "decoded_samples_per_channel": 3456,
+      "snr_db": [
+        37.9591,
+        39.2382
+      ],
+      "interior_silence_rms": [],
+      "source_sha256": "ee7724a49d9233934f93e12d04527940f17831ff88f31467e82df2b441360a6f",
+      "coded_sha256": "4ff02902532fa94300824209ff8d316bf7a34bfae54502e513ba19a793a8431a",
+      "decoded_sha256": "ecf6573a92e6ce39034f269a7026b50de923e9de02b12d71ab244b4e5e34504e",
+      "transcript_sha256": "cde942ff76f477d71b6cdfad89e5a4fa5c110c9a1dd0d0b4935c55b1d9399d3d"
+    },
+    {
+      "name": "mp3-cbr:12000x1",
+      "result": "PASS",
+      "input_samples_per_channel": 12000,
+      "coded_frames": 12,
+      "leading": 1057,
+      "trailing": 767,
+      "coded_bytes": 4608,
+      "decoded_samples_per_channel": 13824,
+      "snr_db": [
+        53.8727
+      ],
+      "interior_silence_rms": [],
+      "source_sha256": "80070ec803de881253cb346c60f1da8f40d6d3ee82cbbe2d5cd1c215fb1d0e04",
+      "coded_sha256": "a1019d229115066c72cfd1a04576277b78e249e003cebe8d27494c76effcf42d",
+      "decoded_sha256": "6c8541bf82fc498f2078aba7e19e576c4cf7c358b482281134afec5e3422c578",
+      "transcript_sha256": "ba7344f4ed782cf9d8f4bd576f8335d96d1597ae7a450c0381dc912e2303ad2a"
+    },
+    {
+      "name": "mp3-cbr:48000x2",
+      "result": "PASS",
+      "input_samples_per_channel": 48000,
+      "coded_frames": 43,
+      "leading": 1057,
+      "trailing": 479,
+      "coded_bytes": 16512,
+      "decoded_samples_per_channel": 49536,
+      "snr_db": [
+        51.5224,
+        48.6976
+      ],
+      "interior_silence_rms": [],
+      "source_sha256": "805786ab99e8dea3c5f4ac21eb875170bbbcb3f098013ca76084007031f4fca9",
+      "coded_sha256": "9ce49c6db2c3c968d9709c1591f103dce383b9f7e788558d4f94441f10c8509d",
+      "decoded_sha256": "84beed428edd872ee5b07588737f707e0d6df5e6bc2c15029d9e67f722eff73c",
+      "transcript_sha256": "affb0da76cb3ac5f78964504a616c0c164292f5029ecadaae310b33ed35fea6d"
+    },
+    {
+      "name": "mp3-cbr:96000x1",
+      "result": "PASS",
+      "input_samples_per_channel": 96000,
+      "coded_frames": 85,
+      "leading": 1057,
+      "trailing": 863,
+      "coded_bytes": 32640,
+      "decoded_samples_per_channel": 97920,
+      "snr_db": [
+        54.8815
+      ],
+      "interior_silence_rms": [],
+      "source_sha256": "1ab305a42ce8f67601a1332b08dd716eb823709015a0a8000088eec2cd43408e",
+      "coded_sha256": "6cbf6013eacff7050eaa837861ac6d63a3fd7093976c732b1df7a0273a09ac83",
+      "decoded_sha256": "d1c876f519482b426d8b1d6887f20fbcf0f696b37bc69ebfe1b2d6da73855f5e",
+      "transcript_sha256": "19e767b4891d70820882c1d367c6792a6e4b170bfd0b0d0701419e9de6bdbf78"
+    },
+    {
+      "name": "mp3-cbr:gated-24000x2",
+      "result": "PASS",
+      "input_samples_per_channel": 24000,
+      "coded_frames": 22,
+      "leading": 1057,
+      "trailing": 287,
+      "coded_bytes": 8448,
+      "decoded_samples_per_channel": 25344,
+      "snr_db": [
+        25.3126,
+        25.4092
+      ],
+      "interior_silence_rms": [
+        0.001732,
+        0.002044
+      ],
+      "source_sha256": "d664101c60ceb41f7941a52addf94f660ee4790f32a771f5a1067a23a27257e9",
+      "coded_sha256": "f96d6c104ee93a28815198d6662cedb27af7cb5a3a4a4cdd6b3a2cb3cb1f850d",
+      "decoded_sha256": "c578cab494ba29e2625913b97b35abf639ee7202d0d8fadf7b12ed07039bf23f",
+      "transcript_sha256": "f561cdc03dc2f7ee5391f8d94db098cc5339c54a14e3961a573a1c7a3fe775b4"
+    },
+    {
+      "name": "mp3-reject:rate",
+      "result": "PASS",
+      "scope": "CLI profile self-regression"
+    },
+    {
+      "name": "mp3-reject:channels",
+      "result": "PASS",
+      "scope": "CLI profile self-regression"
+    },
+    {
+      "name": "mp3-reject:partial",
+      "result": "PASS",
+      "scope": "CLI profile self-regression"
+    },
+    {
+      "name": "mp3-reject:short",
+      "result": "PASS",
+      "scope": "CLI profile self-regression"
+    },
+    {
+      "name": "mp3-reject:over-limit",
+      "result": "PASS",
+      "scope": "CLI profile self-regression"
+    },
+    {
+      "name": "mp3-reject:timestamp-underflow",
+      "result": "PASS",
+      "scope": "CLI profile self-regression"
+    }
+  ],
+  "passed": 12
+}

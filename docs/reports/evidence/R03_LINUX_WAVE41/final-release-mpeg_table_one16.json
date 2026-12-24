@@ -1,0 +1,56 @@
+{
+  "result": "PASS",
+  "passed": 4,
+  "cases": [
+    {
+      "codec": "mpeg2video",
+      "case": "all-111-vlcs-both-signs",
+      "width": 256,
+      "height": 48,
+      "samples": 18432,
+      "max_abs_error": 1,
+      "coded_sha256": "073843fee10ab1853366f7524a19d67bf7eb46826ec83b57280a92bb1c95106f",
+      "candidate_raw_sha256": "b568d6b7bb49df7a54d62005e9789692acc3ff1ccf95255941d6c85b3b1da2d7",
+      "reference_raw_sha256": "6622701e22c891ff262ef0b12b489bb1793bdcbfd8d91d8af6b41eca5602b809"
+    },
+    {
+      "codec": "mpeg2video",
+      "case": "noise-q2",
+      "width": 64,
+      "height": 32,
+      "samples": 3072,
+      "max_abs_error": 1,
+      "coded_sha256": "516843047f784a02e5c48399a942c377914fb1c3f695b2a9811c0e06df7fc5fa",
+      "candidate_raw_sha256": "6844c5ee49c55825e12452a643297cbf959370d8a027df4d9133cc264756a521",
+      "reference_raw_sha256": "c53f04642e329b521d8891ff5f57a9b5c641a5e05bece76122eba44736105ce9"
+    },
+    {
+      "codec": "mpeg2video",
+      "case": "noise-q7",
+      "width": 128,
+      "height": 48,
+      "samples": 9216,
+      "max_abs_error": 1,
+      "coded_sha256": "64805d790db6eef99c24ac823d898528af8e4634eb7846f0c03fa5d3a7e22c3c",
+      "candidate_raw_sha256": "5649e81b7b05e30a413df1db64ac3362409975b1d5c4605d1a59b7e278f9bd79",
+      "reference_raw_sha256": "daa839bf03ddef959b2d82c0c24ce118eff3eefd4526dede6e43d2589bb0d766"
+    },
+    {
+      "codec": "mpeg2video",
+      "case": "texture-q4",
+      "width": 96,
+      "height": 80,
+      "samples": 11520,
+      "max_abs_error": 1,
+      "coded_sha256": "d804402da23a21c032db3e2d173c5bce76c585e470c47968f5c489778aaff0d5",
+      "candidate_raw_sha256": "42d0bc603fff5b9ef98a30dd1c860cebf3d575d08b35840b808288bd0039fa90",
+      "reference_raw_sha256": "76b8a444e3bbc72e746a362c797658435398adcea0459b63a83920a400c99d77"
+    }
+  ],
+  "rejected": [
+    "mpeg2video:invalid-zero-prefix"
+  ],
+  "ffmpeg_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "fixture_generator_sha256": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983",
+  "candidate_sha256": "94b7e53e1977fd93b4f71b6cac35336c5a910ae4ee1d3a4c855387b556786934"
+}

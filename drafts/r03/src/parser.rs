@@ -327,7 +327,7 @@ impl ParserCatalog {
             ("h264",MediaKind::Video,vec![]),("hevc",MediaKind::Video,vec![]),
             ("av1",MediaKind::Video,vec![]),("mpeg4video",MediaKind::Video,vec!["mpeg4"]),
             ("dca",MediaKind::Audio,vec!["dts"]),("h263",MediaKind::Video,vec![]),
-            ("vp8",MediaKind::Video,vec![]),("vp9",MediaKind::Video,vec![]),("opus",MediaKind::Audio,vec![]),("mlp",MediaKind::Audio,vec!["truehd"]),("vvc",MediaKind::Video,vec![]),("vorbis",MediaKind::Audio,vec![]),("flac",MediaKind::Audio,vec![]),("prores",MediaKind::Video,vec![]),("jpeg2000",MediaKind::Video,vec![]),("mjpeg",MediaKind::Video,vec![]),("h261",MediaKind::Video,vec![]),("gsm",MediaKind::Audio,vec![]),("sbc",MediaKind::Audio,vec![]),
+            ("vp8",MediaKind::Video,vec![]),("vp9",MediaKind::Video,vec![]),("opus",MediaKind::Audio,vec![]),("mlp",MediaKind::Audio,vec!["truehd"]),("vvc",MediaKind::Video,vec![]),("vorbis",MediaKind::Audio,vec![]),("flac",MediaKind::Audio,vec![]),("prores",MediaKind::Video,vec![]),("jpeg2000",MediaKind::Video,vec![]),("mjpeg",MediaKind::Video,vec![]),("h261",MediaKind::Video,vec![]),("gsm",MediaKind::Audio,vec![]),("sbc",MediaKind::Audio,vec![]),("dvdsub",MediaKind::Subtitle,vec!["dvd_subtitle"]),
         ]{
             b.register(Capability::new(format!("native.parser.{name}"),name.into(),aliases.into_iter().map(str::to_owned).collect(),
                 media,Operation::Parse,Provider::NativeRust,env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?)?;
@@ -387,6 +387,10 @@ impl ParserCatalog {
     pub fn open_opus(&self,name:&str,s:StreamId,e:Epoch)->Result<crate::opus_parser25::Parser>{
         self.check(name,fm_core::registry::MediaKind::Audio,"opus")?;Ok(crate::opus_parser25::Parser::new(s,e))
     }
+    pub fn open_dvdsub(&self,name:&str,s:StreamId,e:Epoch,b:MemoryBudget)->Result<crate::dvdsub_parser41::Parser>{
+        self.check(name,fm_core::registry::MediaKind::Subtitle,"dvdsub")?;
+        Ok(crate::dvdsub_parser41::Parser::new(s,e,b))
+    }
     pub fn open_sbc(&self,name:&str,s:StreamId,e:Epoch,b:MemoryBudget)->Result<crate::sbc_parser36::Parser>{
         self.check(name,fm_core::registry::MediaKind::Audio,"sbc")?;
         Ok(crate::sbc_parser36::Parser::new(s,e,b))
@@ -438,7 +442,7 @@ mod registry_tests{
     use super::*;
     #[test]fn parser_catalog_is_typed_and_separate(){
         let c=ParserCatalog::new().unwrap();
-        assert_eq!(c.descriptors().len(),23);
+        assert_eq!(c.descriptors().len(),24);
         assert!(c.descriptors().iter().all(|x|x.operation()==fm_core::registry::Operation::Parse));
         let b=MemoryBudget::new(1024);
         assert!(c.open_av1("av1",StreamId(0),Epoch(0),b.clone()).is_ok());

@@ -11,14 +11,17 @@ pub const MAX_PACKET_BYTES:usize=4096;
 pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     let mut b=CatalogBuilder::new();
     pcm::register(&mut b,budget)?;
+    ffv1_configured41::register(&mut b,budget)?;
     g711::register(&mut b,budget)?;
     ima::register(&mut b,budget)?;
     adpcm_dk4_14::register(&mut b,budget)?;
     adpcm_dk3_39::register(&mut b,budget)?;
+    adpcm_thp41::register(&mut b,budget)?;
     adpcm_yamaha14::register(&mut b,budget)?;
     adpcm_adx38::register(&mut b,budget)?;
     adpcm_argo39::register(&mut b,budget)?;
     adpcm_afc40::register(&mut b,budget)?;
+    adpcm_aica41::register(&mut b,budget)?;
     adpcm_amv18::register(&mut b,budget)?;
     adpcm_swf38::register(&mut b,budget)?;
     adpcm_alp18::register(&mut b,budget)?;
@@ -166,6 +169,7 @@ pub mod adpcm_yamaha14;
 pub mod adpcm_adx38;
 pub mod adpcm_argo39;
 pub mod adpcm_afc40;
+pub mod adpcm_aica41;
 pub mod pbm15;
 pub mod sunrast15;
 pub mod xbm15;
@@ -301,3 +305,11 @@ pub mod adpcm_dk3_39;
 pub mod msvideo1_39;
 
 pub mod msrle40;
+
+pub mod dvdsub_parser41;
+
+pub mod adpcm_thp41;
+
+pub mod rpza41;
+
+pub mod ffv1_configured41;

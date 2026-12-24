@@ -1,0 +1,5 @@
+patching file src/decoder.rs
+patching file src/params.rs
+patching file src/quant.rs
+patching file src/slice.rs
+Prior strict diff and file hashes exact, updated strict diff f2c4ede16d0f0c66b7ee8c52025269591f13c161544478502b8919eb1eb098f3 replay 0 fuzz, all 34 files byte-exact. Changed: ['src/params.rs', 'src/quant.rs', 'src/slice.rs', 'src/decoder.rs']

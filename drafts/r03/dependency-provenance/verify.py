@@ -34,6 +34,12 @@ def verify():
         d = root / directory
         actual = {f.relative_to(d).as_posix(): h(f) for f in d.rglob("*") if f.is_file()}
         must(actual == json.loads((base / manifest).read_text()), directory + " differs")
+    ffv1 = json.loads((base / "wave41-ffv1-patch.json").read_text())
+    must(ffv1["prior_strict_diff_sha256"] == "406a4d04c72f4b2bc0b63c596845f180ceedd3e258d1a0b596cb2b44595b178d", "FFV1 Wave41 predecessor")
+    must(h(root/"patches/codec_ffv1.strict.diff") == ffv1["strict_diff_sha256"], "FFV1 Wave41 replay diff")
+    must(ffv1["archive_sha256"] == next(r["registry_archive_sha256"] for r in packages if r["name"]=="codec_ffv1" and r["version"]=="0.1.0"), "FFV1 Wave41 pristine provenance")
+    for f in ffv1["changed_files"]:
+        must(h(root/"patches/codec_ffv1"/f["path"]) == f["sha256"] and h(root/"vendor/codec_ffv1-0.1.0"/f["path"]) == f["pristine_sha256"], "FFV1 Wave41 file receipt")
     wave08 = json.loads((base / "wave08-vendor.json").read_text())
     wave09 = json.loads((base / "wave09-vendor.json").read_text())
     wave10 = json.loads((base / "wave10-vendor.json").read_text())

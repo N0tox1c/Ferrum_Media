@@ -1,0 +1,118 @@
+{
+  "tests": 523,
+  "checkers": 26,
+  "counts": {
+    "msvideo139": [
+      12,
+      7
+    ],
+    "dvdsub_parser41": [
+      24,
+      7
+    ],
+    "av1_hierarchicalgray12_40": [
+      5,
+      16
+    ],
+    "adpcm_dk3_39": [
+      36,
+      27
+    ],
+    "av1_hierarchical444_37": [
+      5,
+      15
+    ],
+    "afc40": [
+      36,
+      48
+    ],
+    "adx38": [
+      36,
+      36
+    ],
+    "argo39": [
+      48,
+      36
+    ],
+    "rpza41": [
+      14,
+      8
+    ],
+    "av1_hierarchical42012_39": [
+      5,
+      16
+    ],
+    "text18": [
+      5,
+      8
+    ],
+    "ffv1_v3_41": [
+      5,
+      35
+    ],
+    "adpcm_swf38": [
+      18,
+      30
+    ],
+    "adpcm_thp41": [
+      108,
+      108
+    ],
+    "aica41": [
+      60,
+      48
+    ],
+    "cinepak38": [
+      8,
+      7
+    ],
+    "av1_hierarchicalgray10_40": [
+      5,
+      16
+    ],
+    "ttml39": [
+      7,
+      10
+    ],
+    "ass38": [
+      6,
+      16
+    ],
+    "adpcm_ssi40": [
+      24,
+      44
+    ],
+    "av1_hierarchical44412_39": [
+      5,
+      16
+    ],
+    "msrle40": [
+      12,
+      9
+    ],
+    "av1_hierarchicalgray8_40": [
+      5,
+      15
+    ],
+    "microdvd40": [
+      7,
+      11
+    ],
+    "av1_hierarchical42210_38": [
+      5,
+      16
+    ],
+    "ffv1_11": [
+      10,
+      0
+    ]
+  },
+  "positive": 511,
+  "reject": 605,
+  "registered": 291,
+  "unique_native": 234,
+  "parsers": 24,
+  "bsfs": 24,
+  "manifest_sha256": "f9b109fcb8fd46c20b78c1f1fcc33873eeb9f6b7080b4481c04062524f2e3052",
+  "candidate": "3e4900b1be22c86baba1fe26f3a237d2c80afcb1bf1859580455d2d165b1a075"
+}

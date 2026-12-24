@@ -673,3 +673,15 @@ Gray8/Gray10/Gray12 hierarchical D/E. No dependency changes.
 Linux debug/release each 517/517 Rust tests, 5,041/5,041 checks
 (3,082 grouped + 1,959 rejections); independent review PASS in scoped
 checks. Full R03 OPEN. See [Wave40 report](docs/reports/R03_PREPARATION_40.md).
+
+### R03 mainstream and professional codec wave 41 (isolated)
+
+233 mapped FFmpeg codec directions / 291 registered native profiles
+(234 distinct native directions including PSX E extension), 24 parser
+and 24 BSF registrations. Added ADPCM AICA/THP/THP_LE D,
+RPZA intra D/E (+5 directions), DVD SPU framing and FFV1 configured v3
+single-slice CRC D. Existing FFV1 patch hardened with independent pristine
+replay; no dependency lock change. Linux debug/release each 523/523 Rust
+tests, 5,458/5,458 checks (3,293 grouped + 2,165 rejections); independent
+review PASS in scoped checks. Full R03 OPEN.
+See [Wave41 report](docs/reports/R03_PREPARATION_41.md).
