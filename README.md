@@ -518,3 +518,14 @@ Four exact MIT codec packages, pinned MSRV and offline admission.
 Linux debug/release each 423/423 tests and 2,630/2,630 scenario checks
 (1,902 grouped + 728 separate rejections); independent review PASS.
 Full R03 OPEN. See [Wave26 report](docs/reports/R03_PREPARATION_26.md).
+
+### R03 mainstream codec wave 27 (isolated)
+
+192 distinct mapped native Rust codec directions / 206 registered profiles;
+13 parser and 15 BSF registrations. Added bounded HEVC Main IDR encode,
+APE v3990 Fast PCM16 decode, H263 baseline I/P decode and VP8 GOP8 I/P
+encode; plain MOV subtitle framing and MPEG2 DAR BSFs. Two exact MIT
+codec sources, pinned Rust MSRV and offline admission. Linux debug/release
+each 429/429 tests and 2,715/2,715 scenario checks (1,945 grouped + 770
+separate rejections); independent review PASS. Full R03 OPEN.
+See [Wave27 report](docs/reports/R03_PREPARATION_27.md).

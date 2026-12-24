@@ -234,6 +234,19 @@ fn run(args:&[String])->Result<Vec<u8>> {
         }
         return Ok(out.into_bytes())
     }
+    if args.len()==4&&args[0]=="ape-decode"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad APE rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad APE channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad APE PTS"))?;
+        let input=read_bound(fm_r03_draft::ape27::MAX_CODED)?;
+        return fm_r03_draft::ape27::fixture(rate,channels,pts,&input);
+    }
+    if args.len()==3&&args[0]=="h263-ip-decode"{
+        let w=args[1].parse::<u16>().map_err(|_|invalid("bad H263 width"))?;
+        let h=args[2].parse::<u16>().map_err(|_|invalid("bad H263 height"))?;
+        let input=read_bound(16*1024*1024)?;
+        return fm_r03_draft::h263_ip27::fixture(w,h,&input);
+    }
     if args.len()==4&&matches!(args[0].as_str(),"wavpack-decode"|"wavpack-encode"){
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad WavPack rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad WavPack channels"))?;
@@ -258,6 +271,23 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let mut f=fm_r03_draft::bsf::BsfCatalog::new()?.open_filter_units("filter_units",codec,budget,StreamId(0),Epoch(0))?;
         let result=f.transform(&source)?;
         f.finish()?;
+        return Ok(result.payload().as_slice().to_vec());
+    }
+    if args.len()==2&&args[0]=="text-bsf"{
+        let input=read_bound(65537)?;
+        let budget=MemoryBudget::new(256*1024);
+        let source=Packet::new(StreamId(0),Epoch(0),SharedBytes::copy_from_slice(&budget,&input)?,Default::default(),Default::default())?;
+        let mut f=fm_r03_draft::bsf::BsfCatalog::new()?.open_text_framing(&args[1],budget,StreamId(0),Epoch(0))?;
+        let result=f.transform(&source)?;f.finish()?;
+        return Ok(result.payload().as_slice().to_vec());
+    }
+    if args.len()==2&&args[0]=="mpeg2-aspect"{
+        let wide=match args[1].as_str(){"4:3"=>false,"16:9"=>true,_=>return Err(invalid("bad MPEG2 DAR"))};
+        let input=read_bound(fm_r03_draft::MAX_CODED_VIDEO_BYTES)?;
+        let budget=MemoryBudget::new(64*1024*1024);
+        let source=Packet::new(StreamId(0),Epoch(0),SharedBytes::copy_from_slice(&budget,&input)?,Default::default(),Default::default())?;
+        let mut f=fm_r03_draft::bsf::BsfCatalog::new()?.open_mpeg2_aspect("mpeg2_metadata",wide,budget,StreamId(0),Epoch(0))?;
+        let result=f.transform(&source)?;f.finish()?;
         return Ok(result.payload().as_slice().to_vec());
     }
     if args.len()==3&&args[0]=="aud-bsf" {
@@ -423,6 +453,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         return Ok(out);
     }
 
+    if args.len()==4&&args[0]=="vp8-sequence-encode"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        let input=read_bound(16*1024*1024)?;
+        return fm_r03_draft::vp8_sequence_encode27::fixture_encode(w,h,n,&input);
+    }
     if args.len()==4&&args[0]=="vp9-sequence-encode"{
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad VP9 width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad VP9 height"))?;

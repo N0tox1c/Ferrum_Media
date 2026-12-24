@@ -42,3 +42,6 @@ wave23-patches.json; historical Wave21 metadata is retained.
 Wave26 adds four pinned historical MIT Rust codec dependencies without
 updating previous packages or the MSRV. See [Wave26 source admission](WAVE26_CODECS.md)
 and wave26-vendor.json / wave26-independent-admission.json.
+
+Wave27 adds exact historical HEVC/APE Rust packages, compatibility and
+independent source verification in [Wave27 source admission](WAVE27_CODECS.md).

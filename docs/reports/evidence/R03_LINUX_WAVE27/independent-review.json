@@ -1,0 +1,128 @@
+{
+  "result": "PASS_BOUNDED_LINUX_SCOPE",
+  "release": "OPEN",
+  "scope": "independent Linux x86_64 Rust 1.85.1 debug offline",
+  "candidate_sha256": "c49a2ec15bfedd7abf1121476cf0683c9849dc001b4453bba7b6da8d5f2095f7",
+  "tests": {
+    "passed": 429,
+    "failed": 0,
+    "ignored": 0
+  },
+  "manifest_sha256": "de3312e9a0833f8b0f08593f98d2dc8f3f95d9cd56e3f0cbff9230aaf4732116",
+  "manifest_paths": 6827,
+  "catalog_rows": 206,
+  "unique_directions": 192,
+  "parser_profiles": 13,
+  "bsf_profiles": 15,
+  "oracle_invocations": 26,
+  "grouped": 388,
+  "separate_rejections": 223,
+  "counts": {
+    "wavpack26": [
+      150,
+      8
+    ],
+    "hevc_encode27": [
+      5,
+      4
+    ],
+    "hevc_crop16": [
+      6,
+      18
+    ],
+    "filter_units26": [
+      12,
+      0
+    ],
+    "vp8_sequence13": [
+      5,
+      0
+    ],
+    "vp8_sequence27": [
+      4,
+      4
+    ],
+    "hevc_main10_15": [
+      4,
+      12
+    ],
+    "mpeg4_h263_parse25": [
+      6,
+      10
+    ],
+    "h263_ip27": [
+      6,
+      24
+    ],
+    "vp8_decode11": [
+      10,
+      0
+    ],
+    "vp8_encode26": [
+      8,
+      4
+    ],
+    "wave07": [
+      15,
+      0
+    ],
+    "extract_extra25": [
+      8,
+      16
+    ],
+    "hevc_gop17": [
+      4,
+      21
+    ],
+    "aud_bsf26": [
+      33,
+      0
+    ],
+    "hevc_parser14": [
+      4,
+      4
+    ],
+    "ape27": [
+      6,
+      4
+    ],
+    "hevc_sequence13": [
+      3,
+      16
+    ],
+    "hevc_main10_sequence15": [
+      4,
+      21
+    ],
+    "packet_bsf25": [
+      15,
+      0
+    ],
+    "hevc_main10_parser17": [
+      4,
+      5
+    ],
+    "wave06": [
+      16,
+      0
+    ],
+    "framing27": [
+      22,
+      6
+    ],
+    "hevc_crop_sequence16": [
+      4,
+      21
+    ],
+    "hevc_decode10": [
+      4,
+      0
+    ],
+    "mpeg4_h263_codec26": [
+      30,
+      25
+    ]
+  },
+  "admission": "PASS",
+  "findings": []
+}

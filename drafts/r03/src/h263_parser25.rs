@@ -156,3 +156,9 @@ mod tests{
         p.feed(&I[..4],&t).unwrap();assert!(p.finish(&t).is_err());
     }
 }
+
+pub(crate) fn ip_picture27(d:&[u8])->Result<(u16,u16,bool)>{
+    let p=inspect(d)?;
+    if d[3..].windows(3).any(psc){return Err(uns("one H263 picture required"));}
+    Ok((p.w,p.h,p.intra))
+}

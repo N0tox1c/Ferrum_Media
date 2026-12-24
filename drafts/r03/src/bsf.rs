@@ -27,7 +27,7 @@ impl BsfCatalog {
         b.register(Capability::new("native.extract_extradata".into(),"extract_extradata".into(),vec![],
             MediaKind::Video,Operation::BitstreamFilter,Provider::NativeRust,
             env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?)?;
-        for (name,media) in [("chomp",MediaKind::Data),("remove_extra",MediaKind::Video),("av1_metadata",MediaKind::Video),("h264_metadata",MediaKind::Video),("hevc_metadata",MediaKind::Video),("filter_units",MediaKind::Video)] {
+        for (name,media) in [("chomp",MediaKind::Data),("remove_extra",MediaKind::Video),("av1_metadata",MediaKind::Video),("h264_metadata",MediaKind::Video),("hevc_metadata",MediaKind::Video),("filter_units",MediaKind::Video),("mov2textsub",MediaKind::Subtitle),("text2movsub",MediaKind::Subtitle),("mpeg2_metadata",MediaKind::Video)] {
             b.register(Capability::new(format!("native.{name}"),name.into(),vec![],
                 media,Operation::BitstreamFilter,Provider::NativeRust,
                 env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?)?;
@@ -35,6 +35,16 @@ impl BsfCatalog {
         Ok(Self{registry:b.freeze()})
     }
     pub fn descriptors(&self)->&[Capability]{self.registry.list()}
+    pub fn open_text_framing(&self,name:&str,budget:fm_core::MemoryBudget,stream:StreamId,epoch:Epoch)->Result<crate::text_bsf27::TextFilter>{
+        let d=self.registry.select(name,MediaKind::Subtitle,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
+        let encode=match d.id(){"native.text2movsub"=>true,"native.mov2textsub"=>false,_=>return Err(MediaError::new(ErrorKind::Unsupported,"wrong subtitle framing profile"))};
+        Ok(crate::text_bsf27::TextFilter::new(encode,budget,stream,epoch))
+    }
+    pub fn open_mpeg2_aspect(&self,name:&str,wide:bool,budget:fm_core::MemoryBudget,stream:StreamId,epoch:Epoch)->Result<crate::text_bsf27::AspectFilter>{
+        let d=self.registry.select(name,MediaKind::Video,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
+        if d.id()!="native.mpeg2_metadata"{return Err(MediaError::new(ErrorKind::Unsupported,"wrong MPEG2 aspect profile"));}
+        Ok(crate::text_bsf27::AspectFilter::new(wide,budget,stream,epoch))
+    }
     pub fn open_filter_units(&self,name:&str,codec:crate::aud_bsf26::Codec,budget:fm_core::MemoryBudget,stream:StreamId,epoch:Epoch)->Result<crate::aud_bsf26::SeiFilter>{
         let d=self.registry.select(name,MediaKind::Video,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
         if d.id()!="native.filter_units"{return Err(MediaError::new(ErrorKind::Unsupported,"wrong filter_units profile"));}
@@ -188,7 +198,8 @@ mod tests{
     fn registered_exact_selection_configuration_epoch_and_zero_copy(){
         let c=BsfCatalog::new().unwrap();
         assert!(c.descriptors().iter().any(|d|d.id()=="native.extract_extradata"));
-        assert_eq!(c.descriptors().len(),12);
+        assert_eq!(c.descriptors().len(),15);
+        for id in ["native.text2movsub","native.mov2textsub","native.mpeg2_metadata"]{assert!(c.descriptors().iter().any(|d|d.id()==id));}
         for id in ["native.h264_metadata","native.hevc_metadata","native.filter_units"]{assert!(c.descriptors().iter().any(|d|d.id()==id));}
         assert!(c.open("unknown",StreamId(1),Epoch(0)).is_err());
         let mut f=c.open("aac_adtstoasc",StreamId(1),Epoch(0)).unwrap();

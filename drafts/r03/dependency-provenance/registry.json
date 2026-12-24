@@ -2195,6 +2195,30 @@
   },
   {
     "build_scripts": [],
+    "features": [],
+    "license": "MIT",
+    "license_files": [
+      "LICENSE"
+    ],
+    "locked_registry": true,
+    "name": "oxideav-ape",
+    "proc_macro": false,
+    "registry_archive_sha256": "5136f03c1de1d4ba34762d43f75c3a974bebd7680920e6a77997a2f3d14a667c",
+    "registry_url": "https://crates.io/crates/oxideav-ape/0.0.4",
+    "repository": "https://github.com/OxideAV/oxideav-ape",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "0aac3c40ca693c36c9ec132086ef9993530c72d6606ae5230de8dbb4da7491a2",
+    "verified_vendor_files": 46,
+    "version": "0.0.4"
+  },
+  {
+    "build_scripts": [],
     "features": [
       "default"
     ],
@@ -2245,6 +2269,30 @@
     "vendor_manifest_sha256": "ef75a4431773034a45ddb3b9ef24768848bc930078e35d71c6fcb6b7b59f4064",
     "verified_vendor_files": 62,
     "version": "0.0.10"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT",
+    "license_files": [
+      "LICENSE"
+    ],
+    "locked_registry": true,
+    "name": "oxideav-h265",
+    "proc_macro": false,
+    "registry_archive_sha256": "1b3361cbebe79d6b5fbcc8c36dede89acf3ce8b5d1b28f673f43f98760d5dc46",
+    "registry_url": "https://crates.io/crates/oxideav-h265/0.0.15",
+    "repository": "https://github.com/OxideAV/oxideav-h265",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": []
+    },
+    "vendor_manifest_sha256": "b173fbaa4b2b1b923d2c986e28af4ef4c4991b65218321a8279203303d33b973",
+    "verified_vendor_files": 87,
+    "version": "0.0.15"
   },
   {
     "build_scripts": [],

@@ -253,8 +253,10 @@ dependencies = [
  "jpeg-decoder",
  "opus-rs",
  "oxideav-ac3",
+ "oxideav-ape",
  "oxideav-core",
  "oxideav-h263",
+ "oxideav-h265",
  "oxideav-mpeg4video",
  "oxideav-vp8",
  "oxideav-wavpack",
@@ -493,6 +495,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "oxideav-ape"
+version = "0.0.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5136f03c1de1d4ba34762d43f75c3a974bebd7680920e6a77997a2f3d14a667c"
+
+[[package]]
 name = "oxideav-core"
 version = "0.1.41"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -508,6 +516,15 @@ name = "oxideav-h263"
 version = "0.0.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "dfd668342020a198294e4bb01da443adf3d928de1de540fb30a738dd8a05431c"
+dependencies = [
+ "oxideav-core",
+]
+
+[[package]]
+name = "oxideav-h265"
+version = "0.0.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1b3361cbebe79d6b5fbcc8c36dede89acf3ce8b5d1b28f673f43f98760d5dc46"
 dependencies = [
  "oxideav-core",
 ]

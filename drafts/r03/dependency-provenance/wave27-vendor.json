@@ -1,0 +1,94 @@
+{
+  "lock_sha256": "2011334f0381458406bb0ffebc7dec64afb6652781fceb492cd3cc80e0ae922e",
+  "new_registry_packages": [
+    {
+      "archive_sha256": "1b3361cbebe79d6b5fbcc8c36dede89acf3ce8b5d1b28f673f43f98760d5dc46",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": null,
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "oxideav-h265-0.0.15",
+      "proc_macro": false,
+      "published_members_verified": 89,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "b173fbaa4b2b1b923d2c986e28af4ef4c4991b65218321a8279203303d33b973"
+    },
+    {
+      "archive_sha256": "5136f03c1de1d4ba34762d43f75c3a974bebd7680920e6a77997a2f3d14a667c",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": null,
+      "features_linux": [],
+      "intentional_omissions": [
+        "tests/fixtures/left_silent_stereo.ape",
+        "tests/fixtures/noise_stereo.ape",
+        "tests/fixtures/silence_mono8k.ape",
+        "tests/fixtures/silence_stereo.ape",
+        "tests/fixtures/tone_lr_equal.ape",
+        "tests/fixtures/two_frame_mono8k.ape",
+        "tests/fixtures/zeros_then_noise_mono.ape"
+      ],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "oxideav-ape-0.0.4",
+      "proc_macro": false,
+      "published_members_verified": 55,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "0aac3c40ca693c36c9ec132086ef9993530c72d6606ae5230de8dbb4da7491a2"
+    }
+  ],
+  "omissions": [
+    {
+      "bytes": 7400,
+      "package": "oxideav-ape-0.0.4",
+      "path": "tests/fixtures/left_silent_stereo.ape",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "f1440fa7083c02c6e232dfba990d1885daa4a40d9e035bd9a2c4448f3b789286"
+    },
+    {
+      "bytes": 19944,
+      "package": "oxideav-ape-0.0.4",
+      "path": "tests/fixtures/noise_stereo.ape",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "d2b0720c53cf89f6ff8efae8462a91af7b8993f9745ada2f1a496dcb8378b1ae"
+    },
+    {
+      "bytes": 174,
+      "package": "oxideav-ape-0.0.4",
+      "path": "tests/fixtures/silence_mono8k.ape",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "e49c9f3a28587d9f10644d64a72e047432249a8b3a8ff34f2c8f61fe4c07ba1c"
+    },
+    {
+      "bytes": 174,
+      "package": "oxideav-ape-0.0.4",
+      "path": "tests/fixtures/silence_stereo.ape",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "c876493c4f20c813222a0ffdd975b5b1c822baf6d045ea40a3c53e771ebff2ee"
+    },
+    {
+      "bytes": 4110,
+      "package": "oxideav-ape-0.0.4",
+      "path": "tests/fixtures/tone_lr_equal.ape",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "964c8b4481d3f1ab3eab6b29126ef4ad88ad9f66920f5e13e7632d812f546a61"
+    },
+    {
+      "bytes": 1420,
+      "package": "oxideav-ape-0.0.4",
+      "path": "tests/fixtures/two_frame_mono8k.ape",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "7d39fadd3b41c058577399578d0581e883c30a59aa4ee441d02cc481d0860544"
+    },
+    {
+      "bytes": 7472,
+      "package": "oxideav-ape-0.0.4",
+      "path": "tests/fixtures/zeros_then_noise_mono.ape",
+      "reason": "non-product upstream binary test media; independently authored oracle fixtures used",
+      "sha256": "dd3e3a9f3d3d6ff4c7e9756659638f9ff5492527ba4ca03d4a8527bb10e53672"
+    }
+  ],
+  "prior_lock_sha256": "a8fb0c319761983eca551fc61a16f930b6eec9b407be77f8c204be6de9b6a553",
+  "profile": "Linux x86_64 Rust 1.85.1"
+}
