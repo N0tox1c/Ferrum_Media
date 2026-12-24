@@ -606,3 +606,15 @@ No dependency changes. Linux debug/release each 492/492 Rust tests,
 3,720/3,720 checks (2,484 grouped + 1,236 rejections); independent review
 PASS in scoped tests. Full R03 OPEN.
 See [Wave34 report](docs/reports/R03_PREPARATION_34.md).
+
+### R03 mainstream and professional codec wave 35 (isolated)
+
+209 mapped FFmpeg codec directions / 248 registered native profiles
+(210 distinct native directions including PSX E extension), 22 parser
+and 23 BSF registrations. Added canonical CD-XA decode, native PSX E
+extension, H.261 I/P decode, HEVC weighted multi-reference Main/Main10
+I/P decode, VP9 temporal 42210/42012/44412 decode, MJPEG baseline parser
+and abbreviated AVI1 mjpeg2jpeg BSF. No dependency changes.
+Linux debug/release each 500/500 Rust tests, 3,953/3,953 checks
+(2,584 grouped + 1,369 rejections); independent review PASS in scoped tests.
+Full R03 OPEN. See [Wave35 report](docs/reports/R03_PREPARATION_35.md).

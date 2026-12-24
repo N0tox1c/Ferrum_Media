@@ -606,11 +606,29 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let input=read_bound(16*1024*1024)?;
         return fm_r03_draft::h264_sequence11::fixture_encode(w,h,n,&input);
     }
+    if args.len()==4&&args[0]=="xa-decode"{
+        let rate=args[1].parse().map_err(|_|invalid("bad rate"))?;
+        let channels=args[2].parse().map_err(|_|invalid("bad channels"))?;
+        let pts=args[3].parse().map_err(|_|invalid("bad PTS"))?;
+        return fm_r03_draft::xa35::fixture(rate,channels,pts,&read_bound(2359296)?);
+    }
+    if args.len()==4&&args[0]=="psx-encode"{
+        let rate=args[1].parse().map_err(|_|invalid("bad rate"))?;
+        let channels=args[2].parse().map_err(|_|invalid("bad channels"))?;
+        let pts=args[3].parse().map_err(|_|invalid("bad PTS"))?;
+        return fm_r03_draft::psx_encode35::fixture(rate,channels,pts,&read_bound(114688)?);
+    }
     if args.len()==4&&args[0]=="psx-decode"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad PSX rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad PSX channels"))?;
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad PSX PTS"))?;
         return fm_r03_draft::psx34::fixture(rate,channels,pts,&read_bound(32768)?);
+    }
+    if args.len()==5&&args[0]=="vp9-temporal-profile35"{
+        let w=args[2].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[3].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[4].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        return fm_r03_draft::vp9_temporal_decode32::fixture_profile35(&args[1],w,h,n,&read_bound(16*1024*1024)?);
     }
     if args.len()==4&&args[0]=="vp9-temporal10-decode34"{
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
@@ -623,6 +641,18 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad GSM channels"))?;
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad GSM PTS"))?;
         return fm_r03_draft::gsm_decode34::fixture(rate,channels,pts,&read_bound(67584)?);
+    }
+    if args.len()==3&&args[0]=="h261-ip-decode35"{
+        let w=args[1].parse::<u16>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u16>().map_err(|_|invalid("bad video height"))?;
+        return fm_r03_draft::h261_ip_decode35::fixture(w,h,&read_bound(16*1024*1024)?);
+    }
+    if args.len()==4&&matches!(args[0].as_str(),"hevc-multiref-decode"|"hevc-main10-multiref-decode"){
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        let format=if args[0]=="hevc-multiref-decode"{fm_core::layout::PixelId::Yuv420p8}else{fm_core::layout::PixelId::Yuv420p10Le};
+        return fm_r03_draft::hevc_multiref35::fixture_decode_format(w,h,n,format,&read_bound(16*1024*1024)?);
     }
     if args.len()==4&&args[0]=="h261-ip-encode34"{
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
@@ -680,6 +710,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
     }
     if args==["vp9-superframe-merge"]{
         return fm_r03_draft::vp9_merge30::fixture(&read_bound(16*1024*1024)?);
+    }
+    if args.len()==2&&args[0]=="mjpeg-parse35"{
+        let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad MJPEG parser chunk"))?;
+        return fm_r03_draft::mjpeg_parser35::fixture_parser(chunk,&read_bound(16*1024*1024)?);
+    }
+    if args==["mjpeg2jpeg35"]{
+        return fm_r03_draft::mjpeg2jpeg35::fixture(&read_bound(16*1024*1024)?);
     }
     if args.len()==2&&args[0]=="jpegapp34"{
         return fm_r03_draft::jpegapp34::fixture_hex(&args[1],&read_bound(16*1024*1024)?);

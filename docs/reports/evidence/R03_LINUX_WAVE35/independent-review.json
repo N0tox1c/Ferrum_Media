@@ -1,0 +1,145 @@
+{
+  "result": "PASS_BOUNDED_LINUX_SCOPE",
+  "release": "OPEN",
+  "scope": "independent frozen Linux x86_64 Rust 1.85.1 debug offline; PSX E native-only extension, not a FFmpeg direction; inherited GSM alternate arithmetic not FFmpeg internal parity",
+  "candidate_sha256": "438313dd15727ac17104b8dedc4b86cb9d3d504f705e0a1f9101f37874eccb61",
+  "tests": {
+    "passed": 500,
+    "failed": 0,
+    "ignored": 0
+  },
+  "manifest_sha256": "189fc4f088aba066f5d263666625dcecefbb735af616fe359e1546db438ee555",
+  "manifest_paths": 7581,
+  "manifest_pre_post_match": true,
+  "catalog_rows": 248,
+  "unique_directions": 210,
+  "parser_profiles": 22,
+  "bsf_profiles": 23,
+  "catalog_diff": {
+    "catalog": {
+      "added": [
+        "h261\tDecode",
+        "hevc\tDecode",
+        "adpcm_psx\tEncode",
+        "adpcm_xa\tDecode",
+        "vp9\tDecode",
+        "vp9\tDecode",
+        "vp9\tDecode"
+      ],
+      "removed": []
+    },
+    "parser-catalog": {
+      "added": [
+        "mjpeg\tnative.parser.mjpeg"
+      ],
+      "removed": []
+    },
+    "bsf-catalog": {
+      "added": [
+        "mjpeg2jpeg\tnative.mjpeg2jpeg"
+      ],
+      "removed": []
+    }
+  },
+  "oracle_invocations": 22,
+  "grouped": 391,
+  "separate_rejections": 300,
+  "counts": {
+    "av1_hierarchical10_decode34": [
+      5,
+      10
+    ],
+    "flac_surround33": [
+      54,
+      36
+    ],
+    "gsm_decode34": [
+      6,
+      7
+    ],
+    "gsm_encode33": [
+      5,
+      5
+    ],
+    "h261_ip_decode35": [
+      4,
+      24
+    ],
+    "h261_ip_encode34": [
+      3,
+      7
+    ],
+    "h261_parser33": [
+      20,
+      9
+    ],
+    "hevc_b_pyramid34": [
+      6,
+      48
+    ],
+    "hevc_multiref35": [
+      6,
+      48
+    ],
+    "jpegapp34": [
+      12,
+      9
+    ],
+    "mjpeg2jpeg35": [
+      9,
+      8
+    ],
+    "mjpeg_parser35": [
+      36,
+      9
+    ],
+    "psx34": [
+      12,
+      9
+    ],
+    "psx_encode35": [
+      24,
+      6
+    ],
+    "vp9_temporal10_decode34": [
+      3,
+      10
+    ],
+    "vp9_temporal_decode32": [
+      3,
+      9
+    ],
+    "vp9_temporal_profile35-42012": [
+      3,
+      10
+    ],
+    "vp9_temporal_profile35-42210": [
+      3,
+      10
+    ],
+    "vp9_temporal_profile35-44412": [
+      3,
+      10
+    ],
+    "wave03": [
+      12,
+      0
+    ],
+    "wavpack26": [
+      150,
+      8
+    ],
+    "xa35": [
+      12,
+      8
+    ]
+  },
+  "dependency_provenance": {
+    "registry_packages": 124,
+    "lock_sha256": "fd39584675b6a4c68416abbef2950b0fe162fce326cf7d32e1cc68294b18c2a9",
+    "top_level_lock_sha256": "4e2f9bf4b7f9b2deb3c01b7864a2f5a9673429119246e8279a8503beb010713f",
+    "new_dependencies": 0,
+    "local_provenance_verifier": "PASS"
+  },
+  "findings": "Initial pre-integration freeze rejected due two hardcoded catalog count assertions; corrected exact freeze rerun 500/500. No scoped blocker detected; native PSX E is not upstream FFmpeg E, XA D is upstream; full R03 remains OPEN."
+}

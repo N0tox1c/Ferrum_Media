@@ -1,4 +1,4 @@
-//! VP9 Profile 0/2 fixed-geometry temporal packets with hidden ALTREF pictures and show-existing.
+//! VP9 Profile 0/2/3 fixed-geometry temporal packets with hidden ALTREF pictures and show-existing.
 use crate::video::{VideoShape,canonical_frame,copy_tight};
 use fm_core::{Epoch, ErrorKind, Frame, MediaError, MemoryBudget, Packet, Result, SharedBytes, StreamId, TimeBase, Timestamp};
 use fm_core::codec::{PullOutcome,SubmitStatus};
@@ -21,7 +21,15 @@ fn unsupported(m:&'static str)->MediaError{MediaError::new(ErrorKind::Unsupporte
 fn limit(m:&'static str)->MediaError{MediaError::new(ErrorKind::ResourceLimit,m)}
 fn state(m:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidState,m)}
 fn clock()->TimeBase{TimeBase::new(1,25).unwrap()}
-fn profile(s:VideoShape)->bool{matches!(s.format,PixelId::Yuv420p8|PixelId::Yuv420p10Le)&&(16..=320).contains(&s.width)&&(16..=240).contains(&s.height)&&s.width%2==0&&s.height%2==0}
+const EXTRA:[(PixelId,&str,&str,&str);3]=[
+ (PixelId::Yuv422p10Le,"42210","rusty_vp9.vp9.temporal42210.decode","altref-temporal-42210"),
+ (PixelId::Yuv420p12Le,"42012","rusty_vp9.vp9.temporal42012.decode","altref-temporal-42012"),
+ (PixelId::Yuv444p12Le,"44412","rusty_vp9.vp9.temporal44412.decode","altref-temporal-44412")
+];
+fn profile_name(fmt:PixelId)->Option<&'static str>{
+ match fmt{PixelId::Yuv420p8=>Some(PROFILE),PixelId::Yuv420p10Le=>Some(PROFILE10),_=>EXTRA.iter().find(|x|x.0==fmt).map(|x|x.3)}
+}
+fn profile(s:VideoShape)->bool{profile_name(s.format).is_some()&&(16..=320).contains(&s.width)&&(16..=240).contains(&s.height)&&s.width%2==0&&s.height%2==0}
 fn shape_for(c:&OpenConfig)->Option<VideoShape>{
     let s=c.stream();
     if c.direction()!=Direction::Decode||c.threads()!=1||c.options().is_some()||s.kind()!=MediaKind::Video||
@@ -31,7 +39,7 @@ fn shape_for(c:&OpenConfig)->Option<VideoShape>{
     let MediaParams::Video(v)=&p.media else{return None};
     if v.nominal_fps!=FrameRate::new(25,1).ok(){return None}
     let z=v.coded?;let shape=VideoShape{width:z.width,height:z.height,format:v.pixel_id?};
-    (profile(shape)&&matches!(&p.coding.profile,Some(ProfileId::Named(x)) if x==if shape.format==PixelId::Yuv420p10Le{PROFILE10}else{PROFILE})).then_some(shape)
+    (profile(shape)&&matches!(&p.coding.profile,Some(ProfileId::Named(x)) if Some(x.as_str())==profile_name(shape.format))).then_some(shape)
 }
 struct Bits<'a>(&'a [u8],usize);
 impl Bits<'_>{
@@ -56,19 +64,19 @@ fn split(data:&[u8])->Result<Vec<&[u8]>>{
  if len==0{return Err(bad("VP9 empty superframe component"))}out.push(&data[pos..next]);pos=next;}
  if pos!=end{return Err(bad("VP9 superframe index incomplete coverage"))}Ok(out)
 }
-/// Profile 0 (8-bit) or Profile 2 (10-bit), BT.601 limited-range, fixed geometry. Parse allocation-driving
+/// Explicit negotiated Profile 0/2/3, BT.601 limited-range, fixed geometry. Parse allocation-driving
 /// fields of every hidden and shown frame before submitting the superframe.
 fn frame_header(data:&[u8],s:VideoShape,refs:u8)->Result<(bool,bool,bool,u8)>{
  let mut b=Bits(data,0);if b.take(2)?!=2{return Err(bad("VP9 frame marker"))}
- let high=s.format==PixelId::Yuv420p10Le; if b.take(2)?!=u32::from(high){return Err(unsupported("VP9 temporal negotiated profile mismatch"))}
+ let depth=crate::vp9_decode10::bit_depth(s); let extra=crate::vp9_decode10::extra_profile_bit(s); if b.take(2)?!=crate::vp9_decode10::prefix_bits(s)||(extra&&b.take(1)?!=0){return Err(unsupported("VP9 temporal negotiated profile mismatch"))}
  if b.take(1)?!=0{
-  let i=b.take(3)?;if data.len()!=1||refs&(1<<i)==0{return Err(bad("VP9 show-existing missing ref or trailing bytes"))}return Ok((false,true,true,refs))
+  let i=b.take(3)?;if data.len()!=if extra{2}else{1}||(extra&&b.take(7)?!=0)||refs&(1<<i)==0{return Err(bad("VP9 show-existing missing ref or trailing bytes"))}return Ok((false,true,true,refs))
  }
  let key=b.take(1)?==0;let show=b.take(1)?!=0;let resilient=b.take(1)?!=0;
  let refresh=if key{
   if !show{return Err(unsupported("VP9 hidden keyframe"))}if b.take(24)?!=0x498342{return Err(bad("VP9 sync code"))}
-  if high&&b.take(1)?!=0{return Err(unsupported("VP9 temporal requires 10-bit not 12-bit"))}
-  if b.take(3)?!=1||b.take(1)?!=0{return Err(unsupported("VP9 requires BT.601 limited range"))}b.geometry(s)?;255
+  if depth>8&&b.take(1)?!=u32::from(depth==12){return Err(unsupported("VP9 temporal negotiated bit depth mismatch"))}
+  if b.take(3)?!=1||b.take(1)?!=0{return Err(unsupported("VP9 requires BT.601 limited range"))}if crate::vp9_decode10::explicit_chroma(s)&&((b.take(1)?,b.take(1)?)!=crate::vp9_decode10::subsampling(s)||b.take(1)?!=0){return Err(unsupported("VP9 temporal chroma mismatch"))}b.geometry(s)?;255
  }else{
   if refs==0{return Err(bad("VP9 epoch requires initial keyframe"))}
   if !show&&b.take(1)?!=0{return Err(unsupported("VP9 hidden intra-only frame"))}
@@ -99,7 +107,7 @@ fn payload(d:&mut Vp9Decoder,s:VideoShape,data:&[u8],pts:i64)->Result<Vec<u8>>{
  ||f.planes.len()!=3||f.strides.len()!=3{return Err(bad("VP9 frame layout/timing mismatch"))}
  let mut out=Vec::new();out.try_reserve_exact(s.bytes()?).map_err(|_|limit("VP9 output allocation"))?;
  for i in 0..3{let p=s.format.plane_shape(i,s.width as usize,s.height as usize)?;
- if f.strides[i]!=p.row_bytes||f.planes[i].len()!=p.tight_bytes||(s.format==PixelId::Yuv420p10Le&&f.planes[i].chunks_exact(2).any(|p|p[1]>3)){return Err(bad("VP9 plane extent"))}out.extend_from_slice(&f.planes[i]);}
+ if f.strides[i]!=p.row_bytes||f.planes[i].len()!=p.tight_bytes||(crate::vp9_decode10::bit_depth(s)>8&&f.planes[i].chunks_exact(2).any(|p|p[1]>=1<<(crate::vp9_decode10::bit_depth(s)-8))){return Err(bad("VP9 plane extent"))}out.extend_from_slice(&f.planes[i]);}
  if !matches!(d.next_frame(),Err(Error::Again)){return Err(bad("VP9 extra output"))} Ok(out)
 }
 struct Native(MemoryBudget, PixelId);
@@ -138,19 +146,23 @@ impl CodecBackend<Packet,Frame> for Session{
  self.failed=true;self.dec.flush();if !matches!(self.dec.next_frame(),Err(Error::Eof)){return Err(bad("VP9 unexpected tail"))}self.ended=true;self.failed=false;Ok(())}
  fn discard(&mut self,_:Epoch)->Result<()>{*self=Self::new(self.shape,self.budget.clone());Ok(())}
 }
-pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{for (id,fmt) in [(ID,PixelId::Yuv420p8),(ID10,PixelId::Yuv420p10Le)] { b.register(Capability::new(id.into(),"vp9".into(),vec![],MediaKind::Video,Operation::Decode,Provider::NativeRust,"0.4.0".into(),0,Availability::DeclaredAvailable)?,Factory::Decode(Box::new(Native(budget.clone(),fmt))))?; }Ok(())}
+pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{for (id,fmt) in [(ID,PixelId::Yuv420p8),(ID10,PixelId::Yuv420p10Le)].into_iter().chain(EXTRA.iter().map(|x|(x.2,x.0))) { b.register(Capability::new(id.into(),"vp9".into(),vec![],MediaKind::Video,Operation::Decode,Provider::NativeRust,"0.4.0".into(),0,Availability::DeclaredAvailable)?,Factory::Decode(Box::new(Native(budget.clone(),fmt))))?; }Ok(())}
 fn fixture_config(s:VideoShape,rate:Option<FrameRate>)->Result<OpenConfig>{
     use fm_core::params::{CodecParams,CodedSize,VideoParams};
     use fm_core::provider::BackendPolicy;
     use fm_core::stream::StreamOptions;
     OpenConfig::new(fm_core::StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Video,"vp9",StreamOptions{
         time_base:Some(clock()),params:Some(CodecParams{media:MediaParams::Video(VideoParams{
-            coded:Some(CodedSize{width:s.width,height:s.height}),pixel_id:Some(s.format),nominal_fps:rate}),coding:fm_core::params::CodingHints{profile:Some(ProfileId::Named(if s.format==PixelId::Yuv420p10Le{PROFILE10}else{PROFILE}.into())),..Default::default()}}),..Default::default()})?,
+            coded:Some(CodedSize{width:s.width,height:s.height}),pixel_id:Some(s.format),nominal_fps:rate}),coding:fm_core::params::CodingHints{profile:Some(ProfileId::Named(profile_name(s.format).ok_or_else(||unsupported("VP9 temporal format"))?.into())),..Default::default()}}),..Default::default()})?,
             Direction::Decode,BackendPolicy::Exact(Provider::NativeRust),1)
 }
 /// Complete packet boundaries: repeat BE32 length followed by exactly one VP9 frame.
 pub fn fixture_decode(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>{fixture(w,h,count,input,PixelId::Yuv420p8,ID)}
 pub fn fixture_decode10(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>{fixture(w,h,count,input,PixelId::Yuv420p10Le,ID10)}
+pub fn fixture_profile35(pixel:&str,w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>> {
+ let &(fmt,_,id,_)=EXTRA.iter().find(|x|x.1==pixel).ok_or_else(||unsupported("VP9 temporal unsupported additional profile"))?;
+ fixture(w,h,count,input,fmt,id)
+}
 fn fixture(w:u32,h:u32,count:usize,mut input:&[u8],format:PixelId,id:&str)->Result<Vec<u8>>{
  use fm_core::codec::{Decoder,PushOutcome};use fm_core::provider::Instance;
  let s=VideoShape{width:w,height:h,format};if !profile(s)||!(1..=MAX_FRAMES).contains(&count){return Err(unsupported("VP9 fixture shape/count"))}
@@ -203,6 +215,18 @@ fn se()->Vec<u8>{bytes("8c")}
  assert!(frame_header(&[0x9c],high,0).is_err());
  // Profile 2 keyframe byte 0x92, sync, 12-bit flag set.
  assert!(frame_header(&[0x92,0x49,0x83,0x42,0x80],high,0).is_err());
+ }
+ #[test]fn extra_profile_selection_and_show_existing_padding(){
+ let high3=VideoShape{format:PixelId::Yuv444p12Le,..s()};
+ let high2=VideoShape{format:PixelId::Yuv420p12Le,..s()};
+ assert!(shape_for(&fixture_config(high3,FrameRate::new(25,1).ok()).unwrap()).is_some());
+ assert!(header(&k(),high3,0).is_err());
+ assert_eq!(frame_header(&[0xb6,0],high3,255).unwrap(),(false,true,true,255));
+ assert_eq!(frame_header(&[0x9c],high2,255).unwrap(),(false,true,true,255));
+ assert!(frame_header(&[0xb6,1],high3,255).is_err());
+ assert!(frame_header(&[0xb6],high3,255).is_err());
+ assert!(frame_header(&[0xbe,0],high3,255).is_err());
+ assert!(frame_header(&[0xb6,0],high2,255).is_err());
  }
  #[test]fn actual_decode_backpressure_retry_and_reset(){
   let b=MemoryBudget::new(4*1024*1024);let mut d=Session::new(s(),b.clone());

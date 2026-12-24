@@ -1,0 +1,72 @@
+{
+  "profile": "VP9 Profile 3 yuv444p12le temporal superframe decoder, independently generated hidden ALTREF and show-existing",
+  "hashes": {
+    "candidate": "438313dd15727ac17104b8dedc4b86cb9d3d504f705e0a1f9101f37874eccb61",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+    "fixture_generator": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+  },
+  "cases": [
+    {
+      "w": 96,
+      "h": 64,
+      "n": 24,
+      "alt_ref": 1,
+      "hidden": 5,
+      "show_existing": 0,
+      "keys": 1,
+      "closed_restarts": 0,
+      "bytes": 884736,
+      "peak": 0,
+      "rms": 0.0,
+      "decoded_sha": "317a4e1356fe5628a59176d2659783e520978c706981992403017f973fde4248",
+      "ivf_sha": "15ac5b25953b2eacc13b557fed92e056b26990979cd1dad86c47b187ecc7da7c"
+    },
+    {
+      "w": 160,
+      "h": 96,
+      "n": 32,
+      "alt_ref": 2,
+      "hidden": 14,
+      "show_existing": 14,
+      "keys": 1,
+      "closed_restarts": 0,
+      "bytes": 2949120,
+      "peak": 0,
+      "rms": 0.0,
+      "decoded_sha": "5dadb21599b18e3a31036fefa4734b52fb9f027af042ea27f4bf0cbbdb15ec42",
+      "ivf_sha": "99db12da2c5cf707032b6afb9927e8260691ecdf1fb3898c2f71fad46288cea0"
+    },
+    {
+      "w": 160,
+      "h": 96,
+      "n": 32,
+      "alt_ref": 6,
+      "hidden": 12,
+      "show_existing": 12,
+      "keys": 2,
+      "closed_restarts": 1,
+      "bytes": 2949120,
+      "peak": 0,
+      "rms": 0.0,
+      "decoded_sha": "a956301551ca97fa130d7884f27bc7073e7db5d67766891b2df3f313979404f2",
+      "ivf_sha": "a50401c1275e703b80008dfe1d41d1d8f9ee57d0f5dc7ed66e27fb6dcd18bad6"
+    }
+  ],
+  "rejected": [
+    "first-inter",
+    "first-show-existing",
+    "wrong-shape",
+    "truncated",
+    "trailing",
+    "hidden-only",
+    "multiple-shown",
+    "index-mismatch",
+    "frame-cap",
+    "wrong-depth/chroma"
+  ],
+  "frames": 88,
+  "hidden": 31,
+  "show_existing": 26,
+  "bytes": 6782976
+}
