@@ -258,8 +258,12 @@ dependencies = [
  "oxideav-dts",
  "oxideav-h263",
  "oxideav-h265",
+ "oxideav-h266",
  "oxideav-mpeg4video",
+ "oxideav-ogg",
+ "oxideav-pixfmt",
  "oxideav-theora",
+ "oxideav-vorbis",
  "oxideav-vp8",
  "oxideav-wavpack",
  "rav1e",
@@ -538,10 +542,38 @@ dependencies = [
 ]
 
 [[package]]
+name = "oxideav-h266"
+version = "0.0.10"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6ba9bdddb7efe158b4ec33cd016161f344b779ec1456102ddb2d275e5de95a5c"
+dependencies = [
+ "oxideav-core",
+ "oxideav-pixfmt",
+]
+
+[[package]]
 name = "oxideav-mpeg4video"
 version = "0.1.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d97ea47f6613029b60f1f743dda10dddc4bc993f7259f2ec52577e6c3dbeb384"
+dependencies = [
+ "oxideav-core",
+]
+
+[[package]]
+name = "oxideav-ogg"
+version = "0.1.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b2f64e5e8b7ca99ce6e7ad4cab064cd554d1c4c1161eea015cbcb12b9c5ced0d"
+dependencies = [
+ "oxideav-core",
+]
+
+[[package]]
+name = "oxideav-pixfmt"
+version = "0.1.11"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fc833c0153f85ac063618f3b346f3381de83b048b67376b8bcb85ceb25deaed6"
 dependencies = [
  "oxideav-core",
 ]
@@ -553,6 +585,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a281972a3686302a189a2170646890066808e15309e0440539f0f4da068792f5"
 dependencies = [
  "oxideav-core",
+]
+
+[[package]]
+name = "oxideav-vorbis"
+version = "0.0.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "08878d1ec255f403363cad0a42273cbea90c01b817d49e45ad8ec13416b9e913"
+dependencies = [
+ "oxideav-core",
+ "oxideav-ogg",
 ]
 
 [[package]]

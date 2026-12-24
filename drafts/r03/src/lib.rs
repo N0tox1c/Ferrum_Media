@@ -60,7 +60,10 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     hevc_sequence_encode28::register(&mut b,budget)?;
     mpeg4_ip28::register(&mut b,budget)?;
     dts28::register(&mut b,budget)?;
+    dts_encode29::register(&mut b,budget)?;
+    vorbis_encode29::register(&mut b,budget)?;
     theora28::register(&mut b,budget)?;
+    theora_sequence29::register(&mut b,budget)?;
     Ok(b.freeze())
 }
 
@@ -211,3 +214,10 @@ pub mod pcm_rechunk28;
 pub mod dts28;
 
 pub mod theora28;
+
+pub mod hevc_main10_encode29;
+pub mod theora_sequence29;
+pub mod metadata_bsf29;
+pub mod dts_encode29;
+pub mod vorbis_encode29;
+pub mod vvc_encode29;

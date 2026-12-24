@@ -1,0 +1,34 @@
+{
+  "result": "PASS",
+  "unchanged_prior_packages": 127,
+  "new": [
+    {
+      "package": "oxideav-ogg-0.1.9",
+      "archive_sha256": "b2f64e5e8b7ca99ce6e7ad4cab064cd554d1c4c1161eea015cbcb12b9c5ced0d",
+      "checked_members": 65,
+      "omissions": 0,
+      "result": "PASS"
+    },
+    {
+      "package": "oxideav-vorbis-0.0.12",
+      "archive_sha256": "08878d1ec255f403363cad0a42273cbea90c01b817d49e45ad8ec13416b9e913",
+      "checked_members": 89,
+      "omissions": 0,
+      "result": "PASS"
+    },
+    {
+      "package": "oxideav-h266-0.0.10",
+      "archive_sha256": "6ba9bdddb7efe158b4ec33cd016161f344b779ec1456102ddb2d275e5de95a5c",
+      "checked_members": 123,
+      "omissions": 0,
+      "result": "PASS"
+    },
+    {
+      "package": "oxideav-pixfmt-0.1.11",
+      "archive_sha256": "fc833c0153f85ac063618f3b346f3381de83b048b67376b8bcb85ceb25deaed6",
+      "checked_members": 70,
+      "omissions": 0,
+      "result": "PASS"
+    }
+  ]
+}

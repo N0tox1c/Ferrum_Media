@@ -234,6 +234,20 @@ fn run(args:&[String])->Result<Vec<u8>> {
         }
         return Ok(out.into_bytes())
     }
+    if args.len()==4&&args[0]=="vorbis-encode"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad Vorbis rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad Vorbis channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad Vorbis PTS"))?;
+        let input=read_bound(fm_r03_draft::vorbis_encode29::MAX_INPUT)?;
+        return fm_r03_draft::vorbis_encode29::fixture_encode(rate,channels,pts,&input);
+    }
+    if args.len()==4&&args[0]=="dts-core-encode"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad DTS rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad DTS channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad DTS PTS"))?;
+        let input=read_bound(4*1024*1024)?;
+        return fm_r03_draft::dts_encode29::fixture(rate,channels,pts,&input);
+    }
     if args.len()==4&&args[0]=="dts-decode"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad DTS rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad DTS channels"))?;
@@ -473,6 +487,22 @@ fn run(args:&[String])->Result<Vec<u8>> {
         return Ok(out);
     }
 
+    if args.len()==4&&args[0]=="theora-sequence-encode"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        let input=read_bound(16*1024*1024)?;
+        return fm_r03_draft::theora_sequence29::fixture_encode(w,h,n,&input);
+    }
+    if args.len()==2&&args[0]=="opus-gain"{
+        let gain=args[1].parse::<i16>().map_err(|_|invalid("bad Opus gain"))?;
+        return fm_r03_draft::metadata_bsf29::fixture_opus(gain,&read_bound(1024*1024)?);
+    }
+    if args.len()==3&&args[0]=="vp9-color"{
+        let color=args[1].parse::<u8>().map_err(|_|invalid("bad VP9 color"))?;
+        let full=match args[2].as_str(){"0"=>false,"1"=>true,_=>return Err(invalid("bad VP9 range"))};
+        return fm_r03_draft::metadata_bsf29::fixture_vp9(color,full,&read_bound(16*1024*1024)?);
+    }
     if args.len()==4&&matches!(args[0].as_str(),"theora-encode"|"theora-decode"){
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;

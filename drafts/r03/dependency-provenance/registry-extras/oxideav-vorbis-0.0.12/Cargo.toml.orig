@@ -1,0 +1,26 @@
+[package]
+name = "oxideav-vorbis"
+version = "0.0.12"
+edition = "2021"
+rust-version = "1.80"
+license = "MIT"
+repository = "https://github.com/OxideAV/oxideav-vorbis"
+authors = ["Mark Karpeles"]
+description = "Pure-Rust Ogg/Vorbis I audio codec — sample-exact streaming decoder and a psychoacoustic whole-stream encoder, clean-room from the Vorbis I specification."
+
+readme = "README.md"
+homepage = "https://github.com/OxideAV/oxideav-vorbis"
+keywords = ["multimedia", "audio", "vorbis", "ogg", "codec"]
+categories = ["multimedia::encoding", "multimedia::audio"]
+
+[dependencies]
+oxideav-core = "0.1"
+# RFC 3533 Ogg page transport (framing, lacing, CRC, pagination). The
+# Vorbis-specific §A.2 mapping rules (header ordering, granule
+# semantics, end-trim) stay in this crate; the codec-agnostic
+# container layer is the sibling's job. Unconditional: this crate has
+# no feature gating (`oxideav-core` is already an unconditional dep)
+# and `encode_pcm_to_ogg` / `decode_ogg_to_pcm` are core standalone
+# entry points, so there is no configuration in which the container
+# layer is trimmable.
+oxideav-ogg = "0.1"

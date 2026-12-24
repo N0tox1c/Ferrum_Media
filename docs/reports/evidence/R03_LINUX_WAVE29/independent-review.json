@@ -1,0 +1,145 @@
+{
+  "result": "PASS_BOUNDED_LINUX_SCOPE",
+  "release": "OPEN",
+  "scope": "independent Linux x86_64 Rust 1.85.1 debug offline",
+  "candidate_sha256": "1763bca4b046a86a6808d1862182c69bdab11a01b1d16ddcd8e2e29686695e20",
+  "tests": {
+    "passed": 446,
+    "failed": 0,
+    "ignored": 0
+  },
+  "manifest_sha256": "a4652c2e0f1bc46d9047352c789381d4528fa7e0644b4219eb0c78a0033c39c5",
+  "manifest_paths": 7302,
+  "catalog_rows": 215,
+  "unique_directions": 198,
+  "parser_profiles": 13,
+  "bsf_profiles": 18,
+  "oracle_invocations": 30,
+  "grouped": 544,
+  "separate_rejections": 234,
+  "counts": {
+    "wavpack26": [
+      150,
+      8
+    ],
+    "vp_parser25": [
+      6,
+      6
+    ],
+    "hevc_encode27": [
+      5,
+      4
+    ],
+    "hevc_crop16": [
+      6,
+      18
+    ],
+    "dts28": [
+      6,
+      5
+    ],
+    "pcm_rechunk28": [
+      96,
+      6
+    ],
+    "dts_parser25": [
+      45,
+      8
+    ],
+    "theora28": [
+      6,
+      7
+    ],
+    "hevc_main10_15": [
+      4,
+      12
+    ],
+    "hevc_main10_encode29": [
+      4,
+      4
+    ],
+    "vvc_encode29": [
+      3,
+      5
+    ],
+    "hevc_sequence_encode28": [
+      4,
+      4
+    ],
+    "opus_parser25": [
+      26,
+      9
+    ],
+    "vp9_superframe11": [
+      6,
+      3
+    ],
+    "metadata29": [
+      56,
+      6
+    ],
+    "wave07": [
+      15,
+      0
+    ],
+    "extract_extra25": [
+      8,
+      16
+    ],
+    "vorbis_encode29": [
+      6,
+      9
+    ],
+    "hevc_gop17": [
+      4,
+      21
+    ],
+    "hevc_parser14": [
+      4,
+      4
+    ],
+    "hevc_sequence13": [
+      3,
+      16
+    ],
+    "hevc_main10_sequence15": [
+      4,
+      21
+    ],
+    "packet_bsf25": [
+      15,
+      0
+    ],
+    "hevc_main10_parser17": [
+      4,
+      5
+    ],
+    "wave06": [
+      16,
+      0
+    ],
+    "framing27": [
+      22,
+      6
+    ],
+    "hevc_crop_sequence16": [
+      4,
+      21
+    ],
+    "theora_sequence29": [
+      4,
+      4
+    ],
+    "dts_encode29": [
+      8,
+      6
+    ],
+    "hevc_decode10": [
+      4,
+      0
+    ]
+  },
+  "admission": "PASS",
+  "findings": [],
+  "review_closure": "Stale BSF test count fixed to 18, explicit new IDs. VVC uses direct PictureBuffer/IDR encoder; no pixfmt converter use, optional bench/nightly feature disabled; no blanket dependency safety claim. VP9 temporary copy quota preflight added."
+}

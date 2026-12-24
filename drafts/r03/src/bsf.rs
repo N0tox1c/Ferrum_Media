@@ -27,7 +27,7 @@ impl BsfCatalog {
         b.register(Capability::new("native.extract_extradata".into(),"extract_extradata".into(),vec![],
             MediaKind::Video,Operation::BitstreamFilter,Provider::NativeRust,
             env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?)?;
-        for (name,media) in [("chomp",MediaKind::Data),("remove_extra",MediaKind::Video),("av1_metadata",MediaKind::Video),("h264_metadata",MediaKind::Video),("hevc_metadata",MediaKind::Video),("filter_units",MediaKind::Video),("mov2textsub",MediaKind::Subtitle),("text2movsub",MediaKind::Subtitle),("mpeg2_metadata",MediaKind::Video),("pcm_rechunk",MediaKind::Audio)] {
+        for (name,media) in [("chomp",MediaKind::Data),("remove_extra",MediaKind::Video),("av1_metadata",MediaKind::Video),("h264_metadata",MediaKind::Video),("hevc_metadata",MediaKind::Video),("filter_units",MediaKind::Video),("mov2textsub",MediaKind::Subtitle),("text2movsub",MediaKind::Subtitle),("mpeg2_metadata",MediaKind::Video),("pcm_rechunk",MediaKind::Audio),("opus_metadata",MediaKind::Audio),("vp9_metadata",MediaKind::Video)] {
             b.register(Capability::new(format!("native.{name}"),name.into(),vec![],
                 media,Operation::BitstreamFilter,Provider::NativeRust,
                 env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?)?;
@@ -35,6 +35,16 @@ impl BsfCatalog {
         Ok(Self{registry:b.freeze()})
     }
     pub fn descriptors(&self)->&[Capability]{self.registry.list()}
+    pub fn open_opus_gain(&self,name:&str,head:&[u8],gain:i16,budget:fm_core::MemoryBudget,stream:StreamId,epoch:Epoch)->Result<crate::metadata_bsf29::OpusGain>{
+        let d=self.registry.select(name,MediaKind::Audio,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
+        if d.id()!="native.opus_metadata"{return Err(MediaError::new(ErrorKind::Unsupported,"wrong Opus metadata profile"));}
+        crate::metadata_bsf29::OpusGain::new(head,gain,budget,stream,epoch)
+    }
+    pub fn open_vp9_color(&self,name:&str,color:u8,full:bool,budget:fm_core::MemoryBudget,stream:StreamId,epoch:Epoch)->Result<crate::metadata_bsf29::Vp9Color>{
+        let d=self.registry.select(name,MediaKind::Video,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
+        if d.id()!="native.vp9_metadata"{return Err(MediaError::new(ErrorKind::Unsupported,"wrong VP9 metadata profile"));}
+        crate::metadata_bsf29::Vp9Color::new(color,full,budget,stream,epoch)
+    }
     pub fn open_pcm_rechunk(&self,name:&str,channels:u16,rate:u32,samples:usize,budget:fm_core::MemoryBudget,stream:StreamId,epoch:Epoch)->Result<crate::pcm_rechunk28::Rechunk>{
         let d=self.registry.select(name,MediaKind::Audio,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
         if d.id()!="native.pcm_rechunk"{return Err(MediaError::new(ErrorKind::Unsupported,"wrong PCM rechunk profile"));}
@@ -203,8 +213,10 @@ mod tests{
     fn registered_exact_selection_configuration_epoch_and_zero_copy(){
         let c=BsfCatalog::new().unwrap();
         assert!(c.descriptors().iter().any(|d|d.id()=="native.extract_extradata"));
-        assert_eq!(c.descriptors().len(),16);
+        assert_eq!(c.descriptors().len(),18);
         assert!(c.descriptors().iter().any(|d|d.id()=="native.pcm_rechunk"));
+        assert!(c.descriptors().iter().any(|d|d.id()=="native.opus_metadata"));
+        assert!(c.descriptors().iter().any(|d|d.id()=="native.vp9_metadata"));
         for id in ["native.text2movsub","native.mov2textsub","native.mpeg2_metadata"]{assert!(c.descriptors().iter().any(|d|d.id()==id));}
         for id in ["native.h264_metadata","native.hevc_metadata","native.filter_units"]{assert!(c.descriptors().iter().any(|d|d.id()==id));}
         assert!(c.open("unknown",StreamId(1),Epoch(0)).is_err());

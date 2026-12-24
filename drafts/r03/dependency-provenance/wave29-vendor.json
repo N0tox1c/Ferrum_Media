@@ -1,0 +1,64 @@
+{
+  "lock_sha256": "3ba5ff67a7845fe05f70f4799abeced9fad8acd70c928a4d1b4bd3c6c4b8c739",
+  "new_registry_packages": [
+    {
+      "archive_sha256": "08878d1ec255f403363cad0a42273cbea90c01b817d49e45ad8ec13416b9e913",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": null,
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "oxideav-vorbis-0.0.12",
+      "proc_macro": false,
+      "published_members_verified": 89,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "a5a9e8feb276289c8f9957dcee0ed5143d71e184ce2e5027f676f865bf0dd4dc"
+    },
+    {
+      "archive_sha256": "b2f64e5e8b7ca99ce6e7ad4cab064cd554d1c4c1161eea015cbcb12b9c5ced0d",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": null,
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "oxideav-ogg-0.1.9",
+      "proc_macro": false,
+      "published_members_verified": 65,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "4c0223a84c18164b1fbecf588b7438381b7ecef0203864b1bdde956713a1b266"
+    },
+    {
+      "archive_sha256": "6ba9bdddb7efe158b4ec33cd016161f344b779ec1456102ddb2d275e5de95a5c",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": null,
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "oxideav-h266-0.0.10",
+      "proc_macro": false,
+      "published_members_verified": 123,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "b306dfa54b2de10b77bc041f840ab5a1c25053daa138bc238980b87aabd90dba"
+    },
+    {
+      "archive_sha256": "fc833c0153f85ac063618f3b346f3381de83b048b67376b8bcb85ceb25deaed6",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": null,
+      "features_linux": [],
+      "intentional_omissions": [],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "oxideav-pixfmt-0.1.11",
+      "proc_macro": false,
+      "published_members_verified": 70,
+      "shipped_registry_extras": 2,
+      "shipped_vendor_manifest_sha256": "1e40d4c2c12ddbcc767b0dc790b0d03be9db087731de924e635b950b7170db28"
+    }
+  ],
+  "omissions": [],
+  "prior_lock_sha256": "c77a19c14003843a41e8c72361719fa6ce168da28cb86ed49206f829a71c9c8e",
+  "profile": "Linux x86_64 Rust 1.85.1 offline; native Vorbis packet encode, Ogg test-fixture packaging only, independent bounded VVC transform intra encode, Pixfmt featureless transitive"
+}

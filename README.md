@@ -539,3 +539,14 @@ and PCM rechunk BSF. Two exact MIT source admissions, unchanged prior lock
 graph. Linux debug/release each 435/435 tests, 2,886/2,886 scenario checks
 (2,063 grouped + 823 separate rejections); independent review PASS.
 Full R03 OPEN. See [Wave28 report](docs/reports/R03_PREPARATION_28.md).
+
+### R03 mainstream codec wave 29 (isolated)
+
+198 distinct mapped native Rust codec directions / 215 registered profiles;
+13 parser and 18 BSF registrations. Added bounded VVC independent 10-bit
+IDR encode, Vorbis I whole-stream encode and DTS Core raw encode; expanded
+HEVC Main10 still and Theora GOP8 inter encode; Opus gain and VP9 color BSFs.
+Four exact MIT source admissions, unchanged prior lock graph. Linux
+debug/release each 446/446 tests, 3,001/3,001 scenario checks (2,144 grouped
++ 857 separate rejections); independent review PASS. Full R03 OPEN.
+See [Wave29 report](docs/reports/R03_PREPARATION_29.md).

@@ -1,0 +1,203 @@
+{
+  "scope": "H.264 bounded independent IDR encode only, no decoder/inter-frame/codec-wide parity",
+  "reference_decoder": "h264",
+  "sha256": {
+    "candidate": "5e3dc3277213592feed2cf410a339b7207babcebc5d6afa40f400ec55d0e5694",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "cases": [
+    {
+      "name": "h264-idr:16x16",
+      "result": "PASS",
+      "sample_bytes": 384,
+      "coded_bytes": 158,
+      "nal_types": [
+        7,
+        8,
+        5
+      ],
+      "planes": [
+        {
+          "samples": 256,
+          "peak": 1,
+          "rms": 0.667317390751957
+        },
+        {
+          "samples": 64,
+          "peak": 1,
+          "rms": 0.6614378277661477
+        },
+        {
+          "samples": 64,
+          "peak": 1,
+          "rms": 0.5994789404140899
+        }
+      ],
+      "source_sha256": "92ab407d18ccbe42697fcdefb4036531b567ed13d7d2b82eadecf4b54015e099",
+      "h264_sha256": "f0e2eabe2f5803ebbd4921fbbbc2b7c23eb885941a7e7480d066609e8a85b0c3",
+      "decoded_sha256": "8304fb5c3f55636b10034122deaee1b8e0f5d05a683929f797d5b693b856f41d"
+    },
+    {
+      "name": "h264-idr:34x18",
+      "result": "PASS",
+      "sample_bytes": 918,
+      "coded_bytes": 375,
+      "nal_types": [
+        7,
+        8,
+        5
+      ],
+      "planes": [
+        {
+          "samples": 612,
+          "peak": 2,
+          "rms": 0.6907417628944524
+        },
+        {
+          "samples": 153,
+          "peak": 1,
+          "rms": 0.6262242910851494
+        },
+        {
+          "samples": 153,
+          "peak": 1,
+          "rms": 0.6617465502229884
+        }
+      ],
+      "source_sha256": "ecb5ebb2ea645fbc8cc35b7bf0c0d99373d3704a1f25b1266662e0b1465e5c8e",
+      "h264_sha256": "97ecf7a0b67a08b9232ede8acfea09f88214da193f09a62858701ae4fe53935c",
+      "decoded_sha256": "947d9ed776bd8720fbb5ac61e3fbe9b80a7f2793d6badf9059a1d70d06ba36d7"
+    },
+    {
+      "name": "h264-idr:160x96",
+      "result": "PASS",
+      "sample_bytes": 23040,
+      "coded_bytes": 6971,
+      "nal_types": [
+        7,
+        8,
+        5
+      ],
+      "planes": [
+        {
+          "samples": 15360,
+          "peak": 5,
+          "rms": 0.6485661268007552
+        },
+        {
+          "samples": 3840,
+          "peak": 2,
+          "rms": 0.6044539546841705
+        },
+        {
+          "samples": 3840,
+          "peak": 2,
+          "rms": 0.5590169943749475
+        }
+      ],
+      "source_sha256": "ddd7e933a7ec5a88c4f4040cb2bd3bfc70352dfbfd5428045d0321aac88bcba7",
+      "h264_sha256": "5a792dadf76776355e02346133d95b7cc6ad04f642bfba08a80da54f3c5330b1",
+      "decoded_sha256": "29f9f5652cddcccc4c694a92e69e9a837fd68d9708c55ce8bb9d9ddc7c6ff760"
+    },
+    {
+      "name": "h264-idr:640x480",
+      "result": "PASS",
+      "sample_bytes": 460800,
+      "coded_bytes": 128978,
+      "nal_types": [
+        7,
+        8,
+        5
+      ],
+      "planes": [
+        {
+          "samples": 307200,
+          "peak": 5,
+          "rms": 0.6218017125994963
+        },
+        {
+          "samples": 76800,
+          "peak": 3,
+          "rms": 0.5690017757734447
+        },
+        {
+          "samples": 76800,
+          "peak": 3,
+          "rms": 0.5348164599498909
+        }
+      ],
+      "source_sha256": "23b533d1a32bd2a4dda5abf3e7bb895926366265ec238cb570e7778415db054c",
+      "h264_sha256": "d931cda9f90ad2e6c2817ffa0a0d8100c58dd7cee9e295e4ec4ee2b57605881f",
+      "decoded_sha256": "7d2b8155e64b57786422370d1641e27f96a581d1a401aad64b0f0abc330cde7a"
+    },
+    {
+      "name": "h264-idr:noise-64x64",
+      "result": "PASS",
+      "sample_bytes": 6144,
+      "coded_bytes": 6645,
+      "nal_types": [
+        7,
+        8,
+        5
+      ],
+      "planes": [
+        {
+          "samples": 4096,
+          "peak": 4,
+          "rms": 1.0621552749598338
+        },
+        {
+          "samples": 1024,
+          "peak": 3,
+          "rms": 1.0874820400815821
+        },
+        {
+          "samples": 1024,
+          "peak": 3,
+          "rms": 1.0666280103672507
+        }
+      ],
+      "source_sha256": "f8b4345d84b6144ba1575f5d2363ad976b672db2900d20b2401b801e2cb9f4ae",
+      "h264_sha256": "d347c3036c01e09144067a47ec8c264df1b8e7a0acb76eab8b91be3a7b23212c",
+      "decoded_sha256": "70a701d8c720c3ce7186bd9fe0b141be512abd784fadb2b9dd9886f700343649"
+    },
+    {
+      "name": "h264-idr:own-decode",
+      "result": "PASS",
+      "coded_bytes": 1830,
+      "sample_bytes": 6144,
+      "h264_sha256": "9a1c25898d1efef158a8e13fc95b6987d8af6af2352cace7919b99179791285b",
+      "decoded_sha256": "37ef8d467fd02ddcc6d38ce02b108fad674f6de04e3d54c17d296e70a7afd489"
+    },
+    {
+      "name": "h264-idr:concat-three",
+      "result": "PASS",
+      "coded_bytes": 19963,
+      "sample_bytes": 69120,
+      "h264_sha256": "070fd900a675006bce4f51fd51c5fce0cdcd6de0a2b3dfbd5b8fc8aa8908dd69",
+      "decoded_sha256": "bcfe10969b2de4c4169b835116d0b23c689130ecb613449863cbb2c07389796f"
+    },
+    {
+      "name": "h264-reject:odd",
+      "result": "PASS",
+      "scope": "CLI profile self-regression"
+    },
+    {
+      "name": "h264-reject:over-limit",
+      "result": "PASS",
+      "scope": "CLI profile self-regression"
+    },
+    {
+      "name": "h264-reject:chroma",
+      "result": "PASS",
+      "scope": "CLI profile self-regression"
+    },
+    {
+      "name": "h264-reject:extent",
+      "result": "PASS",
+      "scope": "CLI profile self-regression"
+    }
+  ],
+  "passed": 11
+}
