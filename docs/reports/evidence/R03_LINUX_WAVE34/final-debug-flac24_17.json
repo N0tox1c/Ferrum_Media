@@ -1,0 +1,72 @@
+{
+  "profile": "FLAC native PCM24 mono/stereo; no container claim",
+  "candidate": "ebe036390704fbe1adec0d9b8baad1a4a672e9e760e723d3e2fe86b6073f9ae5",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "channels": 1,
+      "pattern": "edges",
+      "frames": 257,
+      "packets": 1,
+      "native_frame_bytes": 782,
+      "raw_sha": "c0ea705ee6ff39a36063b2867b7cdc6e3dfa6f36ddc0e3f2535257cfd8fc6056"
+    },
+    {
+      "channels": 1,
+      "pattern": "smooth",
+      "frames": 2048,
+      "packets": 2,
+      "native_frame_bytes": 1235,
+      "raw_sha": "0231e7c8a8c1d24b95f620f41bd6592aeafca796bda3a6e6d2dc7e23c71aff01"
+    },
+    {
+      "channels": 1,
+      "pattern": "noise",
+      "frames": 4096,
+      "packets": 4,
+      "native_frame_bytes": 12299,
+      "raw_sha": "35b14cff8d35f0eb3ac6bd7e5ce03a2ec4ce049e34c6349285452ab8b2d18cee"
+    },
+    {
+      "channels": 1,
+      "pattern": "constant",
+      "frames": 1024,
+      "packets": 1,
+      "native_frame_bytes": 14,
+      "raw_sha": "16d187c585c7e3424817593457eec526d9f497c76d8d9c8179a38b08e1c3fc3a"
+    },
+    {
+      "channels": 2,
+      "pattern": "edges",
+      "frames": 257,
+      "packets": 1,
+      "native_frame_bytes": 1554,
+      "raw_sha": "0157d9dd8980f3363eba849160084d68c6c6d4c2b0299575de50be5f4e77aadf"
+    },
+    {
+      "channels": 2,
+      "pattern": "smooth",
+      "frames": 2048,
+      "packets": 2,
+      "native_frame_bytes": 2458,
+      "raw_sha": "7f92fc0025bc669bf5d4554528527fcc53398a9f557964eca0a70d95e5c067e3"
+    },
+    {
+      "channels": 2,
+      "pattern": "noise",
+      "frames": 4096,
+      "packets": 4,
+      "native_frame_bytes": 24588,
+      "raw_sha": "62bd7922c8aceeed5f0bfd104b8f566c9ded98f037505781ebc9e2ea610250c7"
+    },
+    {
+      "channels": 2,
+      "pattern": "constant",
+      "frames": 1024,
+      "packets": 1,
+      "native_frame_bytes": 18,
+      "raw_sha": "ebcfc1880a483d97448f785946756f0cd9e6c00f5c1c3b00653521af1f78245d"
+    }
+  ]
+}

@@ -24,6 +24,9 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     adpcm_smjpeg20::register(&mut b,budget)?;
     ima_encode::register(&mut b,budget)?;
     gsm_encode33::register(&mut b,budget)?;
+    gsm_decode34::register(&mut b,budget)?;
+    psx34::register(&mut b,budget)?;
+    h261_ip_encode34::register(&mut b,budget)?;
     flac::register(&mut b,budget)?;
     msadpcm::register(&mut b,budget)?;
     tta::register(&mut b,budget)?;
@@ -55,6 +58,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     hevc_decode10::register(&mut b,budget)?;
     hevc_sequence13::register(&mut b,budget)?;
     hevc_b32::register(&mut b,budget)?;
+    hevc_b_pyramid34::register(&mut b,budget)?;
     av1_sequence_decode13::register(&mut b,budget)?;
     vp8_sequence13::register(&mut b,budget)?;
     aac_encode10::register(&mut b,budget)?;
@@ -257,3 +261,10 @@ pub mod h263_ip_encode33;
 pub mod j2k_parser33;
 pub mod gsm_encode33;
 pub mod h261_parser33;
+
+pub mod gsm_decode34;
+pub mod h261_ip_encode34;
+pub mod hevc_b_pyramid34;
+pub mod gsm_parser34;
+pub mod jpegapp34;
+pub mod psx34;

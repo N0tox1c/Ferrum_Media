@@ -606,6 +606,47 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let input=read_bound(16*1024*1024)?;
         return fm_r03_draft::h264_sequence11::fixture_encode(w,h,n,&input);
     }
+    if args.len()==4&&args[0]=="psx-decode"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad PSX rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad PSX channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad PSX PTS"))?;
+        return fm_r03_draft::psx34::fixture(rate,channels,pts,&read_bound(32768)?);
+    }
+    if args.len()==4&&args[0]=="vp9-temporal10-decode34"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        return fm_r03_draft::vp9_temporal_decode32::fixture_decode10(w,h,n,&read_bound(16*1024*1024)?);
+    }
+    if args.len()==4&&args[0]=="gsm-libgsm-decode"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad GSM rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad GSM channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad GSM PTS"))?;
+        return fm_r03_draft::gsm_decode34::fixture(rate,channels,pts,&read_bound(67584)?);
+    }
+    if args.len()==4&&args[0]=="h261-ip-encode34"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        return fm_r03_draft::h261_ip_encode34::fixture_encode(w,h,n,&read_bound(16*1024*1024)?);
+    }
+    if args.len()==4&&matches!(args[0].as_str(),"hevc-pyramid-decode"|"hevc-main10-pyramid-decode"){
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        let input=read_bound(16*1024*1024)?;
+        return if args[0]=="hevc-pyramid-decode"{fm_r03_draft::hevc_b_pyramid34::fixture_decode(w,h,n,&input)}else{fm_r03_draft::hevc_b_pyramid34::fixture_decode_main10(w,h,n,&input)};
+    }
+    if args.len()==2&&args[0]=="gsm-parse34"{
+        let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad parser chunk"))?;
+        return fm_r03_draft::gsm_parser34::fixture_parser(chunk,&read_bound(16*1024*1024)?);
+    }
+    if args.len()==4&&args[0]=="av1-hierarchical10-decode34"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        return fm_r03_draft::av1_hierarchical_decode31::fixture_decode10(w,h,n,&read_bound(16*1024*1024)?);
+    }
     if args.len()==4&&args[0]=="gsm-encode"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad GSM rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad GSM channels"))?;
@@ -639,6 +680,9 @@ fn run(args:&[String])->Result<Vec<u8>> {
     }
     if args==["vp9-superframe-merge"]{
         return fm_r03_draft::vp9_merge30::fixture(&read_bound(16*1024*1024)?);
+    }
+    if args.len()==2&&args[0]=="jpegapp34"{
+        return fm_r03_draft::jpegapp34::fixture_hex(&args[1],&read_bound(16*1024*1024)?);
     }
     if args.len()==4&&args[0]=="prores-metadata"{
         let p=args[1].parse::<u8>().map_err(|_|invalid("bad ProRes primaries"))?;

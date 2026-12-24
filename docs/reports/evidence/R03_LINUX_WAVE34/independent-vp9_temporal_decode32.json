@@ -1,0 +1,71 @@
+{
+  "profile": "VP9 Profile 0 fixed I420 temporal superframe decoder, independently generated hidden ALTREF and show-existing",
+  "hashes": {
+    "candidate": "4d8d1e1cd997fde45de024fe05fb820c62f0ba1f48c6e336f4f395c2c11d1964",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+    "fixture_generator": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+  },
+  "cases": [
+    {
+      "w": 96,
+      "h": 64,
+      "n": 24,
+      "alt_ref": 1,
+      "hidden": 5,
+      "show_existing": 0,
+      "keys": 1,
+      "closed_restarts": 0,
+      "bytes": 221184,
+      "peak": 0,
+      "rms": 0.0,
+      "decoded_sha": "7406b06f39ec29fa6aa8d3964d8dc86d2bd25f5b3a3904239ddce9d1ec4447ff",
+      "ivf_sha": "f936a0f3be8d9169f60c87b58756530475743b4c500a6f15fa7cdab18b094421"
+    },
+    {
+      "w": 160,
+      "h": 96,
+      "n": 32,
+      "alt_ref": 2,
+      "hidden": 14,
+      "show_existing": 14,
+      "keys": 1,
+      "closed_restarts": 0,
+      "bytes": 737280,
+      "peak": 0,
+      "rms": 0.0,
+      "decoded_sha": "25abe519928e837cc2789ac141ce94215bede9e935e500864bf281c2987904a1",
+      "ivf_sha": "80187be2f1bea7e9675b76a76a8cd84d104f64e7e12fbb071ebab8d227def86f"
+    },
+    {
+      "w": 160,
+      "h": 96,
+      "n": 32,
+      "alt_ref": 6,
+      "hidden": 12,
+      "show_existing": 12,
+      "keys": 2,
+      "closed_restarts": 1,
+      "bytes": 737280,
+      "peak": 0,
+      "rms": 0.0,
+      "decoded_sha": "46a07935e88ba74e4d54e2cc2c825491cc4c47ff98808a24b86e810029ecf736",
+      "ivf_sha": "001d0c8b8271b4b259f639f03c9a18a5a923e6bfff61f33d3899d8322210fe61"
+    }
+  ],
+  "rejected": [
+    "first-inter",
+    "first-show-existing",
+    "wrong-shape",
+    "truncated",
+    "trailing",
+    "hidden-only",
+    "multiple-shown",
+    "index-mismatch",
+    "frame-cap"
+  ],
+  "frames": 88,
+  "hidden": 31,
+  "show_existing": 26,
+  "bytes": 1695744
+}

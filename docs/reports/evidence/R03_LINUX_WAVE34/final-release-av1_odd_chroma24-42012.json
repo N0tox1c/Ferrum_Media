@@ -1,0 +1,176 @@
+{
+  "status": "PASS_BOUNDED",
+  "binaries": {
+    "candidate": "614ec12dffdda2ca0996decdea65a2ad3cadade4a4efd429457cc579922b9673",
+    "ffmpeg": "6b3bba63212e6ae3632a617609e80ecb31cea45e617e2f94cf6a50d496f1a662",
+    "ffprobe": "4da69380320160561dc58818162fade986acf1ba6b73a6d91a12e7be37bf4678",
+    "fixture_generator": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+  },
+  "profile": "42012",
+  "passed": 12,
+  "cases": [
+    {
+      "origin": "libaom",
+      "profile": "42012",
+      "shape": [
+        17,
+        17
+      ],
+      "frames": 1,
+      "inter_frames": 0,
+      "bytes": 902,
+      "decoded_sha256": "8aa344ead4c2c91a831a2b2783012e1cfbd3193b6e69b4b468b10e1da249b83c"
+    },
+    {
+      "origin": "rav1e",
+      "profile": "42012",
+      "shape": [
+        17,
+        17
+      ],
+      "frames": 1,
+      "inter_frames": 0,
+      "bytes": 902,
+      "decoded_sha256": "cab7e0fd727235a05df7634429fe86643d6a4f51d3a2c3af6ee2e277dd498ee0",
+      "peak": 20,
+      "rms": 7.219246264653378
+    },
+    {
+      "origin": "libaom",
+      "profile": "42012",
+      "shape": [
+        33,
+        18
+      ],
+      "frames": 1,
+      "inter_frames": 0,
+      "bytes": 1800,
+      "decoded_sha256": "982fff9f749c58c7c7d9b4b518c892cb5600c162f502ba6ae6090770e63b1461"
+    },
+    {
+      "origin": "rav1e",
+      "profile": "42012",
+      "shape": [
+        33,
+        18
+      ],
+      "frames": 1,
+      "inter_frames": 0,
+      "bytes": 1800,
+      "decoded_sha256": "9e8b059d902d31e409c176c7494f4ac8a61490d6052de0bb644a5e5286761d7f",
+      "peak": 29,
+      "rms": 6.828697614561001
+    },
+    {
+      "origin": "libaom",
+      "profile": "42012",
+      "shape": [
+        96,
+        65
+      ],
+      "frames": 1,
+      "inter_frames": 0,
+      "bytes": 18816,
+      "decoded_sha256": "35f3fd793ca9dd4edc30eb9672e392a3d1fc6f8bfb4df382580f31462659bf31"
+    },
+    {
+      "origin": "rav1e",
+      "profile": "42012",
+      "shape": [
+        96,
+        65
+      ],
+      "frames": 1,
+      "inter_frames": 0,
+      "bytes": 18816,
+      "decoded_sha256": "165ec6d0c024c7b64fe51858f627d8db06a23ba72ee53f44ca4354d6c2ad890c",
+      "peak": 111,
+      "rms": 14.777746875660323
+    },
+    {
+      "origin": "libaom",
+      "profile": "42012",
+      "shape": [
+        319,
+        239
+      ],
+      "frames": 1,
+      "inter_frames": 0,
+      "bytes": 229282,
+      "decoded_sha256": "a1292c6d8443063675a139f369b7874b536e94ba317a6d7cd443e87fdaed23d9"
+    },
+    {
+      "origin": "rav1e",
+      "profile": "42012",
+      "shape": [
+        319,
+        239
+      ],
+      "frames": 1,
+      "inter_frames": 0,
+      "bytes": 229282,
+      "decoded_sha256": "f17fa61ddb0623d6886ade5f350ccd66c906047dcda460fde0185e13467a6576",
+      "peak": 134,
+      "rms": 16.445769201819868
+    },
+    {
+      "origin": "libaom",
+      "profile": "42012",
+      "shape": [
+        17,
+        17
+      ],
+      "frames": 2,
+      "inter_frames": 1,
+      "bytes": 1804,
+      "decoded_sha256": "72de1b883867202e7aded8a3ff609e61ffc00718c40951a7ed85f977b456900d"
+    },
+    {
+      "origin": "libaom",
+      "profile": "42012",
+      "shape": [
+        33,
+        18
+      ],
+      "frames": 9,
+      "inter_frames": 7,
+      "bytes": 16200,
+      "decoded_sha256": "d213d4cfa78dadae6397cbfd71485897f3c11b96759da882eca5a4fbe13312e7"
+    },
+    {
+      "origin": "libaom",
+      "profile": "42012",
+      "shape": [
+        96,
+        65
+      ],
+      "frames": 12,
+      "inter_frames": 10,
+      "bytes": 225792,
+      "decoded_sha256": "d0df3d73a0724ca0d1b2365c258f551d0d5449ffeb625b780db129757507299e"
+    },
+    {
+      "origin": "libaom",
+      "profile": "42012",
+      "shape": [
+        159,
+        95
+      ],
+      "frames": 4,
+      "inter_frames": 3,
+      "bytes": 182280,
+      "decoded_sha256": "0e7670368b881901caf3dec81e9ca31bab2c416afbcc1f754c4c2fc735961794"
+    }
+  ],
+  "rejected": [
+    "wrong negotiated chroma",
+    "wrong width",
+    "truncated chroma INPUT",
+    "odd chroma sequence encode 17x17/2",
+    "truncated series packet",
+    "leading inter",
+    "odd chroma sequence encode 33x18/9",
+    "odd chroma sequence encode 96x65/12",
+    "odd chroma sequence encode 159x95/4"
+  ]
+}

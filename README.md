@@ -594,3 +594,15 @@ hierarchical encode, H261 and JPEG2000 elementary parsers. One exact MIT
 source admission. Linux debug/release each 483/483 Rust tests,
 3,532/3,532 checks (2,402 grouped + 1,130 rejections); independent review PASS
 in scoped tests. Full R03 OPEN. See [Wave33 report](docs/reports/R03_PREPARATION_33.md).
+
+### R03 mainstream and professional codec wave 34 (isolated)
+
+208 distinct mapped native Rust codec directions / 241 registered profiles;
+21 parser and 22 BSF registrations. Added named GSM FR libgsm-compatible
+D (internal FFmpeg parity explicitly unqualified), PSX mono flag-zero D,
+H261 GOP8 I/P E, HEVC Main/Main10 B-pyramid D, AV1 Main10 hierarchical
+D, VP9 Profile2 temporal D, GSM parser and single-record JPEGAPP BSF.
+No dependency changes. Linux debug/release each 492/492 Rust tests,
+3,720/3,720 checks (2,484 grouped + 1,236 rejections); independent review
+PASS in scoped tests. Full R03 OPEN.
+See [Wave34 report](docs/reports/R03_PREPARATION_34.md).

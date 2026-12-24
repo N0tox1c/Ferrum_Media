@@ -27,7 +27,7 @@ impl BsfCatalog {
         b.register(Capability::new("native.extract_extradata".into(),"extract_extradata".into(),vec![],
             MediaKind::Video,Operation::BitstreamFilter,Provider::NativeRust,
             env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?)?;
-        for (name,media) in [("chomp",MediaKind::Data),("remove_extra",MediaKind::Video),("av1_metadata",MediaKind::Video),("h264_metadata",MediaKind::Video),("hevc_metadata",MediaKind::Video),("filter_units",MediaKind::Video),("mov2textsub",MediaKind::Subtitle),("text2movsub",MediaKind::Subtitle),("mpeg2_metadata",MediaKind::Video),("pcm_rechunk",MediaKind::Audio),("opus_metadata",MediaKind::Audio),("vp9_metadata",MediaKind::Video),("vp9_superframe",MediaKind::Video),("mpeg4_unpack_bframes",MediaKind::Video),("prores_metadata",MediaKind::Video)] {
+        for (name,media) in [("chomp",MediaKind::Data),("remove_extra",MediaKind::Video),("av1_metadata",MediaKind::Video),("h264_metadata",MediaKind::Video),("hevc_metadata",MediaKind::Video),("filter_units",MediaKind::Video),("mov2textsub",MediaKind::Subtitle),("text2movsub",MediaKind::Subtitle),("mpeg2_metadata",MediaKind::Video),("pcm_rechunk",MediaKind::Audio),("opus_metadata",MediaKind::Audio),("vp9_metadata",MediaKind::Video),("vp9_superframe",MediaKind::Video),("mpeg4_unpack_bframes",MediaKind::Video),("prores_metadata",MediaKind::Video),("jpegapp",MediaKind::Video)] {
             b.register(Capability::new(format!("native.{name}"),name.into(),vec![],
                 media,Operation::BitstreamFilter,Provider::NativeRust,
                 env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?)?;
@@ -89,6 +89,11 @@ impl BsfCatalog {
         let d=self.registry.select(name,MediaKind::Video,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
         if d.id()!="native.extract_extradata"{return Err(MediaError::new(ErrorKind::Internal,"no executable extradata extractor for descriptor"));}
         Ok(crate::extract_extra25::ExtractExtra::new(codec,mode,budget,stream,epoch))
+    }
+    pub fn open_jpegapp(&self,name:&str,sidecar:&[u8],budget:fm_core::MemoryBudget,stream:StreamId,epoch:Epoch)->Result<crate::jpegapp34::AppFilter>{
+        let d=self.registry.select(name,MediaKind::Video,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
+        if d.id()!="native.jpegapp"{return Err(MediaError::new(ErrorKind::Unsupported,"wrong JPEG APP profile"));}
+        crate::jpegapp34::AppFilter::new(sidecar,budget,stream,epoch)
     }
     pub fn open_prores_metadata(&self,name:&str,primaries:u8,transfer:u8,matrix:u8,budget:fm_core::MemoryBudget,stream:StreamId,epoch:Epoch)->Result<crate::prores_bsf32::Metadata>{
         let d=self.registry.select(name,MediaKind::Video,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
@@ -228,13 +233,14 @@ mod tests{
     fn registered_exact_selection_configuration_epoch_and_zero_copy(){
         let c=BsfCatalog::new().unwrap();
         assert!(c.descriptors().iter().any(|d|d.id()=="native.extract_extradata"));
-        assert_eq!(c.descriptors().len(),21);
+        assert_eq!(c.descriptors().len(),22);
         assert!(c.descriptors().iter().any(|d|d.id()=="native.pcm_rechunk"));
         assert!(c.descriptors().iter().any(|d|d.id()=="native.opus_metadata"));
         assert!(c.descriptors().iter().any(|d|d.id()=="native.vp9_metadata"));
         assert!(c.descriptors().iter().any(|d|d.id()=="native.vp9_superframe"));
         assert!(c.descriptors().iter().any(|d|d.id()=="native.mpeg4_unpack_bframes"));
         assert!(c.descriptors().iter().any(|d|d.id()=="native.prores_metadata"));
+        assert!(c.descriptors().iter().any(|d|d.id()=="native.jpegapp"));
         for id in ["native.text2movsub","native.mov2textsub","native.mpeg2_metadata"]{assert!(c.descriptors().iter().any(|d|d.id()==id));}
         for id in ["native.h264_metadata","native.hevc_metadata","native.filter_units"]{assert!(c.descriptors().iter().any(|d|d.id()==id));}
         assert!(c.open("unknown",StreamId(1),Epoch(0)).is_err());

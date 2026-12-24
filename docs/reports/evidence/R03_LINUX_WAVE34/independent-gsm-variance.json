@@ -1,0 +1,92 @@
+{
+  "ffmpeg_sha": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "libgsm_sha": "48b02117a3edb6834a2063e1f17fb1e50ac8354e1a9c309b20303ef47294c2aa",
+  "probe_sha": "569dafd5c96ce0e2c3a3751739dc74849393f037f327a27cc90ee7014c1d6434",
+  "cases": [
+    {
+      "name": "silence",
+      "frames": 100,
+      "samples": 16000,
+      "native_libgsm_exact": true,
+      "diff_count": 0,
+      "peak": 0,
+      "rms": 0.0,
+      "first_diff": null,
+      "wire_sha": "b25ffc39f9cf3076eaf6300c5b98df3278752f9276705e5b677992fa60f37a24"
+    },
+    {
+      "name": "tone",
+      "frames": 100,
+      "samples": 16000,
+      "native_libgsm_exact": true,
+      "diff_count": 0,
+      "peak": 0,
+      "rms": 0.0,
+      "first_diff": null,
+      "wire_sha": "a6118c045c141d2bab7c79e5f2bd7d584588a615a2c09c9a0d255d6363461fd7"
+    },
+    {
+      "name": "impulse",
+      "frames": 100,
+      "samples": 16000,
+      "native_libgsm_exact": true,
+      "diff_count": 0,
+      "peak": 0,
+      "rms": 0.0,
+      "first_diff": null,
+      "wire_sha": "fa0bdf1baf94bfb6a3d56a2bdde84b45dd9b93b1e8212054361b2a09b6d99017"
+    },
+    {
+      "name": "low_noise",
+      "frames": 100,
+      "samples": 16000,
+      "native_libgsm_exact": true,
+      "diff_count": 0,
+      "peak": 0,
+      "rms": 0.0,
+      "first_diff": null,
+      "wire_sha": "da17232064676592d19d5303636a09a380bd8b7bbf8ab0aa53292a5de3b1ce9f"
+    },
+    {
+      "name": "full_noise_1",
+      "frames": 100,
+      "samples": 16000,
+      "native_libgsm_exact": true,
+      "diff_count": 3011,
+      "peak": 65528,
+      "rms": 4613.188232448358,
+      "first_diff": [
+        832,
+        32760,
+        -32768
+      ],
+      "wire_sha": "504416254754c7cc58a70e6ecc95999ca58ec974e39e1ac900372c6c63913245"
+    },
+    {
+      "name": "full_noise_2",
+      "frames": 100,
+      "samples": 16000,
+      "native_libgsm_exact": true,
+      "diff_count": 5659,
+      "peak": 65528,
+      "rms": 5412.547889857419,
+      "first_diff": [
+        427,
+        -32768,
+        32760
+      ],
+      "wire_sha": "9afcd791471c5b63291c498c5e1971ebf9fcd5002187a87d1a0efc9ad6f3e698"
+    },
+    {
+      "name": "edge",
+      "frames": 100,
+      "samples": 16000,
+      "native_libgsm_exact": true,
+      "diff_count": 0,
+      "peak": 0,
+      "rms": 0.0,
+      "first_diff": null,
+      "wire_sha": "35ac09e9cf994058f8bf156335b8200fc29e4f6934a0bb5cfab9972984b07efb"
+    }
+  ]
+}

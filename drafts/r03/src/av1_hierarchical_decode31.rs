@@ -30,8 +30,10 @@ fn clock() -> TimeBase {
 }
 const GOP:usize=8;
 const PROFILE:&str="hierarchical-gop8";
+const PROFILE10:&str="hierarchical-gop8-10bit";
+const DEC10:&str="rust.fabric_av1.av1.hierarchical10.decode";
 const DEC:&str="rust.fabric_av1.av1.hierarchical.decode";
-fn profile(s:VideoShape)->bool{s.format==PixelId::Yuv420p8&&(16..=160).contains(&s.width)&&(16..=128).contains(&s.height)&&s.width%2==0&&s.height%2==0}
+fn profile(s:VideoShape)->bool{matches!(s.format,PixelId::Yuv420p8|PixelId::Yuv420p10Le)&&(16..=160).contains(&s.width)&&(16..=128).contains(&s.height)&&s.width%2==0&&s.height%2==0}
 fn shape_for(c: &OpenConfig) -> Option<VideoShape> {
     let s = c.stream();
     if c.direction() != Direction::Decode
@@ -48,7 +50,7 @@ fn shape_for(c: &OpenConfig) -> Option<VideoShape> {
         return None;
     }
     let p = s.params()?;
-    if p.coding.level.is_some()||p.coding.bitrate_bps.is_some()||!matches!(&p.coding.profile,Some(ProfileId::Named(x)) if x==PROFILE) {
+    if p.coding.level.is_some()||p.coding.bitrate_bps.is_some() {
         return None;
     }
     let MediaParams::Video(v) = &p.media else {
@@ -63,7 +65,7 @@ fn shape_for(c: &OpenConfig) -> Option<VideoShape> {
         height: z.height,
         format: v.pixel_id?,
     };
-    profile(shape).then_some(shape)
+    (profile(shape)&&matches!(&p.coding.profile,Some(ProfileId::Named(x)) if x==if shape.format==PixelId::Yuv420p10Le{PROFILE10}else{PROFILE})).then_some(shape)
 }
 fn bad(s: &'static str) -> MediaError {
     MediaError::new(ErrorKind::InvalidData, s)
@@ -224,7 +226,7 @@ fn inspect(shape:VideoShape,mut input:&[u8],prev:Option<RefState>,expected:usize
  if !td||!shown||seq!=got.key||got.key!=(want==0){return Err(bad("AV1 hierarchical temporal unit missing display or key"))}
  Ok((got,s.ok_or_else(||bad("AV1 missing sequence state"))?))
 }
-struct FactoryImpl(MemoryBudget);
+struct FactoryImpl(MemoryBudget, PixelId);
 struct Session {
     shape: VideoShape,
     budget: MemoryBudget,
@@ -253,7 +255,7 @@ impl Session {
 }
 impl DecodeFactory for FactoryImpl {
     fn probe(&self, c: &OpenConfig) -> Result<Support> {
-        Ok(if shape_for(c).is_some() {
+        Ok(if shape_for(c).is_some_and(|s|s.format==self.1) {
             Support::Supported
         } else {
             Support::Unsupported
@@ -261,7 +263,7 @@ impl DecodeFactory for FactoryImpl {
     }
     fn open(&self, c: &OpenConfig) -> Result<Box<DecodeBackend>> {
         Ok(Box::new(Session::new(
-            shape_for(c).ok_or_else(|| unsupported("unsupported AV1 sequence config"))?,
+            shape_for(c).filter(|s|s.format==self.1).ok_or_else(|| unsupported("unsupported AV1 sequence config"))?,
             self.0.clone(),
         )))
     }
@@ -358,9 +360,9 @@ impl CodecBackend<Packet, Frame> for Session {
     }
 }
 pub fn register(b: &mut CatalogBuilder, budget: &MemoryBudget) -> Result<()> {
-    b.register(
+    for (id,fmt) in [(DEC,PixelId::Yuv420p8),(DEC10,PixelId::Yuv420p10Le)] { b.register(
         Capability::new(
-            DEC.into(),
+            id.into(),
             "av1".into(),
             vec![],
             MediaKind::Video,
@@ -371,8 +373,8 @@ pub fn register(b: &mut CatalogBuilder, budget: &MemoryBudget) -> Result<()> {
             1,
             Availability::DeclaredAvailable,
         )?,
-        Factory::Decode(Box::new(FactoryImpl(budget.clone()))),
-    )?;
+        Factory::Decode(Box::new(FactoryImpl(budget.clone(),fmt))),
+    )?; }
     Ok(())
 }
 
@@ -397,7 +399,7 @@ fn fixture_config(s: VideoShape, rate: Option<FrameRate>) -> Result<OpenConfig> 
                         pixel_id: Some(s.format),
                         nominal_fps: rate,
                     }),
-                    coding: fm_core::params::CodingHints{profile:Some(ProfileId::Named(PROFILE.into())),..Default::default()},
+                    coding: fm_core::params::CodingHints{profile:Some(ProfileId::Named(if s.format==PixelId::Yuv420p10Le{PROFILE10}else{PROFILE}.into())),..Default::default()},
                 }),
                 ..Default::default()
             },
@@ -409,18 +411,19 @@ fn fixture_config(s: VideoShape, rate: Option<FrameRate>) -> Result<OpenConfig> 
 }
 
 /// Big-endian u32 length plus a low-overhead AV1 AU per packet.
-pub fn fixture_decode(
-    w: u32,
-    h: u32,
-    count: usize,
-    mut input: &[u8],
-) -> Result<Vec<u8>> {
+pub fn fixture_decode(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>> {
+    fixture(w,h,count,input,PixelId::Yuv420p8,DEC)
+}
+pub fn fixture_decode10(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>> {
+    fixture(w,h,count,input,PixelId::Yuv420p10Le,DEC10)
+}
+fn fixture(w:u32,h:u32,count:usize,mut input:&[u8],format:PixelId,id:&str)->Result<Vec<u8>> {
     use fm_core::codec::{Decoder as _, PushOutcome};
     use fm_core::provider::Instance;
     let s = VideoShape {
         width: w,
         height: h,
-        format:PixelId::Yuv420p8,
+        format,
     };
     if !profile(s) || !(1..=MAX_FRAMES).contains(&count) {
         return Err(unsupported("AV1 fixture shape/count"));
@@ -429,7 +432,7 @@ pub fn fixture_decode(
     let cat = crate::catalog(&budget)?;
     let c = fixture_config(s, FrameRate::new(25, 1).ok())?;
     let selected = cat.select(&c)?;
-    if selected.capability().id() != DEC {
+    if selected.capability().id() != id {
         return Err(internal("wrong AV1 provider"));
     }
     let Instance::Decode(mut dec) = selected.open()?.instance else {
@@ -524,6 +527,19 @@ mod tests{
 
   let mut extra=ps[0].clone();extra.extend([0x12,0]);assert!(inspect(s,&extra,None,0).is_err());
   let bad_show=[0x12,0,0x1a,1,0x88];assert!(inspect(s,&bad_show,Some(first),1).is_err());assert!(inspect(VideoShape{width:34,..s},&ps[0],None,0).is_err());
+ }
+ #[test]fn main10_temporal_decode_and_wrong_depth_preflight(){
+  let shape10=VideoShape{format:PixelId::Yuv420p10Le,..shape()};
+  let raw=(0..9*shape10.bytes().unwrap()/2).flat_map(|i| (64+(i%801)as u16).to_le_bytes()).collect::<Vec<_>>();
+  let packed=crate::av1_hierarchical30::fixture_encode10(32,32,9,&raw).unwrap();
+  assert!(fixture_decode(32,32,9,&packed).is_err());
+  let got=fixture_decode10(32,32,9,&packed).unwrap();
+  assert_eq!(got.len(),raw.len());
+  assert!(got.chunks_exact(2).any(|p|p[1]>0));
+  let n=u32::from_be_bytes(packed[..4].try_into().unwrap())as usize;
+  assert!(inspect(shape(),&packed[4..4+n],None,0).is_err());
+  let first8=clip().remove(0);assert!(inspect(shape10,&first8,None,0).is_err());
+  let cfg10=fixture_config(shape10,FrameRate::new(25,1).ok()).unwrap();assert_eq!(shape_for(&cfg10),Some(shape10));
  }
  #[test]fn decode_transaction_backpressure_and_reset(){
   let ps=clip();let b=MemoryBudget::new(16*1024*1024);let mut d=Session::new(shape(),b.clone());
