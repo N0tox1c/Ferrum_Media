@@ -27,7 +27,7 @@ fn format(codec:&str)->Result<(SampleId,usize)> {
         "pcm_s24le"|"pcm_s24le_planar"|"pcm_s24be"|"pcm_u24le"|"pcm_u24be"=>(SampleId::S24Le,3),"pcm_s32le"|"pcm_s32le_planar"|"pcm_s32be"|"pcm_u32le"|"pcm_u32be"=>(SampleId::S32Le,4),
         "pcm_f32le"|"pcm_f32be"=>(SampleId::F32Le,4),"pcm_f64le"|"pcm_f64be"=>(SampleId::F64Le,8),"pcm_s64le"|"pcm_s64be"=>(SampleId::S64Le,8),
         "adpcm_argo"=>(SampleId::S16Le,2),
-        "pcm_mulaw"|"pcm_alaw"|"adpcm_ima_wav"|"adpcm_swf"|"adpcm_ima_amv"|"adpcm_ima_alp"|"adpcm_ima_ws"|"adpcm_ima_apm"|"adpcm_ima_smjpeg"|"adpcm_ima_iss"|"adpcm_4xm"|"adpcm_ima_acorn"|"adpcm_ima_oki"|"adpcm_ima_ssi"|"adpcm_ima_apc"|"adpcm_ct"|"adpcm_thp"|"adpcm_thp_le"|"adpcm_ima_dk3"|"adpcm_ima_dk4"|"adpcm_yamaha"|"adpcm_adx"|"adpcm_ms"|"flac"|"tta"|"adpcm_ima_qt"|"alac"=>(SampleId::S16Le,2),
+        "pcm_mulaw"|"pcm_alaw"|"adpcm_ima_wav"|"adpcm_swf"|"adpcm_ima_amv"|"adpcm_ima_alp"|"adpcm_ima_ws"|"adpcm_ima_apm"|"adpcm_ima_smjpeg"|"adpcm_ima_iss"|"adpcm_4xm"|"adpcm_ima_acorn"|"adpcm_ima_ea_eacs"|"adpcm_ima_ea_sead"|"adpcm_ima_oki"|"adpcm_ima_ssi"|"adpcm_ima_apc"|"adpcm_ct"|"adpcm_thp"|"adpcm_thp_le"|"adpcm_ima_dk3"|"adpcm_ima_dk4"|"adpcm_yamaha"|"adpcm_adx"|"adpcm_ms"|"flac"|"tta"|"adpcm_ima_qt"|"alac"=>(SampleId::S16Le,2),
         _=>return Err(unsupported("fixture codec not registered in this wave"))
     })
 }
@@ -75,7 +75,7 @@ fn run_codec_typed(action:&str,codec:&str,rate:u32,channels:u16,pts_ticks:i64,ex
                 let header=7*c;
                 if input.len()<header||(2*(input.len()-header))%c!=0{return Err(invalid("invalid MS ADPCM block length"));}
                 2+(2*(input.len()-header))/c
-            }else if codec=="adpcm_adx"{if input.len()%(18*c)!=0{return Err(invalid("ADX group extent"))}input.len()/(18*c)*32}else if matches!(codec,"adpcm_yamaha"|"adpcm_ima_oki"|"adpcm_ima_ssi"|"adpcm_ima_apc"|"adpcm_ct"){if (2*input.len())%c!=0{return Err(invalid("Yamaha frame extent"))}2*input.len()/c}else if matches!(codec,"adpcm_ima_alp"|"adpcm_ima_ws"|"adpcm_ima_apm"){if input.len()%c!=0{return Err(invalid("IMA incomplete channel group"))}2*input.len()/c}else if matches!(codec,"adpcm_ima_smjpeg"|"adpcm_ima_iss"){if input.len()<4{return Err(invalid("SMJPEG block header extent"))}2*(input.len()-4)}else if matches!(codec,"adpcm_4xm"|"adpcm_ima_acorn"){if input.len()<=4*c||(input.len()-4*c)%c!=0{return Err(invalid("ADPCM anchored block extent"))}2*(input.len()-4*c)/c}else if codec=="adpcm_ima_amv"{if input.len()<8{return Err(invalid("AMV block header extent"))}2*(input.len()-8)}else if matches!(codec,"adpcm_thp"|"adpcm_thp_le"){let head=8+36*c;if input.len()<head+8*c||(input.len()-head)%(8*c)!=0{return Err(invalid("THP complete group extent"))}(input.len()-head)/(8*c)*14}else if codec=="adpcm_ima_dk3"{if c!=2||input.len()<19||(input.len()-16)%3!=0{return Err(invalid("DK3 block extent"))}(input.len()-16)/3*4}else if codec=="adpcm_ima_dk4"{if input.len()<4*c||(2*(input.len()-4*c))%c!=0{return Err(invalid("DK4 frame extent"))}1+2*(input.len()-4*c)/c}else if codec=="adpcm_ima_wav"{
+            }else if codec=="adpcm_adx"{if input.len()%(18*c)!=0{return Err(invalid("ADX group extent"))}input.len()/(18*c)*32}else if codec=="adpcm_ima_ea_eacs"{let header=4+8*c;if input.len()<=header{return Err(invalid("EACS header extent"))}(input.len()-header)*2/c}else if matches!(codec,"adpcm_ima_ea_sead"|"adpcm_yamaha"|"adpcm_ima_oki"|"adpcm_ima_ssi"|"adpcm_ima_apc"|"adpcm_ct"){if (2*input.len())%c!=0{return Err(invalid("Yamaha frame extent"))}2*input.len()/c}else if matches!(codec,"adpcm_ima_alp"|"adpcm_ima_ws"|"adpcm_ima_apm"){if input.len()%c!=0{return Err(invalid("IMA incomplete channel group"))}2*input.len()/c}else if matches!(codec,"adpcm_ima_smjpeg"|"adpcm_ima_iss"){if input.len()<4{return Err(invalid("SMJPEG block header extent"))}2*(input.len()-4)}else if matches!(codec,"adpcm_4xm"|"adpcm_ima_acorn"){if input.len()<=4*c||(input.len()-4*c)%c!=0{return Err(invalid("ADPCM anchored block extent"))}2*(input.len()-4*c)/c}else if codec=="adpcm_ima_amv"{if input.len()<8{return Err(invalid("AMV block header extent"))}2*(input.len()-8)}else if matches!(codec,"adpcm_thp"|"adpcm_thp_le"){let head=8+36*c;if input.len()<head+8*c||(input.len()-head)%(8*c)!=0{return Err(invalid("THP complete group extent"))}(input.len()-head)/(8*c)*14}else if codec=="adpcm_ima_dk3"{if c!=2||input.len()<19||(input.len()-16)%3!=0{return Err(invalid("DK3 block extent"))}(input.len()-16)/3*4}else if codec=="adpcm_ima_dk4"{if input.len()<4*c||(2*(input.len()-4*c))%c!=0{return Err(invalid("DK4 frame extent"))}1+2*(input.len()-4*c)/c}else if codec=="adpcm_ima_wav"{
                 let header=4*c;
                 if input.len()<header || (input.len()-header)%(4*c)!=0 {return Err(invalid("invalid IMA block length"));}
                 1+((input.len()-header)/(4*c))*8
@@ -619,6 +619,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let pts=args[3].parse().map_err(|_|invalid("bad PTS"))?;
         return fm_r03_draft::psx_encode35::fixture(rate,channels,pts,&read_bound(114688)?);
     }
+    if args.len()==5&&args[0]=="dtk-decode42"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad DTK rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad DTK channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad DTK PTS"))?;
+        let groups=args[4].parse::<usize>().map_err(|_|invalid("bad DTK packet groups"))?;
+        return fm_r03_draft::adpcm_dtk42::fixture(rate,channels,pts,groups,&read_bound(fm_r03_draft::adpcm_dtk42::MAX_FIXTURE_BYTES)?);
+    }
     if args.len()==5&&args[0]=="aica-decode41"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad AICA rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad AICA channels"))?;
@@ -683,6 +690,10 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let input=read_bound(16*1024*1024)?;
         return if args[0]=="hevc-pyramid-decode"{fm_r03_draft::hevc_b_pyramid34::fixture_decode(w,h,n,&input)}else{fm_r03_draft::hevc_b_pyramid34::fixture_decode_main10(w,h,n,&input)};
     }
+    if args.len()==2&&args[0]=="dvbsub-parse42"{
+        let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad parser chunk"))?;
+        return fm_r03_draft::dvbsub_parser42::fixture_parser(chunk,&read_bound(16*1024*1024)?);
+    }
     if args.len()==2&&args[0]=="dvdsub-parse41"{
         let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad parser chunk"))?;
         return fm_r03_draft::dvdsub_parser41::fixture_parser(chunk,&read_bound(16*1024*1024)?);
@@ -694,6 +705,15 @@ fn run(args:&[String])->Result<Vec<u8>> {
     if args.len()==2&&args[0]=="gsm-parse34"{
         let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad parser chunk"))?;
         return fm_r03_draft::gsm_parser34::fixture_parser(chunk,&read_bound(16*1024*1024)?);
+    }
+    if args==["ffv1-v3-single-config42"]{
+        if read_bound(1)?!=[0]{return Err(invalid("unexpected FFV1 configuration fixture input"))}
+        return fm_r03_draft::ffv1_configured41::encoding_configuration();
+    }
+    if args.len()==3&&args[0]=="ffv1-v3-single-encode42"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        return fm_r03_draft::ffv1_configured41::fixture_encode(w,h,&read_bound(4*1024*1024+1028)?);
     }
     if args.len()==3&&args[0]=="ffv1-v3-single-decode41"{
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
@@ -1076,6 +1096,11 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let source=Packet::new(StreamId(0),Epoch(0),SharedBytes::copy_from_slice(&budget,sample)?,Default::default(),Default::default())?;
         let mut b=fm_r03_draft::bsf::BsfCatalog::new()?.open_h264("h264_mp4toannexb",avcc,budget,StreamId(0),Epoch(0))?;
         let packet=b.transform(&source)?;b.finish()?;return Ok(packet.payload().as_slice().to_vec())
+    }
+    if args.len()==3 && matches!(args[0].as_str(),"smc-decode42"|"smc-encode42"){
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        return fm_r03_draft::smc42::fixture(args[0]=="smc-encode42",w,h,&read_bound(1024+256*256*3)?)
     }
     if args.len()==3 && matches!(args[0].as_str(),"msrle-decode40"|"msrle-encode40"){
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;

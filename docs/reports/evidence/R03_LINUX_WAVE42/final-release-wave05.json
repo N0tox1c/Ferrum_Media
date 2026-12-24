@@ -1,0 +1,262 @@
+{
+  "scope": "Wave05 bounded native profiles only",
+  "binary_sha256": {
+    "candidate": "9f5974c80813398e4960c5310abe534b289e2b6cd87da3c099817df4404f7306",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "mp3_fixture_generator": {
+    "version": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "sha256": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+  },
+  "cases": [
+    {
+      "name": "sgi:gray",
+      "result": "PASS",
+      "checks": [
+        {
+          "size": [
+            1,
+            1
+          ],
+          "pixels_sha256": "4a64a107f0cb32536e5bce6c98c393db21cca7f4ea187ba8c4dca8b51d4ea80a",
+          "native_bytes": 513,
+          "reference_bytes": 522
+        },
+        {
+          "size": [
+            5,
+            3
+          ],
+          "pixels_sha256": "fd15652bf4c6dd567984fc47f662067b7ec13a746fc1be3b322e9481e2e53f52",
+          "native_bytes": 527,
+          "reference_bytes": 550
+        },
+        {
+          "size": [
+            129,
+            7
+          ],
+          "pixels_sha256": "d931a36d403a8101f50ccbd80e5d46431e34589f0d53cbd2a0a1cdae7f7baf0d",
+          "native_bytes": 1114,
+          "reference_bytes": 1104
+        }
+      ]
+    },
+    {
+      "name": "sgi:rgb24",
+      "result": "PASS",
+      "checks": [
+        {
+          "size": [
+            1,
+            1
+          ],
+          "pixels_sha256": "10d083af91c061f2c89df71ee6928f959756b77c1ad17aa2383457da90524293",
+          "native_bytes": 515,
+          "reference_bytes": 542
+        },
+        {
+          "size": [
+            5,
+            3
+          ],
+          "pixels_sha256": "217c06fbabd0970253e1c59cd4761c9a7ed1ed515e150361bbafef0414faba86",
+          "native_bytes": 557,
+          "reference_bytes": 626
+        },
+        {
+          "size": [
+            129,
+            7
+          ],
+          "pixels_sha256": "bb8300c2a8fc6861a335ee5fdeb8982d20a2f49d292522e09377e69e722e9b3f",
+          "native_bytes": 2318,
+          "reference_bytes": 2288
+        }
+      ]
+    },
+    {
+      "name": "pcx:gray",
+      "result": "PASS",
+      "checks": [
+        {
+          "size": [
+            1,
+            1
+          ],
+          "pixels_sha256": "4a64a107f0cb32536e5bce6c98c393db21cca7f4ea187ba8c4dca8b51d4ea80a",
+          "native_bytes": 899,
+          "reference_bytes": 899
+        },
+        {
+          "size": [
+            5,
+            3
+          ],
+          "pixels_sha256": "fd15652bf4c6dd567984fc47f662067b7ec13a746fc1be3b322e9481e2e53f52",
+          "native_bytes": 915,
+          "reference_bytes": 915
+        },
+        {
+          "size": [
+            129,
+            7
+          ],
+          "pixels_sha256": "d931a36d403a8101f50ccbd80e5d46431e34589f0d53cbd2a0a1cdae7f7baf0d",
+          "native_bytes": 1566,
+          "reference_bytes": 1566
+        }
+      ]
+    },
+    {
+      "name": "pcx:rgb24",
+      "result": "PASS",
+      "checks": [
+        {
+          "size": [
+            1,
+            1
+          ],
+          "pixels_sha256": "10d083af91c061f2c89df71ee6928f959756b77c1ad17aa2383457da90524293",
+          "native_bytes": 134,
+          "reference_bytes": 134
+        },
+        {
+          "size": [
+            5,
+            3
+          ],
+          "pixels_sha256": "217c06fbabd0970253e1c59cd4761c9a7ed1ed515e150361bbafef0414faba86",
+          "native_bytes": 181,
+          "reference_bytes": 181
+        },
+        {
+          "size": [
+            129,
+            7
+          ],
+          "pixels_sha256": "bb8300c2a8fc6861a335ee5fdeb8982d20a2f49d292522e09377e69e722e9b3f",
+          "native_bytes": 2138,
+          "reference_bytes": 2138
+        }
+      ]
+    },
+    {
+      "name": "tta:8000:1:1",
+      "result": "PASS",
+      "rate": 8000,
+      "channels": 1,
+      "frames": 1,
+      "samples_sha256": "f99f954c77f498c48cb86e9da4452d834681a19c21b92566fcd0af0668e8d7d4",
+      "native_bytes": 13,
+      "reference_bytes": 13
+    },
+    {
+      "name": "tta:8000:2:127",
+      "result": "PASS",
+      "rate": 8000,
+      "channels": 2,
+      "frames": 127,
+      "samples_sha256": "d2799b964ddfa4783610522e73380dab94527f65ff56c75551e1e4da6d402e59",
+      "native_bytes": 519,
+      "reference_bytes": 519
+    },
+    {
+      "name": "tta:44100:1:46080",
+      "result": "PASS",
+      "rate": 44100,
+      "channels": 1,
+      "frames": 46080,
+      "samples_sha256": "74706a2f41df595c5dd80a97c26f247cd44d6ed7923697b6bda5f22ac9822601",
+      "native_bytes": 107769,
+      "reference_bytes": 107769
+    },
+    {
+      "name": "tta:48000:2:50155",
+      "result": "PASS",
+      "rate": 48000,
+      "channels": 2,
+      "frames": 50155,
+      "samples_sha256": "bd3a2f889a6112a10e219e40ae1e7c20e04a92f832ab3b2080873ef69debd76f",
+      "native_bytes": 217585,
+      "reference_bytes": 217585
+    },
+    {
+      "name": "mp3-parser:44100:2:128",
+      "result": "PASS",
+      "rate": 44100,
+      "channels": 2,
+      "packets": 21,
+      "sample_ticks": 24192,
+      "fixture_sha256": "1117a1e31c372b2dec167bfea6e9ce158976e4c1784216971c9de45f71fd411e",
+      "rate_mode": "CBR"
+    },
+    {
+      "name": "mp3-parser:22050:1:64",
+      "result": "PASS",
+      "rate": 22050,
+      "channels": 1,
+      "packets": 22,
+      "sample_ticks": 12672,
+      "fixture_sha256": "b08ce03d77d631e5dc9cd1bb75b5195a3e00e4a2e4a33dfb63ffb23f96990f51",
+      "rate_mode": "CBR"
+    },
+    {
+      "name": "mp3-parser:11025:1:32",
+      "result": "PASS",
+      "rate": 11025,
+      "channels": 1,
+      "packets": 12,
+      "sample_ticks": 6912,
+      "fixture_sha256": "b324f00d563c724c0dddefc9a8fffcf18d11eab4ea1442e64ec11610674c7697",
+      "rate_mode": "CBR"
+    },
+    {
+      "name": "mp3-parser:44100:2:vbr",
+      "result": "PASS",
+      "rate": 44100,
+      "channels": 2,
+      "packets": 21,
+      "sample_ticks": 24192,
+      "fixture_sha256": "6d1d13ac8480623bc7aecfa9d8e6b4a3e5fe9a252a753c0370ba58561690ef0c",
+      "rate_mode": "VBR"
+    },
+    {
+      "name": "mpeg2-dump-extra",
+      "result": "PASS",
+      "checks": [
+        {
+          "variant": "extra.mkv",
+          "frequency": "all",
+          "packets": 5,
+          "already_prefixed": 3,
+          "payload_sha256": "8d52d7dbb0cace28981c5893d64d0e7cd219d193e516c7655240bcdf6a2155fd"
+        },
+        {
+          "variant": "extra.mkv",
+          "frequency": "keyframe",
+          "packets": 5,
+          "already_prefixed": 3,
+          "payload_sha256": "acdc81403355c6df6f9ba23075d968642e8e3f7e88acedee716f560f7783a7fe"
+        },
+        {
+          "variant": "stripped.mkv",
+          "frequency": "all",
+          "packets": 5,
+          "already_prefixed": 0,
+          "payload_sha256": "8d52d7dbb0cace28981c5893d64d0e7cd219d193e516c7655240bcdf6a2155fd"
+        },
+        {
+          "variant": "stripped.mkv",
+          "frequency": "keyframe",
+          "packets": 5,
+          "already_prefixed": 0,
+          "payload_sha256": "acdc81403355c6df6f9ba23075d968642e8e3f7e88acedee716f560f7783a7fe"
+        }
+      ]
+    }
+  ],
+  "passed": 13,
+  "total": 13
+}

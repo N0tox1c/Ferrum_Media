@@ -1,0 +1,56 @@
+{
+  "profile": "h264-cabac-weighted-first-default-second-short-term-references",
+  "binary_sha256": {
+    "candidate": "767a29aa0241a8fb515847b69314649f6c9f30e59d774487b2cbf2d77de112c3",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+    "producer": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+  },
+  "positive_cases": [
+    {
+      "profile": "main",
+      "width": 96,
+      "height": 64,
+      "frames": 18,
+      "idr_interval": 8,
+      "second_reference_pct": 34.3,
+      "weighted_two_entry_tables": 12,
+      "bitstream_sha": "acce89278e05165b17666e5e1cc1c36319e6cb5bdc33adb6bc97c1cea053c6e7",
+      "planes_sha": "8690fb657c95aebe5ad7587521f55869107df5108a26798a61cf7a56780d4361"
+    },
+    {
+      "profile": "main",
+      "width": 160,
+      "height": 96,
+      "frames": 32,
+      "idr_interval": 32,
+      "second_reference_pct": 37.2,
+      "weighted_two_entry_tables": 30,
+      "bitstream_sha": "6ce8238c9908e8475685f324200e013a5509839d4fd7619572d99e8e0b33f8e6",
+      "planes_sha": "44eb55deddb39c7c40d84b667c770b08af8d7417456fd72662af93f5a5a863ad"
+    },
+    {
+      "profile": "high",
+      "width": 96,
+      "height": 64,
+      "frames": 18,
+      "idr_interval": 8,
+      "second_reference_pct": 33.2,
+      "weighted_two_entry_tables": 12,
+      "bitstream_sha": "0c951ce7ecaca022fb24ae240184511e85458f13ec0a5d112f7466e70b857e0f",
+      "planes_sha": "9813539fb352c5568dbe14f0ac43d7ebf6ed2d9d9acec11ae0f73ed5d535b9e7"
+    },
+    {
+      "profile": "high",
+      "width": 160,
+      "height": 96,
+      "frames": 32,
+      "idr_interval": 32,
+      "second_reference_pct": 38.2,
+      "weighted_two_entry_tables": 30,
+      "bitstream_sha": "1e76472b9dc404fa4f058add056d2a8631b56cc27eaceb44868f425d41864be8",
+      "planes_sha": "66cdcd115d57469be69ed8e192115fbc0cc015c7032d239d501e0d5e71fca1dc"
+    }
+  ],
+  "negative_cases": 12
+}

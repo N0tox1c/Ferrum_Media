@@ -22,12 +22,14 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     adpcm_argo39::register(&mut b,budget)?;
     adpcm_afc40::register(&mut b,budget)?;
     adpcm_aica41::register(&mut b,budget)?;
+    adpcm_dtk42::register(&mut b,budget)?;
     adpcm_amv18::register(&mut b,budget)?;
     adpcm_swf38::register(&mut b,budget)?;
     adpcm_alp18::register(&mut b,budget)?;
     adpcm_ws19::register(&mut b,budget)?;
     adpcm_apm20::register(&mut b,budget)?;
     adpcm_oki21::register(&mut b,budget)?;
+    adpcm_ea42::register(&mut b,budget)?;
     adpcm_ct21::register(&mut b,budget)?;
     adpcm_smjpeg20::register(&mut b,budget)?;
     ima_encode::register(&mut b,budget)?;
@@ -58,6 +60,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     vvc_geometry31::register(&mut b,budget)?;
     prores31::register(&mut b,budget)?;
     msrle40::register(&mut b,budget)?;
+    smc42::register(&mut b,budget)?;
     h264_encode09::register(&mut b,budget)?;
     h264_sequence11::register(&mut b,budget)?;
     h264_decode09::register(&mut b,budget)?;
@@ -170,6 +173,7 @@ pub mod adpcm_adx38;
 pub mod adpcm_argo39;
 pub mod adpcm_afc40;
 pub mod adpcm_aica41;
+pub mod adpcm_dtk42;
 pub mod pbm15;
 pub mod sunrast15;
 pub mod xbm15;
@@ -313,3 +317,9 @@ pub mod adpcm_thp41;
 pub mod rpza41;
 
 pub mod ffv1_configured41;
+
+pub mod dvbsub_parser42;
+
+pub mod adpcm_ea42;
+
+pub mod smc42;

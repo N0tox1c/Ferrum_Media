@@ -1,0 +1,45 @@
+{
+  "status": "PASS_BOUNDED",
+  "candidate_sha256": "767a29aa0241a8fb515847b69314649f6c9f30e59d774487b2cbf2d77de112c3",
+  "reference_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "reference_version": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "passed": 4,
+  "cases": [
+    {
+      "width": 3,
+      "height": 2,
+      "cpp": 1,
+      "components": 24,
+      "raster_sha256": "222459ebb5c24c7912ecd7b636548ddc59a68e1d5227cae632ca8d7d26e5776c"
+    },
+    {
+      "width": 17,
+      "height": 19,
+      "cpp": 2,
+      "components": 1292,
+      "raster_sha256": "3413f8389d6511ba9a96214e54cfd06579317737e4c05227fe31fd36f480f334"
+    },
+    {
+      "width": 129,
+      "height": 3,
+      "cpp": 3,
+      "components": 1548,
+      "raster_sha256": "8bdf90421c09f7470852bebaa2ed5b570dbbcac329626301bed330264d05f4ab"
+    },
+    {
+      "width": 7,
+      "height": 5,
+      "cpp": 2,
+      "components": 140,
+      "raster_sha256": "dd5a79b1e44050c9ea4543787ae75740be3f0778e2244ed458e9d3672e9e8666"
+    }
+  ],
+  "rejected": [
+    "duplicate",
+    "undefined",
+    "shorthex",
+    "named",
+    "trailing",
+    "bad-row"
+  ]
+}

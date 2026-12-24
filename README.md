@@ -685,3 +685,14 @@ replay; no dependency lock change. Linux debug/release each 523/523 Rust
 tests, 5,458/5,458 checks (3,293 grouped + 2,165 rejections); independent
 review PASS in scoped checks. Full R03 OPEN.
 See [Wave41 report](docs/reports/R03_PREPARATION_41.md).
+
+### R03 mainstream and professional codec wave 42 (isolated)
+
+238 mapped FFmpeg codec directions / 297 registered native profiles
+(239 distinct native directions including PSX E extension), 25 parser
+and 24 BSF registrations. Added ADPCM DTK/IMA EA EACS/SEAD D,
+QuickTime Graphics SMC intra D/E (+5 directions), DVB subtitle framing
+and configured FFV1 v3 restricted E. No dependency or backend patch change.
+Linux debug/release each 529/529 Rust tests, 5,950/5,950 checks
+(3,582 grouped + 2,368 rejections); independent review PASS in scoped
+checks. Full R03 OPEN. See [Wave42 report](docs/reports/R03_PREPARATION_42.md).
