@@ -1,0 +1,29 @@
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -251,6 +251,8 @@
+  "fm-core",
+  "image-webp",
+  "jpeg-decoder",
++ "nanoaudio-core",
++ "nanoaudio-sbc",
+  "opus-rs",
+  "oxideav-ac3",
+  "oxideav-ape",
+@@ -410,6 +412,17 @@
+ checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
+ 
+ [[package]]
++name = "nanoaudio-core"
++version = "0.1.0"
++
++[[package]]
++name = "nanoaudio-sbc"
++version = "0.1.0"
++dependencies = [
++ "nanoaudio-core",
++]
++
++[[package]]
+ name = "new_debug_unreachable"
+ version = "1.0.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"

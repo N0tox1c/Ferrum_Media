@@ -1,0 +1,7 @@
+nanoaudio-core patching file Cargo.toml
+ 
+nanoaudio-core exact official archive/index/pristine vendor 14 files; patch exact 1 changes; MIT preserved
+nanoaudio-sbc patching file Cargo.toml
+patching file src/lib.rs
+ 
+nanoaudio-sbc exact official archive/index/pristine vendor 11 files; patch exact 2 changes; MIT preserved

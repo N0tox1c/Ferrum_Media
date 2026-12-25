@@ -1,0 +1,28 @@
+{
+  "archive_sha256": "3000876c9f8d533a20b17cb855b6745b19e9ef8ab73b5f3b53c34667b8c321cd",
+  "archive_url": "https://static.crates.io/crates/nanoaudio-sbc/nanoaudio-sbc-0.1.0.crate",
+  "changed_files": [
+    {
+      "path": "Cargo.toml",
+      "pristine_sha256": "719d11a799d77150d23f71cf7924e546f51a0eea0fb18ec300159a7412042748",
+      "sha256": "22150a166bb1dfc332366237c2e62d23e9b97b8d504223e1abf9a38e48067f6f"
+    },
+    {
+      "path": "src/lib.rs",
+      "pristine_sha256": "80a9ca0b693c8c9f895dcf80a378c51a9203e00db98ec476f807af6137225d3b",
+      "sha256": "19c1fe58661674d10ca2a633d440819a6b11fb23f058e5c79d38863a84c06516"
+    }
+  ],
+  "declared_rust_version": "1.89",
+  "index_receipt_sha256": "dc20aaab7ad7f4a11903e434730fb6f846f6b22366a516f80e5fbf13d9ad263a",
+  "license": "MIT",
+  "local_scalar_rust_version": "1.85",
+  "lock_delta_sha256": "b7dd58ced97b1a3c727be8b31f3bdbe537b8406d7f55bae40bcaf89e728a2849",
+  "lock_sha256": "10cf83e675593dede24762daa7538e1ba8461efbc04b28377f57292de123cdd9",
+  "name": "nanoaudio-sbc",
+  "prior_lock_sha256": "a5cd47690697249c029aadbdb3a7b136e50133b5c22cd3d7be06d4f19d4a8667",
+  "registry_url": "https://index.crates.io/na/no/nanoaudio-sbc",
+  "strict_diff_sha256": "8ec0ddebf7d90a2ccfc7fcd1495ad30d652c335d107ac297f9dd8bc0c9c955ed",
+  "vendor_manifest_sha256": "5b91028d16003489aa1fa9223cc8d1ed506c363ed182edfacd86c2d9643b60be",
+  "version": "0.1.0"
+}

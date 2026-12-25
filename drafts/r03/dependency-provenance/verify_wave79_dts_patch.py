@@ -2,7 +2,7 @@
 from hashlib import sha256
 import difflib,json,tomllib
 
-def verify_wave79_dts(root,base,packages,patched_override=None,diff_override=None):
+def verify_wave79_dts(root,base,packages,patched_override=None,diff_override=None,lock_text=None):
  def must(ok,msg):
   if not ok: raise SystemExit(msg)
  def h(p):return sha256(p.read_bytes()).hexdigest()
@@ -13,7 +13,7 @@ def verify_wave79_dts(root,base,packages,patched_override=None,diff_override=Non
  v=root/'vendor'/'oxideav-dts-0.0.2';p=patched_override or root/r['package_path']
  must(not row['locked_registry'] and row['registry_archive_sha256']==r['archive_sha256'] and row['vendor_manifest_sha256']==r['vendor_manifest_sha256']==h(v/'.cargo-checksum.json'),'Wave79 DTS pristine provenance')
  must(tomllib.loads((root/'Cargo.toml').read_text())['patch']['crates-io'][r['name']]=={'path':r['package_path']},'Wave79 mapping')
- text=(root/'Cargo.lock').read_text();local='name = "oxideav-dts"\nversion = "0.0.2"\n';fields=r['removed_lock_fields']
+ text=lock_text if lock_text is not None else (root/'Cargo.lock').read_text();local='name = "oxideav-dts"\nversion = "0.0.2"\n';fields=r['removed_lock_fields']
  must(fields=={'source':'registry+https://github.com/rust-lang/crates.io-index','checksum':r['archive_sha256']} and sh(text)==r['lock_sha256'] and text.count(local)==1,'Wave79 lock fields')
  prior=text.replace(local,local+f'source = "{fields["source"]}"\nchecksum = "{fields["checksum"]}"\n',1)
  must(sh(prior)==r['prior_lock_sha256']=='87e2be3ddcef371a6021423396cd5d9d651749b11c96a71fea7473086681cd92','Wave79 exact reverse lock delta')

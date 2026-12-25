@@ -9,6 +9,7 @@ from verify_wave68_aac_patch import verify_wave68_aac
 from verify_wave74_dolby_patch import replay_verify_wave74
 from verify_wave71_aacenc_patch import verify_wave71_aacenc
 from verify_wave80_dts_patch import verify_wave80_dts
+from verify_wave81_sbc_patch import verify_wave81_sbc
 
 base = Path(__file__).resolve().parent
 root = base.parent
@@ -93,7 +94,7 @@ def verify():
     mp3 = json.loads((base / "wave63-mp3-patch.json").read_text())
     must(mp3["prior_lock_sha256"] == wave38["lock_sha256"], "Wave63 previous lock digest differs")
     wave65 = json.loads((base / "wave65-vendor.json").read_text())
-    current_lock = verify_wave80_dts(root,base,packages)
+    current_lock = verify_wave80_dts(root,base,packages,verify_wave81_sbc(root,base,packages))
     predecessor_lock_sha256 = sha256(current_lock.encode()).hexdigest()
     must(sha256(current_lock.encode()).hexdigest() == wave65["lock_sha256"], "Wave65 current lock digest")
     block = wave65["added_lock_block"]
@@ -224,7 +225,7 @@ def verify():
         for path in r["intentional_omissions"]:
             must(not (root / "vendor" / name / path).exists() and not (extra / path).exists(),
                  name + " excluded file present")
-    print(f"Verified {len(live)} locked registry packages, 12 pristine upstreams (AAC decode, WebP, Opus, HEVC, AAC encode, AV1 decode, FFV1, AC3, JPEG, AVC decode, MP3, DTS), registry extras, "
+    print(f"Verified {len(live)} locked registry packages, 14 pristine upstreams (AAC decode, WebP, Opus, HEVC, AAC encode, AV1 decode, FFV1, AC3, JPEG, AVC decode, MP3, DTS, nanoaudio core, SBC), registry extras, "
           f"local patch and {len(omitted)} declared non-product exclusions.")
 
 if __name__ == "__main__":

@@ -1,0 +1,6 @@
+# Wave81 native SBC dependency admission
+- nanoaudio-core=0.1.0, nanoaudio-sbc=0.1.0, both MIT: exact verified crates.io registry index receipts and archive SHA256 in wave81-nanoaudio-*-patch.json and wave81-nanoaudio-*-index.json. Pristine archive files retained in vendor/ with standard cargo file checksum manifests.
+- Both declare Rust 1.89. Patched Cargo metadata declares 1.85 only for the local scalar adaptation. No claim that upstream officially supports Rust 1.85. The core library source is entirely unchanged. SBC uses its original scalar synthesis/analysis path on all platforms, excluding wide SIMD dependency and the newer slice API. See strict source patches in patches/. No other algorithm changes.
+- Exact dependency lock delta is in wave81-cargo-lock.strict.diff. Reversing this patch restores Wave80 lock byte-for-byte, SHA256 a5cd47690697249c029aadbdb3a7b136e50133b5c22cd3d7be06d4f19d4a8667.
+- Upstream source and MIT license: https://github.com/AlixANNERAUD/nanoaudio and official crates.io archives; standalone no_std codec with no C, FFI or FFmpeg runtime. Existing prototype coefficients are upstream data.
+- Qualification is bounded synthetic cross-read/profile evidence, not Bluetooth SIG conformance certification. SBC is lossy; numerical differences versus FFmpeg are measured against explicit PCM tolerance, not called bit-exact.

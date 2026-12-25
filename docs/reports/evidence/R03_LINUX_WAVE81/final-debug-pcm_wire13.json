@@ -1,0 +1,147 @@
+{
+  "profile": "packed mono/stereo 48kHz; raw codec only",
+  "candidate": "8d2f6e1899375d295ce149853afaa66b70310acfed30c63376348d47bddc7ba9",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "cases": [
+    {
+      "codec": "pcm_s24be",
+      "channels": 1,
+      "lanes": 137,
+      "raw_sha": "91aba0434b9e53ff2ca04341578a93d5894613efdc865bac000348788d9db8c6",
+      "wire_sha": "9601dad8611262c2d0a68bf3ea78f37d8c483ca5028d498f9e51ecc218f39e44"
+    },
+    {
+      "codec": "pcm_s24be",
+      "channels": 2,
+      "lanes": 136,
+      "raw_sha": "d238e92a1a3133f623ab24a4395a016a7c310b504529d8cf3c6fbd4d39d29368",
+      "wire_sha": "8dec169b60dc3806831071dc8cbaadb2ca6201839c662f6e7608bf559aa1bd00"
+    },
+    {
+      "codec": "pcm_s32be",
+      "channels": 1,
+      "lanes": 137,
+      "raw_sha": "62370177fef54f5876ae581ce1377d9cd72b67f95f916e8449e733e0101f2193",
+      "wire_sha": "5da172d433d721e9dd144710812ed656f5980aa4a3f97595ccf55b6ceca45df7"
+    },
+    {
+      "codec": "pcm_s32be",
+      "channels": 2,
+      "lanes": 136,
+      "raw_sha": "e13a3f92a686f426334402e9b04362cb6226007a3ad7f6133606ff93fc001593",
+      "wire_sha": "1f08816a492ff35e6b4539aa5b5d2b1dedb90509ff4e368845cff62b1326c2c4"
+    },
+    {
+      "codec": "pcm_f32be",
+      "channels": 1,
+      "lanes": 142,
+      "raw_sha": "0f26b25ed289fea3f9cc3b7a8dce2b128f678e2522c28b7d5979758335420a85",
+      "wire_sha": "dbdb7096486944ae510706c2a3e55a5a1f89c28eae35968b17b0861408de0e96"
+    },
+    {
+      "codec": "pcm_f32be",
+      "channels": 2,
+      "lanes": 142,
+      "raw_sha": "0f26b25ed289fea3f9cc3b7a8dce2b128f678e2522c28b7d5979758335420a85",
+      "wire_sha": "dbdb7096486944ae510706c2a3e55a5a1f89c28eae35968b17b0861408de0e96"
+    },
+    {
+      "codec": "pcm_f64be",
+      "channels": 1,
+      "lanes": 142,
+      "raw_sha": "ae5229cadb2c1793a925a026b896855bd6c07c5452091678dc0db8b829d906fd",
+      "wire_sha": "adfe2d6c8cae5b2c9556af9b9b06bcd36c704cb93c5b591292c35f15c20648ce"
+    },
+    {
+      "codec": "pcm_f64be",
+      "channels": 2,
+      "lanes": 142,
+      "raw_sha": "ae5229cadb2c1793a925a026b896855bd6c07c5452091678dc0db8b829d906fd",
+      "wire_sha": "adfe2d6c8cae5b2c9556af9b9b06bcd36c704cb93c5b591292c35f15c20648ce"
+    },
+    {
+      "codec": "pcm_u16le",
+      "channels": 1,
+      "lanes": 137,
+      "raw_sha": "23a7db11ce301548559f0cbbfe8bb605a3b68c1f3c31e209481b2defa822980f",
+      "wire_sha": "dae492d27fba98dc0f159455033bf317019095e82102b77daf61b94c45ea2154"
+    },
+    {
+      "codec": "pcm_u16le",
+      "channels": 2,
+      "lanes": 136,
+      "raw_sha": "d753f3ca3960183b2167ef33c46c71ede8b83a0452dd5ec5059170fe6d9fab59",
+      "wire_sha": "ffd4c84d88efa5a5d391028f659f1a8507d9711f68eef136e85292c2cfe7eaa9"
+    },
+    {
+      "codec": "pcm_u16be",
+      "channels": 1,
+      "lanes": 137,
+      "raw_sha": "23a7db11ce301548559f0cbbfe8bb605a3b68c1f3c31e209481b2defa822980f",
+      "wire_sha": "fc7d2597063b8619cdacddaf16aa2fc34f656eff5dcd0d8edd397decfe8ce913"
+    },
+    {
+      "codec": "pcm_u16be",
+      "channels": 2,
+      "lanes": 136,
+      "raw_sha": "d753f3ca3960183b2167ef33c46c71ede8b83a0452dd5ec5059170fe6d9fab59",
+      "wire_sha": "c3f958167e9719e5abf1ed80df69c2ccfa5f1a7fb92c04abad9115f16222b290"
+    },
+    {
+      "codec": "pcm_u24le",
+      "channels": 1,
+      "lanes": 137,
+      "raw_sha": "91aba0434b9e53ff2ca04341578a93d5894613efdc865bac000348788d9db8c6",
+      "wire_sha": "b3b5d33c9376bbad2486e2c5ab88a1e9a4d2a5fb414b753ec13d78181d840b0c"
+    },
+    {
+      "codec": "pcm_u24le",
+      "channels": 2,
+      "lanes": 136,
+      "raw_sha": "d238e92a1a3133f623ab24a4395a016a7c310b504529d8cf3c6fbd4d39d29368",
+      "wire_sha": "d53a05b2d5dcc5bc0cbfb701fbcb748eeaea936a7aae0065805fa68f36dd5958"
+    },
+    {
+      "codec": "pcm_u24be",
+      "channels": 1,
+      "lanes": 137,
+      "raw_sha": "91aba0434b9e53ff2ca04341578a93d5894613efdc865bac000348788d9db8c6",
+      "wire_sha": "df8845a22c7a7c64f9a81afc59e947a8082d34fd8debec20958f3085b1cd7fec"
+    },
+    {
+      "codec": "pcm_u24be",
+      "channels": 2,
+      "lanes": 136,
+      "raw_sha": "d238e92a1a3133f623ab24a4395a016a7c310b504529d8cf3c6fbd4d39d29368",
+      "wire_sha": "489d4ff59f99b6adeac836f327585c8e56bf6c07c403721f18f9ecd4364afa57"
+    },
+    {
+      "codec": "pcm_u32le",
+      "channels": 1,
+      "lanes": 137,
+      "raw_sha": "62370177fef54f5876ae581ce1377d9cd72b67f95f916e8449e733e0101f2193",
+      "wire_sha": "99e342e07aef9a14d793ab9e8d26a13160f2cc3315642d1b2686edf032a7a6b2"
+    },
+    {
+      "codec": "pcm_u32le",
+      "channels": 2,
+      "lanes": 136,
+      "raw_sha": "e13a3f92a686f426334402e9b04362cb6226007a3ad7f6133606ff93fc001593",
+      "wire_sha": "b5eed189e819cbc4826739adac8c5b34f7baa02765dcac392f7b580e0a0ad8af"
+    },
+    {
+      "codec": "pcm_u32be",
+      "channels": 1,
+      "lanes": 137,
+      "raw_sha": "62370177fef54f5876ae581ce1377d9cd72b67f95f916e8449e733e0101f2193",
+      "wire_sha": "eef12ec0459b7694863fdde3cde222bdde1345767e2454ab7230296263e70ea6"
+    },
+    {
+      "codec": "pcm_u32be",
+      "channels": 2,
+      "lanes": 136,
+      "raw_sha": "e13a3f92a686f426334402e9b04362cb6226007a3ad7f6133606ff93fc001593",
+      "wire_sha": "2dbfa7c620ca448d42a526b6094643e11e2eb9144fb7cb4c2a2d17c2e29e24c3"
+    }
+  ]
+}

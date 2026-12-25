@@ -3,6 +3,7 @@
 //! 768 kbit/s raw BE. Exactly 512 input samples/frame; vendor has 1280
 //! samples of analysis lookahead, no extra coded samples for whole frames.
 //! Frame queues and per-epoch ingress bounded; no hidden partial padding.
+//! Alternate named 2.1 / 3.1 / 4.1-side at 24/32/48 kHz, mode-2 LFE, 1536 kbit/s.
 use fm_core::{Epoch, ErrorKind, Frame, MediaError, MemoryBudget, Packet, Result, SharedBytes, StreamDesc, StreamId, TimeBase, Timestamp};
 use fm_core::codec::{PullOutcome,SubmitStatus,PushOutcome,Encoder};
 use fm_core::frame::{AudioDesc,AudioFrame,ChannelLayout,FrameAnnotations,PcmLayout};
@@ -25,29 +26,32 @@ fn no(s:&'static str)->MediaError{MediaError::new(ErrorKind::Unsupported,s)}
 fn cap(s:&'static str)->MediaError{MediaError::new(ErrorKind::ResourceLimit,s)}
 fn state(s:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidState,s)}
 #[derive(Clone,Copy)]
-struct Profile{rate:u32,ch:u16,base:TimeBase}
+struct Profile{rate:u32,ch:u16,base:TimeBase,alt_lfe:bool}
 impl Profile {
- fn new(rate:u32,ch:u16)->Option<Self>{if !(matches!(rate,24000|32000|48000)&&matches!(ch,1|2)||matches!(rate,24000|32000|48000)&&ch==3||matches!(rate,24000|32000|48000)&&ch==4||matches!(rate,24000|32000|48000)&&ch==5||matches!(rate,24000|32000|48000)&&ch==6){return None}Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?})}
+ fn new(rate:u32,ch:u16)->Option<Self>{if !(matches!(rate,24000|32000|48000)&&matches!(ch,1|2)||matches!(rate,24000|32000|48000)&&ch==3||matches!(rate,24000|32000|48000)&&ch==4||matches!(rate,24000|32000|48000)&&ch==5||matches!(rate,24000|32000|48000)&&ch==6){return None}Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?,alt_lfe:false})}
+ fn alt(rate:u32,ch:u16)->Option<Self>{if !matches!(rate,24000|32000|48000)||!matches!(ch,3|4|5){return None}Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?,alt_lfe:true})}
+ fn has_lfe(self)->bool{self.alt_lfe||self.ch==6}
+ fn primary(self)->u16{self.ch-u16::from(self.has_lfe())}
  fn probe(cfg:&OpenConfig)->Option<Self>{
   let s=cfg.stream();
   if s.kind()!=MediaKind::Audio||s.codec_name()!="dts"||cfg.direction()!=Direction::Encode||cfg.threads()!=1||cfg.options().is_some()||s.codec_tag().is_some()||s.extradata().is_some()||!s.metadata().is_empty()||!s.side_data().is_empty(){return None}
-  let params=s.params()?;let MediaParams::Audio(a)=&params.media else{return None};let p=Self::new(a.sample_rate_hz?,a.channels?)?;
+  let params=s.params()?;let MediaParams::Audio(a)=&params.media else{return None};let rate=a.sample_rate_hz?;let ch=a.channels?;let p=Self::alt(rate,ch).filter(|p|p.coding()==params.coding).or_else(||Self::new(rate,ch))?;
   if a.sample_id!=Some(SampleId::S32Le)||a.packing!=Some(SamplePacking::Interleaved)||params.coding!=p.coding()||s.time_base()!=Some(p.base){return None}
   Some(p)
  }
  fn packet_bytes(self)->usize{(if self.ch>2{2}else{1})*48000*PACKET_BYTES/self.rate as usize}
  fn sfreq(self)->u8{match self.rate{24000=>12,32000=>3,48000=>13,_=>unreachable!()}}
- fn coding(self)->fm_core::params::CodingHints{use fm_core::params::ProfileId;match self.ch{3=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("3.0-1536kbps".into())),..Default::default()},6=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("5.1-side-1536kbps".into())),..Default::default()},4=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("quad-side-1536kbps".into())),..Default::default()},5=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("5.0-side-1536kbps".into())),..Default::default()},_=>Default::default()}}
- fn layout(self)->ChannelLayout{use fm_core::frame::Speaker::*;match self.ch{1=>ChannelLayout::Mono,2=>ChannelLayout::Stereo,3=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter]).unwrap(),6=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,LowFrequency,SideLeft,SideRight]).unwrap(),4=>ChannelLayout::ordered(&[FrontLeft,FrontRight,SideLeft,SideRight]).unwrap(),5=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,SideLeft,SideRight]).unwrap(),_=>unreachable!()}}
- fn amode(self)->u8{match self.ch{1=>0,2=>2,3=>5,4=>8,5|6=>9,_=>unreachable!()}}
+ fn coding(self)->fm_core::params::CodingHints{use fm_core::params::ProfileId;if self.alt_lfe{return fm_core::params::CodingHints{profile:Some(ProfileId::Named(match self.ch{3=>"2.1-1536kbps",4=>"3.1-1536kbps",5=>"4.1-side-1536kbps",_=>unreachable!()}.into())),..Default::default()}}match self.ch{3=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("3.0-1536kbps".into())),..Default::default()},6=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("5.1-side-1536kbps".into())),..Default::default()},4=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("quad-side-1536kbps".into())),..Default::default()},5=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("5.0-side-1536kbps".into())),..Default::default()},_=>Default::default()}}
+ fn layout(self)->ChannelLayout{use fm_core::frame::Speaker::*;if self.alt_lfe{return ChannelLayout::ordered(match self.ch{3=>&[FrontLeft,FrontRight,LowFrequency],4=>&[FrontLeft,FrontRight,FrontCenter,LowFrequency],5=>&[FrontLeft,FrontRight,LowFrequency,SideLeft,SideRight],_=>unreachable!()}).unwrap()}match self.ch{1=>ChannelLayout::Mono,2=>ChannelLayout::Stereo,3=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter]).unwrap(),6=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,LowFrequency,SideLeft,SideRight]).unwrap(),4=>ChannelLayout::ordered(&[FrontLeft,FrontRight,SideLeft,SideRight]).unwrap(),5=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,SideLeft,SideRight]).unwrap(),_=>unreachable!()}}
+ fn amode(self)->u8{match self.primary(){1=>0,2=>2,3=>5,4=>8,5=>9,_=>unreachable!()}}
  fn rate_index(self)->u8{if self.ch>2{24}else{15}}
  fn bitrate(self)->u32{if self.ch>2{1536000}else{768000}}
  // Codec plane order for AMODE9 is C,L,R,SL,SR; API order is FL,FR,FC,SL,SR.
- fn lane(self,i:usize)->usize{match self.ch{3=>[1,2,0][i],5=>[1,2,0,3,4][i],6=>[1,2,0,5,3,4][i],_=>i}}
+ fn lane(self,i:usize)->usize{if self.alt_lfe{return match self.ch{3=>i,4=>[1,2,0,3][i],5=>[0,1,4,2,3][i],_=>unreachable!()}}match self.ch{3=>[1,2,0][i],5=>[1,2,0,3,4][i],6=>[1,2,0,5,3,4][i],_=>i}}
 
  fn backend(self)->Result<dts::CoreEncoder>{
-  let c=dts::EncoderConfig::new(self.rate,usize::from(if self.ch==6{5}else{self.ch})).map_err(|_|no("DTS encoder config"))?
-   .with_lfe(self.ch==6).with_filter(dts::FilterBankSelection::NonPerfectReconstruction).with_adpcm(false).with_bit_rate(self.bitrate()).map_err(|_|no("DTS bitrate"))?;
+  let c=dts::EncoderConfig::new(self.rate,usize::from(self.primary())).map_err(|_|no("DTS encoder config"))?
+   .with_lfe(self.has_lfe()).with_filter(dts::FilterBankSelection::NonPerfectReconstruction).with_adpcm(false).with_bit_rate(self.bitrate()).map_err(|_|no("DTS bitrate"))?;
   let e=dts::CoreEncoder::new(c).map_err(|_|no("DTS Core encoder setup"))?;
   if e.frame_bytes()!=self.packet_bytes(){return Err(state("DTS configured packet extent"))}
   Ok(e)
@@ -68,7 +72,7 @@ impl Session {
   for (i,b) in v.into_iter().enumerate(){
    if b.len()!=self.p.packet_bytes(){return Err(bad("DTS encode packet extent"))}
    let h=dts::parse_frame_header(&b).map_err(|_|bad("DTS encoded frame header"))?;
-   if h.sync_word_encoding!=dts::SyncWordEncoding::RawBigEndian||h.frame_type!=dts::FrameType::Normal||h.sample_count_per_block!=32||h.blocks_per_frame!=15||h.frame_size_bytes!=self.p.packet_bytes() as u16||h.amode!=self.p.amode()||h.sfreq_index!=self.p.sfreq()||h.rate_index!=self.p.rate_index()||h.crc_present||h.downmix||h.dynamic_range||h.time_stamp||h.aux_data||h.hdcd||h.ext_descr!=0||h.ext_coding||h.aspf||h.lfe!=if self.p.ch==6{dts::LfeMode::Mode2}else{dts::LfeMode::None}||!h.predictor_history||h.multirate_inter||h.version!=7||h.copy_history!=0||h.source_pcm_resolution_index!=0||h.front_sum||h.surround_sum||h.dialog_normalization!=0{return Err(state("DTS emitted unexpected Core profile"))}
+   if h.sync_word_encoding!=dts::SyncWordEncoding::RawBigEndian||h.frame_type!=dts::FrameType::Normal||h.sample_count_per_block!=32||h.blocks_per_frame!=15||h.frame_size_bytes!=self.p.packet_bytes() as u16||h.amode!=self.p.amode()||h.sfreq_index!=self.p.sfreq()||h.rate_index!=self.p.rate_index()||h.crc_present||h.downmix||h.dynamic_range||h.time_stamp||h.aux_data||h.hdcd||h.ext_descr!=0||h.ext_coding||h.aspf||h.lfe!=if self.p.has_lfe(){dts::LfeMode::Mode2}else{dts::LfeMode::None}||!h.predictor_history||h.multirate_inter||h.version!=7||h.copy_history!=0||h.source_pcm_resolution_index!=0||h.front_sum||h.surround_sum||h.dialog_normalization!=0{return Err(state("DTS emitted unexpected Core profile"))}
    let pts=origin.2.checked_add(((self.produced+i)*SAMPLES)as i64).ok_or_else(||bad("DTS packet PTS overflow"))?;
    let t=Timestamp::new(pts,self.p.base);
    out.push_back(Packet::new(origin.0,origin.1,SharedBytes::copy_from_slice(&self.budget,&b)?,
@@ -139,8 +143,9 @@ pub fn fixture_rd80(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{
  if !(rate==48000&&matches!(channels,5|6)){return Err(no("DTS RD encode profile"))}
  fixture_profile(rate,channels,pts,input)
 }
-fn fixture_profile(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{
- let p=Profile::new(rate,channels).ok_or_else(||no("DTS encode profile"))?;
+pub fn fixture_alt81(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{fixture_impl(Profile::alt(rate,channels).ok_or_else(||no("DTS alternate LFE encode profile"))?,pts,input)}
+fn fixture_profile(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{fixture_impl(Profile::new(rate,channels).ok_or_else(||no("DTS encode profile"))?,pts,input)}
+fn fixture_impl(p:Profile,pts:i64,input:&[u8])->Result<Vec<u8>>{let rate=p.rate;let channels=p.ch;
  let block=4*SAMPLES*usize::from(channels);
  if input.is_empty()||input.len()%block!=0||input.len()/block>MAX_FRAMES{return Err(bad("DTS requires whole PCM frames"))}
  let budget=MemoryBudget::new(64*1024);
@@ -178,6 +183,16 @@ mod tests{
   let f=Frame::Audio(AudioFrame::with_typed_annotations(StreamId(0),Epoch(0),Some(Timestamp::new(0,p.base)),AudioDesc{rate:32000,channels:wrong,samples_per_channel:SAMPLES,packing:PcmLayout::Interleaved},SampleId::S32Le,SharedBytes::copy_from_slice(&b,&x).unwrap(),FrameAnnotations::new(Some(Timestamp::new(SAMPLES as i64,p.base)),Default::default()).unwrap()).unwrap());
   assert!(s.submit(&f).is_err());assert_eq!(s.sent,0);
   assert!(matches!(s.submit(&frame(p,&b,0,&x).unwrap()).unwrap(),SubmitStatus::Accepted));
+ }
+ #[test]fn alternate_lfe_profiles_require_exact_speaker_identity(){
+  use fm_core::frame::Speaker::*;
+  for ch in [3,4,5]{for rate in [24000,32000,48000]{
+   let p=Profile::alt(rate,ch).unwrap();let old=Profile::new(rate,ch).unwrap();assert_ne!(p.coding(),old.coding());assert_ne!(p.layout().positions(),old.layout().positions());assert!(p.has_lfe());assert_eq!(p.primary(),ch-1);assert_eq!(p.amode(),match ch{3=>2,4=>5,5=>8,_=>unreachable!()});
+   let cfg=|coding|OpenConfig::new(StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Audio,"dts",StreamOptions{time_base:Some(p.base),params:Some(CodecParams{media:MediaParams::Audio(AudioParams{sample_rate_hz:Some(rate),channels:Some(ch),sample_id:Some(SampleId::S32Le),packing:Some(SamplePacking::Interleaved)}),coding}),..Default::default()}).unwrap(),Direction::Encode,BackendPolicy::Exact(Provider::NativeRust),1).unwrap();
+   assert!(Profile::probe(&cfg(p.coding())).unwrap().alt_lfe);assert!(!Profile::probe(&cfg(old.coding())).unwrap().alt_lfe);assert!(Profile::probe(&cfg(Default::default())).is_none());
+   let b=MemoryBudget::new(1<<20);let mut s=Session::new(p,b.clone()).unwrap();let raw=vec![0;ch as usize*4*SAMPLES];assert!(s.submit(&frame(old,&b,0,&raw).unwrap()).is_err());assert_eq!(s.sent,0);assert!(matches!(s.submit(&frame(p,&b,0,&raw).unwrap()).unwrap(),SubmitStatus::Accepted));
+   assert_eq!(p.layout().positions().iter().position(|x|*x==LowFrequency),Some(match ch{3|5=>2,4=>3,_=>unreachable!()}));
+  }}
  }
  #[test]fn quad32_contract(){
   use fm_core::frame::Speaker::*;

@@ -1,0 +1,29 @@
+{
+  "cksum": "3000876c9f8d533a20b17cb855b6745b19e9ef8ab73b5f3b53c34667b8c321cd",
+  "deps": [
+    {
+      "default_features": true,
+      "features": [],
+      "kind": "normal",
+      "name": "nanoaudio-core",
+      "optional": false,
+      "req": "^0.1.0",
+      "target": null
+    },
+    {
+      "default_features": false,
+      "features": [],
+      "kind": "normal",
+      "name": "wide",
+      "optional": false,
+      "req": "^1.7",
+      "target": "cfg(any(target_arch = \"x86\", target_arch = \"x86_64\", target_arch = \"aarch64\", all(target_arch = \"wasm32\", target_feature = \"simd128\")))"
+    }
+  ],
+  "features": {},
+  "name": "nanoaudio-sbc",
+  "pubtime": "2026-10-15T17:47:18Z",
+  "rust_version": "1.89",
+  "vers": "0.1.0",
+  "yanked": false
+}

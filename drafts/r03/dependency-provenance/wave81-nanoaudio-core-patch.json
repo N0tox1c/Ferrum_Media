@@ -1,0 +1,23 @@
+{
+  "archive_sha256": "1b74a376bebf8ae8cc2b0fd16441e87f5834467252c85c540b88ac948064f4e6",
+  "archive_url": "https://static.crates.io/crates/nanoaudio-core/nanoaudio-core-0.1.0.crate",
+  "changed_files": [
+    {
+      "path": "Cargo.toml",
+      "pristine_sha256": "a1b28d1502ba6c06fb13b96bc722dfbcb73935722fd98853ae5697347a0b608d",
+      "sha256": "b38d40238048555ba9e110d1d70c0bd89f49e591314048f6f831b227ef52e48f"
+    }
+  ],
+  "declared_rust_version": "1.89",
+  "index_receipt_sha256": "6e248ef3766de3c963a1f7998496adfad36a6482ca444bf02a6ac0d2201a3d70",
+  "license": "MIT",
+  "local_scalar_rust_version": "1.85",
+  "lock_delta_sha256": "b7dd58ced97b1a3c727be8b31f3bdbe537b8406d7f55bae40bcaf89e728a2849",
+  "lock_sha256": "10cf83e675593dede24762daa7538e1ba8461efbc04b28377f57292de123cdd9",
+  "name": "nanoaudio-core",
+  "prior_lock_sha256": "a5cd47690697249c029aadbdb3a7b136e50133b5c22cd3d7be06d4f19d4a8667",
+  "registry_url": "https://index.crates.io/na/no/nanoaudio-core",
+  "strict_diff_sha256": "d2c60346b7fc6f8ac1ff2ce63bb657f3fa2e24c6a995beca1837af8774842988",
+  "vendor_manifest_sha256": "cc88c6e8ca4edeb442f6f308e0fe885bbca62fcf7309380cc2644b2ba4866277",
+  "version": "0.1.0"
+}

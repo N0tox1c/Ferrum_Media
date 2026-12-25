@@ -1,0 +1,11 @@
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -11,7 +11,7 @@
+ 
+ [package]
+ edition = "2024"
+-rust-version = "1.89"
++rust-version = "1.85"
+ name = "nanoaudio-core"
+ version = "0.1.0"
+ authors = ["Alix ANNERAUD <alix@anneraud.fr>"]

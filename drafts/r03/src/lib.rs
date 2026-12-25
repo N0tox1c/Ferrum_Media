@@ -48,6 +48,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     dfpwm54::register(&mut b,budget)?;
     wady_60::register(&mut b,budget)?;
     sol_61::register(&mut b,budget)?;
+    sbc81::register(&mut b,budget)?;
     qoa68::register(&mut b,budget)?;
     ws_snd1_71::register(&mut b,budget)?;
     adpcm_xmd74::register(&mut b,budget)?;
@@ -106,6 +107,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     prores_alpha49::register(&mut b,budget)?;
     msrle40::register(&mut b,budget)?;
     huffyuv43::register(&mut b,budget)?;
+    roq_temporal81::register(&mut b,budget)?;
     zmbv_temporal47::register(&mut b,budget)?;
     qtrle_temporal57::register(&mut b,budget)?;
     qtrle_encode59::register(&mut b,budget)?;
@@ -144,6 +146,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     hevc_b_pyramid34::register(&mut b,budget)?;
     hevc_b_pyramid52::register(&mut b,budget)?;
     hevc_b_pyramid53::register(&mut b,budget)?;
+    hevc_rext_pyramid81::register(&mut b,budget)?;
     hevc_b_pyramid54::register(&mut b,budget)?;
     hevc_multiref35::register(&mut b,budget)?;
     av1_sequence_decode13::register(&mut b,budget)?;
@@ -273,6 +276,7 @@ pub mod dvd_pcm63;
 pub mod dfpwm54;
 pub mod wady_60;
 pub mod sol_61;
+pub mod sbc81;
 pub mod qoa68;
 pub mod ws_snd1_71;
 pub mod adpcm_xmd74;
@@ -433,6 +437,7 @@ pub mod h261_ip_encode34;
 pub mod hevc_b_pyramid34;
 pub mod hevc_b_pyramid52;
 pub mod hevc_b_pyramid53;
+pub mod hevc_rext_pyramid81;
 pub mod hevc_b_pyramid54;
 pub mod gsm_parser34;
 pub mod jpegapp34;
@@ -580,3 +585,7 @@ pub mod roqvideo80;
 pub mod truehd_core80;
 
 pub mod jpegxs_parser80;
+
+pub mod roq_temporal81;
+
+pub mod dts2pts81;

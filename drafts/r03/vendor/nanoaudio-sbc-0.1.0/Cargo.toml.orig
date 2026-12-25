@@ -1,0 +1,23 @@
+[package]
+name = "nanoaudio-sbc"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Allocation-free Bluetooth SBC and mSBC encoder and decoder for embedded Rust."
+documentation = "https://docs.rs/nanoaudio-sbc"
+readme = "README.md"
+keywords = ["audio", "no-std", "embedded", "bluetooth", "sbc"]
+categories = ["multimedia::audio", "multimedia::encoding", "embedded", "no-std", "no-std::no-alloc"]
+exclude = ["tests/data"]
+
+[dependencies]
+nanoaudio-core.workspace = true
+
+[target.'cfg(any(target_arch = "x86", target_arch = "x86_64", target_arch = "aarch64", all(target_arch = "wasm32", target_feature = "simd128")))'.dependencies]
+wide.workspace = true
+
+[lints]
+workspace = true

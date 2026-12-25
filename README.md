@@ -1190,3 +1190,16 @@ and JPEG XS parser. Core/prior MP4 clip unchanged. Linux debug/release
 each 764/764 Rust tests, 36,389/36,389 checks (13,713 groups+22,676
 rejects), independent audit PASS and cumulative DTS-patch replay exact.
 Full R03 OPEN. See [Wave80 report](docs/reports/R03_PREPARATION_80.md).
+
+### R03 mainstream and professional codec wave 81 (isolated)
+
+334 mapped FFmpeg codec directions / 481 native registered profiles
+(338 distinct directions including PSX, CSCD, VBLE and QOA native-only E),
+47 parser and 44 BSF. Native SBC D/E (+2 mapped directions), temporal
+RoQ D/E, HEVC RExt high-depth weighted reference B-pyramid GOP4 D,
+DTS exact alternate LFE layouts, and AVC dts2pts BSF (+1).
+Core/prior MP4 clip unchanged. Linux debug/release each 770/770 Rust
+tests, 37,046/37,046 checks (13,905 groups +23,141 expected rejects).
+Independent audit PASS, precise two MIT scalar dependencies, pristine
+replay and historical lock delta verified. Full R03 OPEN.
+See [Wave81 report](docs/reports/R03_PREPARATION_81.md).
