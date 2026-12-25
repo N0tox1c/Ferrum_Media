@@ -1,0 +1,120 @@
+{
+  "profile": "Creative CT headerless persistent decaying predictor, S16LE output; no WAV mux",
+  "candidate": "da220adaca91aa55a3c75f05f5252d3e7016829225b79b9d7ce29cb859ea88f0",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "rate": 8000,
+      "channels": 1,
+      "pattern": "octets",
+      "frames": 512,
+      "pcm_sha": "e1ca6e4f4610f1f2742e136644a610a059a192dcc03af9c7ffb1cc0b8c3f5cb1"
+    },
+    {
+      "rate": 8000,
+      "channels": 1,
+      "pattern": "positive",
+      "frames": 256,
+      "pcm_sha": "3e6703404e8cad04f6162c3d5f2bcfae7c6dbb6b0d1067db7f1feb8249cfe9d8"
+    },
+    {
+      "rate": 8000,
+      "channels": 1,
+      "pattern": "negative",
+      "frames": 256,
+      "pcm_sha": "80a59a4e360dfb62ef77c8047cc20500a3c3db585c05d6c769a54ed8fe0c3f19"
+    },
+    {
+      "rate": 8000,
+      "channels": 1,
+      "pattern": "vary",
+      "frames": 254,
+      "pcm_sha": "952a92d8ee589718713e7b5160e2faa61facece6c0e118296318326116a02954"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "pattern": "octets",
+      "frames": 512,
+      "pcm_sha": "e1ca6e4f4610f1f2742e136644a610a059a192dcc03af9c7ffb1cc0b8c3f5cb1"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "pattern": "positive",
+      "frames": 256,
+      "pcm_sha": "3e6703404e8cad04f6162c3d5f2bcfae7c6dbb6b0d1067db7f1feb8249cfe9d8"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "pattern": "negative",
+      "frames": 256,
+      "pcm_sha": "80a59a4e360dfb62ef77c8047cc20500a3c3db585c05d6c769a54ed8fe0c3f19"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "pattern": "vary",
+      "frames": 254,
+      "pcm_sha": "952a92d8ee589718713e7b5160e2faa61facece6c0e118296318326116a02954"
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "pattern": "octets",
+      "frames": 256,
+      "pcm_sha": "919651e873cd337f9d71ba9a4a9c6018904446b8212f50c66a7423aac991291b"
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "pattern": "positive",
+      "frames": 128,
+      "pcm_sha": "0158d6dcc6ab3a5007419b5712666e5aa10f42a5bc7a5fa2c28f65d9c356681e"
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "pattern": "negative",
+      "frames": 128,
+      "pcm_sha": "ea201b0341097134219c276a29b1e7c02ce1e0a92f32fdf7b676f7ba9c07f217"
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "pattern": "vary",
+      "frames": 127,
+      "pcm_sha": "1b436fbdc61cf6b581a7f116c4807a437c81d0511dbadae3552114993d688d02"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "pattern": "octets",
+      "frames": 256,
+      "pcm_sha": "919651e873cd337f9d71ba9a4a9c6018904446b8212f50c66a7423aac991291b"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "pattern": "positive",
+      "frames": 128,
+      "pcm_sha": "0158d6dcc6ab3a5007419b5712666e5aa10f42a5bc7a5fa2c28f65d9c356681e"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "pattern": "negative",
+      "frames": 128,
+      "pcm_sha": "ea201b0341097134219c276a29b1e7c02ce1e0a92f32fdf7b676f7ba9c07f217"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "pattern": "vary",
+      "frames": 127,
+      "pcm_sha": "1b436fbdc61cf6b581a7f116c4807a437c81d0511dbadae3552114993d688d02"
+    }
+  ]
+}

@@ -1,0 +1,910 @@
+{
+  "profile": "DFPWM1a mono U8, fixed rates, 8 PCM samples/byte, exact independent decoder and encoder with persistent adaptive charge",
+  "candidate": "45e3b5d881b43a982ba4b8c42b7466a4e5e64290387b54e6c5e3a776c3d3d6a7",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "rate": 8000,
+      "pattern": "one",
+      "coded_bytes": 1,
+      "samples": 8,
+      "decode_partitions": 3,
+      "encode_partitions": 3,
+      "oracle_packets": 1,
+      "decode_wire_sha": "6922e93e3827642ce4b883c756b31abf80036649d3614bf5fcb3adda43b8ea32",
+      "decoded_sha": "d1a62ebd53b80b8b9a9c12c1d4a6daa1ab4daf7b8f1e6018fc9ffddbc090386d",
+      "encode_pcm_sha": "8a851ff82ee7048ad09ec3847f1ddf44944104d2cbd17ef4e3db22c6785a0d45",
+      "encoded_sha": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "cross_sha": "425ce454cdeba6be6a6084f6aa8cefb4d686e2393f1ff007ee2925329e79a4a6"
+    },
+    {
+      "rate": 8000,
+      "pattern": "all-byte",
+      "coded_bytes": 256,
+      "samples": 2048,
+      "decode_partitions": 3,
+      "encode_partitions": 3,
+      "oracle_packets": 4,
+      "decode_wire_sha": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+      "decoded_sha": "7de76772a9d031f9b5118ad9e8cace8388099a598c1005a2f08b073f1e3417f7",
+      "encode_pcm_sha": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08",
+      "encoded_sha": "64bbb4286e7e2bb9a8c2a29c5cfff2ed5f5c37eb1bdd0b1dd56c246747ac9f2a",
+      "cross_sha": "340b15b9cc04f386c3c9d1522787bcee408147e5783e7d82ec1858edbaa5d12a"
+    },
+    {
+      "rate": 8000,
+      "pattern": "noise",
+      "coded_bytes": 8192,
+      "samples": 65536,
+      "decode_partitions": 3,
+      "encode_partitions": 3,
+      "oracle_packets": 128,
+      "decode_wire_sha": "ab40e40fbae1335274111c6d0561226458b8d3d7e89ab760f2b8e263a3e72ca4",
+      "decoded_sha": "ed3c30d982e3a47980e68e17048daf5449a154581e027de50b7d1c134750b0d2",
+      "encode_pcm_sha": "bcfb027b904a6c3cad8efa4d220e0efac79054eea431c2c98de73faea7113ecb",
+      "encoded_sha": "3d08a6c5b739ff221ef7e81d16c2801799c9d6d4be361542810bb22ef410516b",
+      "cross_sha": "0504b254420d5907a2f1291c372cc97382a723bbc5670b770efd8eddb89fb08d"
+    },
+    {
+      "rate": 8000,
+      "pattern": "edges",
+      "coded_bytes": 4097,
+      "samples": 32776,
+      "decode_partitions": 3,
+      "encode_partitions": 3,
+      "oracle_packets": 65,
+      "decode_wire_sha": "cd7d3e8152148bd0f8a50d9d3a5adcba67a29f110d80f905e55dc2a94102f350",
+      "decoded_sha": "0cf294556d119a526b0e2cbdaada0817a5ece163170d42df4b47901aa9612fe6",
+      "encode_pcm_sha": "d56f3cfb433c2b944558f90ed9c38a18bcdb9b96a4e45c896af038ef0a65c1f7",
+      "encoded_sha": "fa7ef1f9a43a7be13cb1c4a25b936c3e157c724707a9155fb50c79548fc1346c",
+      "cross_sha": "9103681705feb2a3b16e010e0a105540c5f5d406e75f1b466cd0b2adf808b3e6"
+    },
+    {
+      "rate": 8000,
+      "pattern": "long-run",
+      "coded_bytes": 8192,
+      "samples": 65536,
+      "decode_partitions": 3,
+      "encode_partitions": 3,
+      "oracle_packets": 128,
+      "decode_wire_sha": "e9e426af812ae08ac74b3ffd71322926d5c23637e9eabf93ed2f1bc49db53ed8",
+      "decoded_sha": "fe56bb27acca28e4b8061cb5ad7e270c507da895836351a52e94836833793de9",
+      "encode_pcm_sha": "588312a5d95f5303fb0fbc8143e3dc4643bbfa95265598acc5bde764ccfc9324",
+      "encoded_sha": "72a636bac7bfd34bb21aa15d16e95249bd9977f9f33973daf1ae0ffa035110e7",
+      "cross_sha": "47a23412afe44c0b6f9ed3821c3ef70e13a581c7a3be5efcecd592dbe480d7ed"
+    },
+    {
+      "rate": 16000,
+      "pattern": "one",
+      "coded_bytes": 1,
+      "samples": 8,
+      "decode_partitions": 3,
+      "encode_partitions": 3,
+      "oracle_packets": 1,
+      "decode_wire_sha": "6922e93e3827642ce4b883c756b31abf80036649d3614bf5fcb3adda43b8ea32",
+      "decoded_sha": "d1a62ebd53b80b8b9a9c12c1d4a6daa1ab4daf7b8f1e6018fc9ffddbc090386d",
+      "encode_pcm_sha": "8a851ff82ee7048ad09ec3847f1ddf44944104d2cbd17ef4e3db22c6785a0d45",
+      "encoded_sha": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "cross_sha": "425ce454cdeba6be6a6084f6aa8cefb4d686e2393f1ff007ee2925329e79a4a6"
+    },
+    {
+      "rate": 16000,
+      "pattern": "all-byte",
+      "coded_bytes": 256,
+      "samples": 2048,
+      "decode_partitions": 3,
+      "encode_partitions": 3,
+      "oracle_packets": 2,
+      "decode_wire_sha": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+      "decoded_sha": "7de76772a9d031f9b5118ad9e8cace8388099a598c1005a2f08b073f1e3417f7",
+      "encode_pcm_sha": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08",
+      "encoded_sha": "64bbb4286e7e2bb9a8c2a29c5cfff2ed5f5c37eb1bdd0b1dd56c246747ac9f2a",
+      "cross_sha": "340b15b9cc04f386c3c9d1522787bcee408147e5783e7d82ec1858edbaa5d12a"
+    },
+    {
+      "rate": 16000,
+      "pattern": "noise",
+      "coded_bytes": 8192,
+      "samples": 65536,
+      "decode_partitions": 3,
+      "encode_partitions": 3,
+      "oracle_packets": 64,
+      "decode_wire_sha": "4dbc14f26d164e3bd60e1aea130799c5946fed433432160e9dd483428469c367",
+      "decoded_sha": "c47dc190d910cf801eafde54187da06574c02f45b57639f0e1da4c494935cce1",
+      "encode_pcm_sha": "8877abff1ae30e836ed012f7ebe83c43a8f91a61699bd54bcc75176794da7b24",
+      "encoded_sha": "cfb3bb72d2ea76cc43c84f180d2d116ef2287fa5914e004fd2866b341b6869a1",
+      "cross_sha": "191e18c156421add5ebcb5440c9781cf496e2f2555e61a6dfa2c5f287e27d7e9"
+    },
+    {
+      "rate": 16000,
+      "pattern": "edges",
+      "coded_bytes": 4097,
+      "samples": 32776,
+      "decode_partitions": 3,
+      "encode_partitions": 3,
+      "oracle_packets": 33,
+      "decode_wire_sha": "cd7d3e8152148bd0f8a50d9d3a5adcba67a29f110d80f905e55dc2a94102f350",
+      "decoded_sha": "0cf294556d119a526b0e2cbdaada0817a5ece163170d42df4b47901aa9612fe6",
+      "encode_pcm_sha": "d56f3cfb433c2b944558f90ed9c38a18bcdb9b96a4e45c896af038ef0a65c1f7",
+      "encoded_sha": "fa7ef1f9a43a7be13cb1c4a25b936c3e157c724707a9155fb50c79548fc1346c",
+      "cross_sha": "9103681705feb2a3b16e010e0a105540c5f5d406e75f1b466cd0b2adf808b3e6"
+    },
+    {
+      "rate": 16000,
+      "pattern": "long-run",
+      "coded_bytes": 8192,
+      "samples": 65536,
+      "decode_partitions": 3,
+      "encode_partitions": 3,
+      "oracle_packets": 64,
+      "decode_wire_sha": "e9e426af812ae08ac74b3ffd71322926d5c23637e9eabf93ed2f1bc49db53ed8",
+      "decoded_sha": "fe56bb27acca28e4b8061cb5ad7e270c507da895836351a52e94836833793de9",
+      "encode_pcm_sha": "588312a5d95f5303fb0fbc8143e3dc4643bbfa95265598acc5bde764ccfc9324",
+      "encoded_sha": "72a636bac7bfd34bb21aa15d16e95249bd9977f9f33973daf1ae0ffa035110e7",
+      "cross_sha": "47a23412afe44c0b6f9ed3821c3ef70e13a581c7a3be5efcecd592dbe480d7ed"
+    },
+    {
+      "rate": 22050,
+      "pattern": "one",
+      "coded_bytes": 1,
+      "samples": 8,
+      "decode_partitions": 3,
+      "encode_partitions": 3,
+      "oracle_packets": 1,
+      "decode_wire_sha": "6922e93e3827642ce4b883c756b31abf80036649d3614bf5fcb3adda43b8ea32",
+      "decoded_sha": "d1a62ebd53b80b8b9a9c12c1d4a6daa1ab4daf7b8f1e6018fc9ffddbc090386d",
+      "encode_pcm_sha": "8a851ff82ee7048ad09ec3847f1ddf44944104d2cbd17ef4e3db22c6785a0d45",
+      "encoded_sha": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "cross_sha": "425ce454cdeba6be6a6084f6aa8cefb4d686e2393f1ff007ee2925329e79a4a6"
+    },
+    {
+      "rate": 22050,
+      "pattern": "all-byte",
+      "coded_bytes": 256,
+      "samples": 2048,
+      "decode_partitions": 3,
+      "encode_partitions": 3,
+      "oracle_packets": 1,
+      "decode_wire_sha": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+      "decoded_sha": "7de76772a9d031f9b5118ad9e8cace8388099a598c1005a2f08b073f1e3417f7",
+      "encode_pcm_sha": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08",
+      "encoded_sha": "64bbb4286e7e2bb9a8c2a29c5cfff2ed5f5c37eb1bdd0b1dd56c246747ac9f2a",
+      "cross_sha": "340b15b9cc04f386c3c9d1522787bcee408147e5783e7d82ec1858edbaa5d12a"
+    },
+    {
+      "rate": 22050,
+      "pattern": "noise",
+      "coded_bytes": 8192,
+      "samples": 65536,
+      "decode_partitions": 3,
+      "encode_partitions": 3,
+      "oracle_packets": 32,
+      "decode_wire_sha": "c4d3ab2ca8acc1ee2c0037f556bbef11f444545d307ead9cc937a4228ba49691",
+      "decoded_sha": "20b892ad236037aae44d2e2dbd9fae414cdb2594b97c8fceafdb3ce62783e6b3",
+      "encode_pcm_sha": "95f44e1b509f6b88f2ca59d187f0127d7d9a16a5e90fb568266c4a43c69c3c05",
+      "encoded_sha": "0404cf3d0287fb01071336d387649670786a3365c510600fb6b6ed2a0a608dcc",
+      "cross_sha": "307d7f2762afbd11c89f45a11422a4663f7cbe9c49414bfa0844b334904185d0"
+    },
+    {
+      "rate": 22050,
+      "pattern": "edges",
+      "coded_bytes": 4097,
+      "samples": 32776,
+      "decode_partitions": 3,
+      "encode_partitions": 3,
+      "oracle_packets": 17,
+      "decode_wire_sha": "cd7d3e8152148bd0f8a50d9d3a5adcba67a29f110d80f905e55dc2a94102f350",
+      "decoded_sha": "0cf294556d119a526b0e2cbdaada0817a5ece163170d42df4b47901aa9612fe6",
+      "encode_pcm_sha": "d56f3cfb433c2b944558f90ed9c38a18bcdb9b96a4e45c896af038ef0a65c1f7",
+      "encoded_sha": "fa7ef1f9a43a7be13cb1c4a25b936c3e157c724707a9155fb50c79548fc1346c",
+      "cross_sha": "9103681705feb2a3b16e010e0a105540c5f5d406e75f1b466cd0b2adf808b3e6"
+    },
+    {
+      "rate": 22050,
+      "pattern": "long-run",
+      "coded_bytes": 8192,
+      "samples": 65536,
+      "decode_partitions": 3,
+      "encode_partitions": 3,
+      "oracle_packets": 32,
+      "decode_wire_sha": "e9e426af812ae08ac74b3ffd71322926d5c23637e9eabf93ed2f1bc49db53ed8",
+      "decoded_sha": "fe56bb27acca28e4b8061cb5ad7e270c507da895836351a52e94836833793de9",
+      "encode_pcm_sha": "588312a5d95f5303fb0fbc8143e3dc4643bbfa95265598acc5bde764ccfc9324",
+      "encoded_sha": "72a636bac7bfd34bb21aa15d16e95249bd9977f9f33973daf1ae0ffa035110e7",
+      "cross_sha": "47a23412afe44c0b6f9ed3821c3ef70e13a581c7a3be5efcecd592dbe480d7ed"
+    },
+    {
+      "rate": 32000,
+      "pattern": "one",
+      "coded_bytes": 1,
+      "samples": 8,
+      "decode_partitions": 3,
+      "encode_partitions": 3,
+      "oracle_packets": 1,
+      "decode_wire_sha": "6922e93e3827642ce4b883c756b31abf80036649d3614bf5fcb3adda43b8ea32",
+      "decoded_sha": "d1a62ebd53b80b8b9a9c12c1d4a6daa1ab4daf7b8f1e6018fc9ffddbc090386d",
+      "encode_pcm_sha": "8a851ff82ee7048ad09ec3847f1ddf44944104d2cbd17ef4e3db22c6785a0d45",
+      "encoded_sha": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "cross_sha": "425ce454cdeba6be6a6084f6aa8cefb4d686e2393f1ff007ee2925329e79a4a6"
+    },
+    {
+      "rate": 32000,
+      "pattern": "all-byte",
+      "coded_bytes": 256,
+      "samples": 2048,
+      "decode_partitions": 3,
+      "encode_partitions": 3,
+      "oracle_packets": 1,
+      "decode_wire_sha": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+      "decoded_sha": "7de76772a9d031f9b5118ad9e8cace8388099a598c1005a2f08b073f1e3417f7",
+      "encode_pcm_sha": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08",
+      "encoded_sha": "64bbb4286e7e2bb9a8c2a29c5cfff2ed5f5c37eb1bdd0b1dd56c246747ac9f2a",
+      "cross_sha": "340b15b9cc04f386c3c9d1522787bcee408147e5783e7d82ec1858edbaa5d12a"
+    },
+    {
+      "rate": 32000,
+      "pattern": "noise",
+      "coded_bytes": 8192,
+      "samples": 65536,
+      "decode_partitions": 3,
+      "encode_partitions": 3,
+      "oracle_packets": 32,
+      "decode_wire_sha": "5b1e8735e3b5fbaaff5b8c5a7db69aeae9e06945c61d571f568acb2bb4644a04",
+      "decoded_sha": "4924c8350bb27dafbc2b4f7fdf089f64f4c5069e996a5d60303e6ba98ca82d0e",
+      "encode_pcm_sha": "1d2d2c08e80723425dcbded3124f5e1680c25fb478a5517d280cf59102896009",
+      "encoded_sha": "456e7ae0ef1205094cdd17abc17cdc93bb40e1e91d0b3dde572eb5ac07015d8f",
+      "cross_sha": "ff6bce3d551f4b305c32e7b33a7f42b0864ab3a6fcc64bd23d95a962701eab88"
+    },
+    {
+      "rate": 32000,
+      "pattern": "edges",
+      "coded_bytes": 4097,
+      "samples": 32776,
+      "decode_partitions": 3,
+      "encode_partitions": 3,
+      "oracle_packets": 17,
+      "decode_wire_sha": "cd7d3e8152148bd0f8a50d9d3a5adcba67a29f110d80f905e55dc2a94102f350",
+      "decoded_sha": "0cf294556d119a526b0e2cbdaada0817a5ece163170d42df4b47901aa9612fe6",
+      "encode_pcm_sha": "d56f3cfb433c2b944558f90ed9c38a18bcdb9b96a4e45c896af038ef0a65c1f7",
+      "encoded_sha": "fa7ef1f9a43a7be13cb1c4a25b936c3e157c724707a9155fb50c79548fc1346c",
+      "cross_sha": "9103681705feb2a3b16e010e0a105540c5f5d406e75f1b466cd0b2adf808b3e6"
+    },
+    {
+      "rate": 32000,
+      "pattern": "long-run",
+      "coded_bytes": 8192,
+      "samples": 65536,
+      "decode_partitions": 3,
+      "encode_partitions": 3,
+      "oracle_packets": 32,
+      "decode_wire_sha": "e9e426af812ae08ac74b3ffd71322926d5c23637e9eabf93ed2f1bc49db53ed8",
+      "decoded_sha": "fe56bb27acca28e4b8061cb5ad7e270c507da895836351a52e94836833793de9",
+      "encode_pcm_sha": "588312a5d95f5303fb0fbc8143e3dc4643bbfa95265598acc5bde764ccfc9324",
+      "encoded_sha": "72a636bac7bfd34bb21aa15d16e95249bd9977f9f33973daf1ae0ffa035110e7",
+      "cross_sha": "47a23412afe44c0b6f9ed3821c3ef70e13a581c7a3be5efcecd592dbe480d7ed"
+    },
+    {
+      "rate": 44100,
+      "pattern": "one",
+      "coded_bytes": 1,
+      "samples": 8,
+      "decode_partitions": 3,
+      "encode_partitions": 3,
+      "oracle_packets": 1,
+      "decode_wire_sha": "6922e93e3827642ce4b883c756b31abf80036649d3614bf5fcb3adda43b8ea32",
+      "decoded_sha": "d1a62ebd53b80b8b9a9c12c1d4a6daa1ab4daf7b8f1e6018fc9ffddbc090386d",
+      "encode_pcm_sha": "8a851ff82ee7048ad09ec3847f1ddf44944104d2cbd17ef4e3db22c6785a0d45",
+      "encoded_sha": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "cross_sha": "425ce454cdeba6be6a6084f6aa8cefb4d686e2393f1ff007ee2925329e79a4a6"
+    },
+    {
+      "rate": 44100,
+      "pattern": "all-byte",
+      "coded_bytes": 256,
+      "samples": 2048,
+      "decode_partitions": 3,
+      "encode_partitions": 3,
+      "oracle_packets": 1,
+      "decode_wire_sha": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+      "decoded_sha": "7de76772a9d031f9b5118ad9e8cace8388099a598c1005a2f08b073f1e3417f7",
+      "encode_pcm_sha": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08",
+      "encoded_sha": "64bbb4286e7e2bb9a8c2a29c5cfff2ed5f5c37eb1bdd0b1dd56c246747ac9f2a",
+      "cross_sha": "340b15b9cc04f386c3c9d1522787bcee408147e5783e7d82ec1858edbaa5d12a"
+    },
+    {
+      "rate": 44100,
+      "pattern": "noise",
+      "coded_bytes": 8192,
+      "samples": 65536,
+      "decode_partitions": 3,
+      "encode_partitions": 3,
+      "oracle_packets": 16,
+      "decode_wire_sha": "ccfea3e771cae20a56db61986fc478d9209d865aed12d5ab535c1bc2f4ca7901",
+      "decoded_sha": "d000d982559df671b71faee7c6ec3a4d34cfb4bdc493ffe01c3ec666064c7073",
+      "encode_pcm_sha": "ade2ff5e3c3f346b0bd614f909fdc0e8ecc8a47c6122454de172fb52ec049268",
+      "encoded_sha": "ae0e2484f69cb8e11f94b43f3e270dc1e4fe53128e718bae36a5666e98c98572",
+      "cross_sha": "db9bb85d181e75a63d662f47a2885b7d6cef0a8ae54fbe410ad249257bcf9bb9"
+    },
+    {
+      "rate": 44100,
+      "pattern": "edges",
+      "coded_bytes": 4097,
+      "samples": 32776,
+      "decode_partitions": 3,
+      "encode_partitions": 3,
+      "oracle_packets": 9,
+      "decode_wire_sha": "cd7d3e8152148bd0f8a50d9d3a5adcba67a29f110d80f905e55dc2a94102f350",
+      "decoded_sha": "0cf294556d119a526b0e2cbdaada0817a5ece163170d42df4b47901aa9612fe6",
+      "encode_pcm_sha": "d56f3cfb433c2b944558f90ed9c38a18bcdb9b96a4e45c896af038ef0a65c1f7",
+      "encoded_sha": "fa7ef1f9a43a7be13cb1c4a25b936c3e157c724707a9155fb50c79548fc1346c",
+      "cross_sha": "9103681705feb2a3b16e010e0a105540c5f5d406e75f1b466cd0b2adf808b3e6"
+    },
+    {
+      "rate": 44100,
+      "pattern": "long-run",
+      "coded_bytes": 8192,
+      "samples": 65536,
+      "decode_partitions": 3,
+      "encode_partitions": 3,
+      "oracle_packets": 16,
+      "decode_wire_sha": "e9e426af812ae08ac74b3ffd71322926d5c23637e9eabf93ed2f1bc49db53ed8",
+      "decoded_sha": "fe56bb27acca28e4b8061cb5ad7e270c507da895836351a52e94836833793de9",
+      "encode_pcm_sha": "588312a5d95f5303fb0fbc8143e3dc4643bbfa95265598acc5bde764ccfc9324",
+      "encoded_sha": "72a636bac7bfd34bb21aa15d16e95249bd9977f9f33973daf1ae0ffa035110e7",
+      "cross_sha": "47a23412afe44c0b6f9ed3821c3ef70e13a581c7a3be5efcecd592dbe480d7ed"
+    },
+    {
+      "rate": 48000,
+      "pattern": "one",
+      "coded_bytes": 1,
+      "samples": 8,
+      "decode_partitions": 3,
+      "encode_partitions": 3,
+      "oracle_packets": 1,
+      "decode_wire_sha": "6922e93e3827642ce4b883c756b31abf80036649d3614bf5fcb3adda43b8ea32",
+      "decoded_sha": "d1a62ebd53b80b8b9a9c12c1d4a6daa1ab4daf7b8f1e6018fc9ffddbc090386d",
+      "encode_pcm_sha": "8a851ff82ee7048ad09ec3847f1ddf44944104d2cbd17ef4e3db22c6785a0d45",
+      "encoded_sha": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "cross_sha": "425ce454cdeba6be6a6084f6aa8cefb4d686e2393f1ff007ee2925329e79a4a6"
+    },
+    {
+      "rate": 48000,
+      "pattern": "all-byte",
+      "coded_bytes": 256,
+      "samples": 2048,
+      "decode_partitions": 3,
+      "encode_partitions": 3,
+      "oracle_packets": 1,
+      "decode_wire_sha": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+      "decoded_sha": "7de76772a9d031f9b5118ad9e8cace8388099a598c1005a2f08b073f1e3417f7",
+      "encode_pcm_sha": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08",
+      "encoded_sha": "64bbb4286e7e2bb9a8c2a29c5cfff2ed5f5c37eb1bdd0b1dd56c246747ac9f2a",
+      "cross_sha": "340b15b9cc04f386c3c9d1522787bcee408147e5783e7d82ec1858edbaa5d12a"
+    },
+    {
+      "rate": 48000,
+      "pattern": "noise",
+      "coded_bytes": 8192,
+      "samples": 65536,
+      "decode_partitions": 3,
+      "encode_partitions": 3,
+      "oracle_packets": 16,
+      "decode_wire_sha": "5244603e6a6f1ba9cc263fa46081af6fac6c28826d8779ca30ed41e2b83e7073",
+      "decoded_sha": "290c55f12d772e9690229fe7b2b47c1e120514e7989099819a8cafdd89a3b1bc",
+      "encode_pcm_sha": "d788135e7ef9f649d03ca5330f6ce46139c96361d76e48bb360c7e162f513a16",
+      "encoded_sha": "6cb211371d10eb4a280729dec9c23286093f214f7c1b6ba425595c3377b9d50a",
+      "cross_sha": "a9859c30377a1ba72b10f93f8cfadbb35bd7e8613bb6170ae32383c68367df2b"
+    },
+    {
+      "rate": 48000,
+      "pattern": "edges",
+      "coded_bytes": 4097,
+      "samples": 32776,
+      "decode_partitions": 3,
+      "encode_partitions": 3,
+      "oracle_packets": 9,
+      "decode_wire_sha": "cd7d3e8152148bd0f8a50d9d3a5adcba67a29f110d80f905e55dc2a94102f350",
+      "decoded_sha": "0cf294556d119a526b0e2cbdaada0817a5ece163170d42df4b47901aa9612fe6",
+      "encode_pcm_sha": "d56f3cfb433c2b944558f90ed9c38a18bcdb9b96a4e45c896af038ef0a65c1f7",
+      "encoded_sha": "fa7ef1f9a43a7be13cb1c4a25b936c3e157c724707a9155fb50c79548fc1346c",
+      "cross_sha": "9103681705feb2a3b16e010e0a105540c5f5d406e75f1b466cd0b2adf808b3e6"
+    },
+    {
+      "rate": 48000,
+      "pattern": "long-run",
+      "coded_bytes": 8192,
+      "samples": 65536,
+      "decode_partitions": 3,
+      "encode_partitions": 3,
+      "oracle_packets": 16,
+      "decode_wire_sha": "e9e426af812ae08ac74b3ffd71322926d5c23637e9eabf93ed2f1bc49db53ed8",
+      "decoded_sha": "fe56bb27acca28e4b8061cb5ad7e270c507da895836351a52e94836833793de9",
+      "encode_pcm_sha": "588312a5d95f5303fb0fbc8143e3dc4643bbfa95265598acc5bde764ccfc9324",
+      "encoded_sha": "72a636bac7bfd34bb21aa15d16e95249bd9977f9f33973daf1ae0ffa035110e7",
+      "cross_sha": "47a23412afe44c0b6f9ed3821c3ef70e13a581c7a3be5efcecd592dbe480d7ed"
+    }
+  ],
+  "rejected": [
+    [
+      8000,
+      "decode",
+      "bad-rate"
+    ],
+    [
+      8000,
+      "decode",
+      "bad-channels"
+    ],
+    [
+      8000,
+      "decode",
+      "overflow"
+    ],
+    [
+      8000,
+      "decode",
+      "empty"
+    ],
+    [
+      8000,
+      "decode",
+      "packet-zero"
+    ],
+    [
+      8000,
+      "decode",
+      "packet-oversize"
+    ],
+    [
+      8000,
+      "decode",
+      "fixture-oversize"
+    ],
+    [
+      8000,
+      "encode",
+      "bad-rate"
+    ],
+    [
+      8000,
+      "encode",
+      "bad-channels"
+    ],
+    [
+      8000,
+      "encode",
+      "overflow"
+    ],
+    [
+      8000,
+      "encode",
+      "empty"
+    ],
+    [
+      8000,
+      "encode",
+      "packet-zero"
+    ],
+    [
+      8000,
+      "encode",
+      "packet-oversize"
+    ],
+    [
+      8000,
+      "encode",
+      "fixture-oversize"
+    ],
+    [
+      8000,
+      "encode",
+      "PCM-partial"
+    ],
+    [
+      8000,
+      "encode",
+      "packet-partial"
+    ],
+    [
+      16000,
+      "decode",
+      "bad-rate"
+    ],
+    [
+      16000,
+      "decode",
+      "bad-channels"
+    ],
+    [
+      16000,
+      "decode",
+      "overflow"
+    ],
+    [
+      16000,
+      "decode",
+      "empty"
+    ],
+    [
+      16000,
+      "decode",
+      "packet-zero"
+    ],
+    [
+      16000,
+      "decode",
+      "packet-oversize"
+    ],
+    [
+      16000,
+      "decode",
+      "fixture-oversize"
+    ],
+    [
+      16000,
+      "encode",
+      "bad-rate"
+    ],
+    [
+      16000,
+      "encode",
+      "bad-channels"
+    ],
+    [
+      16000,
+      "encode",
+      "overflow"
+    ],
+    [
+      16000,
+      "encode",
+      "empty"
+    ],
+    [
+      16000,
+      "encode",
+      "packet-zero"
+    ],
+    [
+      16000,
+      "encode",
+      "packet-oversize"
+    ],
+    [
+      16000,
+      "encode",
+      "fixture-oversize"
+    ],
+    [
+      16000,
+      "encode",
+      "PCM-partial"
+    ],
+    [
+      16000,
+      "encode",
+      "packet-partial"
+    ],
+    [
+      22050,
+      "decode",
+      "bad-rate"
+    ],
+    [
+      22050,
+      "decode",
+      "bad-channels"
+    ],
+    [
+      22050,
+      "decode",
+      "overflow"
+    ],
+    [
+      22050,
+      "decode",
+      "empty"
+    ],
+    [
+      22050,
+      "decode",
+      "packet-zero"
+    ],
+    [
+      22050,
+      "decode",
+      "packet-oversize"
+    ],
+    [
+      22050,
+      "decode",
+      "fixture-oversize"
+    ],
+    [
+      22050,
+      "encode",
+      "bad-rate"
+    ],
+    [
+      22050,
+      "encode",
+      "bad-channels"
+    ],
+    [
+      22050,
+      "encode",
+      "overflow"
+    ],
+    [
+      22050,
+      "encode",
+      "empty"
+    ],
+    [
+      22050,
+      "encode",
+      "packet-zero"
+    ],
+    [
+      22050,
+      "encode",
+      "packet-oversize"
+    ],
+    [
+      22050,
+      "encode",
+      "fixture-oversize"
+    ],
+    [
+      22050,
+      "encode",
+      "PCM-partial"
+    ],
+    [
+      22050,
+      "encode",
+      "packet-partial"
+    ],
+    [
+      32000,
+      "decode",
+      "bad-rate"
+    ],
+    [
+      32000,
+      "decode",
+      "bad-channels"
+    ],
+    [
+      32000,
+      "decode",
+      "overflow"
+    ],
+    [
+      32000,
+      "decode",
+      "empty"
+    ],
+    [
+      32000,
+      "decode",
+      "packet-zero"
+    ],
+    [
+      32000,
+      "decode",
+      "packet-oversize"
+    ],
+    [
+      32000,
+      "decode",
+      "fixture-oversize"
+    ],
+    [
+      32000,
+      "encode",
+      "bad-rate"
+    ],
+    [
+      32000,
+      "encode",
+      "bad-channels"
+    ],
+    [
+      32000,
+      "encode",
+      "overflow"
+    ],
+    [
+      32000,
+      "encode",
+      "empty"
+    ],
+    [
+      32000,
+      "encode",
+      "packet-zero"
+    ],
+    [
+      32000,
+      "encode",
+      "packet-oversize"
+    ],
+    [
+      32000,
+      "encode",
+      "fixture-oversize"
+    ],
+    [
+      32000,
+      "encode",
+      "PCM-partial"
+    ],
+    [
+      32000,
+      "encode",
+      "packet-partial"
+    ],
+    [
+      44100,
+      "decode",
+      "bad-rate"
+    ],
+    [
+      44100,
+      "decode",
+      "bad-channels"
+    ],
+    [
+      44100,
+      "decode",
+      "overflow"
+    ],
+    [
+      44100,
+      "decode",
+      "empty"
+    ],
+    [
+      44100,
+      "decode",
+      "packet-zero"
+    ],
+    [
+      44100,
+      "decode",
+      "packet-oversize"
+    ],
+    [
+      44100,
+      "decode",
+      "fixture-oversize"
+    ],
+    [
+      44100,
+      "encode",
+      "bad-rate"
+    ],
+    [
+      44100,
+      "encode",
+      "bad-channels"
+    ],
+    [
+      44100,
+      "encode",
+      "overflow"
+    ],
+    [
+      44100,
+      "encode",
+      "empty"
+    ],
+    [
+      44100,
+      "encode",
+      "packet-zero"
+    ],
+    [
+      44100,
+      "encode",
+      "packet-oversize"
+    ],
+    [
+      44100,
+      "encode",
+      "fixture-oversize"
+    ],
+    [
+      44100,
+      "encode",
+      "PCM-partial"
+    ],
+    [
+      44100,
+      "encode",
+      "packet-partial"
+    ],
+    [
+      48000,
+      "decode",
+      "bad-rate"
+    ],
+    [
+      48000,
+      "decode",
+      "bad-channels"
+    ],
+    [
+      48000,
+      "decode",
+      "overflow"
+    ],
+    [
+      48000,
+      "decode",
+      "empty"
+    ],
+    [
+      48000,
+      "decode",
+      "packet-zero"
+    ],
+    [
+      48000,
+      "decode",
+      "packet-oversize"
+    ],
+    [
+      48000,
+      "decode",
+      "fixture-oversize"
+    ],
+    [
+      48000,
+      "encode",
+      "bad-rate"
+    ],
+    [
+      48000,
+      "encode",
+      "bad-channels"
+    ],
+    [
+      48000,
+      "encode",
+      "overflow"
+    ],
+    [
+      48000,
+      "encode",
+      "empty"
+    ],
+    [
+      48000,
+      "encode",
+      "packet-zero"
+    ],
+    [
+      48000,
+      "encode",
+      "packet-oversize"
+    ],
+    [
+      48000,
+      "encode",
+      "fixture-oversize"
+    ],
+    [
+      48000,
+      "encode",
+      "PCM-partial"
+    ],
+    [
+      48000,
+      "encode",
+      "packet-partial"
+    ]
+  ]
+}

@@ -1,4 +1,4 @@
-//! Bounded ATSC A/52 elementary syncframe profile. Full-rate 48 kHz mono/stereo,
+//! Bounded ATSC A/52 elementary syncframe profile. Full-rate 32/44.1/48 kHz mono/stereo decode; 48 kHz encode,
 //! no downmix, dependent streams, metadata conversion or automatic resync.
 //! Decode returns interleaved F32 converted from the backend's S16 precision.
 //! AC-3 encodes mono only; E-AC-3 encodes mono/stereo with AHT. Both use
@@ -28,26 +28,26 @@ fn limit(m:&'static str)->MediaError{MediaError::new(ErrorKind::ResourceLimit,m)
 fn overflow()->MediaError{MediaError::new(ErrorKind::Overflow,"Dolby sample clock overflow")}
 #[derive(Clone,Copy)] struct Config { id:&'static str,rate:u32,ch:u16,base:TimeBase }
 impl Config {
- fn new(id:&str,rate:u32,ch:u16)->Option<Self>{if rate!=48000||!matches!(ch,1|2){return None}
+ fn new(id:&str,rate:u32,ch:u16)->Option<Self>{if !matches!(rate,32000|44100|48000)||!matches!(ch,1|2){return None}
  Some(Self{id:match id{"ac3"=>"ac3","eac3"=>"eac3",_=>return None},rate,ch,base:TimeBase::new(1,rate).ok()?})}
  fn layout(self)->ChannelLayout{if self.ch==1{ChannelLayout::Mono}else{ChannelLayout::Stereo}}
  fn probe(o:&OpenConfig,id:&str,dir:Direction)->Option<Self>{let s=o.stream();
  if o.direction()!=dir||o.threads()!=1||o.options().is_some()||s.kind()!=MediaKind::Audio||s.codec_name()!=id||s.codec_tag().is_some()||
  s.extradata().is_some()||!s.metadata().is_empty()||!s.side_data().is_empty(){return None}
  let p=s.params()?;let MediaParams::Audio(a)=&p.media else{return None};let c=Self::new(id,a.sample_rate_hz?,a.channels?)?;
- if dir==Direction::Encode&&id=="ac3"&&c.ch!=1{return None}
+ if dir==Direction::Encode&&(c.rate!=48000||id=="ac3"&&c.ch!=1){return None}
  let wanted=if dir==Direction::Decode{SampleId::F32Le}else{SampleId::S16Le};
  if p.coding!=Default::default()||s.time_base()!=Some(c.base)||a.sample_id!=Some(wanted)||a.packing!=Some(SamplePacking::Interleaved){return None}Some(c)}
  fn params(self)->ox::CodecParameters{let mut p=ox::CodecParameters::audio(ox::CodecId::new(self.id));p.channels=Some(self.ch);p.sample_rate=Some(self.rate);p.sample_format=Some(ox::SampleFormat::S16);p.bit_rate=Some(384000);p}
  fn decoder(self)->Result<Box<dyn ox::Decoder>>{oxideav_ac3::decoder::make_decoder(&self.params()).map_err(|_|no("Dolby decoder setup"))}
- fn backend(self)->Result<Box<dyn ox::Encoder>>{if self.id=="ac3"{if self.ch!=1{return Err(no("AC-3 encoder supports mono only"))}return oxideav_ac3::encoder::make_encoder(&self.params()).map_err(|_|no("AC-3 encoder setup"))}
+ fn backend(self)->Result<Box<dyn ox::Encoder>>{if self.rate!=48000{return Err(no("Dolby encoder 48 kHz only"))}if self.id=="ac3"{if self.ch!=1{return Err(no("AC-3 encoder supports mono only"))}return oxideav_ac3::encoder::make_encoder(&self.params()).map_err(|_|no("AC-3 encoder setup"))}
  oxideav_ac3::eac3::encoder::make_encoder_with_aht(&self.params()).map_err(|_|no("E-AC-3 AHT encoder setup"))}
  fn validate(self,b:&[u8])->Result<()>{
  if !(7..=4096).contains(&b.len())||b[..2]!=[0x0b,0x77]{return Err(bad("Dolby syncframe extent or signature"))}
  let ch=if self.id=="ac3"{let h=crate::ac3_parser::Ac3Header::parse(b)?;
  if h.frame_bytes!=b.len()||h.sample_rate!=self.rate||h.lfe||!matches!(h.acmod,1|2){return Err(no("unsupported AC-3 syncframe geometry"))}h.channels
  }else{let n=2*(1+((usize::from(b[2]&7)<<8)|usize::from(b[3])));let acmod=(b[4]>>1)&7;
- if b[2]>>3!=0||n!=b.len()||b[4]>>4!=3||b[4]&1!=0||b[5]>>3!=16||!matches!(acmod,1|2){return Err(no("E-AC-3 requires independent substream 0, six blocks and matching extent"))}u16::from(acmod)};
+ if b[2]>>3!=0||n!=b.len()||b[4]>>4!=(match self.rate{48000=>3,44100=>7,32000=>11,_=>unreachable!()})||b[4]&1!=0||b[5]>>3!=16||!matches!(acmod,1|2){return Err(no("E-AC-3 requires independent substream 0, six blocks and matching extent"))}u16::from(acmod)};
  if ch!=self.ch{return Err(bad("Dolby channel change requires reset"))}
  if !oxideav_ac3::decoder::verify_packet_crc(b).map_err(|_|bad("Dolby CRC header"))?.all_ok(){return Err(bad("Dolby syncframe CRC mismatch"))}Ok(())}
 }
@@ -69,7 +69,7 @@ impl CodecBackend<Packet,Frame> for Dec{
  let b=p.payload().as_slice();c.validate(b)?;let n=BLOCK*usize::from(c.ch);
  if n*4>self.budget.limit().saturating_sub(self.budget.used()){return Err(limit("Dolby PCM output budget"))}
  self.failed=true;
- let pcm=std::panic::catch_unwind(std::panic::AssertUnwindSafe(||{self.decoder.send_packet(&ox::Packet::new(0,ox::TimeBase::new(1,48000),b.to_vec()))?;self.decoder.receive_frame()})).map_err(|_|bad("Dolby decoder failed"))?.map_err(|_|bad("Dolby decoder rejected coded payload"))?;
+ let pcm=std::panic::catch_unwind(std::panic::AssertUnwindSafe(||{self.decoder.send_packet(&ox::Packet::new(0,ox::TimeBase::new(1,c.rate as i64),b.to_vec()))?;self.decoder.receive_frame()})).map_err(|_|bad("Dolby decoder failed"))?.map_err(|_|bad("Dolby decoder rejected coded payload"))?;
  let ox::Frame::Audio(a)=pcm else{return Err(bad("Dolby backend returned non-audio"))};
  if a.samples!=BLOCK as u32||a.data.len()!=1||a.data[0].len()!=2*n{return Err(bad("Dolby decoded PCM extent mismatch"))}
  let mut buf=Vec::with_capacity(n*4);for s in a.data[0].chunks_exact(2){buf.extend_from_slice(&(f32::from(i16::from_le_bytes([s[0],s[1]]))/32768.).to_le_bytes())}
@@ -223,7 +223,7 @@ mod tests{
  let data=vec![0u8;2*BLOCK*usize::from(c.ch)];
  Frame::Audio(AudioFrame::with_typed_annotations(StreamId(4),Epoch(1),Some(Timestamp::new(pts,c.base)),AudioDesc{rate:c.rate,channels:c.layout(),samples_per_channel:BLOCK,packing:PcmLayout::Interleaved},SampleId::S16Le,SharedBytes::copy_from_slice(b,&data).unwrap(),FrameAnnotations::new(Some(Timestamp::new(BLOCK as i64,c.base)),Default::default()).unwrap()).unwrap())
  }
- #[test]fn limited_profiles(){for (id,r,ch) in [("ac3",44100,1),("eac3",48000,6),("other",48000,2)]{assert!(Config::new(id,r,ch).is_none())}
+ #[test]fn limited_profiles(){for (id,r,ch) in [("ac3",24000,1),("eac3",48000,6),("other",48000,2)]{assert!(Config::new(id,r,ch).is_none())}
  for id in ["ac3","eac3"]{let c=Config::new(id,48000,1).unwrap();for data in [&[][..],&[0x0b,0x77][..],&[0;7][..],&[0;4097][..]]{assert!(c.validate(data).is_err())}}}
  #[test]fn native_roundtrip_retains_coded_clock_and_skip_metadata(){
  use fm_core::side_semantics::{SkipLookup,inspect_skip_samples_v1};

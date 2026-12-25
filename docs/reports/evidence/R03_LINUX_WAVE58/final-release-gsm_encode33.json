@@ -1,0 +1,52 @@
+{
+  "profile": "GSM FR raw 33-byte 8kHz mono encode only",
+  "candidate": "da220adaca91aa55a3c75f05f5252d3e7016829225b79b9d7ce29cb859ea88f0",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "independent_libgsm_sha": "48b02117a3edb6834a2063e1f17fb1e50ac8354e1a9c309b20303ef47294c2aa",
+  "libgsm_replayed": true,
+  "cases": [
+    {
+      "signal": "silence",
+      "frames": 3,
+      "samples": 480,
+      "wire_sha": "d24b07773f0ac1ddf02ca11f0d6b6fafced12ec294c928d04ea8ec9c5ab14b8f",
+      "decoded_sha": "3fd832cfb0407cf5022dc0f82c1dcb66d381a4a65df3d8bf2ab0904c40fa4e7a"
+    },
+    {
+      "signal": "impulses",
+      "frames": 29,
+      "samples": 4640,
+      "wire_sha": "540f8158f9889f1923ff489161d3aab8b35022dcbae01574dd2cf2935e993b03",
+      "decoded_sha": "34508d88ceb521bb530db6ac3b78a7adeaa1e31aa187b6e2a537978ef3d378d1"
+    },
+    {
+      "signal": "noise",
+      "frames": 31,
+      "samples": 4960,
+      "wire_sha": "a2811088cdb6a75d0ca4c8c931b4d49c5b851b5116147e68df7a208215c7ba5e",
+      "decoded_sha": "6fe2a0bd5908af120fef3d5008bb6134554d64a79d76aea7a387401fd87784e6"
+    },
+    {
+      "signal": "low",
+      "frames": 19,
+      "samples": 3040,
+      "wire_sha": "bf55334678041fa778eee6c307cbad3529068a2ede93704412f284868fb6fd6a",
+      "decoded_sha": "03bfcfc1610bcb5ac6be7403e940644c05038c067529401514d16c9584b96e1a"
+    },
+    {
+      "signal": "edges",
+      "frames": 23,
+      "samples": 3680,
+      "wire_sha": "374b1e804edbe4a18e4bcf37c7f3002d7632884ce842a2a9384aaf07937878ef",
+      "decoded_sha": "821b6375ffd75fd30d88eb00c268c24504669c70dff0c57e459ae5085cecfeda"
+    }
+  ],
+  "rejected": [
+    "rate",
+    "stereo",
+    "tail",
+    "pts_overflow",
+    "empty"
+  ]
+}

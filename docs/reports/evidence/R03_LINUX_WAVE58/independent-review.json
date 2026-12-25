@@ -1,0 +1,195 @@
+{
+  "verdict": "PASS_BOUNDED_LINUX_SCOPE",
+  "release_r03": "OPEN",
+  "tests": 629,
+  "checkers": 38,
+  "counts": {
+    "aac_lowrates54": [
+      42,
+      5
+    ],
+    "cbd2_57": [
+      60,
+      48
+    ],
+    "cljr_encode55": [
+      29,
+      60
+    ],
+    "dca_core58": [
+      24,
+      78
+    ],
+    "derf_58": [
+      12,
+      8
+    ],
+    "dfpwm54": [
+      30,
+      96
+    ],
+    "dolby12": [
+      16,
+      2
+    ],
+    "dolby_rates58": [
+      16,
+      80
+    ],
+    "dts28": [
+      6,
+      5
+    ],
+    "dts_encode29": [
+      8,
+      6
+    ],
+    "dts_parser25": [
+      45,
+      8
+    ],
+    "dts_quad57": [
+      5,
+      7
+    ],
+    "dts_rates55": [
+      20,
+      28
+    ],
+    "dts_surround56": [
+      10,
+      14
+    ],
+    "eac3_core57": [
+      12,
+      72
+    ],
+    "eac3_parser13": [
+      6,
+      3
+    ],
+    "h264_b26": [
+      4,
+      28
+    ],
+    "h264_b_encode56": [
+      4,
+      8
+    ],
+    "h264_cabac13": [
+      6,
+      0
+    ],
+    "h264_cabac_parser18": [
+      4,
+      5
+    ],
+    "h264_decode09": [
+      4,
+      0
+    ],
+    "h264_encode09": [
+      7,
+      4
+    ],
+    "h264_high_b2_gop58": [
+      4,
+      14
+    ],
+    "h264_high_encode55": [
+      4,
+      6
+    ],
+    "h264_main_b2_encode57": [
+      4,
+      8
+    ],
+    "h264_sequence11": [
+      4,
+      6
+    ],
+    "h264_sequence_decode12": [
+      6,
+      24
+    ],
+    "hevc_b_pyramid54": [
+      4,
+      40
+    ],
+    "legacy_video56": [
+      54,
+      243
+    ],
+    "qtrle_catalog58": [
+      8,
+      56
+    ],
+    "qtrle_temporal57": [
+      8,
+      56
+    ],
+    "s302m55": [
+      36,
+      23
+    ],
+    "s302m_hires56": [
+      72,
+      49
+    ],
+    "setts55": [
+      15,
+      51
+    ],
+    "trim56": [
+      36,
+      48
+    ],
+    "v210x23": [
+      6,
+      0
+    ],
+    "wave08_qtrle": [
+      8,
+      0
+    ],
+    "y411_54": [
+      43,
+      114
+    ]
+  },
+  "positive": 682,
+  "reject": 1303,
+  "new_checkers": {
+    "dca_core58": [
+      24,
+      78
+    ],
+    "derf_58": [
+      12,
+      8
+    ],
+    "dolby_rates58": [
+      16,
+      80
+    ],
+    "h264_high_b2_gop58": [
+      4,
+      14
+    ],
+    "qtrle_catalog58": [
+      8,
+      56
+    ]
+  },
+  "new_positive": 64,
+  "new_reject": 236,
+  "registered": 394,
+  "unique_native": 291,
+  "parsers": 25,
+  "bsfs": 34,
+  "manifest_sha256": "0d6f43926efde2d8ba0f4030145ec307456d3cb75b0b3e2aa7f3ef4f3f847b9e",
+  "manifest_paths": 7854,
+  "catalogs_parent_equal": 3,
+  "candidate": "9e040f5833f0f85bb837fc879e8941edaa78831f3bef949819c3ff989af8c9df",
+  "qtrle_temporal_scope": "Registered NativeRust temporal Decode catalog provider. Profile exact, lifecycle and old intra/temporal fixtures pass."
+}
