@@ -233,6 +233,11 @@ fn run_audio_sequence(codec:&str,rate:u32,channels:u16)->Result<Vec<u8>> {
     Ok(output)
 }
 fn run(args:&[String])->Result<Vec<u8>> {
+    if args.len()==4&&args[0]=="diagnostic83"{
+        let num=args[2].parse::<u32>().map_err(|_|invalid("bad clock numerator"))?;
+        let den=args[3].parse::<u32>().map_err(|_|invalid("bad clock denominator"))?;
+        return fm_r03_draft::showinfo83::fixture(&args[1],num,den,&read_bound(16<<20)?);
+    }
     if args.len()==4 && args[0]=="fraps-huff-decode63" {
         use fm_core::layout::PixelId;
         let format=match args[1].as_str(){"bgr24"=>PixelId::Bgr24,"yuv420p"=>PixelId::Yuv420p8,_=>return Err(invalid("Fraps compressed format"))};
@@ -876,6 +881,10 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad RoQ PTS"))?;
         return fm_r03_draft::roq_dpcm52::fixture(rate,channels,pts,&read_bound(fm_r03_draft::roq_dpcm52::MAX_FIXTURE_BYTES)?);
     }
+    if args.len()==3&&args[0]=="dvaudio-decode83"{
+        let pts=args[2].parse::<i64>().map_err(|_|invalid("bad DV audio PTS"))?;
+        return fm_r03_draft::dvaudio83::fixture(&args[1],pts,&read_bound(fm_r03_draft::dvaudio83::MAX_FIXTURE_BYTES)?);
+    }
     if args.len()==5&&args[0]=="dvda-pcm-decode79"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad DVD-Audio rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad DVD-Audio channels"))?;
@@ -1014,6 +1023,12 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad Xan channels"))?;
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad Xan PTS"))?;
         return fm_r03_draft::xan_dpcm70::fixture(rate,channels,pts,&read_bound(fm_r03_draft::xan_dpcm70::MAX_FIXTURE_BYTES)?);
+    }
+    if args.len()==4&&args[0]=="msbc-decode83"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad mSBC rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad mSBC channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad mSBC PTS"))?;
+        return fm_r03_draft::sbc81::msbc_fixture83(rate,channels,pts,&read_bound(fm_r03_draft::sbc81::MAX_FIXTURE_BYTES)?);
     }
     if args.len()==5&&matches!(args[0].as_str(),"sbc-decode82"|"sbc-encode82"){
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad SBC rate"))?;
@@ -1374,6 +1389,14 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
         let input=read_bound(16*1024*1024)?;
         return if args[0]=="av1-hierarchicalgray12-encode40"{fm_r03_draft::av1_hierarchical30::fixture_encodegray12(w,h,n,&input)}else{fm_r03_draft::av1_hierarchical_decode31::fixture_decodegray12(w,h,n,&input)};
+    }
+    if args.len()==5&&matches!(args[0].as_str(),"av1-hierarchical-gop16-encode83"|"av1-hierarchical-gop16-decode83"){
+        let fmt=match args[1].as_str(){"42010"=>fm_core::layout::PixelId::Yuv420p10Le,"42012"=>fm_core::layout::PixelId::Yuv420p12Le,"44412"=>fm_core::layout::PixelId::Yuv444p12Le,_=>return Err(invalid("AV1 GOP16 profile"))};
+        let w=args[2].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[3].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[4].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        let input=read_bound(16*1024*1024)?;
+        return if args[0]=="av1-hierarchical-gop16-encode83"{fm_r03_draft::av1_hierarchical30::fixture_encode_gop16(w,h,n,&input,fmt)}else{fm_r03_draft::av1_hierarchical_decode31::fixture_decode_gop16(w,h,n,&input,fmt)};
     }
     if args.len()==4&&matches!(args[0].as_str(),"av1-hierarchical42012-encode39"|"av1-hierarchical42012-decode39"){
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
@@ -1915,6 +1938,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let w=args[2].parse::<u32>().map_err(|_|invalid("bad video width"))?;
         let h=args[3].parse::<u32>().map_err(|_|invalid("bad video height"))?;
         return fm_r03_draft::ffvhuff44::fixture(args[0]=="ffvhuff-encode44",format,w,h,&read_bound(1544+4+6*512*288)?)
+    }
+    if args.len()==5 && args[0]=="anm-decode83"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let fps=args[3].parse::<u32>().map_err(|_|invalid("bad video rate"))?;
+        let n=args[4].parse::<usize>().map_err(|_|invalid("bad video count"))?;
+        return fm_r03_draft::anm83::fixture(w,h,fps,n,&read_bound(16*1024*1024)?)
     }
     if args.len()==3 && args[0]=="imx-decode82"{
         let fps=args[1].parse::<u32>().map_err(|_|invalid("bad video rate"))?;

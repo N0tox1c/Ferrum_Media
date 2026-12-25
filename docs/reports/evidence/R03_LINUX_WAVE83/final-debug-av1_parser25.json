@@ -1,0 +1,205 @@
+{
+  "scope": "AV1 low-overhead temporal delimiters; one visible I/P or reduced still frame OBU; no timing synthesis or complete bitstream validation",
+  "passed": 10,
+  "binaries": {
+    "candidate": "200b0d63399070a201112d7961fe4c5d860e85b0a8a7ab9ff5554eda57e792ea",
+    "ffmpeg": "6b3bba63212e6ae3632a617609e80ecb31cea45e617e2f94cf6a50d496f1a662",
+    "ffprobe": "4da69380320160561dc58818162fade986acf1ba6b73a6d91a12e7be37bf4678",
+    "fixture_generator": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+  },
+  "cases": [
+    {
+      "origin": "libaom:yuv420p:32x32/9",
+      "pictures": 9,
+      "keyframes": 3,
+      "bytes": 456,
+      "chunks": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        257,
+        4096,
+        65536
+      ],
+      "fixture_sha256": "6072d2c31180710db6aafe2968411b77ffb7d7ebfb69a43a490417834c4566d5",
+      "decoded_sha256": "897d15518e7607d4482aca4a279d213caef1b2d23af950af87a30c50e2586222"
+    },
+    {
+      "origin": "rav1e:yuv420p:32x32/9",
+      "pictures": 9,
+      "keyframes": 2,
+      "bytes": 475,
+      "chunks": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        257,
+        4096,
+        65536
+      ],
+      "fixture_sha256": "aa7f085e62d898733d14dfc895b6f64bef75fc170236c2d5ce6ca3e246704bb1",
+      "decoded_sha256": "f2e15a34a7fad9c71174241f0fe873c68904dca86bf5732e009e1f3257d75510"
+    },
+    {
+      "origin": "libaom:yuv420p10le:34x18/8",
+      "pictures": 8,
+      "keyframes": 2,
+      "bytes": 424,
+      "chunks": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        257,
+        4096,
+        65536
+      ],
+      "fixture_sha256": "20c07df70366a823cb8e98af6563fe9ba8390161faf3ac0ff3ccf02052f6bb87",
+      "decoded_sha256": "8ab7f2387cd7fd1e3da1a6a6b0fa58e1aec7c5bfe20d716e1d7497e10c55e6e8"
+    },
+    {
+      "origin": "rav1e:yuv420p10le:34x18/8",
+      "pictures": 8,
+      "keyframes": 1,
+      "bytes": 386,
+      "chunks": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        257,
+        4096,
+        65536
+      ],
+      "fixture_sha256": "9f5bfbd35796b5ce5cbd2e47956177d818e1ce3567692269d732d189c2719f17",
+      "decoded_sha256": "897a6e669aeb33e6b3dac4991984e6b99af324b492484e39352d5468eac4bb11"
+    },
+    {
+      "origin": "libaom:yuv444p:96x64/11",
+      "pictures": 11,
+      "keyframes": 3,
+      "bytes": 31008,
+      "chunks": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        257,
+        4096,
+        65536
+      ],
+      "fixture_sha256": "0b65da27962f6efe66b376314dd55dee1e07be60571832dd046c474770cb0f16",
+      "decoded_sha256": "5486664bb36b2a7f3c6d942f32abb3e697fcbdb38d48a1dd60df0563f3d523f6"
+    },
+    {
+      "origin": "rav1e:yuv444p:96x64/11",
+      "pictures": 11,
+      "keyframes": 2,
+      "bytes": 44024,
+      "chunks": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        257,
+        4096,
+        65536
+      ],
+      "fixture_sha256": "6d9d2a017f5453b8c08c3ec3b369d4a02629cbda2cbf4d9d23195dfc11c0303e",
+      "decoded_sha256": "19b250834f2d68afd78930a2884dd7f6ae9b0a228c017a67df69e6e9ac96fe2e"
+    },
+    {
+      "origin": "libaom:yuv420p12le:34x18/5",
+      "pictures": 5,
+      "keyframes": 2,
+      "bytes": 319,
+      "chunks": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        257,
+        4096,
+        65536
+      ],
+      "fixture_sha256": "e009a548b86ff0ac520e5bdcdf92493c3f90219cae7ba78883ca03427db60d9e",
+      "decoded_sha256": "c01fa858294f0209b8552ab5fb3f37e07a908b8c7e00ffcf6125e0a88a403193"
+    },
+    {
+      "origin": "rav1e:yuv420p12le:34x18/5",
+      "pictures": 5,
+      "keyframes": 1,
+      "bytes": 270,
+      "chunks": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        257,
+        4096,
+        65536
+      ],
+      "fixture_sha256": "a17af037ca0f2a565e9438ee896e37faf93e306554ab800424f70d47affe9eec",
+      "decoded_sha256": "8ae9d6da55009cca973bc18a360ef0f3a6a8126f0df7892f73b2c63ce5e043cb"
+    },
+    {
+      "origin": "libaom:yuv420p:319x239/1",
+      "pictures": 1,
+      "keyframes": 1,
+      "bytes": 7568,
+      "chunks": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        257,
+        4096,
+        65536
+      ],
+      "fixture_sha256": "caaa224d266c9b8484560af44570589a2550fdfd8a9ac5c633b30f3fabb424d9",
+      "decoded_sha256": "53ab54555419385a2b2a08cd6f3f4a71b6fa273f4e1d319508fd548317f2f954"
+    },
+    {
+      "origin": "rav1e:yuv420p:319x239/1",
+      "pictures": 1,
+      "keyframes": 1,
+      "bytes": 38487,
+      "chunks": [
+        1,
+        2,
+        3,
+        7,
+        17,
+        257,
+        4096,
+        65536
+      ],
+      "fixture_sha256": "f89ae6702983144bf31ffcd6838ef586f7e3a2c715585a5103f2a2e5d0e477c3",
+      "decoded_sha256": "b94e5f595c9aa36e21fd19b6367a44e5ab2c5fc8114f9691694599938256c391"
+    }
+  ],
+  "rejected": [
+    "missing-delimiter",
+    "initial-inter",
+    "empty-TD-after-frame",
+    "truncated-frame",
+    "unknown-OBU",
+    "nonempty-TD",
+    "extension-header",
+    "unsized-header",
+    "unterminated-LEB128",
+    "overlong-LEB128",
+    "over-cap"
+  ]
+}

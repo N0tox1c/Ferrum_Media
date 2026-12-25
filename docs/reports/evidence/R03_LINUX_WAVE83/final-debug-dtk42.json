@@ -1,0 +1,790 @@
+{
+  "profile": "DTK raw stereo canonical duplicate controls, 4 filters \u00d716 shifts, Q6 predictor, no container",
+  "candidate": "200b0d63399070a201112d7961fe4c5d860e85b0a8a7ab9ff5554eda57e792ea",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "rate": 8000,
+      "pattern": "noise",
+      "groups_per_packet": 1,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "33189795f03bf6161508527509a831beaad1ac22d832582045714e959613ffc8",
+      "pcm_sha": "1bc958245b9f771852b8ee5d38d4eb410c8666715e53dc13c63e0eb792e580bf"
+    },
+    {
+      "rate": 8000,
+      "pattern": "noise",
+      "groups_per_packet": 7,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "33189795f03bf6161508527509a831beaad1ac22d832582045714e959613ffc8",
+      "pcm_sha": "1bc958245b9f771852b8ee5d38d4eb410c8666715e53dc13c63e0eb792e580bf"
+    },
+    {
+      "rate": 8000,
+      "pattern": "noise",
+      "groups_per_packet": 64,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "33189795f03bf6161508527509a831beaad1ac22d832582045714e959613ffc8",
+      "pcm_sha": "1bc958245b9f771852b8ee5d38d4eb410c8666715e53dc13c63e0eb792e580bf"
+    },
+    {
+      "rate": 8000,
+      "pattern": "edges",
+      "groups_per_packet": 1,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "ab07cf9c3995ca4e65381784e23d6583dfe406f4b14717643f7dce95fbac7ab4",
+      "pcm_sha": "f953d116258fa00cccc2c7dac226ed0fadc51d6363ae9ec0521bc15213a7432d"
+    },
+    {
+      "rate": 8000,
+      "pattern": "edges",
+      "groups_per_packet": 7,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "ab07cf9c3995ca4e65381784e23d6583dfe406f4b14717643f7dce95fbac7ab4",
+      "pcm_sha": "f953d116258fa00cccc2c7dac226ed0fadc51d6363ae9ec0521bc15213a7432d"
+    },
+    {
+      "rate": 8000,
+      "pattern": "edges",
+      "groups_per_packet": 64,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "ab07cf9c3995ca4e65381784e23d6583dfe406f4b14717643f7dce95fbac7ab4",
+      "pcm_sha": "f953d116258fa00cccc2c7dac226ed0fadc51d6363ae9ec0521bc15213a7432d"
+    },
+    {
+      "rate": 8000,
+      "pattern": "impulse",
+      "groups_per_packet": 1,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "8f13fa7536451e3013948ec0fee75287fe7e994bc95e739df41e5ccfbf68c04f",
+      "pcm_sha": "f414d39da9ec8f5850f13ef3dcd472e3d2743b1cbcc331a1b882212fff2ece23"
+    },
+    {
+      "rate": 8000,
+      "pattern": "impulse",
+      "groups_per_packet": 7,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "8f13fa7536451e3013948ec0fee75287fe7e994bc95e739df41e5ccfbf68c04f",
+      "pcm_sha": "f414d39da9ec8f5850f13ef3dcd472e3d2743b1cbcc331a1b882212fff2ece23"
+    },
+    {
+      "rate": 8000,
+      "pattern": "impulse",
+      "groups_per_packet": 64,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "8f13fa7536451e3013948ec0fee75287fe7e994bc95e739df41e5ccfbf68c04f",
+      "pcm_sha": "f414d39da9ec8f5850f13ef3dcd472e3d2743b1cbcc331a1b882212fff2ece23"
+    },
+    {
+      "rate": 16000,
+      "pattern": "noise",
+      "groups_per_packet": 1,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "6dd417a8d7fa44699b03886635c7aa6e3f7cfff1ecd8fc41fd1be3f198dab84c",
+      "pcm_sha": "400638e6f5d820b7bab5997b25fea5072a9183ffc1a8e72870fdba4278fc7aca"
+    },
+    {
+      "rate": 16000,
+      "pattern": "noise",
+      "groups_per_packet": 7,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "6dd417a8d7fa44699b03886635c7aa6e3f7cfff1ecd8fc41fd1be3f198dab84c",
+      "pcm_sha": "400638e6f5d820b7bab5997b25fea5072a9183ffc1a8e72870fdba4278fc7aca"
+    },
+    {
+      "rate": 16000,
+      "pattern": "noise",
+      "groups_per_packet": 64,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "6dd417a8d7fa44699b03886635c7aa6e3f7cfff1ecd8fc41fd1be3f198dab84c",
+      "pcm_sha": "400638e6f5d820b7bab5997b25fea5072a9183ffc1a8e72870fdba4278fc7aca"
+    },
+    {
+      "rate": 16000,
+      "pattern": "edges",
+      "groups_per_packet": 1,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "ab07cf9c3995ca4e65381784e23d6583dfe406f4b14717643f7dce95fbac7ab4",
+      "pcm_sha": "f953d116258fa00cccc2c7dac226ed0fadc51d6363ae9ec0521bc15213a7432d"
+    },
+    {
+      "rate": 16000,
+      "pattern": "edges",
+      "groups_per_packet": 7,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "ab07cf9c3995ca4e65381784e23d6583dfe406f4b14717643f7dce95fbac7ab4",
+      "pcm_sha": "f953d116258fa00cccc2c7dac226ed0fadc51d6363ae9ec0521bc15213a7432d"
+    },
+    {
+      "rate": 16000,
+      "pattern": "edges",
+      "groups_per_packet": 64,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "ab07cf9c3995ca4e65381784e23d6583dfe406f4b14717643f7dce95fbac7ab4",
+      "pcm_sha": "f953d116258fa00cccc2c7dac226ed0fadc51d6363ae9ec0521bc15213a7432d"
+    },
+    {
+      "rate": 16000,
+      "pattern": "impulse",
+      "groups_per_packet": 1,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "8f13fa7536451e3013948ec0fee75287fe7e994bc95e739df41e5ccfbf68c04f",
+      "pcm_sha": "f414d39da9ec8f5850f13ef3dcd472e3d2743b1cbcc331a1b882212fff2ece23"
+    },
+    {
+      "rate": 16000,
+      "pattern": "impulse",
+      "groups_per_packet": 7,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "8f13fa7536451e3013948ec0fee75287fe7e994bc95e739df41e5ccfbf68c04f",
+      "pcm_sha": "f414d39da9ec8f5850f13ef3dcd472e3d2743b1cbcc331a1b882212fff2ece23"
+    },
+    {
+      "rate": 16000,
+      "pattern": "impulse",
+      "groups_per_packet": 64,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "8f13fa7536451e3013948ec0fee75287fe7e994bc95e739df41e5ccfbf68c04f",
+      "pcm_sha": "f414d39da9ec8f5850f13ef3dcd472e3d2743b1cbcc331a1b882212fff2ece23"
+    },
+    {
+      "rate": 22050,
+      "pattern": "noise",
+      "groups_per_packet": 1,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "13d9a24161242d18c864c974de22a0eeca2fc59cd48e05a5f7c8609fbdc7b090",
+      "pcm_sha": "2b917560cb4d32793bf31b0b533e35744f80620418799a6b6dc7e4b9d5a673f4"
+    },
+    {
+      "rate": 22050,
+      "pattern": "noise",
+      "groups_per_packet": 7,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "13d9a24161242d18c864c974de22a0eeca2fc59cd48e05a5f7c8609fbdc7b090",
+      "pcm_sha": "2b917560cb4d32793bf31b0b533e35744f80620418799a6b6dc7e4b9d5a673f4"
+    },
+    {
+      "rate": 22050,
+      "pattern": "noise",
+      "groups_per_packet": 64,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "13d9a24161242d18c864c974de22a0eeca2fc59cd48e05a5f7c8609fbdc7b090",
+      "pcm_sha": "2b917560cb4d32793bf31b0b533e35744f80620418799a6b6dc7e4b9d5a673f4"
+    },
+    {
+      "rate": 22050,
+      "pattern": "edges",
+      "groups_per_packet": 1,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "ab07cf9c3995ca4e65381784e23d6583dfe406f4b14717643f7dce95fbac7ab4",
+      "pcm_sha": "f953d116258fa00cccc2c7dac226ed0fadc51d6363ae9ec0521bc15213a7432d"
+    },
+    {
+      "rate": 22050,
+      "pattern": "edges",
+      "groups_per_packet": 7,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "ab07cf9c3995ca4e65381784e23d6583dfe406f4b14717643f7dce95fbac7ab4",
+      "pcm_sha": "f953d116258fa00cccc2c7dac226ed0fadc51d6363ae9ec0521bc15213a7432d"
+    },
+    {
+      "rate": 22050,
+      "pattern": "edges",
+      "groups_per_packet": 64,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "ab07cf9c3995ca4e65381784e23d6583dfe406f4b14717643f7dce95fbac7ab4",
+      "pcm_sha": "f953d116258fa00cccc2c7dac226ed0fadc51d6363ae9ec0521bc15213a7432d"
+    },
+    {
+      "rate": 22050,
+      "pattern": "impulse",
+      "groups_per_packet": 1,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "8f13fa7536451e3013948ec0fee75287fe7e994bc95e739df41e5ccfbf68c04f",
+      "pcm_sha": "f414d39da9ec8f5850f13ef3dcd472e3d2743b1cbcc331a1b882212fff2ece23"
+    },
+    {
+      "rate": 22050,
+      "pattern": "impulse",
+      "groups_per_packet": 7,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "8f13fa7536451e3013948ec0fee75287fe7e994bc95e739df41e5ccfbf68c04f",
+      "pcm_sha": "f414d39da9ec8f5850f13ef3dcd472e3d2743b1cbcc331a1b882212fff2ece23"
+    },
+    {
+      "rate": 22050,
+      "pattern": "impulse",
+      "groups_per_packet": 64,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "8f13fa7536451e3013948ec0fee75287fe7e994bc95e739df41e5ccfbf68c04f",
+      "pcm_sha": "f414d39da9ec8f5850f13ef3dcd472e3d2743b1cbcc331a1b882212fff2ece23"
+    },
+    {
+      "rate": 32000,
+      "pattern": "noise",
+      "groups_per_packet": 1,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "2cc9dbae46690bac6b7fc00dd74d0836f3814fceaf2aadfa5f5d89f32b81f64a",
+      "pcm_sha": "ab26b47d84d810e602c860dc425f34df7c23b26c2f896000367587a22cb87ffe"
+    },
+    {
+      "rate": 32000,
+      "pattern": "noise",
+      "groups_per_packet": 7,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "2cc9dbae46690bac6b7fc00dd74d0836f3814fceaf2aadfa5f5d89f32b81f64a",
+      "pcm_sha": "ab26b47d84d810e602c860dc425f34df7c23b26c2f896000367587a22cb87ffe"
+    },
+    {
+      "rate": 32000,
+      "pattern": "noise",
+      "groups_per_packet": 64,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "2cc9dbae46690bac6b7fc00dd74d0836f3814fceaf2aadfa5f5d89f32b81f64a",
+      "pcm_sha": "ab26b47d84d810e602c860dc425f34df7c23b26c2f896000367587a22cb87ffe"
+    },
+    {
+      "rate": 32000,
+      "pattern": "edges",
+      "groups_per_packet": 1,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "ab07cf9c3995ca4e65381784e23d6583dfe406f4b14717643f7dce95fbac7ab4",
+      "pcm_sha": "f953d116258fa00cccc2c7dac226ed0fadc51d6363ae9ec0521bc15213a7432d"
+    },
+    {
+      "rate": 32000,
+      "pattern": "edges",
+      "groups_per_packet": 7,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "ab07cf9c3995ca4e65381784e23d6583dfe406f4b14717643f7dce95fbac7ab4",
+      "pcm_sha": "f953d116258fa00cccc2c7dac226ed0fadc51d6363ae9ec0521bc15213a7432d"
+    },
+    {
+      "rate": 32000,
+      "pattern": "edges",
+      "groups_per_packet": 64,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "ab07cf9c3995ca4e65381784e23d6583dfe406f4b14717643f7dce95fbac7ab4",
+      "pcm_sha": "f953d116258fa00cccc2c7dac226ed0fadc51d6363ae9ec0521bc15213a7432d"
+    },
+    {
+      "rate": 32000,
+      "pattern": "impulse",
+      "groups_per_packet": 1,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "8f13fa7536451e3013948ec0fee75287fe7e994bc95e739df41e5ccfbf68c04f",
+      "pcm_sha": "f414d39da9ec8f5850f13ef3dcd472e3d2743b1cbcc331a1b882212fff2ece23"
+    },
+    {
+      "rate": 32000,
+      "pattern": "impulse",
+      "groups_per_packet": 7,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "8f13fa7536451e3013948ec0fee75287fe7e994bc95e739df41e5ccfbf68c04f",
+      "pcm_sha": "f414d39da9ec8f5850f13ef3dcd472e3d2743b1cbcc331a1b882212fff2ece23"
+    },
+    {
+      "rate": 32000,
+      "pattern": "impulse",
+      "groups_per_packet": 64,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "8f13fa7536451e3013948ec0fee75287fe7e994bc95e739df41e5ccfbf68c04f",
+      "pcm_sha": "f414d39da9ec8f5850f13ef3dcd472e3d2743b1cbcc331a1b882212fff2ece23"
+    },
+    {
+      "rate": 44100,
+      "pattern": "noise",
+      "groups_per_packet": 1,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "ad0f35c04dd21d0cfb99aa5b6d7becfc8942ceb7a934eb6e6e3b0e1d237c1f81",
+      "pcm_sha": "870d1cfd1cbd829b332ba4fa46ff52fdd47894a7a3c63f57f26e5ff3f8b3a4e4"
+    },
+    {
+      "rate": 44100,
+      "pattern": "noise",
+      "groups_per_packet": 7,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "ad0f35c04dd21d0cfb99aa5b6d7becfc8942ceb7a934eb6e6e3b0e1d237c1f81",
+      "pcm_sha": "870d1cfd1cbd829b332ba4fa46ff52fdd47894a7a3c63f57f26e5ff3f8b3a4e4"
+    },
+    {
+      "rate": 44100,
+      "pattern": "noise",
+      "groups_per_packet": 64,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "ad0f35c04dd21d0cfb99aa5b6d7becfc8942ceb7a934eb6e6e3b0e1d237c1f81",
+      "pcm_sha": "870d1cfd1cbd829b332ba4fa46ff52fdd47894a7a3c63f57f26e5ff3f8b3a4e4"
+    },
+    {
+      "rate": 44100,
+      "pattern": "edges",
+      "groups_per_packet": 1,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "ab07cf9c3995ca4e65381784e23d6583dfe406f4b14717643f7dce95fbac7ab4",
+      "pcm_sha": "f953d116258fa00cccc2c7dac226ed0fadc51d6363ae9ec0521bc15213a7432d"
+    },
+    {
+      "rate": 44100,
+      "pattern": "edges",
+      "groups_per_packet": 7,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "ab07cf9c3995ca4e65381784e23d6583dfe406f4b14717643f7dce95fbac7ab4",
+      "pcm_sha": "f953d116258fa00cccc2c7dac226ed0fadc51d6363ae9ec0521bc15213a7432d"
+    },
+    {
+      "rate": 44100,
+      "pattern": "edges",
+      "groups_per_packet": 64,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "ab07cf9c3995ca4e65381784e23d6583dfe406f4b14717643f7dce95fbac7ab4",
+      "pcm_sha": "f953d116258fa00cccc2c7dac226ed0fadc51d6363ae9ec0521bc15213a7432d"
+    },
+    {
+      "rate": 44100,
+      "pattern": "impulse",
+      "groups_per_packet": 1,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "8f13fa7536451e3013948ec0fee75287fe7e994bc95e739df41e5ccfbf68c04f",
+      "pcm_sha": "f414d39da9ec8f5850f13ef3dcd472e3d2743b1cbcc331a1b882212fff2ece23"
+    },
+    {
+      "rate": 44100,
+      "pattern": "impulse",
+      "groups_per_packet": 7,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "8f13fa7536451e3013948ec0fee75287fe7e994bc95e739df41e5ccfbf68c04f",
+      "pcm_sha": "f414d39da9ec8f5850f13ef3dcd472e3d2743b1cbcc331a1b882212fff2ece23"
+    },
+    {
+      "rate": 44100,
+      "pattern": "impulse",
+      "groups_per_packet": 64,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "8f13fa7536451e3013948ec0fee75287fe7e994bc95e739df41e5ccfbf68c04f",
+      "pcm_sha": "f414d39da9ec8f5850f13ef3dcd472e3d2743b1cbcc331a1b882212fff2ece23"
+    },
+    {
+      "rate": 48000,
+      "pattern": "noise",
+      "groups_per_packet": 1,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "b81830e879bc554d3a23d911faeb76f61b3101ccaf09ad213d1aa60b05c8760f",
+      "pcm_sha": "18d806299eee7e5fbe4e14f382641cc754f0e7073c37f2e4e38139a05a9342d5"
+    },
+    {
+      "rate": 48000,
+      "pattern": "noise",
+      "groups_per_packet": 7,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "b81830e879bc554d3a23d911faeb76f61b3101ccaf09ad213d1aa60b05c8760f",
+      "pcm_sha": "18d806299eee7e5fbe4e14f382641cc754f0e7073c37f2e4e38139a05a9342d5"
+    },
+    {
+      "rate": 48000,
+      "pattern": "noise",
+      "groups_per_packet": 64,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "b81830e879bc554d3a23d911faeb76f61b3101ccaf09ad213d1aa60b05c8760f",
+      "pcm_sha": "18d806299eee7e5fbe4e14f382641cc754f0e7073c37f2e4e38139a05a9342d5"
+    },
+    {
+      "rate": 48000,
+      "pattern": "edges",
+      "groups_per_packet": 1,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "ab07cf9c3995ca4e65381784e23d6583dfe406f4b14717643f7dce95fbac7ab4",
+      "pcm_sha": "f953d116258fa00cccc2c7dac226ed0fadc51d6363ae9ec0521bc15213a7432d"
+    },
+    {
+      "rate": 48000,
+      "pattern": "edges",
+      "groups_per_packet": 7,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "ab07cf9c3995ca4e65381784e23d6583dfe406f4b14717643f7dce95fbac7ab4",
+      "pcm_sha": "f953d116258fa00cccc2c7dac226ed0fadc51d6363ae9ec0521bc15213a7432d"
+    },
+    {
+      "rate": 48000,
+      "pattern": "edges",
+      "groups_per_packet": 64,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "ab07cf9c3995ca4e65381784e23d6583dfe406f4b14717643f7dce95fbac7ab4",
+      "pcm_sha": "f953d116258fa00cccc2c7dac226ed0fadc51d6363ae9ec0521bc15213a7432d"
+    },
+    {
+      "rate": 48000,
+      "pattern": "impulse",
+      "groups_per_packet": 1,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "8f13fa7536451e3013948ec0fee75287fe7e994bc95e739df41e5ccfbf68c04f",
+      "pcm_sha": "f414d39da9ec8f5850f13ef3dcd472e3d2743b1cbcc331a1b882212fff2ece23"
+    },
+    {
+      "rate": 48000,
+      "pattern": "impulse",
+      "groups_per_packet": 7,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "8f13fa7536451e3013948ec0fee75287fe7e994bc95e739df41e5ccfbf68c04f",
+      "pcm_sha": "f414d39da9ec8f5850f13ef3dcd472e3d2743b1cbcc331a1b882212fff2ece23"
+    },
+    {
+      "rate": 48000,
+      "pattern": "impulse",
+      "groups_per_packet": 64,
+      "blocks": 128,
+      "frames": 3584,
+      "scalar_samples": 7168,
+      "wire_sha": "8f13fa7536451e3013948ec0fee75287fe7e994bc95e739df41e5ccfbf68c04f",
+      "pcm_sha": "f414d39da9ec8f5850f13ef3dcd472e3d2743b1cbcc331a1b882212fff2ece23"
+    }
+  ],
+  "rejected": [
+    [
+      8000,
+      "partial-block"
+    ],
+    [
+      8000,
+      "wrong-channels"
+    ],
+    [
+      8000,
+      "unsupported-rate"
+    ],
+    [
+      8000,
+      "clock-overflow"
+    ],
+    [
+      8000,
+      "mismatched-copy"
+    ],
+    [
+      8000,
+      "unknown-predictor"
+    ],
+    [
+      8000,
+      "group-zero"
+    ],
+    [
+      8000,
+      "group-oversized"
+    ],
+    [
+      8000,
+      "fixture-oversized"
+    ],
+    [
+      8000,
+      "empty"
+    ],
+    [
+      16000,
+      "partial-block"
+    ],
+    [
+      16000,
+      "wrong-channels"
+    ],
+    [
+      16000,
+      "unsupported-rate"
+    ],
+    [
+      16000,
+      "clock-overflow"
+    ],
+    [
+      16000,
+      "mismatched-copy"
+    ],
+    [
+      16000,
+      "unknown-predictor"
+    ],
+    [
+      16000,
+      "group-zero"
+    ],
+    [
+      16000,
+      "group-oversized"
+    ],
+    [
+      16000,
+      "fixture-oversized"
+    ],
+    [
+      16000,
+      "empty"
+    ],
+    [
+      22050,
+      "partial-block"
+    ],
+    [
+      22050,
+      "wrong-channels"
+    ],
+    [
+      22050,
+      "unsupported-rate"
+    ],
+    [
+      22050,
+      "clock-overflow"
+    ],
+    [
+      22050,
+      "mismatched-copy"
+    ],
+    [
+      22050,
+      "unknown-predictor"
+    ],
+    [
+      22050,
+      "group-zero"
+    ],
+    [
+      22050,
+      "group-oversized"
+    ],
+    [
+      22050,
+      "fixture-oversized"
+    ],
+    [
+      22050,
+      "empty"
+    ],
+    [
+      32000,
+      "partial-block"
+    ],
+    [
+      32000,
+      "wrong-channels"
+    ],
+    [
+      32000,
+      "unsupported-rate"
+    ],
+    [
+      32000,
+      "clock-overflow"
+    ],
+    [
+      32000,
+      "mismatched-copy"
+    ],
+    [
+      32000,
+      "unknown-predictor"
+    ],
+    [
+      32000,
+      "group-zero"
+    ],
+    [
+      32000,
+      "group-oversized"
+    ],
+    [
+      32000,
+      "fixture-oversized"
+    ],
+    [
+      32000,
+      "empty"
+    ],
+    [
+      44100,
+      "partial-block"
+    ],
+    [
+      44100,
+      "wrong-channels"
+    ],
+    [
+      44100,
+      "unsupported-rate"
+    ],
+    [
+      44100,
+      "clock-overflow"
+    ],
+    [
+      44100,
+      "mismatched-copy"
+    ],
+    [
+      44100,
+      "unknown-predictor"
+    ],
+    [
+      44100,
+      "group-zero"
+    ],
+    [
+      44100,
+      "group-oversized"
+    ],
+    [
+      44100,
+      "fixture-oversized"
+    ],
+    [
+      44100,
+      "empty"
+    ],
+    [
+      48000,
+      "partial-block"
+    ],
+    [
+      48000,
+      "wrong-channels"
+    ],
+    [
+      48000,
+      "unsupported-rate"
+    ],
+    [
+      48000,
+      "clock-overflow"
+    ],
+    [
+      48000,
+      "mismatched-copy"
+    ],
+    [
+      48000,
+      "unknown-predictor"
+    ],
+    [
+      48000,
+      "group-zero"
+    ],
+    [
+      48000,
+      "group-oversized"
+    ],
+    [
+      48000,
+      "fixture-oversized"
+    ],
+    [
+      48000,
+      "empty"
+    ]
+  ]
+}

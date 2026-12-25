@@ -29,6 +29,9 @@ fn clock() -> TimeBase {
     TimeBase::new(1, 25).expect("fixed positive clock")
 }
 const GOP:usize=8;
+use crate::av1_hierarchical30::{GOP16,gop16_profile};
+fn frame_cap(gop:usize)->usize{if gop==GOP16{64}else{MAX_FRAMES}}
+fn gop16_id(pixel:PixelId)->Option<&'static str>{match pixel{PixelId::Yuv420p10Le=>Some("rust.fabric_av1.av1.hierarchical-gop16-10bit.decode"),PixelId::Yuv420p12Le=>Some("rust.fabric_av1.av1.hierarchical-gop16-42012.decode"),PixelId::Yuv444p12Le=>Some("rust.fabric_av1.av1.hierarchical-gop16-44412.decode"),_=>None}}
 const PROFILE:&str="hierarchical-gop8";
 const PROFILE10:&str="hierarchical-gop8-10bit";
 const DEC10:&str="rust.fabric_av1.av1.hierarchical10.decode";
@@ -48,7 +51,8 @@ const DEC42012:&str="rust.fabric_av1.av1.hierarchical42012.decode";
 const PROFILE42012:&str="hierarchical-gop8-42012";
 const DEC:&str="rust.fabric_av1.av1.hierarchical.decode";
 fn profile(s:VideoShape)->bool{matches!(s.format,PixelId::Yuv420p8|PixelId::Yuv420p10Le|PixelId::Yuv444p8|PixelId::Yuv422p10Le|PixelId::Yuv420p12Le|PixelId::Gray8|PixelId::Gray10Le|PixelId::Gray12Le|PixelId::Yuv444p12Le)&&(16..=160).contains(&s.width)&&(16..=128).contains(&s.height)&&s.width%2==0&&s.height%2==0}
-fn shape_for(c: &OpenConfig) -> Option<VideoShape> {
+#[cfg(test)]fn shape_for(c:&OpenConfig)->Option<VideoShape>{shape_for_gop(c,GOP)}
+fn shape_for_gop(c: &OpenConfig,gop:usize) -> Option<VideoShape> {
     let s = c.stream();
     if c.direction() != Direction::Decode
         || c.threads() != 1
@@ -79,7 +83,7 @@ fn shape_for(c: &OpenConfig) -> Option<VideoShape> {
         height: z.height,
         format: v.pixel_id?,
     };
-    (profile(shape)&&matches!(&p.coding.profile,Some(ProfileId::Named(x)) if x==match shape.format{PixelId::Yuv420p10Le=>PROFILE10,PixelId::Yuv444p8=>PROFILE444,PixelId::Yuv422p10Le=>PROFILE42210,PixelId::Gray12Le=>PROFILEGRAY12,PixelId::Gray10Le=>PROFILEGRAY10,PixelId::Gray8=>PROFILEGRAY8,PixelId::Yuv444p12Le=>PROFILE44412,PixelId::Yuv420p12Le=>PROFILE42012,_=>PROFILE})).then_some(shape)
+    (profile(shape)&&matches!(&p.coding.profile,Some(ProfileId::Named(x)) if Some(x.as_str())==if gop==GOP16{gop16_profile(shape.format)}else{Some(match shape.format{PixelId::Yuv420p10Le=>PROFILE10,PixelId::Yuv444p8=>PROFILE444,PixelId::Yuv422p10Le=>PROFILE42210,PixelId::Gray12Le=>PROFILEGRAY12,PixelId::Gray10Le=>PROFILEGRAY10,PixelId::Gray8=>PROFILEGRAY8,PixelId::Yuv444p12Le=>PROFILE44412,PixelId::Yuv420p12Le=>PROFILE42012,_=>PROFILE})})).then_some(shape)
 }
 fn bad(s: &'static str) -> MediaError {
     MediaError::new(ErrorKind::InvalidData, s)
@@ -110,7 +114,7 @@ struct Previous {
     integer: u32,
     order_bits: usize,
 }
-fn header(shape: VideoShape, bytes: &[u8]) -> Result<Previous> {
+fn header(shape: VideoShape, bytes: &[u8],gop:usize) -> Result<Previous> {
     let mut b = Bits::new(bytes);
     if b.f(5)? != crate::av1_decode11::sequence_profile(shape)<<2 {
         return Err(unsupported("AV1 selected Main/High sequence required"));
@@ -152,7 +156,7 @@ fn header(shape: VideoShape, bytes: &[u8]) -> Result<Previous> {
         b.f(1)?
     };
     let order_bits = if hints { b.f(3)? as usize + 1 } else { 0 };
-    if order_bits<3{return Err(unsupported("AV1 hierarchical order hints required"))}
+    if order_bits<gop.trailing_zeros() as usize{return Err(unsupported("AV1 hierarchical order hints required"))}
     if b.f(1)? != 0 {
         return Err(unsupported("AV1 superres"));
     }
@@ -184,17 +188,18 @@ struct RefState{sequence:Previous,slots:[Option<Slot>;8]}
 struct Tu{key:bool,hidden:usize,existing:bool}
 /// Preflight every coded frame's allocation-controlling fields before the native decoder.
 /// Only fixed-size explicit references, complete frame OBUs and show-existing headers.
-fn inspect(shape:VideoShape,mut input:&[u8],prev:Option<RefState>,expected:usize)->Result<(Tu,RefState)>{
+#[cfg(test)]fn inspect(shape:VideoShape,input:&[u8],prev:Option<RefState>,expected:usize)->Result<(Tu,RefState)>{inspect_gop(shape,input,prev,expected,GOP)}
+fn inspect_gop(shape:VideoShape,mut input:&[u8],prev:Option<RefState>,expected:usize,gop:usize)->Result<(Tu,RefState)>{
  if input.is_empty()||input.len()>MAX_PACKET{return Err(bad("AV1 TU extent"))}
  let mut s=prev;let mut td=false;let mut seq=false;let mut shown=false;let mut obus=0;
- let mut got=Tu{key:false,hidden:0,existing:false};let want=(expected%GOP)as u32;
+ let mut got=Tu{key:false,hidden:0,existing:false};let want=(expected%gop)as u32;
  while let Some((&h,rest))=input.split_first(){
   input=rest;obus+=1;if h&0x87!=2||obus>16||shown{return Err(unsupported("AV1 TU OBU framing/order"))}
   let mut n=0usize;for i in 0..4{let (&b,r)=input.split_first().ok_or_else(||bad("AV1 OBU length"))?;input=r;n|=usize::from(b&127)<<(7*i);if b&128==0{break}if i==3{return Err(bad("AV1 OBU length cap"))}}
   let (p,r)=input.split_at_checked(n).ok_or_else(||bad("AV1 truncated OBU"))?;input=r;
   match(h>>3)&15{
    2 if obus==1&&p.is_empty()=>td=true,
-   1 if td&&obus==2&&!seq&&want==0=>{seq=true;s=Some(RefState{sequence:header(shape,p)?,slots:[None;8]});}
+   1 if td&&obus==2&&!seq&&want==0=>{seq=true;s=Some(RefState{sequence:header(shape,p,gop)?,slots:[None;8]});}
    3 if td&&!seq&&want!=0=>{
     let st=s.as_mut().ok_or_else(||bad("AV1 show-existing requires reference state"))?;
     let mut b=Bits::new(p);if b.f(1)?!=1{return Err(unsupported("AV1 only show-existing standalone frame header"))}
@@ -217,7 +222,7 @@ fn inspect(shape:VideoShape,mut input:&[u8],prev:Option<RefState>,expected:usize
     if screen!=0&&st.sequence.integer==2{b.f(1)?;}
     if b.f(1)?!=0{return Err(unsupported("AV1 frame size override"))}
     let order=b.f(st.sequence.order_bits)?;
-    if show&&order!=want||!show&&(order<=want||order>=GOP as u32){return Err(bad("AV1 hierarchical order hint mismatch"))}
+    if show&&order!=want||!show&&(order<=want||order>=gop as u32){return Err(bad("AV1 hierarchical order hint mismatch"))}
     let mut refresh=255u32;
     if !key{
       let primary=if !resilient{b.f(3)?}else{7};
@@ -240,9 +245,10 @@ fn inspect(shape:VideoShape,mut input:&[u8],prev:Option<RefState>,expected:usize
  if !td||!shown||seq!=got.key||got.key!=(want==0){return Err(bad("AV1 hierarchical temporal unit missing display or key"))}
  Ok((got,s.ok_or_else(||bad("AV1 missing sequence state"))?))
 }
-struct FactoryImpl(MemoryBudget, PixelId);
+struct FactoryImpl(MemoryBudget, PixelId,usize);
 struct Session {
     shape: VideoShape,
+    gop:usize,
     budget: MemoryBudget,
     decoder: fabric_av1::Decoder,
     prev: Option<RefState>,
@@ -253,9 +259,11 @@ struct Session {
     failed: bool,
 }
 impl Session {
-    fn new(shape: VideoShape, budget: MemoryBudget) -> Self {
+    #[cfg(test)]fn new(shape:VideoShape,budget:MemoryBudget)->Self{Self::new_gop(shape,budget,GOP)}
+    fn new_gop(shape: VideoShape, budget: MemoryBudget,gop:usize) -> Self {
         Self {
             shape,
+            gop,
             budget,
             decoder: fabric_av1::Decoder::new(),
             prev: None,
@@ -269,16 +277,16 @@ impl Session {
 }
 impl DecodeFactory for FactoryImpl {
     fn probe(&self, c: &OpenConfig) -> Result<Support> {
-        Ok(if shape_for(c).is_some_and(|s|s.format==self.1) {
+        Ok(if shape_for_gop(c,self.2).is_some_and(|s|s.format==self.1) {
             Support::Supported
         } else {
             Support::Unsupported
         })
     }
     fn open(&self, c: &OpenConfig) -> Result<Box<DecodeBackend>> {
-        Ok(Box::new(Session::new(
-            shape_for(c).filter(|s|s.format==self.1).ok_or_else(|| unsupported("unsupported AV1 sequence config"))?,
-            self.0.clone(),
+        Ok(Box::new(Session::new_gop(
+            shape_for_gop(c,self.2).filter(|s|s.format==self.1).ok_or_else(|| unsupported("unsupported AV1 sequence config"))?,
+            self.0.clone(),self.2,
         )))
     }
 }
@@ -290,7 +298,7 @@ impl CodecBackend<Packet, Frame> for Session {
         if self.pending.is_some() {
             return Ok(SubmitStatus::NeedOutput);
         }
-        if self.sent >= MAX_FRAMES {
+        if self.sent >= frame_cap(self.gop) {
             return Err(limit("AV1 frame cap"));
         }
         let pts = p.pts().ok_or_else(|| unsupported("AV1 requires PTS"))?;
@@ -318,7 +326,7 @@ impl CodecBackend<Packet, Frame> for Session {
         if need > self.budget.limit().saturating_sub(self.budget.used()) {
             return Err(limit("AV1 decoder scratch/output budget"));
         }
-        let (tu, next) = inspect(shape, input, self.prev,self.sent)?;let key=tu.key;
+        let (tu, next) = inspect_gop(shape, input, self.prev,self.sent,self.gop)?;let key=tu.key;
         if key != p.flags().key {
             return Err(bad("AV1 key flag inconsistent"));
         }
@@ -369,7 +377,7 @@ impl CodecBackend<Packet, Frame> for Session {
         Ok(())
     }
     fn discard(&mut self, _: Epoch) -> Result<()> {
-        *self = Session::new(self.shape, self.budget.clone());
+        *self = Session::new_gop(self.shape, self.budget.clone(),self.gop);
         Ok(())
     }
 }
@@ -387,12 +395,14 @@ pub fn register(b: &mut CatalogBuilder, budget: &MemoryBudget) -> Result<()> {
             1,
             Availability::DeclaredAvailable,
         )?,
-        Factory::Decode(Box::new(FactoryImpl(budget.clone(),fmt))),
+        Factory::Decode(Box::new(FactoryImpl(budget.clone(),fmt,GOP))),
     )?; }
+    for fmt in [PixelId::Yuv420p10Le,PixelId::Yuv420p12Le,PixelId::Yuv444p12Le]{b.register(Capability::new(gop16_id(fmt).unwrap().into(),"av1".into(),vec![],MediaKind::Video,Operation::Decode,Provider::NativeRust,"0.1.1".into(),1,Availability::DeclaredAvailable)?,Factory::Decode(Box::new(FactoryImpl(budget.clone(),fmt,GOP16))))?;}
     Ok(())
 }
 
-fn fixture_config(s: VideoShape, rate: Option<FrameRate>) -> Result<OpenConfig> {
+#[cfg(test)]fn fixture_config(s:VideoShape,rate:Option<FrameRate>)->Result<OpenConfig>{fixture_config_gop(s,rate,GOP)}
+fn fixture_config_gop(s: VideoShape, rate: Option<FrameRate>,gop:usize) -> Result<OpenConfig> {
     use fm_core::params::{CodecParams, CodedSize, VideoParams};
     use fm_core::provider::BackendPolicy;
     use fm_core::stream::StreamOptions;
@@ -413,7 +423,7 @@ fn fixture_config(s: VideoShape, rate: Option<FrameRate>) -> Result<OpenConfig> 
                         pixel_id: Some(s.format),
                         nominal_fps: rate,
                     }),
-                    coding: fm_core::params::CodingHints{profile:Some(ProfileId::Named(match s.format{PixelId::Yuv420p10Le=>PROFILE10,PixelId::Yuv444p8=>PROFILE444,PixelId::Yuv422p10Le=>PROFILE42210,PixelId::Gray12Le=>PROFILEGRAY12,PixelId::Gray10Le=>PROFILEGRAY10,PixelId::Gray8=>PROFILEGRAY8,PixelId::Yuv444p12Le=>PROFILE44412,PixelId::Yuv420p12Le=>PROFILE42012,_=>PROFILE}.into())),..Default::default()},
+                    coding: fm_core::params::CodingHints{profile:Some(ProfileId::Named((if gop==GOP16{gop16_profile(s.format).ok_or_else(||unsupported("AV1 GOP16 profile"))?}else{match s.format{PixelId::Yuv420p10Le=>PROFILE10,PixelId::Yuv444p8=>PROFILE444,PixelId::Yuv422p10Le=>PROFILE42210,PixelId::Gray12Le=>PROFILEGRAY12,PixelId::Gray10Le=>PROFILEGRAY10,PixelId::Gray8=>PROFILEGRAY8,PixelId::Yuv444p12Le=>PROFILE44412,PixelId::Yuv420p12Le=>PROFILE42012,_=>PROFILE}}).into())),..Default::default()},
                 }),
                 ..Default::default()
             },
@@ -438,7 +448,9 @@ pub fn fixture_decode44412(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>
 pub fn fixture_decodegray8(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>{fixture(w,h,count,input,PixelId::Gray8,DECGRAY8)}
 pub fn fixture_decodegray10(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>{fixture(w,h,count,input,PixelId::Gray10Le,DECGRAY10)}
 pub fn fixture_decodegray12(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>{fixture(w,h,count,input,PixelId::Gray12Le,DECGRAY12)}
-fn fixture(w:u32,h:u32,count:usize,mut input:&[u8],format:PixelId,id:&str)->Result<Vec<u8>> {
+pub fn fixture_decode_gop16(w:u32,h:u32,count:usize,input:&[u8],format:PixelId)->Result<Vec<u8>>{fixture_gop(w,h,count,input,format,gop16_id(format).ok_or_else(||unsupported("AV1 GOP16 profile"))?,GOP16)}
+fn fixture(w:u32,h:u32,count:usize,input:&[u8],format:PixelId,id:&str)->Result<Vec<u8>>{fixture_gop(w,h,count,input,format,id,GOP)}
+fn fixture_gop(w:u32,h:u32,count:usize,mut input:&[u8],format:PixelId,id:&str,gop:usize)->Result<Vec<u8>> {
     use fm_core::codec::{Decoder as _, PushOutcome};
     use fm_core::provider::Instance;
     let s = VideoShape {
@@ -446,12 +458,12 @@ fn fixture(w:u32,h:u32,count:usize,mut input:&[u8],format:PixelId,id:&str)->Resu
         height: h,
         format,
     };
-    if !profile(s) || !(1..=MAX_FRAMES).contains(&count) {
+    if !profile(s) || !(1..=frame_cap(gop)).contains(&count) {
         return Err(unsupported("AV1 fixture shape/count"));
     }
     let budget = MemoryBudget::new(16 * 1024 * 1024);
     let cat = crate::catalog(&budget)?;
-    let c = fixture_config(s, FrameRate::new(25, 1).ok())?;
+    let c = fixture_config_gop(s, FrameRate::new(25, 1).ok(),gop)?;
     let selected = cat.select(&c)?;
     if selected.capability().id() != id {
         return Err(internal("wrong AV1 provider"));
@@ -474,7 +486,7 @@ fn fixture(w:u32,h:u32,count:usize,mut input:&[u8],format:PixelId,id:&str)->Resu
         }
         let au = input.get(4..4 + n).ok_or_else(|| bad("AU extent"))?;
         input = &input[4 + n..];
-        let (tu, next) = inspect(s, au, prev,i)?;let key=tu.key;
+        let (tu, next) = inspect_gop(s, au, prev,i,gop)?;let key=tu.key;
         prev = Some(next);
         let pts = Timestamp::new(i as i64, clock());
         let dur = Timestamp::new(1, clock());
@@ -523,6 +535,16 @@ fn fixture(w:u32,h:u32,count:usize,mut input:&[u8],format:PixelId,id:&str)->Resu
 #[cfg(test)]
 mod tests{
  use super::*;
+ #[test]fn gop16_exact_provider_and_reset(){
+  for format in [PixelId::Yuv420p10Le,PixelId::Yuv420p12Le,PixelId::Yuv444p12Le]{
+   let shape=VideoShape{width:32,height:32,format};let b=MemoryBudget::new(16<<20);
+   let c=fixture_config_gop(shape,FrameRate::new(25,1).ok(),GOP16).unwrap();
+   assert_eq!(shape_for_gop(&c,GOP16),Some(shape));assert!(shape_for(&c).is_none());
+   assert_eq!(crate::catalog(&b).unwrap().select(&c).unwrap().capability().id(),gop16_id(format).unwrap());
+   let mut d=Session::new_gop(shape,b,GOP16);d.discard(Epoch(3)).unwrap();assert_eq!(d.gop,GOP16);assert_eq!(d.sent,0);
+  }
+ }
+
  fn shape()->VideoShape{VideoShape{width:32,height:32,format:PixelId::Yuv420p8}}
  fn clip()->Vec<Vec<u8>>{
   let s=shape();let n=s.bytes().unwrap();let raw=(0..9*n).map(|i|(16+(i+(i/n)*3)%200)as u8).collect::<Vec<_>>();

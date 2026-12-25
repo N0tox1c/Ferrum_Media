@@ -1,0 +1,475 @@
+{
+  "profile": "id RoQ sequential YUV444P8 full-range 30fps; bounded codebook updates and MOT/FCC 8x8/4x4 D; exact-match MOT/FCC 8x8 + VQ E, periodic intra refresh",
+  "positive": 48,
+  "reject_count": 207,
+  "cases": [
+    {
+      "direction": "D",
+      "w": 16,
+      "h": 16,
+      "n": 2,
+      "seed": 0,
+      "packet": "e1283adb548fb2c492d79a3aa58038cf6b661d4f6426cb8ddf626a80666db41b",
+      "raw": "2be07043bab1c6a59a2ab9045c09f10e322c86ad09c186dd7699e4793c9117cf"
+    },
+    {
+      "direction": "D",
+      "w": 16,
+      "h": 16,
+      "n": 2,
+      "seed": 1,
+      "packet": "23381470f68332209ffd5f52bb30aa9919a204086ed0739a3dbfa4b8313973de",
+      "raw": "0bb976a6216de5e54428a34fc415d7f43717175940c0afd696dae8d251833e48"
+    },
+    {
+      "direction": "D",
+      "w": 16,
+      "h": 16,
+      "n": 7,
+      "seed": 0,
+      "packet": "9f088e64b887505372d1dda154656304e4fd709b01d62868b426677471b94a52",
+      "raw": "a5f28f71ebc1e9e5cb4ed207d736c463c82a27247828e9a8603a3cfe583a8be3"
+    },
+    {
+      "direction": "D",
+      "w": 16,
+      "h": 16,
+      "n": 7,
+      "seed": 1,
+      "packet": "77bbef63379c95e64d27471d6fe5d254f971f52b4921b53fb7fba3d887a5506c",
+      "raw": "58797d983ef3cf4d4be0c6a8411ae3b67772cd0edb6346a3c62a3e0465b66f67"
+    },
+    {
+      "direction": "D",
+      "w": 16,
+      "h": 16,
+      "n": 10,
+      "seed": 0,
+      "packet": "b17f5936cb2c5becf93129db874b1759bc65bdff3ca3d9e326f6ba8cf72d678a",
+      "raw": "306a080139cb0e9d59075220e802b5e187a4f79ad5dea48e286a37a754a90d0d"
+    },
+    {
+      "direction": "D",
+      "w": 16,
+      "h": 16,
+      "n": 10,
+      "seed": 1,
+      "packet": "9ad7e1abaad4736930b83b19e498a054bcb522b1893ac2b880f3274ac77f8876",
+      "raw": "972b2e8757627aaf22cac5ff283dde48db8d7218510ff27159932015ce67cbef"
+    },
+    {
+      "direction": "E",
+      "w": 16,
+      "h": 16,
+      "n": 10,
+      "pattern": "static",
+      "motion": 4,
+      "skip": 28,
+      "packet": "456654e9b11b66986afd66a3b1dfbf06f5ce35dd0733b74152f4f6dec2908dbe",
+      "raw": "f9ba20959ef3425f9bb3ad718f9476e2ca413b6e61d23e9887c9e72ed42dac4d"
+    },
+    {
+      "direction": "E",
+      "w": 16,
+      "h": 16,
+      "n": 10,
+      "pattern": "shift",
+      "motion": 24,
+      "skip": 0,
+      "packet": "3d383aca0999160d52cecadbb5bf20ee2f11a15addf7cc6a14f06ac0a57f2458",
+      "raw": "8483247f063fdaf4e543e3725c41d1dee9f1fb8c655bb405a887417fc3e79e73"
+    },
+    {
+      "direction": "E",
+      "w": 16,
+      "h": 16,
+      "n": 10,
+      "pattern": "alternate",
+      "motion": 6,
+      "skip": 24,
+      "packet": "062c4cd1aaeff3341f05c53f2e3d7c6e84dbc647897511c35c534ad5e407b4c0",
+      "raw": "df99c81de7a9a8e66d1bb70ffa3ee3ee63e02d085cc181b6a7658ffeffb828dc"
+    },
+    {
+      "direction": "D",
+      "w": 32,
+      "h": 16,
+      "n": 2,
+      "seed": 0,
+      "packet": "ac017c62ce4077bff06e530d23a6d526470415ed8d0b0f4006cb76751cf46ef1",
+      "raw": "1adce98c0fe1cf04e0be52decd776288a216dc67ce4ead89e2522c5f4a9ebe2c"
+    },
+    {
+      "direction": "D",
+      "w": 32,
+      "h": 16,
+      "n": 2,
+      "seed": 1,
+      "packet": "2d5a00d842c1da9bb0b89c6ae5867bcff170d182247f4777ac057b041252cbde",
+      "raw": "bd01ce35a5e7cef20c5c5e04e2eb7b13611028635fe500f7870c8e9ff49f95d3"
+    },
+    {
+      "direction": "D",
+      "w": 32,
+      "h": 16,
+      "n": 7,
+      "seed": 0,
+      "packet": "8035d1c27960b62562ef56286c232ab7d365881d9069ebee3493f38da4ef4e60",
+      "raw": "9b172c6776ffff6873525c62610b3fd31e5de83e60a7dd94764111b8c25c68ee"
+    },
+    {
+      "direction": "D",
+      "w": 32,
+      "h": 16,
+      "n": 7,
+      "seed": 1,
+      "packet": "447a37b1caa90813776e55aeee866677f884721f2bbdd62e250576aea8f2bbb6",
+      "raw": "ca02947f311e985510ebf1102911533059076b6afeaebb19d0de0c630b10a59d"
+    },
+    {
+      "direction": "D",
+      "w": 32,
+      "h": 16,
+      "n": 10,
+      "seed": 0,
+      "packet": "9bc1258206e4efb59b3fd06d89da1c4e127cdc3ce3e2a64e7bfd822305b43014",
+      "raw": "166e0de71a13116969c5bf61da7ed81e01b906472f63577438e26a44b6e0899d"
+    },
+    {
+      "direction": "D",
+      "w": 32,
+      "h": 16,
+      "n": 10,
+      "seed": 1,
+      "packet": "cbb7ed562266d6fc7b6df6a9d73f15b66e878c478bf0f851ef3b0e8c00946adb",
+      "raw": "d461ab74d2a8732f959b4f43d93f2ffd3a7ff56ab535694038f4abc29ef79d27"
+    },
+    {
+      "direction": "E",
+      "w": 32,
+      "h": 16,
+      "n": 10,
+      "pattern": "static",
+      "motion": 8,
+      "skip": 56,
+      "packet": "002cbc35eedfc658423f31e3f6bc8fd218041cb82db23943a28308b47c7cb5ee",
+      "raw": "38278eacafa4cc5fb36668a558a5abd0f36d10a8b4e8f21453de9b226bb834bc"
+    },
+    {
+      "direction": "E",
+      "w": 32,
+      "h": 16,
+      "n": 10,
+      "pattern": "shift",
+      "motion": 56,
+      "skip": 0,
+      "packet": "ec5fc271833da9bb1599710d1cddc69bd2c148d4b697f83635b83314ed532ac9",
+      "raw": "f238112cf0a7c10fe77ac1cd25cba1fa091bb46daa15251b3f808ecec7b18cc5"
+    },
+    {
+      "direction": "E",
+      "w": 32,
+      "h": 16,
+      "n": 10,
+      "pattern": "alternate",
+      "motion": 14,
+      "skip": 48,
+      "packet": "6f165289a4de3382531c8b6e0b317efcc409d52bb3ed2c431201f5218a9ec50e",
+      "raw": "c748fc6ca897424106c22a89e3f5721097262a6ae5cea42a742846116c7b53eb"
+    },
+    {
+      "direction": "D",
+      "w": 48,
+      "h": 32,
+      "n": 2,
+      "seed": 0,
+      "packet": "5a1a437c1d6d80646a7bcc9645b4203a172afa3d2e34b9a8fbe8036bccb51a3a",
+      "raw": "51d8f26626bae2a04d6db17ce226cde198f507deaa70445293e8317eb3d9a29c"
+    },
+    {
+      "direction": "D",
+      "w": 48,
+      "h": 32,
+      "n": 2,
+      "seed": 1,
+      "packet": "cabd87f38757c368585d4becd88bf6e84bdc600f5a65b9c90e74363c1658dc3a",
+      "raw": "ff464638169b48b942ad560795504cec9c724bcc131de95b1047b0a3bc9770aa"
+    },
+    {
+      "direction": "D",
+      "w": 48,
+      "h": 32,
+      "n": 7,
+      "seed": 0,
+      "packet": "ac261b0991c90304cc0409cdfbbe7f4296b1f19897d5006b1dcad952bc2343eb",
+      "raw": "af687a02e1f7a8c7c3b95ce2d3203e09ead2312d6f5f04343cec82f0d1c4358b"
+    },
+    {
+      "direction": "D",
+      "w": 48,
+      "h": 32,
+      "n": 7,
+      "seed": 1,
+      "packet": "d6547d3fbd0a03d291135db640b5ef12f9c313436b226aa1588eae7fdc22fd80",
+      "raw": "18163e9c7a06ccace5bbed008f1be8791f29da3b555c6bb663bd120d0899aeec"
+    },
+    {
+      "direction": "D",
+      "w": 48,
+      "h": 32,
+      "n": 10,
+      "seed": 0,
+      "packet": "5d69d33bd1216c5a839f3d6931a281ecb6a76158501e2db92806b73b0033481c",
+      "raw": "d758e567e7ad734d9d11bf1200836a3231edc55d5d5a3f9aaddec539f1a11d62"
+    },
+    {
+      "direction": "D",
+      "w": 48,
+      "h": 32,
+      "n": 10,
+      "seed": 1,
+      "packet": "806d445190fbf3eee79dc5e1d2bdb38e26b69c5f6e4cfc3b693dd5b69d5238a2",
+      "raw": "107f218234809fdc245957f401013b5af20981394465945a25fd2491916a93d2"
+    },
+    {
+      "direction": "E",
+      "w": 48,
+      "h": 32,
+      "n": 10,
+      "pattern": "static",
+      "motion": 24,
+      "skip": 168,
+      "packet": "551f0fe70a569b8343a3894da1ee53e061a50ec427988e92ca429c584b3ee96f",
+      "raw": "1e3a9267bb07150efdc1a31fe99314b642353cf6c02b8fd9f449861fbce142d9"
+    },
+    {
+      "direction": "E",
+      "w": 48,
+      "h": 32,
+      "n": 10,
+      "pattern": "shift",
+      "motion": 184,
+      "skip": 0,
+      "packet": "eb0dbba506efea825a5b3fde2c2e91839120d07bfa83d4e0ef35af3c72a921eb",
+      "raw": "1787e96fbc943934169c45a4e7becf928e7fe596fec136af47b5c6e285778feb"
+    },
+    {
+      "direction": "E",
+      "w": 48,
+      "h": 32,
+      "n": 10,
+      "pattern": "alternate",
+      "motion": 46,
+      "skip": 144,
+      "packet": "c858437bf371bd4dabca2aea8e047696eafe7563d10ba81e6f4cdb32b4701ffc",
+      "raw": "4a2d7e79a4b249f9b0978e24c9bfc5577cb6a557ef9578b0204d89ff1e905f08"
+    },
+    {
+      "direction": "D",
+      "w": 160,
+      "h": 128,
+      "n": 2,
+      "seed": 0,
+      "packet": "8c70464d8d62d635b69c037a4c006ef2135f20dcae5eef3228451f206efce829",
+      "raw": "e0da99478f2695121c25f86424e2209ecd536cb8b240b726fc45294feb1b7c2d"
+    },
+    {
+      "direction": "D",
+      "w": 160,
+      "h": 128,
+      "n": 2,
+      "seed": 1,
+      "packet": "86ba118d47c5274255410db61ac0a1f391e827324ec243807429c8bc258aafd6",
+      "raw": "3755be24c791c7d76d9c05e8a6cc43edcaf94cb35c8ac993713b17183a6f2a0e"
+    },
+    {
+      "direction": "D",
+      "w": 160,
+      "h": 128,
+      "n": 7,
+      "seed": 0,
+      "packet": "361b2b914d3f1d2b9da9ef69c78da3979037366ca8dc67db7d975598f9657f27",
+      "raw": "c1fc959867d4c938ed10ee3a2d94505ab04b7407d738cd5aa310887b03c23333"
+    },
+    {
+      "direction": "D",
+      "w": 160,
+      "h": 128,
+      "n": 7,
+      "seed": 1,
+      "packet": "33b3ab06e9c3dd83f1d3be974bdfc80b6a3ddf6ba2616e9b804f6001ad993ecc",
+      "raw": "ecab07861eae49d067bca3c1ac84bd7c213ea5c58f946f53abbbbe6c44cdecc7"
+    },
+    {
+      "direction": "D",
+      "w": 160,
+      "h": 128,
+      "n": 10,
+      "seed": 0,
+      "packet": "d00fded6005270dd2ebf31ac5ec8dec13b0b56f29314d3a4017c8a0224b5ad14",
+      "raw": "1a39c12bff4b8cba1d96037c92b2106ce86d7dbf94b3dbc0c2c7bbce08706631"
+    },
+    {
+      "direction": "D",
+      "w": 160,
+      "h": 128,
+      "n": 10,
+      "seed": 1,
+      "packet": "e8bb0995b5c897a95e5f8d2aea0e688264bd7a6ccca2fd35580691237fd2b454",
+      "raw": "69a5833253570e04ea9792e91c84a1816b0aa222f4933fae3262f5a949456960"
+    },
+    {
+      "direction": "E",
+      "w": 160,
+      "h": 128,
+      "n": 10,
+      "pattern": "static",
+      "motion": 320,
+      "skip": 2240,
+      "packet": "f240d3003b0565dd92e73fd73f249a4d0605778da45791dcefb2e3d152205fd2",
+      "raw": "106253cc394cded1058188beade1422c4f281f5bcd5c262a1ac39ce255b4fb73"
+    },
+    {
+      "direction": "E",
+      "w": 160,
+      "h": 128,
+      "n": 10,
+      "pattern": "shift",
+      "motion": 2552,
+      "skip": 0,
+      "packet": "822daeaa0aa3b5baf777a258b1f34e620c0cff70506cd28681057de7f2346b29",
+      "raw": "8f769252fb83e3c7b3776a1cc79aa0cc7b24e6dd22f813516bc2f5ecb20e5020"
+    },
+    {
+      "direction": "E",
+      "w": 160,
+      "h": 128,
+      "n": 10,
+      "pattern": "alternate",
+      "motion": 638,
+      "skip": 1920,
+      "packet": "accc5f3cb21e5556dc395a5fdf68877fca62e4b802ff5d0b503477dbe690b13c",
+      "raw": "c3226135eb1f7cd283e0e4c7355e6a366e25a12916367ebaca3c44b8fd8185df"
+    },
+    {
+      "direction": "D",
+      "w": 256,
+      "h": 256,
+      "n": 2,
+      "seed": 0,
+      "packet": "448256976bf3111c14573ec40a08b89f5d4f4b28b3995d60459da7395d78e8bc",
+      "raw": "c6f0ba8f5fa94d83ce1611d299ecab3dc2e72c7be1ec33bce1f4c8ad3e2382c9"
+    },
+    {
+      "direction": "D",
+      "w": 256,
+      "h": 256,
+      "n": 2,
+      "seed": 1,
+      "packet": "38c8d0cda16ea99c24117d151135aa2449c7d89846a761064305d784c5eb62ad",
+      "raw": "e2c11ef6ba4cd14bb827b083d56ad498b433e9ec757f2ec7bb6f58737055398c"
+    },
+    {
+      "direction": "D",
+      "w": 256,
+      "h": 256,
+      "n": 7,
+      "seed": 0,
+      "packet": "5ce783a55341d56f10400da27bdbe6452990832ad78c19ac746d308b9a1a94ca",
+      "raw": "1c7a5531c6096545bf38b4e6d80147904f566fc05e51a766b9523de9681cfe54"
+    },
+    {
+      "direction": "D",
+      "w": 256,
+      "h": 256,
+      "n": 7,
+      "seed": 1,
+      "packet": "075ce13e36395a4d15e38e9c9bc2bdc050b38b5f8d24d3aec69f3482d6b66c91",
+      "raw": "9938dc0852f3ed019a1fd6d99416bb58febecb1d879d827259e233ff9e39ddd8"
+    },
+    {
+      "direction": "D",
+      "w": 256,
+      "h": 256,
+      "n": 10,
+      "seed": 0,
+      "packet": "4ecb173c30d8bb41f484e30c7a0c581130b77cf49c180a75aba687a7286da789",
+      "raw": "37d93da29979a3104067af1d6089afbe96df667b867e1c7d879853b7557ab3bd"
+    },
+    {
+      "direction": "D",
+      "w": 256,
+      "h": 256,
+      "n": 10,
+      "seed": 1,
+      "packet": "6d13863fbabdfb20f27e096c7556c2149a2d9b9bb13c590becf70f1e95cae1a9",
+      "raw": "4d24245c69d8ee5c8ead9c52fc57a961ff67eee085432d48495bb6c0cf7a449c"
+    },
+    {
+      "direction": "E",
+      "w": 256,
+      "h": 256,
+      "n": 10,
+      "pattern": "static",
+      "motion": 1024,
+      "skip": 7168,
+      "packet": "7223d2d6720339fb390ae47686775c286d5e7e77d26e47ec8533acf50e65b9b4",
+      "raw": "f98dce8015d565afbd03b463289986952a8c69b61b48db28cab2103fc824b532"
+    },
+    {
+      "direction": "E",
+      "w": 256,
+      "h": 256,
+      "n": 10,
+      "pattern": "shift",
+      "motion": 8184,
+      "skip": 0,
+      "packet": "4f7a5dc4c1396c33366e07f3a856164cd561660150a9fd38a1c2d5cf52c09451",
+      "raw": "71d9ed729aceffa25c6c78dc0bc27e4219b73ab544e7a64403ad1fc7386a9841"
+    },
+    {
+      "direction": "E",
+      "w": 256,
+      "h": 256,
+      "n": 10,
+      "pattern": "alternate",
+      "motion": 2046,
+      "skip": 6144,
+      "packet": "a3e05f3ea745b1616be17827dc1767bbcf274036774f0777f8e5b5e69493d859",
+      "raw": "5cb5541b0df69da909ce17385b2d74e80a65a1385c7b7f93210efeb170f9f439"
+    },
+    {
+      "direction": "D-foreign-encoder",
+      "w": 32,
+      "h": 32,
+      "n": 7,
+      "motion": 111,
+      "skip": 0,
+      "packet": "47f3b0668df22d560c7b74f0d365a9cc807fb6fc68bb5ecbdea2a1885ad0dce0",
+      "raw": "7607e8ea8b7e07c155850260e7a4430b20be844d37d345ac12598aae1691a936"
+    },
+    {
+      "direction": "D-foreign-encoder",
+      "w": 64,
+      "h": 64,
+      "n": 7,
+      "motion": 399,
+      "skip": 0,
+      "packet": "a4ad20c087ee0a189ff90f676a643292feae38475bf5e410814ec43d4d2779c7",
+      "raw": "9df9fe5e776156bbc9d641fe9540a0781787f79023e019ef04cfa65da2e8cf2b"
+    },
+    {
+      "direction": "D-foreign-encoder",
+      "w": 128,
+      "h": 64,
+      "n": 7,
+      "motion": 783,
+      "skip": 0,
+      "packet": "aed1c5fe2ba89f9fdc1e2315c9829c8d46a11c4c8cd629aa2c53180ed4ef7ad8",
+      "raw": "da3ac770b58a2e22cdac5c751e2a27e0d1e4bf05eaec5d0c8a473756aa6bb5ac"
+    }
+  ],
+  "candidate": "9b001dd7ed346f516cc6f0b5c0fde0a20d03a20d62afc32d99b97eeba7e43b0f",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+}

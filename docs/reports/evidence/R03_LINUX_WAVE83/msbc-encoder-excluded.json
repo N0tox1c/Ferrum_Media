@@ -1,0 +1,14 @@
+{
+  "status": "EXCLUDED_UNQUALIFIED_E",
+  "standalone_backend_binary_sha": "ab2d1afe4b9ed6fc3bab7fb4ab7b015848207911cc5471e5ea2d516a613679cd",
+  "oracle_sha": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "source_sha": "165c89e5a81203d3ab169e061859c6e9e20006de10f98dd503588bb681e37e78",
+  "wire_sha": "2943855d8ed96988b5e7109bae095b35da7917c4d2fd6f25e33ae11fe3d719b2",
+  "oracle_pcm_sha": "efb3c939b3ec1fa36477c44e0fad7f8f20c8c55e813bfcc6493a8d6de12daf12",
+  "samples": 3840,
+  "delay_samples": 73,
+  "source_rms": 1664.308600781195,
+  "source_correlation": 0.9604921451787604,
+  "rms_limit": 1500,
+  "correlation_min": 0.97
+}

@@ -1224,3 +1224,17 @@ independent Linux FFmpeg9.1 cross-read. All five outputs byte-identical
 to verified Linux fixture outputs. No FFmpeg runtime. Unsigned CLI
 preview scope only, user host and other profiles not verified.
 [Windows qualification](docs/reports/MP4_CLIP_WINDOWS_QUALIFICATION_01.md).
+
+### R03 mainstream and professional codec wave 83 (isolated)
+
+338 mapped FFmpeg codec directions / 494 native registered profiles
+(342 distinct directions including PSX, CSCD, VBLE and QOA native-only E),
+47 parser and 47 BSF. Ulead DV audio-only DIF and Deluxe Paint ANM D
+(+2 mapped directions), high-depth AV1 actual hierarchical GOP16 E/D,
+SBC 128 lower-bitrate named profiles and raw mSBC D only,
+structured showinfo and explicit null BSFs (+2).
+Core/prior Linux and Windows MP4 clip unchanged. Linux debug/release
+each 782/782 Rust tests, 40,193/40,193 checks (15,289 groups +24,904
+expected rejects). Independent audit PASS, dependency lock and prior
+provenance unchanged. Full R03 OPEN.
+See [Wave83 report](docs/reports/R03_PREPARATION_83.md).

@@ -1,0 +1,154 @@
+warning: constant `LEAK_BANDS` is never used
+  --> patches/opus-rs/src/analysis.rs:21:7
+   |
+21 | const LEAK_BANDS: usize = 19;
+   |       ^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: `opus-rs` (lib) generated 1 warning
+warning: unexpected `cfg` condition value: `asmjs`
+ --> patches/jpeg-decoder/src/worker/mod.rs:4:13
+  |
+4 |     not(any(target_arch = "asmjs", target_arch = "wasm32")),
+  |             ^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: expected values for `target_arch` are: `aarch64`, `arm`, `arm64ec`, `avr`, `bpf`, `csky`, `hexagon`, `loongarch64`, `m68k`, `mips`, `mips32r6`, `mips64`, `mips64r6`, `msp430`, `nvptx64`, `powerpc`, `powerpc64`, `riscv32`, `riscv64`, `s390x`, `sparc`, `sparc64`, `wasm32`, `wasm64`, `x86`, `x86_64`, and `xtensa`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unexpected `cfg` condition value: `asmjs`
+  --> patches/jpeg-decoder/src/worker/mod.rs:50:17
+   |
+50 |         not(any(target_arch = "asmjs", target_arch = "wasm32")),
+   |                 ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `target_arch` are: `aarch64`, `arm`, `arm64ec`, `avr`, `bpf`, `csky`, `hexagon`, `loongarch64`, `m68k`, `mips`, `mips32r6`, `mips64`, `mips64r6`, `msp430`, `nvptx64`, `powerpc`, `powerpc64`, `riscv32`, `riscv64`, `s390x`, `sparc`, `sparc64`, `wasm32`, `wasm64`, `x86`, `x86_64`, and `xtensa`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `asmjs`
+  --> patches/jpeg-decoder/src/worker/mod.rs:54:19
+   |
+54 |     #[cfg(not(any(target_arch = "asmjs", target_arch = "wasm32")))]
+   |                   ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `target_arch` are: `aarch64`, `arm`, `arm64ec`, `avr`, `bpf`, `csky`, `hexagon`, `loongarch64`, `m68k`, `mips`, `mips32r6`, `mips64`, `mips64r6`, `msp430`, `nvptx64`, `powerpc`, `powerpc64`, `riscv32`, `riscv64`, `s390x`, `sparc`, `sparc64`, `wasm32`, `wasm64`, `x86`, `x86_64`, and `xtensa`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `asmjs`
+  --> patches/jpeg-decoder/src/worker/mod.rs:74:25
+   |
+74 |                 not(any(target_arch = "asmjs", target_arch = "wasm32")),
+   |                         ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `target_arch` are: `aarch64`, `arm`, `arm64ec`, `avr`, `bpf`, `csky`, `hexagon`, `loongarch64`, `m68k`, `mips`, `mips32r6`, `mips64`, `mips64r6`, `msp430`, `nvptx64`, `powerpc`, `powerpc64`, `riscv32`, `riscv64`, `s390x`, `sparc`, `sparc64`, `wasm32`, `wasm64`, `x86`, `x86_64`, and `xtensa`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `asmjs`
+  --> patches/jpeg-decoder/src/worker/mod.rs:79:27
+   |
+79 |             #[cfg(not(any(target_arch = "asmjs", target_arch = "wasm32")))]
+   |                           ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `target_arch` are: `aarch64`, `arm`, `arm64ec`, `avr`, `bpf`, `csky`, `hexagon`, `loongarch64`, `m68k`, `mips`, `mips32r6`, `mips64`, `mips64r6`, `msp430`, `nvptx64`, `powerpc`, `powerpc64`, `riscv32`, `riscv64`, `s390x`, `sparc`, `sparc64`, `wasm32`, `wasm64`, `x86`, `x86_64`, and `xtensa`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `asmjs`
+  --> patches/jpeg-decoder/src/worker/mod.rs:86:25
+   |
+86 |                 not(any(target_arch = "asmjs", target_arch = "wasm32")),
+   |                         ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `target_arch` are: `aarch64`, `arm`, `arm64ec`, `avr`, `bpf`, `csky`, `hexagon`, `loongarch64`, `m68k`, `mips`, `mips32r6`, `mips64`, `mips64r6`, `msp430`, `nvptx64`, `powerpc`, `powerpc64`, `riscv32`, `riscv64`, `s390x`, `sparc`, `sparc64`, `wasm32`, `wasm64`, `x86`, `x86_64`, and `xtensa`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `asmjs`
+  --> patches/jpeg-decoder/src/worker/mod.rs:90:27
+   |
+90 |             #[cfg(not(any(target_arch = "asmjs", target_arch = "wasm32")))]
+   |                           ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `target_arch` are: `aarch64`, `arm`, `arm64ec`, `avr`, `bpf`, `csky`, `hexagon`, `loongarch64`, `m68k`, `mips`, `mips32r6`, `mips64`, `mips64r6`, `msp430`, `nvptx64`, `powerpc`, `powerpc64`, `riscv32`, `riscv64`, `s390x`, `sparc`, `sparc64`, `wasm32`, `wasm64`, `x86`, `x86_64`, and `xtensa`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `asmjs`
+   --> patches/jpeg-decoder/src/worker/mod.rs:104:17
+    |
+104 |         not(any(target_arch = "asmjs", target_arch = "wasm32")),
+    |                 ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `target_arch` are: `aarch64`, `arm`, `arm64ec`, `avr`, `bpf`, `csky`, `hexagon`, `loongarch64`, `m68k`, `mips`, `mips32r6`, `mips64`, `mips64r6`, `msp430`, `nvptx64`, `powerpc`, `powerpc64`, `riscv32`, `riscv64`, `s390x`, `sparc`, `sparc64`, `wasm32`, `wasm64`, `x86`, `x86_64`, and `xtensa`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: `jpeg-decoder` (lib) generated 8 warnings
+warning: unnecessary parentheses around function argument
+   --> src/h264_b2_decode60.rs:479:67
+    |
+479 | ...lf.profile,input,self.params,(self.clock.max_gap==4||(self.clock.normal&&self.implicit&&self.weighted_p)),self.implicit,self.weighted_...
+    |                                 ^                                                                          ^
+    |
+    = note: `#[warn(unused_parens)]` on by default
+help: remove these parentheses
+    |
+479 -         let pic=inspect(self.shape,self.profile,input,self.params,(self.clock.max_gap==4||(self.clock.normal&&self.implicit&&self.weighted_p)),self.implicit,self.weighted_p,self.clock.pyramid,self.clock.sliding,self.clock.normal)?;
+479 +         let pic=inspect(self.shape,self.profile,input,self.params,self.clock.max_gap==4||(self.clock.normal&&self.implicit&&self.weighted_p),self.implicit,self.weighted_p,self.clock.pyramid,self.clock.sliding,self.clock.normal)?;
+    |
+
+warning: unused import: `canonical_frame`
+ --> src/vp8_sequence_encode27.rs:2:31
+  |
+2 | use crate::video::{VideoShape,canonical_frame,copy_tight};
+  |                               ^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+warning: unused import: `canonical_frame`
+ --> src/hevc_sequence_encode28.rs:2:31
+  |
+2 | use crate::video::{VideoShape,canonical_frame,copy_tight};
+  |                               ^^^^^^^^^^^^^^^
+
+warning: unused import: `canonical_frame`
+ --> src/mpeg4_ip_encode30.rs:2:31
+  |
+2 | use crate::video::{VideoShape,canonical_frame,copy_tight};
+  |                               ^^^^^^^^^^^^^^^
+
+warning: associated function `new` is never used
+  --> src/sbc81.rs:63:17
+   |
+63 | impl Session{fn new(rate:u32,channels:u16,budget:MemoryBudget)->Self{Self::with_profile(rate,channels,budget,None)}fn with_profile(rate:u...
+   | ------------    ^^^
+   | |
+   | associated function in this implementation
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: function `config` is never used
+  --> src/sbc81.rs:96:4
+   |
+96 | fn config(rate:u32,ch:u16,direction:Direction)->Result<OpenConfig>{config_profile(rate,ch,direction,None)}
+   |    ^^^^^^
+
+warning: function `packet` is never used
+   --> src/sbc81.rs:101:4
+    |
+101 | fn packet(b:&MemoryBudget,rate:u32,ch:usize,t:i64,bytes:&[u8])->Result<Packet>{packet_profile(b,rate,ch,t,bytes,None)}
+    |    ^^^^^^
+
+warning: associated function `new` is never used
+   --> src/sbc81.rs:135:18
+    |
+135 | impl Encoding{fn new(rate:u32,channels:u16,budget:MemoryBudget)->Self{Self::with_profile(rate,channels,budget,None)}fn with_profile(rate:...
+    | -------------    ^^^
+    | |
+    | associated function in this implementation
+
+warning: function `pcm_frame` is never used
+   --> src/sbc81.rs:165:4
+    |
+165 | fn pcm_frame(b:&MemoryBudget,rate:u32,ch:u16,pts:i64,input:&[u8])->Result<Frame>{pcm_frame_profile(b,rate,ch,pts,input,None)}
+    |    ^^^^^^^^^
+
+warning: `fm-r03-draft` (lib) generated 9 warnings (run `cargo fix --lib -p fm-r03-draft` to apply 4 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.06s

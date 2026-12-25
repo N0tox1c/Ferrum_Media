@@ -1,0 +1,63 @@
+{
+  "profile": "HEVC Main IDR + TRAIL_R P, GOP8 I420 fixed QP12 one reference",
+  "hashes": {
+    "candidate": "200b0d63399070a201112d7961fe4c5d860e85b0a8a7ab9ff5554eda57e792ea",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "cases": [
+    {
+      "w": 16,
+      "h": 16,
+      "n": 9,
+      "inter": 7,
+      "bytes": 3456,
+      "peak": 4,
+      "rms": 0.5220818369225695,
+      "reconstruction_sha": "39bd259d1de92e72516ecb5fc2ecae082d871b3dc846e7efe4f8ac5d7c39bfa1",
+      "annexb_sha": "6fdda46f2c61c1ba21e3a33fc73fb4892e7bf80dfbd5eaf8fac634d3f74ff7b4"
+    },
+    {
+      "w": 32,
+      "h": 32,
+      "n": 10,
+      "inter": 8,
+      "bytes": 15360,
+      "peak": 4,
+      "rms": 0.5600641704304963,
+      "reconstruction_sha": "889a8b3065004f825469a43a360285bad5d836ebc6303329b25cdccbde9eaa4a",
+      "annexb_sha": "3b5b98adcbdeb6b3890305d06142e7b91567d8fdd10a2c6eeebf580bd264f202"
+    },
+    {
+      "w": 64,
+      "h": 48,
+      "n": 5,
+      "inter": 4,
+      "bytes": 23040,
+      "peak": 3,
+      "rms": 0.5951555002219542,
+      "reconstruction_sha": "51b35b8654f925eda80202c1e12b6acdf69ac9344d9587eb054a96394ee42374",
+      "annexb_sha": "9f75bdd26f1d8d2a46f52b514936d09a5322f970a758c514879df3d80a397ae4"
+    },
+    {
+      "w": 128,
+      "h": 96,
+      "n": 2,
+      "inter": 1,
+      "bytes": 36864,
+      "peak": 3,
+      "rms": 0.6228914083507833,
+      "reconstruction_sha": "eef404b9d5bc08b2d05709976270eb78aedfc2c1064752820e945388c800dc11",
+      "annexb_sha": "97ae93cb9d52c41f567e2f90e55bbc6338125d6f10719e16caccaf7e67351ec9"
+    }
+  ],
+  "rejected": [
+    "short",
+    "odd",
+    "excess",
+    "zero"
+  ],
+  "frames": 26,
+  "inter": 20,
+  "plane_bytes": 78720
+}

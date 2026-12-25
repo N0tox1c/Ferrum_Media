@@ -1,0 +1,510 @@
+{
+  "profile": "DVD LPCM 20-bit mono/stereo 48/96 kHz, S32LE high-aligned, native D/E and FFmpeg decode cross-read; FFmpeg encoder falls back to 24-bit, so no upstream encoder parity",
+  "candidate": "bdba144b4849a2585e38d33b6b573d45a328665786dfd0d76897ae3ef4518dbb",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "minimal",
+      "frames": 4,
+      "blocks": 1,
+      "pcm_sha": "b0d8d5d8f9a4d50463afe79332d512be9f206018d1372b298ff2594413c63022",
+      "wire_sha": "9cf8d10fec5f45ced8b0d7aaa24ad1ec7b5fbba235aaa728ab53ac48151d8a5d",
+      "crossread_sha": "b0d8d5d8f9a4d50463afe79332d512be9f206018d1372b298ff2594413c63022"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "multi-block-noise",
+      "frames": 240,
+      "blocks": 4,
+      "pcm_sha": "0abae70be7810f674e4aab3f90815e51c992be7d99b0942c12e7557db2ef5d70",
+      "wire_sha": "338c76c7a85bc35fea50c169063a993e853824c57e1b002dd59491673f2698eb",
+      "crossread_sha": "0abae70be7810f674e4aab3f90815e51c992be7d99b0942c12e7557db2ef5d70"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "extremes",
+      "frames": 120,
+      "blocks": 3,
+      "pcm_sha": "2065d250322712dd20103c8c175965e2921f62b49a870837b49c984b137557c0",
+      "wire_sha": "29699ec7fd183330239405146d13dd38b1528c0a2ab7909583da76811288be9d",
+      "crossread_sha": "2065d250322712dd20103c8c175965e2921f62b49a870837b49c984b137557c0"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "lane-pattern",
+      "frames": 32,
+      "blocks": 2,
+      "pcm_sha": "9a0327bc242e437c7e578d632f25e7633b98bf9d061105f387d10b43ead5bac4",
+      "wire_sha": "ac61e02e5385a4da2b1c767b907a4018033c4b0be9cf26e54c1ed738e4cdd7f1",
+      "crossread_sha": "9a0327bc242e437c7e578d632f25e7633b98bf9d061105f387d10b43ead5bac4"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "short-noise",
+      "frames": 28,
+      "blocks": 3,
+      "pcm_sha": "f4310307a1a9f8f6cd20db422a3e4c6a37f356f59e7bb2f7b8ae4c4beb8d3f4a",
+      "wire_sha": "8cb86fc21520400c479626276ab7fb0e5ef1032ff7a50afc3ea71745e433013b",
+      "crossread_sha": "f4310307a1a9f8f6cd20db422a3e4c6a37f356f59e7bb2f7b8ae4c4beb8d3f4a"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "minimal",
+      "frames": 2,
+      "blocks": 1,
+      "pcm_sha": "046406e138775a1e11876cbf0ba8ce21d4c02af23883d650de3062748f83e152",
+      "wire_sha": "cc75e0c48df11bb89f1c75fbece5d8ac581a931e1e616cb0b9355199199c2e12",
+      "crossread_sha": "046406e138775a1e11876cbf0ba8ce21d4c02af23883d650de3062748f83e152"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "multi-block-noise",
+      "frames": 240,
+      "blocks": 4,
+      "pcm_sha": "3f6db384b64616d29c961c309d296df19af0f340d18fa1eaa5caacae29a82bc2",
+      "wire_sha": "2176104dd9d2a6adac782c49785d8ced8b6940bee2d3ab78a35d62c4696f4128",
+      "crossread_sha": "3f6db384b64616d29c961c309d296df19af0f340d18fa1eaa5caacae29a82bc2"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "extremes",
+      "frames": 120,
+      "blocks": 3,
+      "pcm_sha": "61443076215260df46ec57343a01d32ce09d5ff7d496df0c32a9febea4a9ec32",
+      "wire_sha": "2ee9f13733c87046176bb939f5aa18477bc3752a91457de3606fa98488850a36",
+      "crossread_sha": "61443076215260df46ec57343a01d32ce09d5ff7d496df0c32a9febea4a9ec32"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "lane-pattern",
+      "frames": 32,
+      "blocks": 2,
+      "pcm_sha": "73181458cd9412e25357ab3853e309d990ad4c0626f4482975e0384be4d9d4df",
+      "wire_sha": "0b4c924d1710cb26b4cc9fb7f5d78e5a89816eb93662665f8280afcd1b92f09c",
+      "crossread_sha": "73181458cd9412e25357ab3853e309d990ad4c0626f4482975e0384be4d9d4df"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "short-noise",
+      "frames": 14,
+      "blocks": 3,
+      "pcm_sha": "6ca86eae411a04058dfaf7e1813f567811d1bfe93055eaf28e36020a8e87d411",
+      "wire_sha": "0bc464c5f2fc4e99f4eddbd2448c8c3cdb5279740e04e45719c58bffd80d3ed2",
+      "crossread_sha": "6ca86eae411a04058dfaf7e1813f567811d1bfe93055eaf28e36020a8e87d411"
+    },
+    {
+      "rate": 96000,
+      "channels": 1,
+      "pattern": "minimal",
+      "frames": 4,
+      "blocks": 1,
+      "pcm_sha": "f5e0ec19556c9cd038704c98e1a8095fdd56e4a0c52c842a992e2e68b6995c4d",
+      "wire_sha": "2cb1662087bd915ef19ed985d1cfc5ca3bd7d6446a311857ce46c1edb5b94714",
+      "crossread_sha": "f5e0ec19556c9cd038704c98e1a8095fdd56e4a0c52c842a992e2e68b6995c4d"
+    },
+    {
+      "rate": 96000,
+      "channels": 1,
+      "pattern": "multi-block-noise",
+      "frames": 240,
+      "blocks": 4,
+      "pcm_sha": "5381ac0d3dfdc1be67130a720c81d17d61a8ecdd86d49adea567bf2414f17426",
+      "wire_sha": "8863c639af2dee199f5973085a635cdb51605676352376cf78065e26c6707e45",
+      "crossread_sha": "5381ac0d3dfdc1be67130a720c81d17d61a8ecdd86d49adea567bf2414f17426"
+    },
+    {
+      "rate": 96000,
+      "channels": 1,
+      "pattern": "extremes",
+      "frames": 120,
+      "blocks": 3,
+      "pcm_sha": "2065d250322712dd20103c8c175965e2921f62b49a870837b49c984b137557c0",
+      "wire_sha": "2ad3a335ca5c1efd3ba35dfa4bde0bf38968429e876ae99eea21b8b75727e8cf",
+      "crossread_sha": "2065d250322712dd20103c8c175965e2921f62b49a870837b49c984b137557c0"
+    },
+    {
+      "rate": 96000,
+      "channels": 1,
+      "pattern": "lane-pattern",
+      "frames": 32,
+      "blocks": 2,
+      "pcm_sha": "9a0327bc242e437c7e578d632f25e7633b98bf9d061105f387d10b43ead5bac4",
+      "wire_sha": "afe6da918169b8a954e346c9de5b139644fc39b46d5a919fb6c552feb433b221",
+      "crossread_sha": "9a0327bc242e437c7e578d632f25e7633b98bf9d061105f387d10b43ead5bac4"
+    },
+    {
+      "rate": 96000,
+      "channels": 1,
+      "pattern": "short-noise",
+      "frames": 28,
+      "blocks": 3,
+      "pcm_sha": "f5236447ba98a951e4ceab18b933991f29a8efba3bfb61424877378b38c04f58",
+      "wire_sha": "36745e687b85abad1dc5c88911bcd190cb14def9b1de86ec51f3a7098cddca48",
+      "crossread_sha": "f5236447ba98a951e4ceab18b933991f29a8efba3bfb61424877378b38c04f58"
+    },
+    {
+      "rate": 96000,
+      "channels": 2,
+      "pattern": "minimal",
+      "frames": 2,
+      "blocks": 1,
+      "pcm_sha": "ada872659d21f0d355a6d6f68e3ab5d7b4457284471aa67ef8bada52476c257a",
+      "wire_sha": "67d964650412021ee8249495579be88de7236e5e80a7d05aae4e8c7e5d847729",
+      "crossread_sha": "ada872659d21f0d355a6d6f68e3ab5d7b4457284471aa67ef8bada52476c257a"
+    },
+    {
+      "rate": 96000,
+      "channels": 2,
+      "pattern": "multi-block-noise",
+      "frames": 240,
+      "blocks": 4,
+      "pcm_sha": "9b29ad223966697cf5856f8debd1595cb8204edf8833e86fa98ddf37d58975b7",
+      "wire_sha": "04d5689b2c5ca411dd2d0ce0e4e6ee65c8871924d2aa5483f1716471d8686e22",
+      "crossread_sha": "9b29ad223966697cf5856f8debd1595cb8204edf8833e86fa98ddf37d58975b7"
+    },
+    {
+      "rate": 96000,
+      "channels": 2,
+      "pattern": "extremes",
+      "frames": 120,
+      "blocks": 3,
+      "pcm_sha": "61443076215260df46ec57343a01d32ce09d5ff7d496df0c32a9febea4a9ec32",
+      "wire_sha": "51c68f24ad2dc8ad477641aff7e8ac86b63ae3e184a61bb84c8b1a04e7299335",
+      "crossread_sha": "61443076215260df46ec57343a01d32ce09d5ff7d496df0c32a9febea4a9ec32"
+    },
+    {
+      "rate": 96000,
+      "channels": 2,
+      "pattern": "lane-pattern",
+      "frames": 32,
+      "blocks": 2,
+      "pcm_sha": "73181458cd9412e25357ab3853e309d990ad4c0626f4482975e0384be4d9d4df",
+      "wire_sha": "9b5c60a08a24ae17f374264a1e8e78f6e96d20c1da4509cd24fd24fde3cca33c",
+      "crossread_sha": "73181458cd9412e25357ab3853e309d990ad4c0626f4482975e0384be4d9d4df"
+    },
+    {
+      "rate": 96000,
+      "channels": 2,
+      "pattern": "short-noise",
+      "frames": 14,
+      "blocks": 3,
+      "pcm_sha": "32e6f326487c0ec4edf82c1e1c2b82fd7fd2445c6789020dcba88b1520d84394",
+      "wire_sha": "68ac652757354ed7a546cd57cc95d59ce53c246abc7394d6dc8997352aa11e48",
+      "crossread_sha": "32e6f326487c0ec4edf82c1e1c2b82fd7fd2445c6789020dcba88b1520d84394"
+    }
+  ],
+  "rejected": [
+    [
+      48000,
+      1,
+      "low-bit0"
+    ],
+    [
+      48000,
+      1,
+      "low-bit8"
+    ],
+    [
+      48000,
+      1,
+      "short-pcm"
+    ],
+    [
+      48000,
+      1,
+      "empty"
+    ],
+    [
+      48000,
+      1,
+      "pts-overflow"
+    ],
+    [
+      48000,
+      1,
+      "unsupported-rate"
+    ],
+    [
+      48000,
+      1,
+      "unsupported-ch"
+    ],
+    [
+      48000,
+      1,
+      "unsupported-width"
+    ],
+    [
+      48000,
+      1,
+      "misaligned-frame-count"
+    ],
+    [
+      48000,
+      1,
+      "frames-excess"
+    ],
+    [
+      48000,
+      1,
+      "short-wire"
+    ],
+    [
+      48000,
+      1,
+      "bad-header-width"
+    ],
+    [
+      48000,
+      1,
+      "bad-header-rate"
+    ],
+    [
+      48000,
+      1,
+      "bad-header-reserved"
+    ],
+    [
+      48000,
+      1,
+      "oversize"
+    ],
+    [
+      48000,
+      2,
+      "low-bit0"
+    ],
+    [
+      48000,
+      2,
+      "low-bit8"
+    ],
+    [
+      48000,
+      2,
+      "short-pcm"
+    ],
+    [
+      48000,
+      2,
+      "empty"
+    ],
+    [
+      48000,
+      2,
+      "pts-overflow"
+    ],
+    [
+      48000,
+      2,
+      "unsupported-rate"
+    ],
+    [
+      48000,
+      2,
+      "unsupported-ch"
+    ],
+    [
+      48000,
+      2,
+      "unsupported-width"
+    ],
+    [
+      48000,
+      2,
+      "misaligned-frame-count"
+    ],
+    [
+      48000,
+      2,
+      "frames-excess"
+    ],
+    [
+      48000,
+      2,
+      "short-wire"
+    ],
+    [
+      48000,
+      2,
+      "bad-header-width"
+    ],
+    [
+      48000,
+      2,
+      "bad-header-rate"
+    ],
+    [
+      48000,
+      2,
+      "bad-header-reserved"
+    ],
+    [
+      48000,
+      2,
+      "oversize"
+    ],
+    [
+      96000,
+      1,
+      "low-bit0"
+    ],
+    [
+      96000,
+      1,
+      "low-bit8"
+    ],
+    [
+      96000,
+      1,
+      "short-pcm"
+    ],
+    [
+      96000,
+      1,
+      "empty"
+    ],
+    [
+      96000,
+      1,
+      "pts-overflow"
+    ],
+    [
+      96000,
+      1,
+      "unsupported-rate"
+    ],
+    [
+      96000,
+      1,
+      "unsupported-ch"
+    ],
+    [
+      96000,
+      1,
+      "unsupported-width"
+    ],
+    [
+      96000,
+      1,
+      "misaligned-frame-count"
+    ],
+    [
+      96000,
+      1,
+      "frames-excess"
+    ],
+    [
+      96000,
+      1,
+      "short-wire"
+    ],
+    [
+      96000,
+      1,
+      "bad-header-width"
+    ],
+    [
+      96000,
+      1,
+      "bad-header-rate"
+    ],
+    [
+      96000,
+      1,
+      "bad-header-reserved"
+    ],
+    [
+      96000,
+      1,
+      "oversize"
+    ],
+    [
+      96000,
+      2,
+      "low-bit0"
+    ],
+    [
+      96000,
+      2,
+      "low-bit8"
+    ],
+    [
+      96000,
+      2,
+      "short-pcm"
+    ],
+    [
+      96000,
+      2,
+      "empty"
+    ],
+    [
+      96000,
+      2,
+      "pts-overflow"
+    ],
+    [
+      96000,
+      2,
+      "unsupported-rate"
+    ],
+    [
+      96000,
+      2,
+      "unsupported-ch"
+    ],
+    [
+      96000,
+      2,
+      "unsupported-width"
+    ],
+    [
+      96000,
+      2,
+      "misaligned-frame-count"
+    ],
+    [
+      96000,
+      2,
+      "frames-excess"
+    ],
+    [
+      96000,
+      2,
+      "short-wire"
+    ],
+    [
+      96000,
+      2,
+      "bad-header-width"
+    ],
+    [
+      96000,
+      2,
+      "bad-header-rate"
+    ],
+    [
+      96000,
+      2,
+      "bad-header-reserved"
+    ],
+    [
+      96000,
+      2,
+      "oversize"
+    ]
+  ]
+}

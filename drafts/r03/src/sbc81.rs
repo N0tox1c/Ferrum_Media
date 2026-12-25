@@ -25,18 +25,23 @@ fn extent(b:&[u8],rate:u32,ch:usize)->Result<usize>{
 // Named standard SBC profiles: exact mode/allocation/block/subband geometry
 // and qualified high-quality bitpool; legacy default retains its old wire set.
 fn named(rate:u32,ch:u16,name:&str)->Option<SbcParameters>{
- if !admitted_rate(rate)||name.len()>32{return None}let v:Vec<&str>=name.split('-').collect();if v.len()!=5||v[0]!="sbc"{return None}
+ if name=="msbc-raw"{return (rate==16000&&ch==1).then_some(SbcParameters::MSBC)}
+ if !admitted_rate(rate)||name.len()>32{return None}let v:Vec<&str>=name.split('-').collect();if !matches!(v.len(),5|6)||v[0]!="sbc"{return None}
  let mode=match v[1]{"mono"=>SbcChannelMode::Mono,"dual"=>SbcChannelMode::DualChannel,"stereo"=>SbcChannelMode::Stereo,"joint"=>SbcChannelMode::JointStereo,_=>return None};
  let allocation=match v[2]{"loud"=>SbcAllocation::Loudness,"snr"=>SbcAllocation::Snr,_=>return None};
  let blocks=match v[3]{"b4"=>4,"b8"=>8,"b12"=>12,"b16"=>16,_=>return None};
  let subbands=match v[4]{"s4"=>4,"s8"=>8,_=>return None};
  if rate==16000&&mode==SbcChannelMode::JointStereo&&allocation==SbcAllocation::Loudness&&subbands==8&&matches!(blocks,12|16){return None} // independent pulse crossdecode exceeds original RMS gate
- let bitpool=match (subbands,mode){(4,SbcChannelMode::Mono|SbcChannelMode::DualChannel)=>32,(4,_)=>53,(8,SbcChannelMode::Mono|SbcChannelMode::DualChannel)=>40,(8,_)=>80,_=>return None};
+ let bitpool=if v.len()==6{if subbands!=4{return None}match (mode,v[5]){(SbcChannelMode::Mono|SbcChannelMode::DualChannel,"p16")=>16,(SbcChannelMode::Stereo|SbcChannelMode::JointStereo,"p32")=>32,_=>return None}}else{match (subbands,mode){(4,SbcChannelMode::Mono|SbcChannelMode::DualChannel)=>32,(4,_)=>53,(8,SbcChannelMode::Mono|SbcChannelMode::DualChannel)=>40,(8,_)=>80,_=>return None}};
  let p=SbcParameters{sample_rate:rate,channel_mode:mode,allocation,blocks,subbands,bitpool};if u16::from(p.channels())!=ch||p.validate().is_err(){return None}Some(p)
 }
 fn extent_profile(b:&[u8],rate:u32,ch:usize,exact:Option<SbcParameters>)->Result<usize>{
  let Some(p)=exact else{return extent(b,rate,ch)};let q=SbcParameters::parse(b).map_err(|_|bad("SBC named header"))?;
- if b.first()!=Some(&0x9c)||p!=q||b.len()!=p.frame_length(){return Err(no("SBC exact named profile"))}Ok(p.samples_per_channel())
+ if p.is_msbc(){
+  // Raw mSBC only: 57 bytes, AD 00 00, two zero terminal pad bits.
+  // No Bluetooth H2 transport header, packet sequence or 60-byte wrapper.
+  if b.len()!=57||b.get(..3)!=Some(&[0xad,0,0])||b[56]&3!=0||p!=q{return Err(no("mSBC raw exact profile"))}
+ }else if b.first()!=Some(&0x9c)||p!=q||b.len()!=p.frame_length(){return Err(no("SBC exact named profile"))}Ok(p.samples_per_channel())
 }
 fn bad(s:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidData,s)}
 fn no(s:&'static str)->MediaError{MediaError::new(ErrorKind::Unsupported,s)}
@@ -51,7 +56,8 @@ fn probe(c:&OpenConfig,dir:Direction)->Option<(u32,u16,Option<SbcParameters>)>{
  let p=s.params()?;let MediaParams::Audio(a)=&p.media else{return None};let r=a.sample_rate_hz.filter(|r|admitted_rate(*r))?;
  let ch=a.channels?;if s.time_base()!=Some(clock(r))||!matches!(ch,1|2)||a.sample_id!=Some(SampleId::S16Le)||a.packing!=Some(SamplePacking::Interleaved){return None}
  if p.coding==Default::default(){return Some((r,ch,None))}
- let Some(fm_core::params::ProfileId::Named(name))=&p.coding.profile else{return None};let hint=fm_core::params::CodingHints{profile:Some(fm_core::params::ProfileId::Named(name.clone())),..Default::default()};if p.coding!=hint{return None}Some((r,ch,Some(named(r,ch,name)?)))
+ let Some(fm_core::params::ProfileId::Named(name))=&p.coding.profile else{return None};let hint=fm_core::params::CodingHints{profile:Some(fm_core::params::ProfileId::Named(name.clone())),..Default::default()};if p.coding!=hint{return None}let exact=named(r,ch,name)?;if dir==Direction::Encode&&exact.is_msbc(){return None} // fullband noise source gate fails; decode only
+ Some((r,ch,Some(exact)))
 }
 struct Session{decoder:SbcDecoder,rate:u32,channels:u16,exact:Option<SbcParameters>,budget:MemoryBudget,out:Option<Frame>,next:Option<(StreamId,Epoch,i64)>,drain:bool}
 impl Session{fn new(rate:u32,channels:u16,budget:MemoryBudget)->Self{Self::with_profile(rate,channels,budget,None)}fn with_profile(rate:u32,channels:u16,budget:MemoryBudget,exact:Option<SbcParameters>)->Self{Self{decoder:SbcDecoder::new(),rate,channels,exact,budget,out:None,next:None,drain:false}}}
@@ -99,6 +105,7 @@ fn packet_profile(b:&MemoryBudget,rate:u32,ch:usize,t:i64,bytes:&[u8],exact:Opti
 }
 pub fn fixture(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{fixture_impl(rate,channels,pts,input,None)}
 pub fn fixture82(rate:u32,channels:u16,name:&str,pts:i64,input:&[u8])->Result<Vec<u8>>{fixture_impl(rate,channels,pts,input,Some(name))}
+pub fn msbc_fixture83(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{fixture_impl(rate,channels,pts,input,Some("msbc-raw"))}
 fn fixture_impl(rate:u32,channels:u16,pts:i64,input:&[u8],name:Option<&str>)->Result<Vec<u8>>{
  let exact=match name{Some(x)=>Some(named(rate,channels,x).ok_or_else(||no("SBC named profile"))?),None=>None};
  if !admitted_rate(rate)||!matches!(channels,1|2){return Err(no("SBC mono/stereo and fixed rates only"))}
@@ -197,6 +204,13 @@ mod tests{
   d.submit(&p(0)).unwrap();assert!(matches!(d.submit(&p(128)).unwrap(),SubmitStatus::NeedOutput));
   let PullOutcome::Item(Frame::Audio(a))=d.receive().unwrap()else{panic!()};assert_eq!(a.desc().samples_per_channel,128);
   assert!(d.submit(&p(127)).is_err());d.submit(&p(128)).unwrap();
+ }
+ #[test]fn msbc_raw_decode_only_and_lower_bitpool_contract(){
+  let p=named(16000,1,"msbc-raw").unwrap();assert_eq!(p.samples_per_channel(),120);assert_eq!(p.frame_length(),57);
+  let d=config_profile(16000,1,Direction::Decode,Some("msbc-raw")).unwrap();let e=config_profile(16000,1,Direction::Encode,Some("msbc-raw")).unwrap();assert_eq!(probe(&d,Direction::Decode),Some((16000,1,Some(p))));assert!(probe(&e,Direction::Encode).is_none());
+  let mut w=vec![0u8;57];SbcEncoder::new(p).unwrap().encode(&[0i16;120],&mut w).unwrap();assert_eq!(extent_profile(&w,16000,1,Some(p)).unwrap(),120);let mut reserved=w.clone();reserved[1]=1;assert!(extent_profile(&reserved,16000,1,Some(p)).is_err());let mut padded=w.clone();padded[56]|=1;assert!(extent_profile(&padded,16000,1,Some(p)).is_err());
+  let m=MemoryBudget::new(1024);let mut session=Session::with_profile(16000,1,m.clone(),Some(p));let packet=packet_profile(&m,16000,1,0,&w,Some(p)).unwrap();session.submit(&packet).unwrap();let PullOutcome::Item(Frame::Audio(a))=session.receive().unwrap()else{panic!()};assert_eq!(a.desc().samples_per_channel,120);assert!(a.bytes().iter().all(|x|*x==0));
+  let low=named(44100,2,"sbc-dual-snr-b4-s4-p16").unwrap();assert_eq!(low.bitpool,16);assert!(named(44100,2,"sbc-dual-snr-b4-s4-p32").is_none());assert!(named(44100,2,"sbc-dual-snr-b4-s8-p16").is_none());assert_ne!(low,named(44100,2,"sbc-dual-snr-b4-s4").unwrap());
  }
  #[test]fn named_short_frame_and_exact_configuration_reset(){
   let mem=MemoryBudget::new(1024);let name="sbc-dual-snr-b4-s4";let p=named(44100,2,name).unwrap();assert_eq!(p.samples_per_channel(),16);assert_eq!(p.bitpool,32);

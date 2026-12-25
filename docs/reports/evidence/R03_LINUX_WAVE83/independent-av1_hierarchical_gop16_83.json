@@ -1,0 +1,222 @@
+{
+  "profile": "AV1 native high-depth encode/decode closed GOP16 hierarchical temporal units",
+  "hashes": {
+    "candidate": "9b001dd7ed346f516cc6f0b5c0fde0a20d03a20d62afc32d99b97eeba7e43b0f",
+    "ffmpeg": "6b3bba63212e6ae3632a617609e80ecb31cea45e617e2f94cf6a50d496f1a662",
+    "ffprobe": "4da69380320160561dc58818162fade986acf1ba6b73a6d91a12e7be37bf4678"
+  },
+  "cases": [
+    {
+      "format": "42010",
+      "w": 32,
+      "h": 32,
+      "n": 17,
+      "key_packets": [
+        0,
+        16
+      ],
+      "hidden": 7,
+      "show_existing": 7,
+      "standalone_gops": 2,
+      "low_bits": 19482,
+      "peak": 36,
+      "rms": 2.152975099010851,
+      "decoded_sha": "d612243d4f06cd12fdbc2c474d8d35058d6e30be61c06fa18b0d01ded6054162",
+      "ivf_sha": "e6a3b38b6258e50dcefe1c6ec6c4059f2c6a1e4317efe6deb8d57e230abf6207"
+    },
+    {
+      "format": "42010",
+      "w": 64,
+      "h": 48,
+      "n": 33,
+      "key_packets": [
+        0,
+        16,
+        32
+      ],
+      "hidden": 14,
+      "show_existing": 14,
+      "standalone_gops": 3,
+      "low_bits": 114285,
+      "peak": 63,
+      "rms": 3.089948626211488,
+      "decoded_sha": "fe26cb6535d0d8811f41c18c89c81027a44da213677b13c1e8b1dda6d6c5ea21",
+      "ivf_sha": "042ebae105f761b18153fddd93a61917e338af43283ed47769b4c2d5e4dc5cdb"
+    },
+    {
+      "format": "42010",
+      "w": 32,
+      "h": 32,
+      "n": 64,
+      "key_packets": [
+        0,
+        16,
+        32,
+        48
+      ],
+      "hidden": 28,
+      "show_existing": 28,
+      "standalone_gops": 4,
+      "low_bits": 73544,
+      "peak": 46,
+      "rms": 3.6210691690553682,
+      "decoded_sha": "c06f8c478ddaaff45ea9fdba70c143106e5222399e0a33e1ec173081af7df99b",
+      "ivf_sha": "b23505af701d3cfed3126f6961ed388b415294afbe7ddfde77fdf0a29370ef58"
+    },
+    {
+      "format": "42012",
+      "w": 32,
+      "h": 32,
+      "n": 17,
+      "key_packets": [
+        0,
+        16
+      ],
+      "hidden": 7,
+      "show_existing": 7,
+      "standalone_gops": 2,
+      "low_bits": 24477,
+      "peak": 37,
+      "rms": 4.656864760706478,
+      "decoded_sha": "856c319fb751234db781401e9dd8238370f73828b2839b68079182a2af0f9fc0",
+      "ivf_sha": "0626704159556d89ed29f3fb74f9b1a59c88b9f7e9af97d7908a2b1f6d80192c"
+    },
+    {
+      "format": "42012",
+      "w": 64,
+      "h": 48,
+      "n": 33,
+      "key_packets": [
+        0,
+        16,
+        32
+      ],
+      "hidden": 14,
+      "show_existing": 14,
+      "standalone_gops": 3,
+      "low_bits": 142664,
+      "peak": 39,
+      "rms": 4.03878079569275,
+      "decoded_sha": "97cf8149dbafbffc6345bb94ace1d7674a0ee21cbe577a3c2ce68e0691585353",
+      "ivf_sha": "0a3c94bfa951d67c254c0cdabe1886cbb5fc78e09c8df8e8c98f0f97e4cc282b"
+    },
+    {
+      "format": "42012",
+      "w": 32,
+      "h": 32,
+      "n": 64,
+      "key_packets": [
+        0,
+        16,
+        32,
+        48
+      ],
+      "hidden": 28,
+      "show_existing": 28,
+      "standalone_gops": 4,
+      "low_bits": 92186,
+      "peak": 38,
+      "rms": 4.831289626629748,
+      "decoded_sha": "f4504c4838af82b3aa00540f6358ba3a0ca353a791c529fc128a1f60063ab413",
+      "ivf_sha": "09f73800d175954b991ba000d61d451ae8c04ec688bdaf4cc501e072e17fa9cc"
+    },
+    {
+      "format": "44412",
+      "w": 32,
+      "h": 32,
+      "n": 17,
+      "key_packets": [
+        0,
+        16
+      ],
+      "hidden": 7,
+      "show_existing": 7,
+      "standalone_gops": 2,
+      "low_bits": 49028,
+      "peak": 35,
+      "rms": 3.964434314015943,
+      "decoded_sha": "5f609b3665469c0f89d8191e79ce0156dab14da66aea20bdb22de4e1fc362d64",
+      "ivf_sha": "4e1624cf884b8c0b599edac04be937c57a4103b31cbf21c7a26de9baf1e5a5ef"
+    },
+    {
+      "format": "44412",
+      "w": 64,
+      "h": 48,
+      "n": 33,
+      "key_packets": [
+        0,
+        16,
+        32
+      ],
+      "hidden": 14,
+      "show_existing": 14,
+      "standalone_gops": 3,
+      "low_bits": 284904,
+      "peak": 33,
+      "rms": 3.589435724671612,
+      "decoded_sha": "d389be9095eda7f97669360e2b07594f94a788465f4cc03a5199777e8f1ca1ff",
+      "ivf_sha": "63972321a3270cb900fb0ff0e957a3e26d0b40196660d43e8ade44ef749f07a1"
+    },
+    {
+      "format": "44412",
+      "w": 32,
+      "h": 32,
+      "n": 64,
+      "key_packets": [
+        0,
+        16,
+        32,
+        48
+      ],
+      "hidden": 28,
+      "show_existing": 28,
+      "standalone_gops": 4,
+      "low_bits": 184333,
+      "peak": 35,
+      "rms": 3.927572015902976,
+      "decoded_sha": "d81e8d669e92e521bb4b8273c81e3544ee73868fa3b516f749085eae8c0a4a79",
+      "ivf_sha": "fd82ff864a3592042c65ce3a872b7c26b5fc59f7b8605cc2343da986271fe1a4"
+    }
+  ],
+  "rejected": [
+    "42010-old-gop8",
+    "42010-truncated",
+    "42010-old-gop8",
+    "42010-truncated",
+    "42010-old-gop8",
+    "42010-truncated",
+    "42010-unexpected-key",
+    "42010-out-of-depth",
+    "42010-odd",
+    "42010-zero",
+    "42010-over-count",
+    "42010-trailing",
+    "42010-decode-cap",
+    "42012-old-gop8",
+    "42012-truncated",
+    "42012-old-gop8",
+    "42012-truncated",
+    "42012-old-gop8",
+    "42012-truncated",
+    "42012-unexpected-key",
+    "42012-out-of-depth",
+    "42012-odd",
+    "42012-zero",
+    "42012-over-count",
+    "42012-trailing",
+    "42012-decode-cap",
+    "44412-old-gop8",
+    "44412-truncated",
+    "44412-old-gop8",
+    "44412-truncated",
+    "44412-old-gop8",
+    "44412-truncated",
+    "44412-unexpected-key",
+    "44412-out-of-depth",
+    "44412-odd",
+    "44412-zero",
+    "44412-over-count",
+    "44412-trailing",
+    "44412-decode-cap"
+  ]
+}
