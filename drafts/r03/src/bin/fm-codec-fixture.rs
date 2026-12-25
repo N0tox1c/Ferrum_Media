@@ -271,12 +271,12 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let input=read_bound(fm_r03_draft::vorbis_encode29::MAX_INPUT)?;
         return fm_r03_draft::vorbis_encode29::fixture_encode(rate,channels,pts,&input);
     }
-    if args.len()==4&&args[0]=="dts-core-encode"{
+    if args.len()==4&&matches!(args[0].as_str(),"dts-core-encode"|"dts-core-surround-encode"){
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad DTS rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad DTS channels"))?;
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad DTS PTS"))?;
         let input=read_bound(4*1024*1024)?;
-        return fm_r03_draft::dts_encode29::fixture(rate,channels,pts,&input);
+        return if args[0]=="dts-core-surround-encode"{fm_r03_draft::dts_encode29::fixture_new(rate,channels,pts,&input)}else{fm_r03_draft::dts_encode29::fixture(rate,channels,pts,&input)};
     }
     if args.len()==4&&args[0]=="dts-decode"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad DTS rate"))?;
@@ -966,6 +966,12 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad MOFLEX PTS"))?;
         return fm_r03_draft::adpcm_ima_moflex75::fixture(rate,channels,pts,&read_bound(fm_r03_draft::adpcm_ima_moflex75::MAX_FIXTURE_BYTES)?);
     }
+    if args.len()==4&&args[0]=="xbox-ima-decode77"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad Xbox IMA rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad Xbox IMA channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad Xbox IMA PTS"))?;
+        return fm_r03_draft::adpcm_ima_xbox77::fixture(rate,channels,pts,&read_bound(fm_r03_draft::adpcm_ima_xbox77::MAX_FIXTURE_BYTES)?);
+    }
     if args.len()==4&&args[0]=="radp-decode74"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad RADP rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad RADP channels"))?;
@@ -1168,6 +1174,14 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let input=read_bound(16*1024*1024)?;
         return if args[0]=="hevc-pyramid4-decode"{fm_r03_draft::hevc_b_pyramid52::fixture_decode(w,h,n,&input)}else{fm_r03_draft::hevc_b_pyramid52::fixture_decode_main10(w,h,n,&input)};
     }
+    if args.len()==4&&matches!(args[0].as_str(),"hevc-main-pyramid-weighted77"|"hevc-main10-pyramid-weighted77"){
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        let input=read_bound(16*1024*1024)?;
+        return fm_r03_draft::hevc_b_pyramid34::fixture_decode_weighted(w,h,n,&input,args[0]=="hevc-main10-pyramid-weighted77");
+    }
+
     if args.len()==4&&matches!(args[0].as_str(),"hevc-pyramid-decode"|"hevc-main10-pyramid-decode"){
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
@@ -1454,6 +1468,11 @@ fn run(args:&[String])->Result<Vec<u8>> {
     if args.len()==2&&args[0]=="gif-parse66"{
         let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad GIF parser chunk"))?;
         return fm_r03_draft::gif_parser66::fixture(chunk,&read_bound(16*1024*1024)?);
+    }
+    if args.len()==3&&args[0]=="hdr-jxl-parse77"{
+        let kind=match args[1].as_str(){"hdr"=>fm_r03_draft::hdr_jxl_parser77::Kind::Hdr,"jpegxl"=>fm_r03_draft::hdr_jxl_parser77::Kind::Jxl,_=>return Err(invalid("bad HDR/JXL parser kind"))};
+        let chunk=args[2].parse().map_err(|_|invalid("bad HDR/JXL parser chunk"))?;
+        return fm_r03_draft::hdr_jxl_parser77::fixture(kind,chunk,&read_bound(32<<20)?);
     }
     if args.len()==3&&args[0]=="raster-parse72"{
         let kind=match args[1].as_str(){"dpx"=>fm_r03_draft::dpx_xwd_parser72::Kind::Dpx,"xwd"=>fm_r03_draft::dpx_xwd_parser72::Kind::Xwd,_=>return Err(invalid("bad raster parser kind"))};
@@ -1849,6 +1868,14 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let mut extra=[0u8;8];
         for(i,x)in hex.chunks_exact(2).enumerate(){extra[i]=u8::from_str_radix(std::str::from_utf8(x).map_err(|_|invalid("MSZH hex"))?,16).map_err(|_|invalid("MSZH hex"))?}
         return run_video_extra("video-decode","mszh",&args[1],w,h,false,Some(&extra));
+    }
+    if args.len()==5 && args[0]=="m101-decode77"{
+        let w=args[2].parse().map_err(|_|invalid("bad M101 width"))?;
+        let h=args[3].parse().map_err(|_|invalid("bad M101 height"))?;
+        let hex=args[4].as_bytes();if hex.len()!=48{return Err(invalid("M101 descriptor hex"))}
+        let mut extra=[0u8;24];
+        for(i,x)in hex.chunks_exact(2).enumerate(){extra[i]=u8::from_str_radix(std::str::from_utf8(x).map_err(|_|invalid("M101 descriptor hex"))?,16).map_err(|_|invalid("M101 descriptor hex"))?}
+        return run_video_extra("video-decode","m101",&args[1],w,h,false,Some(&extra));
     }
     if args.len()==4 && args[0]=="flic-decode75" {
         let w=args[1].parse().map_err(|_|invalid("bad FLIC width"))?;

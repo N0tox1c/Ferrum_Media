@@ -1,5 +1,5 @@
 //! Bounded DTS Core decoder: raw BE 24/32/48 kHz, mono/stereo, 768 kbit/s;
-//! 32/48 kHz quad(side), 5.0(side), and 5.1(side) explicitly named, 1536 kbit/s;
+//! 24/32/48 kHz 3.0 and 5.1(side), 32/48 kHz quad(side), 5.0(side) explicitly named, 1536 kbit/s;
 //! one normal 512-sample frame per packet. No CRC/extension; LFE only mode 2 in named 5.1(side).
 use fm_core::{Epoch, ErrorKind, Frame, MediaError, MemoryBudget, Packet, Result, SharedBytes, StreamDesc, StreamId, TimeBase, Timestamp};
 use fm_core::codec::{PullOutcome,SubmitStatus,PushOutcome,Decoder};
@@ -23,15 +23,15 @@ fn state(s:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidState,s)}
 #[derive(Clone,Copy)]
 struct Profile{rate:u32,ch:u16,base:TimeBase}
 impl Profile{
- fn new(rate:u32,ch:u16)->Option<Self>{if !(matches!(rate,24000|32000|48000)&&matches!(ch,1|2)||matches!(rate,32000|48000)&&ch==4||matches!(rate,32000|48000)&&ch==5||matches!(rate,32000|48000)&&ch==6){return None}Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?})}
+ fn new(rate:u32,ch:u16)->Option<Self>{if !(matches!(rate,24000|32000|48000)&&matches!(ch,1|2)||matches!(rate,24000|32000|48000)&&ch==3||matches!(rate,32000|48000)&&ch==4||matches!(rate,32000|48000)&&ch==5||matches!(rate,24000|32000|48000)&&ch==6){return None}Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?})}
  fn probe(cfg:&OpenConfig)->Option<Self>{let s=cfg.stream();if s.kind()!=MediaKind::Audio||s.codec_name()!="dts"||cfg.direction()!=Direction::Decode||cfg.threads()!=1||cfg.options().is_some()||s.codec_tag().is_some()||s.extradata().is_some()||!s.metadata().is_empty()||!s.side_data().is_empty(){return None}let params=s.params()?;let MediaParams::Audio(a)=&params.media else{return None};let p=Self::new(a.sample_rate_hz?,a.channels?)?;if a.sample_id!=Some(SampleId::S32Le)||a.packing!=Some(SamplePacking::Interleaved)||params.coding!=p.coding()||s.time_base()!=Some(p.base){return None}Some(p)}
  fn sfreq(self)->u8{match self.rate{24000=>12,32000=>3,48000=>13,_=>unreachable!()}}
- fn coding(self)->fm_core::params::CodingHints{use fm_core::params::ProfileId;match self.ch{4=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("quad-side-1536kbps".into())),..Default::default()},6=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("5.1-side-1536kbps".into())),..Default::default()},5=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("5.0-side-1536kbps".into())),..Default::default()},_=>Default::default()}}
- fn layout(self)->ChannelLayout{use fm_core::frame::Speaker::*;match self.ch{1=>ChannelLayout::Mono,2=>ChannelLayout::Stereo,4=>ChannelLayout::ordered(&[FrontLeft,FrontRight,SideLeft,SideRight]).unwrap(),6=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,LowFrequency,SideLeft,SideRight]).unwrap(),5=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,SideLeft,SideRight]).unwrap(),_=>unreachable!()}}
- fn amode(self)->u8{match self.ch{1=>0,2=>2,4=>8,5|6=>9,_=>unreachable!()}}
+ fn coding(self)->fm_core::params::CodingHints{use fm_core::params::ProfileId;match self.ch{3=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("3.0-1536kbps".into())),..Default::default()},4=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("quad-side-1536kbps".into())),..Default::default()},6=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("5.1-side-1536kbps".into())),..Default::default()},5=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("5.0-side-1536kbps".into())),..Default::default()},_=>Default::default()}}
+ fn layout(self)->ChannelLayout{use fm_core::frame::Speaker::*;match self.ch{1=>ChannelLayout::Mono,2=>ChannelLayout::Stereo,3=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter]).unwrap(),4=>ChannelLayout::ordered(&[FrontLeft,FrontRight,SideLeft,SideRight]).unwrap(),6=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,LowFrequency,SideLeft,SideRight]).unwrap(),5=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,SideLeft,SideRight]).unwrap(),_=>unreachable!()}}
+ fn amode(self)->u8{match self.ch{1=>0,2=>2,3=>5,4=>8,5|6=>9,_=>unreachable!()}}
  fn rate_index(self)->u8{if self.ch>2{24}else{15}}
  // Codec plane order for AMODE9 is C,L,R,SL,SR,[LFE]; API order FL,FR,FC,[LFE],SL,SR.
- fn lane(self,i:usize)->usize{match self.ch{5=>[1,2,0,3,4][i],6=>[1,2,0,5,3,4][i],_=>i}}
+ fn lane(self,i:usize)->usize{match self.ch{3=>[1,2,0][i],5=>[1,2,0,3,4][i],6=>[1,2,0,5,3,4][i],_=>i}}
 
 }
 struct DecodeSlot{profile:Profile,budget:MemoryBudget,decoder:dts::CoreStreamDecoder,pending:Option<Frame>,end:bool,next:Option<i64>}

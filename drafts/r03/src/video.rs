@@ -73,7 +73,7 @@ impl ImageCodec{
     fn shape(self,cfg:&OpenConfig,direction:Direction)->Option<VideoShape>{
         let s=cfg.stream();
         if s.kind()!=MediaKind::Video||s.codec_name()!=self.name||cfg.direction()!=direction||cfg.threads()!=1
-            ||cfg.options().is_some()||(if self.name=="mszh"{crate::mszh51::mode(s.extradata()?.as_slice()).is_none()}else{s.extradata().is_some()&&self.name!="flic"})||s.codec_tag().is_some()
+            ||cfg.options().is_some()||(if self.name=="mszh"{crate::mszh51::mode(s.extradata()?.as_slice()).is_none()}else{s.extradata().is_some()&&!matches!(self.name,"flic"|"m101")})||s.codec_tag().is_some()
             ||!s.metadata().is_empty()||!s.side_data().is_empty(){return None;}
         let p=s.params()?;
         if self.indexed_bmp {
@@ -97,6 +97,7 @@ impl ImageCodec{
             "dirac"=>if direction==Direction::Decode{crate::vc2_hq65::supported(VideoShape{width:sz.width,height:sz.height,format})}else{s.time_base()==TimeBase::new(1,25).ok()&&(v.nominal_fps.is_none()||v.nominal_fps==fm_core::params::FrameRate::new(25,1).ok())&&crate::vc2_hq_encode66::supported(VideoShape{width:sz.width,height:sz.height,format})},
             "vble"=>crate::vble64::supported(VideoShape{width:sz.width,height:sz.height,format}),
             "hap"=>if direction==Direction::Decode{crate::hap68::supported(VideoShape{width:sz.width,height:sz.height,format})}else{let shape=VideoShape{width:sz.width,height:sz.height,format};match &p.coding.profile{None=>crate::hap68::supported_encode(shape),Some(ProfileId::Named(name))=>crate::hap68::HapProfile::parse(name).is_some_and(|p|p.supports(shape)),_=>false}},
+            "m101"=>direction==Direction::Decode&&crate::m10177::layout(VideoShape{width:sz.width,height:sz.height,format},s.extradata()?.as_slice()).is_some(),
             "cdxl"=>direction==Direction::Decode&&crate::cdxl76::supported(VideoShape{width:sz.width,height:sz.height,format}),
             "flic"=>direction==Direction::Decode&&{let shape=VideoShape{width:sz.width,height:sz.height,format};crate::flic75::supported(shape)&&s.extradata().is_none_or(|b|crate::flic75::valid_header(shape,b.as_slice()))},
             "aasc"=>direction==Direction::Decode&&crate::aasc74::supported(VideoShape{width:sz.width,height:sz.height,format}),
@@ -176,7 +177,8 @@ impl DecodeFactory for ImageFactory{
     fn probe(&self,cfg:&OpenConfig)->Result<Support>{Ok(if self.codec.shape(cfg,Direction::Decode).is_some(){Support::Supported}else{Support::Unsupported})}
     fn open(&self,cfg:&OpenConfig)->Result<Box<DecodeBackend>>{
         let shape=self.codec.shape(cfg,Direction::Decode).ok_or_else(||unsupported("unsupported image decode shape"))?;
-        let mszh_mode=cfg.stream().extradata().and_then(|x|crate::mszh51::mode(x.as_slice()));
+        let mszh_mode=if self.codec.name=="mszh"{cfg.stream().extradata().and_then(|x|crate::mszh51::mode(x.as_slice()))}else{None};
+        let m101_layout=if self.codec.name=="m101"{Some(crate::m10177::layout(shape,cfg.stream().extradata().ok_or_else(||unsupported("M101 requires codec descriptor"))?.as_slice()).ok_or_else(||unsupported("unsupported M101 descriptor"))?)}else{None};
         let c=self.codec;let budget=self.budget.clone();let clock=cfg.stream().time_base();
         Ok(Box::new(Slot{pending:None,ended:false,map:move|packet:&Packet|{
             if packet.flags().corrupt||packet.flags().discard||!packet.metadata().is_empty()||!packet.side_data().is_empty(){return Err(unsupported("unsupported image packet flags or annotations"));}
@@ -185,7 +187,7 @@ impl DecodeFactory for ImageFactory{
             // Scratch allocation is explicitly bounded by shape and codec limits.
             // Admission of immutable output backing is charged to shared core budget.
             if shape.bytes()?>budget.limit().saturating_sub(budget.used()){return Err(resource("decoded image exceeds remaining payload quota"));}
-            let out=if let Some(mode)=mszh_mode{crate::mszh51::decode(shape,mode,packet.payload().as_slice())?}else{c.decode(shape,packet.payload().as_slice())?};
+            let out=if let Some(l)=m101_layout{crate::m10177::decode(shape,l,packet.payload().as_slice())?}else if let Some(mode)=mszh_mode{crate::mszh51::decode(shape,mode,packet.payload().as_slice())?}else{c.decode(shape,packet.payload().as_slice())?};
             if out.len()!=shape.bytes()?{return Err(invalid("image decoder returned unexpected extent"));}
             canonical_frame(shape,c.name,packet.stream(),packet.epoch(),packet.pts(),packet.duration(),SharedBytes::copy_from_slice(&budget,&out)?)
         }}))
@@ -244,7 +246,7 @@ pub fn register_images(builder:&mut CatalogBuilder,budget:&MemoryBudget)->Result
     builder.register(Capability::new("native.cljr.decode".into(),"cljr".into(),vec![],
         MediaKind::Video,Operation::Decode,Provider::NativeRust,env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?,
         Factory::Decode(Box::new(cljr)))?;
-    for name in ["fraps","cyuv","cscd","8bps","sgirle","aasc","flic","cdxl"] {
+    for name in ["fraps","cyuv","cscd","8bps","sgirle","aasc","flic","cdxl","m101"] {
         let f=ImageFactory{codec:ImageCodec{name,indexed_bmp:false},budget:budget.clone()};
         builder.register(Capability::new(format!("native.{name}.decode"),name.into(),vec![],
             MediaKind::Video,Operation::Decode,Provider::NativeRust,env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?,

@@ -54,6 +54,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     bmv_audio76::register(&mut b,budget)?;
     adpcm_agm75::register(&mut b,budget)?;
     adpcm_ima_moflex75::register(&mut b,budget)?;
+    adpcm_ima_xbox77::register(&mut b,budget)?;
     adpcm_ima_rad74::register(&mut b,budget)?;
     xan_dpcm70::register(&mut b,budget)?;
     gremlin_66::register(&mut b,budget)?;
@@ -275,6 +276,7 @@ pub mod dsicinaudio76;
 pub mod bmv_audio76;
 pub mod adpcm_agm75;
 pub mod adpcm_ima_moflex75;
+pub mod adpcm_ima_xbox77;
 pub mod adpcm_ima_rad74;
 pub mod xan_dpcm70;
 pub mod gremlin_66;
@@ -554,3 +556,7 @@ pub mod dovi_split75;
 pub mod cdxl76;
 
 pub mod h264_pps76;
+
+pub mod m10177;
+
+pub mod hdr_jxl_parser77;

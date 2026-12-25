@@ -1,0 +1,119 @@
+{
+  "profile": "Interplay DPCM 22050 mono/stereo; anchored packet decode only; pinned forced raw oracle (not MVE demux)",
+  "candidate": "4286fa7b2b501a2b045e02f213785e18cbb8134aaa094b2cc7485e411e41089f",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "channels": 1,
+      "pattern": "anchor-only",
+      "packets": 1,
+      "scalar_samples": 1,
+      "wire_sha": "3227d8aa6048cf9a37faff44fb125bec1a015a7328daf430a2d9422389b2aa5d",
+      "pcm_sha": "4d74440c32c4fad5c28ebb6cf407a7d3433fbd7ae90cff66354d9353b200b5b7"
+    },
+    {
+      "channels": 1,
+      "pattern": "byte-sweep",
+      "packets": 1,
+      "scalar_samples": 257,
+      "wire_sha": "1cf99c249b46c15349cd92cbfadb7bb8689b49f0d407d8e113953e9277a301dd",
+      "pcm_sha": "0a06f4d6628e2dbf7f4287ae1736d49547d18827202e743c708b02bbfd6d154e"
+    },
+    {
+      "channels": 1,
+      "pattern": "isolated-zero-anchor",
+      "packets": 256,
+      "scalar_samples": 512,
+      "wire_sha": "521e540e6b7afac93bb3f9b3fa87180d63776db0d87dac76cfeb1d57b8b2f3c9",
+      "pcm_sha": "0899a7024d7df8df655e31f27e831d8ab5142451615009209f8139ee4bd0906f"
+    },
+    {
+      "channels": 1,
+      "pattern": "saturation",
+      "packets": 3,
+      "scalar_samples": 483,
+      "wire_sha": "db96ab7c52a35900b28b64cf8e70407177171b423c1dfe1463dbdab80bb97c60",
+      "pcm_sha": "4752b54b12147085aadb1f6e4983174fb2ae63e1494bd3a0b26b8584733a9a23"
+    },
+    {
+      "channels": 1,
+      "pattern": "max-packet",
+      "packets": 1,
+      "scalar_samples": 1017,
+      "wire_sha": "cd3f570948c50fad83c64224d731f1a4d568d7389e845e3bcf89dfdb25e43ed1",
+      "pcm_sha": "3770a83e0c8d0c3598e88e61129712af2d4961f420a394bd56717efe8090b084"
+    },
+    {
+      "channels": 1,
+      "pattern": "noise-multi",
+      "packets": 8,
+      "scalar_samples": 2034,
+      "wire_sha": "970be4964da82d51724e8238bcc498e1683060b15b03226868b96f73277f940e",
+      "pcm_sha": "279a263395ad53a47df7a3d7937051cfbb31b4cd87e71eedc6d61c5cec32530c"
+    },
+    {
+      "channels": 2,
+      "pattern": "anchor-only",
+      "packets": 1,
+      "scalar_samples": 2,
+      "wire_sha": "59762d282f07adea5f3508521c7a068c4ea6a445b9d765f4deaf922a25605db8",
+      "pcm_sha": "018c5bf328387f03bf86f1f56b0920b523bcddd4416c58bc9a2269cc11b900b1"
+    },
+    {
+      "channels": 2,
+      "pattern": "byte-sweep",
+      "packets": 1,
+      "scalar_samples": 514,
+      "wire_sha": "a982b15b5a88be568134f9c7f08138fc081b425258211e05a74636e10127ad06",
+      "pcm_sha": "a506dc226b09213f9033e6bfef59ae4fd2834e912c827aa94954477609369a4b"
+    },
+    {
+      "channels": 2,
+      "pattern": "isolated-zero-anchor",
+      "packets": 256,
+      "scalar_samples": 1024,
+      "wire_sha": "a290980c1122106a33cce044314bfe82e6a378a3cba16a149fe100a3eede68e3",
+      "pcm_sha": "3010705754bc0db0a0965f6d9462cac39a2aa12823f32a4c965fc4a6faa4af6d"
+    },
+    {
+      "channels": 2,
+      "pattern": "saturation",
+      "packets": 3,
+      "scalar_samples": 966,
+      "wire_sha": "5c519cf489ce5aec8c891e276f6a269a08f69c7f992a5c59eb81fe5f5776a48c",
+      "pcm_sha": "1367686c04df462d59a7af9fee609301db66a36d734795601cdc2475fb55aff1"
+    },
+    {
+      "channels": 2,
+      "pattern": "max-packet",
+      "packets": 1,
+      "scalar_samples": 1016,
+      "wire_sha": "727072ed77dd50e0a3aa3558178956c75066d614739722cff670c5b9d00db8e8",
+      "pcm_sha": "7eec8bf40f9f6dbb6b1e58a2986805d0e5ad2adf4518c1740ff8cec70e24ba3f"
+    },
+    {
+      "channels": 2,
+      "pattern": "noise-multi",
+      "packets": 8,
+      "scalar_samples": 2876,
+      "wire_sha": "955254c27d43fca02b88801cc25d6a9e6942ce5b16e2eaa2b14da3f6db1ea2d1",
+      "pcm_sha": "ac52cacc47fd07fc85fa62b7b5a31b2f4d31c85ae6788b59a63a88740a550093"
+    }
+  ],
+  "rejected": [
+    "empty",
+    "truncated-prefix",
+    "truncated-body",
+    "empty-packet",
+    "short-anchor",
+    "short-stereo-anchor",
+    "partial-stereo",
+    "packet-oversized",
+    "fixture-oversized",
+    "wrong-channels",
+    "wrong-rate",
+    "clock-overflow",
+    "malformed-trailing"
+  ]
+}

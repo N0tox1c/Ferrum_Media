@@ -1,0 +1,77 @@
+{
+  "result": "PASS",
+  "passed": 4,
+  "cases": [
+    {
+      "codec": "mpeg1video",
+      "kind": "three-closed-gops",
+      "frames": 10,
+      "key_indices": [
+        0,
+        4,
+        8
+      ],
+      "max_abs_error": 1,
+      "coded_sha256": "30a661e8b7d5180f600884561483bd581e93e1775cb28209b4ffb25756767e0c",
+      "candidate_raw_sha256": "3c8b1fa82458d6eb9f6e6c5885cb61faacf47998e4288c35b857e4b237a6aad1",
+      "reference_raw_sha256": "21d883cdd54eae2d45b35fe072fab82e096c8126635015809778f78b7bd4c236"
+    },
+    {
+      "codec": "mpeg1video",
+      "kind": "renewed-matrices",
+      "frames": 8,
+      "key_indices": [
+        0,
+        4
+      ],
+      "max_abs_error": 1,
+      "coded_sha256": "ee9de79dfab37f0c4b0b4d1c6283c4cef921bb78b3138bb98343d02f53098646",
+      "candidate_raw_sha256": "6918deadfc052c6f9e1a47b7d3a309bf687a364d25df3b0dccff9d9a1a94ae81",
+      "reference_raw_sha256": "573b67502a4cb5907250b8d43fe2698104ed3ac89bbe4698e5f3390cac96d110"
+    },
+    {
+      "codec": "mpeg2video",
+      "kind": "three-closed-gops",
+      "frames": 10,
+      "key_indices": [
+        0,
+        4,
+        8
+      ],
+      "max_abs_error": 1,
+      "coded_sha256": "1c6f5f4882d98b0440eb9ee554ff0c0c6b497dc7fd14406cb9280c8769ac6789",
+      "candidate_raw_sha256": "66b26e847c555d0d340eaf9efc52fd4a147b307c29995c7d18354014cf593b31",
+      "reference_raw_sha256": "20a186d97e24034e862eb7b7080c35a7566a9e9c4eec33ff71123b7ff3ee456f"
+    },
+    {
+      "codec": "mpeg2video",
+      "kind": "renewed-matrices",
+      "frames": 8,
+      "key_indices": [
+        0,
+        4
+      ],
+      "max_abs_error": 1,
+      "coded_sha256": "02392b9be116e3b52d5f563e7b226ccb092dad2376edfa6e826b81bd6d0d420a",
+      "candidate_raw_sha256": "1c95ed4ebe29aa1dde233da6ccbea06bdd80a6a5570efd387e1d0e4054e65041",
+      "reference_raw_sha256": "ebd4dce7d5b637e34619c631d27ddf236ab7f1a561dc891067d9d86658765556"
+    }
+  ],
+  "rejected": [
+    "mpeg1video:open-gop",
+    "mpeg1video:broken-gop",
+    "mpeg1video:nonzero-I-temporal-reference",
+    "mpeg1video:changed-dimensions",
+    "mpeg1video:changed-frame-rate",
+    "mpeg1video:missing-sequence-header",
+    "mpeg2video:open-gop",
+    "mpeg2video:broken-gop",
+    "mpeg2video:nonzero-I-temporal-reference",
+    "mpeg2video:changed-dimensions",
+    "mpeg2video:changed-frame-rate",
+    "mpeg2video:missing-sequence-header"
+  ],
+  "ffmpeg_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "fixture_generator_sha256": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983",
+  "candidate_sha256": "b63b803079886dd58a778e6ab7b2993c06bde124ef4eba6ecbe66a294aca066a"
+}

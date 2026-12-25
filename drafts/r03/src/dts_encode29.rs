@@ -1,5 +1,5 @@
 //! DTS Core encoder: native pinned oxideav-dts, 24/32/48 kHz mono/stereo,
-//! plus 32/48 kHz quad(side)/32 kHz 5.0(side) explicitly named 1536 kbit/s profiles;
+//! plus 24/32/48 kHz 3.0, 32/48 kHz quad(side), 32 kHz 5.0(side), 32 kHz 5.1(side) explicitly named 1536 kbit/s profiles;
 //! 768 kbit/s raw BE. Exactly 512 input samples/frame; vendor has 1280
 //! samples of analysis lookahead, no extra coded samples for whole frames.
 //! Frame queues and per-epoch ingress bounded; no hidden partial padding.
@@ -27,7 +27,7 @@ fn state(s:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidState,s)}
 #[derive(Clone,Copy)]
 struct Profile{rate:u32,ch:u16,base:TimeBase}
 impl Profile {
- fn new(rate:u32,ch:u16)->Option<Self>{if !(matches!(rate,24000|32000|48000)&&matches!(ch,1|2)||matches!(rate,32000|48000)&&ch==4||rate==32000&&ch==5){return None}Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?})}
+ fn new(rate:u32,ch:u16)->Option<Self>{if !(matches!(rate,24000|32000|48000)&&matches!(ch,1|2)||matches!(rate,24000|32000|48000)&&ch==3||matches!(rate,32000|48000)&&ch==4||rate==32000&&ch==5||rate==32000&&ch==6){return None}Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?})}
  fn probe(cfg:&OpenConfig)->Option<Self>{
   let s=cfg.stream();
   if s.kind()!=MediaKind::Audio||s.codec_name()!="dts"||cfg.direction()!=Direction::Encode||cfg.threads()!=1||cfg.options().is_some()||s.codec_tag().is_some()||s.extradata().is_some()||!s.metadata().is_empty()||!s.side_data().is_empty(){return None}
@@ -37,17 +37,17 @@ impl Profile {
  }
  fn packet_bytes(self)->usize{(if self.ch>2{2}else{1})*48000*PACKET_BYTES/self.rate as usize}
  fn sfreq(self)->u8{match self.rate{24000=>12,32000=>3,48000=>13,_=>unreachable!()}}
- fn coding(self)->fm_core::params::CodingHints{use fm_core::params::ProfileId;match self.ch{4=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("quad-side-1536kbps".into())),..Default::default()},5=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("5.0-side-1536kbps".into())),..Default::default()},_=>Default::default()}}
- fn layout(self)->ChannelLayout{use fm_core::frame::Speaker::*;match self.ch{1=>ChannelLayout::Mono,2=>ChannelLayout::Stereo,4=>ChannelLayout::ordered(&[FrontLeft,FrontRight,SideLeft,SideRight]).unwrap(),5=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,SideLeft,SideRight]).unwrap(),_=>unreachable!()}}
- fn amode(self)->u8{match self.ch{1=>0,2=>2,4=>8,5=>9,_=>unreachable!()}}
+ fn coding(self)->fm_core::params::CodingHints{use fm_core::params::ProfileId;match self.ch{3=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("3.0-1536kbps".into())),..Default::default()},6=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("5.1-side-1536kbps".into())),..Default::default()},4=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("quad-side-1536kbps".into())),..Default::default()},5=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("5.0-side-1536kbps".into())),..Default::default()},_=>Default::default()}}
+ fn layout(self)->ChannelLayout{use fm_core::frame::Speaker::*;match self.ch{1=>ChannelLayout::Mono,2=>ChannelLayout::Stereo,3=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter]).unwrap(),6=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,LowFrequency,SideLeft,SideRight]).unwrap(),4=>ChannelLayout::ordered(&[FrontLeft,FrontRight,SideLeft,SideRight]).unwrap(),5=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,SideLeft,SideRight]).unwrap(),_=>unreachable!()}}
+ fn amode(self)->u8{match self.ch{1=>0,2=>2,3=>5,4=>8,5|6=>9,_=>unreachable!()}}
  fn rate_index(self)->u8{if self.ch>2{24}else{15}}
  fn bitrate(self)->u32{if self.ch>2{1536000}else{768000}}
  // Codec plane order for AMODE9 is C,L,R,SL,SR; API order is FL,FR,FC,SL,SR.
- fn lane(self,i:usize)->usize{if self.ch==5{[1,2,0,3,4][i]}else{i}}
+ fn lane(self,i:usize)->usize{match self.ch{3=>[1,2,0][i],5=>[1,2,0,3,4][i],6=>[1,2,0,5,3,4][i],_=>i}}
 
  fn backend(self)->Result<dts::CoreEncoder>{
-  let c=dts::EncoderConfig::new(self.rate,usize::from(self.ch)).map_err(|_|no("DTS encoder config"))?
-   .with_filter(dts::FilterBankSelection::NonPerfectReconstruction).with_adpcm(false).with_bit_rate(self.bitrate()).map_err(|_|no("DTS bitrate"))?;
+  let c=dts::EncoderConfig::new(self.rate,usize::from(if self.ch==6{5}else{self.ch})).map_err(|_|no("DTS encoder config"))?
+   .with_lfe(self.ch==6).with_filter(dts::FilterBankSelection::NonPerfectReconstruction).with_adpcm(false).with_bit_rate(self.bitrate()).map_err(|_|no("DTS bitrate"))?;
   let e=dts::CoreEncoder::new(c).map_err(|_|no("DTS Core encoder setup"))?;
   if e.frame_bytes()!=self.packet_bytes(){return Err(state("DTS configured packet extent"))}
   Ok(e)
@@ -68,7 +68,7 @@ impl Session {
   for (i,b) in v.into_iter().enumerate(){
    if b.len()!=self.p.packet_bytes(){return Err(bad("DTS encode packet extent"))}
    let h=dts::parse_frame_header(&b).map_err(|_|bad("DTS encoded frame header"))?;
-   if h.sync_word_encoding!=dts::SyncWordEncoding::RawBigEndian||h.frame_type!=dts::FrameType::Normal||h.sample_count_per_block!=32||h.blocks_per_frame!=15||h.frame_size_bytes!=self.p.packet_bytes() as u16||h.amode!=self.p.amode()||h.sfreq_index!=self.p.sfreq()||h.rate_index!=self.p.rate_index()||h.crc_present||h.downmix||h.dynamic_range||h.time_stamp||h.aux_data||h.hdcd||h.ext_descr!=0||h.ext_coding||h.aspf||h.lfe!=dts::LfeMode::None||!h.predictor_history||h.multirate_inter||h.version!=7||h.copy_history!=0||h.source_pcm_resolution_index!=0||h.front_sum||h.surround_sum||h.dialog_normalization!=0{return Err(state("DTS emitted unexpected Core profile"))}
+   if h.sync_word_encoding!=dts::SyncWordEncoding::RawBigEndian||h.frame_type!=dts::FrameType::Normal||h.sample_count_per_block!=32||h.blocks_per_frame!=15||h.frame_size_bytes!=self.p.packet_bytes() as u16||h.amode!=self.p.amode()||h.sfreq_index!=self.p.sfreq()||h.rate_index!=self.p.rate_index()||h.crc_present||h.downmix||h.dynamic_range||h.time_stamp||h.aux_data||h.hdcd||h.ext_descr!=0||h.ext_coding||h.aspf||h.lfe!=if self.p.ch==6{dts::LfeMode::Mode2}else{dts::LfeMode::None}||!h.predictor_history||h.multirate_inter||h.version!=7||h.copy_history!=0||h.source_pcm_resolution_index!=0||h.front_sum||h.surround_sum||h.dialog_normalization!=0{return Err(state("DTS emitted unexpected Core profile"))}
    let pts=origin.2.checked_add(((self.produced+i)*SAMPLES)as i64).ok_or_else(||bad("DTS packet PTS overflow"))?;
    let t=Timestamp::new(pts,self.p.base);
    out.push_back(Packet::new(origin.0,origin.1,SharedBytes::copy_from_slice(&self.budget,&b)?,
@@ -87,7 +87,7 @@ impl CodecBackend<Frame,Packet> for Session{
   if pts.base()!=self.p.base||f.duration()!=Some(Timestamp::new(SAMPLES as i64,self.p.base))||(origin.0,origin.1)!=(f.stream(),f.epoch())||origin.2.checked_add((self.sent*SAMPLES)as i64)!=Some(pts.ticks())||pts.ticks().checked_add(SAMPLES as i64).is_none(){return Err(bad("DTS sample clock or identity continuity requires reset"))}
   let expect=usize::from(self.sent-self.produced>=LOOK_FRAMES);
   self.check_budget(expect)?;
-  let mut raw=[[0.0f64;SAMPLES];5];
+  let mut raw=[[0.0f64;SAMPLES];6];
   for(i,b)in a.bytes().chunks_exact(4).enumerate(){raw[i%usize::from(self.p.ch)][i/usize::from(self.p.ch)]=f64::from(i32::from_le_bytes(b.try_into().unwrap()))/2147483648.0;}
   let mut planes:Vec<&[f64]>=vec![&[];usize::from(self.p.ch)];for i in 0..planes.len(){planes[self.p.lane(i)]=&raw[i];}
   // Trial history isolates clock/state if allocator or codec fails.
@@ -120,6 +120,14 @@ fn frame(p:Profile,b:&MemoryBudget,t:i64,bytes:&[u8])->Result<Frame>{
  Ok(Frame::Audio(AudioFrame::with_typed_annotations(StreamId(0),Epoch(0),Some(Timestamp::new(t,p.base)),AudioDesc{rate:p.rate,channels:p.layout(),samples_per_channel:SAMPLES,packing:PcmLayout::Interleaved},SampleId::S32Le,SharedBytes::copy_from_slice(b,bytes)?,FrameAnnotations::new(Some(Timestamp::new(SAMPLES as i64,p.base)),Default::default())?)?))
 }
 pub fn fixture(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{
+ if matches!(channels,3|6){return Err(no("DTS previous encode profile"))}
+ fixture_profile(rate,channels,pts,input)
+}
+pub fn fixture_new(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{
+ if !matches!(channels,3|6){return Err(no("DTS new encode profile"))}
+ fixture_profile(rate,channels,pts,input)
+}
+fn fixture_profile(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{
  let p=Profile::new(rate,channels).ok_or_else(||no("DTS encode profile"))?;
  let block=4*SAMPLES*usize::from(channels);
  if input.is_empty()||input.len()%block!=0||input.len()/block>MAX_FRAMES{return Err(bad("DTS requires whole PCM frames"))}
