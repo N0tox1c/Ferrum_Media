@@ -1,0 +1,158 @@
+{
+  "verdict": "PASS_BOUNDED_LINUX_SCOPE",
+  "release_r03": "OPEN",
+  "tests": 583,
+  "checkers": 35,
+  "counts": {
+    "pgs_merge48": [
+      3,
+      10
+    ],
+    "hevc_multiref35": [
+      6,
+      48
+    ],
+    "pcm_planar15": [
+      20,
+      0
+    ],
+    "utvideo49": [
+      36,
+      36
+    ],
+    "hevc_pyramid_encode51": [
+      4,
+      8
+    ],
+    "dvdsub_parser41": [
+      24,
+      7
+    ],
+    "cunning46": [
+      60,
+      48
+    ],
+    "hevc_encode27": [
+      5,
+      4
+    ],
+    "wavpack_float_surround47": [
+      132,
+      1896
+    ],
+    "alac24_17": [
+      6,
+      0
+    ],
+    "hevc_b32": [
+      3,
+      21
+    ],
+    "pgs_decode49": [
+      3,
+      12
+    ],
+    "alac_wide50": [
+      32,
+      38
+    ],
+    "dvbsub_parser42": [
+      18,
+      10
+    ],
+    "pgs_color50": [
+      4,
+      10
+    ],
+    "xas44": [
+      108,
+      60
+    ],
+    "zork50": [
+      60,
+      48
+    ],
+    "alac32_24": [
+      28,
+      7
+    ],
+    "ffvhuff10_45": [
+      20,
+      22
+    ],
+    "mszh51": [
+      19,
+      53
+    ],
+    "wavpack_surround36": [
+      8,
+      40
+    ],
+    "pcm_rechunk28": [
+      96,
+      6
+    ],
+    "dat445": [
+      48,
+      54
+    ],
+    "hevc_b_pyramid34": [
+      6,
+      48
+    ],
+    "ape_hires51": [
+      124,
+      16
+    ],
+    "ffvhuff_pred48": [
+      30,
+      32
+    ],
+    "ea_r48": [
+      144,
+      504
+    ],
+    "alac_surround36": [
+      30,
+      0
+    ],
+    "sami51": [
+      7,
+      17
+    ],
+    "flac_surround33": [
+      54,
+      36
+    ],
+    "alac32_surround37": [
+      96,
+      42
+    ],
+    "ffvhuff44": [
+      30,
+      30
+    ],
+    "adpcm_ea42": [
+      192,
+      96
+    ],
+    "sdx2_51": [
+      60,
+      48
+    ],
+    "ea49": [
+      48,
+      144
+    ]
+  },
+  "positive": 1564,
+  "reject": 3451,
+  "registered": 360,
+  "unique_native": 269,
+  "parsers": 25,
+  "bsfs": 28,
+  "manifest_sha256": "766a4f0f5e2d2a907ec8d9c5a82121a9fb4b326f57637dfdaace4fe0587bf9e0",
+  "manifest_paths": 7793,
+  "catalogs_parent_equal": 3,
+  "candidate": "e52568a6eb08cb1787d666e05bd45bce72f5c9216475f571e051ce0cf721d3d0"
+}

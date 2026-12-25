@@ -1,0 +1,2314 @@
+{
+  "profile": "EA EACS anchored and SEAD zero-start/persistent ADPCM",
+  "cases": [
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 8000,
+      "channels": 1,
+      "body": 4,
+      "pattern": "ramp",
+      "frames": 8,
+      "pcm_sha": "203a321684a7b786f0b09c53d90e057555d1d87899456fd30c208c5064b301c8"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 8000,
+      "channels": 1,
+      "body": 4,
+      "pattern": "mixed",
+      "frames": 8,
+      "pcm_sha": "dae0099ec2ec89678cef2b94e00956aea7ea6a33829ad09be1fb7c488449e144"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 8000,
+      "channels": 1,
+      "body": 4,
+      "pattern": "positive",
+      "frames": 8,
+      "pcm_sha": "5d8ad97f111c5cd048f78d84da98d5ce431e2b26366aad0462d53713d08e8e44"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 8000,
+      "channels": 1,
+      "body": 4,
+      "pattern": "negative",
+      "frames": 8,
+      "pcm_sha": "9892c8c74e19e104e54e779b953812e324102b2b4a41f631fddadab689a6747e"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 8000,
+      "channels": 1,
+      "body": 64,
+      "pattern": "ramp",
+      "frames": 128,
+      "pcm_sha": "d2ef71fba7cff435f7c1ec64844977806373146c24e34e0151e878c7b4c1d9bb"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 8000,
+      "channels": 1,
+      "body": 64,
+      "pattern": "mixed",
+      "frames": 128,
+      "pcm_sha": "06ec2da77855ddc6fa1163de87a49b7fc71e1ba7490fd36a9d4f68b962d177ae"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 8000,
+      "channels": 1,
+      "body": 64,
+      "pattern": "positive",
+      "frames": 128,
+      "pcm_sha": "5b3b993313021c4d7ff6b466b85f19671c3a0799939d74b2720520046aadb9a4"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 8000,
+      "channels": 1,
+      "body": 64,
+      "pattern": "negative",
+      "frames": 128,
+      "pcm_sha": "3e62521bbd0e5a7b224c13b996478934c13ca9e642ac317fa777eda1cbedfea5"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 8000,
+      "channels": 1,
+      "body": 256,
+      "pattern": "ramp",
+      "frames": 512,
+      "pcm_sha": "6d2685a391ed77f624a209bb1bcca4f0b07f952b1b08f836272231c0f4a917d1"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 8000,
+      "channels": 1,
+      "body": 256,
+      "pattern": "mixed",
+      "frames": 512,
+      "pcm_sha": "9c6a15eceb79974f18aa230339ecbd4bd33d49a560d1744c3523413a21d68526"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 8000,
+      "channels": 1,
+      "body": 256,
+      "pattern": "positive",
+      "frames": 512,
+      "pcm_sha": "4dd237c3986b524b269827d0442a6b9c07d50fdc709ec550f238ed278e890c6a"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 8000,
+      "channels": 1,
+      "body": 256,
+      "pattern": "negative",
+      "frames": 512,
+      "pcm_sha": "6fb18b64d1c3b88f6fa64c6ce4fb5c69a10cc394614f1ba5f51f82b64188557d"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 8000,
+      "channels": 2,
+      "body": 4,
+      "pattern": "ramp",
+      "frames": 4,
+      "pcm_sha": "c6ddfe219b698cb2ee11cd17bc320af6b472a2231ee88da3effbc05084bcf8ed"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 8000,
+      "channels": 2,
+      "body": 4,
+      "pattern": "mixed",
+      "frames": 4,
+      "pcm_sha": "c81b14eec99b42a3bdae659f4a07afbc31ae9bfaa9e9d677d7a2b1e7021eb7a9"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 8000,
+      "channels": 2,
+      "body": 4,
+      "pattern": "positive",
+      "frames": 4,
+      "pcm_sha": "3e438d083bf8f9d5488716c92b5d8a2ec4b65e6719bee1af51079b3287a94769"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 8000,
+      "channels": 2,
+      "body": 4,
+      "pattern": "negative",
+      "frames": 4,
+      "pcm_sha": "465a1eddece071a47890ebcffe99d4ed1d56349d2d522a15f8b48641faa4b3f0"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 8000,
+      "channels": 2,
+      "body": 64,
+      "pattern": "ramp",
+      "frames": 64,
+      "pcm_sha": "ae31e67b06460fca681f8bec0d47bdc6df581d468ab5642756e6512bc4c3c96c"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 8000,
+      "channels": 2,
+      "body": 64,
+      "pattern": "mixed",
+      "frames": 64,
+      "pcm_sha": "8aab297e8325454b0d84b2effcda1902f0ceb38b93ece6acb754dd4ed1b1d9a8"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 8000,
+      "channels": 2,
+      "body": 64,
+      "pattern": "positive",
+      "frames": 64,
+      "pcm_sha": "802d05eae4f0643db79bdccb36f742d801f367196785b6e796edf65d8eb1a84c"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 8000,
+      "channels": 2,
+      "body": 64,
+      "pattern": "negative",
+      "frames": 64,
+      "pcm_sha": "77ac831488925cfc9e7074a74a120b6cce2de537516d4816c568becede6595cd"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 8000,
+      "channels": 2,
+      "body": 256,
+      "pattern": "ramp",
+      "frames": 256,
+      "pcm_sha": "80cc62cb4b601aa830aa492567f37c8e21c4b44216a0f1021fbc5a214ec3c11a"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 8000,
+      "channels": 2,
+      "body": 256,
+      "pattern": "mixed",
+      "frames": 256,
+      "pcm_sha": "36a444a4906ec9827af6cdfeed3f631b661b610f0f608390445825d6ef0438e4"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 8000,
+      "channels": 2,
+      "body": 256,
+      "pattern": "positive",
+      "frames": 256,
+      "pcm_sha": "687b39364b9264230245c67b2228de100675dbadc7e7d94f0d3ff23beb3e2c2f"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 8000,
+      "channels": 2,
+      "body": 256,
+      "pattern": "negative",
+      "frames": 256,
+      "pcm_sha": "a6a874bb1707029351212aa963c5f804d9f9b6d19b34bc373c8127f5607ca58a"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 22050,
+      "channels": 1,
+      "body": 4,
+      "pattern": "ramp",
+      "frames": 8,
+      "pcm_sha": "203a321684a7b786f0b09c53d90e057555d1d87899456fd30c208c5064b301c8"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 22050,
+      "channels": 1,
+      "body": 4,
+      "pattern": "mixed",
+      "frames": 8,
+      "pcm_sha": "2c31fccf46f46a967b7bda7fbed8c0bc245b4d23470abd035beec5004bf2038a"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 22050,
+      "channels": 1,
+      "body": 4,
+      "pattern": "positive",
+      "frames": 8,
+      "pcm_sha": "5d8ad97f111c5cd048f78d84da98d5ce431e2b26366aad0462d53713d08e8e44"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 22050,
+      "channels": 1,
+      "body": 4,
+      "pattern": "negative",
+      "frames": 8,
+      "pcm_sha": "9892c8c74e19e104e54e779b953812e324102b2b4a41f631fddadab689a6747e"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 22050,
+      "channels": 1,
+      "body": 64,
+      "pattern": "ramp",
+      "frames": 128,
+      "pcm_sha": "d2ef71fba7cff435f7c1ec64844977806373146c24e34e0151e878c7b4c1d9bb"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 22050,
+      "channels": 1,
+      "body": 64,
+      "pattern": "mixed",
+      "frames": 128,
+      "pcm_sha": "ffa500044deab7931bdaef5b5ed8e6a6c554ee6af5ef99a854cd23702142e55b"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 22050,
+      "channels": 1,
+      "body": 64,
+      "pattern": "positive",
+      "frames": 128,
+      "pcm_sha": "5b3b993313021c4d7ff6b466b85f19671c3a0799939d74b2720520046aadb9a4"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 22050,
+      "channels": 1,
+      "body": 64,
+      "pattern": "negative",
+      "frames": 128,
+      "pcm_sha": "3e62521bbd0e5a7b224c13b996478934c13ca9e642ac317fa777eda1cbedfea5"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 22050,
+      "channels": 1,
+      "body": 256,
+      "pattern": "ramp",
+      "frames": 512,
+      "pcm_sha": "6d2685a391ed77f624a209bb1bcca4f0b07f952b1b08f836272231c0f4a917d1"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 22050,
+      "channels": 1,
+      "body": 256,
+      "pattern": "mixed",
+      "frames": 512,
+      "pcm_sha": "2f55a23c871196f2364f3ec0b307c6dd23d058251bb6ed07bf35d4262b6e6149"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 22050,
+      "channels": 1,
+      "body": 256,
+      "pattern": "positive",
+      "frames": 512,
+      "pcm_sha": "4dd237c3986b524b269827d0442a6b9c07d50fdc709ec550f238ed278e890c6a"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 22050,
+      "channels": 1,
+      "body": 256,
+      "pattern": "negative",
+      "frames": 512,
+      "pcm_sha": "6fb18b64d1c3b88f6fa64c6ce4fb5c69a10cc394614f1ba5f51f82b64188557d"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 22050,
+      "channels": 2,
+      "body": 4,
+      "pattern": "ramp",
+      "frames": 4,
+      "pcm_sha": "c6ddfe219b698cb2ee11cd17bc320af6b472a2231ee88da3effbc05084bcf8ed"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 22050,
+      "channels": 2,
+      "body": 4,
+      "pattern": "mixed",
+      "frames": 4,
+      "pcm_sha": "ca04b38048be5fd082ed54c9d3bbc4a67f3e0f120e9d4cd896cc4eacee3ff28a"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 22050,
+      "channels": 2,
+      "body": 4,
+      "pattern": "positive",
+      "frames": 4,
+      "pcm_sha": "3e438d083bf8f9d5488716c92b5d8a2ec4b65e6719bee1af51079b3287a94769"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 22050,
+      "channels": 2,
+      "body": 4,
+      "pattern": "negative",
+      "frames": 4,
+      "pcm_sha": "465a1eddece071a47890ebcffe99d4ed1d56349d2d522a15f8b48641faa4b3f0"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 22050,
+      "channels": 2,
+      "body": 64,
+      "pattern": "ramp",
+      "frames": 64,
+      "pcm_sha": "ae31e67b06460fca681f8bec0d47bdc6df581d468ab5642756e6512bc4c3c96c"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 22050,
+      "channels": 2,
+      "body": 64,
+      "pattern": "mixed",
+      "frames": 64,
+      "pcm_sha": "4f48ab1a5f30b3e569c536562b93ee9c0530a8dcdff7c79ea706f39ef147e0a8"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 22050,
+      "channels": 2,
+      "body": 64,
+      "pattern": "positive",
+      "frames": 64,
+      "pcm_sha": "802d05eae4f0643db79bdccb36f742d801f367196785b6e796edf65d8eb1a84c"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 22050,
+      "channels": 2,
+      "body": 64,
+      "pattern": "negative",
+      "frames": 64,
+      "pcm_sha": "77ac831488925cfc9e7074a74a120b6cce2de537516d4816c568becede6595cd"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 22050,
+      "channels": 2,
+      "body": 256,
+      "pattern": "ramp",
+      "frames": 256,
+      "pcm_sha": "80cc62cb4b601aa830aa492567f37c8e21c4b44216a0f1021fbc5a214ec3c11a"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 22050,
+      "channels": 2,
+      "body": 256,
+      "pattern": "mixed",
+      "frames": 256,
+      "pcm_sha": "61734257b9e864243f75ad841cd919fd85840756ebb74c72c1cc842b2fc342bf"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 22050,
+      "channels": 2,
+      "body": 256,
+      "pattern": "positive",
+      "frames": 256,
+      "pcm_sha": "687b39364b9264230245c67b2228de100675dbadc7e7d94f0d3ff23beb3e2c2f"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 22050,
+      "channels": 2,
+      "body": 256,
+      "pattern": "negative",
+      "frames": 256,
+      "pcm_sha": "a6a874bb1707029351212aa963c5f804d9f9b6d19b34bc373c8127f5607ca58a"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 44100,
+      "channels": 1,
+      "body": 4,
+      "pattern": "ramp",
+      "frames": 8,
+      "pcm_sha": "203a321684a7b786f0b09c53d90e057555d1d87899456fd30c208c5064b301c8"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 44100,
+      "channels": 1,
+      "body": 4,
+      "pattern": "mixed",
+      "frames": 8,
+      "pcm_sha": "14edd1cb7081673cf68b433d70f1b170df2583230621a3502ef26862946b6641"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 44100,
+      "channels": 1,
+      "body": 4,
+      "pattern": "positive",
+      "frames": 8,
+      "pcm_sha": "5d8ad97f111c5cd048f78d84da98d5ce431e2b26366aad0462d53713d08e8e44"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 44100,
+      "channels": 1,
+      "body": 4,
+      "pattern": "negative",
+      "frames": 8,
+      "pcm_sha": "9892c8c74e19e104e54e779b953812e324102b2b4a41f631fddadab689a6747e"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 44100,
+      "channels": 1,
+      "body": 64,
+      "pattern": "ramp",
+      "frames": 128,
+      "pcm_sha": "d2ef71fba7cff435f7c1ec64844977806373146c24e34e0151e878c7b4c1d9bb"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 44100,
+      "channels": 1,
+      "body": 64,
+      "pattern": "mixed",
+      "frames": 128,
+      "pcm_sha": "e7105d8cbaba4643186b3cbcbe7c57b7e1d240a1b5b5fe12d81ab6a0b8682ac2"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 44100,
+      "channels": 1,
+      "body": 64,
+      "pattern": "positive",
+      "frames": 128,
+      "pcm_sha": "5b3b993313021c4d7ff6b466b85f19671c3a0799939d74b2720520046aadb9a4"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 44100,
+      "channels": 1,
+      "body": 64,
+      "pattern": "negative",
+      "frames": 128,
+      "pcm_sha": "3e62521bbd0e5a7b224c13b996478934c13ca9e642ac317fa777eda1cbedfea5"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 44100,
+      "channels": 1,
+      "body": 256,
+      "pattern": "ramp",
+      "frames": 512,
+      "pcm_sha": "6d2685a391ed77f624a209bb1bcca4f0b07f952b1b08f836272231c0f4a917d1"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 44100,
+      "channels": 1,
+      "body": 256,
+      "pattern": "mixed",
+      "frames": 512,
+      "pcm_sha": "22d17dd4b849bf2d353a6788794a31ae1de746fd6ded1b47e06a6b38dbf9034e"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 44100,
+      "channels": 1,
+      "body": 256,
+      "pattern": "positive",
+      "frames": 512,
+      "pcm_sha": "4dd237c3986b524b269827d0442a6b9c07d50fdc709ec550f238ed278e890c6a"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 44100,
+      "channels": 1,
+      "body": 256,
+      "pattern": "negative",
+      "frames": 512,
+      "pcm_sha": "6fb18b64d1c3b88f6fa64c6ce4fb5c69a10cc394614f1ba5f51f82b64188557d"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 44100,
+      "channels": 2,
+      "body": 4,
+      "pattern": "ramp",
+      "frames": 4,
+      "pcm_sha": "c6ddfe219b698cb2ee11cd17bc320af6b472a2231ee88da3effbc05084bcf8ed"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 44100,
+      "channels": 2,
+      "body": 4,
+      "pattern": "mixed",
+      "frames": 4,
+      "pcm_sha": "0832a48888e6ec2578e2361fec4c0007b4ab2652e81a38a94b1924d928ee26fd"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 44100,
+      "channels": 2,
+      "body": 4,
+      "pattern": "positive",
+      "frames": 4,
+      "pcm_sha": "3e438d083bf8f9d5488716c92b5d8a2ec4b65e6719bee1af51079b3287a94769"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 44100,
+      "channels": 2,
+      "body": 4,
+      "pattern": "negative",
+      "frames": 4,
+      "pcm_sha": "465a1eddece071a47890ebcffe99d4ed1d56349d2d522a15f8b48641faa4b3f0"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 44100,
+      "channels": 2,
+      "body": 64,
+      "pattern": "ramp",
+      "frames": 64,
+      "pcm_sha": "ae31e67b06460fca681f8bec0d47bdc6df581d468ab5642756e6512bc4c3c96c"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 44100,
+      "channels": 2,
+      "body": 64,
+      "pattern": "mixed",
+      "frames": 64,
+      "pcm_sha": "dbe43c512a36f133fedc8f037ec476aad802a927612bf98bd425608e7291aa1f"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 44100,
+      "channels": 2,
+      "body": 64,
+      "pattern": "positive",
+      "frames": 64,
+      "pcm_sha": "802d05eae4f0643db79bdccb36f742d801f367196785b6e796edf65d8eb1a84c"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 44100,
+      "channels": 2,
+      "body": 64,
+      "pattern": "negative",
+      "frames": 64,
+      "pcm_sha": "77ac831488925cfc9e7074a74a120b6cce2de537516d4816c568becede6595cd"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 44100,
+      "channels": 2,
+      "body": 256,
+      "pattern": "ramp",
+      "frames": 256,
+      "pcm_sha": "80cc62cb4b601aa830aa492567f37c8e21c4b44216a0f1021fbc5a214ec3c11a"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 44100,
+      "channels": 2,
+      "body": 256,
+      "pattern": "mixed",
+      "frames": 256,
+      "pcm_sha": "c37bf4d56dae014ed0334d0f6e3268cdca20ca726a0cd89635b89fcc30c6bf54"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 44100,
+      "channels": 2,
+      "body": 256,
+      "pattern": "positive",
+      "frames": 256,
+      "pcm_sha": "687b39364b9264230245c67b2228de100675dbadc7e7d94f0d3ff23beb3e2c2f"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 44100,
+      "channels": 2,
+      "body": 256,
+      "pattern": "negative",
+      "frames": 256,
+      "pcm_sha": "a6a874bb1707029351212aa963c5f804d9f9b6d19b34bc373c8127f5607ca58a"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 48000,
+      "channels": 1,
+      "body": 4,
+      "pattern": "ramp",
+      "frames": 8,
+      "pcm_sha": "203a321684a7b786f0b09c53d90e057555d1d87899456fd30c208c5064b301c8"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 48000,
+      "channels": 1,
+      "body": 4,
+      "pattern": "mixed",
+      "frames": 8,
+      "pcm_sha": "5e8016910da8fe7b608f3ffb16ebb172abcbd365f5e15de09bff018c051bf68b"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 48000,
+      "channels": 1,
+      "body": 4,
+      "pattern": "positive",
+      "frames": 8,
+      "pcm_sha": "5d8ad97f111c5cd048f78d84da98d5ce431e2b26366aad0462d53713d08e8e44"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 48000,
+      "channels": 1,
+      "body": 4,
+      "pattern": "negative",
+      "frames": 8,
+      "pcm_sha": "9892c8c74e19e104e54e779b953812e324102b2b4a41f631fddadab689a6747e"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 48000,
+      "channels": 1,
+      "body": 64,
+      "pattern": "ramp",
+      "frames": 128,
+      "pcm_sha": "d2ef71fba7cff435f7c1ec64844977806373146c24e34e0151e878c7b4c1d9bb"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 48000,
+      "channels": 1,
+      "body": 64,
+      "pattern": "mixed",
+      "frames": 128,
+      "pcm_sha": "8de58dc0f74a534727407a5b4dcf7ac956129c876ae274e50876df876262252b"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 48000,
+      "channels": 1,
+      "body": 64,
+      "pattern": "positive",
+      "frames": 128,
+      "pcm_sha": "5b3b993313021c4d7ff6b466b85f19671c3a0799939d74b2720520046aadb9a4"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 48000,
+      "channels": 1,
+      "body": 64,
+      "pattern": "negative",
+      "frames": 128,
+      "pcm_sha": "3e62521bbd0e5a7b224c13b996478934c13ca9e642ac317fa777eda1cbedfea5"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 48000,
+      "channels": 1,
+      "body": 256,
+      "pattern": "ramp",
+      "frames": 512,
+      "pcm_sha": "6d2685a391ed77f624a209bb1bcca4f0b07f952b1b08f836272231c0f4a917d1"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 48000,
+      "channels": 1,
+      "body": 256,
+      "pattern": "mixed",
+      "frames": 512,
+      "pcm_sha": "5eef2d05a4ba53c63e6500fd1c85ec35c379d419c3ba17f5391c4a926ec5a148"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 48000,
+      "channels": 1,
+      "body": 256,
+      "pattern": "positive",
+      "frames": 512,
+      "pcm_sha": "4dd237c3986b524b269827d0442a6b9c07d50fdc709ec550f238ed278e890c6a"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 48000,
+      "channels": 1,
+      "body": 256,
+      "pattern": "negative",
+      "frames": 512,
+      "pcm_sha": "6fb18b64d1c3b88f6fa64c6ce4fb5c69a10cc394614f1ba5f51f82b64188557d"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 48000,
+      "channels": 2,
+      "body": 4,
+      "pattern": "ramp",
+      "frames": 4,
+      "pcm_sha": "c6ddfe219b698cb2ee11cd17bc320af6b472a2231ee88da3effbc05084bcf8ed"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 48000,
+      "channels": 2,
+      "body": 4,
+      "pattern": "mixed",
+      "frames": 4,
+      "pcm_sha": "b71668783537ab2fa6f468790adfea8648164a27506349078186f4782ea8dfc5"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 48000,
+      "channels": 2,
+      "body": 4,
+      "pattern": "positive",
+      "frames": 4,
+      "pcm_sha": "3e438d083bf8f9d5488716c92b5d8a2ec4b65e6719bee1af51079b3287a94769"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 48000,
+      "channels": 2,
+      "body": 4,
+      "pattern": "negative",
+      "frames": 4,
+      "pcm_sha": "465a1eddece071a47890ebcffe99d4ed1d56349d2d522a15f8b48641faa4b3f0"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 48000,
+      "channels": 2,
+      "body": 64,
+      "pattern": "ramp",
+      "frames": 64,
+      "pcm_sha": "ae31e67b06460fca681f8bec0d47bdc6df581d468ab5642756e6512bc4c3c96c"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 48000,
+      "channels": 2,
+      "body": 64,
+      "pattern": "mixed",
+      "frames": 64,
+      "pcm_sha": "ee4eb051c24ba6358cab07521399ee9298644dce4fb0e7d9f1cdeea9e1a92bac"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 48000,
+      "channels": 2,
+      "body": 64,
+      "pattern": "positive",
+      "frames": 64,
+      "pcm_sha": "802d05eae4f0643db79bdccb36f742d801f367196785b6e796edf65d8eb1a84c"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 48000,
+      "channels": 2,
+      "body": 64,
+      "pattern": "negative",
+      "frames": 64,
+      "pcm_sha": "77ac831488925cfc9e7074a74a120b6cce2de537516d4816c568becede6595cd"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 48000,
+      "channels": 2,
+      "body": 256,
+      "pattern": "ramp",
+      "frames": 256,
+      "pcm_sha": "80cc62cb4b601aa830aa492567f37c8e21c4b44216a0f1021fbc5a214ec3c11a"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 48000,
+      "channels": 2,
+      "body": 256,
+      "pattern": "mixed",
+      "frames": 256,
+      "pcm_sha": "8c9b4373b5904651c97212c358fa491ec2055ed5a80f864b73da4f4fc5b1103b"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 48000,
+      "channels": 2,
+      "body": 256,
+      "pattern": "positive",
+      "frames": 256,
+      "pcm_sha": "687b39364b9264230245c67b2228de100675dbadc7e7d94f0d3ff23beb3e2c2f"
+    },
+    {
+      "codec": "adpcm_ima_ea_eacs",
+      "rate": 48000,
+      "channels": 2,
+      "body": 256,
+      "pattern": "negative",
+      "frames": 256,
+      "pcm_sha": "a6a874bb1707029351212aa963c5f804d9f9b6d19b34bc373c8127f5607ca58a"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 8000,
+      "channels": 1,
+      "body": 4,
+      "pattern": "ramp",
+      "frames": 8,
+      "pcm_sha": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 8000,
+      "channels": 1,
+      "body": 4,
+      "pattern": "mixed",
+      "frames": 8,
+      "pcm_sha": "99aef641ba04359280ab28353bba381fd141d788fc4e104199762330098d9d31"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 8000,
+      "channels": 1,
+      "body": 4,
+      "pattern": "positive",
+      "frames": 8,
+      "pcm_sha": "84677a605e8234e5b582de86729e05e920818f0e5ed5790317ba35b31edb013d"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 8000,
+      "channels": 1,
+      "body": 4,
+      "pattern": "negative",
+      "frames": 8,
+      "pcm_sha": "c2ea81c9a3ee37b88d44b5534f3af1f20057628286c47851d839d969a2df8960"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 8000,
+      "channels": 1,
+      "body": 64,
+      "pattern": "ramp",
+      "frames": 128,
+      "pcm_sha": "1abcd1ce7a2076bd6158708771bca51ac4a4a0a85b4e33042a0f0f58b988f0d7"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 8000,
+      "channels": 1,
+      "body": 64,
+      "pattern": "mixed",
+      "frames": 128,
+      "pcm_sha": "b705975d6f24277e537ec7daa5a75abe9132092c13d2f50bf50380739b81e000"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 8000,
+      "channels": 1,
+      "body": 64,
+      "pattern": "positive",
+      "frames": 128,
+      "pcm_sha": "245c4eb1243b0552aea5ee26bda621a4cb6eaf0512f21227862a5b46565cc717"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 8000,
+      "channels": 1,
+      "body": 64,
+      "pattern": "negative",
+      "frames": 128,
+      "pcm_sha": "24478d731683147a2c77720d8fb5542f67f0025e2594a1d1d400bd78a49e1446"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 8000,
+      "channels": 1,
+      "body": 256,
+      "pattern": "ramp",
+      "frames": 512,
+      "pcm_sha": "92fd53336edc63f72572e36f2313e7abae3635717413c0658b87e9e329c3fc4c"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 8000,
+      "channels": 1,
+      "body": 256,
+      "pattern": "mixed",
+      "frames": 512,
+      "pcm_sha": "f1ad4b29fd3617609eeaf0ea3549dd01401a5b1abb42b3a1dd2a1c019eb3da85"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 8000,
+      "channels": 1,
+      "body": 256,
+      "pattern": "positive",
+      "frames": 512,
+      "pcm_sha": "a329f9d423e37206c27795625bf12b29748a75e52ae29f775472c2082e8beb59"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 8000,
+      "channels": 1,
+      "body": 256,
+      "pattern": "negative",
+      "frames": 512,
+      "pcm_sha": "84fa847f72c01f38635b8111cb2a83576d69511a29011236375b0de57b10c186"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 8000,
+      "channels": 2,
+      "body": 4,
+      "pattern": "ramp",
+      "frames": 4,
+      "pcm_sha": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 8000,
+      "channels": 2,
+      "body": 4,
+      "pattern": "mixed",
+      "frames": 4,
+      "pcm_sha": "8ea0a7d3b3fe9753ec3644187af4019ace9d8038d22f6aa83cce9464051042d7"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 8000,
+      "channels": 2,
+      "body": 4,
+      "pattern": "positive",
+      "frames": 4,
+      "pcm_sha": "ae734f3d1e734768bb03d7a2a9688218ec19f8385de458b6c609db0ff9f57f08"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 8000,
+      "channels": 2,
+      "body": 4,
+      "pattern": "negative",
+      "frames": 4,
+      "pcm_sha": "9d1aae7e6277219c5f3a5324c47860c77dd03c3a186f47f51d04dc02890527be"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 8000,
+      "channels": 2,
+      "body": 64,
+      "pattern": "ramp",
+      "frames": 64,
+      "pcm_sha": "3f0027f9e073cab3002dfe20571c42aa83e5c2e627464adb7138b2c065129fed"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 8000,
+      "channels": 2,
+      "body": 64,
+      "pattern": "mixed",
+      "frames": 64,
+      "pcm_sha": "f50bb7363aa9a13dfb3192bdaaf0ab8071975e71b95fb0ba43efab0e22e6cbf6"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 8000,
+      "channels": 2,
+      "body": 64,
+      "pattern": "positive",
+      "frames": 64,
+      "pcm_sha": "6a7fb1058034cd080ff4ba76ebb2b6f32706fc134a56de07e94318fd426036ed"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 8000,
+      "channels": 2,
+      "body": 64,
+      "pattern": "negative",
+      "frames": 64,
+      "pcm_sha": "1dce6542a9b10220ddf906edba9bf9861b417ff9a9fa8124b44ceb22a3293fc1"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 8000,
+      "channels": 2,
+      "body": 256,
+      "pattern": "ramp",
+      "frames": 256,
+      "pcm_sha": "7cd459f72d4f0dc60e3e13b242a6ebc656f4dd2b02ab18dd9cab45eb760a533e"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 8000,
+      "channels": 2,
+      "body": 256,
+      "pattern": "mixed",
+      "frames": 256,
+      "pcm_sha": "b0ddf92ba6a46e3a95cc048378b2c5b5faaf202d98a6730b6634cf0cd80a11f3"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 8000,
+      "channels": 2,
+      "body": 256,
+      "pattern": "positive",
+      "frames": 256,
+      "pcm_sha": "36a13a14582c10c8f0d5d590b260006dc8eca6401ecdbdfe3a74ddc045a2aa14"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 8000,
+      "channels": 2,
+      "body": 256,
+      "pattern": "negative",
+      "frames": 256,
+      "pcm_sha": "4eaf34c335a62b5c3215bea7ee4fad324b52dc3436c39cb8d31f94c116b417bc"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 22050,
+      "channels": 1,
+      "body": 4,
+      "pattern": "ramp",
+      "frames": 8,
+      "pcm_sha": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 22050,
+      "channels": 1,
+      "body": 4,
+      "pattern": "mixed",
+      "frames": 8,
+      "pcm_sha": "6a802909ec7adc29bfad4bbe722f551b1464e04ddb35f96f0f9b525610c9af29"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 22050,
+      "channels": 1,
+      "body": 4,
+      "pattern": "positive",
+      "frames": 8,
+      "pcm_sha": "84677a605e8234e5b582de86729e05e920818f0e5ed5790317ba35b31edb013d"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 22050,
+      "channels": 1,
+      "body": 4,
+      "pattern": "negative",
+      "frames": 8,
+      "pcm_sha": "c2ea81c9a3ee37b88d44b5534f3af1f20057628286c47851d839d969a2df8960"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 22050,
+      "channels": 1,
+      "body": 64,
+      "pattern": "ramp",
+      "frames": 128,
+      "pcm_sha": "1abcd1ce7a2076bd6158708771bca51ac4a4a0a85b4e33042a0f0f58b988f0d7"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 22050,
+      "channels": 1,
+      "body": 64,
+      "pattern": "mixed",
+      "frames": 128,
+      "pcm_sha": "aed0d9ffbd1ee8d34117ad3f6b4aa355057668d725078e3e3c3a61d0648697be"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 22050,
+      "channels": 1,
+      "body": 64,
+      "pattern": "positive",
+      "frames": 128,
+      "pcm_sha": "245c4eb1243b0552aea5ee26bda621a4cb6eaf0512f21227862a5b46565cc717"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 22050,
+      "channels": 1,
+      "body": 64,
+      "pattern": "negative",
+      "frames": 128,
+      "pcm_sha": "24478d731683147a2c77720d8fb5542f67f0025e2594a1d1d400bd78a49e1446"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 22050,
+      "channels": 1,
+      "body": 256,
+      "pattern": "ramp",
+      "frames": 512,
+      "pcm_sha": "92fd53336edc63f72572e36f2313e7abae3635717413c0658b87e9e329c3fc4c"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 22050,
+      "channels": 1,
+      "body": 256,
+      "pattern": "mixed",
+      "frames": 512,
+      "pcm_sha": "fbaab1d10d3d2f4da000c803453292056383d41d107587330ac74aeee7b56cbc"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 22050,
+      "channels": 1,
+      "body": 256,
+      "pattern": "positive",
+      "frames": 512,
+      "pcm_sha": "a329f9d423e37206c27795625bf12b29748a75e52ae29f775472c2082e8beb59"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 22050,
+      "channels": 1,
+      "body": 256,
+      "pattern": "negative",
+      "frames": 512,
+      "pcm_sha": "84fa847f72c01f38635b8111cb2a83576d69511a29011236375b0de57b10c186"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 22050,
+      "channels": 2,
+      "body": 4,
+      "pattern": "ramp",
+      "frames": 4,
+      "pcm_sha": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 22050,
+      "channels": 2,
+      "body": 4,
+      "pattern": "mixed",
+      "frames": 4,
+      "pcm_sha": "5bbb1e3cb794eb817aafd4c09a60fca6ebdb35dc4569371029aa760467ae78a4"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 22050,
+      "channels": 2,
+      "body": 4,
+      "pattern": "positive",
+      "frames": 4,
+      "pcm_sha": "ae734f3d1e734768bb03d7a2a9688218ec19f8385de458b6c609db0ff9f57f08"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 22050,
+      "channels": 2,
+      "body": 4,
+      "pattern": "negative",
+      "frames": 4,
+      "pcm_sha": "9d1aae7e6277219c5f3a5324c47860c77dd03c3a186f47f51d04dc02890527be"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 22050,
+      "channels": 2,
+      "body": 64,
+      "pattern": "ramp",
+      "frames": 64,
+      "pcm_sha": "3f0027f9e073cab3002dfe20571c42aa83e5c2e627464adb7138b2c065129fed"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 22050,
+      "channels": 2,
+      "body": 64,
+      "pattern": "mixed",
+      "frames": 64,
+      "pcm_sha": "66a8824b33ba6cbd6d208f172edd498dce67c9eb23d00ca95d01da67d926fb7d"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 22050,
+      "channels": 2,
+      "body": 64,
+      "pattern": "positive",
+      "frames": 64,
+      "pcm_sha": "6a7fb1058034cd080ff4ba76ebb2b6f32706fc134a56de07e94318fd426036ed"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 22050,
+      "channels": 2,
+      "body": 64,
+      "pattern": "negative",
+      "frames": 64,
+      "pcm_sha": "1dce6542a9b10220ddf906edba9bf9861b417ff9a9fa8124b44ceb22a3293fc1"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 22050,
+      "channels": 2,
+      "body": 256,
+      "pattern": "ramp",
+      "frames": 256,
+      "pcm_sha": "7cd459f72d4f0dc60e3e13b242a6ebc656f4dd2b02ab18dd9cab45eb760a533e"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 22050,
+      "channels": 2,
+      "body": 256,
+      "pattern": "mixed",
+      "frames": 256,
+      "pcm_sha": "cd593e14cfa9ad9584a55a38734d59e9f7f118abaa9bee1a978530851c59cac0"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 22050,
+      "channels": 2,
+      "body": 256,
+      "pattern": "positive",
+      "frames": 256,
+      "pcm_sha": "36a13a14582c10c8f0d5d590b260006dc8eca6401ecdbdfe3a74ddc045a2aa14"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 22050,
+      "channels": 2,
+      "body": 256,
+      "pattern": "negative",
+      "frames": 256,
+      "pcm_sha": "4eaf34c335a62b5c3215bea7ee4fad324b52dc3436c39cb8d31f94c116b417bc"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 44100,
+      "channels": 1,
+      "body": 4,
+      "pattern": "ramp",
+      "frames": 8,
+      "pcm_sha": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 44100,
+      "channels": 1,
+      "body": 4,
+      "pattern": "mixed",
+      "frames": 8,
+      "pcm_sha": "55ad41ca309d1c05f2e61d653e325c61b21a92a6473466ac8c646226510b5859"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 44100,
+      "channels": 1,
+      "body": 4,
+      "pattern": "positive",
+      "frames": 8,
+      "pcm_sha": "84677a605e8234e5b582de86729e05e920818f0e5ed5790317ba35b31edb013d"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 44100,
+      "channels": 1,
+      "body": 4,
+      "pattern": "negative",
+      "frames": 8,
+      "pcm_sha": "c2ea81c9a3ee37b88d44b5534f3af1f20057628286c47851d839d969a2df8960"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 44100,
+      "channels": 1,
+      "body": 64,
+      "pattern": "ramp",
+      "frames": 128,
+      "pcm_sha": "1abcd1ce7a2076bd6158708771bca51ac4a4a0a85b4e33042a0f0f58b988f0d7"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 44100,
+      "channels": 1,
+      "body": 64,
+      "pattern": "mixed",
+      "frames": 128,
+      "pcm_sha": "ea1b0d823f0db6941143d083754b4aaad3259c6107f7a683b3fcee09a01cc7ea"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 44100,
+      "channels": 1,
+      "body": 64,
+      "pattern": "positive",
+      "frames": 128,
+      "pcm_sha": "245c4eb1243b0552aea5ee26bda621a4cb6eaf0512f21227862a5b46565cc717"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 44100,
+      "channels": 1,
+      "body": 64,
+      "pattern": "negative",
+      "frames": 128,
+      "pcm_sha": "24478d731683147a2c77720d8fb5542f67f0025e2594a1d1d400bd78a49e1446"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 44100,
+      "channels": 1,
+      "body": 256,
+      "pattern": "ramp",
+      "frames": 512,
+      "pcm_sha": "92fd53336edc63f72572e36f2313e7abae3635717413c0658b87e9e329c3fc4c"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 44100,
+      "channels": 1,
+      "body": 256,
+      "pattern": "mixed",
+      "frames": 512,
+      "pcm_sha": "b98b4daf8115f89d2d5996224a0fe40908e6ae9591e909e45fa61fefc8b9fc94"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 44100,
+      "channels": 1,
+      "body": 256,
+      "pattern": "positive",
+      "frames": 512,
+      "pcm_sha": "a329f9d423e37206c27795625bf12b29748a75e52ae29f775472c2082e8beb59"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 44100,
+      "channels": 1,
+      "body": 256,
+      "pattern": "negative",
+      "frames": 512,
+      "pcm_sha": "84fa847f72c01f38635b8111cb2a83576d69511a29011236375b0de57b10c186"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 44100,
+      "channels": 2,
+      "body": 4,
+      "pattern": "ramp",
+      "frames": 4,
+      "pcm_sha": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 44100,
+      "channels": 2,
+      "body": 4,
+      "pattern": "mixed",
+      "frames": 4,
+      "pcm_sha": "336709b0ed40c65d84b4ac97c934c30aae70cfd4433188719bace5b0f3def8b3"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 44100,
+      "channels": 2,
+      "body": 4,
+      "pattern": "positive",
+      "frames": 4,
+      "pcm_sha": "ae734f3d1e734768bb03d7a2a9688218ec19f8385de458b6c609db0ff9f57f08"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 44100,
+      "channels": 2,
+      "body": 4,
+      "pattern": "negative",
+      "frames": 4,
+      "pcm_sha": "9d1aae7e6277219c5f3a5324c47860c77dd03c3a186f47f51d04dc02890527be"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 44100,
+      "channels": 2,
+      "body": 64,
+      "pattern": "ramp",
+      "frames": 64,
+      "pcm_sha": "3f0027f9e073cab3002dfe20571c42aa83e5c2e627464adb7138b2c065129fed"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 44100,
+      "channels": 2,
+      "body": 64,
+      "pattern": "mixed",
+      "frames": 64,
+      "pcm_sha": "4a7cfbaf8eb864fa0f73b4ce6fbdb3e135b433031dc98368b5322134b285623a"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 44100,
+      "channels": 2,
+      "body": 64,
+      "pattern": "positive",
+      "frames": 64,
+      "pcm_sha": "6a7fb1058034cd080ff4ba76ebb2b6f32706fc134a56de07e94318fd426036ed"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 44100,
+      "channels": 2,
+      "body": 64,
+      "pattern": "negative",
+      "frames": 64,
+      "pcm_sha": "1dce6542a9b10220ddf906edba9bf9861b417ff9a9fa8124b44ceb22a3293fc1"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 44100,
+      "channels": 2,
+      "body": 256,
+      "pattern": "ramp",
+      "frames": 256,
+      "pcm_sha": "7cd459f72d4f0dc60e3e13b242a6ebc656f4dd2b02ab18dd9cab45eb760a533e"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 44100,
+      "channels": 2,
+      "body": 256,
+      "pattern": "mixed",
+      "frames": 256,
+      "pcm_sha": "852a032fc081f60f5220b868b37a41cb3765b41913d078479dc86f365a1dd50d"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 44100,
+      "channels": 2,
+      "body": 256,
+      "pattern": "positive",
+      "frames": 256,
+      "pcm_sha": "36a13a14582c10c8f0d5d590b260006dc8eca6401ecdbdfe3a74ddc045a2aa14"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 44100,
+      "channels": 2,
+      "body": 256,
+      "pattern": "negative",
+      "frames": 256,
+      "pcm_sha": "4eaf34c335a62b5c3215bea7ee4fad324b52dc3436c39cb8d31f94c116b417bc"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 48000,
+      "channels": 1,
+      "body": 4,
+      "pattern": "ramp",
+      "frames": 8,
+      "pcm_sha": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 48000,
+      "channels": 1,
+      "body": 4,
+      "pattern": "mixed",
+      "frames": 8,
+      "pcm_sha": "3946594289946b799879398d0871cbd73bac841c147f76496edbf5582ed4b620"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 48000,
+      "channels": 1,
+      "body": 4,
+      "pattern": "positive",
+      "frames": 8,
+      "pcm_sha": "84677a605e8234e5b582de86729e05e920818f0e5ed5790317ba35b31edb013d"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 48000,
+      "channels": 1,
+      "body": 4,
+      "pattern": "negative",
+      "frames": 8,
+      "pcm_sha": "c2ea81c9a3ee37b88d44b5534f3af1f20057628286c47851d839d969a2df8960"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 48000,
+      "channels": 1,
+      "body": 64,
+      "pattern": "ramp",
+      "frames": 128,
+      "pcm_sha": "1abcd1ce7a2076bd6158708771bca51ac4a4a0a85b4e33042a0f0f58b988f0d7"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 48000,
+      "channels": 1,
+      "body": 64,
+      "pattern": "mixed",
+      "frames": 128,
+      "pcm_sha": "0976c696a1b23a415bc3f06739680b1f8b88de01b6753d72c8730de48847545a"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 48000,
+      "channels": 1,
+      "body": 64,
+      "pattern": "positive",
+      "frames": 128,
+      "pcm_sha": "245c4eb1243b0552aea5ee26bda621a4cb6eaf0512f21227862a5b46565cc717"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 48000,
+      "channels": 1,
+      "body": 64,
+      "pattern": "negative",
+      "frames": 128,
+      "pcm_sha": "24478d731683147a2c77720d8fb5542f67f0025e2594a1d1d400bd78a49e1446"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 48000,
+      "channels": 1,
+      "body": 256,
+      "pattern": "ramp",
+      "frames": 512,
+      "pcm_sha": "92fd53336edc63f72572e36f2313e7abae3635717413c0658b87e9e329c3fc4c"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 48000,
+      "channels": 1,
+      "body": 256,
+      "pattern": "mixed",
+      "frames": 512,
+      "pcm_sha": "fb2d9d949eaec763b75da6c64e79d02e6a003fe07f35beed1d4079a2518a7fd7"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 48000,
+      "channels": 1,
+      "body": 256,
+      "pattern": "positive",
+      "frames": 512,
+      "pcm_sha": "a329f9d423e37206c27795625bf12b29748a75e52ae29f775472c2082e8beb59"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 48000,
+      "channels": 1,
+      "body": 256,
+      "pattern": "negative",
+      "frames": 512,
+      "pcm_sha": "84fa847f72c01f38635b8111cb2a83576d69511a29011236375b0de57b10c186"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 48000,
+      "channels": 2,
+      "body": 4,
+      "pattern": "ramp",
+      "frames": 4,
+      "pcm_sha": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 48000,
+      "channels": 2,
+      "body": 4,
+      "pattern": "mixed",
+      "frames": 4,
+      "pcm_sha": "9490979ba9bc4d2c1767db5f4532f318f3ceb914aaa9fb92798963f9a1541e4f"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 48000,
+      "channels": 2,
+      "body": 4,
+      "pattern": "positive",
+      "frames": 4,
+      "pcm_sha": "ae734f3d1e734768bb03d7a2a9688218ec19f8385de458b6c609db0ff9f57f08"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 48000,
+      "channels": 2,
+      "body": 4,
+      "pattern": "negative",
+      "frames": 4,
+      "pcm_sha": "9d1aae7e6277219c5f3a5324c47860c77dd03c3a186f47f51d04dc02890527be"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 48000,
+      "channels": 2,
+      "body": 64,
+      "pattern": "ramp",
+      "frames": 64,
+      "pcm_sha": "3f0027f9e073cab3002dfe20571c42aa83e5c2e627464adb7138b2c065129fed"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 48000,
+      "channels": 2,
+      "body": 64,
+      "pattern": "mixed",
+      "frames": 64,
+      "pcm_sha": "e10fe51942b3e36a7de86c8ce230f17377ad33c42ba795ee304d1e7a09649792"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 48000,
+      "channels": 2,
+      "body": 64,
+      "pattern": "positive",
+      "frames": 64,
+      "pcm_sha": "6a7fb1058034cd080ff4ba76ebb2b6f32706fc134a56de07e94318fd426036ed"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 48000,
+      "channels": 2,
+      "body": 64,
+      "pattern": "negative",
+      "frames": 64,
+      "pcm_sha": "1dce6542a9b10220ddf906edba9bf9861b417ff9a9fa8124b44ceb22a3293fc1"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 48000,
+      "channels": 2,
+      "body": 256,
+      "pattern": "ramp",
+      "frames": 256,
+      "pcm_sha": "7cd459f72d4f0dc60e3e13b242a6ebc656f4dd2b02ab18dd9cab45eb760a533e"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 48000,
+      "channels": 2,
+      "body": 256,
+      "pattern": "mixed",
+      "frames": 256,
+      "pcm_sha": "ed20e39e43f0e2bfebb84cb6af95155e85d637d6d07ab874b6a7ffd93389ffc0"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 48000,
+      "channels": 2,
+      "body": 256,
+      "pattern": "positive",
+      "frames": 256,
+      "pcm_sha": "36a13a14582c10c8f0d5d590b260006dc8eca6401ecdbdfe3a74ddc045a2aa14"
+    },
+    {
+      "codec": "adpcm_ima_ea_sead",
+      "rate": 48000,
+      "channels": 2,
+      "body": 256,
+      "pattern": "negative",
+      "frames": 256,
+      "pcm_sha": "4eaf34c335a62b5c3215bea7ee4fad324b52dc3436c39cb8d31f94c116b417bc"
+    }
+  ],
+  "rejected": [
+    [
+      "adpcm_ima_ea_eacs",
+      8000,
+      1,
+      "empty"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      8000,
+      1,
+      "pcm_cap"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      8000,
+      1,
+      "unsupported_rate"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      8000,
+      1,
+      "unsupported_channels"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      8000,
+      1,
+      "missing_payload"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      8000,
+      1,
+      "count"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      8000,
+      1,
+      "index"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      8000,
+      1,
+      "predictor"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      8000,
+      2,
+      "empty"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      8000,
+      2,
+      "pcm_cap"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      8000,
+      2,
+      "unsupported_rate"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      8000,
+      2,
+      "unsupported_channels"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      8000,
+      2,
+      "missing_payload"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      8000,
+      2,
+      "count"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      8000,
+      2,
+      "index"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      8000,
+      2,
+      "predictor"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      22050,
+      1,
+      "empty"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      22050,
+      1,
+      "pcm_cap"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      22050,
+      1,
+      "unsupported_rate"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      22050,
+      1,
+      "unsupported_channels"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      22050,
+      1,
+      "missing_payload"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      22050,
+      1,
+      "count"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      22050,
+      1,
+      "index"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      22050,
+      1,
+      "predictor"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      22050,
+      2,
+      "empty"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      22050,
+      2,
+      "pcm_cap"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      22050,
+      2,
+      "unsupported_rate"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      22050,
+      2,
+      "unsupported_channels"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      22050,
+      2,
+      "missing_payload"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      22050,
+      2,
+      "count"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      22050,
+      2,
+      "index"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      22050,
+      2,
+      "predictor"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      44100,
+      1,
+      "empty"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      44100,
+      1,
+      "pcm_cap"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      44100,
+      1,
+      "unsupported_rate"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      44100,
+      1,
+      "unsupported_channels"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      44100,
+      1,
+      "missing_payload"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      44100,
+      1,
+      "count"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      44100,
+      1,
+      "index"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      44100,
+      1,
+      "predictor"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      44100,
+      2,
+      "empty"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      44100,
+      2,
+      "pcm_cap"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      44100,
+      2,
+      "unsupported_rate"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      44100,
+      2,
+      "unsupported_channels"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      44100,
+      2,
+      "missing_payload"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      44100,
+      2,
+      "count"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      44100,
+      2,
+      "index"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      44100,
+      2,
+      "predictor"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      48000,
+      1,
+      "empty"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      48000,
+      1,
+      "pcm_cap"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      48000,
+      1,
+      "unsupported_rate"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      48000,
+      1,
+      "unsupported_channels"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      48000,
+      1,
+      "missing_payload"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      48000,
+      1,
+      "count"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      48000,
+      1,
+      "index"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      48000,
+      1,
+      "predictor"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      48000,
+      2,
+      "empty"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      48000,
+      2,
+      "pcm_cap"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      48000,
+      2,
+      "unsupported_rate"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      48000,
+      2,
+      "unsupported_channels"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      48000,
+      2,
+      "missing_payload"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      48000,
+      2,
+      "count"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      48000,
+      2,
+      "index"
+    ],
+    [
+      "adpcm_ima_ea_eacs",
+      48000,
+      2,
+      "predictor"
+    ],
+    [
+      "adpcm_ima_ea_sead",
+      8000,
+      1,
+      "empty"
+    ],
+    [
+      "adpcm_ima_ea_sead",
+      8000,
+      1,
+      "pcm_cap"
+    ],
+    [
+      "adpcm_ima_ea_sead",
+      8000,
+      1,
+      "unsupported_rate"
+    ],
+    [
+      "adpcm_ima_ea_sead",
+      8000,
+      1,
+      "unsupported_channels"
+    ],
+    [
+      "adpcm_ima_ea_sead",
+      8000,
+      2,
+      "empty"
+    ],
+    [
+      "adpcm_ima_ea_sead",
+      8000,
+      2,
+      "pcm_cap"
+    ],
+    [
+      "adpcm_ima_ea_sead",
+      8000,
+      2,
+      "unsupported_rate"
+    ],
+    [
+      "adpcm_ima_ea_sead",
+      8000,
+      2,
+      "unsupported_channels"
+    ],
+    [
+      "adpcm_ima_ea_sead",
+      22050,
+      1,
+      "empty"
+    ],
+    [
+      "adpcm_ima_ea_sead",
+      22050,
+      1,
+      "pcm_cap"
+    ],
+    [
+      "adpcm_ima_ea_sead",
+      22050,
+      1,
+      "unsupported_rate"
+    ],
+    [
+      "adpcm_ima_ea_sead",
+      22050,
+      1,
+      "unsupported_channels"
+    ],
+    [
+      "adpcm_ima_ea_sead",
+      22050,
+      2,
+      "empty"
+    ],
+    [
+      "adpcm_ima_ea_sead",
+      22050,
+      2,
+      "pcm_cap"
+    ],
+    [
+      "adpcm_ima_ea_sead",
+      22050,
+      2,
+      "unsupported_rate"
+    ],
+    [
+      "adpcm_ima_ea_sead",
+      22050,
+      2,
+      "unsupported_channels"
+    ],
+    [
+      "adpcm_ima_ea_sead",
+      44100,
+      1,
+      "empty"
+    ],
+    [
+      "adpcm_ima_ea_sead",
+      44100,
+      1,
+      "pcm_cap"
+    ],
+    [
+      "adpcm_ima_ea_sead",
+      44100,
+      1,
+      "unsupported_rate"
+    ],
+    [
+      "adpcm_ima_ea_sead",
+      44100,
+      1,
+      "unsupported_channels"
+    ],
+    [
+      "adpcm_ima_ea_sead",
+      44100,
+      2,
+      "empty"
+    ],
+    [
+      "adpcm_ima_ea_sead",
+      44100,
+      2,
+      "pcm_cap"
+    ],
+    [
+      "adpcm_ima_ea_sead",
+      44100,
+      2,
+      "unsupported_rate"
+    ],
+    [
+      "adpcm_ima_ea_sead",
+      44100,
+      2,
+      "unsupported_channels"
+    ],
+    [
+      "adpcm_ima_ea_sead",
+      48000,
+      1,
+      "empty"
+    ],
+    [
+      "adpcm_ima_ea_sead",
+      48000,
+      1,
+      "pcm_cap"
+    ],
+    [
+      "adpcm_ima_ea_sead",
+      48000,
+      1,
+      "unsupported_rate"
+    ],
+    [
+      "adpcm_ima_ea_sead",
+      48000,
+      1,
+      "unsupported_channels"
+    ],
+    [
+      "adpcm_ima_ea_sead",
+      48000,
+      2,
+      "empty"
+    ],
+    [
+      "adpcm_ima_ea_sead",
+      48000,
+      2,
+      "pcm_cap"
+    ],
+    [
+      "adpcm_ima_ea_sead",
+      48000,
+      2,
+      "unsupported_rate"
+    ],
+    [
+      "adpcm_ima_ea_sead",
+      48000,
+      2,
+      "unsupported_channels"
+    ]
+  ],
+  "candidate": "e52568a6eb08cb1787d666e05bd45bce72f5c9216475f571e051ce0cf721d3d0",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+}

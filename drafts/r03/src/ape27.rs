@@ -14,7 +14,7 @@ use oxideav_ape as wp;
 fn extra(level:wp::CompressionLevel)->[u8;6]{let x=level.as_u16().to_le_bytes();[0x96,0x0f,x[0],x[1],0,0]}
 
 pub const MAX_CODED:usize=2*1024*1024;
-pub const MAX_FRAMES:usize=32768;
+pub const MAX_FRAMES:usize=73_728;
 fn bad(s:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidData,s)}
 fn no(s:&'static str)->MediaError{MediaError::new(ErrorKind::Unsupported,s)}
 fn cap(s:&'static str)->MediaError{MediaError::new(ErrorKind::ResourceLimit,s)}
@@ -27,7 +27,7 @@ fn backend<T>(f:impl FnOnce()->wp::Result<T>)->Result<T>{
 struct Profile{rate:u32,ch:u16,base:TimeBase,bits:u16,level:wp::CompressionLevel,sample:SampleId}
 impl Profile{
     fn new(rate:u32,ch:u16,bits:u16,level:wp::CompressionLevel)->Option<Self>{
-        if !matches!(ch,1|2)||!matches!(rate,44100|48000){return None}
+        if !matches!(ch,1|2)||!matches!(rate,44100|48000|88200|96000|176400|192000){return None}
         let sample=match bits{8=>SampleId::U8,16=>SampleId::S16Le,24=>SampleId::S24Le,_=>return None};
         Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?,bits,level,sample})
     }
@@ -137,6 +137,16 @@ pub fn fixture_file(rate:u32,channels:u16,bits:u16,level:u16,input:&[u8])->Resul
    let mut packet=n.to_le_bytes().to_vec();packet.extend([0;4]);packet.extend_from_slice(&f[info.audio_data_offset..info.audio_data_end() as usize]);assert_eq!(fixture_profile(48000,ch,bits,level.as_u16(),-7,&packet).unwrap(),raw);
    packet[8]^=0x40;assert!(fixture_profile(48000,ch,bits,level.as_u16(),-7,&packet).is_err());
   }}}
+ }
+ #[test]fn high_rate_clock_and_packet_limit(){
+  for rate in [88200u32,96000,176400,192000]{
+   let p=Profile::new(rate,2,24,wp::CompressionLevel::Normal).unwrap();
+   let ts=|n|Some(Timestamp::new(n,p.base));
+   assert_eq!(p.timing(ts(-7),ts(73728)).unwrap().2,73728);
+   assert!(p.timing(ts(0),ts(73729)).is_err());
+   assert!(p.timing(ts(i64::MAX),ts(1)).is_err());
+  }
+  for rate in [0u32,32000,96001,384000]{assert!(Profile::new(rate,1,16,wp::CompressionLevel::Fast).is_none())}
  }
  #[test]fn probe_rejects_version_flags_and_unknown_level(){
   let budget=MemoryBudget::new(1024);let base=TimeBase::new(1,44100).unwrap();

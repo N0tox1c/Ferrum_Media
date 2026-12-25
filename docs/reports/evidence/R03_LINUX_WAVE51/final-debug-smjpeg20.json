@@ -1,0 +1,92 @@
+{
+  "profile": "IMA SMJPEG mono independent packets; no SMJPEG mux",
+  "candidate": "72f7f27560e1d8ea354687d3eb527838b9eb4b4ec55ce60beda3b9b8f6b5b2cf",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "rate": 8000,
+      "predictor": 0,
+      "index": 0,
+      "frames": 512,
+      "pcm_sha": "fdb4db031c178ed5540cb6f6ad063c5f02769f24993b6541b3d905843654982a"
+    },
+    {
+      "rate": 8000,
+      "predictor": -32768,
+      "index": 88,
+      "frames": 38,
+      "pcm_sha": "604833b4dda62ec160e3528f31530312b3c84a491b54801163f288de54df1940"
+    },
+    {
+      "rate": 8000,
+      "predictor": 32767,
+      "index": 88,
+      "frames": 38,
+      "pcm_sha": "bd46f6731386955aa38dbfed8f119bfdc5d383997f658d8c0fda766cb0dd7d21"
+    },
+    {
+      "rate": 8000,
+      "predictor": -15679,
+      "index": 40,
+      "frames": 254,
+      "pcm_sha": "58775da2c0565496555ed76720dcf05319c2b2badbf7a7e026ad40f0f5b89537"
+    },
+    {
+      "rate": 22050,
+      "predictor": 0,
+      "index": 0,
+      "frames": 512,
+      "pcm_sha": "fdb4db031c178ed5540cb6f6ad063c5f02769f24993b6541b3d905843654982a"
+    },
+    {
+      "rate": 22050,
+      "predictor": -32768,
+      "index": 88,
+      "frames": 38,
+      "pcm_sha": "604833b4dda62ec160e3528f31530312b3c84a491b54801163f288de54df1940"
+    },
+    {
+      "rate": 22050,
+      "predictor": 32767,
+      "index": 88,
+      "frames": 38,
+      "pcm_sha": "bd46f6731386955aa38dbfed8f119bfdc5d383997f658d8c0fda766cb0dd7d21"
+    },
+    {
+      "rate": 22050,
+      "predictor": -15679,
+      "index": 40,
+      "frames": 254,
+      "pcm_sha": "58775da2c0565496555ed76720dcf05319c2b2badbf7a7e026ad40f0f5b89537"
+    },
+    {
+      "rate": 44100,
+      "predictor": 0,
+      "index": 0,
+      "frames": 512,
+      "pcm_sha": "fdb4db031c178ed5540cb6f6ad063c5f02769f24993b6541b3d905843654982a"
+    },
+    {
+      "rate": 44100,
+      "predictor": -32768,
+      "index": 88,
+      "frames": 38,
+      "pcm_sha": "604833b4dda62ec160e3528f31530312b3c84a491b54801163f288de54df1940"
+    },
+    {
+      "rate": 44100,
+      "predictor": 32767,
+      "index": 88,
+      "frames": 38,
+      "pcm_sha": "bd46f6731386955aa38dbfed8f119bfdc5d383997f658d8c0fda766cb0dd7d21"
+    },
+    {
+      "rate": 44100,
+      "predictor": -15679,
+      "index": 40,
+      "frames": 254,
+      "pcm_sha": "58775da2c0565496555ed76720dcf05319c2b2badbf7a7e026ad40f0f5b89537"
+    }
+  ]
+}

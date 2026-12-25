@@ -1,0 +1,93 @@
+{
+  "status": "PASS_BOUNDED",
+  "candidate_sha256": "72f7f27560e1d8ea354687d3eb527838b9eb4b4ec55ce60beda3b9b8f6b5b2cf",
+  "reference_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "reference_version": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "passed": 12,
+  "cases": [
+    {
+      "width": 1,
+      "height": 1,
+      "operation": "encode",
+      "pixels": 1,
+      "gray_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "width": 1,
+      "height": 1,
+      "operation": "decode",
+      "pixels": 1,
+      "gray_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "width": 1,
+      "height": 3,
+      "operation": "encode",
+      "pixels": 3,
+      "gray_sha256": "2c8d07cd986f58eb210bd800133d6645c7340c59865377c8ea431cebca0b3113"
+    },
+    {
+      "width": 1,
+      "height": 3,
+      "operation": "decode",
+      "pixels": 3,
+      "gray_sha256": "2c8d07cd986f58eb210bd800133d6645c7340c59865377c8ea431cebca0b3113"
+    },
+    {
+      "width": 7,
+      "height": 6,
+      "operation": "encode",
+      "pixels": 42,
+      "gray_sha256": "ee207d2577cd0816901767b2688ee7c75ad0e635c7d0f69db138cdcaceda543f"
+    },
+    {
+      "width": 7,
+      "height": 6,
+      "operation": "decode",
+      "pixels": 42,
+      "gray_sha256": "ee207d2577cd0816901767b2688ee7c75ad0e635c7d0f69db138cdcaceda543f"
+    },
+    {
+      "width": 8,
+      "height": 9,
+      "operation": "encode",
+      "pixels": 72,
+      "gray_sha256": "d6aa79b77bf573563b7b3e598a3cadb9173e77527f0d1b1ddec788f919d3ca4a"
+    },
+    {
+      "width": 8,
+      "height": 9,
+      "operation": "decode",
+      "pixels": 72,
+      "gray_sha256": "d6aa79b77bf573563b7b3e598a3cadb9173e77527f0d1b1ddec788f919d3ca4a"
+    },
+    {
+      "width": 9,
+      "height": 17,
+      "operation": "encode",
+      "pixels": 153,
+      "gray_sha256": "2c90967bc6ef248392b9647ebf704aea1a731db11887d91edfe169af14fe7a87"
+    },
+    {
+      "width": 9,
+      "height": 17,
+      "operation": "decode",
+      "pixels": 153,
+      "gray_sha256": "2c90967bc6ef248392b9647ebf704aea1a731db11887d91edfe169af14fe7a87"
+    },
+    {
+      "width": 65,
+      "height": 33,
+      "operation": "encode",
+      "pixels": 2145,
+      "gray_sha256": "1d769ca9545948200e95565e7dd06ae545a383dc4944e9578e2bbb9b96d4af8e"
+    },
+    {
+      "width": 65,
+      "height": 33,
+      "operation": "decode",
+      "pixels": 2145,
+      "gray_sha256": "1d769ca9545948200e95565e7dd06ae545a383dc4944e9578e2bbb9b96d4af8e"
+    }
+  ]
+}

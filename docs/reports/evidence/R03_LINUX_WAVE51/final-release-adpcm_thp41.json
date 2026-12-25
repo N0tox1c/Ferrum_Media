@@ -1,0 +1,1630 @@
+{
+  "profile": "THP BE/LE full independent 14-sample groups",
+  "cases": [
+    {
+      "codec": "adpcm_thp",
+      "rate": 32000,
+      "channels": 1,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "mixed",
+      "pcm_sha": "bab7fcd3237961eed34c2ea7fd0ab22afb72e3d1ffc47349b8f09394acb59faf"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 32000,
+      "channels": 1,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "saturation",
+      "pcm_sha": "1766cdaf1067d38c376bd01eb67f5485242e3b9e0328cbb843ed93979d16eb73"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 32000,
+      "channels": 1,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "zero_prediction",
+      "pcm_sha": "ef9fde7996ddf47f512fb9c99f3b79e435967490a9c044a6d237b62df23cc9de"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 32000,
+      "channels": 1,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "mixed",
+      "pcm_sha": "d564dfb153b063cc4f75acd0fe13e7fd52717f6dfe41dc5905daa2a3885a1ecb"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 32000,
+      "channels": 1,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "saturation",
+      "pcm_sha": "12db3ff359174485f837bbc2effb642b665b89594fbfacee86ed96a383f436ba"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 32000,
+      "channels": 1,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "zero_prediction",
+      "pcm_sha": "c5b6a46425d75744469229c35c431609cb4c41541f1843edf2a30d40d6c0b33c"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 32000,
+      "channels": 1,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "mixed",
+      "pcm_sha": "02d42fb1651cf7bde2c72566a4cd04003102f10cb0d25dc59e842f68ce586129"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 32000,
+      "channels": 1,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "saturation",
+      "pcm_sha": "250bec060e68032c8ed7bb0a08e9806865b8338f9552e22c40ed80723f111f44"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 32000,
+      "channels": 1,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "zero_prediction",
+      "pcm_sha": "6ca7a415922d77dbc6ef0619c78bc089c4f743d918b9410c46d12f16abb0923a"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 32000,
+      "channels": 2,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "mixed",
+      "pcm_sha": "da501ac89698d92513ca3f2c1389e7fa7734f9174870cdbdf13c09564268a126"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 32000,
+      "channels": 2,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "saturation",
+      "pcm_sha": "0aeb25a26699697656e5252a7cdecbc5624a432757d0a64b7885477b4069115f"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 32000,
+      "channels": 2,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "zero_prediction",
+      "pcm_sha": "79c3e56dba92294720142487386b201d66686bab1634e257c737ea4cddae0f95"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 32000,
+      "channels": 2,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "mixed",
+      "pcm_sha": "a91fb55e06a6e422506ee701004a5951dd9f7ba85251a35127b4ac3228cf22c1"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 32000,
+      "channels": 2,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "saturation",
+      "pcm_sha": "d4ebb2d1d7b6ddb1b46e536412727d479377814634aa90b260500944bbee6805"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 32000,
+      "channels": 2,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "zero_prediction",
+      "pcm_sha": "12d7916fedbc6cbc496f8edc513f1175d659ffee2b1eddaa97d7550b8aff992b"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 32000,
+      "channels": 2,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "mixed",
+      "pcm_sha": "c67e282d55f39a8ae79d4d0e65a806da0a99070938fe17c9d72aab45d9ffb371"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 32000,
+      "channels": 2,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "saturation",
+      "pcm_sha": "5d3ed6a5170985df28442282d24e1b2b74a15cca979daf65619a195d7a38d5c3"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 32000,
+      "channels": 2,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "zero_prediction",
+      "pcm_sha": "d9ef1c2333d296094ab4b39ac2c75ec1ef290e3764474a9e7937ee2df4fd850a"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 44100,
+      "channels": 1,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "mixed",
+      "pcm_sha": "3ef7e941bfa39e13d44dd93b7d77648731bb167b822cfb155be25e34c8b352ff"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 44100,
+      "channels": 1,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "saturation",
+      "pcm_sha": "1766cdaf1067d38c376bd01eb67f5485242e3b9e0328cbb843ed93979d16eb73"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 44100,
+      "channels": 1,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "zero_prediction",
+      "pcm_sha": "ef9fde7996ddf47f512fb9c99f3b79e435967490a9c044a6d237b62df23cc9de"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 44100,
+      "channels": 1,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "mixed",
+      "pcm_sha": "39c9d0f648827e5735559736b3f62ee1df2f30cad333aad594bb11e904748f54"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 44100,
+      "channels": 1,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "saturation",
+      "pcm_sha": "12db3ff359174485f837bbc2effb642b665b89594fbfacee86ed96a383f436ba"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 44100,
+      "channels": 1,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "zero_prediction",
+      "pcm_sha": "c5b6a46425d75744469229c35c431609cb4c41541f1843edf2a30d40d6c0b33c"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 44100,
+      "channels": 1,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "mixed",
+      "pcm_sha": "1f53c6520498e36f6d9090e0d25e66d72c4e16589d7330588f0efb6f77bcf1f5"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 44100,
+      "channels": 1,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "saturation",
+      "pcm_sha": "250bec060e68032c8ed7bb0a08e9806865b8338f9552e22c40ed80723f111f44"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 44100,
+      "channels": 1,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "zero_prediction",
+      "pcm_sha": "6ca7a415922d77dbc6ef0619c78bc089c4f743d918b9410c46d12f16abb0923a"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 44100,
+      "channels": 2,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "mixed",
+      "pcm_sha": "8f97769b5bca1d780f972c6c928640253b03c6f367840e82950358ad476647cc"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 44100,
+      "channels": 2,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "saturation",
+      "pcm_sha": "0aeb25a26699697656e5252a7cdecbc5624a432757d0a64b7885477b4069115f"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 44100,
+      "channels": 2,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "zero_prediction",
+      "pcm_sha": "79c3e56dba92294720142487386b201d66686bab1634e257c737ea4cddae0f95"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 44100,
+      "channels": 2,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "mixed",
+      "pcm_sha": "9b81d7e33fddb976a193e5997628fd0ba6a88c5117085b279c8444a880b27a40"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 44100,
+      "channels": 2,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "saturation",
+      "pcm_sha": "d4ebb2d1d7b6ddb1b46e536412727d479377814634aa90b260500944bbee6805"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 44100,
+      "channels": 2,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "zero_prediction",
+      "pcm_sha": "12d7916fedbc6cbc496f8edc513f1175d659ffee2b1eddaa97d7550b8aff992b"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 44100,
+      "channels": 2,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "mixed",
+      "pcm_sha": "dc7da8c7dabf194bd4ffb9857f60be79c1f56ebeb26906322a80f6fab4c97a5b"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 44100,
+      "channels": 2,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "saturation",
+      "pcm_sha": "5d3ed6a5170985df28442282d24e1b2b74a15cca979daf65619a195d7a38d5c3"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 44100,
+      "channels": 2,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "zero_prediction",
+      "pcm_sha": "d9ef1c2333d296094ab4b39ac2c75ec1ef290e3764474a9e7937ee2df4fd850a"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 48000,
+      "channels": 1,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "mixed",
+      "pcm_sha": "b73ccc49e2f65680b8866e049601976e94c777feb4df43bf1e407c01be2f4077"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 48000,
+      "channels": 1,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "saturation",
+      "pcm_sha": "1766cdaf1067d38c376bd01eb67f5485242e3b9e0328cbb843ed93979d16eb73"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 48000,
+      "channels": 1,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "zero_prediction",
+      "pcm_sha": "ef9fde7996ddf47f512fb9c99f3b79e435967490a9c044a6d237b62df23cc9de"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 48000,
+      "channels": 1,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "mixed",
+      "pcm_sha": "81b9408f643904550739ff139f22fd02327028f32809815d274e9434b34586bc"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 48000,
+      "channels": 1,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "saturation",
+      "pcm_sha": "12db3ff359174485f837bbc2effb642b665b89594fbfacee86ed96a383f436ba"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 48000,
+      "channels": 1,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "zero_prediction",
+      "pcm_sha": "c5b6a46425d75744469229c35c431609cb4c41541f1843edf2a30d40d6c0b33c"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 48000,
+      "channels": 1,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "mixed",
+      "pcm_sha": "defce36b5c3f0d90a5fc6e1fd03e328077f4d400ae914078f388a730d9b38007"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 48000,
+      "channels": 1,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "saturation",
+      "pcm_sha": "250bec060e68032c8ed7bb0a08e9806865b8338f9552e22c40ed80723f111f44"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 48000,
+      "channels": 1,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "zero_prediction",
+      "pcm_sha": "6ca7a415922d77dbc6ef0619c78bc089c4f743d918b9410c46d12f16abb0923a"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 48000,
+      "channels": 2,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "mixed",
+      "pcm_sha": "87380e033a90f3530f4eac4941c9d6d14be04deafd866d422014358999764268"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 48000,
+      "channels": 2,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "saturation",
+      "pcm_sha": "0aeb25a26699697656e5252a7cdecbc5624a432757d0a64b7885477b4069115f"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 48000,
+      "channels": 2,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "zero_prediction",
+      "pcm_sha": "79c3e56dba92294720142487386b201d66686bab1634e257c737ea4cddae0f95"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 48000,
+      "channels": 2,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "mixed",
+      "pcm_sha": "1e1eaa6be0f8d13cff0f47aa39ed83045c7601613f1a7a6cfd34fab0d167cbe5"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 48000,
+      "channels": 2,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "saturation",
+      "pcm_sha": "d4ebb2d1d7b6ddb1b46e536412727d479377814634aa90b260500944bbee6805"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 48000,
+      "channels": 2,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "zero_prediction",
+      "pcm_sha": "12d7916fedbc6cbc496f8edc513f1175d659ffee2b1eddaa97d7550b8aff992b"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 48000,
+      "channels": 2,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "mixed",
+      "pcm_sha": "5bcfc76b9758841a5154cbceb631255417687a417d1fba8dc8857fa86c33e1cf"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 48000,
+      "channels": 2,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "saturation",
+      "pcm_sha": "5d3ed6a5170985df28442282d24e1b2b74a15cca979daf65619a195d7a38d5c3"
+    },
+    {
+      "codec": "adpcm_thp",
+      "rate": 48000,
+      "channels": 2,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "zero_prediction",
+      "pcm_sha": "d9ef1c2333d296094ab4b39ac2c75ec1ef290e3764474a9e7937ee2df4fd850a"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 32000,
+      "channels": 1,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "mixed",
+      "pcm_sha": "bab7fcd3237961eed34c2ea7fd0ab22afb72e3d1ffc47349b8f09394acb59faf"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 32000,
+      "channels": 1,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "saturation",
+      "pcm_sha": "1766cdaf1067d38c376bd01eb67f5485242e3b9e0328cbb843ed93979d16eb73"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 32000,
+      "channels": 1,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "zero_prediction",
+      "pcm_sha": "ef9fde7996ddf47f512fb9c99f3b79e435967490a9c044a6d237b62df23cc9de"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 32000,
+      "channels": 1,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "mixed",
+      "pcm_sha": "d564dfb153b063cc4f75acd0fe13e7fd52717f6dfe41dc5905daa2a3885a1ecb"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 32000,
+      "channels": 1,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "saturation",
+      "pcm_sha": "12db3ff359174485f837bbc2effb642b665b89594fbfacee86ed96a383f436ba"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 32000,
+      "channels": 1,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "zero_prediction",
+      "pcm_sha": "c5b6a46425d75744469229c35c431609cb4c41541f1843edf2a30d40d6c0b33c"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 32000,
+      "channels": 1,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "mixed",
+      "pcm_sha": "02d42fb1651cf7bde2c72566a4cd04003102f10cb0d25dc59e842f68ce586129"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 32000,
+      "channels": 1,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "saturation",
+      "pcm_sha": "250bec060e68032c8ed7bb0a08e9806865b8338f9552e22c40ed80723f111f44"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 32000,
+      "channels": 1,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "zero_prediction",
+      "pcm_sha": "6ca7a415922d77dbc6ef0619c78bc089c4f743d918b9410c46d12f16abb0923a"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 32000,
+      "channels": 2,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "mixed",
+      "pcm_sha": "da501ac89698d92513ca3f2c1389e7fa7734f9174870cdbdf13c09564268a126"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 32000,
+      "channels": 2,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "saturation",
+      "pcm_sha": "0aeb25a26699697656e5252a7cdecbc5624a432757d0a64b7885477b4069115f"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 32000,
+      "channels": 2,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "zero_prediction",
+      "pcm_sha": "79c3e56dba92294720142487386b201d66686bab1634e257c737ea4cddae0f95"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 32000,
+      "channels": 2,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "mixed",
+      "pcm_sha": "a91fb55e06a6e422506ee701004a5951dd9f7ba85251a35127b4ac3228cf22c1"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 32000,
+      "channels": 2,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "saturation",
+      "pcm_sha": "d4ebb2d1d7b6ddb1b46e536412727d479377814634aa90b260500944bbee6805"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 32000,
+      "channels": 2,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "zero_prediction",
+      "pcm_sha": "12d7916fedbc6cbc496f8edc513f1175d659ffee2b1eddaa97d7550b8aff992b"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 32000,
+      "channels": 2,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "mixed",
+      "pcm_sha": "c67e282d55f39a8ae79d4d0e65a806da0a99070938fe17c9d72aab45d9ffb371"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 32000,
+      "channels": 2,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "saturation",
+      "pcm_sha": "5d3ed6a5170985df28442282d24e1b2b74a15cca979daf65619a195d7a38d5c3"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 32000,
+      "channels": 2,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "zero_prediction",
+      "pcm_sha": "d9ef1c2333d296094ab4b39ac2c75ec1ef290e3764474a9e7937ee2df4fd850a"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 44100,
+      "channels": 1,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "mixed",
+      "pcm_sha": "3ef7e941bfa39e13d44dd93b7d77648731bb167b822cfb155be25e34c8b352ff"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 44100,
+      "channels": 1,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "saturation",
+      "pcm_sha": "1766cdaf1067d38c376bd01eb67f5485242e3b9e0328cbb843ed93979d16eb73"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 44100,
+      "channels": 1,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "zero_prediction",
+      "pcm_sha": "ef9fde7996ddf47f512fb9c99f3b79e435967490a9c044a6d237b62df23cc9de"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 44100,
+      "channels": 1,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "mixed",
+      "pcm_sha": "39c9d0f648827e5735559736b3f62ee1df2f30cad333aad594bb11e904748f54"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 44100,
+      "channels": 1,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "saturation",
+      "pcm_sha": "12db3ff359174485f837bbc2effb642b665b89594fbfacee86ed96a383f436ba"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 44100,
+      "channels": 1,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "zero_prediction",
+      "pcm_sha": "c5b6a46425d75744469229c35c431609cb4c41541f1843edf2a30d40d6c0b33c"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 44100,
+      "channels": 1,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "mixed",
+      "pcm_sha": "1f53c6520498e36f6d9090e0d25e66d72c4e16589d7330588f0efb6f77bcf1f5"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 44100,
+      "channels": 1,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "saturation",
+      "pcm_sha": "250bec060e68032c8ed7bb0a08e9806865b8338f9552e22c40ed80723f111f44"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 44100,
+      "channels": 1,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "zero_prediction",
+      "pcm_sha": "6ca7a415922d77dbc6ef0619c78bc089c4f743d918b9410c46d12f16abb0923a"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 44100,
+      "channels": 2,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "mixed",
+      "pcm_sha": "8f97769b5bca1d780f972c6c928640253b03c6f367840e82950358ad476647cc"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 44100,
+      "channels": 2,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "saturation",
+      "pcm_sha": "0aeb25a26699697656e5252a7cdecbc5624a432757d0a64b7885477b4069115f"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 44100,
+      "channels": 2,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "zero_prediction",
+      "pcm_sha": "79c3e56dba92294720142487386b201d66686bab1634e257c737ea4cddae0f95"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 44100,
+      "channels": 2,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "mixed",
+      "pcm_sha": "9b81d7e33fddb976a193e5997628fd0ba6a88c5117085b279c8444a880b27a40"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 44100,
+      "channels": 2,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "saturation",
+      "pcm_sha": "d4ebb2d1d7b6ddb1b46e536412727d479377814634aa90b260500944bbee6805"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 44100,
+      "channels": 2,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "zero_prediction",
+      "pcm_sha": "12d7916fedbc6cbc496f8edc513f1175d659ffee2b1eddaa97d7550b8aff992b"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 44100,
+      "channels": 2,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "mixed",
+      "pcm_sha": "dc7da8c7dabf194bd4ffb9857f60be79c1f56ebeb26906322a80f6fab4c97a5b"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 44100,
+      "channels": 2,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "saturation",
+      "pcm_sha": "5d3ed6a5170985df28442282d24e1b2b74a15cca979daf65619a195d7a38d5c3"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 44100,
+      "channels": 2,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "zero_prediction",
+      "pcm_sha": "d9ef1c2333d296094ab4b39ac2c75ec1ef290e3764474a9e7937ee2df4fd850a"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 48000,
+      "channels": 1,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "mixed",
+      "pcm_sha": "b73ccc49e2f65680b8866e049601976e94c777feb4df43bf1e407c01be2f4077"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 48000,
+      "channels": 1,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "saturation",
+      "pcm_sha": "1766cdaf1067d38c376bd01eb67f5485242e3b9e0328cbb843ed93979d16eb73"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 48000,
+      "channels": 1,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "zero_prediction",
+      "pcm_sha": "ef9fde7996ddf47f512fb9c99f3b79e435967490a9c044a6d237b62df23cc9de"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 48000,
+      "channels": 1,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "mixed",
+      "pcm_sha": "81b9408f643904550739ff139f22fd02327028f32809815d274e9434b34586bc"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 48000,
+      "channels": 1,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "saturation",
+      "pcm_sha": "12db3ff359174485f837bbc2effb642b665b89594fbfacee86ed96a383f436ba"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 48000,
+      "channels": 1,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "zero_prediction",
+      "pcm_sha": "c5b6a46425d75744469229c35c431609cb4c41541f1843edf2a30d40d6c0b33c"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 48000,
+      "channels": 1,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "mixed",
+      "pcm_sha": "defce36b5c3f0d90a5fc6e1fd03e328077f4d400ae914078f388a730d9b38007"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 48000,
+      "channels": 1,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "saturation",
+      "pcm_sha": "250bec060e68032c8ed7bb0a08e9806865b8338f9552e22c40ed80723f111f44"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 48000,
+      "channels": 1,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "zero_prediction",
+      "pcm_sha": "6ca7a415922d77dbc6ef0619c78bc089c4f743d918b9410c46d12f16abb0923a"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 48000,
+      "channels": 2,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "mixed",
+      "pcm_sha": "87380e033a90f3530f4eac4941c9d6d14be04deafd866d422014358999764268"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 48000,
+      "channels": 2,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "saturation",
+      "pcm_sha": "0aeb25a26699697656e5252a7cdecbc5624a432757d0a64b7885477b4069115f"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 48000,
+      "channels": 2,
+      "groups": 1,
+      "frames": 14,
+      "pattern": "zero_prediction",
+      "pcm_sha": "79c3e56dba92294720142487386b201d66686bab1634e257c737ea4cddae0f95"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 48000,
+      "channels": 2,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "mixed",
+      "pcm_sha": "1e1eaa6be0f8d13cff0f47aa39ed83045c7601613f1a7a6cfd34fab0d167cbe5"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 48000,
+      "channels": 2,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "saturation",
+      "pcm_sha": "d4ebb2d1d7b6ddb1b46e536412727d479377814634aa90b260500944bbee6805"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 48000,
+      "channels": 2,
+      "groups": 8,
+      "frames": 112,
+      "pattern": "zero_prediction",
+      "pcm_sha": "12d7916fedbc6cbc496f8edc513f1175d659ffee2b1eddaa97d7550b8aff992b"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 48000,
+      "channels": 2,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "mixed",
+      "pcm_sha": "5bcfc76b9758841a5154cbceb631255417687a417d1fba8dc8857fa86c33e1cf"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 48000,
+      "channels": 2,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "saturation",
+      "pcm_sha": "5d3ed6a5170985df28442282d24e1b2b74a15cca979daf65619a195d7a38d5c3"
+    },
+    {
+      "codec": "adpcm_thp_le",
+      "rate": 48000,
+      "channels": 2,
+      "groups": 31,
+      "frames": 434,
+      "pattern": "zero_prediction",
+      "pcm_sha": "d9ef1c2333d296094ab4b39ac2c75ec1ef290e3764474a9e7937ee2df4fd850a"
+    }
+  ],
+  "rejected": [
+    [
+      "adpcm_thp",
+      32000,
+      1,
+      "truncated"
+    ],
+    [
+      "adpcm_thp",
+      32000,
+      1,
+      "wrong_lane_size"
+    ],
+    [
+      "adpcm_thp",
+      32000,
+      1,
+      "wrong_samples"
+    ],
+    [
+      "adpcm_thp",
+      32000,
+      1,
+      "bad_predictor"
+    ],
+    [
+      "adpcm_thp",
+      32000,
+      1,
+      "bad_scale"
+    ],
+    [
+      "adpcm_thp",
+      32000,
+      1,
+      "coeff_bound"
+    ],
+    [
+      "adpcm_thp",
+      32000,
+      1,
+      "unsupported_rate"
+    ],
+    [
+      "adpcm_thp",
+      32000,
+      1,
+      "unsupported_channels"
+    ],
+    [
+      "adpcm_thp",
+      32000,
+      1,
+      "coded_cap"
+    ],
+    [
+      "adpcm_thp",
+      32000,
+      2,
+      "truncated"
+    ],
+    [
+      "adpcm_thp",
+      32000,
+      2,
+      "wrong_lane_size"
+    ],
+    [
+      "adpcm_thp",
+      32000,
+      2,
+      "wrong_samples"
+    ],
+    [
+      "adpcm_thp",
+      32000,
+      2,
+      "bad_predictor"
+    ],
+    [
+      "adpcm_thp",
+      32000,
+      2,
+      "bad_scale"
+    ],
+    [
+      "adpcm_thp",
+      32000,
+      2,
+      "coeff_bound"
+    ],
+    [
+      "adpcm_thp",
+      32000,
+      2,
+      "unsupported_rate"
+    ],
+    [
+      "adpcm_thp",
+      32000,
+      2,
+      "unsupported_channels"
+    ],
+    [
+      "adpcm_thp",
+      32000,
+      2,
+      "coded_cap"
+    ],
+    [
+      "adpcm_thp",
+      44100,
+      1,
+      "truncated"
+    ],
+    [
+      "adpcm_thp",
+      44100,
+      1,
+      "wrong_lane_size"
+    ],
+    [
+      "adpcm_thp",
+      44100,
+      1,
+      "wrong_samples"
+    ],
+    [
+      "adpcm_thp",
+      44100,
+      1,
+      "bad_predictor"
+    ],
+    [
+      "adpcm_thp",
+      44100,
+      1,
+      "bad_scale"
+    ],
+    [
+      "adpcm_thp",
+      44100,
+      1,
+      "coeff_bound"
+    ],
+    [
+      "adpcm_thp",
+      44100,
+      1,
+      "unsupported_rate"
+    ],
+    [
+      "adpcm_thp",
+      44100,
+      1,
+      "unsupported_channels"
+    ],
+    [
+      "adpcm_thp",
+      44100,
+      1,
+      "coded_cap"
+    ],
+    [
+      "adpcm_thp",
+      44100,
+      2,
+      "truncated"
+    ],
+    [
+      "adpcm_thp",
+      44100,
+      2,
+      "wrong_lane_size"
+    ],
+    [
+      "adpcm_thp",
+      44100,
+      2,
+      "wrong_samples"
+    ],
+    [
+      "adpcm_thp",
+      44100,
+      2,
+      "bad_predictor"
+    ],
+    [
+      "adpcm_thp",
+      44100,
+      2,
+      "bad_scale"
+    ],
+    [
+      "adpcm_thp",
+      44100,
+      2,
+      "coeff_bound"
+    ],
+    [
+      "adpcm_thp",
+      44100,
+      2,
+      "unsupported_rate"
+    ],
+    [
+      "adpcm_thp",
+      44100,
+      2,
+      "unsupported_channels"
+    ],
+    [
+      "adpcm_thp",
+      44100,
+      2,
+      "coded_cap"
+    ],
+    [
+      "adpcm_thp",
+      48000,
+      1,
+      "truncated"
+    ],
+    [
+      "adpcm_thp",
+      48000,
+      1,
+      "wrong_lane_size"
+    ],
+    [
+      "adpcm_thp",
+      48000,
+      1,
+      "wrong_samples"
+    ],
+    [
+      "adpcm_thp",
+      48000,
+      1,
+      "bad_predictor"
+    ],
+    [
+      "adpcm_thp",
+      48000,
+      1,
+      "bad_scale"
+    ],
+    [
+      "adpcm_thp",
+      48000,
+      1,
+      "coeff_bound"
+    ],
+    [
+      "adpcm_thp",
+      48000,
+      1,
+      "unsupported_rate"
+    ],
+    [
+      "adpcm_thp",
+      48000,
+      1,
+      "unsupported_channels"
+    ],
+    [
+      "adpcm_thp",
+      48000,
+      1,
+      "coded_cap"
+    ],
+    [
+      "adpcm_thp",
+      48000,
+      2,
+      "truncated"
+    ],
+    [
+      "adpcm_thp",
+      48000,
+      2,
+      "wrong_lane_size"
+    ],
+    [
+      "adpcm_thp",
+      48000,
+      2,
+      "wrong_samples"
+    ],
+    [
+      "adpcm_thp",
+      48000,
+      2,
+      "bad_predictor"
+    ],
+    [
+      "adpcm_thp",
+      48000,
+      2,
+      "bad_scale"
+    ],
+    [
+      "adpcm_thp",
+      48000,
+      2,
+      "coeff_bound"
+    ],
+    [
+      "adpcm_thp",
+      48000,
+      2,
+      "unsupported_rate"
+    ],
+    [
+      "adpcm_thp",
+      48000,
+      2,
+      "unsupported_channels"
+    ],
+    [
+      "adpcm_thp",
+      48000,
+      2,
+      "coded_cap"
+    ],
+    [
+      "adpcm_thp_le",
+      32000,
+      1,
+      "truncated"
+    ],
+    [
+      "adpcm_thp_le",
+      32000,
+      1,
+      "wrong_lane_size"
+    ],
+    [
+      "adpcm_thp_le",
+      32000,
+      1,
+      "wrong_samples"
+    ],
+    [
+      "adpcm_thp_le",
+      32000,
+      1,
+      "bad_predictor"
+    ],
+    [
+      "adpcm_thp_le",
+      32000,
+      1,
+      "bad_scale"
+    ],
+    [
+      "adpcm_thp_le",
+      32000,
+      1,
+      "coeff_bound"
+    ],
+    [
+      "adpcm_thp_le",
+      32000,
+      1,
+      "unsupported_rate"
+    ],
+    [
+      "adpcm_thp_le",
+      32000,
+      1,
+      "unsupported_channels"
+    ],
+    [
+      "adpcm_thp_le",
+      32000,
+      1,
+      "coded_cap"
+    ],
+    [
+      "adpcm_thp_le",
+      32000,
+      2,
+      "truncated"
+    ],
+    [
+      "adpcm_thp_le",
+      32000,
+      2,
+      "wrong_lane_size"
+    ],
+    [
+      "adpcm_thp_le",
+      32000,
+      2,
+      "wrong_samples"
+    ],
+    [
+      "adpcm_thp_le",
+      32000,
+      2,
+      "bad_predictor"
+    ],
+    [
+      "adpcm_thp_le",
+      32000,
+      2,
+      "bad_scale"
+    ],
+    [
+      "adpcm_thp_le",
+      32000,
+      2,
+      "coeff_bound"
+    ],
+    [
+      "adpcm_thp_le",
+      32000,
+      2,
+      "unsupported_rate"
+    ],
+    [
+      "adpcm_thp_le",
+      32000,
+      2,
+      "unsupported_channels"
+    ],
+    [
+      "adpcm_thp_le",
+      32000,
+      2,
+      "coded_cap"
+    ],
+    [
+      "adpcm_thp_le",
+      44100,
+      1,
+      "truncated"
+    ],
+    [
+      "adpcm_thp_le",
+      44100,
+      1,
+      "wrong_lane_size"
+    ],
+    [
+      "adpcm_thp_le",
+      44100,
+      1,
+      "wrong_samples"
+    ],
+    [
+      "adpcm_thp_le",
+      44100,
+      1,
+      "bad_predictor"
+    ],
+    [
+      "adpcm_thp_le",
+      44100,
+      1,
+      "bad_scale"
+    ],
+    [
+      "adpcm_thp_le",
+      44100,
+      1,
+      "coeff_bound"
+    ],
+    [
+      "adpcm_thp_le",
+      44100,
+      1,
+      "unsupported_rate"
+    ],
+    [
+      "adpcm_thp_le",
+      44100,
+      1,
+      "unsupported_channels"
+    ],
+    [
+      "adpcm_thp_le",
+      44100,
+      1,
+      "coded_cap"
+    ],
+    [
+      "adpcm_thp_le",
+      44100,
+      2,
+      "truncated"
+    ],
+    [
+      "adpcm_thp_le",
+      44100,
+      2,
+      "wrong_lane_size"
+    ],
+    [
+      "adpcm_thp_le",
+      44100,
+      2,
+      "wrong_samples"
+    ],
+    [
+      "adpcm_thp_le",
+      44100,
+      2,
+      "bad_predictor"
+    ],
+    [
+      "adpcm_thp_le",
+      44100,
+      2,
+      "bad_scale"
+    ],
+    [
+      "adpcm_thp_le",
+      44100,
+      2,
+      "coeff_bound"
+    ],
+    [
+      "adpcm_thp_le",
+      44100,
+      2,
+      "unsupported_rate"
+    ],
+    [
+      "adpcm_thp_le",
+      44100,
+      2,
+      "unsupported_channels"
+    ],
+    [
+      "adpcm_thp_le",
+      44100,
+      2,
+      "coded_cap"
+    ],
+    [
+      "adpcm_thp_le",
+      48000,
+      1,
+      "truncated"
+    ],
+    [
+      "adpcm_thp_le",
+      48000,
+      1,
+      "wrong_lane_size"
+    ],
+    [
+      "adpcm_thp_le",
+      48000,
+      1,
+      "wrong_samples"
+    ],
+    [
+      "adpcm_thp_le",
+      48000,
+      1,
+      "bad_predictor"
+    ],
+    [
+      "adpcm_thp_le",
+      48000,
+      1,
+      "bad_scale"
+    ],
+    [
+      "adpcm_thp_le",
+      48000,
+      1,
+      "coeff_bound"
+    ],
+    [
+      "adpcm_thp_le",
+      48000,
+      1,
+      "unsupported_rate"
+    ],
+    [
+      "adpcm_thp_le",
+      48000,
+      1,
+      "unsupported_channels"
+    ],
+    [
+      "adpcm_thp_le",
+      48000,
+      1,
+      "coded_cap"
+    ],
+    [
+      "adpcm_thp_le",
+      48000,
+      2,
+      "truncated"
+    ],
+    [
+      "adpcm_thp_le",
+      48000,
+      2,
+      "wrong_lane_size"
+    ],
+    [
+      "adpcm_thp_le",
+      48000,
+      2,
+      "wrong_samples"
+    ],
+    [
+      "adpcm_thp_le",
+      48000,
+      2,
+      "bad_predictor"
+    ],
+    [
+      "adpcm_thp_le",
+      48000,
+      2,
+      "bad_scale"
+    ],
+    [
+      "adpcm_thp_le",
+      48000,
+      2,
+      "coeff_bound"
+    ],
+    [
+      "adpcm_thp_le",
+      48000,
+      2,
+      "unsupported_rate"
+    ],
+    [
+      "adpcm_thp_le",
+      48000,
+      2,
+      "unsupported_channels"
+    ],
+    [
+      "adpcm_thp_le",
+      48000,
+      2,
+      "coded_cap"
+    ]
+  ],
+  "candidate": "aaba3ba8e71f7901163d6999e93f62d2c8323f5cbd0d58418fff7f05f538788b",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+}

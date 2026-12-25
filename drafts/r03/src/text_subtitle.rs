@@ -21,7 +21,7 @@ fn cap()->MediaError { MediaError::new(ErrorKind::ResourceLimit,"subtitle text e
 fn state()->MediaError { MediaError::new(ErrorKind::InvalidState,"invalid subtitle session state") }
 
 #[derive(Clone,Copy,Debug,Eq,PartialEq)]
-enum Syntax { SubRip, WebVtt, MovText, RawText, Ass, Ttml, MicroDvd, SubViewer, Mpl2, Pjs, SubViewer1, VPlayer, Stl }
+enum Syntax { SubRip, WebVtt, MovText, RawText, Ass, Ttml, MicroDvd, SubViewer, Mpl2, Pjs, SubViewer1, VPlayer, Stl, Sami }
 /// Normal form of a supported tx3g sample description: default white Arial
 /// 16, black background, default positioning; no track-specific styling.
 pub const TX3G_DEFAULT:[u8;48]=[0,0,0,0,1,255,0,0,0,255,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,16,255,255,255,255,0,0,0,18,102,116,97,98,0,1,0,1,5,65,114,105,97,108];
@@ -30,7 +30,7 @@ fn tx3g_config(data:&[u8])->bool {
     tail.is_empty() || (tail.len()==20 && tail[..8]==*b"\0\0\0\x14btrt")
 }
 impl Syntax {
-    fn name(self)->&'static str { match self { Self::SubRip=>"subrip",Self::WebVtt=>"webvtt",Self::MovText=>"mov_text",Self::RawText=>"text",Self::Ass=>"ass",Self::Ttml=>"ttml",Self::MicroDvd=>"microdvd",Self::SubViewer=>"subviewer",Self::Mpl2=>"mpl2",Self::Pjs=>"pjs",Self::SubViewer1=>"subviewer1",Self::VPlayer=>"vplayer",Self::Stl=>"stl" } }
+    fn name(self)->&'static str { match self { Self::SubRip=>"subrip",Self::WebVtt=>"webvtt",Self::MovText=>"mov_text",Self::RawText=>"text",Self::Ass=>"ass",Self::Ttml=>"ttml",Self::MicroDvd=>"microdvd",Self::SubViewer=>"subviewer",Self::Mpl2=>"mpl2",Self::Pjs=>"pjs",Self::SubViewer1=>"subviewer1",Self::VPlayer=>"vplayer",Self::Stl=>"stl",Self::Sami=>"sami" } }
 }
 fn checked_utf8(raw:&[u8])->Result<&str> {
     if raw.len()>MAX_TEXT_BYTES {return Err(cap());}
@@ -78,6 +78,21 @@ fn ttml_fragment(raw:&[u8])->Result<Vec<u8>> {
     out.extend_from_slice(prefix);
     for &b in raw{match b{b'&'=>out.extend_from_slice(b"&amp;"),b'<'=>out.extend_from_slice(b"&lt;"),b'>'=>out.extend_from_slice(b"&gt;"),b'\n'=>out.extend_from_slice(b"<br/>"),_=>out.push(b)}}
     out.extend_from_slice(suffix);Ok(out)
+}
+// Canonical unstyled SAMI document prologue, one paragraph per timed sync.
+const SAMI_HEADER:&[u8]=b"<SAMI>\n<BODY>\n";
+fn sami_cue(raw:&[u8],pts:i64)->Result<Vec<u8>> {
+    let v=checked_utf8(raw)?;
+    let (start,body)=v.strip_prefix("<SYNC Start=").and_then(|s|s.split_once("><P>")).ok_or_else(||unsup("expected canonical SAMI sync and paragraph"))?;
+    if start.is_empty()||start.len()>19||!start.bytes().all(|c|c.is_ascii_digit())||start.len()>1&&start.starts_with('0')||start.parse::<i64>().ok()!=Some(pts) {return Err(bad("SAMI Start differs from packet PTS"))}
+    let body=body.strip_suffix('\n').ok_or_else(||bad("SAMI packet lacks closing line feed"))?;
+    let mut out=Vec::new();out.try_reserve_exact(body.len()).map_err(|_|cap())?;
+    for (i,line) in body.split("<br>").enumerate(){
+        plain(line)?;
+        if line.contains("  ")||!line.chars().all(|c|c.is_alphanumeric()||" .,!?:;'-".contains(c)){return Err(unsup("SAMI styles, entities or noncanonical text"));}
+        if i!=0{out.push(b'\n')}out.extend_from_slice(line.as_bytes());
+    }
+    Ok(out)
 }
 fn convert(syntax:Syntax,direction:Direction,raw:&[u8])->Result<Vec<u8>> {
     if matches!(syntax,Syntax::SubViewer|Syntax::Mpl2|Syntax::Pjs|Syntax::SubViewer1|Syntax::VPlayer|Syntax::Stl) {
@@ -163,10 +178,10 @@ struct Native {syntax:Syntax,budget:MemoryBudget,clock:TimeBase}
 impl Native {
     fn supported(&self,c:&OpenConfig,d:Direction)->bool{
         let s=c.stream();
-        c.direction()==d&&(self.syntax!=Syntax::Ttml||d==Direction::Encode)&&(!matches!(self.syntax,Syntax::MicroDvd|Syntax::SubViewer|Syntax::Mpl2|Syntax::Pjs|Syntax::SubViewer1|Syntax::VPlayer|Syntax::Stl)||d==Direction::Decode)&&c.threads()==1&&c.options().is_none()&&s.kind()==MediaKind::Subtitle
+        c.direction()==d&&(self.syntax!=Syntax::Ttml||d==Direction::Encode)&&(!matches!(self.syntax,Syntax::Sami|Syntax::MicroDvd|Syntax::SubViewer|Syntax::Mpl2|Syntax::Pjs|Syntax::SubViewer1|Syntax::VPlayer|Syntax::Stl)||d==Direction::Decode)&&c.threads()==1&&c.options().is_none()&&s.kind()==MediaKind::Subtitle
           &&s.codec_name()==self.syntax.name()&&s.time_base().is_some_and(|x|x.num()==1 && if self.syntax==Syntax::MicroDvd{x.den()==25}else if matches!(self.syntax,Syntax::Mpl2|Syntax::Pjs){x.den()==10}else if self.syntax==Syntax::SubViewer1{x.den()==1}else if matches!(self.syntax,Syntax::VPlayer|Syntax::Stl){x.den()==100}else{x.den()==1000 || (matches!(self.syntax,Syntax::MovText|Syntax::RawText|Syntax::Ttml) && x.den()==1_000_000)})
           &&(if self.syntax==Syntax::MovText {s.extradata().is_some_and(|b|tx3g_config(b.as_slice()))
-             &&s.codec_tag().is_none_or(|t|t==u32::from_le_bytes(*b"tx3g"))} else if self.syntax==Syntax::Ass {s.extradata().is_some_and(|b|ass_config(b.as_slice()))&&s.codec_tag().is_none()} else if self.syntax==Syntax::RawText {s.extradata().is_none()&&s.codec_tag().is_none_or(|t|t==u32::from_le_bytes(*b"UTF8"))}else{s.extradata().is_none()&&s.codec_tag().is_none()})&&s.metadata().is_empty()&&s.side_data().is_empty()
+             &&s.codec_tag().is_none_or(|t|t==u32::from_le_bytes(*b"tx3g"))} else if self.syntax==Syntax::Ass {s.extradata().is_some_and(|b|ass_config(b.as_slice()))&&s.codec_tag().is_none()} else if self.syntax==Syntax::Sami {s.extradata().is_some_and(|b|b.as_slice()==SAMI_HEADER)&&s.codec_tag().is_none()} else if self.syntax==Syntax::RawText {s.extradata().is_none()&&s.codec_tag().is_none_or(|t|t==u32::from_le_bytes(*b"UTF8"))}else{s.extradata().is_none()&&s.codec_tag().is_none()})&&s.metadata().is_empty()&&s.side_data().is_empty()
           &&s.params().is_some_and(|p|matches!(p.media,MediaParams::Subtitle)&&p.coding==Default::default())
     }
     fn decode(&self,input:&Packet)->Result<Frame>{
@@ -174,7 +189,7 @@ impl Native {
         if input.dts().is_some_and(|x|x!=p)||input.flags().corrupt||input.flags().discard
           ||!input.side_data().is_empty()||!input.metadata().is_empty(){return Err(unsup("cue packet timing/annotations cannot be represented"));}
         let body=if self.syntax==Syntax::MovText && input.payload().as_slice()==[0,0] { CueBody::Clear }else{
-            let bytes=convert(self.syntax,Direction::Decode,input.payload().as_slice())?;
+            let bytes=if self.syntax==Syntax::Sami{sami_cue(input.payload().as_slice(),p.ticks())?}else{convert(self.syntax,Direction::Decode,input.payload().as_slice())?};
             CueBody::Text(CueText::from_utf8(if self.syntax==Syntax::Ass{TextFormat::Ass}else{TextFormat::Plain},&self.budget,&bytes)?)
         };
         Ok(Frame::Subtitle(SubtitleCue::new(input.stream(),input.epoch(),Some(p),body,FrameAnnotations::new(Some(d),Default::default())?)))
@@ -222,10 +237,10 @@ macro_rules! factory {
 factory!(DecodeFactory,DecodeBackend,Packet,Decode,decode);
 factory!(EncodeFactory,EncodeBackend,Frame,Encode,encode);
 pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{
-    for syntax in [Syntax::SubRip,Syntax::WebVtt,Syntax::MovText,Syntax::RawText,Syntax::Ass,Syntax::Ttml,Syntax::MicroDvd,Syntax::SubViewer,Syntax::Mpl2,Syntax::Pjs,Syntax::SubViewer1,Syntax::VPlayer,Syntax::Stl] {
+    for syntax in [Syntax::SubRip,Syntax::WebVtt,Syntax::MovText,Syntax::RawText,Syntax::Ass,Syntax::Ttml,Syntax::MicroDvd,Syntax::SubViewer,Syntax::Mpl2,Syntax::Pjs,Syntax::SubViewer1,Syntax::VPlayer,Syntax::Stl,Syntax::Sami] {
         let f=Native{syntax,budget:budget.clone(),clock:TimeBase::new(1,1000)?};
         for (dir,op,fac) in [("decode",Operation::Decode,Factory::Decode(Box::new(f.clone()))),("encode",Operation::Encode,Factory::Encode(Box::new(f)))] {
-            if syntax==Syntax::Ttml&&op==Operation::Decode||matches!(syntax,Syntax::MicroDvd|Syntax::SubViewer|Syntax::Mpl2|Syntax::Pjs|Syntax::SubViewer1|Syntax::VPlayer|Syntax::Stl)&&op==Operation::Encode{continue}
+            if syntax==Syntax::Ttml&&op==Operation::Decode||matches!(syntax,Syntax::Sami|Syntax::MicroDvd|Syntax::SubViewer|Syntax::Mpl2|Syntax::Pjs|Syntax::SubViewer1|Syntax::VPlayer|Syntax::Stl)&&op==Operation::Encode{continue}
             b.register(Capability::new(format!("native.{}.{}",syntax.name(),dir),syntax.name().into(),vec![],
                MediaKind::Subtitle,op,Provider::NativeRust,env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?,fac)?;
         }
@@ -240,7 +255,7 @@ pub fn fixture(codec:&str,direction:Direction,pts_ms:i64,duration_ms:i64,input:&
     let pts=Some(Timestamp::new(pts_ms,ms));let duration=Some(Timestamp::new(duration_ms,ms));
     let stream=StreamDesc::new(id,ep,MediaKind::Subtitle,codec,StreamOptions{
         time_base:Some(ms),params:Some(CodecParams::unspecified(MediaKind::Subtitle)),
-        extradata:if codec=="mov_text"{Some(SharedBytes::copy_from_slice(&MemoryBudget::new(48),&TX3G_DEFAULT)?)}else if codec=="ass"{Some(SharedBytes::copy_from_slice(&MemoryBudget::new(ASS_DEFAULT.len()),ASS_DEFAULT)?)}else{None},..Default::default()})?;
+        extradata:if codec=="sami"{Some(SharedBytes::copy_from_slice(&MemoryBudget::new(SAMI_HEADER.len()),SAMI_HEADER)?)}else if codec=="mov_text"{Some(SharedBytes::copy_from_slice(&MemoryBudget::new(48),&TX3G_DEFAULT)?)}else if codec=="ass"{Some(SharedBytes::copy_from_slice(&MemoryBudget::new(ASS_DEFAULT.len()),ASS_DEFAULT)?)}else{None},..Default::default()})?;
     let cfg=OpenConfig::new(stream,direction,BackendPolicy::Exact(Provider::NativeRust),1)?;
     let budget=MemoryBudget::new(2*MAX_TEXT_BYTES);
     let mut cat=CatalogBuilder::new();register(&mut cat,&budget)?;let cat=cat.freeze();
@@ -295,6 +310,23 @@ mod tests{
             assert_eq!(fixture(n,Direction::Decode,-125,1625,&packet).unwrap(),text);
         }
         assert!(fixture("ass",Direction::Decode,0,100,text).is_err());
+    }
+    #[test]fn sami_negotiation_requires_bare_document_header(){
+        let clock=ms(1).base();
+        let f=Native{syntax:Syntax::Sami,budget:MemoryBudget::new(2048),clock};
+        let make=|extra,tb| OpenConfig::new(StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Subtitle,"sami",
+            StreamOptions{time_base:Some(tb),extradata:extra,params:Some(CodecParams::unspecified(MediaKind::Subtitle)),..Default::default()}).unwrap(),
+            Direction::Decode,BackendPolicy::Exact(Provider::NativeRust),1).unwrap();
+        assert!(f.supported(&make(Some(bytes(SAMI_HEADER)),clock),Direction::Decode));
+        assert!(!f.supported(&make(None,clock),Direction::Decode));
+        assert!(!f.supported(&make(Some(bytes(b"<SAMI><STYLE>")),clock),Direction::Decode));
+        assert!(!f.supported(&make(Some(bytes(SAMI_HEADER)),TimeBase::new(1,100).unwrap()),Direction::Decode));
+    }
+    #[test]fn sami_plain_sync_packets(){
+        let raw=b"<SYNC Start=123><P>Hello<br>World\n";
+        assert_eq!(fixture("sami",Direction::Decode,123,100,raw).unwrap(),b"Hello\nWorld");
+        assert!(fixture("sami",Direction::Decode,124,100,raw).is_err());
+        assert!(fixture("sami",Direction::Encode,123,100,b"Hello").is_err());
     }
     #[test]fn older_subtitle_plain_packets(){
         for n in ["subviewer1","vplayer","stl"]{

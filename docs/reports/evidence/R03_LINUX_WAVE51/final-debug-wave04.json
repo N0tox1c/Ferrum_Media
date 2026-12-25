@@ -1,0 +1,229 @@
+{
+  "scope": "R03 wave04 narrow legacy/image/BSF cross-read; no release acceptance",
+  "binary_sha256": {
+    "candidate": "72f7f27560e1d8ea354687d3eb527838b9eb4b4ec55ce60beda3b9b8f6b5b2cf",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "checks": [
+    {
+      "name": "targa:gray",
+      "result": "PASS",
+      "pixel_crossread": [
+        {
+          "w": 1,
+          "h": 1,
+          "pixel_sha256": "4a64a107f0cb32536e5bce6c98c393db21cca7f4ea187ba8c4dca8b51d4ea80a",
+          "native_bytes": 45,
+          "reference_bytes": 45
+        },
+        {
+          "w": 5,
+          "h": 3,
+          "pixel_sha256": "fd15652bf4c6dd567984fc47f662067b7ec13a746fc1be3b322e9481e2e53f52",
+          "native_bytes": 58,
+          "reference_bytes": 58
+        },
+        {
+          "w": 129,
+          "h": 7,
+          "pixel_sha256": "d931a36d403a8101f50ccbd80e5d46431e34589f0d53cbd2a0a1cdae7f7baf0d",
+          "native_bytes": 580,
+          "reference_bytes": 580
+        }
+      ]
+    },
+    {
+      "name": "targa:bgr24",
+      "result": "PASS",
+      "pixel_crossread": [
+        {
+          "w": 1,
+          "h": 1,
+          "pixel_sha256": "10d083af91c061f2c89df71ee6928f959756b77c1ad17aa2383457da90524293",
+          "native_bytes": 47,
+          "reference_bytes": 47
+        },
+        {
+          "w": 5,
+          "h": 3,
+          "pixel_sha256": "217c06fbabd0970253e1c59cd4761c9a7ed1ed515e150361bbafef0414faba86",
+          "native_bytes": 80,
+          "reference_bytes": 80
+        },
+        {
+          "w": 129,
+          "h": 7,
+          "pixel_sha256": "bb8300c2a8fc6861a335ee5fdeb8982d20a2f49d292522e09377e69e722e9b3f",
+          "native_bytes": 1624,
+          "reference_bytes": 1624
+        }
+      ]
+    },
+    {
+      "name": "targa:bgra",
+      "result": "PASS",
+      "pixel_crossread": [
+        {
+          "w": 1,
+          "h": 1,
+          "pixel_sha256": "82ef6f9e48bcbdf232db1d5c5c6e8f390156f5305b35d4b32f75fc92c8126a32",
+          "native_bytes": 48,
+          "reference_bytes": 48
+        },
+        {
+          "w": 5,
+          "h": 3,
+          "pixel_sha256": "f4003fc491b6685e4e4047d581b13e9affedd18d936f9238ac8c6ebd8b234979",
+          "native_bytes": 91,
+          "reference_bytes": 91
+        },
+        {
+          "w": 129,
+          "h": 7,
+          "pixel_sha256": "bc124abf12badde5d8cd3186a1032394d81902ae61749945425f5650ddd06739",
+          "native_bytes": 2146,
+          "reference_bytes": 2146
+        }
+      ]
+    },
+    {
+      "name": "tiff:gray",
+      "result": "PASS",
+      "pixel_crossread": [
+        {
+          "w": 1,
+          "h": 1,
+          "pixel_sha256": "4a64a107f0cb32536e5bce6c98c393db21cca7f4ea187ba8c4dca8b51d4ea80a",
+          "native_bytes": 187,
+          "reference_bytes": 188
+        },
+        {
+          "w": 5,
+          "h": 3,
+          "pixel_sha256": "fd15652bf4c6dd567984fc47f662067b7ec13a746fc1be3b322e9481e2e53f52",
+          "native_bytes": 200,
+          "reference_bytes": 200
+        },
+        {
+          "w": 129,
+          "h": 7,
+          "pixel_sha256": "d931a36d403a8101f50ccbd80e5d46431e34589f0d53cbd2a0a1cdae7f7baf0d",
+          "native_bytes": 722,
+          "reference_bytes": 722
+        }
+      ]
+    },
+    {
+      "name": "tiff:rgb24",
+      "result": "PASS",
+      "pixel_crossread": [
+        {
+          "w": 1,
+          "h": 1,
+          "pixel_sha256": "10d083af91c061f2c89df71ee6928f959756b77c1ad17aa2383457da90524293",
+          "native_bytes": 194,
+          "reference_bytes": 194
+        },
+        {
+          "w": 5,
+          "h": 3,
+          "pixel_sha256": "217c06fbabd0970253e1c59cd4761c9a7ed1ed515e150361bbafef0414faba86",
+          "native_bytes": 226,
+          "reference_bytes": 226
+        },
+        {
+          "w": 129,
+          "h": 7,
+          "pixel_sha256": "bb8300c2a8fc6861a335ee5fdeb8982d20a2f49d292522e09377e69e722e9b3f",
+          "native_bytes": 1780,
+          "reference_bytes": 1780
+        }
+      ]
+    },
+    {
+      "name": "gif:still-opaque",
+      "result": "PASS",
+      "gray_both_directions": [
+        {
+          "w": 1,
+          "h": 1,
+          "native_bytes": 35,
+          "reference_bytes": 807,
+          "pixel_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c"
+        },
+        {
+          "w": 17,
+          "h": 5,
+          "native_bytes": 498,
+          "reference_bytes": 901,
+          "pixel_sha256": "c66d3d5bee712e2833ab83d0c24b9ea62fd47068434c8f3d9b3ed1f4669b1f7f"
+        },
+        {
+          "w": 129,
+          "h": 7,
+          "native_bytes": 1464,
+          "reference_bytes": 1472,
+          "pixel_sha256": "ab16724289ceac36187fe644d1670b6de342ea71bfecbe1f41b8f75a173f7d71"
+        },
+        {
+          "w": 257,
+          "h": 257,
+          "native_bytes": 91633,
+          "reference_bytes": 91646,
+          "pixel_sha256": "2b9e87b4138c79f7f978fe7dd2760a0ae65a05f0589052ce3d850aacd8fcd3a8"
+        }
+      ],
+      "opaque_rgba_reference_decode_sha256": "73edd1fbc359bbf4d3a97b47e575be52aca2680206759a9e911ba58b9d808e0c"
+    },
+    {
+      "name": "adpcm_ms:1ch",
+      "result": "PASS",
+      "channels": 1,
+      "frames_per_block": 500,
+      "native_bytes": 256,
+      "rms_error_lsb": 11.939597983181846,
+      "ref_decoded_sha256": "65b63bc09c756bbe65efe7d8cf82e97080d0277848dbc40c71468e4c7540531e"
+    },
+    {
+      "name": "adpcm_ms:2ch",
+      "result": "PASS",
+      "channels": 2,
+      "frames_per_block": 244,
+      "native_bytes": 256,
+      "rms_error_lsb": 11.888312210449167,
+      "ref_decoded_sha256": "17148b68e6cfec77178de36ef31aa1306b56948015320e9925205c0a9fec26bf"
+    },
+    {
+      "name": "adpcm_ms:extreme-adaptation",
+      "result": "PASS",
+      "frames": 128,
+      "coded_bytes": 70,
+      "pcm_sha256": "e7e6e8e1cbf9d64cd59f314e236452d092ac7ad1be3ffef20b589a0421464e40"
+    },
+    {
+      "name": "hevc_mp4toannexb:main-three-au",
+      "result": "PASS",
+      "packets": 3,
+      "nals": 9,
+      "nal_types": [
+        32,
+        33,
+        34,
+        20,
+        1,
+        32,
+        33,
+        34,
+        21
+      ],
+      "pixel_sha256": "954f8d74bb08370c0b6427dd35a788da20e7a271d77fd9f7a079b98a79a2b6dc",
+      "pixel_bytes": 18432,
+      "fixture_generator_version": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+      "fixture_generator_sha256": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+    }
+  ],
+  "passed": 10,
+  "not_passed": 0,
+  "result": "PASS"
+}

@@ -36,6 +36,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     adpcm_sbpro47::register(&mut b,budget)?;
     adpcm_ea_r48::register(&mut b,budget)?;
     adpcm_ea49::register(&mut b,budget)?;
+    sdx2_51::register(&mut b,budget)?;
     adpcm_zork50::register(&mut b,budget)?;
     adpcm_amv18::register(&mut b,budget)?;
     adpcm_swf38::register(&mut b,budget)?;
@@ -110,6 +111,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     ape27::register(&mut b,budget)?;
     vp8_sequence_encode27::register(&mut b,budget)?;
     hevc_sequence_encode28::register(&mut b,budget)?;
+    hevc_pyramid_encode51::register(&mut b,budget)?;
     hevc_pyramid_encode50::register(&mut b,budget)?;
     mpeg4_ip28::register(&mut b,budget)?;
     mpeg4_ip_encode30::register(&mut b,budget)?;
@@ -206,6 +208,7 @@ pub mod adpcm_cunning46;
 pub mod adpcm_sbpro47;
 pub mod adpcm_ea_r48;
 pub mod adpcm_ea49;
+pub mod sdx2_51;
 pub mod adpcm_zork50;
 pub mod pbm15;
 pub mod sunrast15;
@@ -236,6 +239,7 @@ pub mod vbn22;
 
 pub mod dpx23;
 
+pub mod mszh51;
 pub mod v210x23;
 
 pub mod fits24;
@@ -275,6 +279,7 @@ pub mod text_bsf27;
 
 pub mod hevc_sequence_encode28;
 pub mod hevc_pyramid_encode50;
+pub mod hevc_pyramid_encode51;
 
 pub mod mpeg4_ip28;
 

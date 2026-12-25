@@ -72,7 +72,7 @@ impl ImageCodec{
     fn shape(self,cfg:&OpenConfig,direction:Direction)->Option<VideoShape>{
         let s=cfg.stream();
         if s.kind()!=MediaKind::Video||s.codec_name()!=self.name||cfg.direction()!=direction||cfg.threads()!=1
-            ||cfg.options().is_some()||s.extradata().is_some()||s.codec_tag().is_some()
+            ||cfg.options().is_some()||(if self.name=="mszh"{crate::mszh51::mode(s.extradata()?.as_slice()).is_none()}else{s.extradata().is_some()})||s.codec_tag().is_some()
             ||!s.metadata().is_empty()||!s.side_data().is_empty(){return None;}
         let p=s.params()?;
         if self.indexed_bmp {
@@ -91,6 +91,7 @@ impl ImageCodec{
             "dpx"=>crate::dpx23::supported(VideoShape{width:sz.width,height:sz.height,format}),
             "fits"=>crate::fits24::supported(VideoShape{width:sz.width,height:sz.height,format}),
             "avui"=>crate::avui24::supported(VideoShape{width:sz.width,height:sz.height,format}),
+            "mszh"=>direction==Direction::Decode&&v.nominal_fps.is_none()&&crate::mszh51::supported(VideoShape{width:sz.width,height:sz.height,format}),
             "v210x"=>direction==Direction::Decode&&crate::v210x23::supported(VideoShape{width:sz.width,height:sz.height,format}),
             "xbm"=>crate::xbm15::supported(VideoShape{width:sz.width,height:sz.height,format}),
             "xpm"=>direction==Direction::Decode&&crate::xpm21::supported(VideoShape{width:sz.width,height:sz.height,format}),
@@ -157,6 +158,7 @@ impl DecodeFactory for ImageFactory{
     fn probe(&self,cfg:&OpenConfig)->Result<Support>{Ok(if self.codec.shape(cfg,Direction::Decode).is_some(){Support::Supported}else{Support::Unsupported})}
     fn open(&self,cfg:&OpenConfig)->Result<Box<DecodeBackend>>{
         let shape=self.codec.shape(cfg,Direction::Decode).ok_or_else(||unsupported("unsupported image decode shape"))?;
+        let mszh_mode=cfg.stream().extradata().and_then(|x|crate::mszh51::mode(x.as_slice()));
         let c=self.codec;let budget=self.budget.clone();let clock=cfg.stream().time_base();
         Ok(Box::new(Slot{pending:None,ended:false,map:move|packet:&Packet|{
             if packet.flags().corrupt||packet.flags().discard||!packet.metadata().is_empty()||!packet.side_data().is_empty(){return Err(unsupported("unsupported image packet flags or annotations"));}
@@ -165,7 +167,7 @@ impl DecodeFactory for ImageFactory{
             // Scratch allocation is explicitly bounded by shape and codec limits.
             // Admission of immutable output backing is charged to shared core budget.
             if shape.bytes()?>budget.limit().saturating_sub(budget.used()){return Err(resource("decoded image exceeds remaining payload quota"));}
-            let out=c.decode(shape,packet.payload().as_slice())?;
+            let out=if let Some(mode)=mszh_mode{crate::mszh51::decode(shape,mode,packet.payload().as_slice())?}else{c.decode(shape,packet.payload().as_slice())?};
             if out.len()!=shape.bytes()?{return Err(invalid("image decoder returned unexpected extent"));}
             canonical_frame(shape,c.name,packet.stream(),packet.epoch(),packet.pts(),packet.duration(),SharedBytes::copy_from_slice(&budget,&out)?)
         }}))
@@ -211,6 +213,10 @@ pub fn register_images(builder:&mut CatalogBuilder,budget:&MemoryBudget)->Result
             MediaKind::Video,Operation::Decode,Provider::NativeRust,env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?,
             Factory::Decode(Box::new(f)))?;
     }
+    let mszh=ImageFactory{codec:ImageCodec{name:"mszh",indexed_bmp:false},budget:budget.clone()};
+    builder.register(Capability::new("native.mszh.decode".into(),"mszh".into(),vec![],
+        MediaKind::Video,Operation::Decode,Provider::NativeRust,env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?,
+        Factory::Decode(Box::new(mszh)))?;
     let v210x=ImageFactory{codec:ImageCodec{name:"v210x",indexed_bmp:false},budget:budget.clone()};
     builder.register(Capability::new("native.v210x.decode".into(),"v210x".into(),vec![],
         MediaKind::Video,Operation::Decode,Provider::NativeRust,env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?,

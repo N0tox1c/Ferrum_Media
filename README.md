@@ -818,3 +818,15 @@ Linux debug/release each 574/574 R03 Rust tests, 14,685/14,685 checks
 (5,739 grouped + 8,946 rejections); independent review PASS in scoped
 checks. Full R03 OPEN.
 See [Wave50 report](docs/reports/R03_PREPARATION_50.md).
+
+### R03 mainstream and professional codec wave 51 (isolated)
+
+268 mapped FFmpeg codec directions / 360 registered native profiles
+(269 distinct native directions including PSX E extension), 25 parser
+and 28 BSF. Added SDX2 DPCM, MSZH stored/LZ and SAMI D (+3 directions),
+HEVC Main hierarchical closed mini-GOP8 E, high-resolution APE3990
+and 73,728-block packets. No dependency lock or patch change, shared
+core and MP4 clip draft unchanged. Linux debug/release each 583/583
+Rust tests, 15,041/15,041 checks (5,953 grouped + 9,088 rejections);
+independent review PASS in scoped checks. Full R03 OPEN.
+See [Wave51 report](docs/reports/R03_PREPARATION_51.md).
