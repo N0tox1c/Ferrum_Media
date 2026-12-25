@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Native AVC High CABAC closed GOP with nonref B1; FFmpeg9.1 independent decode."""
+import argparse,hashlib,json,math,struct,subprocess,re
+from pathlib import Path
+from check_h264_sequence11 import sample, nal_units, Bits
+p=argparse.ArgumentParser(description=__doc__)
+for n in ('candidate','ffmpeg','ffprobe','candidate-sha','ffmpeg-sha','ffprobe-sha'):p.add_argument('--'+n,required=True)
+a=p.parse_args()
+def sha(b):return hashlib.sha256(b).hexdigest()
+for v,h in [(a.candidate,a.candidate_sha),(a.ffmpeg,a.ffmpeg_sha),(a.ffprobe,a.ffprobe_sha)]:assert sha(Path(v).read_bytes())==h
+def run(c,b=b'',ok=True,stderr=False):
+ r=subprocess.run(list(map(str,c)),input=b,capture_output=True,timeout=240)
+ if ok:assert r.returncode==0,(c,r.stderr.decode(errors='replace'))
+ else:assert r.returncode>0 and not r.stdout,(c,r.returncode)
+ return r.stderr if stderr else r.stdout
+for b,n in ((a.ffmpeg,'ffmpeg'),(a.ffprobe,'ffprobe')):assert run([b,'-version']).startswith((n+' version 9.1 ').encode())
+def rank(i):return 0 if i==0 else (i-1)//2*2+[2,1][(i-1)%2]
+cases=[];rejected=[]
+for w,h,n,static in [(32,32,5,True),(16,16,3,False),(64,48,9,False),(128,96,17,False)]:
+ extent=w*h*3//2;raw=b''.join(bytes([128])*extent if static else sample(w,h,i)for i in range(n))
+ packed=run([a.candidate,'h264-b-encode56',w,h,n],raw);p=0;packets=[];offset={};pos=0
+ for i in range(n):
+  t,d,key,k=struct.unpack_from('>qqBI',packed,p);assert (t,d,key)==(rank(i)-7,i-8,int(i==0)) and t>=d and 0<k<=524288
+  au=packed[p+21:p+21+k];assert len(au)==k;packets.append(au);offset[pos]=rank(i);pos+=k;p+=21+k
+ assert p==len(packed);annex=b''.join(packets)
+ meta=json.loads(run([a.ffprobe,'-v','error','-show_frames','-show_streams','-of','json','-f','h264','-i','pipe:0'],annex));s,=meta['streams'];frames=meta['frames'];assert len(frames)==n and (s['profile'],s['width'],s['height'],s['pix_fmt'])==('High',w,h,'yuv420p')
+ assert [(offset[int(f['pkt_pos'])],f['pict_type'],f['key_frame']) for f in frames]==[(i,'I' if i==0 else 'P' if i%2==0 else 'B',int(i==0)) for i in range(n)]
+ assert int(s['has_b_frames'])>=1
+ ref=run([a.ffmpeg,'-v','error','-xerror','-threads','1','-f','h264','-i','pipe:0','-pix_fmt','yuv420p','-f','rawvideo','-threads','1','pipe:1'],annex);assert len(ref)==len(raw)
+ got=run([a.candidate,"h264-b-reconstruct56",w,h,n],packed);assert got==ref,("native backend reconstruction mismatch",w,h,n)
+ peak=0;rms=0
+ for i in range(n):
+  off=i*extent
+  for k in (w*h,w*h//4,w*h//4):
+   e=[abs(x-y)for x,y in zip(raw[off:off+k],ref[off:off+k])];peak=max(peak,max(e));rms=max(rms,math.sqrt(sum(i*i for i in e)/k));off+=k
+ assert peak<=32 and rms<=6,(w,h,n,peak,rms)
+ if static:assert ref==raw and max(len(p)for p in packets[1:])<len(packets[0])
+ trace=run([a.ffmpeg,'-v','info','-f','h264','-i','pipe:0','-c','copy','-bsf:v','trace_headers','-f','null','-'],annex,stderr=True).decode(errors='replace')
+ cabac=len(re.findall(r'entropy_coding_mode_flag.*?= 1',trace));transform=len(re.findall(r'transform_8x8_mode_flag.*?= 1',trace));assert cabac>0 and transform>0
+ b_slices=len(re.findall(r'slice_type\s+\S+\s+= (?:1|6)\b',trace));assert b_slices==(n-1)//2,(b_slices,n)
+ mb=run([a.ffmpeg,'-v','debug','-debug','mb_type','-threads','1','-f','h264','-i','pipe:0','-f','null','-'],annex,stderr=True).decode(errors='replace')
+ b_rows=[];in_b=False
+ for line in mb.splitlines():
+  if 'New frame, type:' in line:in_b=line.rstrip().endswith(': B')
+  elif in_b:
+   row=re.match(r'\[h264[^]]+\]\s+\d+\s+([A-Za-z<>|+ -]+)$',line)
+   if row:b_rows.append(row.group(1))
+ direct=sum(x.count('d')+x.count('D')for x in b_rows)
+ bi=sum(x.count('X')for x in b_rows)
+ assert (not static or direct>0) and (w<64 or direct>0 and bi>0),('no observed direct/bidirectional B macroblocks',w,h,direct,bi)
+ cases.append(dict(native_reconstruction_exact=True,shape=[w,h],frames=n,b_frames=(n-1)//2,p_frames=(n-1)//2,reorder_depth=int(s['has_b_frames']),debug_direct_mb_observations=direct,debug_bidir_mb_observations=bi,cabac_flags=cabac,transform8x8_enabled_flags=transform,raw_bytes=len(ref),peak=peak,plane_rms=rms,au_sizes=[len(x)for x in packets],annexb_sha256=sha(annex),oracle_sha256=sha(ref)))
+for label,w,h,n,data in [('unaligned',34,32,3,bytes(34*32*9//2)),('over-shape',144,16,3,bytes(144*16*9//2)),('zero',16,16,0,b''),('over-count',16,16,19,bytes(384*19)),('even',16,16,4,bytes(384*4)),('no-b',16,16,1,bytes(384)),('short',32,32,3,bytes(32*32*9//2-1)),('trailing',32,32,3,bytes(32*32*9//2+1))]:
+ run([a.candidate,'h264-b-encode56',w,h,n],data,False);rejected.append(label)
+print(json.dumps(dict(profile='AVC High I420 CABAC closed single GOP B1, 25fps packet clock',candidate=a.candidate_sha,ffmpeg=a.ffmpeg_sha,ffprobe=a.ffprobe_sha,cases=cases,rejected=rejected)))

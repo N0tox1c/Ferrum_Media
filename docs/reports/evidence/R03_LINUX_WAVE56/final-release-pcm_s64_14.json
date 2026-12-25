@@ -1,0 +1,36 @@
+{
+  "profile": "pcm_s64le/be, signed 64-bit LE storage, 48kHz mono/stereo",
+  "candidate": "45f25c7bd26e55184777882e2689868b6d2bfea68020fae04c8aa444b7fe9522",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "codec": "pcm_s64le",
+      "channels": 1,
+      "lanes": 256,
+      "raw_sha": "1f3b55276233bc81e9f06bc2578e963b1eb141aabf0f009e4acdf573b9b893f7",
+      "wire_sha": "1f3b55276233bc81e9f06bc2578e963b1eb141aabf0f009e4acdf573b9b893f7"
+    },
+    {
+      "codec": "pcm_s64le",
+      "channels": 2,
+      "lanes": 256,
+      "raw_sha": "1f3b55276233bc81e9f06bc2578e963b1eb141aabf0f009e4acdf573b9b893f7",
+      "wire_sha": "1f3b55276233bc81e9f06bc2578e963b1eb141aabf0f009e4acdf573b9b893f7"
+    },
+    {
+      "codec": "pcm_s64be",
+      "channels": 1,
+      "lanes": 256,
+      "raw_sha": "1f3b55276233bc81e9f06bc2578e963b1eb141aabf0f009e4acdf573b9b893f7",
+      "wire_sha": "865c23a5e6fa7e0e3750adcd3cc56bb38bb4d8618138ded324b0cc189666a3e2"
+    },
+    {
+      "codec": "pcm_s64be",
+      "channels": 2,
+      "lanes": 256,
+      "raw_sha": "1f3b55276233bc81e9f06bc2578e963b1eb141aabf0f009e4acdf573b9b893f7",
+      "wire_sha": "865c23a5e6fa7e0e3750adcd3cc56bb38bb4d8618138ded324b0cc189666a3e2"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "profile": "Theora 3.2.1 macroblock-aligned I420 25fps I/P GOP8 q63; reconstructed reference motion search; explicit headers",
+  "hashes": {
+    "candidate": "45f25c7bd26e55184777882e2689868b6d2bfea68020fae04c8aa444b7fe9522",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+    "fixture_generator": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+  },
+  "cases": [
+    {
+      "name": "static",
+      "w": 32,
+      "h": 32,
+      "n": 2,
+      "inter": 1,
+      "closed_restart_count": 0,
+      "bytes": 3072,
+      "peak": 0,
+      "rms": 0.0,
+      "quality_peak": 0,
+      "quality_rms": 0.0,
+      "sha": "2c664f7abd176b17107b06e454362d8a642a77ce0a4a3bbd20a0d1729a625912"
+    },
+    {
+      "name": "translated",
+      "w": 64,
+      "h": 48,
+      "n": 9,
+      "inter": 7,
+      "closed_restart_count": 1,
+      "bytes": 41472,
+      "peak": 0,
+      "rms": 0.0,
+      "quality_peak": 8,
+      "quality_rms": 1.3610668218417927,
+      "sha": "9f3ebe6587c4637653fe0b0260a80d922bcf89ddae32fea92749b1645abcc1f9"
+    },
+    {
+      "name": "gradient",
+      "w": 96,
+      "h": 64,
+      "n": 17,
+      "inter": 14,
+      "closed_restart_count": 2,
+      "bytes": 156672,
+      "peak": 0,
+      "rms": 0.0,
+      "quality_peak": 8,
+      "quality_rms": 1.1326615926642574,
+      "sha": "6b664088dd25c14cc07ead47bd5ed453f8437af5fa18fed74ebcb08979c27dbe"
+    },
+    {
+      "name": "motion",
+      "w": 128,
+      "h": 80,
+      "n": 10,
+      "inter": 8,
+      "closed_restart_count": 1,
+      "bytes": 153600,
+      "peak": 0,
+      "rms": 0.0,
+      "quality_peak": 8,
+      "quality_rms": 1.3492836641158894,
+      "sha": "0cd39b74ac623884cfb0ac2c1cca2bcf215611243a32d674e7807990605464a5"
+    }
+  ],
+  "rejected": [
+    "short",
+    "odd",
+    "excess",
+    "zero"
+  ],
+  "frames": 38,
+  "inter": 30,
+  "bytes": 354816
+}

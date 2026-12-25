@@ -1,0 +1,96 @@
+{
+  "profile": "AV1 Main reduced-still independent decode",
+  "passed": 7,
+  "binaries": {
+    "candidate": "561974193745ec72dcf47c06da440a1bf7b1302d2309dac716ca38bd43244ecb",
+    "ffmpeg": "6b3bba63212e6ae3632a617609e80ecb31cea45e617e2f94cf6a50d496f1a662",
+    "ffprobe": "4da69380320160561dc58818162fade986acf1ba6b73a6d91a12e7be37bf4678"
+  },
+  "fixture_generator_sha256": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983",
+  "cases": [
+    {
+      "origin": "independent-libaom",
+      "crf": 20,
+      "shape": [
+        16,
+        16
+      ],
+      "samples": 384,
+      "packet_sha256": "faaa2c52c8528818c2484bdd526e477dd943f0dc1b96c3730c314c419791d94d",
+      "raw_sha256": "c369a9fbe8346db96e32083e358031b52f2d5dfc3778fe0b13e44e52fe73db28",
+      "result": "PASS"
+    },
+    {
+      "origin": "independent-libaom",
+      "crf": 30,
+      "shape": [
+        30,
+        18
+      ],
+      "samples": 810,
+      "packet_sha256": "2ccce69b1638d7687a6340a98b41c4606b2a8525b8ea27bf5387166f97763385",
+      "raw_sha256": "1fadabb901c66340dc24adebe72eab09086fe9287a02044721bb3d6ee7b0558a",
+      "result": "PASS"
+    },
+    {
+      "origin": "independent-libaom",
+      "crf": 28,
+      "shape": [
+        64,
+        64
+      ],
+      "samples": 6144,
+      "packet_sha256": "0cf1b80f4e8a434277208c4ff773c49d41689e3cbdb8ef71a2142e696ea385a2",
+      "raw_sha256": "d5c6d0aae40b78a3097411d18b351a7369d65e9dfb90ae32800a577e0a5fc536",
+      "result": "PASS"
+    },
+    {
+      "origin": "independent-libaom",
+      "crf": 35,
+      "shape": [
+        128,
+        96
+      ],
+      "samples": 18432,
+      "packet_sha256": "000554888ff895cb61194f30b41d9c496f3affee1adba3c39c3dff146826b969",
+      "raw_sha256": "0af744909c78bbfe70b0cc69a7155fefc63999e79d122937ad49ba24ea463cc4",
+      "result": "PASS"
+    },
+    {
+      "origin": "Ferrum-rav1e-still",
+      "input_sha256": "ebd843d3fd70a136430b03a752f7d355e5debbcbbf8a3d669f1e5d0c214a3209",
+      "shape": [
+        32,
+        32
+      ],
+      "samples": 1536,
+      "packet_sha256": "a9009013fe23287c2fd69cf06fc775965b388943b985a0a0ff68d436025ab698",
+      "raw_sha256": "503f785d804e93ac08f64980135d0c42d7c1cbf17ce2ea9968ee3c03694a80b7",
+      "result": "PASS"
+    },
+    {
+      "origin": "Ferrum-rav1e-still",
+      "input_sha256": "2cf379756fe380a02b10d16c6e7398f0514962a7a47d56504b55484a2f20091a",
+      "shape": [
+        62,
+        46
+      ],
+      "samples": 4278,
+      "packet_sha256": "5860e670acdb1cd33feb8621a5fbc70ed2eedd390ac111fde4b39fb5fe14c0c5",
+      "raw_sha256": "a98681a0a6bdc07ea6d25a366417e20d05097781ce1871012f4977c8c996899a",
+      "result": "PASS"
+    },
+    {
+      "origin": "Ferrum-rav1e-still",
+      "input_sha256": "bc25a29267e7bba66034c5d659be0db40d1e5e888ee799822f1146a986187866",
+      "shape": [
+        128,
+        64
+      ],
+      "samples": 12288,
+      "packet_sha256": "e79e2028a1f5498331ed58f760928b7aebe4391b9637309b96da9787e500a3a6",
+      "raw_sha256": "8f9d476fef9e993360d60ab60b5f4c99cc02db42003a153ab50f65b60c5bb7fe",
+      "result": "PASS"
+    }
+  ]
+}

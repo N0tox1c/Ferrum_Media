@@ -1,4 +1,5 @@
 //! DTS Core encoder: native pinned oxideav-dts, 24/32/48 kHz mono/stereo,
+//! plus 48 kHz quad(side)/32 kHz 5.0(side) explicitly named 1536 kbit/s profiles;
 //! 768 kbit/s raw BE. Exactly 512 input samples/frame; vendor has 1280
 //! samples of analysis lookahead, no extra coded samples for whole frames.
 //! Frame queues and per-epoch ingress bounded; no hidden partial padding.
@@ -26,20 +27,27 @@ fn state(s:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidState,s)}
 #[derive(Clone,Copy)]
 struct Profile{rate:u32,ch:u16,base:TimeBase}
 impl Profile {
- fn new(rate:u32,ch:u16)->Option<Self>{if !matches!(rate,24000|32000|48000)||!matches!(ch,1|2){return None}Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?})}
+ fn new(rate:u32,ch:u16)->Option<Self>{if !(matches!(rate,24000|32000|48000)&&matches!(ch,1|2)||rate==48000&&ch==4||rate==32000&&ch==5){return None}Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?})}
  fn probe(cfg:&OpenConfig)->Option<Self>{
   let s=cfg.stream();
   if s.kind()!=MediaKind::Audio||s.codec_name()!="dts"||cfg.direction()!=Direction::Encode||cfg.threads()!=1||cfg.options().is_some()||s.codec_tag().is_some()||s.extradata().is_some()||!s.metadata().is_empty()||!s.side_data().is_empty(){return None}
   let params=s.params()?;let MediaParams::Audio(a)=&params.media else{return None};let p=Self::new(a.sample_rate_hz?,a.channels?)?;
-  if a.sample_id!=Some(SampleId::S32Le)||a.packing!=Some(SamplePacking::Interleaved)||params.coding!=Default::default()||s.time_base()!=Some(p.base){return None}
+  if a.sample_id!=Some(SampleId::S32Le)||a.packing!=Some(SamplePacking::Interleaved)||params.coding!=p.coding()||s.time_base()!=Some(p.base){return None}
   Some(p)
  }
- fn packet_bytes(self)->usize{48000*PACKET_BYTES/self.rate as usize}
+ fn packet_bytes(self)->usize{(if self.ch>2{2}else{1})*48000*PACKET_BYTES/self.rate as usize}
  fn sfreq(self)->u8{match self.rate{24000=>12,32000=>3,48000=>13,_=>unreachable!()}}
- fn layout(self)->ChannelLayout{if self.ch==1{ChannelLayout::Mono}else{ChannelLayout::Stereo}}
+ fn coding(self)->fm_core::params::CodingHints{use fm_core::params::ProfileId;match self.ch{4=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("quad-side-1536kbps".into())),..Default::default()},5=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("5.0-side-1536kbps".into())),..Default::default()},_=>Default::default()}}
+ fn layout(self)->ChannelLayout{use fm_core::frame::Speaker::*;match self.ch{1=>ChannelLayout::Mono,2=>ChannelLayout::Stereo,4=>ChannelLayout::ordered(&[FrontLeft,FrontRight,SideLeft,SideRight]).unwrap(),5=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,SideLeft,SideRight]).unwrap(),_=>unreachable!()}}
+ fn amode(self)->u8{match self.ch{1=>0,2=>2,4=>8,5=>9,_=>unreachable!()}}
+ fn rate_index(self)->u8{if self.ch>2{24}else{15}}
+ fn bitrate(self)->u32{if self.ch>2{1536000}else{768000}}
+ // Codec plane order for AMODE9 is C,L,R,SL,SR; API order is FL,FR,FC,SL,SR.
+ fn lane(self,i:usize)->usize{if self.ch==5{[1,2,0,3,4][i]}else{i}}
+
  fn backend(self)->Result<dts::CoreEncoder>{
   let c=dts::EncoderConfig::new(self.rate,usize::from(self.ch)).map_err(|_|no("DTS encoder config"))?
-   .with_filter(dts::FilterBankSelection::NonPerfectReconstruction).with_adpcm(false);
+   .with_filter(dts::FilterBankSelection::NonPerfectReconstruction).with_adpcm(false).with_bit_rate(self.bitrate()).map_err(|_|no("DTS bitrate"))?;
   let e=dts::CoreEncoder::new(c).map_err(|_|no("DTS Core encoder setup"))?;
   if e.frame_bytes()!=self.packet_bytes(){return Err(state("DTS configured packet extent"))}
   Ok(e)
@@ -60,7 +68,7 @@ impl Session {
   for (i,b) in v.into_iter().enumerate(){
    if b.len()!=self.p.packet_bytes(){return Err(bad("DTS encode packet extent"))}
    let h=dts::parse_frame_header(&b).map_err(|_|bad("DTS encoded frame header"))?;
-   if h.sync_word_encoding!=dts::SyncWordEncoding::RawBigEndian||h.frame_type!=dts::FrameType::Normal||h.sample_count_per_block!=32||h.blocks_per_frame!=15||h.frame_size_bytes!=self.p.packet_bytes() as u16||h.amode!=if self.p.ch==1{0}else{2}||h.sfreq_index!=self.p.sfreq()||h.rate_index!=15||h.crc_present||h.downmix||h.dynamic_range||h.time_stamp||h.aux_data||h.hdcd||h.ext_descr!=0||h.ext_coding||h.aspf||h.lfe!=dts::LfeMode::None||!h.predictor_history||h.multirate_inter||h.version!=7||h.copy_history!=0||h.source_pcm_resolution_index!=0||h.front_sum||h.surround_sum||h.dialog_normalization!=0{return Err(state("DTS emitted unexpected Core profile"))}
+   if h.sync_word_encoding!=dts::SyncWordEncoding::RawBigEndian||h.frame_type!=dts::FrameType::Normal||h.sample_count_per_block!=32||h.blocks_per_frame!=15||h.frame_size_bytes!=self.p.packet_bytes() as u16||h.amode!=self.p.amode()||h.sfreq_index!=self.p.sfreq()||h.rate_index!=self.p.rate_index()||h.crc_present||h.downmix||h.dynamic_range||h.time_stamp||h.aux_data||h.hdcd||h.ext_descr!=0||h.ext_coding||h.aspf||h.lfe!=dts::LfeMode::None||!h.predictor_history||h.multirate_inter||h.version!=7||h.copy_history!=0||h.source_pcm_resolution_index!=0||h.front_sum||h.surround_sum||h.dialog_normalization!=0{return Err(state("DTS emitted unexpected Core profile"))}
    let pts=origin.2.checked_add(((self.produced+i)*SAMPLES)as i64).ok_or_else(||bad("DTS packet PTS overflow"))?;
    let t=Timestamp::new(pts,self.p.base);
    out.push_back(Packet::new(origin.0,origin.1,SharedBytes::copy_from_slice(&self.budget,&b)?,
@@ -79,9 +87,9 @@ impl CodecBackend<Frame,Packet> for Session{
   if pts.base()!=self.p.base||f.duration()!=Some(Timestamp::new(SAMPLES as i64,self.p.base))||(origin.0,origin.1)!=(f.stream(),f.epoch())||origin.2.checked_add((self.sent*SAMPLES)as i64)!=Some(pts.ticks())||pts.ticks().checked_add(SAMPLES as i64).is_none(){return Err(bad("DTS sample clock or identity continuity requires reset"))}
   let expect=usize::from(self.sent-self.produced>=LOOK_FRAMES);
   self.check_budget(expect)?;
-  let mut raw=[[0.0f64;SAMPLES];2];
+  let mut raw=[[0.0f64;SAMPLES];5];
   for(i,b)in a.bytes().chunks_exact(4).enumerate(){raw[i%usize::from(self.p.ch)][i/usize::from(self.p.ch)]=f64::from(i32::from_le_bytes(b.try_into().unwrap()))/2147483648.0;}
-  let planes:Vec<&[f64]>=raw[..usize::from(self.p.ch)].iter().map(|x|x.as_slice()).collect();
+  let mut planes:Vec<&[f64]>=vec![&[];usize::from(self.p.ch)];for i in 0..planes.len(){planes[self.p.lane(i)]=&raw[i];}
   // Trial history isolates clock/state if allocator or codec fails.
   let mut trial=self.e.clone();let packets=std::panic::catch_unwind(std::panic::AssertUnwindSafe(||trial.push(&planes))).map_err(|_|bad("DTS encoder backend failure"))?.map_err(|_|bad("DTS encoder rejected PCM"))?;
   let out=self.make_packets(packets,expect,origin)?;
@@ -116,7 +124,7 @@ pub fn fixture(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{
  let block=4*SAMPLES*usize::from(channels);
  if input.is_empty()||input.len()%block!=0||input.len()/block>MAX_FRAMES{return Err(bad("DTS requires whole PCM frames"))}
  let budget=MemoryBudget::new(64*1024);
- let s=StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Audio,"dts",StreamOptions{time_base:Some(p.base),params:Some(CodecParams{media:MediaParams::Audio(AudioParams{sample_rate_hz:Some(rate),channels:Some(channels),sample_id:Some(SampleId::S32Le),packing:Some(SamplePacking::Interleaved)}),coding:Default::default()}),..Default::default()})?;
+ let s=StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Audio,"dts",StreamOptions{time_base:Some(p.base),params:Some(CodecParams{media:MediaParams::Audio(AudioParams{sample_rate_hz:Some(rate),channels:Some(channels),sample_id:Some(SampleId::S32Le),packing:Some(SamplePacking::Interleaved)}),coding:p.coding()}),..Default::default()})?;
  let cfg=OpenConfig::new(s,Direction::Encode,BackendPolicy::Exact(Provider::NativeRust),1)?;
  let cat=crate::catalog(&budget)?;let chosen=cat.select(&cfg)?;
  if chosen.capability().id()!=ID{return Err(state("wrong DTS encode provider"))}
@@ -139,6 +147,18 @@ pub fn fixture(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{
 #[cfg(test)]
 mod tests{
  use super::*;
+ #[test]fn surround_named_profile_and_wrong_speaker_rejection(){
+  use fm_core::frame::Speaker::*;
+  let p=Profile::new(32000,5).unwrap();let b=MemoryBudget::new(1<<20);let mut s=Session::new(p,b.clone()).unwrap();
+  assert_eq!(p.layout().positions(),&[FrontLeft,FrontRight,FrontCenter,SideLeft,SideRight]);assert_eq!(p.packet_bytes(),3072);
+  assert!(Profile::new(48000,5).is_none());
+  let cfg=|coding|OpenConfig::new(StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Audio,"dts",StreamOptions{time_base:Some(p.base),params:Some(CodecParams{media:MediaParams::Audio(AudioParams{sample_rate_hz:Some(p.rate),channels:Some(5),sample_id:Some(SampleId::S32Le),packing:Some(SamplePacking::Interleaved)}),coding}),..Default::default()}).unwrap(),Direction::Encode,BackendPolicy::Exact(Provider::NativeRust),1).unwrap();
+  assert!(Profile::probe(&cfg(Default::default())).is_none());assert!(Profile::probe(&cfg(p.coding())).is_some());
+  let x=vec![0;5*4*SAMPLES];let wrong=ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,BackLeft,BackRight]).unwrap();
+  let f=Frame::Audio(AudioFrame::with_typed_annotations(StreamId(0),Epoch(0),Some(Timestamp::new(0,p.base)),AudioDesc{rate:32000,channels:wrong,samples_per_channel:SAMPLES,packing:PcmLayout::Interleaved},SampleId::S32Le,SharedBytes::copy_from_slice(&b,&x).unwrap(),FrameAnnotations::new(Some(Timestamp::new(SAMPLES as i64,p.base)),Default::default()).unwrap()).unwrap());
+  assert!(s.submit(&f).is_err());assert_eq!(s.sent,0);
+  assert!(matches!(s.submit(&frame(p,&b,0,&x).unwrap()).unwrap(),SubmitStatus::Accepted));
+ }
  #[test]fn pressure_lookahead_clock_reset(){
   let p=Profile::new(48000,1).unwrap();let b=MemoryBudget::new(1<<20);let mut s=Session::new(p,b.clone()).unwrap();
   let x=vec![0;4*SAMPLES];let f=|i:i64|frame(p,&b,i*512,&x).unwrap();
