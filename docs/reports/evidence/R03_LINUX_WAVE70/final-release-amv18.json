@@ -1,0 +1,45 @@
+{
+  "profile": "mono AMV independent 882-sample block elementary codec; no native AMV mux",
+  "candidate": "57aa71f7ca6829e6544d26c51435817b949705d2eeb97857a32850f95d04354d",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "generator": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983",
+  "cases": [
+    {
+      "pattern": "tone",
+      "frames": 3528,
+      "packets": 4,
+      "reference_pcm_sha": "f67039d27eb766966601f8b972759a4803f314209c08d3115e555951114ad02d",
+      "native_pcm_sha": "e6c7970d47b1e2ef120ca9d8a35c367d48f3fe3bb3a6153963c40267d823255e",
+      "native_rmse": 101.4085423439143,
+      "reference_rmse": 419.87178861832456
+    },
+    {
+      "pattern": "ramp",
+      "frames": 3528,
+      "packets": 4,
+      "reference_pcm_sha": "0a76b14a926a4ca12bd1b263ffcb61ade2d5e7ed86ddb30b87a3b8171bc45515",
+      "native_pcm_sha": "077c243e773bb1e26608267675ca536f2738c6a0c5238368a8b062a280d4fb8c",
+      "native_rmse": 2888.8453569893004,
+      "reference_rmse": 2829.426523988302
+    },
+    {
+      "pattern": "silence",
+      "frames": 3528,
+      "packets": 4,
+      "reference_pcm_sha": "2c2cbccd5d41f1ab10f0106ca8df33869145cbdd02930a498214ef5c10af503e",
+      "native_pcm_sha": "2c2cbccd5d41f1ab10f0106ca8df33869145cbdd02930a498214ef5c10af503e",
+      "native_rmse": 0.0,
+      "reference_rmse": 0.0
+    },
+    {
+      "pattern": "noise",
+      "frames": 3528,
+      "packets": 4,
+      "reference_pcm_sha": "8e9b9a997fd1e05ce28ad0deac1693ba8af1788c50413dfa5e354254aa7bdc0f",
+      "native_pcm_sha": "5d3e3b39c0de54fb9d4ae89580543802888d30064ea3a6433325fbbeeca1dba4",
+      "native_rmse": 2248.925851247753,
+      "reference_rmse": 2363.41274903029
+    }
+  ]
+}

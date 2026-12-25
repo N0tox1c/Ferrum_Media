@@ -1,0 +1,302 @@
+{
+  "profile": "Xan DPCM mono/stereo anchored interleaved packets, 22.05/44.1kHz; no AVI demux or encoder",
+  "candidate": "0d5480dc74a2bffbdb51c1d0b8b3ca16bc8b44fac945a74c45642bec04d3462f",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "rate": 22050,
+      "reference_transport_rate": 192000,
+      "channels": 1,
+      "pattern": "anchor",
+      "samples_per_packet": 1,
+      "packets": 3,
+      "wire_sha": "0e047442fd3e3dd4a98686b96a078733c46fe5ddf5654b7951a05f1e9ff5de2c",
+      "pcm_sha": "f6ae7b0d1923de5801fb767ebe27e40b14ba3a3d30f2ef316a97999f84d4597c"
+    },
+    {
+      "rate": 22050,
+      "reference_transport_rate": 192000,
+      "channels": 1,
+      "pattern": "sweep",
+      "samples_per_packet": 256,
+      "packets": 4,
+      "wire_sha": "f54a5822cf9d4a48c357a534e1424a93572eea16755141d2c74c30ba40467f3a",
+      "pcm_sha": "cb6f372d2845efa003dc2e079b1c23b09355cd35f70daba345e1dc76be347e09"
+    },
+    {
+      "rate": 22050,
+      "reference_transport_rate": 192000,
+      "channels": 1,
+      "pattern": "noise",
+      "samples_per_packet": 499,
+      "packets": 4,
+      "wire_sha": "ddb6bc5c2d633cb3a1172c66b1c4fd68a529e047ca29ee999167995d4afb80b6",
+      "pcm_sha": "dd76eabf4973d327bf587b08a8f7c5d4cb7b722a9a69c98c1934e2be2e74123a"
+    },
+    {
+      "rate": 22050,
+      "reference_transport_rate": 192000,
+      "channels": 1,
+      "pattern": "upper",
+      "samples_per_packet": 512,
+      "packets": 2,
+      "wire_sha": "1d94c95642e3bb5a2dc2435ba6c420204ba9f3187aaa25e5ccdcdf29e2b3cadb",
+      "pcm_sha": "001dee951343383c34bf593d081391e886c98acfdd91c2191395f1e063838950"
+    },
+    {
+      "rate": 22050,
+      "reference_transport_rate": 192000,
+      "channels": 1,
+      "pattern": "shift-recovery",
+      "samples_per_packet": 350,
+      "packets": 3,
+      "wire_sha": "ef5f29dba0e27310ea79c8a578d2ecab4c6243ef175b896fab4a02709f3ba208",
+      "pcm_sha": "d34cec5b798c1dc53be2f410c32eafab5ddf3cc5d4f634dc92972486acd413d7"
+    },
+    {
+      "rate": 22050,
+      "reference_transport_rate": 192000,
+      "channels": 1,
+      "pattern": "lane-isolation",
+      "samples_per_packet": 333,
+      "packets": 3,
+      "wire_sha": "b8c3b585826beba793366c2f7f379dada294fa0553d0319f8434e2822f57f8c5",
+      "pcm_sha": "d78078a621abc7a94c1b02850d18259ca8863c2cced81297da303c58cd26c365"
+    },
+    {
+      "rate": 22050,
+      "reference_transport_rate": 192000,
+      "channels": 1,
+      "pattern": "bound",
+      "samples_per_packet": 4094,
+      "packets": 2,
+      "wire_sha": "b527a6dd134bb775c2c19e73c0dfb74a12b80ba32ea829f96a97f2d29e4ee605",
+      "pcm_sha": "e22f2ebc0a9a28aa774882e7906b804f5ce5e59a84e26ee37648a2258d720516"
+    },
+    {
+      "rate": 44100,
+      "reference_transport_rate": 192000,
+      "channels": 1,
+      "pattern": "anchor",
+      "samples_per_packet": 1,
+      "packets": 3,
+      "wire_sha": "0e047442fd3e3dd4a98686b96a078733c46fe5ddf5654b7951a05f1e9ff5de2c",
+      "pcm_sha": "f6ae7b0d1923de5801fb767ebe27e40b14ba3a3d30f2ef316a97999f84d4597c"
+    },
+    {
+      "rate": 44100,
+      "reference_transport_rate": 192000,
+      "channels": 1,
+      "pattern": "sweep",
+      "samples_per_packet": 256,
+      "packets": 4,
+      "wire_sha": "c7c77a7b2accdc4e41ae8e1ca80d16fc474fe62c2d2cff61ad5521b01139348f",
+      "pcm_sha": "d056661726dd6946098f0c5c14e6ddacf99fdc6048b0afd78892c682963903e6"
+    },
+    {
+      "rate": 44100,
+      "reference_transport_rate": 192000,
+      "channels": 1,
+      "pattern": "noise",
+      "samples_per_packet": 499,
+      "packets": 4,
+      "wire_sha": "2133d0c78c5a11d42728dc78ce0798fa462133a77f9724f91bd275988c1ad54e",
+      "pcm_sha": "d995a1ec20cd6572bcc8ce4b0fb10b7253de51dc076e591587a2a7edbab949ce"
+    },
+    {
+      "rate": 44100,
+      "reference_transport_rate": 192000,
+      "channels": 1,
+      "pattern": "upper",
+      "samples_per_packet": 512,
+      "packets": 2,
+      "wire_sha": "1d94c95642e3bb5a2dc2435ba6c420204ba9f3187aaa25e5ccdcdf29e2b3cadb",
+      "pcm_sha": "001dee951343383c34bf593d081391e886c98acfdd91c2191395f1e063838950"
+    },
+    {
+      "rate": 44100,
+      "reference_transport_rate": 192000,
+      "channels": 1,
+      "pattern": "shift-recovery",
+      "samples_per_packet": 350,
+      "packets": 3,
+      "wire_sha": "ef5f29dba0e27310ea79c8a578d2ecab4c6243ef175b896fab4a02709f3ba208",
+      "pcm_sha": "d34cec5b798c1dc53be2f410c32eafab5ddf3cc5d4f634dc92972486acd413d7"
+    },
+    {
+      "rate": 44100,
+      "reference_transport_rate": 192000,
+      "channels": 1,
+      "pattern": "lane-isolation",
+      "samples_per_packet": 333,
+      "packets": 3,
+      "wire_sha": "a7bff5f0b106bc6991550362f537d51da2403fdca813b22cb7535c86c77b9a36",
+      "pcm_sha": "889935300519b313a5d66f865a317f7b5e095d5db9e803799cf8a6677d4a5536"
+    },
+    {
+      "rate": 44100,
+      "reference_transport_rate": 192000,
+      "channels": 1,
+      "pattern": "bound",
+      "samples_per_packet": 4094,
+      "packets": 2,
+      "wire_sha": "e70c2e845817961e4c40ebb4aa2dd47edca4f4144b7ae1360b22e757a8a9e8bf",
+      "pcm_sha": "119f07b39e76e1aeee4674a420eafdcabac3566265d5f266d4986cac686f2cd0"
+    },
+    {
+      "rate": 22050,
+      "reference_transport_rate": 192000,
+      "channels": 2,
+      "pattern": "anchor",
+      "samples_per_packet": 1,
+      "packets": 3,
+      "wire_sha": "c8a8b550467f94ceb1668e510219aa7369578537ee3cc149ad1fa882e7fade27",
+      "pcm_sha": "75881dcb9e9add1ebba699f5bface7f77c6db99c6a3e569e45b3ad6cbe7cd375"
+    },
+    {
+      "rate": 22050,
+      "reference_transport_rate": 192000,
+      "channels": 2,
+      "pattern": "sweep",
+      "samples_per_packet": 256,
+      "packets": 4,
+      "wire_sha": "fd78dfca1bcd10ba5145ca025f8906aa35fd3f88a730f1ddfafc56ee1c38e8b8",
+      "pcm_sha": "f3037c7b5827fe772fbf155aff341d51a8dfbc76f9ef17abbf8ba36046731113"
+    },
+    {
+      "rate": 22050,
+      "reference_transport_rate": 192000,
+      "channels": 2,
+      "pattern": "noise",
+      "samples_per_packet": 499,
+      "packets": 4,
+      "wire_sha": "21ca1c45b75e8044ee3b29bed90045ae6eed9cb7c8e802ab3ff37cf909928164",
+      "pcm_sha": "e84b1ad8598c70f94ecc73288f99c27e13e9300807ce2f59e62fa29340a67635"
+    },
+    {
+      "rate": 22050,
+      "reference_transport_rate": 192000,
+      "channels": 2,
+      "pattern": "upper",
+      "samples_per_packet": 512,
+      "packets": 2,
+      "wire_sha": "539f26ba95d317b7801793a1d6c6da5cb5860ec53da2671251f7bac8dd6c0998",
+      "pcm_sha": "432889a8b2effa032b634841825d5826674c0a7dc89705992b4e74a793fdf4da"
+    },
+    {
+      "rate": 22050,
+      "reference_transport_rate": 192000,
+      "channels": 2,
+      "pattern": "shift-recovery",
+      "samples_per_packet": 350,
+      "packets": 3,
+      "wire_sha": "f40e34be08d23e5e55a5facf5844c93d35d6688b27f46ceaa234304769e3c886",
+      "pcm_sha": "d7892ae4be2069a9a70495da1b9550b5c210c0ca0c19b0e849ae499d4f75d976"
+    },
+    {
+      "rate": 22050,
+      "reference_transport_rate": 192000,
+      "channels": 2,
+      "pattern": "lane-isolation",
+      "samples_per_packet": 333,
+      "packets": 3,
+      "wire_sha": "86c610e42828818e46034315c24f5b9f4a93815ecdb8c2e7730f662815715cfb",
+      "pcm_sha": "33fe196013c4747ddc99e97ef6bf15e10634b0b5541db081c4d04e8a1de67244"
+    },
+    {
+      "rate": 22050,
+      "reference_transport_rate": 192000,
+      "channels": 2,
+      "pattern": "bound",
+      "samples_per_packet": 2046,
+      "packets": 2,
+      "wire_sha": "4a6769913319561c9c1e11fbfe08202f6a2fd73da2eec20eab64eeecc9a668e8",
+      "pcm_sha": "30c9c0eed63c6684143c79bea4335a69ba1715a24a8878dd1dda8c8a6a67309d"
+    },
+    {
+      "rate": 44100,
+      "reference_transport_rate": 192000,
+      "channels": 2,
+      "pattern": "anchor",
+      "samples_per_packet": 1,
+      "packets": 3,
+      "wire_sha": "c8a8b550467f94ceb1668e510219aa7369578537ee3cc149ad1fa882e7fade27",
+      "pcm_sha": "75881dcb9e9add1ebba699f5bface7f77c6db99c6a3e569e45b3ad6cbe7cd375"
+    },
+    {
+      "rate": 44100,
+      "reference_transport_rate": 192000,
+      "channels": 2,
+      "pattern": "sweep",
+      "samples_per_packet": 256,
+      "packets": 4,
+      "wire_sha": "ec69af40ec3cd0afce49a71fc22548e0ea9a7cc29263cada7b09fe143bc13ac5",
+      "pcm_sha": "3532d2efff406a01c59fb1afeeb7829c273f565b10f1e9a7bc402edf2a347bac"
+    },
+    {
+      "rate": 44100,
+      "reference_transport_rate": 192000,
+      "channels": 2,
+      "pattern": "noise",
+      "samples_per_packet": 499,
+      "packets": 4,
+      "wire_sha": "8014ce6062b6cd36b19ed90f1b3bd8e2efefd571d8dd2c0f7c07a0c239f1cd90",
+      "pcm_sha": "6ca478d3425593da8b8212bc36c218448b66e470e91f5c31861d84b43775f6ca"
+    },
+    {
+      "rate": 44100,
+      "reference_transport_rate": 192000,
+      "channels": 2,
+      "pattern": "upper",
+      "samples_per_packet": 512,
+      "packets": 2,
+      "wire_sha": "539f26ba95d317b7801793a1d6c6da5cb5860ec53da2671251f7bac8dd6c0998",
+      "pcm_sha": "432889a8b2effa032b634841825d5826674c0a7dc89705992b4e74a793fdf4da"
+    },
+    {
+      "rate": 44100,
+      "reference_transport_rate": 192000,
+      "channels": 2,
+      "pattern": "shift-recovery",
+      "samples_per_packet": 350,
+      "packets": 3,
+      "wire_sha": "f40e34be08d23e5e55a5facf5844c93d35d6688b27f46ceaa234304769e3c886",
+      "pcm_sha": "d7892ae4be2069a9a70495da1b9550b5c210c0ca0c19b0e849ae499d4f75d976"
+    },
+    {
+      "rate": 44100,
+      "reference_transport_rate": 192000,
+      "channels": 2,
+      "pattern": "lane-isolation",
+      "samples_per_packet": 333,
+      "packets": 3,
+      "wire_sha": "265cf538ead444a5f4a55c7819c6bd881476d309370f7133121d5beb95633149",
+      "pcm_sha": "ca334b69d72cb3bd533a7868c293b40c18d59bb8b6869f4aa8489d8fbc3d8567"
+    },
+    {
+      "rate": 44100,
+      "reference_transport_rate": 192000,
+      "channels": 2,
+      "pattern": "bound",
+      "samples_per_packet": 2046,
+      "packets": 2,
+      "wire_sha": "5150fb7a71378447e8041dcf896c8a925bffea25c0a370abf16ac1d9252bce03",
+      "pcm_sha": "7ace05dcc63037acb248f0c6721deb56a309a3fe07a3a06bf79e590257e2ed0b"
+    }
+  ],
+  "rejected": [
+    "empty",
+    "truncated-prefix",
+    "truncated-packet",
+    "empty-packet",
+    "anchor-only",
+    "partial-stereo",
+    "oversize-packet",
+    "unsupported-channel",
+    "unsupported-clock",
+    "clock-overflow",
+    "oversized-fixture",
+    "bad-trailing-packet"
+  ]
+}

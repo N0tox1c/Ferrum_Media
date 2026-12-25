@@ -339,13 +339,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let input=read_bound(fm_r03_draft::wavpack26::MAX_CODED)?;
         return fm_r03_draft::wavpack26::fixture(&args[0],rate,channels,pts,&input);
     }
-    if args.len()==5&&matches!(args[0].as_str(),"h264-b2-decode60"|"h264-b4-decode67"|"h264-b4-implicit68"|"h264-b4-weighted-pb69") {
+    if args.len()==5&&matches!(args[0].as_str(),"h264-b2-decode60"|"h264-b4-decode67"|"h264-b4-implicit68"|"h264-b4-weighted-pb69"|"h264-bpyramid-strict70") {
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad B-picture width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad B-picture height"))?;
         let profile=args[3].parse::<u16>().map_err(|_|invalid("bad AVC profile"))?;
         let count=args[4].parse::<usize>().map_err(|_|invalid("bad B-picture count"))?;
         let input=read_bound(16*1024*1024)?;
-        return fm_r03_draft::h264_b2_decode60::fixture_decode_weighted_pb(w,h,profile,count,&input,if args[0]=="h264-b2-decode60"{2}else{4},matches!(args[0].as_str(),"h264-b4-implicit68"|"h264-b4-weighted-pb69"),args[0]=="h264-b4-weighted-pb69");
+        return fm_r03_draft::h264_b2_decode60::fixture_decode_strict(w,h,profile,count,&input,if matches!(args[0].as_str(),"h264-b2-decode60"|"h264-bpyramid-strict70"){2}else{4},matches!(args[0].as_str(),"h264-b4-implicit68"|"h264-b4-weighted-pb69"),args[0]=="h264-b4-weighted-pb69",args[0]=="h264-bpyramid-strict70");
     }
 
     if args.len()==5&&args[0]=="h264-b-decode" {
@@ -895,6 +895,12 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let packet=args[5].parse::<usize>().map_err(|_|invalid("bad SOL packet size"))?;
         return fm_r03_draft::sol_61::fixture(rate,channels,tag,pts,packet,&read_bound(fm_r03_draft::sol_61::MAX_FIXTURE_BYTES)?);
     }
+    if args.len()==4&&args[0]=="xan-dpcm-decode70"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad Xan rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad Xan channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad Xan PTS"))?;
+        return fm_r03_draft::xan_dpcm70::fixture(rate,channels,pts,&read_bound(fm_r03_draft::xan_dpcm70::MAX_FIXTURE_BYTES)?);
+    }
     if args.len()==4&&args[0]=="qoa-encode69"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad QOA encode rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad QOA encode channels"))?;
@@ -1329,6 +1335,14 @@ fn run(args:&[String])->Result<Vec<u8>> {
     if args==["vp9-superframe-merge"]{
         return fm_r03_draft::vp9_merge30::fixture(&read_bound(16*1024*1024)?);
     }
+    if args.len()==2&&args[0]=="adx-parse70"{
+        let chunk=args[1].parse().map_err(|_|invalid("bad ADX parser chunk"))?;
+        return fm_r03_draft::adx_parser70::fixture(chunk,&read_bound(16<<20)?);
+    }
+    if args.len()==2&&args[0]=="g723-parse70"{
+        let chunk=args[1].parse().map_err(|_|invalid("bad G.723.1 parser chunk"))?;
+        return fm_r03_draft::g723_parser70::fixture(chunk,&read_bound(16<<20)?);
+    }
     if args.len()==3&&args[0]=="amr-parse63"{
         let band=match args[1].as_str(){"nb"=>fm_r03_draft::amr_parser63::Band::Narrow,"wb"=>fm_r03_draft::amr_parser63::Band::Wide,_=>return Err(invalid("bad AMR band"))};
         let chunk=args[2].parse::<usize>().map_err(|_|invalid("bad AMR parser chunk"))?;
@@ -1472,12 +1486,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         return Ok(out);
     }
 
-    if args.len()==4 && matches!(args[0].as_str(),"aac-sequence-encode"|"aac-surround-sequence-encode"|"mp3-sequence-encode"){
+    if args.len()==4 && matches!(args[0].as_str(),"aac-sequence-encode"|"aac-surround-sequence-encode"|"aac-lfe-sequence-encode"|"mp3-sequence-encode"){
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad channels"))?;
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad PTS"))?;
         let input=read_bound(16*1024*1024)?;
         return if args[0]=="aac-sequence-encode"{fm_r03_draft::aac_encode10::fixture_encode(rate,channels,pts,&input)}
+            else if args[0]=="aac-lfe-sequence-encode"{fm_r03_draft::aac_encode10::fixture_lfe(rate,channels,pts,&input)}
             else if args[0]=="aac-surround-sequence-encode"{fm_r03_draft::aac_encode10::fixture_surround(rate,channels,pts,&input)}
             else{fm_r03_draft::mp3_encode10::fixture_encode(rate,channels,pts,&input)};
     }

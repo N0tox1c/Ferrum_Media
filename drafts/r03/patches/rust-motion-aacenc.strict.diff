@@ -1,6 +1,38 @@
 --- upstream/src/lib.rs
 +++ patched/src/lib.rs
-@@ -142,7 +142,7 @@
+@@ -82,6 +82,7 @@
+     /// Whether real samples were fed since construction / the last flush.
+     dirty: bool,
+     asc: Vec<u8>,
++    lfe_bins: Option<usize>,
+ }
+ 
+ impl AacEncoder {
+@@ -120,7 +121,23 @@
+             next_pts: 0,
+             dirty: false,
+             asc: asc_bits.to_be_bytes().to_vec(),
++            lfe_bins: None,
+         })
++    }
++
++    /// One low-frequency-effects element. This deliberately restricts
++    /// spectral lines to MDCT center frequencies <=120 Hz and the initial
++    /// two long-window scalefactor bands for the supported sample clocks.
++    /// The caller changes the generated SCE header to the LFE element ID.
++    pub fn new_lfe(sample_rate: u32) -> Result<Self, AacError> {
++        if !matches!(sample_rate, 32_000 | 44_100 | 48_000) {
++            return Err(AacError::UnsupportedSampleRate(sample_rate));
++        }
++        let mut e = Self::new(sample_rate, 1, 64_000)?;
++        let bins = (2 * 120 * FRAME + sample_rate as usize / 2) / sample_rate as usize;
++        e.lfe_bins = Some(bins);
++        e.frame.offsets = &e.frame.offsets[..3];
++        Ok(e)
+     }
+ 
+     pub fn sample_rate(&self) -> u32 {
+@@ -142,7 +159,7 @@
          &mut self,
          samples: &[f32],
      ) -> Result<Vec<EncodedPacket>, AacError> {
@@ -9,3 +41,11 @@
              return Err(AacError::MisalignedPcm {
                  samples: samples.len(),
                  channels: self.channels,
+@@ -210,6 +227,7 @@
+             block[FRAME..].copy_from_slice(&new[c]);
+             let mut coefs = vec![0.0f64; FRAME];
+             self.mdct.forward(&block, &mut coefs);
++            if let Some(bins) = self.lfe_bins { coefs[bins..].fill(0.0); }
+             for v in &mut coefs {
+                 *v *= COEF_GAIN;
+             }

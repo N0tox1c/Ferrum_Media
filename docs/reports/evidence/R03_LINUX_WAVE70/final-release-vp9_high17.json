@@ -1,0 +1,131 @@
+{
+  "status": "PASS_BOUNDED",
+  "binaries": {
+    "candidate": "57aa71f7ca6829e6544d26c51435817b949705d2eeb97857a32850f95d04354d",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+    "fixture_generator": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+  },
+  "passed": 9,
+  "cases": [
+    {
+      "width": 16,
+      "height": 16,
+      "frames": 1,
+      "key_frames": [
+        0
+      ],
+      "inter_frames": 0,
+      "bytes": 768,
+      "lossless": true,
+      "sha256": "127c2b8b19b6da53e3f2b13f82487ff930fc1b5eec8f6d4d848da4a10e4f4483"
+    },
+    {
+      "width": 33,
+      "height": 29,
+      "frames": 1,
+      "key_frames": [
+        0
+      ],
+      "inter_frames": 0,
+      "bytes": 2934,
+      "lossless": false,
+      "sha256": "54cee7c91f4a23e5444bf5dea64ffd61ce573eb80f6c9541138fcc79fd853090"
+    },
+    {
+      "width": 64,
+      "height": 48,
+      "frames": 1,
+      "key_frames": [
+        0
+      ],
+      "inter_frames": 0,
+      "bytes": 9216,
+      "lossless": false,
+      "sha256": "50531aa288c842e1ba1df85fa375addb681af673f8db0712e1fd04978ec0dfe6"
+    },
+    {
+      "width": 129,
+      "height": 97,
+      "frames": 1,
+      "key_frames": [
+        0
+      ],
+      "inter_frames": 0,
+      "bytes": 37766,
+      "lossless": true,
+      "sha256": "9bff7c9e98addaa3a4d079aa4e816a7688039187b93fb19fb8296c16c785b6c6"
+    },
+    {
+      "width": 16,
+      "height": 16,
+      "frames": 2,
+      "key_frames": [
+        0
+      ],
+      "inter_frames": 1,
+      "bytes": 1536,
+      "lossless": true,
+      "sha256": "5c6eb813f8431ecee34fb9b62d3b7e1f8cbf3515e7bf5ab76b4e8173597dbeed"
+    },
+    {
+      "width": 64,
+      "height": 64,
+      "frames": 8,
+      "key_frames": [
+        0
+      ],
+      "inter_frames": 7,
+      "bytes": 98304,
+      "lossless": false,
+      "sha256": "dacc043d8e2842f842b12cf319ed922a8bbc03a46beefaaf37c878d78f604234"
+    },
+    {
+      "width": 94,
+      "height": 66,
+      "frames": 13,
+      "key_frames": [
+        0,
+        5,
+        10
+      ],
+      "inter_frames": 10,
+      "bytes": 241956,
+      "lossless": false,
+      "sha256": "b5a086dc0b033b24f71326d30d15425af8ee2fae4f63d3cb4f82d1e90dc693b0"
+    },
+    {
+      "width": 128,
+      "height": 96,
+      "frames": 10,
+      "key_frames": [
+        0,
+        7
+      ],
+      "inter_frames": 8,
+      "bytes": 368640,
+      "lossless": true,
+      "sha256": "66e916d34b4d3ed6981aa587a69c35968ad8ccaaff181a3add04402b9c4d2ba5"
+    },
+    {
+      "width": 320,
+      "height": 240,
+      "frames": 9,
+      "key_frames": [
+        0,
+        8
+      ],
+      "inter_frames": 7,
+      "bytes": 2073600,
+      "lossless": false,
+      "sha256": "57037102a4090da1eaf03b5986d3d8b44c04d16f19f2ad9cf342a9dcb78c0cc6"
+    }
+  ],
+  "rejected": [
+    "10-bit stream negotiated 8-bit",
+    "12-bit header",
+    "leading inter",
+    "truncated",
+    "trailing"
+  ]
+}

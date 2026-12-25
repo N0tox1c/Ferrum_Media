@@ -36,7 +36,7 @@ fn profile(s: VideoShape) -> bool {
         && s.width % 2 == 0
         && s.height % 2 == 0
 }
-fn shape_for(c: &OpenConfig, gap:u8, implicit:bool, weighted_p:bool) -> Option<(VideoShape,u32)> {
+fn shape_for(c: &OpenConfig, gap:u8, implicit:bool, weighted_p:bool, pyramid:bool) -> Option<(VideoShape,u32)> {
     let s = c.stream();
     if c.direction() != Direction::Decode
         || c.threads() != 1
@@ -52,7 +52,7 @@ fn shape_for(c: &OpenConfig, gap:u8, implicit:bool, weighted_p:bool) -> Option<(
         return None;
     }
     let p = s.params()?;
-    let profile_id=match &p.coding.profile { Some(ProfileId::Named(n)) if n==label(77,gap,implicit,weighted_p)=>77,Some(ProfileId::Named(n)) if n==label(100,gap,implicit,weighted_p)=>100,_=>return None };
+    let profile_id=match &p.coding.profile { Some(ProfileId::Named(n)) if n==label(77,gap,implicit,weighted_p,pyramid)=>77,Some(ProfileId::Named(n)) if n==label(100,gap,implicit,weighted_p,pyramid)=>100,_=>return None };
     if p.coding.level.is_some() || p.coding.bitrate_bps.is_some() { return None; }
     let MediaParams::Video(v) = &p.media else {
         return None;
@@ -143,7 +143,7 @@ struct Params {
     filter: bool,
     profile_id: u32,
 }
-fn sps(b: &mut Bits, shape: VideoShape) -> Result<(u32, usize, usize, u32, u32)> {
+fn sps(b: &mut Bits, shape: VideoShape,pyramid:bool) -> Result<(u32, usize, usize, u32, u32)> {
     let profile = b.read(8)?;
     let constraints = b.read(8)?;
     let level = b.read(8)?;
@@ -167,7 +167,7 @@ fn sps(b: &mut Bits, shape: VideoShape) -> Result<(u32, usize, usize, u32, u32)>
         return Err(unsupported("AVC POC type"));
     };
     let refs=b.ue()?;
-    if refs != 2 || b.read(1)? != 0 {
+    if refs != if pyramid{3}else{2} || b.read(1)? != 0 {
         return Err(unsupported("AVC reference profile"));
     }
     let w = b.ue()? + 1;
@@ -219,7 +219,7 @@ fn sps(b: &mut Bits, shape: VideoShape) -> Result<(u32, usize, usize, u32, u32)>
                     return Err(unsupported("AVC bitstream restriction"));
                 }
             }
-            if !matches!(b.ue()?,1|2) || b.ue()? != refs {
+            if !matches!(b.ue()?,1|2) || b.ue()? != if pyramid{4}else{refs} {
                 return Err(unsupported("AVC reorder or DPB restriction"));
             }
         }
@@ -275,9 +275,9 @@ fn pps(b: &mut Bits, s: (u32, usize, usize, u32, u32), implicit:bool, weighted_p
 }
 
 #[derive(Copy,Clone,Debug,Eq,PartialEq)]
-enum Kind { Idr, P, B }
+enum Kind { Idr, P, B, RefB }
 #[derive(Copy,Clone)]
-struct Picture { kind:Kind, params:Params, frame:u32, poc:u32 }
+struct Picture { kind:Kind, params:Params, frame:u32, poc:u32, l0_reordered:bool, mmco:Option<u32> }
 // Exactly one active L0 entry. Validate the complete explicit P weight
 // table before the codec sees it. Implicit B has no slice weight table.
 fn p_weight_table(b:&mut Bits)->Result<()> {
@@ -291,7 +291,7 @@ fn p_weight_table(b:&mut Bits)->Result<()> {
     if b.read(1)?!=0{pair(b)?;pair(b)?;}
     Ok(())
 }
-fn inspect(shape:VideoShape, expected_profile:u32, bytes:&[u8], prev:Option<Params>, allow_temporal_direct:bool, implicit:bool, weighted_p:bool)->Result<Picture>{
+fn inspect(shape:VideoShape, expected_profile:u32, bytes:&[u8], prev:Option<Params>, allow_temporal_direct:bool, implicit:bool, weighted_p:bool, pyramid:bool)->Result<Picture>{
     if bytes.is_empty()||bytes.len()>MAX_PACKET {return Err(limit("AVC B AU extent"));}
     let (mut at,mut s,mut p,mut sei,mut result)=(0,None,None,false,None);
     while at<bytes.len(){
@@ -305,7 +305,7 @@ fn inspect(shape:VideoShape, expected_profile:u32, bytes:&[u8], prev:Option<Para
         at=end;
         match hdr&31 {
             7 if s.is_none()&&p.is_none()&&hdr&96!=0=>{
-                let q=sps(&mut b,shape)?;
+                let q=sps(&mut b,shape,pyramid)?;
                 if q.3!=expected_profile{return Err(unsupported("AVC B profile differs from descriptor"));}
                 s=Some(q);
             }
@@ -331,20 +331,30 @@ fn inspect(shape:VideoShape, expected_profile:u32, bytes:&[u8], prev:Option<Para
                 if b.ue()?!=0{return Err(unsupported("AVC B single first slice required"));}
                 let ty=b.ue()?;
                 if ty>9{return Err(bad("AVC B slice type"));}
-                let kind=match (t,ty%5,reference){(5,2,true)=>Kind::Idr,(1,0,true)=>Kind::P,(1,1,false)=>Kind::B,_=>return Err(unsupported("AVC B requires IDR, reference P or non-reference B"))};
+                let kind=match (t,ty%5,reference){(5,2,true)=>Kind::Idr,(1,0,true)=>Kind::P,(1,1,false)=>Kind::B,(1,1,true) if pyramid=>Kind::RefB,_=>return Err(unsupported("AVC B requires IDR, reference P or non-reference B"))};
                 if b.ue()?!=params.pps{return Err(bad("AVC B PPS id"));}
                 let frame=b.read(params.fb)?;
                 if kind==Kind::Idr&&b.ue()?>65535{return Err(bad("AVC B IDR id"));}
                 let poc=b.read(params.pb)?;
-                if kind==Kind::B&&b.read(1)?!=1&&!allow_temporal_direct{return Err(unsupported("AVC B spatial direct only"));}
+                if matches!(kind,Kind::B|Kind::RefB)&&b.read(1)?!=1&&!allow_temporal_direct{return Err(unsupported("AVC B spatial direct only"));}
+                let mut l0_reordered=false;let mut mmco=None;
                 if kind!=Kind::Idr {
-                    if b.read(1)?!=0&&(b.ue()?!=0||(kind==Kind::B&&b.ue()?!=0)){return Err(unsupported("AVC B one active reference per list"));}
-                    if b.read(1)?!=0||(kind==Kind::B&&b.read(1)?!=0){return Err(unsupported("AVC B reference list modification"));}
+                    if b.read(1)?!=0&&(b.ue()?!=0||(matches!(kind,Kind::B|Kind::RefB)&&b.ue()?!=0)){return Err(unsupported("AVC B one active reference per list"));}
+                    if b.read(1)?!=0 {
+                        if !pyramid||kind!=Kind::P||b.ue()?!=0||b.ue()?!=1||b.ue()?!=3{return Err(unsupported("AVC strict pyramid L0 modification"));}
+                        l0_reordered=true;
+                    }
+                    if matches!(kind,Kind::B|Kind::RefB)&&b.read(1)?!=0{return Err(unsupported("AVC B L1 modification"));}
                 }
                 if kind==Kind::P&&weighted_p{p_weight_table(&mut b)?;}
                 if kind==Kind::Idr {
                     if b.read(1)?!=0||b.read(1)?!=0{return Err(unsupported("AVC B IDR marking"));}
-                }else if kind==Kind::P&&b.read(1)?!=0{return Err(unsupported("AVC B adaptive marking"));}
+                }else if matches!(kind,Kind::P|Kind::RefB)&&b.read(1)?!=0{
+                    if !pyramid||b.ue()?!=1{return Err(unsupported("AVC B adaptive marking"));}
+                    let diff=b.ue()?;
+                    if !matches!((kind,diff),(Kind::P,0)|(Kind::RefB,3|4))||b.ue()?!=0{return Err(unsupported("AVC strict pyramid MMCO"));}
+                    mmco=Some(diff);
+                }
                 if kind!=Kind::Idr&&b.ue()?>2{return Err(bad("AVC B CABAC init"));}
                 if !(0..=51).contains(&(params.qp+b.se()?)){return Err(bad("AVC B slice QP"));}
                 if params.filter {
@@ -352,7 +362,7 @@ fn inspect(shape:VideoShape, expected_profile:u32, bytes:&[u8], prev:Option<Para
                     if d>2{return Err(bad("AVC B deblock idc"));}
                     if d!=1&&(!(-6..=6).contains(&b.se()?)||!(-6..=6).contains(&b.se()?)){return Err(bad("AVC B deblock offsets"));}
                 }
-                result=Some(Picture{kind,params,frame,poc});
+                result=Some(Picture{kind,params,frame,poc,l0_reordered,mmco});
             }
             _=>return Err(unsupported("AVC B NAL type/order")),
         }
@@ -362,10 +372,10 @@ fn inspect(shape:VideoShape, expected_profile:u32, bytes:&[u8], prev:Option<Para
 
 #[derive(Copy,Clone,Debug)]
 struct Timing {
-    next_pts:Option<i64>, next_dts:Option<i64>, gop_pts:i64, last_ref:u32, held:u8, max_gap:u8,
+    next_pts:Option<i64>, next_dts:Option<i64>, gop_pts:i64, last_ref:u32, held:u8, max_gap:u8, pyramid:bool, previous_bref:bool, seen_bref:u8, partial_pyramid:bool,
 }
 impl Default for Timing {
-    fn default()->Self {Self{next_pts:None,next_dts:None,gop_pts:0,last_ref:0,held:0,max_gap:2}}
+    fn default()->Self {Self{next_pts:None,next_dts:None,gop_pts:0,last_ref:0,held:0,max_gap:2,pyramid:false,previous_bref:false,seen_bref:0,partial_pyramid:false}}
 }
 #[derive(Copy,Clone,Debug,PartialEq,Eq)]
 enum Emit { Single, Hold, Pair }
@@ -380,15 +390,22 @@ impl Timing {
         let emit=match pic.kind {
             Kind::Idr=>{
                 if self.held!=0||pts!=next||pic.frame!=0||pic.poc!=0{return Err(bad("AVC B IDR not at closed GOP boundary"));}
-                after.gop_pts=pts;after.last_ref=0;Emit::Single
+                after.gop_pts=pts;after.last_ref=0;after.previous_bref=false;after.seen_bref=0;after.partial_pyramid=false;Emit::Single
             }
             Kind::P=>{
                 if self.next_pts.is_none()||self.held!=0||pic.frame!=(self.last_ref+1)%(1<<pic.params.fb){return Err(bad("AVC B reference continuity"));}
+                if self.pyramid&&(self.partial_pyramid||pic.l0_reordered!=self.previous_bref||pic.mmco!=self.previous_bref.then_some(0)){return Err(bad("AVC strict pyramid P must retain anchor and remove reference B"));}
+                after.previous_bref=false;
+                if self.pyramid{after.partial_pyramid=pts.checked_sub(next)!=Some(2);}
                 after.last_ref=pic.frame;
                 if pts==next{Emit::Single}else if pts.checked_sub(next).is_some_and(|gap| (1..=i64::from(self.max_gap)).contains(&gap)){after.held=(pts-next) as u8;Emit::Hold}else{return Err(unsupported("AVC B exceeds negotiated presentation gap"));}
             }
+            Kind::RefB=>{
+                if !self.pyramid||self.held!=2||pts!=next||pic.frame!=(self.last_ref+1)%(1<<pic.params.fb)||pic.mmco!=match self.seen_bref{0=>None,1=>Some(3),_=>Some(4)}{return Err(bad("AVC strict pyramid requires first B as reference with exact short-term marking"));}
+                after.last_ref=pic.frame;after.previous_bref=true;after.seen_bref+=1;after.held=1;Emit::Single
+            }
             Kind::B=>{
-                if self.held==0||pts!=next||pic.frame!=(self.last_ref+1)%(1<<pic.params.fb){return Err(bad("AVC B missing or inconsistent reference pair"));}
+                if (self.pyramid&&self.held==2)||self.held==0||pts!=next||pic.frame!=(self.last_ref+1)%(1<<pic.params.fb){return Err(bad("AVC B missing or inconsistent reference pair"));}
                 if self.held>1{after.held-=1;Emit::Single}else{Emit::Pair}
             }
         };
@@ -404,13 +421,14 @@ impl Timing {
         Ok((after,emit,poc))
     }
 }
-fn label(profile:u16,gap:u8, implicit:bool, weighted_p:bool)->&'static str {
+fn label(profile:u16,gap:u8, implicit:bool, weighted_p:bool, pyramid:bool)->&'static str {
+    if pyramid {return match (profile,gap,implicit,weighted_p){(77,2,false,false)=>"main-cabac-bpyramid-strict",(100,2,false,false)=>"high-cabac-bpyramid-strict",_=>"invalid"}}
     if weighted_p {return match (profile,gap,implicit){(77,4,true)=>"main-cabac-b4-weighted-pb",(100,4,true)=>"high-cabac-b4-weighted-pb",_=>"invalid"}}
     if implicit {return match (profile,gap){(77,4)=>"main-cabac-b4-implicit",(100,4)=>"high-cabac-b4-implicit",_=>"invalid"}}
     match (profile,gap) {(77,2)=>"main-cabac-b2",(100,2)=>"high-cabac-b2",(77,4)=>"main-cabac-b4",(100,4)=>"high-cabac-b4",_=>"invalid"}
 }
-fn id(gap:u8, implicit:bool, weighted_p:bool)->&'static str {if weighted_p {"rusty_h264.h264.b4-weighted-pb.decode"} else if implicit {"rusty_h264.h264.b4-implicit-weight.decode"} else if gap==4 {"rusty_h264.h264.b4-reorder.decode"} else {"rusty_h264.h264.b2-reorder.decode"}}
-struct FactoryImpl(MemoryBudget,u8,bool,bool);
+fn id(gap:u8, implicit:bool, weighted_p:bool, pyramid:bool)->&'static str {if pyramid {"rusty_h264.h264.b-pyramid-strict.decode"} else if weighted_p {"rusty_h264.h264.b4-weighted-pb.decode"} else if implicit {"rusty_h264.h264.b4-implicit-weight.decode"} else if gap==4 {"rusty_h264.h264.b4-reorder.decode"} else {"rusty_h264.h264.b2-reorder.decode"}}
+struct FactoryImpl(MemoryBudget,u8,bool,bool,bool);
 struct Session {
     shape:VideoShape, profile:u32, implicit:bool, weighted_p:bool, budget:MemoryBudget, decoder:rusty_h264::Decoder,
     params:Option<Params>, clock:Timing, identity:Option<(StreamId,Epoch)>, sent:usize,
@@ -422,10 +440,10 @@ impl Session {
     }
 }
 impl DecodeFactory for FactoryImpl {
-    fn probe(&self,c:&OpenConfig)->Result<Support>{Ok(if shape_for(c,self.1,self.2,self.3).is_some(){Support::Supported}else{Support::Unsupported})}
+    fn probe(&self,c:&OpenConfig)->Result<Support>{Ok(if shape_for(c,self.1,self.2,self.3,self.4).is_some(){Support::Supported}else{Support::Unsupported})}
     fn open(&self,c:&OpenConfig)->Result<Box<DecodeBackend>>{
-        let (shape,profile)=shape_for(c,self.1,self.2,self.3).ok_or_else(||unsupported("AVC B config"))?;
-        let mut session=Session::new(shape,profile,self.0.clone());session.clock.max_gap=self.1;session.implicit=self.2;session.weighted_p=self.3;Ok(Box::new(session))
+        let (shape,profile)=shape_for(c,self.1,self.2,self.3,self.4).ok_or_else(||unsupported("AVC B config"))?;
+        let mut session=Session::new(shape,profile,self.0.clone());session.clock.max_gap=self.1;session.implicit=self.2;session.weighted_p=self.3;session.clock.pyramid=self.4;Ok(Box::new(session))
     }
 }
 impl CodecBackend<Packet,Frame> for Session {
@@ -440,9 +458,9 @@ impl CodecBackend<Packet,Frame> for Session {
         }
         let input=p.payload().as_slice();
         let coded=VideoShape{width:self.shape.width.next_multiple_of(16),height:self.shape.height.next_multiple_of(16),..self.shape};
-        let need=2*input.len().min(MAX_PACKET)+16*coded.bytes()?+65536;
+        let need=2*input.len().min(MAX_PACKET)+(if self.clock.pyramid{24}else{16})*coded.bytes()?+65536;
         if need>self.budget.limit().saturating_sub(self.budget.used()){return Err(limit("AVC B scratch/output budget"));}
-        let pic=inspect(self.shape,self.profile,input,self.params,self.clock.max_gap==4,self.implicit,self.weighted_p)?;
+        let pic=inspect(self.shape,self.profile,input,self.params,self.clock.max_gap==4,self.implicit,self.weighted_p,self.clock.pyramid)?;
         if p.flags().key!=(pic.kind==Kind::Idr){return Err(bad("AVC B key flag"));}
         let (timing,emit,poc)=self.clock.admit(pic,pts.ticks(),dts.ticks())?;
         self.failed=true;
@@ -473,18 +491,18 @@ impl CodecBackend<Packet,Frame> for Session {
         if self.held.is_some(){return Err(bad("AVC B incomplete presentation gap"));}
         self.end=true;Ok(())
     }
-    fn discard(&mut self,_:Epoch)->Result<()>{let gap=self.clock.max_gap;let implicit=self.implicit;let weighted_p=self.weighted_p;*self=Session::new(self.shape,self.profile,self.budget.clone());self.clock.max_gap=gap;self.implicit=implicit;self.weighted_p=weighted_p;Ok(())}
+    fn discard(&mut self,_:Epoch)->Result<()>{let gap=self.clock.max_gap;let implicit=self.implicit;let weighted_p=self.weighted_p;let pyramid=self.clock.pyramid;*self=Session::new(self.shape,self.profile,self.budget.clone());self.clock.max_gap=gap;self.implicit=implicit;self.weighted_p=weighted_p;self.clock.pyramid=pyramid;Ok(())}
 }
 pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{
-    for (gap,implicit,weighted_p) in [(2,false,false),(4,false,false),(4,true,false),(4,true,true)] { b.register(Capability::new(id(gap,implicit,weighted_p).into(),"h264".into(),vec![],MediaKind::Video,Operation::Decode,Provider::NativeRust,"0.17.4".into(),1,Availability::DeclaredAvailable)?,Factory::Decode(Box::new(FactoryImpl(budget.clone(),gap,implicit,weighted_p))))?; }
+    for (gap,implicit,weighted_p,pyramid) in [(2,false,false,false),(4,false,false,false),(4,true,false,false),(4,true,true,false),(2,false,false,true)] { b.register(Capability::new(id(gap,implicit,weighted_p,pyramid).into(),"h264".into(),vec![],MediaKind::Video,Operation::Decode,Provider::NativeRust,"0.17.4".into(),1,Availability::DeclaredAvailable)?,Factory::Decode(Box::new(FactoryImpl(budget.clone(),gap,implicit,weighted_p,pyramid))))?; }
     Ok(())
 }
-fn fixture_config(shape:VideoShape,profile:u16,gap:u8, implicit:bool, weighted_p:bool)->Result<OpenConfig>{
+fn fixture_config(shape:VideoShape,profile:u16,gap:u8, implicit:bool, weighted_p:bool, pyramid:bool)->Result<OpenConfig>{
     use fm_core::params::{CodecParams,CodedSize,VideoParams};
     use fm_core::provider::BackendPolicy;
     use fm_core::stream::StreamOptions;
     OpenConfig::new(fm_core::StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Video,"h264",StreamOptions{
-        time_base:Some(clock()),params:Some(CodecParams{media:MediaParams::Video(VideoParams{coded:Some(CodedSize{width:shape.width,height:shape.height}),pixel_id:Some(shape.format),nominal_fps:FrameRate::new(25,1).ok()}),coding:CodingHints{profile:Some(ProfileId::Named(label(profile,gap,implicit,weighted_p).into())),..Default::default()}}),..Default::default()
+        time_base:Some(clock()),params:Some(CodecParams{media:MediaParams::Video(VideoParams{coded:Some(CodedSize{width:shape.width,height:shape.height}),pixel_id:Some(shape.format),nominal_fps:FrameRate::new(25,1).ok()}),coding:CodingHints{profile:Some(ProfileId::Named(label(profile,gap,implicit,weighted_p,pyramid).into())),..Default::default()}}),..Default::default()
     })?,Direction::Decode,BackendPolicy::Exact(Provider::NativeRust),1)
 }
 /// Per decode-order packet record: PTS i64, DTS i64, key byte, u32 AU length,
@@ -492,16 +510,17 @@ fn fixture_config(shape:VideoShape,profile:u16,gap:u8, implicit:bool, weighted_p
 pub fn fixture_decode(w:u32,h:u32,profile:u16,count:usize,input:&[u8])->Result<Vec<u8>>{fixture_decode_gap(w,h,profile,count,input,2)}
 pub fn fixture_decode_gap(w:u32,h:u32,profile:u16,count:usize,input:&[u8],gap:u8)->Result<Vec<u8>>{fixture_decode_weight(w,h,profile,count,input,gap,false)}
 pub fn fixture_decode_weight(w:u32,h:u32,profile:u16,count:usize,input:&[u8],gap:u8, implicit:bool)->Result<Vec<u8>>{fixture_decode_weighted_pb(w,h,profile,count,input,gap,implicit,false)}
-pub fn fixture_decode_weighted_pb(w:u32,h:u32,profile:u16,count:usize,mut input:&[u8],gap:u8, implicit:bool, weighted_p:bool)->Result<Vec<u8>>{
+pub fn fixture_decode_weighted_pb(w:u32,h:u32,profile:u16,count:usize,input:&[u8],gap:u8, implicit:bool, weighted_p:bool)->Result<Vec<u8>>{fixture_decode_strict(w,h,profile,count,input,gap,implicit,weighted_p,false)}
+pub fn fixture_decode_strict(w:u32,h:u32,profile:u16,count:usize,mut input:&[u8],gap:u8, implicit:bool, weighted_p:bool,pyramid:bool)->Result<Vec<u8>>{
     use fm_core::codec::{Decoder as _,PushOutcome};
     use fm_core::provider::Instance;
     let shape=VideoShape{width:w,height:h,format:PixelId::Yuv420p8};
-    if (weighted_p&&!implicit)||(implicit&&gap!=4)||!matches!(gap,2|4)||!matches!(profile,77|100)||!self::profile(shape)||!(1..=MAX_FRAMES).contains(&count){return Err(unsupported("AVC B fixture profile/shape/count"));}
+    if (pyramid&&(gap!=2||implicit||weighted_p))||(weighted_p&&!implicit)||(implicit&&gap!=4)||!matches!(gap,2|4)||!matches!(profile,77|100)||!self::profile(shape)||!(1..=MAX_FRAMES).contains(&count){return Err(unsupported("AVC B fixture profile/shape/count"));}
     let budget=MemoryBudget::new(16*1024*1024);
     let cat=crate::catalog(&budget)?;
-    let c=fixture_config(shape,profile,gap,implicit,weighted_p)?;
+    let c=fixture_config(shape,profile,gap,implicit,weighted_p,pyramid)?;
     let selected=cat.select(&c)?;
-    if selected.capability().id()!=id(gap,implicit,weighted_p){return Err(internal("wrong AVC B provider"));}
+    if selected.capability().id()!=id(gap,implicit,weighted_p,pyramid){return Err(internal("wrong AVC B provider"));}
     let Instance::Decode(mut dec)=selected.open()?.instance else{return Err(internal("missing AVC B decoder"));};
     let mut out=Vec::new();
     let mut frames=0usize;
@@ -537,16 +556,33 @@ pub fn fixture_decode_weighted_pb(w:u32,h:u32,profile:u16,count:usize,mut input:
 #[cfg(test)]
 mod tests{
     use super::*;
-    fn pic(kind:Kind,frame:u32,poc:u32)->Picture { Picture{kind,frame,poc,params:Params{sps:0,pps:0,fb:4,pb:4,qp:26,filter:true,profile_id:77}} }
+    fn pic(kind:Kind,frame:u32,poc:u32)->Picture { Picture{kind,frame,poc,l0_reordered:false,mmco:None,params:Params{sps:0,pps:0,fb:4,pb:4,qp:26,filter:true,profile_id:77}} }
+    #[test]
+    fn strict_pyramid_reorder_mmco_sequence(){
+        let t=Timing{pyramid:true,..Default::default()};
+        let(t,_,_)=t.admit(pic(Kind::Idr,0,0),0,-2).unwrap();
+        let(t,e,_)=t.admit(pic(Kind::P,1,6),3,-1).unwrap();assert_eq!(e,Emit::Hold);
+        assert!(t.admit(pic(Kind::B,2,2),1,0).is_err());
+        let(t,e,_)=t.admit(pic(Kind::RefB,2,2),1,0).unwrap();assert_eq!(e,Emit::Single);
+        let(t,e,_)=t.admit(pic(Kind::B,3,4),2,1).unwrap();assert_eq!(e,Emit::Pair);
+        let mut p=pic(Kind::P,3,12);assert!(t.admit(p,6,2).is_err());
+        p.l0_reordered=true;p.mmco=Some(0);
+        let(t,e,_)=t.admit(p,6,2).unwrap();assert_eq!(e,Emit::Hold);
+        let mut b=pic(Kind::RefB,4,8);assert!(t.admit(b,4,3).is_err());
+        b.mmco=Some(3);
+        let(t,e,_)=t.admit(b,4,3).unwrap();assert_eq!(e,Emit::Single);
+        let(t,e,_)=t.admit(pic(Kind::B,5,10),5,4).unwrap();assert_eq!(e,Emit::Pair);
+        assert_eq!(t.next_pts,Some(7));
+    }
     #[test]
     fn combined_weighted_pb_contract_and_malformed_table(){
         let shape=VideoShape{width:32,height:32,format:PixelId::Yuv420p8};
-        let cfg=fixture_config(shape,77,4,true,true).unwrap();
+        let cfg=fixture_config(shape,77,4,true,true,false).unwrap();
         let budget=MemoryBudget::new(8<<20);
-        assert!(shape_for(&cfg,4,true,false).is_none());
-        assert_eq!(shape_for(&cfg,4,true,true).unwrap().1,77);
+        assert!(shape_for(&cfg,4,true,false,false).is_none());
+        assert_eq!(shape_for(&cfg,4,true,true,false).unwrap().1,77);
         let cat=crate::catalog(&budget).unwrap();
-        assert_eq!(cat.select(&cfg).unwrap().capability().id(),id(4,true,true));
+        assert_eq!(cat.select(&cfg).unwrap().capability().id(),id(4,true,true,false));
         let mut d=Session::new(shape,77,budget);
         d.clock.max_gap=4;d.implicit=true;d.weighted_p=true;
         d.discard(Epoch(1)).unwrap();assert!(d.implicit&&d.weighted_p);
@@ -559,13 +595,13 @@ mod tests{
     #[test]
     fn implicit_weighted_b4_negotiated_and_preserved_on_reset(){
         let shape=VideoShape{width:32,height:32,format:PixelId::Yuv420p8};
-        let cfg=fixture_config(shape,77,4,true,false).unwrap();
+        let cfg=fixture_config(shape,77,4,true,false,false).unwrap();
         let budget=MemoryBudget::new(8<<20);
-        assert!(shape_for(&cfg,4,false,false).is_none());
-        assert!(shape_for(&cfg,2,false,false).is_none());
-        assert_eq!(shape_for(&cfg,4,true,false).unwrap().1,77);
+        assert!(shape_for(&cfg,4,false,false,false).is_none());
+        assert!(shape_for(&cfg,2,false,false,false).is_none());
+        assert_eq!(shape_for(&cfg,4,true,false,false).unwrap().1,77);
         let cat=crate::catalog(&budget).unwrap();
-        assert_eq!(cat.select(&cfg).unwrap().capability().id(),id(4,true,false));
+        assert_eq!(cat.select(&cfg).unwrap().capability().id(),id(4,true,false,false));
         let mut d=Session::new(shape,77,budget);
         d.clock.max_gap=4;d.implicit=true;
         d.discard(Epoch(1)).unwrap();

@@ -1,0 +1,128 @@
+{
+  "profile": "IMA Ubisoft APM mono/stereo grouped octets persistent state; no APM mux",
+  "candidate": "57aa71f7ca6829e6544d26c51435817b949705d2eeb97857a32850f95d04354d",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "channels": 1,
+      "pattern": "tone",
+      "frames": 512,
+      "ref_pcm_sha": "6b132c926c869c4b57a57682f0a68d598189a0ce37be61b5b182a4347d67de92",
+      "native_pcm_sha": "b3c66b91c5b250f04673812478ed3e3e6a3989a0e51ae44862f4e0f03038f1db",
+      "all_codes_pcm_sha": "fdb4db031c178ed5540cb6f6ad063c5f02769f24993b6541b3d905843654982a",
+      "native_rmse": 501.42487987359584,
+      "reference_rmse": 501.2977104787633,
+      "oracle_diagnostics": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "channels": 1,
+      "pattern": "ramp",
+      "frames": 512,
+      "ref_pcm_sha": "43e4637ae60579aa1854c0fab6a06bb37217bf41c8a9d73d0d0c94053424c4fe",
+      "native_pcm_sha": "46e747592f3763c64cb704eeadaf3abcb755edcb1f09a574b8d7979813094f2a",
+      "all_codes_pcm_sha": "fdb4db031c178ed5540cb6f6ad063c5f02769f24993b6541b3d905843654982a",
+      "native_rmse": 4338.306087966895,
+      "reference_rmse": 4338.305967537185,
+      "oracle_diagnostics": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "channels": 1,
+      "pattern": "silence",
+      "frames": 512,
+      "ref_pcm_sha": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "native_pcm_sha": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "all_codes_pcm_sha": "fdb4db031c178ed5540cb6f6ad063c5f02769f24993b6541b3d905843654982a",
+      "native_rmse": 0.0,
+      "reference_rmse": 0.0,
+      "oracle_diagnostics": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "channels": 1,
+      "pattern": "noise",
+      "frames": 512,
+      "ref_pcm_sha": "d82db3948dc90373ded77b41de3d8f0dfa983fda5a2d34dbbd05e1b3a332f605",
+      "native_pcm_sha": "d82db3948dc90373ded77b41de3d8f0dfa983fda5a2d34dbbd05e1b3a332f605",
+      "all_codes_pcm_sha": "fdb4db031c178ed5540cb6f6ad063c5f02769f24993b6541b3d905843654982a",
+      "native_rmse": 2632.6891295279006,
+      "reference_rmse": 2632.6891295279006,
+      "oracle_diagnostics": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "channels": 2,
+      "pattern": "tone",
+      "frames": 512,
+      "ref_pcm_sha": "2d6d54977b360caaad2101424151fb74aa0043271a29937df6b5ebc669f5b51d",
+      "native_pcm_sha": "e4d9894ec7da566ac9808420e648a1dffd90e06be304e4c7fc2f2afb9733f037",
+      "all_codes_pcm_sha": "26ab6637310be6966688fc4997ed1a7be948d3fe1a4695cf096b2fa4ce501699",
+      "native_rmse": 618.6621023426277,
+      "reference_rmse": 618.5903439853188,
+      "oracle_diagnostics": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "channels": 2,
+      "pattern": "ramp",
+      "frames": 512,
+      "ref_pcm_sha": "8fc3cb59f3546dbeaae86747fe9f7108c4ca3e159e242f8ec4ed1ad0c55bd57a",
+      "native_pcm_sha": "54ceb831be3abe1b6087b45eb9529580b23de3208f0c21d0e92d2fa1779a39b3",
+      "all_codes_pcm_sha": "26ab6637310be6966688fc4997ed1a7be948d3fe1a4695cf096b2fa4ce501699",
+      "native_rmse": 4325.481719244184,
+      "reference_rmse": 4325.437680504678,
+      "oracle_diagnostics": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "channels": 2,
+      "pattern": "silence",
+      "frames": 512,
+      "ref_pcm_sha": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+      "native_pcm_sha": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+      "all_codes_pcm_sha": "26ab6637310be6966688fc4997ed1a7be948d3fe1a4695cf096b2fa4ce501699",
+      "native_rmse": 0.0,
+      "reference_rmse": 0.0,
+      "oracle_diagnostics": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "channels": 2,
+      "pattern": "noise",
+      "frames": 512,
+      "ref_pcm_sha": "96aa28188975daef17d08a86474524d60eec2ea1827ea35a507610696a28fd00",
+      "native_pcm_sha": "96aa28188975daef17d08a86474524d60eec2ea1827ea35a507610696a28fd00",
+      "all_codes_pcm_sha": "26ab6637310be6966688fc4997ed1a7be948d3fe1a4695cf096b2fa4ce501699",
+      "native_rmse": 2841.8606388464937,
+      "reference_rmse": 2841.8606388464937,
+      "oracle_diagnostics": [
+        false,
+        false,
+        false
+      ]
+    }
+  ]
+}

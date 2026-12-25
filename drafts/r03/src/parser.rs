@@ -321,7 +321,7 @@ impl ParserCatalog {
         use fm_core::registry::{Availability,Capability,MediaKind,Operation,Provider,RegistryBuilder};
         let mut b=RegistryBuilder::new();
         for (name,media,aliases) in [
-            ("aac",MediaKind::Audio,vec!["adts"]),("aac_latm",MediaKind::Audio,vec!["loas"]),("amr",MediaKind::Audio,vec!["amr_nb","amr_wb"]),("ac3",MediaKind::Audio,vec!["eac3"]),
+            ("aac",MediaKind::Audio,vec!["adts"]),("aac_latm",MediaKind::Audio,vec!["loas"]),("adx",MediaKind::Audio,vec![]),("g723_1",MediaKind::Audio,vec![]),("amr",MediaKind::Audio,vec!["amr_nb","amr_wb"]),("ac3",MediaKind::Audio,vec!["eac3"]),
             ("mpegaudio",MediaKind::Audio,vec!["mp1","mp2","mp3"]),
             ("mpegvideo",MediaKind::Video,vec!["mpeg2video"]),
             ("h264",MediaKind::Video,vec![]),("hevc",MediaKind::Video,vec![]),
@@ -340,6 +340,14 @@ impl ParserCatalog {
         let row=self.registry.select(name,media,Operation::Parse,Some(Provider::NativeRust))?;
         if row.id()!=format!("native.parser.{canonical}"){return Err(MediaError::new(ErrorKind::Unsupported,"wrong parser profile constructor"));}
         Ok(())
+    }
+    pub fn open_adx(&self,name:&str,s:StreamId,e:Epoch,anchor:Option<i64>,b:MemoryBudget)->Result<crate::adx_parser70::Parser>{
+        self.check(name,fm_core::registry::MediaKind::Audio,"adx")?;
+        Ok(crate::adx_parser70::Parser::new(s,e,anchor,b))
+    }
+    pub fn open_g723(&self,name:&str,s:StreamId,e:Epoch,anchor:Option<i64>,b:MemoryBudget)->Result<crate::g723_parser70::Parser>{
+        self.check(name,fm_core::registry::MediaKind::Audio,"g723_1")?;
+        Ok(crate::g723_parser70::Parser::new(s,e,anchor,b))
     }
     pub fn open_amr(&self,name:&str,s:StreamId,e:Epoch,band:crate::amr_parser63::Band,anchor:Option<i64>,b:MemoryBudget)->Result<crate::amr_parser63::Parser>{
         self.check(name,fm_core::registry::MediaKind::Audio,"amr")?;
@@ -479,7 +487,9 @@ mod registry_tests{
     use super::*;
     #[test]fn parser_catalog_is_typed_and_separate(){
         let c=ParserCatalog::new().unwrap();
-        assert_eq!(c.descriptors().len(),33);
+        assert_eq!(c.descriptors().len(),35);
+        assert!(c.descriptors().iter().any(|d|d.id()=="native.parser.adx"));
+        assert!(c.descriptors().iter().any(|d|d.id()=="native.parser.g723_1"));
         assert!(c.descriptors().iter().any(|d|d.id()=="native.parser.bmp"));
         assert!(c.descriptors().iter().all(|x|x.operation()==fm_core::registry::Operation::Parse));
         let b=MemoryBudget::new(1024);

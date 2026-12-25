@@ -1,5 +1,5 @@
 //! Fixed AAC-LC encoding profile: 7.35–96 kHz (13 standard AAC-LC sample clocks) mono/stereo F32LE,
-//! and explicitly named 3.0/4.0/5.0-back 32/44.1/48 kHz surround (no LFE).
+//! and explicitly named 3.0/4.0/5.0-back 32/44.1/48 kHz surround; opt-in 5.1-back/7.1 LFE <=120 Hz.
 //! Exact 1024-sample submissions; 256 kbit/s/channel target, long windows.
 //! Packet clock starts 1024 samples before first input PTS (one priming
 //! frame, explicitly marked SkipSamplesV1); drain adds one trailing overlap packet. The caller must
@@ -28,19 +28,21 @@ fn overflow()->MediaError{MediaError::new(ErrorKind::Overflow,"AAC-LC sample clo
 struct Config{rate:u32,ch:u16,base:TimeBase}
 impl Config{
     fn new(rate:u32,ch:u16)->Option<Self>{
-        if !matches!(rate,7350|8000|11025|12000|16000|22050|24000|32000|44100|48000|64000|88200|96000)||!matches!(ch,1|2|3|4|5)||ch>2&&!matches!(rate,32000|44100|48000){return None}
+        if !matches!(rate,7350|8000|11025|12000|16000|22050|24000|32000|44100|48000|64000|88200|96000)||!matches!(ch,1|2|3|4|5|6|8)||ch>2&&!matches!(rate,32000|44100|48000){return None}
         Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?})
     }
-    fn asc(self)->[u8;2]{((2u16<<11)|((match self.rate{96000=>0,88200=>1,64000=>2,48000=>3,44100=>4,32000=>5,24000=>6,22050=>7,16000=>8,12000=>9,11025=>10,8000=>11,7350=>12,_=>unreachable!()})<<7)|(self.ch<<3)).to_be_bytes()}
+    fn asc(self)->[u8;2]{((2u16<<11)|((match self.rate{96000=>0,88200=>1,64000=>2,48000=>3,44100=>4,32000=>5,24000=>6,22050=>7,16000=>8,12000=>9,11025=>10,8000=>11,7350=>12,_=>unreachable!()})<<7)|((if self.ch==8{12}else{self.ch})<<3)).to_be_bytes()}
     fn layout(self)->ChannelLayout{use fm_core::frame::Speaker::*;match self.ch{
         1=>ChannelLayout::Mono,2=>ChannelLayout::Stereo,
         3=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter]).unwrap(),
         4=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,BackCenter]).unwrap(),
         5=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,BackLeft,BackRight]).unwrap(),
+        6=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,LowFrequency,BackLeft,BackRight]).unwrap(),
+        8=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,LowFrequency,BackLeft,BackRight,SideLeft,SideRight]).unwrap(),
         _=>unreachable!()}}
     fn coding(self)->fm_core::params::CodingHints{
         use fm_core::params::ProfileId;
-        let name=match self.ch{3=>"3.0-no-pns",4=>"4.0-no-pns",5=>"5.0-back-no-pns",_=>return Default::default()};
+        let name=match self.ch{3=>"3.0-no-pns",4=>"4.0-no-pns",5=>"5.0-back-no-pns",6=>"5.1-back-no-pns-lfe120",8=>"7.1-no-pns-lfe120",_=>return Default::default()};
         fm_core::params::CodingHints{profile:Some(ProfileId::Named(name.into())),..Default::default()}
     }
     fn probe(c:&OpenConfig)->Option<Self>{
@@ -64,31 +66,44 @@ impl Config{
 // RDB, without byte-aligning between elements. Backend writes exactly one
 // element followed by ID_END (111) and <=7 zero padding bits. No foreign
 // untrusted element parser is used: only fresh internal backend packets.
-struct Element { e:AacEncoder, lanes:Vec<usize>, tag:u8 }
+struct Element { e:AacEncoder, lanes:Vec<usize>, tag:u8, lfe:bool }
 struct Surround { ch:usize, elements:Vec<Element> }
 struct Bits { bytes:Vec<u8>, len:usize }
 impl Bits {
     fn new()->Self{Self{bytes:vec![],len:0}}
     fn bit(&mut self,v:u8){if self.len%8==0{self.bytes.push(0)}let n=self.bytes.len()-1;self.bytes[n]|=(v&1)<<(7-self.len%8);self.len+=1;}
     fn put(&mut self,v:u8,n:usize){for i in (0..n).rev(){self.bit(v>>i)}}
-    fn element(&mut self,data:&[u8],lanes:usize,tag:u8)->Result<()> {
+    fn element(&mut self,data:&[u8],lanes:usize,tag:u8)->Result<()> {self.element_kind(data,lanes,tag,false)}
+    fn element_kind(&mut self,data:&[u8],lanes:usize,tag:u8,lfe:bool)->Result<()> {
         let span=data.len().checked_mul(8).ok_or_else(overflow)?;
         let bit=|i:usize|(data[i/8]>>(7-i%8))&1;
         if span<16||tag>15||!matches!(lanes,1|2)||data.len()>768*lanes{return Err(bad("AAC element extent"))}
         let mut end=span;while end>0&&bit(end-1)==0{end-=1;}
         if span-end>7||end<10||!(end-3..end).all(|i|bit(i)==1){return Err(bad("AAC element terminator"))}
         let kind=if lanes==1{0}else{1};if (data[0]>>5)!=kind||((data[0]>>1)&15)!=0{return Err(bad("AAC backend element shape"))}
-        self.put(kind,3);self.put(tag,4);for i in 7..end-3{self.bit(bit(i));}Ok(())
+        if lfe {
+            // Generated SCE, global_gain (8 bits), reserved, window sequence,
+            // window shape, max_sfb (6 bits); reject if the bounded LFE
+            // transform fails to emit only the two allowed bands.
+            if lanes!=1||tag!=0||end<29||(15..19).any(|i|bit(i)!=0){return Err(bad("AAC LFE long-window shape"))}
+            let max_sfb=(19..25).fold(0u8, |n,i|n*2+bit(i));
+            if max_sfb>2{return Err(bad("AAC LFE spectral band cap"))}
+        }
+        self.put(if lfe{3}else{kind},3);self.put(tag,4);for i in 7..end-3{self.bit(bit(i));}Ok(())
     }
     fn finish(mut self)->Vec<u8>{self.put(7,3);self.bytes}
 }
 impl Surround {
     fn new(c:Config)->Result<Self>{let mut layouts=vec![(vec![2],0),(vec![0,1],0)];match c.ch{
-        3=>{},4=>layouts.push((vec![3],1)),5=>layouts.push((vec![3,4],1)),_=>return Err(no("AAC surround layout"))}
+        3=>{},4=>layouts.push((vec![3],1)),5=>layouts.push((vec![3,4],1)),
+        6=>{layouts.push((vec![4,5],1));layouts.push((vec![3],0));},
+        8=>{layouts.push((vec![6,7],1));layouts.push((vec![4,5],2));layouts.push((vec![3],0));},
+        _=>return Err(no("AAC surround layout"))}
         let mut elements=Vec::new();for (lanes,tag) in layouts{
             let ch=lanes.len() as u16;
-            let e=AacEncoder::new(c.rate,ch,256000*u32::from(ch)).map_err(|_|no("AAC surround element setup"))?;
-            elements.push(Element{e,lanes,tag});
+            let lfe=c.ch>=6&&lanes==[3];
+            let e=if lfe{AacEncoder::new_lfe(c.rate)}else{AacEncoder::new(c.rate,ch,256000*u32::from(ch))}.map_err(|_|no("AAC surround element setup"))?;
+            elements.push(Element{e,lanes,tag,lfe});
         }Ok(Self{ch:c.ch as usize,elements})}
     fn emit(&mut self,input:Option<&[f32]>)->Result<Vec<EncodedPacket>>{
         let mut bits=Bits::new();let mut first:Option<EncodedPacket>=None;
@@ -98,7 +113,7 @@ impl Surround {
                 elem.e.encode_interleaved_f32(&raw)
             }else{elem.e.flush()}.map_err(|_|bad("AAC surround element encode"))?;
             let [q]=packets.as_slice() else{return Err(state("AAC surround element packet count"))};
-            bits.element(&q.data,elem.lanes.len(),elem.tag)?;
+            if elem.lfe{bits.element_kind(&q.data,elem.lanes.len(),elem.tag,true)?;}else{bits.element(&q.data,elem.lanes.len(),elem.tag)?;}
             if let Some(ref f)=first{if f.pts!=q.pts||f.dts!=q.dts||f.duration!=q.duration||f.is_keyframe!=q.is_keyframe||f.stream_index!=q.stream_index{return Err(state("AAC surround element clock"))}}
             else{first=packets.into_iter().next();}
         }
@@ -154,7 +169,7 @@ impl CodecBackend<Frame,Packet> for Session{
         let clock_inc=self.coded_blocks.checked_mul(BLOCK as i64).ok_or_else(overflow)?;
         let blocks=self.coded_blocks.checked_add(1).ok_or_else(overflow)?;
         self.preflight()?;
-        let mut pcm=[0f32;5*BLOCK];
+        let mut pcm=[0f32;8*BLOCK];
         let n=BLOCK*usize::from(c.ch);
         for (f,b) in pcm[..n].iter_mut().zip(a.bytes().chunks_exact(4)){
             *f=f32::from_le_bytes(b.try_into().map_err(|_|bad("AAC PCM alignment"))?);
@@ -208,6 +223,10 @@ pub fn fixture_encode(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>
 }
 pub fn fixture_surround(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{
     if !matches!(channels,3|4|5){return Err(no("AAC surround fixture shape"))}
+    fixture_profile(rate,channels,pts,input)
+}
+pub fn fixture_lfe(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{
+    if !matches!(channels,6|8){return Err(no("AAC LFE fixture shape"))}
     fixture_profile(rate,channels,pts,input)
 }
 fn fixture_profile(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{
@@ -279,7 +298,9 @@ mod tests{
         for (i,rate) in [96000,88200,64000,48000,44100,32000,24000,22050,16000,12000,11025,8000,7350].into_iter().enumerate(){let c=Config::new(rate,1).unwrap();assert_eq!(u16::from_be_bytes(c.asc()),(2<<11)|((i as u16)<<7)|(1<<3));assert!(c.backend().is_ok())}
         assert!(Config::new(8001,1).is_none());
         assert!(Config::new(48000,3).unwrap().backend().is_ok());
-        assert!(Config::new(48000,6).is_none());
+        assert!(Config::new(48000,6).unwrap().backend().is_ok());
+        assert_eq!(Config::new(48000,8).unwrap().asc(),[0x11,0xe0]);
+        assert!(Config::new(48000,7).is_none());
         assert!(Config::new(16000,3).is_none());
     }
     #[test]fn full_blocks_prime_and_drain(){

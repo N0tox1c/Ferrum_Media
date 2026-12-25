@@ -1,4 +1,6 @@
-//! Native Hap RGB and RGBA texture decode. BC1 (Hap1) and BC3 (Hap5),
+//! Native Hap RGB/RGBA texture decode: BC1 (Hap1), BC3 (Hap5),
+//! scaled YCoCg-BC3 (HapY), its separate BC4 alpha texture (HapM),
+//! and alpha-only BC4 (HapA, grayscale in the RGBA carrier),
 //! short sections, raw or single Snappy block, no texture chunk tables.
 use crate::video::VideoShape;
 use fm_core::{ErrorKind,MediaError,Result,layout::PixelId};
@@ -29,24 +31,65 @@ fn palette(b:&[u8],bc3:bool)->[[u8;4];4]{
  p
 }
 fn alpha(b:&[u8])->[u8;8]{let a=u16::from(b[0]);let z=u16::from(b[1]);let mut p=[b[0],b[1],0,0,0,0,0,255];if a>z{for i in 1..=6{p[i+1]=(((7-i)as u16*a+i as u16*z)/7)as u8}}else{for i in 1..=4{p[i+1]=(((5-i)as u16*a+i as u16*z)/5)as u8}}p}
+// A short HAP section contains a nonzero 24-bit body length and a
+// compression/texture nibble. Parent containers are checked to exhaustion.
+fn section(wire:&[u8])->Result<(u8,&[u8],&[u8])>{
+ let h=wire.get(..4).ok_or_else(bad)?;
+ let n=u32::from_le_bytes([h[0],h[1],h[2],0])as usize;
+ if n==0{return Err(bad())}
+ let body=wire.get(4..4+n).ok_or_else(bad)?;
+ Ok((h[3],body,&wire[4+n..]))
+}
+fn texture(t:u8,b:&[u8],expected:usize)->Result<std::borrow::Cow<'_,[u8]>>{
+ match t>>4{10 if b.len()==expected=>Ok(std::borrow::Cow::Borrowed(b)),11=>Ok(std::borrow::Cow::Owned(decompress(b,expected)?)),_=>Err(bad())}
+}
+// Scaled YCoCg-DXT5: red and green carry biased signed Co/Cg, blue
+// carries the scale, and BC3 alpha carries Y. Clamp only reconstructed
+// RGB, leaving separate BC4 transparency independent of the transform.
+fn ycocg(rgba:[u8;4],y:u8)->[u8;4]{
+ let scale=1+i32::from(rgba[2])/8;let co=(i32::from(rgba[0])-128)/scale;let cg=(i32::from(rgba[1])-128)/scale;let y=i32::from(y);
+ let c=|x:i32|x.clamp(0,255)as u8;
+ [c(y+co-cg),c(y+cg),c(y-co-cg),255]
+}
 pub fn decode(s:VideoShape,wire:&[u8])->Result<Vec<u8>>{
  if !supported(s)||wire.len()<4||wire.len()>32<<20{return Err(bad())}
- let n=u32::from_le_bytes([wire[0],wire[1],wire[2],0])as usize;
- let t=wire[3];let bc3=match t&15{11=>false,14=>true,_=>return Err(bad())};
- if n==0||n!=wire.len()-4{return Err(bad())}
- let bw=(s.width as usize).div_ceil(4);let bh=(s.height as usize).div_ceil(4);
- let stride=if bc3{16}else{8};let expected=bw*bh*stride;
- let data=match t>>4{10 if n==expected=>std::borrow::Cow::Borrowed(&wire[4..]),11=>std::borrow::Cow::Owned(decompress(&wire[4..],expected)?),_=>return Err(bad())};
+ let(t,body,rest)=section(wire)?;if !rest.is_empty(){return Err(bad())}
+ let bw=(s.width as usize).div_ceil(4);let bh=(s.height as usize).div_ceil(4);let blocks=bw*bh;
+ let (typ,data,transparency)=if t==13{
+  let(ct,c,rest)=section(body)?;let(at,a,rest)=section(rest)?;
+  if ct&15!=15||at&15!=1||!rest.is_empty(){return Err(bad())}
+  (15,texture(ct,c,blocks*16)?,Some(texture(at,a,blocks*8)?))
+ }else{
+  let typ=t&15;let stride=match typ{1|11=>8,14|15=>16,_=>return Err(bad())};
+  (typ,texture(t,body,blocks*stride)?,None)
+ };
+ let bc3=typ==14||typ==15;let ycg=typ==15;let alpha_only=typ==1;let stride=if bc3{16}else{8};
  let mut out=Vec::new();let total=s.bytes()?;out.try_reserve_exact(total).map_err(|_|limit())?;out.resize(total,0);
  for (i,b) in data.chunks_exact(stride).enumerate(){
  let color=if bc3{&b[8..]}else{b};let p=palette(color,bc3);let ix=u32::from_le_bytes(color[4..8].try_into().unwrap());
- let (ap,ai)=if bc3{(alpha(b),u64::from_le_bytes([b[2],b[3],b[4],b[5],b[6],b[7],0,0]))}else{([255;8],0)};
+ let (ap,ai)=if bc3||alpha_only{(alpha(b),alpha_indices(b))}else{([255;8],0)};
+ let (tp,ti)=if let Some(a)=&transparency{let a=&a[i*8..i*8+8];(alpha(a),alpha_indices(a))}else{([255;8],0)};
  for j in 0..16{let x=(i%bw)*4+j%4;let y=(i/bw)*4+j/4;if x>=s.width as usize||y>=s.height as usize{continue}let at=(y*s.width as usize+x)*4;
- let mut rgba=p[((ix>>(2*j))&3)as usize];rgba[3]=ap[((ai>>(3*j))&7)as usize];out[at..at+4].copy_from_slice(&rgba);}
+ let base=p[((ix>>(2*j))&3)as usize];let ay=ap[((ai>>(3*j))&7)as usize];
+ let rgba=if ycg{let mut rgba=ycocg(base,ay);rgba[3]=tp[((ti>>(3*j))&7)as usize];rgba}else if alpha_only{[ay,ay,ay,255]}else{[base[0],base[1],base[2],ay]};
+ out[at..at+4].copy_from_slice(&rgba);}
  }
  Ok(out)
 }
+fn alpha_indices(b:&[u8])->u64{u64::from_le_bytes([b[2],b[3],b[4],b[5],b[6],b[7],0,0])}
 #[test]fn snappy_and_color_bounds(){assert_eq!(decompress(&[8,0,42,13,1],8).unwrap(),[42;8]);assert!(decompress(&[8,0,42,13,2],8).is_err());let s=VideoShape{width:4,height:4,format:PixelId::Rgba8};let b=[8,0,0,0xab,0,0xf8,0,0,0,0,0,0];assert_eq!(decode(s,&b).unwrap(),[255,0,0,255].repeat(16));}
+
+#[test]fn hapq_luma_is_not_opacity(){
+ let s=VideoShape{width:4,height:4,format:PixelId::Rgba8};
+ let mut color=vec![16,0,0,0xaf,128,0,0,0,0,0,0,0];
+ // 565 R=16 G=32 B=0 gives reconstructed Co=4, Cg=2.
+ color.extend_from_slice(&0x8400u16.to_le_bytes());color.extend_from_slice(&0x8400u16.to_le_bytes());color.extend_from_slice(&[0;4]);
+ let opaque=decode(s,&color).unwrap();assert_eq!(opaque,[130,130,122,255].repeat(16));
+ let mut dual=vec![32,0,0,13];dual.extend_from_slice(&color);dual.extend_from_slice(&[8,0,0,0xa1,17,0,0,0,0,0,0,0]);
+ let transparent=decode(s,&dual).unwrap();assert_eq!(transparent,[130,130,122,17].repeat(16));
+ assert_eq!(decode(s,&dual[24..]).unwrap(),[17,17,17,255].repeat(16));
+ dual.push(0);assert!(decode(s,&dual).is_err());
+}
 
 // Native encoder for opaque BC1 RGB24 and BC3 RGBA8. Fixed single
 // uncompressed short section; partial edge blocks use replicated pixels.

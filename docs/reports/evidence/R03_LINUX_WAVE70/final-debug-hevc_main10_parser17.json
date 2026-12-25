@@ -1,0 +1,95 @@
+{
+  "scope": "HEVC Main10 aligned cropped single-slice IDR/TRAIL access-unit framing, not decoding or PTS synthesis",
+  "passed": 4,
+  "binaries": {
+    "candidate": "cb79ab445a367b0ce836ad87380be099d49249df1c77fadcdb75a988c1fa7685",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+    "fixture_generator": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+  },
+  "cases": [
+    {
+      "name": "x265:30x26:aud0",
+      "result": "PASS",
+      "pictures": 8,
+      "keyframes": 2,
+      "bytes": 4972,
+      "chunks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        17,
+        257,
+        65536
+      ],
+      "fixture_sha256": "a15969b71854a90272993c382e97f6acc99c4067e64cc29263122df0012aa39b",
+      "decoded_sha256": "b6880635474335fbbf102c0c406410d7b12bb449366d62c692e046d31c4827b0"
+    },
+    {
+      "name": "x265:62x48:aud1",
+      "result": "PASS",
+      "pictures": 13,
+      "keyframes": 3,
+      "bytes": 8206,
+      "chunks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        17,
+        257,
+        65536
+      ],
+      "fixture_sha256": "72779543e0c9ff7991c717e42eda57b0480a0343bf41fdf9c7735db96ccd4add",
+      "decoded_sha256": "a29b40da91fffff8a7835f3120c87e2bd3c7c1b4dfc053b6f634cc9817355a42"
+    },
+    {
+      "name": "x265:96x66:aud0",
+      "result": "PASS",
+      "pictures": 16,
+      "keyframes": 4,
+      "bytes": 11655,
+      "chunks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        17,
+        257,
+        65536
+      ],
+      "fixture_sha256": "5b111f67baf453b8ffc6f811ca8f6296bfa5289b9d156ecef61ec7d8817b2f2d",
+      "decoded_sha256": "08a16a2939b3484ccf485948ad4e32fa698dd3518d48c18309e1f5b3fec3daa5"
+    },
+    {
+      "name": "x265:126x90:aud1",
+      "result": "PASS",
+      "pictures": 11,
+      "keyframes": 3,
+      "bytes": 9495,
+      "chunks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        17,
+        257,
+        65536
+      ],
+      "fixture_sha256": "5f3c2ac6a200dd1a4e38b77cabbd1a87f5f2e6b5247fa392f539dcc72d9748d2",
+      "decoded_sha256": "66bf49deb295d05101bfa1f372ec1a18e555bfb4c5140772da9c2f6c9ab8fbad"
+    }
+  ],
+  "rejected": [
+    "configuration-change",
+    "bad-alignment",
+    "missing-config",
+    "truncated-prefix",
+    "unsupported-nal"
+  ]
+}
