@@ -1,0 +1,82 @@
+{
+  "profile": "qtrle bounded temporal RGB24/ARGB32 D",
+  "cases": [
+    {
+      "pixel": "rgb24",
+      "width": 8,
+      "height": 4,
+      "frames": 12,
+      "repeat": 5,
+      "raw_sha": "2ec663a3b0a97cf9e5e469d3e8abf72ce0b8573a70b2f323ffa6cf343c5d5aa4",
+      "packets_sha": "7cb95ced777567dc0ca72032f60ec268393eaca928b98b53674e9e4be7340c71"
+    },
+    {
+      "pixel": "rgb24",
+      "width": 130,
+      "height": 19,
+      "frames": 12,
+      "repeat": 5,
+      "raw_sha": "7db2a3ac818d8f54fc18b51ba73f548783ea101afa929ca0beae296e91e65ac9",
+      "packets_sha": "ed7b43f6c29f3583eef961900bdeda67129649dd715cb93bea5401933179d690"
+    },
+    {
+      "pixel": "rgb24",
+      "width": 600,
+      "height": 33,
+      "frames": 12,
+      "repeat": 5,
+      "raw_sha": "6a002210d9034d59f7001f481967250475858f571933f08cf0def1f92b1e9ab7",
+      "packets_sha": "1d00d92f49be82fa47c22f2f5af5207fe74b7115144bfe6b448b1355c66a8e3b"
+    },
+    {
+      "pixel": "rgb24",
+      "width": 320,
+      "height": 240,
+      "frames": 12,
+      "repeat": 5,
+      "raw_sha": "7550b615822b9f8bede5e3288bba1732227618bb4d426af4f8f635f9aefc53af",
+      "packets_sha": "945137e884d735400540e2d761961858fc459fb93a1e9655c67adcb34271dc11"
+    },
+    {
+      "pixel": "rgba",
+      "width": 8,
+      "height": 4,
+      "frames": 12,
+      "repeat": 5,
+      "raw_sha": "3d5b7555f9b3d3979825e0d8dd80c93a5f53ce09447fa86d4bc54e055343339e",
+      "packets_sha": "874f1b695944e79a8e950c351520e8dc89eb03c2fe0b8871e8f88289936dceb1"
+    },
+    {
+      "pixel": "rgba",
+      "width": 130,
+      "height": 19,
+      "frames": 12,
+      "repeat": 5,
+      "raw_sha": "f7cb3dfe36265ff2b4011c367081d107e441f37a918eb89069e6d06c487928bc",
+      "packets_sha": "db58ca7ca0821d05dd298cc9721e27e390949202faed19d5e7ea2e5480bfd0f7"
+    },
+    {
+      "pixel": "rgba",
+      "width": 600,
+      "height": 33,
+      "frames": 12,
+      "repeat": 5,
+      "raw_sha": "6c440830fc8e72e80d9b60a517a6669ed9a4793e31565c2ad9bb6290c81adbd4",
+      "packets_sha": "33238bf1b61d1d5063919f9b7f3ebde68a4ac093d2ea4791c67163d896623259"
+    },
+    {
+      "pixel": "rgba",
+      "width": 320,
+      "height": 240,
+      "frames": 12,
+      "repeat": 5,
+      "raw_sha": "5a232ad31c0b92a2c19bebfad71b820d40d842045e921aa032b2594a4d7b900a",
+      "packets_sha": "e44ad69d2d078e3b3d8eaabb45a7ae5d3a36610ad41e03d6ead4b5ca888ab409"
+    }
+  ],
+  "positive": 8,
+  "reject_count": 56,
+  "candidate": "21027e28c2ce5765877abf0b61bbd32f9676a52cabeab452cb5ec8277a5a0f57",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+}

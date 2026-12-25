@@ -73,6 +73,23 @@ fn decode_vidc(code:u8)->i16 {
     let level=132*((1<<segment)-1) + (low*(8<<segment));
     if code&1==0{level as i16}else{-level as i16}
 }
+/// Invert the monotonic VIDC reconstruction levels by nearest magnitude;
+/// ties choose the lower magnitude and both silence signs encode to 0.
+/// Acorn VIDC data sheet, printed p.33 (PDF p.37): 8 chords x 16 steps, signed logarithmic DAC.
+/// https://chrisacorns.computinghistory.org.uk/docs/Acorn/Misc/Acorn_VIDC_Datasheet.pdf
+/// The frozen FFmpeg 9.1 encoder emits pathological codes (including 0xff
+/// for zero input), so qualification uses its decoder, not encoder bytes.
+fn encode_vidc(sample:i16)->u8 {
+    let magnitude=i32::from(sample).abs();
+    let level=|i:u8| i32::from(decode_vidc(i<<1));
+    let (mut lo,mut hi)=(0u8,127u8);
+    while lo<hi {
+        let mid=lo+(hi-lo)/2;
+        if level(mid)<magnitude {lo=mid+1;}else{hi=mid;}
+    }
+    let i=if lo>0 && (magnitude-level(lo-1)).abs()<=(magnitude-level(lo)).abs(){lo-1}else{lo};
+    (i<<1)|u8::from(i!=0 && sample<0)
+}
 fn invalid(msg: &'static str) -> MediaError { MediaError::new(ErrorKind::InvalidData, msg) }
 fn unsupported(msg: &'static str) -> MediaError { MediaError::new(ErrorKind::Unsupported, msg) }
 
@@ -247,6 +264,13 @@ impl Format {
                 out.copy_from_slice(&v.to_be_bytes()[1..]);
             }
             SharedBytes::copy_from_slice(budget,&wire[..len])?
+        }else if self.wire.vidc(){
+            let len=samples*self.layout.channels();
+            let mut wire=[0u8;MAX_PACKET_BYTES];
+            for (lane,out) in a.bytes().chunks_exact(2).zip(&mut wire[..len]) {
+                *out=encode_vidc(i16::from_le_bytes([lane[0],lane[1]]));
+            }
+            SharedBytes::copy_from_slice(budget,&wire[..len])?
         }else{SharedBytes::copy_from_slice(budget,a.bytes())?};
         if self.wire.reverse || self.wire.flip_sign || (self.wire.planar && self.layout.channels()>1) { self.project(a.bytes(),payload.make_mut_in(budget)?,samples,true); }
         let header = PacketHeader { pts:Some(pts), duration:Some(duration), ..Default::default() };
@@ -314,7 +338,7 @@ pub fn register(builder:&mut CatalogBuilder, budget:&MemoryBudget)->Result<()> {
     for wire in SampleId::ALL.into_iter().map(Wire::native).chain(EXTRA).chain(PLANAR) {
         let codec=wire.codec;
         for (dir,op) in [("decode",Operation::Decode),("encode",Operation::Encode)] {
-            if (wire.vidc() || matches!(wire.codec,"pcm_lxf"|"pcm_sga"|"pcm_f16le"|"pcm_f24le")) && op==Operation::Encode {continue;}
+            if matches!(wire.codec,"pcm_lxf"|"pcm_sga"|"pcm_f16le"|"pcm_f24le") && op==Operation::Encode {continue;}
             let f=PcmFactory{wire,budget:budget.clone()};
             let factory=if op==Operation::Decode {Factory::Decode(Box::new(f))} else {Factory::Encode(Box::new(f))};
             let cap=Capability::new(format!("native.{codec}.{dir}"),codec.into(),Vec::new(),
@@ -381,11 +405,11 @@ mod tests {
         let rows=[("pcm_u8",SampleId::U8),("pcm_s16le",SampleId::S16Le),("pcm_s16be",SampleId::S16Be),
             ("pcm_s24le",SampleId::S24Le),("pcm_s32le",SampleId::S32Le),("pcm_f32le",SampleId::F32Le),
             ("pcm_f64le",SampleId::F64Le),("pcm_s64le",SampleId::S64Le)];
-        assert_eq!(c.descriptors().len(),57);
+        assert_eq!(c.descriptors().len(),58);
         for (codec,sample) in rows.into_iter().chain(EXTRA.into_iter().chain(PLANAR).map(|w|(w.codec,w.sample))) {
             for (dir,op) in [(Direction::Encode,Operation::Encode),(Direction::Decode,Operation::Decode)] {
                 let cfg=config(dir,codec,options(sample,2));
-                if matches!(codec,"pcm_vidc"|"pcm_sga"|"pcm_lxf"|"pcm_f16le"|"pcm_f24le") && dir==Direction::Encode{
+                if matches!(codec,"pcm_sga"|"pcm_lxf"|"pcm_f16le"|"pcm_f24le") && dir==Direction::Encode{
                     assert_eq!(c.select(&cfg).err().unwrap().kind,ErrorKind::Unsupported);continue;
                 }
                 let sel=c.select(&cfg).unwrap();
@@ -441,6 +465,21 @@ mod tests {
         for (code,v) in [(0,0),(1,0),(0x1e,120),(0x20,132),(0x40,396),(0x60,924),(0xfe,32124),(0xff,-32124)]{
             assert_eq!(decode_vidc(code),v);
         }
+    }
+
+    #[test]
+    fn vidc_encode_nearest_all_signed_lanes() {
+        for x in i16::MIN..=i16::MAX {
+            let code=encode_vidc(x);
+            let d=(i32::from(x)-i32::from(decode_vidc(code))).abs();
+            assert!(d<=644);
+            for c in 0u8..=255 {
+                assert!(d<=(i32::from(x)-i32::from(decode_vidc(c))).abs());
+            }
+        }
+        assert_eq!(encode_vidc(0),0);
+        assert_eq!(encode_vidc(i16::MIN),255);
+        assert_eq!(encode_vidc(i16::MAX),254);
     }
 
     #[test]

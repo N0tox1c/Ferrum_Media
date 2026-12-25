@@ -1,0 +1,122 @@
+{
+  "passed": 4,
+  "cases": [
+    {
+      "w": 16,
+      "h": 16,
+      "pattern": "flat",
+      "profile": "Main 10",
+      "plane_peak_rms": [
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          0.0
+        ]
+      ],
+      "packet_sha": "752e57511c59cdce380fb68b27804497e88bf79151cbc2bfc9fd7a8016304a62",
+      "decoded_sha": "bce102403e113e229191647cb17bb45d5e444e662fcfc53c74b49adee29fdd32"
+    },
+    {
+      "w": 32,
+      "h": 16,
+      "pattern": "ramp",
+      "profile": "Main 10",
+      "plane_peak_rms": [
+        [
+          8,
+          2.11717308574429
+        ],
+        [
+          7,
+          2.0213702035995285
+        ],
+        [
+          7,
+          2.011684617428885
+        ]
+      ],
+      "packet_sha": "d6c5c442e3670b125a423a879ad51a7845aa3a1b6420ee71eabf7472bfcf0dae",
+      "decoded_sha": "8a94e1dbbf9be6e276e974546658b38516e83cbef4858c92734fc8042f72c732"
+    },
+    {
+      "w": 64,
+      "h": 48,
+      "pattern": "noise",
+      "profile": "Main 10",
+      "plane_peak_rms": [
+        [
+          12,
+          3.7646415555357544
+        ],
+        [
+          14,
+          3.581818962947923
+        ],
+        [
+          15,
+          3.5076181971056464
+        ]
+      ],
+      "packet_sha": "c605e4fea8fbc9bf477ef238cf5b47b1052264ea327c03cc543a6abb7dc2afe3",
+      "decoded_sha": "6d07c0c4580e6444ec8d796504abc64529a3d7787389257a4bb2913ea6e2c4b3"
+    },
+    {
+      "w": 128,
+      "h": 96,
+      "pattern": "ramp",
+      "profile": "Main 10",
+      "plane_peak_rms": [
+        [
+          14,
+          2.431750698228199
+        ],
+        [
+          9,
+          2.4196057917561697
+        ],
+        [
+          11,
+          2.4198748461094706
+        ]
+      ],
+      "packet_sha": "c7fabfa7465237c139fe0b564d36871b9fb759e5769713704bedda094cb56688",
+      "decoded_sha": "6fe23497afd51ecbcde9c389be0fb95b2b633d4d3b04bb8bad40bbba8b269fa0"
+    }
+  ],
+  "rejected": [
+    [
+      17,
+      16,
+      "yuv420p10le",
+      816
+    ],
+    [
+      144,
+      16,
+      "yuv420p10le",
+      6912
+    ],
+    [
+      16,
+      16,
+      "yuv420p10le",
+      767
+    ],
+    [
+      16,
+      16,
+      "yuv420p10le",
+      768
+    ]
+  ],
+  "candidate_sha": "2ecc88d1e8dc4b6c75fcd210b31eb23064c7fc16df94ab2db9cd225004107353",
+  "reference_sha": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "probe_sha": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+}

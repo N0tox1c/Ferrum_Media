@@ -396,6 +396,9 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let result=f.transform(&source)?;f.finish()?;
         return Ok(result.payload().as_slice().to_vec());
     }
+    if args.len()==1&&args[0]=="vp9-raw-reorder82"{
+        return fm_r03_draft::vp9_raw_reorder82::fixture(&read_bound(16<<20)?);
+    }
     if args.len()==4&&args[0]=="dts2pts81"{
         let delay=args[1].parse().map_err(|_|invalid("bad decode delay"))?;
         let num=args[2].parse().map_err(|_|invalid("bad timebase numerator"))?;
@@ -1012,6 +1015,12 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad Xan PTS"))?;
         return fm_r03_draft::xan_dpcm70::fixture(rate,channels,pts,&read_bound(fm_r03_draft::xan_dpcm70::MAX_FIXTURE_BYTES)?);
     }
+    if args.len()==5&&matches!(args[0].as_str(),"sbc-decode82"|"sbc-encode82"){
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad SBC rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad SBC channels"))?;
+        let name=&args[3];let pts=args[4].parse::<i64>().map_err(|_|invalid("bad SBC PTS"))?;
+        return if args[0]=="sbc-decode82"{fm_r03_draft::sbc81::fixture82(rate,channels,name,pts,&read_bound(fm_r03_draft::sbc81::MAX_FIXTURE_BYTES)?)}else{fm_r03_draft::sbc81::encode_fixture82(rate,channels,name,pts,&read_bound(fm_r03_draft::sbc81::MAX_PCM_BYTES)?)};
+    }
     if args.len()==4&&matches!(args[0].as_str(),"sbc-decode81"|"sbc-encode81"){
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad SBC rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad SBC channels"))?;
@@ -1187,11 +1196,11 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
         return fm_r03_draft::h261_ip_encode34::fixture_encode(w,h,n,&read_bound(16*1024*1024)?);
     }
-    if args.len()==5&&args[0]=="hevc-rext-pyramid4-weighted81"{
+    if args.len()==5&&matches!(args[0].as_str(),"hevc-rext-pyramid4-weighted81"|"hevc-rext-pyramid8-weighted82"){
         let w=args[2].parse().map_err(|_|fm_core::MediaError::new(fm_core::ErrorKind::InvalidData,"width"))?;
         let h=args[3].parse().map_err(|_|fm_core::MediaError::new(fm_core::ErrorKind::InvalidData,"height"))?;
         let n=args[4].parse().map_err(|_|fm_core::MediaError::new(fm_core::ErrorKind::InvalidData,"count"))?;
-        return fm_r03_draft::hevc_rext_pyramid81::fixture_decode(&args[1],w,h,n,&read_bound(16*1024*1024)?);
+        return fm_r03_draft::hevc_rext_pyramid81::fixture_decode_mode(&args[1],w,h,n,&read_bound(16*1024*1024)?,args[0]=="hevc-rext-pyramid8-weighted82");
     }
     if args.len()==4&&args[0]=="hevc-pyramid8-dyadic-decode"{
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
@@ -1906,6 +1915,11 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let w=args[2].parse::<u32>().map_err(|_|invalid("bad video width"))?;
         let h=args[3].parse::<u32>().map_err(|_|invalid("bad video height"))?;
         return fm_r03_draft::ffvhuff44::fixture(args[0]=="ffvhuff-encode44",format,w,h,&read_bound(1544+4+6*512*288)?)
+    }
+    if args.len()==3 && args[0]=="imx-decode82"{
+        let fps=args[1].parse::<u32>().map_err(|_|invalid("bad video rate"))?;
+        let n=args[2].parse::<usize>().map_err(|_|invalid("bad video count"))?;
+        return fm_r03_draft::imx82::fixture(fps,n,&read_bound(16*1024*1024)?)
     }
     if args.len()==4 && matches!(args[0].as_str(),"roq-temporal-decode81"|"roq-temporal-encode81"){
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;

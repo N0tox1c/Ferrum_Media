@@ -1,0 +1,471 @@
+{
+  "profile": "QOA full-frame packet mono/stereo 1..5120 samples/channel, signed32 bounded predictor, four sample rates; no encoder/demux",
+  "candidate": "2ecc88d1e8dc4b6c75fcd210b31eb23064c7fc16df94ab2db9cd225004107353",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "rate": 16000,
+      "channels": 1,
+      "pattern": "anchor",
+      "samples": 1,
+      "wire_sha": "e6478d4ba6f31aa11228caef35c8ac02340664a7a49324e256270aab601428cb",
+      "pcm_sha": "47dc540c94ceb704a23875c11273e16bb0b8a87aed84de911f2133568115f254"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "pattern": "noise",
+      "samples": 19,
+      "wire_sha": "d2bc69c96cdd0a626939eb1f8184e55cc6ae781841601f0770ff85dfcaa1c4b7",
+      "pcm_sha": "70fa7ebe4127c9eeee2146f97b93f002b0b7539794c9e301cf450ce140f198b5"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "pattern": "anchor",
+      "samples": 20,
+      "wire_sha": "978cc402b1717d08fe53e4561c4dfd3b41b566ee8ec7fc87a8fb88db0246cbbb",
+      "pcm_sha": "03102abf751cfcdc27c9e0c83189862b592c6ab6dd47cc07ff64f5b4972252a9"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "pattern": "noise",
+      "samples": 21,
+      "wire_sha": "e4d38b2100bd3e00c379834ecd1815f8802858cb39404810562e102369cfc485",
+      "pcm_sha": "2d0582943739f570b6ae92558ae60c7ff602462f31fe34df4b09fa88fc843226"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "pattern": "sweep",
+      "samples": 320,
+      "wire_sha": "451a0447bbbd7e6d27c03426103333e63e82e406300aca7f300c3044e9007df4",
+      "pcm_sha": "da32fb4dfa1ce6e2793c1e20de9386cde005ade0bbad6b11887d7f7c0f84dc39"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "pattern": "noise",
+      "samples": 727,
+      "wire_sha": "82e40ff85c0aee4962d3fa41255c1f2d333c5457574d35a4d8f392d8eea225bf",
+      "pcm_sha": "476cd2b8d3fc91d6688521b591e241b24692e219533a0eb834d035878afb6600"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "pattern": "full",
+      "samples": 5120,
+      "wire_sha": "b1d2eb668a300dce01ac1ce45ca78d20ada362d9273db48f908527527c61b217",
+      "pcm_sha": "b6402a659b6fc460c427b82a5a549ecc40ad39f57259e27546f64206c40eec06"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "anchor",
+      "samples": 1,
+      "wire_sha": "27ac993c75a76f7bb3d5d10a4027932f7e46953214c72ab142275a3bb5938190",
+      "pcm_sha": "47dc540c94ceb704a23875c11273e16bb0b8a87aed84de911f2133568115f254"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "noise",
+      "samples": 19,
+      "wire_sha": "e04a125ae869f1457df0125e0edafd75cb1d111fa0be2d6d67a6ae169486f4f6",
+      "pcm_sha": "4666ba034e2fca15600a1e7d8cbd1fc9f0b5a2a2225070253f94dac3586b5731"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "anchor",
+      "samples": 20,
+      "wire_sha": "484e6a7aa7c4faf2142afb0f53e9be9cdbc5506b1d4f29f568bfb5595b35227b",
+      "pcm_sha": "03102abf751cfcdc27c9e0c83189862b592c6ab6dd47cc07ff64f5b4972252a9"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "noise",
+      "samples": 21,
+      "wire_sha": "2696ca993655867c38e7b3898bf480801fe375500b4750563b4d506703f97f99",
+      "pcm_sha": "73412c58590450c55d0fb8d7c2b0a6dde90fb424ae88b84dd80e372597870cd9"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "sweep",
+      "samples": 320,
+      "wire_sha": "dd32e8a2e9ee0b8ecb68cc027a2a0a516c40d87c027a9b09f5af34df819ffbac",
+      "pcm_sha": "da32fb4dfa1ce6e2793c1e20de9386cde005ade0bbad6b11887d7f7c0f84dc39"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "noise",
+      "samples": 727,
+      "wire_sha": "f857cb8c4d1c4665ecb51d8ec2207019b59c12cad8d5ec1e8479542a9d8f780d",
+      "pcm_sha": "0c105d5fe8f20d9fbf8fd5cf5400719635dff104e7b140790b177ff0fe6725b9"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "full",
+      "samples": 5120,
+      "wire_sha": "2079b788067c2ce890e7cce6464f4a36fe32c1a41bda9e806162e17d7ce6468f",
+      "pcm_sha": "03853c0ff7cb81a03475165e5b47a7b0fb27c0724d1ce4d843c3c485fc7858db"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "anchor",
+      "samples": 1,
+      "wire_sha": "d01655416bd9dabee5d99e72d9a6fa49ee12df7413ca90a3af2af97579c5b47d",
+      "pcm_sha": "47dc540c94ceb704a23875c11273e16bb0b8a87aed84de911f2133568115f254"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "noise",
+      "samples": 19,
+      "wire_sha": "0d34656b1040ffe4371bac3ed5182bbe26e0ea58d962242aad66cbb0f84b8ad0",
+      "pcm_sha": "e0ec2dc77c389808a53e3a0025da30821aadf000d5b18c8fb67160baffc57f41"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "anchor",
+      "samples": 20,
+      "wire_sha": "d38015e34725a0adbd4b346906709871fa303327aca0fe0676520366e1b70361",
+      "pcm_sha": "03102abf751cfcdc27c9e0c83189862b592c6ab6dd47cc07ff64f5b4972252a9"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "noise",
+      "samples": 21,
+      "wire_sha": "58aad98a2e01456dff7e5aca40e08ccbdb1bc2641705c55bc6596965bae1ccb6",
+      "pcm_sha": "65f9dbd67452f2220bde229a7b32d1fa13d7db6ce12b453bc0c9d7dc4d4c0b13"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "sweep",
+      "samples": 320,
+      "wire_sha": "af7959014e5d3649a7710c68e71ea24b6cb58a572fed8c2ae620420091efc4d7",
+      "pcm_sha": "da32fb4dfa1ce6e2793c1e20de9386cde005ade0bbad6b11887d7f7c0f84dc39"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "noise",
+      "samples": 727,
+      "wire_sha": "f8852c2edd57ea9425dba522febc0ffc506119559dadecea18d62b25f2f2976c",
+      "pcm_sha": "9cf6f5fef2e11a5c668d67ac4b8900786fc3e6aee94e9584e779c09f55bf069e"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "full",
+      "samples": 5120,
+      "wire_sha": "8a1a11e023b339735adb22478288635c4f58370e9b0066ae3587ac7e876fe8ef",
+      "pcm_sha": "2ae3460ec54afacbefaab5117e1e1f80b0d34a821b258fa89bc675581ca6376e"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "anchor",
+      "samples": 1,
+      "wire_sha": "ebde97ca1c920454dc2a0bcd5452da7dfb75d87d0cb5aac830fa6d0990ca3906",
+      "pcm_sha": "47dc540c94ceb704a23875c11273e16bb0b8a87aed84de911f2133568115f254"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "noise",
+      "samples": 19,
+      "wire_sha": "5b9c3dc0acb6329b851cd584a775ba9ea43e3cebf8a16d65b3a0e912e91a508c",
+      "pcm_sha": "30c18d9c076e1465532cb2fff26705e5fd6ea432799ed7b67fdeadc25bf73cc6"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "anchor",
+      "samples": 20,
+      "wire_sha": "e4fd63c404ddc4e6beb345c0893b2c9662c9a98350bd7218e88b5ab7fd388aaa",
+      "pcm_sha": "03102abf751cfcdc27c9e0c83189862b592c6ab6dd47cc07ff64f5b4972252a9"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "noise",
+      "samples": 21,
+      "wire_sha": "4d05c6fcb1a410b392cab584a4835d0319e4bdb3390203c712c145c3b00ee4a1",
+      "pcm_sha": "dae1de8ad257f7d5e6a088d66c15227ce3b481fe3a84df4bfc33ea4301943cbb"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "sweep",
+      "samples": 320,
+      "wire_sha": "69d1ac9b17d01af637aa6f7e68475a5d736454172b2aa75e3128ba43d90662d8",
+      "pcm_sha": "da32fb4dfa1ce6e2793c1e20de9386cde005ade0bbad6b11887d7f7c0f84dc39"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "noise",
+      "samples": 727,
+      "wire_sha": "57deadff002e79cfb5c2844e6b8db5ef151ba9314a6b045f1c5d10cd5db7ff65",
+      "pcm_sha": "e8cce399e45d17632956dae3f77b2795ddbc43db25cf94fca672dca058d04918"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "full",
+      "samples": 5120,
+      "wire_sha": "12c882a25efce8824bb27d29f2b72a8c49d926ad8c821350fe672f2db360c3ac",
+      "pcm_sha": "5bab72dd04a53ffc60fad4da891c1f060b1d061a25268a08d638f19f30eef1f8"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "pattern": "anchor",
+      "samples": 1,
+      "wire_sha": "9873b97626fe7b9243952a16f1ad923ef17e545c6553426d7046a6aabc5d6a35",
+      "pcm_sha": "91a377d9566948dab255bc8b327a5817faee41b99fb3a74a4a69dae17f8fe6f2"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "pattern": "noise",
+      "samples": 19,
+      "wire_sha": "0f3b1a6e61598ff90335063e9e757d485fc5a116fd89263067791d262695c507",
+      "pcm_sha": "c477576ca44d0edc04cd1c01310723e6ffba3d2b584d048be626c60c7fe4be7b"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "pattern": "anchor",
+      "samples": 20,
+      "wire_sha": "48795e05e1d172f39e55de267b4d0654ccceb3bd6a59c9f2f850d48fca074f16",
+      "pcm_sha": "c02edee7faa10b7f15a3d43dc8757a475b179f77057d10aec03ed2da0322e918"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "pattern": "noise",
+      "samples": 21,
+      "wire_sha": "4509b54f36dac1f49067567aa9dfca553c9af5364cd1c0645f0f4d3676d93ff4",
+      "pcm_sha": "4e161d02bf9d05b407c6756a6d7e05120680b3aa1a7cf0f73d8d9962a9e28471"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "pattern": "sweep",
+      "samples": 320,
+      "wire_sha": "46378e1476cba0bd1b02eb66f883bae4e1b2e21c350805fa7bf26fc9fe8bff2b",
+      "pcm_sha": "dca150d5fb22eaf5827c3aa94c1ef73a8a7f6891774faa3b74072cb4fa71859f"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "pattern": "noise",
+      "samples": 727,
+      "wire_sha": "4b5a9df5efdd8b7ebc89d32f6759b3d75a9fc4f00eaf13a2d09c5bc077873da9",
+      "pcm_sha": "cd515fc781a6bff5a2492ba46bd52a8a72c836557e0dc07e332b34b562c19be3"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "pattern": "full",
+      "samples": 5120,
+      "wire_sha": "458935500b5e208e8fc5274c47fb40671fedb94202861958490b96ecf3003572",
+      "pcm_sha": "fd584590d710b628fdd71fe7e5141fa0c868092ec2667473697cf6f07c6ad68e"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "anchor",
+      "samples": 1,
+      "wire_sha": "9c063c820eecf0ca86305d7590fa71433489459d073c5f920df28348d6a0df8e",
+      "pcm_sha": "91a377d9566948dab255bc8b327a5817faee41b99fb3a74a4a69dae17f8fe6f2"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "noise",
+      "samples": 19,
+      "wire_sha": "01bbcdc5687e7ecc6537ba058d43d64bc9a184af3790ee5138f47b72986e14e0",
+      "pcm_sha": "9a62788ec35eb9b458cdc774d59784accde81eb8014b8df3465358147bec7e60"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "anchor",
+      "samples": 20,
+      "wire_sha": "c0f93b39008c342c3b9d3de175dfbe55311fe363a534e529fc92b0037d74a9cf",
+      "pcm_sha": "c02edee7faa10b7f15a3d43dc8757a475b179f77057d10aec03ed2da0322e918"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "noise",
+      "samples": 21,
+      "wire_sha": "8f506b0e927d13a4f8b43156d5237455ff513d4a7becc5e8c12dbd3919b604e5",
+      "pcm_sha": "3aac4035c290ca0d7cd2575423fd6a9f4d3300e2cc879dec3c23cc4550cc297b"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "sweep",
+      "samples": 320,
+      "wire_sha": "957c332945c38900a953958740f827f2ee506c704eebbaae92eb5d48be4b55b7",
+      "pcm_sha": "dca150d5fb22eaf5827c3aa94c1ef73a8a7f6891774faa3b74072cb4fa71859f"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "noise",
+      "samples": 727,
+      "wire_sha": "140950ae54e674e32434c128769a66adcdb0259dc0df76d7fd62c68a62edf171",
+      "pcm_sha": "1826cffad0fe9a1033976e994b6ad407a0868a5ea024ff6adf821990e2fa998f"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "full",
+      "samples": 5120,
+      "wire_sha": "20f23ab603b2b8434cb2846302bd0027c76f117b61943e4a06e38c788704e2d7",
+      "pcm_sha": "426ac50b74e9a0fee0558d85cdf8e24f6a0b6c8a0fe8c0e4d42e507071abc1cf"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "anchor",
+      "samples": 1,
+      "wire_sha": "1f62842dd35ece781fbd52373ba36b3c452325660ea912c4f7d53accec91dac7",
+      "pcm_sha": "91a377d9566948dab255bc8b327a5817faee41b99fb3a74a4a69dae17f8fe6f2"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "noise",
+      "samples": 19,
+      "wire_sha": "40c95921f9f8f8a32a3e0ffe76a75799f9d4d62a54a32a4e7e1f96421df267d9",
+      "pcm_sha": "50e0bf9e3cd67d92f5d926230d661cded81620addeba4357f2194f4380f3756c"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "anchor",
+      "samples": 20,
+      "wire_sha": "7bf0464087b73668927f3146b3b731dd92e2708ff4970b5ecde57684dc68daa6",
+      "pcm_sha": "c02edee7faa10b7f15a3d43dc8757a475b179f77057d10aec03ed2da0322e918"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "noise",
+      "samples": 21,
+      "wire_sha": "03d5b7a3b9031ef83e1d264bc48066e0a1d658a01ea773b494a25ff7d4e386f5",
+      "pcm_sha": "42737b7719944222e6bb2fe12600e5a5a4e80145e8b40f3033cddde3c18eb3c3"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "sweep",
+      "samples": 320,
+      "wire_sha": "8bf8d4dc3e5bcab9f9f7faf0230c4d736848ee8e30bb60cdc9344ec22975a769",
+      "pcm_sha": "dca150d5fb22eaf5827c3aa94c1ef73a8a7f6891774faa3b74072cb4fa71859f"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "noise",
+      "samples": 727,
+      "wire_sha": "7cb36461de3c75d813179dcbd646b903d8d05cc11c730cee04bc4eb2ec648858",
+      "pcm_sha": "81cd77e70c1ae8373856cc9c08336108afca182d7c6c11a67ce7d44fd206722a"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "full",
+      "samples": 5120,
+      "wire_sha": "3c809ebaccfe053810c7a0ffd567417f0861f984bb376bb6f61c743779be70ec",
+      "pcm_sha": "49504535f89d31559d2caf6edab82eb85a16ce116ee4863b37c66000d1ff0405"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "anchor",
+      "samples": 1,
+      "wire_sha": "ebea1e3504c8ab943c35c51ce26947fe7c6d61b789fdb2a35dc3a73c70bfa07c",
+      "pcm_sha": "91a377d9566948dab255bc8b327a5817faee41b99fb3a74a4a69dae17f8fe6f2"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "noise",
+      "samples": 19,
+      "wire_sha": "f7c3c5c25719db9a586566be96f3bb77dd4e5392743637837c7314d7a25dcd71",
+      "pcm_sha": "70062c12d48744ef358695ef14d22674e0a68758cd3fd788218e075dd07a85be"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "anchor",
+      "samples": 20,
+      "wire_sha": "ae7fbf2a702a209a1318ba81c933c907e1edce75bc6c31e8ecc02d38b11a435f",
+      "pcm_sha": "c02edee7faa10b7f15a3d43dc8757a475b179f77057d10aec03ed2da0322e918"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "noise",
+      "samples": 21,
+      "wire_sha": "bed89faecd266578303f2f487e7150245ef17e594733e2b2267e6ce4bd5c44a5",
+      "pcm_sha": "6cffc5ddd3844eecbc22d1db5d0f2bb164d2438bc83584861e931d616b18bdc0"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "sweep",
+      "samples": 320,
+      "wire_sha": "f3a753b0732004612c47a52ef8aadc694aadc0f3dcdc224f4673e02ec2b2926a",
+      "pcm_sha": "dca150d5fb22eaf5827c3aa94c1ef73a8a7f6891774faa3b74072cb4fa71859f"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "noise",
+      "samples": 727,
+      "wire_sha": "938da9247438b63d1c4629f6ae8d5e690311d66e9ec800f42d89605a35321ab5",
+      "pcm_sha": "22dcc39cbc9514fc9cbf170f7f058dca6546896fbce33f30ce42dd65ab6530c4"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "full",
+      "samples": 5120,
+      "wire_sha": "0cc8ef9b942b88c159c7c9073046f4f99dad6c3e131c5cffb40be474f3317c26",
+      "pcm_sha": "8b443b9bb3b649c83fbc2e256c3dd2df0df045084eea629ad2b8f94b5d952314"
+    }
+  ],
+  "rejected": [
+    "empty",
+    "truncated",
+    "trailing",
+    "false-frame-size",
+    "zero-samples",
+    "too-many-samples",
+    "wrong-rate",
+    "wrong-channel-count",
+    "unsupported-channel-count",
+    "unsupported-clock",
+    "clock-overflow",
+    "oversize",
+    "predictor-overflow"
+  ]
+}

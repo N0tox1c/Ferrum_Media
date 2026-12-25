@@ -1203,3 +1203,15 @@ tests, 37,046/37,046 checks (13,905 groups +23,141 expected rejects).
 Independent audit PASS, precise two MIT scalar dependencies, pristine
 replay and historical lock delta verified. Full R03 OPEN.
 See [Wave81 report](docs/reports/R03_PREPARATION_81.md).
+
+### R03 mainstream and professional codec wave 82 (isolated)
+
+336 mapped FFmpeg codec directions / 486 native registered profiles
+(340 distinct directions including PSX, CSCD, VBLE and QOA native-only E),
+47 parser and 45 BSF. Native VIDC nearest-level E and Simbiosis IMAX D
+(+2 mapped directions), weighted HEVC RExt GOP8 D, standard SBC 254
+exact named configurations D/E, VP9 raw reorder BSF (+1).
+Core/prior MP4 clip unchanged. Linux debug/release each 775/775 Rust
+tests, 38,848/38,848 checks (14,762 groups +24,086 expected rejects).
+Independent audit PASS, dependency lock and prior provenance unchanged.
+Full R03 OPEN. See [Wave82 report](docs/reports/R03_PREPARATION_82.md).

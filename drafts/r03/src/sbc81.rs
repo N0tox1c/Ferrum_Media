@@ -22,25 +22,43 @@ fn extent(b:&[u8],rate:u32,ch:usize)->Result<usize>{
  if b.first()!=Some(&0x9c)||p.sample_rate!=rate||usize::from(p.channels())!=ch||p.blocks!=16||p.subbands!=8||p.bitpool>53||(rate==16000&&p.channel_mode==SbcChannelMode::Stereo)||p.allocation!=SbcAllocation::Loudness||!matches!(p.channel_mode,SbcChannelMode::Mono|SbcChannelMode::Stereo|SbcChannelMode::JointStereo)||p.frame_length()!=b.len(){return Err(no("SBC bounded exact frame profile"))}
  Ok(p.samples_per_channel())
 }
+// Named standard SBC profiles: exact mode/allocation/block/subband geometry
+// and qualified high-quality bitpool; legacy default retains its old wire set.
+fn named(rate:u32,ch:u16,name:&str)->Option<SbcParameters>{
+ if !admitted_rate(rate)||name.len()>32{return None}let v:Vec<&str>=name.split('-').collect();if v.len()!=5||v[0]!="sbc"{return None}
+ let mode=match v[1]{"mono"=>SbcChannelMode::Mono,"dual"=>SbcChannelMode::DualChannel,"stereo"=>SbcChannelMode::Stereo,"joint"=>SbcChannelMode::JointStereo,_=>return None};
+ let allocation=match v[2]{"loud"=>SbcAllocation::Loudness,"snr"=>SbcAllocation::Snr,_=>return None};
+ let blocks=match v[3]{"b4"=>4,"b8"=>8,"b12"=>12,"b16"=>16,_=>return None};
+ let subbands=match v[4]{"s4"=>4,"s8"=>8,_=>return None};
+ if rate==16000&&mode==SbcChannelMode::JointStereo&&allocation==SbcAllocation::Loudness&&subbands==8&&matches!(blocks,12|16){return None} // independent pulse crossdecode exceeds original RMS gate
+ let bitpool=match (subbands,mode){(4,SbcChannelMode::Mono|SbcChannelMode::DualChannel)=>32,(4,_)=>53,(8,SbcChannelMode::Mono|SbcChannelMode::DualChannel)=>40,(8,_)=>80,_=>return None};
+ let p=SbcParameters{sample_rate:rate,channel_mode:mode,allocation,blocks,subbands,bitpool};if u16::from(p.channels())!=ch||p.validate().is_err(){return None}Some(p)
+}
+fn extent_profile(b:&[u8],rate:u32,ch:usize,exact:Option<SbcParameters>)->Result<usize>{
+ let Some(p)=exact else{return extent(b,rate,ch)};let q=SbcParameters::parse(b).map_err(|_|bad("SBC named header"))?;
+ if b.first()!=Some(&0x9c)||p!=q||b.len()!=p.frame_length(){return Err(no("SBC exact named profile"))}Ok(p.samples_per_channel())
+}
 fn bad(s:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidData,s)}
 fn no(s:&'static str)->MediaError{MediaError::new(ErrorKind::Unsupported,s)}
 fn cap(s:&'static str)->MediaError{MediaError::new(ErrorKind::ResourceLimit,s)}
 fn state(s:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidState,s)}
 fn admitted_rate(rate:u32)->bool{matches!(rate,16000|32000|44100|48000)}
 fn clock(rate:u32)->TimeBase{TimeBase::new(1,rate).expect("checked SBC rate")}
-fn probe(c:&OpenConfig,dir:Direction)->Option<(u32,u16)>{
+fn probe(c:&OpenConfig,dir:Direction)->Option<(u32,u16,Option<SbcParameters>)>{
  let s=c.stream();
  if s.kind()!=MediaKind::Audio||s.codec_name()!="sbc"||c.direction()!=dir||c.threads()!=1
  ||c.options().is_some()||s.codec_tag().is_some()||s.extradata().is_some()||!s.metadata().is_empty()||!s.side_data().is_empty(){return None}
  let p=s.params()?;let MediaParams::Audio(a)=&p.media else{return None};let r=a.sample_rate_hz.filter(|r|admitted_rate(*r))?;
- (p.coding==Default::default()&&s.time_base()==Some(clock(r))&&matches!(a.channels,Some(1|2))&&a.sample_id==Some(SampleId::S16Le)&&a.packing==Some(SamplePacking::Interleaved)).then_some((r,a.channels?))
+ let ch=a.channels?;if s.time_base()!=Some(clock(r))||!matches!(ch,1|2)||a.sample_id!=Some(SampleId::S16Le)||a.packing!=Some(SamplePacking::Interleaved){return None}
+ if p.coding==Default::default(){return Some((r,ch,None))}
+ let Some(fm_core::params::ProfileId::Named(name))=&p.coding.profile else{return None};let hint=fm_core::params::CodingHints{profile:Some(fm_core::params::ProfileId::Named(name.clone())),..Default::default()};if p.coding!=hint{return None}Some((r,ch,Some(named(r,ch,name)?)))
 }
-struct Session{decoder:SbcDecoder,rate:u32,channels:u16,budget:MemoryBudget,out:Option<Frame>,next:Option<(StreamId,Epoch,i64)>,drain:bool}
-impl Session{fn new(rate:u32,channels:u16,budget:MemoryBudget)->Self{Self{decoder:SbcDecoder::new(),rate,channels,budget,out:None,next:None,drain:false}}}
+struct Session{decoder:SbcDecoder,rate:u32,channels:u16,exact:Option<SbcParameters>,budget:MemoryBudget,out:Option<Frame>,next:Option<(StreamId,Epoch,i64)>,drain:bool}
+impl Session{fn new(rate:u32,channels:u16,budget:MemoryBudget)->Self{Self::with_profile(rate,channels,budget,None)}fn with_profile(rate:u32,channels:u16,budget:MemoryBudget,exact:Option<SbcParameters>)->Self{Self{decoder:SbcDecoder::new(),rate,channels,exact,budget,out:None,next:None,drain:false}}}
 impl CodecBackend<Packet,Frame> for Session{
  fn submit(&mut self,p:&Packet)->Result<SubmitStatus>{
   if self.drain{return Err(state("SBC decoder draining"))}if self.out.is_some(){return Ok(SubmitStatus::NeedOutput)}
-  let b=p.payload().as_slice();let ch=usize::from(self.channels);let n=extent(b,self.rate,ch)?;
+  let b=p.payload().as_slice();let ch=usize::from(self.channels);let n=extent_profile(b,self.rate,ch,self.exact)?;
   if p.flags().corrupt||p.flags().discard||!p.metadata().is_empty()||!p.side_data().is_empty()||p.position().is_some(){return Err(no("SBC packet annotations"))}
   let pts=p.pts().ok_or_else(||bad("SBC PTS required"))?;
   if pts.base()!=clock(self.rate)||p.dts().is_some_and(|d|d!=pts)||p.duration()!=Some(Timestamp::new(n as i64,clock(self.rate)))||self.next.is_some_and(|x|x!=(p.stream(),p.epoch(),pts.ticks())){return Err(bad("SBC clock/identity discontinuity requires reset"))}
@@ -57,38 +75,43 @@ impl CodecBackend<Packet,Frame> for Session{
  }
  fn receive(&mut self)->Result<PullOutcome<Frame>>{Ok(match self.out.take(){Some(f)=>PullOutcome::Item(f),None if self.drain=>PullOutcome::Eof,None=>PullOutcome::NeedInput})}
  fn finish(&mut self)->Result<()>{self.drain=true;Ok(())}
- fn discard(&mut self,_:Epoch)->Result<()>{*self=Self::new(self.rate,self.channels,self.budget.clone());Ok(())}
+ fn discard(&mut self,_:Epoch)->Result<()>{*self=Self::with_profile(self.rate,self.channels,self.budget.clone(),self.exact);Ok(())}
 }
 struct Native(MemoryBudget);
 impl DecodeFactory for Native{
  fn probe(&self,c:&OpenConfig)->Result<Support>{Ok(if probe(c,Direction::Decode).is_some(){Support::Supported}else{Support::Unsupported})}
- fn open(&self,c:&OpenConfig)->Result<Box<DecodeBackend>>{let (rate,ch)=probe(c,Direction::Decode).ok_or_else(||no("SBC profile required"))?;Ok(Box::new(Session::new(rate,ch,self.0.clone())))}
+ fn open(&self,c:&OpenConfig)->Result<Box<DecodeBackend>>{let (rate,ch,exact)=probe(c,Direction::Decode).ok_or_else(||no("SBC profile required"))?;Ok(Box::new(Session::with_profile(rate,ch,self.0.clone(),exact)))}
 }
 pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{
  b.register(Capability::new(ID.into(),"sbc".into(),vec![],MediaKind::Audio,Operation::Decode,Provider::NativeRust,env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?,Factory::Decode(Box::new(Native(budget.clone()))))?;
  b.register(Capability::new("native.sbc.encode".into(),"sbc".into(),vec![],MediaKind::Audio,Operation::Encode,Provider::NativeRust,env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?,Factory::Encode(Box::new(Native(budget.clone()))))?;
  Ok(())
 }
-fn config(rate:u32,ch:u16,direction:Direction)->Result<OpenConfig>{
+fn config(rate:u32,ch:u16,direction:Direction)->Result<OpenConfig>{config_profile(rate,ch,direction,None)}
+fn config_profile(rate:u32,ch:u16,direction:Direction,name:Option<&str>)->Result<OpenConfig>{
  OpenConfig::new(StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Audio,"sbc",StreamOptions{time_base:Some(clock(rate)),params:Some(CodecParams{
- media:MediaParams::Audio(AudioParams{sample_rate_hz:Some(rate),channels:Some(ch),sample_id:Some(SampleId::S16Le),packing:Some(SamplePacking::Interleaved)}),coding:Default::default()}),..Default::default()})?,direction,BackendPolicy::Exact(Provider::NativeRust),1)
+ media:MediaParams::Audio(AudioParams{sample_rate_hz:Some(rate),channels:Some(ch),sample_id:Some(SampleId::S16Le),packing:Some(SamplePacking::Interleaved)}),coding:fm_core::params::CodingHints{profile:name.map(|x|fm_core::params::ProfileId::Named(x.into())),..Default::default()}}),..Default::default()})?,direction,BackendPolicy::Exact(Provider::NativeRust),1)
 }
-fn packet(b:&MemoryBudget,rate:u32,ch:usize,t:i64,bytes:&[u8])->Result<Packet>{
+fn packet(b:&MemoryBudget,rate:u32,ch:usize,t:i64,bytes:&[u8])->Result<Packet>{packet_profile(b,rate,ch,t,bytes,None)}
+fn packet_profile(b:&MemoryBudget,rate:u32,ch:usize,t:i64,bytes:&[u8],exact:Option<SbcParameters>)->Result<Packet>{
  let pts=Some(Timestamp::new(t,clock(rate)));
- Packet::new(StreamId(0),Epoch(0),SharedBytes::copy_from_slice(b,bytes)?,PacketHeader{pts,dts:pts,duration:Some(Timestamp::new(extent(bytes,rate,ch)? as i64,clock(rate))),..Default::default()},Default::default())
+ Packet::new(StreamId(0),Epoch(0),SharedBytes::copy_from_slice(b,bytes)?,PacketHeader{pts,dts:pts,duration:Some(Timestamp::new(extent_profile(bytes,rate,ch,exact)? as i64,clock(rate))),..Default::default()},Default::default())
 }
-pub fn fixture(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{
+pub fn fixture(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{fixture_impl(rate,channels,pts,input,None)}
+pub fn fixture82(rate:u32,channels:u16,name:&str,pts:i64,input:&[u8])->Result<Vec<u8>>{fixture_impl(rate,channels,pts,input,Some(name))}
+fn fixture_impl(rate:u32,channels:u16,pts:i64,input:&[u8],name:Option<&str>)->Result<Vec<u8>>{
+ let exact=match name{Some(x)=>Some(named(rate,channels,x).ok_or_else(||no("SBC named profile"))?),None=>None};
  if !admitted_rate(rate)||!matches!(channels,1|2){return Err(no("SBC mono/stereo and fixed rates only"))}
  let ch=channels as usize;if input.is_empty()||input.len()>MAX_FIXTURE_BYTES{return Err(bad("SBC fixture input extent"))}
- let budget=MemoryBudget::new(64*1024);let cfg=config(rate,channels,Direction::Decode)?;let cat=crate::catalog(&budget)?;let chosen=cat.select(&cfg)?;
+ let budget=MemoryBudget::new(64*1024);let cfg=config_profile(rate,channels,Direction::Decode,name)?;let cat=crate::catalog(&budget)?;let chosen=cat.select(&cfg)?;
  if chosen.capability().id()!=ID{return Err(state("SBC fixture wrong provider"))}
  let Instance::Decode(mut dec)=chosen.open()?.instance else{return Err(state("SBC decode missing"))};
  let mut raw=Vec::new();let mut t=pts;let mut left=input;
  while !left.is_empty(){
   let p=SbcParameters::parse(left).map_err(|_|bad("SBC fixture header"))?;
   let len=p.frame_length();if left.len()<len{return Err(bad("SBC fixture truncated frame"))}
-  let (b,rest)=left.split_at(len);left=rest;let n=extent(b,rate,ch)?;
-  match dec.push(packet(&budget,rate,ch,t,b)?){Ok(PushOutcome::Accepted)=>{},Ok(_)=>return Err(state("SBC unexpected backpressure")),Err(e)=>return Err(e.error)}
+  let (b,rest)=left.split_at(len);left=rest;let n=extent_profile(b,rate,ch,exact)?;
+  match dec.push(packet_profile(&budget,rate,ch,t,b,exact)?){Ok(PushOutcome::Accepted)=>{},Ok(_)=>return Err(state("SBC unexpected backpressure")),Err(e)=>return Err(e.error)}
   let PullOutcome::Item(f)=dec.pull()?else{return Err(state("SBC missing decoded frame"))};
   fm_core::stream_contract::validate_frame_against_stream(cfg.stream(),&f)?;
 
@@ -101,56 +124,60 @@ pub fn fixture(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{
  dec.finish()?;if !matches!(dec.pull()?,PullOutcome::Eof){return Err(state("SBC unexpected drain"))}Ok(raw)
 }
 
-struct Encoding{encoder:SbcEncoder,rate:u32,channels:u16,budget:MemoryBudget,out:Option<Packet>,next:Option<(StreamId,Epoch,i64)>,drain:bool}
-impl Encoding{fn new(rate:u32,channels:u16,budget:MemoryBudget)->Self{Self{encoder:SbcEncoder::new(params(rate,channels)).expect("validated SBC params"),rate,channels,budget,out:None,next:None,drain:false}}}
+struct Encoding{encoder:SbcEncoder,rate:u32,channels:u16,exact:Option<SbcParameters>,budget:MemoryBudget,out:Option<Packet>,next:Option<(StreamId,Epoch,i64)>,drain:bool}
+impl Encoding{fn new(rate:u32,channels:u16,budget:MemoryBudget)->Self{Self::with_profile(rate,channels,budget,None)}fn with_profile(rate:u32,channels:u16,budget:MemoryBudget,exact:Option<SbcParameters>)->Self{Self{encoder:SbcEncoder::new(exact.unwrap_or_else(||params(rate,channels))).expect("validated SBC params"),rate,channels,exact,budget,out:None,next:None,drain:false}}}
 impl CodecBackend<Frame,Packet> for Encoding{
  fn submit(&mut self,frame:&Frame)->Result<SubmitStatus>{
   if self.drain{return Err(state("SBC encoder draining"))}if self.out.is_some(){return Ok(SubmitStatus::NeedOutput)}
   let Frame::Audio(a)=frame else{return Err(no("SBC encoder requires audio"))};
   let d=a.desc();let ch=usize::from(self.channels);let n=d.samples_per_channel;
-  if d.rate!=self.rate||d.channels!=if ch==1{ChannelLayout::Mono}else{ChannelLayout::Stereo}||d.packing!=PcmLayout::Interleaved||a.format()!=SampleId::S16Le||n!=128||a.bytes().len()!=n*ch*2{return Err(bad("SBC PCM descriptor mismatch"))}
+  if d.rate!=self.rate||d.channels!=if ch==1{ChannelLayout::Mono}else{ChannelLayout::Stereo}||d.packing!=PcmLayout::Interleaved||a.format()!=SampleId::S16Le||n!=self.exact.unwrap_or_else(||params(self.rate,self.channels)).samples_per_channel()||a.bytes().len()!=n*ch*2{return Err(bad("SBC PCM descriptor mismatch"))}
   if !frame.annotations().metadata().is_empty()||!frame.annotations().side_data().is_empty(){return Err(no("SBC frame annotations"))}
   let pts=frame.pts().ok_or_else(||bad("SBC PTS required"))?;
   if pts.base()!=clock(self.rate)||frame.duration()!=Some(Timestamp::new(n as i64,clock(self.rate)))||self.next.is_some_and(|x|x!=(frame.stream(),frame.epoch(),pts.ticks())){return Err(bad("SBC frame clock discontinuity"))}
   let next=pts.ticks().checked_add(n as i64).ok_or_else(||bad("SBC PTS overflow"))?;
-  let size=params(self.rate,self.channels).frame_length();
+  let size=self.exact.unwrap_or_else(||params(self.rate,self.channels)).frame_length();
   if size>self.budget.limit().saturating_sub(self.budget.used()){return Err(cap("SBC bitstream quota"))}
   let mut candidate=self.encoder.clone();
   let pcm:Vec<i16>=a.bytes().chunks_exact(2).map(|p|i16::from_le_bytes([p[0],p[1]])).collect();
   let mut raw=vec![0u8;size];
   let done=candidate.encode(&pcm,&mut raw).map_err(|_|bad("SBC backend encode"))?;
   if done.consumed!=pcm.len()||done.produced!=size{return Err(bad("SBC backend extent"))}
-  extent(&raw,self.rate,ch)?;
+  extent_profile(&raw,self.rate,ch,self.exact)?;
   self.out=Some(Packet::new(frame.stream(),frame.epoch(),SharedBytes::copy_from_slice(&self.budget,&raw)?,PacketHeader{pts:Some(pts),dts:Some(pts),duration:frame.duration(),..Default::default()},Default::default())?);
   self.encoder=candidate;self.next=Some((frame.stream(),frame.epoch(),next));Ok(SubmitStatus::Accepted)
  }
  fn receive(&mut self)->Result<PullOutcome<Packet>>{Ok(match self.out.take(){Some(f)=>PullOutcome::Item(f),None if self.drain=>PullOutcome::Eof,None=>PullOutcome::NeedInput})}
  fn finish(&mut self)->Result<()>{self.drain=true;Ok(())}
- fn discard(&mut self,_:Epoch)->Result<()>{*self=Self::new(self.rate,self.channels,self.budget.clone());Ok(())}
+ fn discard(&mut self,_:Epoch)->Result<()>{*self=Self::with_profile(self.rate,self.channels,self.budget.clone(),self.exact);Ok(())}
 }
 impl EncodeFactory for Native{
  fn probe(&self,c:&OpenConfig)->Result<Support>{Ok(if probe(c,Direction::Encode).is_some(){Support::Supported}else{Support::Unsupported})}
- fn open(&self,c:&OpenConfig)->Result<Box<EncodeBackend>>{let (rate,ch)=probe(c,Direction::Encode).ok_or_else(||no("SBC encode profile required"))?;Ok(Box::new(Encoding::new(rate,ch,self.0.clone())))}
+ fn open(&self,c:&OpenConfig)->Result<Box<EncodeBackend>>{let (rate,ch,exact)=probe(c,Direction::Encode).ok_or_else(||no("SBC encode profile required"))?;Ok(Box::new(Encoding::with_profile(rate,ch,self.0.clone(),exact)))}
 }
-fn pcm_frame(b:&MemoryBudget,rate:u32,ch:u16,pts:i64,input:&[u8])->Result<Frame>{
- if !admitted_rate(rate)||!matches!(ch,1|2)||input.is_empty()||input.len()%(usize::from(ch)*2)!=0||input.len()!=128*usize::from(ch)*2{return Err(bad("SBC fixture PCM extent"))}
+fn pcm_frame(b:&MemoryBudget,rate:u32,ch:u16,pts:i64,input:&[u8])->Result<Frame>{pcm_frame_profile(b,rate,ch,pts,input,None)}
+fn pcm_frame_profile(b:&MemoryBudget,rate:u32,ch:u16,pts:i64,input:&[u8],exact:Option<SbcParameters>)->Result<Frame>{
+ if !admitted_rate(rate)||!matches!(ch,1|2)||input.is_empty()||input.len()%(usize::from(ch)*2)!=0||input.len()!=exact.unwrap_or_else(||params(rate,ch)).samples_per_channel()*usize::from(ch)*2{return Err(bad("SBC fixture PCM extent"))}
  let n=input.len()/(usize::from(ch)*2);let t=clock(rate);
  Ok(Frame::Audio(AudioFrame::with_typed_annotations(StreamId(0),Epoch(0),Some(Timestamp::new(pts,t)),AudioDesc{rate,channels:if ch==1{ChannelLayout::Mono}else{ChannelLayout::Stereo},samples_per_channel:n,packing:PcmLayout::Interleaved},SampleId::S16Le,SharedBytes::copy_from_slice(b,input)?,FrameAnnotations::new(Some(Timestamp::new(n as i64,t)),Default::default())?)?))
 }
-pub fn encode_fixture(rate:u32,ch:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{
+pub fn encode_fixture(rate:u32,ch:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{encode_impl(rate,ch,pts,input,None)}
+pub fn encode_fixture82(rate:u32,ch:u16,name:&str,pts:i64,input:&[u8])->Result<Vec<u8>>{encode_impl(rate,ch,pts,input,Some(name))}
+fn encode_impl(rate:u32,ch:u16,pts:i64,input:&[u8],name:Option<&str>)->Result<Vec<u8>>{
+ let exact=match name{Some(x)=>Some(named(rate,ch,x).ok_or_else(||no("SBC named profile"))?),None=>None};let n=exact.unwrap_or_else(||params(rate,ch)).samples_per_channel();
  let budget=MemoryBudget::new(64*1024);if !admitted_rate(rate)||!matches!(ch,1|2){return Err(no("SBC encode profile"))}
- let cat=crate::catalog(&budget)?;let cfg=config(rate,ch,Direction::Encode)?;let chosen=cat.select(&cfg)?;
+ let cat=crate::catalog(&budget)?;let cfg=config_profile(rate,ch,Direction::Encode,name)?;let chosen=cat.select(&cfg)?;
  if chosen.capability().id()!="native.sbc.encode"{return Err(state("SBC wrong encoder"))}
  let Instance::Encode(mut enc)=chosen.open()?.instance else{return Err(state("SBC missing encoder"))};
- let stride=128*usize::from(ch)*2;if input.is_empty()||input.len()>MAX_PCM_BYTES||input.len()%stride!=0{return Err(bad("SBC whole PCM frames required"))}
+ let stride=n*usize::from(ch)*2;if input.is_empty()||input.len()>MAX_PCM_BYTES||input.len()%stride!=0{return Err(bad("SBC whole PCM frames required"))}
  let mut output=Vec::new();let mut t=pts;
  for b in input.chunks_exact(stride){
-  let frame=pcm_frame(&budget,rate,ch,t,b)?;
+  let frame=pcm_frame_profile(&budget,rate,ch,t,b,exact)?;
   let at=frame.pts();let d=frame.duration();
   match enc.push(frame){Ok(PushOutcome::Accepted)=>{},Ok(_)=>return Err(state("SBC unexpected pressure")),Err(e)=>return Err(e.error)}
   let PullOutcome::Item(p)=enc.pull()?else{return Err(state("SBC encoder output missing"))};
   if p.pts()!=at||p.dts()!=at||p.duration()!=d||!matches!(enc.pull()?,PullOutcome::NeedInput){return Err(state("SBC encoder packet contract"))}
-  output.extend_from_slice(p.payload().as_slice());t=t.checked_add(128).ok_or_else(||bad("SBC fixture clock overflow"))?;
+  output.extend_from_slice(p.payload().as_slice());t=t.checked_add(n as i64).ok_or_else(||bad("SBC fixture clock overflow"))?;
  }
  enc.finish()?;if !matches!(enc.pull()?,PullOutcome::Eof){return Err(state("SBC drain contract"))}
  Ok(output)
@@ -170,6 +197,14 @@ mod tests{
   d.submit(&p(0)).unwrap();assert!(matches!(d.submit(&p(128)).unwrap(),SubmitStatus::NeedOutput));
   let PullOutcome::Item(Frame::Audio(a))=d.receive().unwrap()else{panic!()};assert_eq!(a.desc().samples_per_channel,128);
   assert!(d.submit(&p(127)).is_err());d.submit(&p(128)).unwrap();
+ }
+ #[test]fn named_short_frame_and_exact_configuration_reset(){
+  let mem=MemoryBudget::new(1024);let name="sbc-dual-snr-b4-s4";let p=named(44100,2,name).unwrap();assert_eq!(p.samples_per_channel(),16);assert_eq!(p.bitpool,32);
+  let cfg=config_profile(44100,2,Direction::Encode,Some(name)).unwrap();assert_eq!(probe(&cfg,Direction::Encode),Some((44100,2,Some(p))));
+  assert!(named(16000,2,"sbc-joint-loud-b12-s8").is_none());assert!(named(16000,2,"sbc-joint-loud-b16-s8").is_none());assert!(named(44100,1,name).is_none());
+  let raw=vec![0u8;64];let f=|t|pcm_frame_profile(&mem,44100,2,t,&raw,Some(p)).unwrap();let mut e=Encoding::with_profile(44100,2,mem.clone(),Some(p));
+  assert!(matches!(e.submit(&f(0)).unwrap(),SubmitStatus::Accepted));let PullOutcome::Item(packet)=e.receive().unwrap()else{panic!()};let wire=packet.payload().as_slice().to_vec();assert_eq!(packet.duration(),Some(Timestamp::new(16,clock(44100))));assert!(e.submit(&f(128)).is_err());e.discard(Epoch(1)).unwrap();e.submit(&f(0)).unwrap();let PullOutcome::Item(q)=e.receive().unwrap()else{panic!()};assert_eq!(q.payload().as_slice(),wire);
+  let mut d=Session::with_profile(44100,2,mem.clone(),Some(p));let pwrong=named(44100,2,"sbc-dual-loud-b4-s4").unwrap();let mut wrong=vec![0u8;pwrong.frame_length()];SbcEncoder::new(pwrong).unwrap().encode(&[0i16;32],&mut wrong).unwrap();let bad=packet_profile(&mem,44100,2,0,&wrong,Some(pwrong)).unwrap();assert!(d.submit(&bad).is_err());assert!(d.next.is_none());d.submit(&packet).unwrap();let PullOutcome::Item(Frame::Audio(a))=d.receive().unwrap()else{panic!()};assert_eq!(a.desc().samples_per_channel,16);d.discard(Epoch(1)).unwrap();assert!(matches!(d.submit(&packet).unwrap(),SubmitStatus::Accepted));
  }
  #[test]fn reject_crc_and_exact_extent(){
   let raw=vec![0u8;256];let mut enc=SbcEncoder::new(params(48000,1)).unwrap();let mut b=vec![0u8;params(48000,1).frame_length()];enc.encode(&[0i16;128],&mut b).unwrap();

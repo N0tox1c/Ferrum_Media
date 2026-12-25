@@ -1,0 +1,96 @@
+{
+  "profile": "Native AV1 Main 10-bit I420 hierarchical GOP8 decoder; exact fixed-rate display order and hidden refs/show-existing",
+  "hashes": {
+    "candidate": "21027e28c2ce5765877abf0b61bbd32f9676a52cabeab452cb5ec8277a5a0f57",
+    "ffmpeg": "6b3bba63212e6ae3632a617609e80ecb31cea45e617e2f94cf6a50d496f1a662",
+    "ffprobe": "4da69380320160561dc58818162fade986acf1ba6b73a6d91a12e7be37bf4678"
+  },
+  "cases": [
+    {
+      "w": 32,
+      "h": 32,
+      "n": 1,
+      "keys": 1,
+      "hidden": 0,
+      "show_existing": 0,
+      "closed_restarts": 0,
+      "plane_bytes": 3072,
+      "peak": 0,
+      "rms": 0.0,
+      "decoded_sha": "94c54c15a825841c77f40f19a2b1dc2cbef63c63a15e39f07b228df3ee70ebf0",
+      "ivf_sha": "b51d366b6ee2dcec2246ba243e605a6c6ced437496a8e50b5cad8197cfb9dead"
+    },
+    {
+      "w": 64,
+      "h": 48,
+      "n": 9,
+      "keys": 2,
+      "hidden": 3,
+      "show_existing": 3,
+      "closed_restarts": 1,
+      "plane_bytes": 82944,
+      "peak": 0,
+      "rms": 0.0,
+      "decoded_sha": "09c8641b365af3a1c89456b8278eabc705e35b12b1d9ed071bfd91c1ce45505f",
+      "ivf_sha": "93002bd99d676d39ee6c03d32aa939bf2b22c6a445762ffe57d3ec2d493a7c76"
+    },
+    {
+      "w": 96,
+      "h": 64,
+      "n": 17,
+      "keys": 3,
+      "hidden": 6,
+      "show_existing": 6,
+      "closed_restarts": 2,
+      "plane_bytes": 313344,
+      "peak": 0,
+      "rms": 0.0,
+      "decoded_sha": "87790d0ae70232c137fa96998494246c3d1a14ced2bd44acfd74a6312768e3b9",
+      "ivf_sha": "e918e4abaf488d387ef92dac1ae943db3780115d9274e75d2a62b1ac9e372895"
+    },
+    {
+      "w": 160,
+      "h": 128,
+      "n": 12,
+      "keys": 2,
+      "hidden": 4,
+      "show_existing": 4,
+      "closed_restarts": 1,
+      "plane_bytes": 737280,
+      "peak": 0,
+      "rms": 0.0,
+      "decoded_sha": "c95f4f232863e276b59e0b426288bd2f43d9dbae68fa0053b6ac8b7f35aa84bd",
+      "ivf_sha": "e8105023be6acf071180ae969df8f61432377d7cdb28325e412f9b19a5ffe3d8"
+    },
+    {
+      "w": 32,
+      "h": 32,
+      "n": 32,
+      "keys": 4,
+      "hidden": 12,
+      "show_existing": 12,
+      "closed_restarts": 3,
+      "plane_bytes": 98304,
+      "peak": 0,
+      "rms": 0.0,
+      "decoded_sha": "8e9eb17f674736e5c5524342c4c2dfc208526396ee4ef1a9f80780981414f550",
+      "ivf_sha": "4f7a703a56bdab89b10feab422b52e67884180774a028c7dc98d1082fc241708"
+    }
+  ],
+  "rejected": [
+    "first-inter",
+    "first-show-existing",
+    "wrong-shape",
+    "truncated",
+    "trailing",
+    "second-TD",
+    "out-of-order",
+    "frame-cap",
+    "wrong-depth",
+    "wrong-depth-inverse"
+  ],
+  "frames": 71,
+  "hidden": 25,
+  "show_existing": 25,
+  "plane_bytes": 1234944
+}

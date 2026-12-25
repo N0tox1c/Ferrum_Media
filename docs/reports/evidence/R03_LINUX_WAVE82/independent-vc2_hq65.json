@@ -1,0 +1,410 @@
+{
+  "profile": "VC-2 HQ symmetric intra version 2 default matrix wavelets 0,1,3,4",
+  "positive": 40,
+  "reject_count": 241,
+  "cases": [
+    {
+      "width": 64,
+      "height": 48,
+      "pixel": "yuv420p",
+      "wavelet": "9_7",
+      "depth": 1,
+      "bitrate": "1200k",
+      "packet_sha": "7da61aaf2f0023fffb67e0641b24729123bb9e88d90e37aef589f5e33871a67e",
+      "raw_sha": "b95cfbf97d3165dc6ded5f9db92a213db9410a069355bb2ee9803b245044a7df"
+    },
+    {
+      "width": 64,
+      "height": 48,
+      "pixel": "yuv420p",
+      "wavelet": "9_7",
+      "depth": 4,
+      "bitrate": "500k",
+      "packet_sha": "ad733e4b45a67676cc3b0aeb0a270e52ae9bd9b3ac150f73cbb0b3b346ce4e13",
+      "raw_sha": "32867c790b18305c037a7f559d38afc6c50e6136c42051dafa326ef9004a6f8e"
+    },
+    {
+      "width": 64,
+      "height": 48,
+      "pixel": "yuv420p",
+      "wavelet": "5_3",
+      "depth": 1,
+      "bitrate": "1200k",
+      "packet_sha": "7b7b14050192f9d431e1cde68b038d216c30310da98e8898b76ae854838e5c09",
+      "raw_sha": "4016ccc7e28c55a451c24d6c5d37c0ee6b3d4ee16995e4bbc3223c6cb7a40431"
+    },
+    {
+      "width": 64,
+      "height": 48,
+      "pixel": "yuv420p",
+      "wavelet": "5_3",
+      "depth": 4,
+      "bitrate": "500k",
+      "packet_sha": "2e3636c02a93228fcf18deb01cc4278ae4098baadd4c92f71cc02c5273aecd3d",
+      "raw_sha": "0993b6a99739d727753beeda8263ccdada1afabb12ba06b45bb9a031e28f08da"
+    },
+    {
+      "width": 64,
+      "height": 48,
+      "pixel": "yuv420p",
+      "wavelet": "haar_noshift",
+      "depth": 1,
+      "bitrate": "1200k",
+      "packet_sha": "d2eb7342f85b66ceafa44cf6ff3c7c6b012c162631232ee1c5bd5ca3476ff887",
+      "raw_sha": "8f8084cba39d8738fa969b8df57f7d6419161eab82cd8f1a3d87a347c27ed4f3"
+    },
+    {
+      "width": 64,
+      "height": 48,
+      "pixel": "yuv420p",
+      "wavelet": "haar_noshift",
+      "depth": 4,
+      "bitrate": "500k",
+      "packet_sha": "2c8a69efdf5512faae948b2057d9397ab8ed2f4c23ada27dc7a929168f519942",
+      "raw_sha": "c43681e372f06f0e0e33785044ee50e4afe958e533a2ebb78de40d576669d45d"
+    },
+    {
+      "width": 64,
+      "height": 48,
+      "pixel": "yuv420p",
+      "wavelet": "haar",
+      "depth": 1,
+      "bitrate": "1200k",
+      "packet_sha": "d8ce4de5ed7df47b448e10264511da21de7bd2c43179fc4dea53bb0a254bc744",
+      "raw_sha": "8f8084cba39d8738fa969b8df57f7d6419161eab82cd8f1a3d87a347c27ed4f3"
+    },
+    {
+      "width": 64,
+      "height": 48,
+      "pixel": "yuv420p",
+      "wavelet": "haar",
+      "depth": 4,
+      "bitrate": "500k",
+      "packet_sha": "b719324281ef3186980f7e957bf8c9c41faecc0b228478b5a5744a4db1370bfa",
+      "raw_sha": "089b022a3b718e7bdeda6b131f594090ef88a8cf9ca0df8bbb1d7b4e895e7681"
+    },
+    {
+      "width": 128,
+      "height": 96,
+      "pixel": "yuv422p",
+      "wavelet": "9_7",
+      "depth": 1,
+      "bitrate": "1200k",
+      "packet_sha": "593d4d1801abc1a6c624672477d9a5afe320a20ac5280893073f2a042c6a93da",
+      "raw_sha": "d14cc3de961813ca214d41ee746eb325dee9e005f1bd046c8f7f0668fa8b0a6d"
+    },
+    {
+      "width": 128,
+      "height": 96,
+      "pixel": "yuv422p",
+      "wavelet": "9_7",
+      "depth": 4,
+      "bitrate": "500k",
+      "packet_sha": "66f4210528cfb1d0e2b7098d7c1e5a0a53c7ea94dc65d3e6181de6ca2f4fd1cc",
+      "raw_sha": "8c8362c09e7c37cf08d4d8d2b5b308f9d187a07803516cf2331e15661653ebdb"
+    },
+    {
+      "width": 128,
+      "height": 96,
+      "pixel": "yuv422p",
+      "wavelet": "5_3",
+      "depth": 1,
+      "bitrate": "1200k",
+      "packet_sha": "e12490b5af42563bf848fdaa6306b6376604767946ff41238794b6d33869549b",
+      "raw_sha": "bb0ce3c44c4ee546c813821b5ec3f9c511055314248c95f3db5e081b7bd84bf7"
+    },
+    {
+      "width": 128,
+      "height": 96,
+      "pixel": "yuv422p",
+      "wavelet": "5_3",
+      "depth": 4,
+      "bitrate": "500k",
+      "packet_sha": "86b382d7feec8eea13b73103101093e6b6032ca75d24c4e06bc5741e23e8b2d3",
+      "raw_sha": "8c8362c09e7c37cf08d4d8d2b5b308f9d187a07803516cf2331e15661653ebdb"
+    },
+    {
+      "width": 128,
+      "height": 96,
+      "pixel": "yuv422p",
+      "wavelet": "haar_noshift",
+      "depth": 1,
+      "bitrate": "1200k",
+      "packet_sha": "fc1924f8f4f62baa09a7b35b591654de783b2816638dc4883ac8c00fb5535493",
+      "raw_sha": "1544412947cc9ef4972a1d5b3cb374afb62f1977445cc14f660f30a8b477e37e"
+    },
+    {
+      "width": 128,
+      "height": 96,
+      "pixel": "yuv422p",
+      "wavelet": "haar_noshift",
+      "depth": 4,
+      "bitrate": "500k",
+      "packet_sha": "7520dad3e8b382cdc4bae30b02579ff6d9e6c741c4043a1e4eb3cc41e021baef",
+      "raw_sha": "8c8362c09e7c37cf08d4d8d2b5b308f9d187a07803516cf2331e15661653ebdb"
+    },
+    {
+      "width": 128,
+      "height": 96,
+      "pixel": "yuv422p",
+      "wavelet": "haar",
+      "depth": 1,
+      "bitrate": "1200k",
+      "packet_sha": "7cdc59ee49afffbc376639d20be25c2baf6670b7b779744677e2fa75a354ecad",
+      "raw_sha": "171463a2e719a41fce8f49410a00498d5c0cfa3f63e41c79240b6f810c94ed1e"
+    },
+    {
+      "width": 128,
+      "height": 96,
+      "pixel": "yuv422p",
+      "wavelet": "haar",
+      "depth": 4,
+      "bitrate": "500k",
+      "packet_sha": "d165378e7314df020e35782004b9b5108e4bab5f221cb56e76e6b42450ef2720",
+      "raw_sha": "8c8362c09e7c37cf08d4d8d2b5b308f9d187a07803516cf2331e15661653ebdb"
+    },
+    {
+      "width": 96,
+      "height": 64,
+      "pixel": "yuv444p",
+      "wavelet": "9_7",
+      "depth": 1,
+      "bitrate": "1200k",
+      "packet_sha": "687af68102584a7a3fba2cf4421a63086a49bf311e7362eac0e102005206a3b7",
+      "raw_sha": "2c50b788624d1887d6840b886b5d5747d2035e1cd1272dc2d34ed48ae6e0746e"
+    },
+    {
+      "width": 96,
+      "height": 64,
+      "pixel": "yuv444p",
+      "wavelet": "9_7",
+      "depth": 4,
+      "bitrate": "500k",
+      "packet_sha": "acaaf3cde8c82455a7bbde9705d50601e416d9f1632549479ac25a0b24baa6f5",
+      "raw_sha": "2766eb2118971158db4a8789dee8802e31a85c9d5169907b187404a804c42a37"
+    },
+    {
+      "width": 96,
+      "height": 64,
+      "pixel": "yuv444p",
+      "wavelet": "5_3",
+      "depth": 1,
+      "bitrate": "1200k",
+      "packet_sha": "17e63fc2657f5239231cac971592af71fa2219d212a7f4f3bd3459d252b5da90",
+      "raw_sha": "eb7003dc7db3d18077d81cba32694f875bdf8996d94983341ace6bb9295983b4"
+    },
+    {
+      "width": 96,
+      "height": 64,
+      "pixel": "yuv444p",
+      "wavelet": "5_3",
+      "depth": 4,
+      "bitrate": "500k",
+      "packet_sha": "948e806de3ec8ea91d5a9d79e214699ccbec1ed47e3284efa764390f7fdec64c",
+      "raw_sha": "2766eb2118971158db4a8789dee8802e31a85c9d5169907b187404a804c42a37"
+    },
+    {
+      "width": 96,
+      "height": 64,
+      "pixel": "yuv444p",
+      "wavelet": "haar_noshift",
+      "depth": 1,
+      "bitrate": "1200k",
+      "packet_sha": "bf5327f927675d63ade774f037fe217ee5f388b462d861d039d864bfb077dc48",
+      "raw_sha": "5d783c6909f99105239d2a66fac0e517302e35e0c9c1efe225ec3061878886ac"
+    },
+    {
+      "width": 96,
+      "height": 64,
+      "pixel": "yuv444p",
+      "wavelet": "haar_noshift",
+      "depth": 4,
+      "bitrate": "500k",
+      "packet_sha": "dbda2061317cec7ec50e2bfb77e57c91a0d408cefabc25fbca94efa3957c46b0",
+      "raw_sha": "2766eb2118971158db4a8789dee8802e31a85c9d5169907b187404a804c42a37"
+    },
+    {
+      "width": 96,
+      "height": 64,
+      "pixel": "yuv444p",
+      "wavelet": "haar",
+      "depth": 1,
+      "bitrate": "1200k",
+      "packet_sha": "8a4fe54051aa801164e45706c2deb23644c9606b5a90c86ca129d6744304a4af",
+      "raw_sha": "14b0a17c358f9fe2edce5375c6d25834048caad45335240c34b5d5af26cae5af"
+    },
+    {
+      "width": 96,
+      "height": 64,
+      "pixel": "yuv444p",
+      "wavelet": "haar",
+      "depth": 4,
+      "bitrate": "500k",
+      "packet_sha": "a672d058a57ae37ce7f0077365ea9f65ca974b676c1b9e3d8993f9d22b93d051",
+      "raw_sha": "2766eb2118971158db4a8789dee8802e31a85c9d5169907b187404a804c42a37"
+    },
+    {
+      "width": 128,
+      "height": 96,
+      "pixel": "yuv422p10le",
+      "wavelet": "9_7",
+      "depth": 1,
+      "bitrate": "1200k",
+      "packet_sha": "d56ff6cf99582ca8e74b024fe2f20b19361512eda4742c4a6d9b95644555f1f9",
+      "raw_sha": "e76b7777e40f7c3e17ef40c3c76c2fa8a819859463db0298b6df6c5f99accd31"
+    },
+    {
+      "width": 128,
+      "height": 96,
+      "pixel": "yuv422p10le",
+      "wavelet": "9_7",
+      "depth": 4,
+      "bitrate": "500k",
+      "packet_sha": "796daf78b3a179be8d835ea5878156ed5cf9e1df6d81d58215cf2c05bafc2758",
+      "raw_sha": "7d766fc1b4f40dba90b7b3750cf3b78cab576cc5ec3e1804220339f546dbb9db"
+    },
+    {
+      "width": 128,
+      "height": 96,
+      "pixel": "yuv422p10le",
+      "wavelet": "5_3",
+      "depth": 1,
+      "bitrate": "1200k",
+      "packet_sha": "ac2c9ac841fad4cf519c824f8177ebf099083726b7f84ee96b7aea73cfaeb296",
+      "raw_sha": "1e9139dae1af62c60382f8a2b0a88e50740fb748b76844fc6e65d31fb7171510"
+    },
+    {
+      "width": 128,
+      "height": 96,
+      "pixel": "yuv422p10le",
+      "wavelet": "5_3",
+      "depth": 4,
+      "bitrate": "500k",
+      "packet_sha": "81036a31fa81bfaa0b0c5c98fd58cace569d9941bdb3d70f3180f5f8cfd7df95",
+      "raw_sha": "7d766fc1b4f40dba90b7b3750cf3b78cab576cc5ec3e1804220339f546dbb9db"
+    },
+    {
+      "width": 128,
+      "height": 96,
+      "pixel": "yuv422p10le",
+      "wavelet": "haar_noshift",
+      "depth": 1,
+      "bitrate": "1200k",
+      "packet_sha": "a66f5b6c7d80b763e4f34712fb861620bd9c87faa7c48fe69cb372eb862f9487",
+      "raw_sha": "3c401a2a2008c8e00991712d142bdb8097349e03645d16c4e63b6cfab0967265"
+    },
+    {
+      "width": 128,
+      "height": 96,
+      "pixel": "yuv422p10le",
+      "wavelet": "haar_noshift",
+      "depth": 4,
+      "bitrate": "500k",
+      "packet_sha": "f394165fe69017e264f7ece06d2e4cfc0bd66a8056ae445615cf4906a71e903f",
+      "raw_sha": "7d766fc1b4f40dba90b7b3750cf3b78cab576cc5ec3e1804220339f546dbb9db"
+    },
+    {
+      "width": 128,
+      "height": 96,
+      "pixel": "yuv422p10le",
+      "wavelet": "haar",
+      "depth": 1,
+      "bitrate": "1200k",
+      "packet_sha": "975104ce604947759552ad307dfdb55b684d8f1b95b34081395971cde8e62e39",
+      "raw_sha": "1fbf8224137a83b5c657aaf82f73eba960a4537b3921d9eeab617b34fc54c86e"
+    },
+    {
+      "width": 128,
+      "height": 96,
+      "pixel": "yuv422p10le",
+      "wavelet": "haar",
+      "depth": 4,
+      "bitrate": "500k",
+      "packet_sha": "b25162968263440c54f2c1fb09b4fa0770adf5ab48f8867eabcc093f6f980671",
+      "raw_sha": "7d766fc1b4f40dba90b7b3750cf3b78cab576cc5ec3e1804220339f546dbb9db"
+    },
+    {
+      "width": 128,
+      "height": 96,
+      "pixel": "yuv420p10le",
+      "wavelet": "9_7",
+      "depth": 1,
+      "bitrate": "1200k",
+      "packet_sha": "82ffe7583c04e6950eec2180b63916d5144b4d931dce08eba1dd07c7aa0fbe6b",
+      "raw_sha": "0f41abda36a5bf50c02c6188a55aeedb24d9aa7b7470339f51a05656344757d5"
+    },
+    {
+      "width": 128,
+      "height": 96,
+      "pixel": "yuv420p10le",
+      "wavelet": "9_7",
+      "depth": 4,
+      "bitrate": "500k",
+      "packet_sha": "cf931a05e44f0b4e9c6f196968f3880f2d53bd6cba38837e7c29b3992621c5fb",
+      "raw_sha": "fab86b96cb5c6b5bb3d74d721888af099c45fdd762ae6a46f5818cbdcd6c8fec"
+    },
+    {
+      "width": 128,
+      "height": 96,
+      "pixel": "yuv420p10le",
+      "wavelet": "5_3",
+      "depth": 1,
+      "bitrate": "1200k",
+      "packet_sha": "3159a80f4e8becc4e75852fd1480f1d47e776a0b9e398dc0ecf78defda7dd651",
+      "raw_sha": "da8dc1d8071324c4f85fcc398460fe93d12f5783f1cafc8a88f09b9ad2b6cebd"
+    },
+    {
+      "width": 128,
+      "height": 96,
+      "pixel": "yuv420p10le",
+      "wavelet": "5_3",
+      "depth": 4,
+      "bitrate": "500k",
+      "packet_sha": "a3998ff83233e0eb7a2a4f9926c4fc12b5c2231f540e83fbedab87cf8c2d155c",
+      "raw_sha": "fab86b96cb5c6b5bb3d74d721888af099c45fdd762ae6a46f5818cbdcd6c8fec"
+    },
+    {
+      "width": 128,
+      "height": 96,
+      "pixel": "yuv420p10le",
+      "wavelet": "haar_noshift",
+      "depth": 1,
+      "bitrate": "1200k",
+      "packet_sha": "71b77c169c16dbcd1f2a7f6ba5b5294bc08101d6144d69d1f7c175270d4038c6",
+      "raw_sha": "6fe43f6cc84059e7e447f23b4ae95fec03320e0e92731fb2ad6e51bdb959fe79"
+    },
+    {
+      "width": 128,
+      "height": 96,
+      "pixel": "yuv420p10le",
+      "wavelet": "haar_noshift",
+      "depth": 4,
+      "bitrate": "500k",
+      "packet_sha": "cc9413b5122f9c736d404604ce71710355a22895f2349260b754a4759cfc99bf",
+      "raw_sha": "fab86b96cb5c6b5bb3d74d721888af099c45fdd762ae6a46f5818cbdcd6c8fec"
+    },
+    {
+      "width": 128,
+      "height": 96,
+      "pixel": "yuv420p10le",
+      "wavelet": "haar",
+      "depth": 1,
+      "bitrate": "1200k",
+      "packet_sha": "ffe7d327fa12439847a6b729d10d8b02262d0ff2475391ab0ca9ddba4ee309f9",
+      "raw_sha": "0320d32f47fd658b80fec2c0587873c571a3eaa8816884d45d402606d0ad274f"
+    },
+    {
+      "width": 128,
+      "height": 96,
+      "pixel": "yuv420p10le",
+      "wavelet": "haar",
+      "depth": 4,
+      "bitrate": "500k",
+      "packet_sha": "78345270e5b214b564e89ef3490eb4ef33ce7efcccd0a0541d8634fb56c31eba",
+      "raw_sha": "fab86b96cb5c6b5bb3d74d721888af099c45fdd762ae6a46f5818cbdcd6c8fec"
+    }
+  ],
+  "candidate": "abbeb02188c86b4b30dade30797de396e2e6d32f2ff6db9ae545394b8fb0c51b",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+}

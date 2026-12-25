@@ -107,6 +107,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     prores_alpha49::register(&mut b,budget)?;
     msrle40::register(&mut b,budget)?;
     huffyuv43::register(&mut b,budget)?;
+    imx82::register(&mut b,budget)?;
     roq_temporal81::register(&mut b,budget)?;
     zmbv_temporal47::register(&mut b,budget)?;
     qtrle_temporal57::register(&mut b,budget)?;
@@ -589,3 +590,7 @@ pub mod jpegxs_parser80;
 pub mod roq_temporal81;
 
 pub mod dts2pts81;
+
+pub mod imx82;
+
+pub mod vp9_raw_reorder82;
