@@ -1092,3 +1092,15 @@ reference B-pyramid E, DPX/XWD parsers (+2). Core/prior MP4 clip unchanged.
 Linux debug/release each 714/714 Rust tests, 28,659/28,659 checks
 (10,999 grouped +17,660 expected rejects). Independent audit PASS.
 Full R03 OPEN. See [Wave72 report](docs/reports/R03_PREPARATION_72.md).
+
+### R03 mainstream and professional codec wave 73 (isolated)
+
+314 mapped FFmpeg codec directions / 447 native registered profiles
+(318 distinct directions including PSX, CSCD, VBLE and QOA native-only E),
+39 parser and 40 BSF. PCM F16/F24 legacy float and SGIRLE D (+3
+mapped directions), AC3/EAC3 3.0/quad(side) and DTS48k5.0 D,
+AVC Main/High regular sliding reference B-pyramid D, noise
+and skip-samples side_data BSFs (+2). Core/prior MP4 clip unchanged.
+Linux debug/release each 719/719 Rust tests, 29,439/29,439 checks
+(11,248 grouped +18,191 expected rejects). Independent audit PASS.
+Full R03 OPEN. See [Wave73 report](docs/reports/R03_PREPARATION_73.md).

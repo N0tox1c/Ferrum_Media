@@ -45,7 +45,9 @@ const PLANAR: [Wire;5] = [
     Wire { codec:"pcm_s24le_planar", sample:SampleId::S24Le, reverse:false, flip_sign:false, planar:true },
     Wire { codec:"pcm_s32le_planar", sample:SampleId::S32Le, reverse:false, flip_sign:false, planar:true },
 ];
-const EXTRA: [Wire;16] = [
+const EXTRA: [Wire;18] = [
+    Wire { codec:"pcm_f16le", sample:SampleId::F32Le, reverse:false, flip_sign:false, planar:false },
+    Wire { codec:"pcm_f24le", sample:SampleId::F32Le, reverse:false, flip_sign:false, planar:false },
     Wire { codec:"pcm_lxf", sample:SampleId::S32Le, reverse:false, flip_sign:false, planar:false },
     Wire { codec:"pcm_sga", sample:SampleId::U8, reverse:false, flip_sign:false, planar:false },
     Wire { codec:"pcm_vidc", sample:SampleId::S16Le, reverse:false, flip_sign:false, planar:false },
@@ -90,7 +92,8 @@ impl Format {
         let MediaParams::Audio(a) = &params.media else { return None };
         let rate = a.sample_rate_hz.filter(|v| (1..=384_000).contains(v))?;
         if (wire.codec=="pcm_sga" && !matches!(rate,8000|22050|44100|48000))
-            || (wire.codec=="pcm_lxf" && !matches!(rate,32000|44100|48000)) {return None;}
+            || (wire.codec=="pcm_lxf" && !matches!(rate,32000|44100|48000))
+            || (matches!(wire.codec,"pcm_f16le"|"pcm_f24le") && !matches!(rate,22050|44100|48000|96000)) {return None;}
         let clock = s.time_base()?;
         let layout = match a.channels? {
             1 => ChannelLayout::Mono, 2 => ChannelLayout::Stereo, _ => return None,
@@ -194,6 +197,18 @@ impl Format {
                 }
             }
             data=SharedBytes::copy_from_slice(budget,&out[..samples*ch*4])?;
+        } else if matches!(self.wire.codec,"pcm_f16le"|"pcm_f24le") {
+            // Cool Edit legacy 16.8/24.0 unnormalized IEEE float. The
+            // actual wire uses 32-bit lanes. Normalize to the standard float
+            // PCM reference amplitude. Verified using authored RIFF/WAVE
+            // wrappers (Adobe legacy format description, not FFmpeg code).
+            // Special values are excluded from this finite PCM profile.
+            let scale=if self.wire.codec=="pcm_f16le"{1.0f32/32768.0}else{1.0f32/8388608.0};
+            for lane in data.make_mut_in(budget)?.chunks_exact_mut(4){
+                let x=f32::from_le_bytes(lane.try_into().unwrap());
+                if !x.is_finite(){return Err(unsupported("legacy PCM float nonfinite lane"));}
+                lane.copy_from_slice(&(x*scale).to_le_bytes());
+            }
         } else if self.wire.codec=="pcm_sga" {
             // Sign-magnitude; both 0x00 and 0x80 represent silence.
             for v in data.make_mut_in(budget)? {
@@ -299,7 +314,7 @@ pub fn register(builder:&mut CatalogBuilder, budget:&MemoryBudget)->Result<()> {
     for wire in SampleId::ALL.into_iter().map(Wire::native).chain(EXTRA).chain(PLANAR) {
         let codec=wire.codec;
         for (dir,op) in [("decode",Operation::Decode),("encode",Operation::Encode)] {
-            if (wire.vidc() || matches!(wire.codec,"pcm_lxf"|"pcm_sga")) && op==Operation::Encode {continue;}
+            if (wire.vidc() || matches!(wire.codec,"pcm_lxf"|"pcm_sga"|"pcm_f16le"|"pcm_f24le")) && op==Operation::Encode {continue;}
             let f=PcmFactory{wire,budget:budget.clone()};
             let factory=if op==Operation::Decode {Factory::Decode(Box::new(f))} else {Factory::Encode(Box::new(f))};
             let cap=Capability::new(format!("native.{codec}.{dir}"),codec.into(),Vec::new(),
@@ -366,11 +381,11 @@ mod tests {
         let rows=[("pcm_u8",SampleId::U8),("pcm_s16le",SampleId::S16Le),("pcm_s16be",SampleId::S16Be),
             ("pcm_s24le",SampleId::S24Le),("pcm_s32le",SampleId::S32Le),("pcm_f32le",SampleId::F32Le),
             ("pcm_f64le",SampleId::F64Le),("pcm_s64le",SampleId::S64Le)];
-        assert_eq!(c.descriptors().len(),55);
+        assert_eq!(c.descriptors().len(),57);
         for (codec,sample) in rows.into_iter().chain(EXTRA.into_iter().chain(PLANAR).map(|w|(w.codec,w.sample))) {
             for (dir,op) in [(Direction::Encode,Operation::Encode),(Direction::Decode,Operation::Decode)] {
                 let cfg=config(dir,codec,options(sample,2));
-                if matches!(codec,"pcm_vidc"|"pcm_sga"|"pcm_lxf") && dir==Direction::Encode{
+                if matches!(codec,"pcm_vidc"|"pcm_sga"|"pcm_lxf"|"pcm_f16le"|"pcm_f24le") && dir==Direction::Encode{
                     assert_eq!(c.select(&cfg).err().unwrap().kind,ErrorKind::Unsupported);continue;
                 }
                 let sel=c.select(&cfg).unwrap();
@@ -381,6 +396,20 @@ mod tests {
                 let mut opts=options(sample,1);opts.time_base=None;
                 assert_eq!(c.select(&config(dir,codec,opts)).err().unwrap().kind,ErrorKind::Unsupported);
             }
+        }
+    }
+
+    #[test]
+    fn legacy_float_normalization_and_special_reject() {
+        let c=catalog(&MemoryBudget::new(64));
+        for (codec,scale) in [("pcm_f16le",32768.0f32),("pcm_f24le",8388608.0f32)] {
+            let cfg=config(Direction::Decode,codec,options(SampleId::F32Le,1));
+            let Instance::Decode(mut d)=c.select(&cfg).unwrap().open().unwrap().instance else { panic!() };
+            let data=[scale,-scale,-0.0,scale/2.0].into_iter().flat_map(f32::to_le_bytes).collect::<Vec<_>>();
+            assert!(matches!(d.push(packet(0,&data,4)),Ok(PushOutcome::Accepted)));
+            let PullOutcome::Item(Frame::Audio(a))=d.pull().unwrap() else { panic!() };
+            assert_eq!(a.bytes(),[1.0f32,-1.0,-0.0,0.5].into_iter().flat_map(f32::to_le_bytes).collect::<Vec<_>>());
+            assert_eq!(d.push(packet(0,&f32::INFINITY.to_le_bytes(),1)).unwrap_err().error.kind,ErrorKind::Unsupported);
         }
     }
 

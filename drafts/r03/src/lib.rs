@@ -523,3 +523,9 @@ pub mod image_parser71;
 pub mod dpx_xwd_parser72;
 
 pub mod qt8bps72;
+
+pub mod sgirle73;
+
+pub mod noise73;
+
+pub mod side_data73;

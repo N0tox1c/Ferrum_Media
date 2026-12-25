@@ -36,7 +36,7 @@ fn profile(s: VideoShape) -> bool {
         && s.width % 2 == 0
         && s.height % 2 == 0
 }
-fn shape_for(c: &OpenConfig, gap:u8, implicit:bool, weighted_p:bool, pyramid:bool) -> Option<(VideoShape,u32)> {
+fn shape_for(c: &OpenConfig, gap:u8, implicit:bool, weighted_p:bool, pyramid:bool, sliding:bool) -> Option<(VideoShape,u32)> {
     let s = c.stream();
     if c.direction() != Direction::Decode
         || c.threads() != 1
@@ -52,7 +52,7 @@ fn shape_for(c: &OpenConfig, gap:u8, implicit:bool, weighted_p:bool, pyramid:boo
         return None;
     }
     let p = s.params()?;
-    let profile_id=match &p.coding.profile { Some(ProfileId::Named(n)) if n==label(77,gap,implicit,weighted_p,pyramid)=>77,Some(ProfileId::Named(n)) if n==label(100,gap,implicit,weighted_p,pyramid)=>100,_=>return None };
+    let profile_id=match &p.coding.profile { Some(ProfileId::Named(n)) if n==label(77,gap,implicit,weighted_p,pyramid,sliding)=>77,Some(ProfileId::Named(n)) if n==label(100,gap,implicit,weighted_p,pyramid,sliding)=>100,_=>return None };
     if p.coding.level.is_some() || p.coding.bitrate_bps.is_some() { return None; }
     let MediaParams::Video(v) = &p.media else {
         return None;
@@ -66,7 +66,7 @@ fn shape_for(c: &OpenConfig, gap:u8, implicit:bool, weighted_p:bool, pyramid:boo
         height: z.height,
         format: v.pixel_id?,
     };
-    profile(shape).then_some((shape,profile_id))
+    (profile(shape)&&(!sliding||(shape.width<=128&&shape.height<=128&&shape.width%16==0&&shape.height%16==0))).then_some((shape,profile_id))
 }
 fn bad(s: &'static str) -> MediaError {
     MediaError::new(ErrorKind::InvalidData, s)
@@ -143,7 +143,7 @@ struct Params {
     filter: bool,
     profile_id: u32,
 }
-fn sps(b: &mut Bits, shape: VideoShape,pyramid:bool) -> Result<(u32, usize, usize, u32, u32)> {
+fn sps(b: &mut Bits, shape: VideoShape,pyramid:bool, sliding:bool) -> Result<(u32, usize, usize, u32, u32)> {
     let profile = b.read(8)?;
     let constraints = b.read(8)?;
     let level = b.read(8)?;
@@ -185,6 +185,7 @@ fn sps(b: &mut Bits, shape: VideoShape,pyramid:bool) -> Result<(u32, usize, usiz
     if actual!=(shape.width,shape.height){return Err(unsupported("AVC display geometry mismatch"));}
     // Reject display/colour changes; timing remains caller-owned.
     if b.read(1)? != 0 {
+        if sliding{return Err(unsupported("AVC sliding pyramid profile has no VUI"));}
         if b.read(1)? != 0 && b.read(8)? != 1 {
             return Err(unsupported("AVC non-square SAR"));
         }
@@ -230,7 +231,7 @@ fn sps(b: &mut Bits, shape: VideoShape,pyramid:bool) -> Result<(u32, usize, usiz
     }
     Ok((id, (log_frame + 4) as usize, pb, profile, refs))
 }
-fn pps(b: &mut Bits, s: (u32, usize, usize, u32, u32), implicit:bool, weighted_p:bool) -> Result<Params> {
+fn pps(b: &mut Bits, s: (u32, usize, usize, u32, u32), implicit:bool, weighted_p:bool, sliding:bool) -> Result<Params> {
     let id = b.ue()?;
     if id > 255
         || b.ue()? != s.0
@@ -241,7 +242,7 @@ fn pps(b: &mut Bits, s: (u32, usize, usize, u32, u32), implicit:bool, weighted_p
         return Err(unsupported("AVC entropy mode, parameter set or FMO"));
     }
     let default_minus1 = b.ue()?;
-    if default_minus1 != 0 || b.ue()? != 0 {
+    if default_minus1 != if sliding{2}else{0} || b.ue()? != 0 {
         return Err(unsupported("AVC default references"));
     }
     let weighted=b.read(1)?!=0;
@@ -277,7 +278,7 @@ fn pps(b: &mut Bits, s: (u32, usize, usize, u32, u32), implicit:bool, weighted_p
 #[derive(Copy,Clone,Debug,Eq,PartialEq)]
 enum Kind { Idr, P, B, RefB }
 #[derive(Copy,Clone)]
-struct Picture { kind:Kind, params:Params, frame:u32, poc:u32, l0_reordered:bool, mmco:Option<u32> }
+struct Picture { kind:Kind, params:Params, frame:u32, poc:u32, l0_reordered:bool, mmco:Option<u32>,active_l0:u8 }
 // Exactly one active L0 entry. Validate the complete explicit P weight
 // table before the codec sees it. Implicit B has no slice weight table.
 fn p_weight_table(b:&mut Bits)->Result<()> {
@@ -291,7 +292,7 @@ fn p_weight_table(b:&mut Bits)->Result<()> {
     if b.read(1)?!=0{pair(b)?;pair(b)?;}
     Ok(())
 }
-fn inspect(shape:VideoShape, expected_profile:u32, bytes:&[u8], prev:Option<Params>, allow_temporal_direct:bool, implicit:bool, weighted_p:bool, pyramid:bool)->Result<Picture>{
+fn inspect(shape:VideoShape, expected_profile:u32, bytes:&[u8], prev:Option<Params>, allow_temporal_direct:bool, implicit:bool, weighted_p:bool, pyramid:bool, sliding:bool)->Result<Picture>{
     if bytes.is_empty()||bytes.len()>MAX_PACKET {return Err(limit("AVC B AU extent"));}
     let (mut at,mut s,mut p,mut sei,mut result)=(0,None,None,false,None);
     while at<bytes.len(){
@@ -305,11 +306,11 @@ fn inspect(shape:VideoShape, expected_profile:u32, bytes:&[u8], prev:Option<Para
         at=end;
         match hdr&31 {
             7 if s.is_none()&&p.is_none()&&hdr&96!=0=>{
-                let q=sps(&mut b,shape,pyramid)?;
+                let q=sps(&mut b,shape,pyramid,sliding)?;
                 if q.3!=expected_profile{return Err(unsupported("AVC B profile differs from descriptor"));}
                 s=Some(q);
             }
-            8 if s.is_some()&&p.is_none()&&hdr&96!=0=>{p=Some(pps(&mut b,s.unwrap(),implicit,weighted_p)?);}
+            8 if s.is_some()&&p.is_none()&&hdr&96!=0=>{p=Some(pps(&mut b,s.unwrap(),implicit,weighted_p,sliding)?);}
             6 if p.is_some()&&!sei&&hdr&96==0=>{
                 if b.raw.first()!=Some(&5){return Err(unsupported("AVC B SEI type"));}
                 let (mut pos,mut n)=(1usize,0usize);
@@ -337,11 +338,16 @@ fn inspect(shape:VideoShape, expected_profile:u32, bytes:&[u8], prev:Option<Para
                 if kind==Kind::Idr&&b.ue()?>65535{return Err(bad("AVC B IDR id"));}
                 let poc=b.read(params.pb)?;
                 if matches!(kind,Kind::B|Kind::RefB)&&b.read(1)?!=1&&!allow_temporal_direct{return Err(unsupported("AVC B spatial direct only"));}
-                let mut l0_reordered=false;let mut mmco=None;
+                let mut l0_reordered=false;let mut mmco=None;let mut active_l0=0;
                 if kind!=Kind::Idr {
-                    if b.read(1)?!=0&&(b.ue()?!=0||(matches!(kind,Kind::B|Kind::RefB)&&b.ue()?!=0)){return Err(unsupported("AVC B one active reference per list"));}
+                    let override_refs=b.read(1)?!=0;
+                    let cap=if sliding&&kind==Kind::P{3}else{1};
+                    let l0=if override_refs{b.ue()?.checked_add(1).ok_or_else(||bad("AVC reference count overflow"))?}else{if sliding{3}else{1}};
+                    if l0==0||l0>cap||sliding&&!override_refs{return Err(unsupported("AVC bounded active L0 references"));}
+                    if matches!(kind,Kind::B|Kind::RefB)&&override_refs&&b.ue()?!=0{return Err(unsupported("AVC B one active L1 reference"));}
+                    active_l0=l0 as u8;
                     if b.read(1)?!=0 {
-                        if !pyramid||kind!=Kind::P||b.ue()?!=0||b.ue()?!=1||b.ue()?!=3{return Err(unsupported("AVC strict pyramid L0 modification"));}
+                        if !pyramid||sliding||kind!=Kind::P||b.ue()?!=0||b.ue()?!=1||b.ue()?!=3{return Err(unsupported("AVC strict pyramid L0 modification"));}
                         l0_reordered=true;
                     }
                     if matches!(kind,Kind::B|Kind::RefB)&&b.read(1)?!=0{return Err(unsupported("AVC B L1 modification"));}
@@ -350,7 +356,7 @@ fn inspect(shape:VideoShape, expected_profile:u32, bytes:&[u8], prev:Option<Para
                 if kind==Kind::Idr {
                     if b.read(1)?!=0||b.read(1)?!=0{return Err(unsupported("AVC B IDR marking"));}
                 }else if matches!(kind,Kind::P|Kind::RefB)&&b.read(1)?!=0{
-                    if !pyramid||b.ue()?!=1{return Err(unsupported("AVC B adaptive marking"));}
+                    if !pyramid||sliding||b.ue()?!=1{return Err(unsupported("AVC B adaptive marking"));}
                     let diff=b.ue()?;
                     if !matches!((kind,diff),(Kind::P,0)|(Kind::RefB,3|4))||b.ue()?!=0{return Err(unsupported("AVC strict pyramid MMCO"));}
                     mmco=Some(diff);
@@ -362,7 +368,7 @@ fn inspect(shape:VideoShape, expected_profile:u32, bytes:&[u8], prev:Option<Para
                     if d>2{return Err(bad("AVC B deblock idc"));}
                     if d!=1&&(!(-6..=6).contains(&b.se()?)||!(-6..=6).contains(&b.se()?)){return Err(bad("AVC B deblock offsets"));}
                 }
-                result=Some(Picture{kind,params,frame,poc,l0_reordered,mmco});
+                result=Some(Picture{kind,params,frame,poc,l0_reordered,mmco,active_l0});
             }
             _=>return Err(unsupported("AVC B NAL type/order")),
         }
@@ -372,10 +378,10 @@ fn inspect(shape:VideoShape, expected_profile:u32, bytes:&[u8], prev:Option<Para
 
 #[derive(Copy,Clone,Debug)]
 struct Timing {
-    next_pts:Option<i64>, next_dts:Option<i64>, gop_pts:i64, last_ref:u32, held:u8, max_gap:u8, pyramid:bool, previous_bref:bool, seen_bref:u8, partial_pyramid:bool,
+    next_pts:Option<i64>, next_dts:Option<i64>, gop_pts:i64, last_ref:u32, held:u8, max_gap:u8, pyramid:bool, sliding:bool, retained:u8, previous_bref:bool, seen_bref:u8, partial_pyramid:bool,
 }
 impl Default for Timing {
-    fn default()->Self {Self{next_pts:None,next_dts:None,gop_pts:0,last_ref:0,held:0,max_gap:2,pyramid:false,previous_bref:false,seen_bref:0,partial_pyramid:false}}
+    fn default()->Self {Self{next_pts:None,next_dts:None,gop_pts:0,last_ref:0,held:0,max_gap:2,pyramid:false,sliding:false,retained:0,previous_bref:false,seen_bref:0,partial_pyramid:false}}
 }
 #[derive(Copy,Clone,Debug,PartialEq,Eq)]
 enum Emit { Single, Hold, Pair }
@@ -390,19 +396,21 @@ impl Timing {
         let emit=match pic.kind {
             Kind::Idr=>{
                 if self.held!=0||pts!=next||pic.frame!=0||pic.poc!=0{return Err(bad("AVC B IDR not at closed GOP boundary"));}
-                after.gop_pts=pts;after.last_ref=0;after.previous_bref=false;after.seen_bref=0;after.partial_pyramid=false;Emit::Single
+                if self.sliding&&self.next_pts.is_some()&&pts.checked_sub(self.gop_pts)!=Some(7){return Err(bad("AVC sliding pyramid requires completed GOP7"));}
+                after.gop_pts=pts;after.last_ref=0;after.retained=1;after.previous_bref=false;after.seen_bref=0;after.partial_pyramid=false;Emit::Single
             }
             Kind::P=>{
                 if self.next_pts.is_none()||self.held!=0||pic.frame!=(self.last_ref+1)%(1<<pic.params.fb){return Err(bad("AVC B reference continuity"));}
-                if self.pyramid&&(self.partial_pyramid||pic.l0_reordered!=self.previous_bref||pic.mmco!=self.previous_bref.then_some(0)){return Err(bad("AVC strict pyramid P must retain anchor and remove reference B"));}
+                if self.sliding&&(pic.active_l0!=self.retained||pts.checked_sub(next)!=Some(2)){return Err(bad("AVC sliding pyramid P active refs/GOP schedule"));}
+                if self.pyramid&&!self.sliding&&(self.partial_pyramid||pic.l0_reordered!=self.previous_bref||pic.mmco!=self.previous_bref.then_some(0)){return Err(bad("AVC strict pyramid P must retain anchor and remove reference B"));}
                 after.previous_bref=false;
                 if self.pyramid{after.partial_pyramid=pts.checked_sub(next)!=Some(2);}
-                after.last_ref=pic.frame;
+                after.last_ref=pic.frame;after.retained=(self.retained+1).min(3);
                 if pts==next{Emit::Single}else if pts.checked_sub(next).is_some_and(|gap| (1..=i64::from(self.max_gap)).contains(&gap)){after.held=(pts-next) as u8;Emit::Hold}else{return Err(unsupported("AVC B exceeds negotiated presentation gap"));}
             }
             Kind::RefB=>{
-                if !self.pyramid||self.held!=2||pts!=next||pic.frame!=(self.last_ref+1)%(1<<pic.params.fb)||pic.mmco!=match self.seen_bref{0=>None,1=>Some(3),_=>Some(4)}{return Err(bad("AVC strict pyramid requires first B as reference with exact short-term marking"));}
-                after.last_ref=pic.frame;after.previous_bref=true;after.seen_bref+=1;after.held=1;Emit::Single
+                if !self.pyramid||self.held!=2||pts!=next||pic.frame!=(self.last_ref+1)%(1<<pic.params.fb)||pic.mmco!=if self.sliding{None}else{match self.seen_bref{0=>None,1=>Some(3),_=>Some(4)}}{return Err(bad("AVC strict pyramid requires first B as reference with exact short-term marking"));}
+                after.last_ref=pic.frame;after.retained=(self.retained+1).min(3);after.previous_bref=true;after.seen_bref+=1;after.held=1;Emit::Single
             }
             Kind::B=>{
                 if (self.pyramid&&self.held==2)||self.held==0||pts!=next||pic.frame!=(self.last_ref+1)%(1<<pic.params.fb){return Err(bad("AVC B missing or inconsistent reference pair"));}
@@ -410,6 +418,7 @@ impl Timing {
             }
         };
         let rank=pts.checked_sub(after.gop_pts).filter(|r|(0..MAX_FRAMES as i64).contains(r)).ok_or_else(||bad("AVC B PTS outside GOP"))?;
+        if self.sliding&&rank>=7{return Err(bad("AVC sliding pyramid GOP7 bound"));}
         let poc=(rank*2) as i32;
         if pic.poc!=poc as u32%(1<<pic.params.pb){return Err(bad("AVC B PTS contradicts POC"));}
         after.next_dts=Some(next_dts);
@@ -421,14 +430,15 @@ impl Timing {
         Ok((after,emit,poc))
     }
 }
-fn label(profile:u16,gap:u8, implicit:bool, weighted_p:bool, pyramid:bool)->&'static str {
+fn label(profile:u16,gap:u8, implicit:bool, weighted_p:bool, pyramid:bool, sliding:bool)->&'static str {
+    if sliding {return match (profile,gap,implicit,weighted_p,pyramid){(77,2,true,false,true)=>"main-cabac-bpyramid-sliding-gop7",(100,2,true,false,true)=>"high-cabac-bpyramid-sliding-gop7",_=>"invalid"}}
     if pyramid {return match (profile,gap,implicit,weighted_p){(77,2,false,false)=>"main-cabac-bpyramid-strict",(100,2,false,false)=>"high-cabac-bpyramid-strict",_=>"invalid"}}
     if weighted_p {return match (profile,gap,implicit){(77,4,true)=>"main-cabac-b4-weighted-pb",(100,4,true)=>"high-cabac-b4-weighted-pb",_=>"invalid"}}
     if implicit {return match (profile,gap){(77,4)=>"main-cabac-b4-implicit",(100,4)=>"high-cabac-b4-implicit",_=>"invalid"}}
     match (profile,gap) {(77,2)=>"main-cabac-b2",(100,2)=>"high-cabac-b2",(77,4)=>"main-cabac-b4",(100,4)=>"high-cabac-b4",_=>"invalid"}
 }
-fn id(gap:u8, implicit:bool, weighted_p:bool, pyramid:bool)->&'static str {if pyramid {"rusty_h264.h264.b-pyramid-strict.decode"} else if weighted_p {"rusty_h264.h264.b4-weighted-pb.decode"} else if implicit {"rusty_h264.h264.b4-implicit-weight.decode"} else if gap==4 {"rusty_h264.h264.b4-reorder.decode"} else {"rusty_h264.h264.b2-reorder.decode"}}
-struct FactoryImpl(MemoryBudget,u8,bool,bool,bool);
+fn id(gap:u8, implicit:bool, weighted_p:bool, pyramid:bool, sliding:bool)->&'static str {if sliding {"rusty_h264.h264.b-pyramid-sliding-gop7.decode"} else if pyramid {"rusty_h264.h264.b-pyramid-strict.decode"} else if weighted_p {"rusty_h264.h264.b4-weighted-pb.decode"} else if implicit {"rusty_h264.h264.b4-implicit-weight.decode"} else if gap==4 {"rusty_h264.h264.b4-reorder.decode"} else {"rusty_h264.h264.b2-reorder.decode"}}
+struct FactoryImpl(MemoryBudget,u8,bool,bool,bool,bool);
 struct Session {
     shape:VideoShape, profile:u32, implicit:bool, weighted_p:bool, budget:MemoryBudget, decoder:rusty_h264::Decoder,
     params:Option<Params>, clock:Timing, identity:Option<(StreamId,Epoch)>, sent:usize,
@@ -440,10 +450,10 @@ impl Session {
     }
 }
 impl DecodeFactory for FactoryImpl {
-    fn probe(&self,c:&OpenConfig)->Result<Support>{Ok(if shape_for(c,self.1,self.2,self.3,self.4).is_some(){Support::Supported}else{Support::Unsupported})}
+    fn probe(&self,c:&OpenConfig)->Result<Support>{Ok(if shape_for(c,self.1,self.2,self.3,self.4,self.5).is_some(){Support::Supported}else{Support::Unsupported})}
     fn open(&self,c:&OpenConfig)->Result<Box<DecodeBackend>>{
-        let (shape,profile)=shape_for(c,self.1,self.2,self.3,self.4).ok_or_else(||unsupported("AVC B config"))?;
-        let mut session=Session::new(shape,profile,self.0.clone());session.clock.max_gap=self.1;session.implicit=self.2;session.weighted_p=self.3;session.clock.pyramid=self.4;Ok(Box::new(session))
+        let (shape,profile)=shape_for(c,self.1,self.2,self.3,self.4,self.5).ok_or_else(||unsupported("AVC B config"))?;
+        let mut session=Session::new(shape,profile,self.0.clone());session.clock.max_gap=self.1;session.implicit=self.2;session.weighted_p=self.3;session.clock.pyramid=self.4;session.clock.sliding=self.5;Ok(Box::new(session))
     }
 }
 impl CodecBackend<Packet,Frame> for Session {
@@ -460,7 +470,7 @@ impl CodecBackend<Packet,Frame> for Session {
         let coded=VideoShape{width:self.shape.width.next_multiple_of(16),height:self.shape.height.next_multiple_of(16),..self.shape};
         let need=2*input.len().min(MAX_PACKET)+(if self.clock.pyramid{24}else{16})*coded.bytes()?+65536;
         if need>self.budget.limit().saturating_sub(self.budget.used()){return Err(limit("AVC B scratch/output budget"));}
-        let pic=inspect(self.shape,self.profile,input,self.params,self.clock.max_gap==4,self.implicit,self.weighted_p,self.clock.pyramid)?;
+        let pic=inspect(self.shape,self.profile,input,self.params,self.clock.max_gap==4,self.implicit,self.weighted_p,self.clock.pyramid,self.clock.sliding)?;
         if p.flags().key!=(pic.kind==Kind::Idr){return Err(bad("AVC B key flag"));}
         let (timing,emit,poc)=self.clock.admit(pic,pts.ticks(),dts.ticks())?;
         self.failed=true;
@@ -489,20 +499,21 @@ impl CodecBackend<Packet,Frame> for Session {
     fn finish(&mut self)->Result<()>{
         if self.failed||self.end{return Err(state("closed AVC B session"));}
         if self.held.is_some(){return Err(bad("AVC B incomplete presentation gap"));}
+        if self.clock.sliding&&self.clock.next_pts.and_then(|p|p.checked_sub(self.clock.gop_pts))!=Some(7){return Err(bad("AVC sliding pyramid incomplete GOP7"));}
         self.end=true;Ok(())
     }
-    fn discard(&mut self,_:Epoch)->Result<()>{let gap=self.clock.max_gap;let implicit=self.implicit;let weighted_p=self.weighted_p;let pyramid=self.clock.pyramid;*self=Session::new(self.shape,self.profile,self.budget.clone());self.clock.max_gap=gap;self.implicit=implicit;self.weighted_p=weighted_p;self.clock.pyramid=pyramid;Ok(())}
+    fn discard(&mut self,_:Epoch)->Result<()>{let gap=self.clock.max_gap;let implicit=self.implicit;let weighted_p=self.weighted_p;let pyramid=self.clock.pyramid;let sliding=self.clock.sliding;*self=Session::new(self.shape,self.profile,self.budget.clone());self.clock.max_gap=gap;self.implicit=implicit;self.weighted_p=weighted_p;self.clock.pyramid=pyramid;self.clock.sliding=sliding;Ok(())}
 }
 pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{
-    for (gap,implicit,weighted_p,pyramid) in [(2,false,false,false),(4,false,false,false),(4,true,false,false),(4,true,true,false),(2,false,false,true)] { b.register(Capability::new(id(gap,implicit,weighted_p,pyramid).into(),"h264".into(),vec![],MediaKind::Video,Operation::Decode,Provider::NativeRust,"0.17.4".into(),1,Availability::DeclaredAvailable)?,Factory::Decode(Box::new(FactoryImpl(budget.clone(),gap,implicit,weighted_p,pyramid))))?; }
+    for (gap,implicit,weighted_p,pyramid,sliding) in [(2,false,false,false,false),(4,false,false,false,false),(4,true,false,false,false),(4,true,true,false,false),(2,false,false,true,false),(2,true,false,true,true)] { b.register(Capability::new(id(gap,implicit,weighted_p,pyramid,sliding).into(),"h264".into(),vec![],MediaKind::Video,Operation::Decode,Provider::NativeRust,"0.17.4".into(),1,Availability::DeclaredAvailable)?,Factory::Decode(Box::new(FactoryImpl(budget.clone(),gap,implicit,weighted_p,pyramid,sliding))))?; }
     Ok(())
 }
-fn fixture_config(shape:VideoShape,profile:u16,gap:u8, implicit:bool, weighted_p:bool, pyramid:bool)->Result<OpenConfig>{
+fn fixture_config(shape:VideoShape,profile:u16,gap:u8, implicit:bool, weighted_p:bool, pyramid:bool, sliding:bool)->Result<OpenConfig>{
     use fm_core::params::{CodecParams,CodedSize,VideoParams};
     use fm_core::provider::BackendPolicy;
     use fm_core::stream::StreamOptions;
     OpenConfig::new(fm_core::StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Video,"h264",StreamOptions{
-        time_base:Some(clock()),params:Some(CodecParams{media:MediaParams::Video(VideoParams{coded:Some(CodedSize{width:shape.width,height:shape.height}),pixel_id:Some(shape.format),nominal_fps:FrameRate::new(25,1).ok()}),coding:CodingHints{profile:Some(ProfileId::Named(label(profile,gap,implicit,weighted_p,pyramid).into())),..Default::default()}}),..Default::default()
+        time_base:Some(clock()),params:Some(CodecParams{media:MediaParams::Video(VideoParams{coded:Some(CodedSize{width:shape.width,height:shape.height}),pixel_id:Some(shape.format),nominal_fps:FrameRate::new(25,1).ok()}),coding:CodingHints{profile:Some(ProfileId::Named(label(profile,gap,implicit,weighted_p,pyramid,sliding).into())),..Default::default()}}),..Default::default()
     })?,Direction::Decode,BackendPolicy::Exact(Provider::NativeRust),1)
 }
 /// Per decode-order packet record: PTS i64, DTS i64, key byte, u32 AU length,
@@ -511,16 +522,17 @@ pub fn fixture_decode(w:u32,h:u32,profile:u16,count:usize,input:&[u8])->Result<V
 pub fn fixture_decode_gap(w:u32,h:u32,profile:u16,count:usize,input:&[u8],gap:u8)->Result<Vec<u8>>{fixture_decode_weight(w,h,profile,count,input,gap,false)}
 pub fn fixture_decode_weight(w:u32,h:u32,profile:u16,count:usize,input:&[u8],gap:u8, implicit:bool)->Result<Vec<u8>>{fixture_decode_weighted_pb(w,h,profile,count,input,gap,implicit,false)}
 pub fn fixture_decode_weighted_pb(w:u32,h:u32,profile:u16,count:usize,input:&[u8],gap:u8, implicit:bool, weighted_p:bool)->Result<Vec<u8>>{fixture_decode_strict(w,h,profile,count,input,gap,implicit,weighted_p,false)}
-pub fn fixture_decode_strict(w:u32,h:u32,profile:u16,count:usize,mut input:&[u8],gap:u8, implicit:bool, weighted_p:bool,pyramid:bool)->Result<Vec<u8>>{
+pub fn fixture_decode_strict(w:u32,h:u32,profile:u16,count:usize,input:&[u8],gap:u8, implicit:bool, weighted_p:bool,pyramid:bool)->Result<Vec<u8>>{fixture_decode_pyramid(w,h,profile,count,input,gap,implicit,weighted_p,pyramid,false)}
+pub fn fixture_decode_pyramid(w:u32,h:u32,profile:u16,count:usize,mut input:&[u8],gap:u8, implicit:bool, weighted_p:bool,pyramid:bool, sliding:bool)->Result<Vec<u8>>{
     use fm_core::codec::{Decoder as _,PushOutcome};
     use fm_core::provider::Instance;
     let shape=VideoShape{width:w,height:h,format:PixelId::Yuv420p8};
-    if (pyramid&&(gap!=2||implicit||weighted_p))||(weighted_p&&!implicit)||(implicit&&gap!=4)||!matches!(gap,2|4)||!matches!(profile,77|100)||!self::profile(shape)||!(1..=MAX_FRAMES).contains(&count){return Err(unsupported("AVC B fixture profile/shape/count"));}
+    if (sliding&&(!pyramid||gap!=2||!implicit||weighted_p||count%7!=0))||(!sliding&&((pyramid&&(gap!=2||implicit||weighted_p))||(weighted_p&&!implicit)||(implicit&&gap!=4)))||!matches!(gap,2|4)||!matches!(profile,77|100)||!self::profile(shape)||!(1..=MAX_FRAMES).contains(&count){return Err(unsupported("AVC B fixture profile/shape/count"));}
     let budget=MemoryBudget::new(16*1024*1024);
     let cat=crate::catalog(&budget)?;
-    let c=fixture_config(shape,profile,gap,implicit,weighted_p,pyramid)?;
+    let c=fixture_config(shape,profile,gap,implicit,weighted_p,pyramid,sliding)?;
     let selected=cat.select(&c)?;
-    if selected.capability().id()!=id(gap,implicit,weighted_p,pyramid){return Err(internal("wrong AVC B provider"));}
+    if selected.capability().id()!=id(gap,implicit,weighted_p,pyramid,sliding){return Err(internal("wrong AVC B provider"));}
     let Instance::Decode(mut dec)=selected.open()?.instance else{return Err(internal("missing AVC B decoder"));};
     let mut out=Vec::new();
     let mut frames=0usize;
@@ -556,7 +568,24 @@ pub fn fixture_decode_strict(w:u32,h:u32,profile:u16,count:usize,mut input:&[u8]
 #[cfg(test)]
 mod tests{
     use super::*;
-    fn pic(kind:Kind,frame:u32,poc:u32)->Picture { Picture{kind,frame,poc,l0_reordered:false,mmco:None,params:Params{sps:0,pps:0,fb:4,pb:4,qp:26,filter:true,profile_id:77}} }
+    fn pic(kind:Kind,frame:u32,poc:u32)->Picture { Picture{kind,frame,poc,l0_reordered:false,mmco:None,active_l0:1,params:Params{sps:0,pps:0,fb:4,pb:4,qp:26,filter:true,profile_id:77}} }
+    #[test]
+    fn sliding_pyramid_admits_exact_retained_reference_count(){
+        let t=Timing{pyramid:true,sliding:true,..Default::default()};
+        let(t,_,_)=t.admit(pic(Kind::Idr,0,0),0,-1).unwrap();
+        let mut p=pic(Kind::P,1,6);p.active_l0=2;
+        assert!(t.admit(p,3,0).is_err());p.active_l0=1;
+        let(t,_,_)=t.admit(p,3,0).unwrap();
+        let(t,_,_)=t.admit(pic(Kind::RefB,2,2),1,1).unwrap();
+        let(t,_,_)=t.admit(pic(Kind::B,3,4),2,2).unwrap();
+        let mut p=pic(Kind::P,3,12);assert!(t.admit(p,6,3).is_err());
+        p.active_l0=3;let(t,_,_)=t.admit(p,6,3).unwrap();
+        let(t,_,_)=t.admit(pic(Kind::RefB,4,8),4,4).unwrap();
+        let(t,_,_)=t.admit(pic(Kind::B,5,10),5,5).unwrap();
+        assert_eq!(t.next_pts,Some(7));
+        assert!(t.admit(pic(Kind::Idr,0,0),6,6).is_err());
+        assert!(t.admit(pic(Kind::Idr,0,0),7,6).is_ok());
+    }
     #[test]
     fn strict_pyramid_reorder_mmco_sequence(){
         let t=Timing{pyramid:true,..Default::default()};
@@ -577,12 +606,12 @@ mod tests{
     #[test]
     fn combined_weighted_pb_contract_and_malformed_table(){
         let shape=VideoShape{width:32,height:32,format:PixelId::Yuv420p8};
-        let cfg=fixture_config(shape,77,4,true,true,false).unwrap();
+        let cfg=fixture_config(shape,77,4,true,true,false,false).unwrap();
         let budget=MemoryBudget::new(8<<20);
-        assert!(shape_for(&cfg,4,true,false,false).is_none());
-        assert_eq!(shape_for(&cfg,4,true,true,false).unwrap().1,77);
+        assert!(shape_for(&cfg,4,true,false,false,false).is_none());
+        assert_eq!(shape_for(&cfg,4,true,true,false,false).unwrap().1,77);
         let cat=crate::catalog(&budget).unwrap();
-        assert_eq!(cat.select(&cfg).unwrap().capability().id(),id(4,true,true,false));
+        assert_eq!(cat.select(&cfg).unwrap().capability().id(),id(4,true,true,false,false));
         let mut d=Session::new(shape,77,budget);
         d.clock.max_gap=4;d.implicit=true;d.weighted_p=true;
         d.discard(Epoch(1)).unwrap();assert!(d.implicit&&d.weighted_p);
@@ -595,13 +624,13 @@ mod tests{
     #[test]
     fn implicit_weighted_b4_negotiated_and_preserved_on_reset(){
         let shape=VideoShape{width:32,height:32,format:PixelId::Yuv420p8};
-        let cfg=fixture_config(shape,77,4,true,false,false).unwrap();
+        let cfg=fixture_config(shape,77,4,true,false,false,false).unwrap();
         let budget=MemoryBudget::new(8<<20);
-        assert!(shape_for(&cfg,4,false,false,false).is_none());
-        assert!(shape_for(&cfg,2,false,false,false).is_none());
-        assert_eq!(shape_for(&cfg,4,true,false,false).unwrap().1,77);
+        assert!(shape_for(&cfg,4,false,false,false,false).is_none());
+        assert!(shape_for(&cfg,2,false,false,false,false).is_none());
+        assert_eq!(shape_for(&cfg,4,true,false,false,false).unwrap().1,77);
         let cat=crate::catalog(&budget).unwrap();
-        assert_eq!(cat.select(&cfg).unwrap().capability().id(),id(4,true,false,false));
+        assert_eq!(cat.select(&cfg).unwrap().capability().id(),id(4,true,false,false,false));
         let mut d=Session::new(shape,77,budget);
         d.clock.max_gap=4;d.implicit=true;
         d.discard(Epoch(1)).unwrap();
