@@ -1,0 +1,91 @@
+{
+  "profile": "Theora 3.2.1 macroblock-aligned I420 25fps intra q63 encoder; I/P decoder; explicit headers",
+  "hashes": {
+    "candidate": "7f1749a96b36dd388f2f3b41c9b8bc4b06e8f4e94d5d29c3989843f051338aed",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+    "fixture_generator": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+  },
+  "cases": [
+    {
+      "direction": "encode-cross-decode",
+      "w": 32,
+      "h": 32,
+      "n": 3,
+      "bytes": 4608,
+      "peak": 0,
+      "rms": 0.0,
+      "quality_peak": 8,
+      "quality_rms": 1.0395812458228875,
+      "sha": "8528f0429e085badd9029f3e7d12e8f0f6278066a28b3fa53bcd40e408018314"
+    },
+    {
+      "direction": "independent-libtheora-decode",
+      "w": 32,
+      "h": 32,
+      "n": 3,
+      "inter": 2,
+      "bytes": 4608,
+      "peak": 0,
+      "rms": 0.0,
+      "sha": "fff99affd03577d558f59a9b1eb0f973977a5bd03ae947849084bc5b52d79031"
+    },
+    {
+      "direction": "encode-cross-decode",
+      "w": 64,
+      "h": 48,
+      "n": 5,
+      "bytes": 23040,
+      "peak": 0,
+      "rms": 0.0,
+      "quality_peak": 8,
+      "quality_rms": 1.2168343206406076,
+      "sha": "07807dcc2de3c83c83b4b1a7248f0781bab75df8aa7a961fb69dc3f1e94a9413"
+    },
+    {
+      "direction": "independent-libtheora-decode",
+      "w": 64,
+      "h": 48,
+      "n": 5,
+      "inter": 3,
+      "bytes": 23040,
+      "peak": 0,
+      "rms": 0.0,
+      "sha": "b1fe9ec993a97eebb46d9b8c945b5dbb5f4a2465f421a3ae3800fe250c8ab5ac"
+    },
+    {
+      "direction": "encode-cross-decode",
+      "w": 96,
+      "h": 64,
+      "n": 7,
+      "bytes": 64512,
+      "peak": 0,
+      "rms": 0.0,
+      "quality_peak": 10,
+      "quality_rms": 1.175007387683631,
+      "sha": "e945d466dfb4f93ffba9bbbc18ae8e310cfda58380ca42660abf05ef4ed1da1f"
+    },
+    {
+      "direction": "independent-libtheora-decode",
+      "w": 96,
+      "h": 64,
+      "n": 7,
+      "inter": 5,
+      "bytes": 64512,
+      "peak": 0,
+      "rms": 0.0,
+      "sha": "b66ceaad39ddc97a1e155d4334573e1ef5e1f883340d3f77fe8121fb226e7443"
+    }
+  ],
+  "rejected": [
+    "short",
+    "odd",
+    "excess",
+    "zero",
+    "bad-header",
+    "truncated",
+    "trailing"
+  ],
+  "frames": 30,
+  "bytes": 184320
+}

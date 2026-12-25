@@ -1129,3 +1129,15 @@ Core/prior MP4 clip unchanged. Linux debug/release each 734/734 Rust
 tests, 31,536/31,536 checks (11,917 grouped +19,619 expected rejects).
 Independent audit PASS. Full R03 OPEN.
 See [Wave75 report](docs/reports/R03_PREPARATION_75.md).
+
+### R03 mainstream and professional codec wave 76 (isolated)
+
+323 mapped FFmpeg codec directions / 459 native registered profiles
+(327 distinct directions including PSX, CSCD, VBLE and QOA native-only E),
+41 parser and 42 BSF. BMV and DSI CIN audio and Commodore CDXL D (+3
+mapped directions), true HEVC Main10 explicitly weighted P/B temporal D,
+Dolby named 3.0(back)/4.0 D, H264 redundant PPS BSF (+1).
+Core/prior MP4 clip unchanged. Linux debug/release each 741/741 Rust
+tests, 33,205/33,205 checks (12,118 grouped +21,087 expected rejects).
+Independent audit PASS. Full R03 OPEN.
+See [Wave76 report](docs/reports/R03_PREPARATION_76.md).

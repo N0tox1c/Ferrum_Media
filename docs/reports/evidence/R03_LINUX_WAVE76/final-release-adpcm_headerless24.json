@@ -1,0 +1,456 @@
+{
+  "profile": "elementary SSI and zero-initialized APC mono/stereo; no container or extradata claim",
+  "candidate": "a34e985d0d3e6d8500bb0ba464691621eaf689b5daa76ad1517b641455c65894",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "codec": "adpcm_ima_ssi",
+      "channels": 1,
+      "rate": 8000,
+      "pattern": "octets",
+      "frames": 512,
+      "reference_packets": [
+        256
+      ],
+      "pcm_sha256": "fdb4db031c178ed5540cb6f6ad063c5f02769f24993b6541b3d905843654982a"
+    },
+    {
+      "codec": "adpcm_ima_ssi",
+      "channels": 1,
+      "rate": 8000,
+      "pattern": "positive",
+      "frames": 256,
+      "reference_packets": [
+        128
+      ],
+      "pcm_sha256": "df9e1e3eba50faf5bdf90734463db37700c79fb108d62ca86b22f7f9b88cd587"
+    },
+    {
+      "codec": "adpcm_ima_ssi",
+      "channels": 1,
+      "rate": 8000,
+      "pattern": "negative",
+      "frames": 256,
+      "reference_packets": [
+        128
+      ],
+      "pcm_sha256": "7e3d4e58a70eb1f7377c137ea574a77045856c5b1bf1bbaaa1f54dfaeb63fc44"
+    },
+    {
+      "codec": "adpcm_ima_ssi",
+      "channels": 1,
+      "rate": 8000,
+      "pattern": "pattern",
+      "frames": 256,
+      "reference_packets": [
+        128
+      ],
+      "pcm_sha256": "5df86d9e2fbaf8ca55e9635670e2ce757660f87d61343d1ab7feedd5a70a2a3c"
+    },
+    {
+      "codec": "adpcm_ima_ssi",
+      "channels": 1,
+      "rate": 8000,
+      "pattern": "long",
+      "frames": 2048,
+      "reference_packets": [
+        1024
+      ],
+      "pcm_sha256": "fa696a8949f8dd66bc621c8fc8c289dc8a0e9143f000509b4b48bafe1864dfc7"
+    },
+    {
+      "codec": "adpcm_ima_ssi",
+      "channels": 1,
+      "rate": 44100,
+      "pattern": "octets",
+      "frames": 512,
+      "reference_packets": [
+        256
+      ],
+      "pcm_sha256": "fdb4db031c178ed5540cb6f6ad063c5f02769f24993b6541b3d905843654982a"
+    },
+    {
+      "codec": "adpcm_ima_ssi",
+      "channels": 1,
+      "rate": 44100,
+      "pattern": "positive",
+      "frames": 256,
+      "reference_packets": [
+        128
+      ],
+      "pcm_sha256": "df9e1e3eba50faf5bdf90734463db37700c79fb108d62ca86b22f7f9b88cd587"
+    },
+    {
+      "codec": "adpcm_ima_ssi",
+      "channels": 1,
+      "rate": 44100,
+      "pattern": "negative",
+      "frames": 256,
+      "reference_packets": [
+        128
+      ],
+      "pcm_sha256": "7e3d4e58a70eb1f7377c137ea574a77045856c5b1bf1bbaaa1f54dfaeb63fc44"
+    },
+    {
+      "codec": "adpcm_ima_ssi",
+      "channels": 1,
+      "rate": 44100,
+      "pattern": "pattern",
+      "frames": 256,
+      "reference_packets": [
+        128
+      ],
+      "pcm_sha256": "5df86d9e2fbaf8ca55e9635670e2ce757660f87d61343d1ab7feedd5a70a2a3c"
+    },
+    {
+      "codec": "adpcm_ima_ssi",
+      "channels": 1,
+      "rate": 44100,
+      "pattern": "long",
+      "frames": 2048,
+      "reference_packets": [
+        1024
+      ],
+      "pcm_sha256": "fa696a8949f8dd66bc621c8fc8c289dc8a0e9143f000509b4b48bafe1864dfc7"
+    },
+    {
+      "codec": "adpcm_ima_ssi",
+      "channels": 2,
+      "rate": 8000,
+      "pattern": "octets",
+      "frames": 256,
+      "reference_packets": [
+        256
+      ],
+      "pcm_sha256": "a912e26b6127e62cf97efd6c0f39581e51077a23211363358dd51127d8ac8206"
+    },
+    {
+      "codec": "adpcm_ima_ssi",
+      "channels": 2,
+      "rate": 8000,
+      "pattern": "positive",
+      "frames": 128,
+      "reference_packets": [
+        128
+      ],
+      "pcm_sha256": "6ede62e294bec81696e237e549a8fbe1271a2bdecff6487966353b4759149290"
+    },
+    {
+      "codec": "adpcm_ima_ssi",
+      "channels": 2,
+      "rate": 8000,
+      "pattern": "negative",
+      "frames": 128,
+      "reference_packets": [
+        128
+      ],
+      "pcm_sha256": "20ffea9cee8e03c4619527beb67bdcf66da7e08b9c5f0f1f1758a8d6113f14fb"
+    },
+    {
+      "codec": "adpcm_ima_ssi",
+      "channels": 2,
+      "rate": 8000,
+      "pattern": "pattern",
+      "frames": 128,
+      "reference_packets": [
+        128
+      ],
+      "pcm_sha256": "3c3600d4c877a646379eae18f0842606c655f603db69626ac170e9fae0e7d464"
+    },
+    {
+      "codec": "adpcm_ima_ssi",
+      "channels": 2,
+      "rate": 8000,
+      "pattern": "long",
+      "frames": 1024,
+      "reference_packets": [
+        1024
+      ],
+      "pcm_sha256": "bfa60388f48cb6192ae562ec758a706046a987ed03174660fede4e035e588bd4"
+    },
+    {
+      "codec": "adpcm_ima_ssi",
+      "channels": 2,
+      "rate": 44100,
+      "pattern": "octets",
+      "frames": 256,
+      "reference_packets": [
+        256
+      ],
+      "pcm_sha256": "a912e26b6127e62cf97efd6c0f39581e51077a23211363358dd51127d8ac8206"
+    },
+    {
+      "codec": "adpcm_ima_ssi",
+      "channels": 2,
+      "rate": 44100,
+      "pattern": "positive",
+      "frames": 128,
+      "reference_packets": [
+        128
+      ],
+      "pcm_sha256": "6ede62e294bec81696e237e549a8fbe1271a2bdecff6487966353b4759149290"
+    },
+    {
+      "codec": "adpcm_ima_ssi",
+      "channels": 2,
+      "rate": 44100,
+      "pattern": "negative",
+      "frames": 128,
+      "reference_packets": [
+        128
+      ],
+      "pcm_sha256": "20ffea9cee8e03c4619527beb67bdcf66da7e08b9c5f0f1f1758a8d6113f14fb"
+    },
+    {
+      "codec": "adpcm_ima_ssi",
+      "channels": 2,
+      "rate": 44100,
+      "pattern": "pattern",
+      "frames": 128,
+      "reference_packets": [
+        128
+      ],
+      "pcm_sha256": "3c3600d4c877a646379eae18f0842606c655f603db69626ac170e9fae0e7d464"
+    },
+    {
+      "codec": "adpcm_ima_ssi",
+      "channels": 2,
+      "rate": 44100,
+      "pattern": "long",
+      "frames": 1024,
+      "reference_packets": [
+        1024
+      ],
+      "pcm_sha256": "bfa60388f48cb6192ae562ec758a706046a987ed03174660fede4e035e588bd4"
+    },
+    {
+      "codec": "adpcm_ima_apc",
+      "channels": 1,
+      "rate": 8000,
+      "pattern": "octets",
+      "frames": 512,
+      "reference_packets": [
+        256
+      ],
+      "pcm_sha256": "6d2685a391ed77f624a209bb1bcca4f0b07f952b1b08f836272231c0f4a917d1"
+    },
+    {
+      "codec": "adpcm_ima_apc",
+      "channels": 1,
+      "rate": 8000,
+      "pattern": "positive",
+      "frames": 256,
+      "reference_packets": [
+        128
+      ],
+      "pcm_sha256": "80bd0428ed87d6caf610910d7db9089911fc564bbb7c55877b969ce482ee8d47"
+    },
+    {
+      "codec": "adpcm_ima_apc",
+      "channels": 1,
+      "rate": 8000,
+      "pattern": "negative",
+      "frames": 256,
+      "reference_packets": [
+        128
+      ],
+      "pcm_sha256": "e4d33dde805c6148c36bce8fd5d5a89a0c2d6d4b4173c28319ef4d28f27d2f0a"
+    },
+    {
+      "codec": "adpcm_ima_apc",
+      "channels": 1,
+      "rate": 8000,
+      "pattern": "pattern",
+      "frames": 256,
+      "reference_packets": [
+        128
+      ],
+      "pcm_sha256": "2c3d8dff99737cc7dd968ed611cadc69a1c12bf3935d2169db4e0fbdf2f00713"
+    },
+    {
+      "codec": "adpcm_ima_apc",
+      "channels": 1,
+      "rate": 8000,
+      "pattern": "long",
+      "frames": 2048,
+      "reference_packets": [
+        1024
+      ],
+      "pcm_sha256": "d205e42f1908af897c021a11b8c7937e5c5f6263e013644400ce2e9f567a1dbf"
+    },
+    {
+      "codec": "adpcm_ima_apc",
+      "channels": 1,
+      "rate": 44100,
+      "pattern": "octets",
+      "frames": 512,
+      "reference_packets": [
+        256
+      ],
+      "pcm_sha256": "6d2685a391ed77f624a209bb1bcca4f0b07f952b1b08f836272231c0f4a917d1"
+    },
+    {
+      "codec": "adpcm_ima_apc",
+      "channels": 1,
+      "rate": 44100,
+      "pattern": "positive",
+      "frames": 256,
+      "reference_packets": [
+        128
+      ],
+      "pcm_sha256": "80bd0428ed87d6caf610910d7db9089911fc564bbb7c55877b969ce482ee8d47"
+    },
+    {
+      "codec": "adpcm_ima_apc",
+      "channels": 1,
+      "rate": 44100,
+      "pattern": "negative",
+      "frames": 256,
+      "reference_packets": [
+        128
+      ],
+      "pcm_sha256": "e4d33dde805c6148c36bce8fd5d5a89a0c2d6d4b4173c28319ef4d28f27d2f0a"
+    },
+    {
+      "codec": "adpcm_ima_apc",
+      "channels": 1,
+      "rate": 44100,
+      "pattern": "pattern",
+      "frames": 256,
+      "reference_packets": [
+        128
+      ],
+      "pcm_sha256": "2c3d8dff99737cc7dd968ed611cadc69a1c12bf3935d2169db4e0fbdf2f00713"
+    },
+    {
+      "codec": "adpcm_ima_apc",
+      "channels": 1,
+      "rate": 44100,
+      "pattern": "long",
+      "frames": 2048,
+      "reference_packets": [
+        1024
+      ],
+      "pcm_sha256": "d205e42f1908af897c021a11b8c7937e5c5f6263e013644400ce2e9f567a1dbf"
+    },
+    {
+      "codec": "adpcm_ima_apc",
+      "channels": 2,
+      "rate": 8000,
+      "pattern": "octets",
+      "frames": 256,
+      "reference_packets": [
+        256
+      ],
+      "pcm_sha256": "df8913b9ef57842cdd4ffc6aad3156f637c9a2c3999397ebea5df9281afc27c9"
+    },
+    {
+      "codec": "adpcm_ima_apc",
+      "channels": 2,
+      "rate": 8000,
+      "pattern": "positive",
+      "frames": 128,
+      "reference_packets": [
+        128
+      ],
+      "pcm_sha256": "3ddf5279ad5059575574007dcc42006b19c38863a5f69e4ef63bcc18419e3b90"
+    },
+    {
+      "codec": "adpcm_ima_apc",
+      "channels": 2,
+      "rate": 8000,
+      "pattern": "negative",
+      "frames": 128,
+      "reference_packets": [
+        128
+      ],
+      "pcm_sha256": "f51a4fbe393a718965b09ea426d6edfed2ca660f25c078b88604452992d1078d"
+    },
+    {
+      "codec": "adpcm_ima_apc",
+      "channels": 2,
+      "rate": 8000,
+      "pattern": "pattern",
+      "frames": 128,
+      "reference_packets": [
+        128
+      ],
+      "pcm_sha256": "5142792e6ba6a564e569625f9e447c13e50fb2cf56a44e0b40cfca943f5fb4c9"
+    },
+    {
+      "codec": "adpcm_ima_apc",
+      "channels": 2,
+      "rate": 8000,
+      "pattern": "long",
+      "frames": 1024,
+      "reference_packets": [
+        1024
+      ],
+      "pcm_sha256": "531ea59cbd6a8cd03d996333833e4b123e54c06e88e8c3d953e500662210d9f3"
+    },
+    {
+      "codec": "adpcm_ima_apc",
+      "channels": 2,
+      "rate": 44100,
+      "pattern": "octets",
+      "frames": 256,
+      "reference_packets": [
+        256
+      ],
+      "pcm_sha256": "df8913b9ef57842cdd4ffc6aad3156f637c9a2c3999397ebea5df9281afc27c9"
+    },
+    {
+      "codec": "adpcm_ima_apc",
+      "channels": 2,
+      "rate": 44100,
+      "pattern": "positive",
+      "frames": 128,
+      "reference_packets": [
+        128
+      ],
+      "pcm_sha256": "3ddf5279ad5059575574007dcc42006b19c38863a5f69e4ef63bcc18419e3b90"
+    },
+    {
+      "codec": "adpcm_ima_apc",
+      "channels": 2,
+      "rate": 44100,
+      "pattern": "negative",
+      "frames": 128,
+      "reference_packets": [
+        128
+      ],
+      "pcm_sha256": "f51a4fbe393a718965b09ea426d6edfed2ca660f25c078b88604452992d1078d"
+    },
+    {
+      "codec": "adpcm_ima_apc",
+      "channels": 2,
+      "rate": 44100,
+      "pattern": "pattern",
+      "frames": 128,
+      "reference_packets": [
+        128
+      ],
+      "pcm_sha256": "5142792e6ba6a564e569625f9e447c13e50fb2cf56a44e0b40cfca943f5fb4c9"
+    },
+    {
+      "codec": "adpcm_ima_apc",
+      "channels": 2,
+      "rate": 44100,
+      "pattern": "long",
+      "frames": 1024,
+      "reference_packets": [
+        1024
+      ],
+      "pcm_sha256": "531ea59cbd6a8cd03d996333833e4b123e54c06e88e8c3d953e500662210d9f3"
+    }
+  ],
+  "rejected": [
+    "adpcm_ima_ssi:empty",
+    "adpcm_ima_ssi:packet_cap",
+    "adpcm_ima_ssi:channels",
+    "adpcm_ima_apc:empty",
+    "adpcm_ima_apc:packet_cap",
+    "adpcm_ima_apc:channels"
+  ]
+}

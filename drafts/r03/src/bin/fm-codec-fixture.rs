@@ -177,7 +177,8 @@ fn run_video_profile(action:&str,codec:&str,name:&str,w:u32,h:u32,indexed_bmp:bo
     }
 }
 fn run_audio_sequence(codec:&str,rate:u32,channels:u16)->Result<Vec<u8>> {
-    let pns=codec=="aac-pns";let dolby_alt=matches!(codec,"ac3-lfe"|"eac3-lfe");let codec=if pns{"aac"}else if dolby_alt{codec.strip_suffix("-lfe").unwrap()}else{codec};
+    let pns=codec=="aac-pns";let dolby_alt=matches!(codec,"ac3-lfe"|"eac3-lfe");let dolby_back=matches!(codec,"ac3-back"|"eac3-back");let codec=if pns{"aac"}else if dolby_alt{codec.strip_suffix("-lfe").unwrap()}else if dolby_back{codec.strip_suffix("-back").unwrap()}else{codec};
+    if dolby_back&&!matches!(channels,3|4){return Err(unsupported("Dolby back-center fixture shape"));}
     if dolby_alt&&!matches!(channels,3|4|5){return Err(unsupported("Dolby alternate LFE fixture shape"));}
     if pns&&!matches!(channels,3|4|5|6|8){return Err(unsupported("AAC PNS fixture surround"));}
     if !matches!(codec,"mp1"|"mp2"|"mp3"|"aac"|"vorbis"|"opus"|"ac3"|"eac3"){return Err(unsupported("unsupported sequence decoder"));}
@@ -198,7 +199,7 @@ fn run_audio_sequence(codec:&str,rate:u32,channels:u16)->Result<Vec<u8>> {
     let s=StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Audio,codec,StreamOptions{
         time_base:Some(base),extradata:if config.is_empty(){None}else{Some(SharedBytes::copy_from_slice(&budget,config)?)},
         params:Some(CodecParams{media:MediaParams::Audio(AudioParams{sample_rate_hz:Some(rate),
-            channels:Some(channels),sample_id:Some(SampleId::F32Le),packing:Some(SamplePacking::Interleaved)}),coding:if matches!(codec,"ac3"|"eac3")&&matches!(channels,3|4|5|6){fm_core::params::CodingHints{profile:Some(fm_core::params::ProfileId::Named(if dolby_alt{match channels{3=>"2.1",4=>"3.1",5=>"4.1",_=>unreachable!()}.into()}else{match channels{3=>"3.0",4=>"quad-side",5=>"5.0-side",_=>"5.1-side"}.into()})),..Default::default()}}else if codec=="aac"&&matches!(channels,3|4|5|6|8){fm_core::params::CodingHints{profile:Some(fm_core::params::ProfileId::Named({let n=match channels{3=>"3.0-no-pns",4=>"4.0-no-pns",5=>"5.0-back-no-pns",6=>"5.1-back-no-pns",_=>"7.1-no-pns"};if pns{n.replace("no-pns","pns")}else{n.into()}})),..Default::default()}}else{Default::default()}}),..Default::default()})?;
+            channels:Some(channels),sample_id:Some(SampleId::F32Le),packing:Some(SamplePacking::Interleaved)}),coding:if matches!(codec,"ac3"|"eac3")&&matches!(channels,3|4|5|6){fm_core::params::CodingHints{profile:Some(fm_core::params::ProfileId::Named(if dolby_alt{match channels{3=>"2.1",4=>"3.1",5=>"4.1",_=>unreachable!()}.into()}else if dolby_back{if channels==3{"3.0-back".into()}else{"4.0".into()}}else{match channels{3=>"3.0",4=>"quad-side",5=>"5.0-side",_=>"5.1-side"}.into()})),..Default::default()}}else if codec=="aac"&&matches!(channels,3|4|5|6|8){fm_core::params::CodingHints{profile:Some(fm_core::params::ProfileId::Named({let n=match channels{3=>"3.0-no-pns",4=>"4.0-no-pns",5=>"5.0-back-no-pns",6=>"5.1-back-no-pns",_=>"7.1-no-pns"};if pns{n.replace("no-pns","pns")}else{n.into()}})),..Default::default()}}else{Default::default()}}),..Default::default()})?;
     let cfg=OpenConfig::new(s,Direction::Decode,BackendPolicy::Exact(Provider::NativeRust),1)?;
     let cat=catalog(&budget)?;
     let Instance::Decode(mut dec)=cat.select(&cfg)?.open()?.instance else{return Err(state("missing sequence decoder"));};
@@ -394,6 +395,9 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let mut f=fm_r03_draft::bsf::BsfCatalog::new()?.open_mpeg2_aspect("mpeg2_metadata",wide,budget,StreamId(0),Epoch(0))?;
         let result=f.transform(&source)?;f.finish()?;
         return Ok(result.payload().as_slice().to_vec());
+    }
+    if args.len()==1&&args[0]=="h264-pps76"{
+        return fm_r03_draft::h264_pps76::fixture(&read_bound(16<<20)?);
     }
     if args.len()==2&&args[0]=="dovi-split75"{
         use fm_r03_draft::dovi_split75::Mode;
@@ -938,6 +942,18 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad XMD PTS"))?;
         return fm_r03_draft::adpcm_xmd74::fixture(rate,channels,pts,&read_bound(fm_r03_draft::adpcm_xmd74::MAX_FIXTURE_BYTES)?);
     }
+    if args.len()==4&&args[0]=="dsicin-audio-decode76"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad DSI CIN rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad DSI CIN channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad DSI CIN PTS"))?;
+        return fm_r03_draft::dsicinaudio76::fixture(rate,channels,pts,&read_bound(fm_r03_draft::dsicinaudio76::MAX_FIXTURE_BYTES)?);
+    }
+    if args.len()==4&&args[0]=="bmv-audio-decode76"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad BMV rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad BMV channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad BMV PTS"))?;
+        return fm_r03_draft::bmv_audio76::fixture(rate,channels,pts,&read_bound(fm_r03_draft::bmv_audio76::MAX_FIXTURE_BYTES)?);
+    }
     if args.len()==4&&args[0]=="agm-decode75"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad AGM rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad AGM channels"))?;
@@ -1334,6 +1350,12 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad PTS"))?;
         let input=read_bound(16*1024*1024)?;
         return fm_r03_draft::opus_encode11::fixture_encode(rate,channels,pts,&input);
+    }
+    if args.len()==4&&args[0]=="hevc-main10-b-weighted76"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        return fm_r03_draft::hevc_b32::fixture_decode_main10_weighted(w,h,n,&read_bound(16*1024*1024)?);
     }
     if args.len()==4&&args[0]=="hevc-main10-b-decode"{
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;

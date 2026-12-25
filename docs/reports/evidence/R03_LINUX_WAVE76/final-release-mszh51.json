@@ -1,0 +1,394 @@
+{
+  "profile": "MSZH BGR24 single-slice stored/LZ, bottom-up, width divisible by four; decode only",
+  "candidate": "a34e985d0d3e6d8500bb0ba464691621eaf689b5daa76ad1517b641455c65894",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "positive": 19,
+  "reject_count": 53,
+  "cases": [
+    {
+      "w": 4,
+      "h": 1,
+      "kind": "stored",
+      "packet": "1572d33577a1fbe1a11c90bdea575d6c29995fc396f98a64414d7b5804008f0b",
+      "raw": "1572d33577a1fbe1a11c90bdea575d6c29995fc396f98a64414d7b5804008f0b"
+    },
+    {
+      "w": 4,
+      "h": 1,
+      "kind": "literal",
+      "packet": "0c0108888f31d1e2e7c94fb1de0c7fb06e6489bb13e497641ced42c4e01ed5de",
+      "raw": "dd09afbbcf2439cc7ba1d1c4111c43b6cfa8f1de37d45aa915befe74449b1b81"
+    },
+    {
+      "w": 4,
+      "h": 1,
+      "kind": "mixed",
+      "packet": "aa7f0c4d0b73c899249f383d3e3dbe940274895e0ea6dee0a79ee1ae5d79b0ba",
+      "raw": "f8df1c14e0cc86e57e1fbe7adc73275db02d49ab2f655ff8f7692b46271699ac"
+    },
+    {
+      "w": 4,
+      "h": 7,
+      "kind": "stored",
+      "packet": "f8459185d631b9c56238a4aa932557b2f3c72f7af72317991a698c3b8a8dd24f",
+      "raw": "0712f80fc444627771014dbaa9b903a0ab491ac6e1c9d2de38f14c3de7178f5c"
+    },
+    {
+      "w": 4,
+      "h": 7,
+      "kind": "literal",
+      "packet": "46fd5ad2efa200d264d9f08f00a6eb238e8fee481cb5da2501bf8f653a252f85",
+      "raw": "53fd3b263bf7c1ee2eb5a97c60ce6893a29122ec4d38946a534bd3271379dccc"
+    },
+    {
+      "w": 4,
+      "h": 7,
+      "kind": "mixed",
+      "packet": "23bbd5d0ba7a544a01867f1b69111bd31bbbd729874d65795f1146080ae375ab",
+      "raw": "ee8e81e6494c58fa99702029b82ffdd3a15299bbb2a2e5f328d35008584d4f73"
+    },
+    {
+      "w": 8,
+      "h": 3,
+      "kind": "stored",
+      "packet": "230b10eb7c45694e8c558ad4f323b73f4d0b1afce5e974c7ce3806ffde008e48",
+      "raw": "e6dba956dbbdb1e0a5da2f699b43dbb9d9d30b21561cefc54b7aff17b2b130c0"
+    },
+    {
+      "w": 8,
+      "h": 3,
+      "kind": "literal",
+      "packet": "4d6099226e1c8091f0c25999608d411d0acacc52a3000f66eee190d70f9aacf1",
+      "raw": "4cc22084f62c1f7b5f5d492a3d3d24ff96c653d4aaab37314e6b9971901539fd"
+    },
+    {
+      "w": 8,
+      "h": 3,
+      "kind": "mixed",
+      "packet": "dff4413376252cd20a6e2cb72c6ffcc97aaf2e9d02b18d2103917bbc2f5b5ef2",
+      "raw": "7bbc63ced648aca990a76b5c8887e681ee677b2531cdfed65098774817cfe576"
+    },
+    {
+      "w": 20,
+      "h": 13,
+      "kind": "stored",
+      "packet": "8aac61821c128820de1c8b96d718373800de5a50375e82b7c73e70a754799de1",
+      "raw": "defbbba165083197fbdfdb1fc8fdbbbe44cd2fc7088ffea4d11e612a08983b6a"
+    },
+    {
+      "w": 20,
+      "h": 13,
+      "kind": "literal",
+      "packet": "16af11b4c676a5075c9e33dcbfbba00ab407757b4be207dc77a5c99efd4e9383",
+      "raw": "02a3c52a2d7b443e282cbe825786ed276a279e2fd385f4a99cab197fb93f4c4e"
+    },
+    {
+      "w": 20,
+      "h": 13,
+      "kind": "mixed",
+      "packet": "e5d5f39da00bcbd571645b83948a2ace6b4d940a765df69936366aca3db3a0c2",
+      "raw": "a3894ba2a51d13c881b2b1bd0678cde7948da83244aa3e29eca9c4bd9f991c6f"
+    },
+    {
+      "w": 68,
+      "h": 47,
+      "kind": "stored",
+      "packet": "9dbb22f137f80ee4c7dfa600f467b7f44dc4a50d62e19fbdf3d57a228ed09bd6",
+      "raw": "0e567c00b8dd29878f2125da4048ed4ed96c4b8e6435a3dc100190c12a24c7c2"
+    },
+    {
+      "w": 68,
+      "h": 47,
+      "kind": "literal",
+      "packet": "44fa55450d3aafa029fd8086d7cfa864d89dce987c7f6077e7627c413f17911d",
+      "raw": "107725e1cc646b69ee258e722ca6d3ebd30113e475ef8be7b08eddc06629c6b7"
+    },
+    {
+      "w": 68,
+      "h": 47,
+      "kind": "mixed",
+      "packet": "7e369216884c7dbb73b206da896466b88f760331cfd6adfb6ea0a967ae2df7cc",
+      "raw": "257b24f9ed460e3203c434590b384d16622f33c2d2f90917b5c0141b589b6ad3"
+    },
+    {
+      "w": 320,
+      "h": 240,
+      "kind": "stored",
+      "packet": "d3f84a3ab6cd4579dd0e032c7294657a4a17484641e68600205ac0b9d4d6a419",
+      "raw": "ebe7a886a4fc4a18ef7f4a1a44fdec1843e4d45728defb7c1e7c8f4a76867f4a"
+    },
+    {
+      "w": 320,
+      "h": 240,
+      "kind": "literal",
+      "packet": "eb309e643e16b11baa4255780e40320c3f7046ae6a0430ad10b94fba821d3d02",
+      "raw": "72ce0170d16f71fda458fdc6da66248b41ea98fbf1c3d04e74cc3de4648b1c6f"
+    },
+    {
+      "w": 320,
+      "h": 240,
+      "kind": "mixed",
+      "packet": "036d210991959efe3fb4e3dd22421bbf702a740f6248c61808ecf93657ddae32",
+      "raw": "44004c47c00e747ee25f8402a2ce2eb3b4ce03af231a138ce6e33059ba4736a3"
+    },
+    {
+      "w": 4,
+      "h": 1403,
+      "kind": "all-32-run-lengths-7-distances",
+      "packet": "54859ccea372a3d3965f8a777f95a7be9903ddc1eb68e46c78ba69e6f04aa000",
+      "raw": "3108d7ca439043132d56480995b24bf71a095289876b22dcd437b7561845bab1"
+    }
+  ],
+  "rejected": [
+    [
+      4,
+      1,
+      "stored",
+      "truncated"
+    ],
+    [
+      4,
+      1,
+      "stored",
+      "trailing"
+    ],
+    [
+      4,
+      1,
+      "literal",
+      "truncated"
+    ],
+    [
+      4,
+      1,
+      "literal",
+      "trailing"
+    ],
+    [
+      4,
+      1,
+      "mixed",
+      "truncated"
+    ],
+    [
+      4,
+      1,
+      "mixed",
+      "trailing"
+    ],
+    [
+      4,
+      7,
+      "stored",
+      "truncated"
+    ],
+    [
+      4,
+      7,
+      "stored",
+      "trailing"
+    ],
+    [
+      4,
+      7,
+      "literal",
+      "truncated"
+    ],
+    [
+      4,
+      7,
+      "literal",
+      "trailing"
+    ],
+    [
+      4,
+      7,
+      "mixed",
+      "truncated"
+    ],
+    [
+      4,
+      7,
+      "mixed",
+      "trailing"
+    ],
+    [
+      8,
+      3,
+      "stored",
+      "truncated"
+    ],
+    [
+      8,
+      3,
+      "stored",
+      "trailing"
+    ],
+    [
+      8,
+      3,
+      "literal",
+      "truncated"
+    ],
+    [
+      8,
+      3,
+      "literal",
+      "trailing"
+    ],
+    [
+      8,
+      3,
+      "mixed",
+      "truncated"
+    ],
+    [
+      8,
+      3,
+      "mixed",
+      "trailing"
+    ],
+    [
+      20,
+      13,
+      "stored",
+      "truncated"
+    ],
+    [
+      20,
+      13,
+      "stored",
+      "trailing"
+    ],
+    [
+      20,
+      13,
+      "literal",
+      "truncated"
+    ],
+    [
+      20,
+      13,
+      "literal",
+      "trailing"
+    ],
+    [
+      20,
+      13,
+      "mixed",
+      "truncated"
+    ],
+    [
+      20,
+      13,
+      "mixed",
+      "trailing"
+    ],
+    [
+      68,
+      47,
+      "stored",
+      "truncated"
+    ],
+    [
+      68,
+      47,
+      "stored",
+      "trailing"
+    ],
+    [
+      68,
+      47,
+      "literal",
+      "truncated"
+    ],
+    [
+      68,
+      47,
+      "literal",
+      "trailing"
+    ],
+    [
+      68,
+      47,
+      "mixed",
+      "truncated"
+    ],
+    [
+      68,
+      47,
+      "mixed",
+      "trailing"
+    ],
+    [
+      320,
+      240,
+      "stored",
+      "truncated"
+    ],
+    [
+      320,
+      240,
+      "stored",
+      "trailing"
+    ],
+    [
+      320,
+      240,
+      "literal",
+      "truncated"
+    ],
+    [
+      320,
+      240,
+      "literal",
+      "trailing"
+    ],
+    [
+      320,
+      240,
+      "mixed",
+      "truncated"
+    ],
+    [
+      320,
+      240,
+      "mixed",
+      "trailing"
+    ],
+    "start-reference",
+    "zero-distance",
+    "back-before-start",
+    "overshoot",
+    "unused-tag",
+    "invalid private byte 0",
+    "invalid private byte 1",
+    "invalid private byte 2",
+    "invalid private byte 3",
+    "invalid private byte 4",
+    "invalid private byte 5",
+    "invalid private byte 6",
+    "invalid private byte 7",
+    [
+      1,
+      4,
+      "bgr24"
+    ],
+    [
+      0,
+      1,
+      "bgr24"
+    ],
+    [
+      8192,
+      1,
+      "bgr24"
+    ],
+    [
+      4,
+      1,
+      "rgb24"
+    ]
+  ]
+}

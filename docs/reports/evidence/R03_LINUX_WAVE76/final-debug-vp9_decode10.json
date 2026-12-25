@@ -1,0 +1,83 @@
+{
+  "result": "PASS",
+  "profile": "vp9-profile0-shown-key-single-packet",
+  "binaries": {
+    "candidate": "7f1749a96b36dd388f2f3b41c9b8bc4b06e8f4e94d5d29c3989843f051338aed",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "fixture_generator_sha256": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983",
+  "passed": 10,
+  "cases": [
+    {
+      "name": "vp9:16x16:lossless=0",
+      "result": "PASS",
+      "samples": 384,
+      "sample_sha256": "d8539b3abba198d75a1b47d33499917218403e77ce011ea00032c246210d09d7",
+      "packet_bytes": 362
+    },
+    {
+      "name": "vp9:16x16:lossless=1",
+      "result": "PASS",
+      "samples": 384,
+      "sample_sha256": "8545bd95ddbf8a03e286ce203c0655837c31b6475afacf6ad958a1392a9628fc",
+      "packet_bytes": 602
+    },
+    {
+      "name": "vp9:33x29:lossless=0",
+      "result": "PASS",
+      "samples": 1467,
+      "sample_sha256": "5aa394a0814b4481b756f335b3cb7d2ed50ef4312e5aab36351a301981d6bc93",
+      "packet_bytes": 1391
+    },
+    {
+      "name": "vp9:33x29:lossless=1",
+      "result": "PASS",
+      "samples": 1467,
+      "sample_sha256": "9bc2b7933bf10d8516054c359792f8ff6f8eff1b45f540dab5614ce9a1e7fd11",
+      "packet_bytes": 1708
+    },
+    {
+      "name": "vp9:64x48:lossless=0",
+      "result": "PASS",
+      "samples": 4608,
+      "sample_sha256": "0cccac80497843ac2ddfef3c2b45036ff2d580e2aecf9ed38f876d81cda00577",
+      "packet_bytes": 3996
+    },
+    {
+      "name": "vp9:64x48:lossless=1",
+      "result": "PASS",
+      "samples": 4608,
+      "sample_sha256": "8305a0a319092115c7bbc6ddf51208709cd9e12d4d89a3067a9ced7b110b2b40",
+      "packet_bytes": 5017
+    },
+    {
+      "name": "vp9:129x97:lossless=0",
+      "result": "PASS",
+      "samples": 18883,
+      "sample_sha256": "de509b7e102ebdb7f8887383ecd4112f64892a1b6ed139320140874c94b52538",
+      "packet_bytes": 15937
+    },
+    {
+      "name": "vp9:129x97:lossless=1",
+      "result": "PASS",
+      "samples": 18883,
+      "sample_sha256": "88b4c1954352f2ac7e2860af3c464a4604fd326cbe0bcb0776e487348c9a63dc",
+      "packet_bytes": 20631
+    },
+    {
+      "name": "vp9:256x144:lossless=0",
+      "result": "PASS",
+      "samples": 55296,
+      "sample_sha256": "ea3d9ac09c9719452b4498710185bd45dc177ecaf7fb1fb37b6b18409dfee6d3",
+      "packet_bytes": 45542
+    },
+    {
+      "name": "vp9:256x144:lossless=1",
+      "result": "PASS",
+      "samples": 55296,
+      "sample_sha256": "65ae62e7a45fa6508cd68c79c94df0e01a16d2fdc0a8b842809c6b04be101d8d",
+      "packet_bytes": 58004
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 //! Bounded ATSC A/52 elementary syncframe profile. Full-rate 32/44.1/48 kHz mono/stereo decode; 32/44.1/48 kHz encode,
-//! Named 2.1 32/44.1/48 kHz and 3.1/4.1 32/48 kHz decode;
+//! Named 3.0(back)/4.0 32/44.1/48 kHz; named 2.1 32/44.1/48 kHz and 3.1/4.1 32/48 kHz decode;
 //! plus named 32/44.1/48 kHz 3.0/quad(side)/5.0(side)/5.1(side) decode (E-AC-3 44.1kHz 5.1 excluded); no downmix, dependent streams, metadata conversion or automatic resync.
 //! Decode returns interleaved F32 converted from the backend's S16 precision.
 //! AC-3 encodes mono only; E-AC-3 encodes mono/stereo and named 672kbit/s 5.1(side) 32kHz with prefiltered LFE and AHT. The mono/stereo profiles use
@@ -27,22 +27,25 @@ fn no(m:&'static str)->MediaError{MediaError::new(ErrorKind::Unsupported,m)}
 fn state(m:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidState,m)}
 fn limit(m:&'static str)->MediaError{MediaError::new(ErrorKind::ResourceLimit,m)}
 fn overflow()->MediaError{MediaError::new(ErrorKind::Overflow,"Dolby sample clock overflow")}
-#[derive(Clone,Copy)] struct Config { id:&'static str,rate:u32,ch:u16,base:TimeBase,alt_lfe:bool }
+#[derive(Clone,Copy)] struct Config { id:&'static str,rate:u32,ch:u16,base:TimeBase,alt_lfe:bool,back_center:bool }
 impl Config {
  fn new(id:&str,rate:u32,ch:u16)->Option<Self>{if !matches!(rate,32000|44100|48000)||!matches!(ch,1|2|3|4|5|6)||id=="eac3"&&rate==44100&&ch==6{return None}
- Some(Self{id:match id{"ac3"=>"ac3","eac3"=>"eac3",_=>return None},rate,ch,base:TimeBase::new(1,rate).ok()?,alt_lfe:false})}
- fn layout(self)->ChannelLayout{use fm_core::frame::Speaker::*;if self.alt_lfe{return match self.ch{
+ Some(Self{id:match id{"ac3"=>"ac3","eac3"=>"eac3",_=>return None},rate,ch,base:TimeBase::new(1,rate).ok()?,alt_lfe:false,back_center:false})}
+ fn layout(self)->ChannelLayout{use fm_core::frame::Speaker::*;if self.back_center{return match self.ch{3=>ChannelLayout::ordered(&[FrontLeft,FrontRight,BackCenter]).unwrap(),4=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,BackCenter]).unwrap(),_=>unreachable!()}}if self.alt_lfe{return match self.ch{
  3=>ChannelLayout::ordered(&[FrontLeft,FrontRight,LowFrequency]).unwrap(),
  4=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,LowFrequency]).unwrap(),
  5=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,LowFrequency,BackCenter]).unwrap(),
  _=>unreachable!()}}match self.ch{1=>ChannelLayout::Mono,2=>ChannelLayout::Stereo,3=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter]).unwrap(),4=>ChannelLayout::ordered(&[FrontLeft,FrontRight,SideLeft,SideRight]).unwrap(),5=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,SideLeft,SideRight]).unwrap(),6=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,LowFrequency,SideLeft,SideRight]).unwrap(),_=>unreachable!()}}
- fn coding(self)->fm_core::params::CodingHints{use fm_core::params::ProfileId;if self.alt_lfe{return fm_core::params::CodingHints{profile:Some(ProfileId::Named(match self.ch{3=>"2.1",4=>"3.1",5=>"4.1",_=>unreachable!()}.into())),..Default::default()}}match self.ch{3=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("3.0".into())),..Default::default()},4=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("quad-side".into())),..Default::default()},5=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("5.0-side".into())),..Default::default()},6=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("5.1-side".into())),..Default::default()},_=>Default::default()}}
- fn geometry(self)->(u8,bool){if self.alt_lfe{return(match self.ch{3=>2,4=>3,5=>5,_=>unreachable!()},true)}match self.ch{1=>(1,false),2=>(2,false),3=>(3,false),4=>(6,false),5=>(7,false),6=>(7,true),_=>unreachable!()}}
+ fn coding(self)->fm_core::params::CodingHints{use fm_core::params::ProfileId;if self.back_center{return fm_core::params::CodingHints{profile:Some(ProfileId::Named(if self.ch==3{"3.0-back".into()}else{"4.0".into()})),..Default::default()}}if self.alt_lfe{return fm_core::params::CodingHints{profile:Some(ProfileId::Named(match self.ch{3=>"2.1",4=>"3.1",5=>"4.1",_=>unreachable!()}.into())),..Default::default()}}match self.ch{3=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("3.0".into())),..Default::default()},4=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("quad-side".into())),..Default::default()},5=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("5.0-side".into())),..Default::default()},6=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("5.1-side".into())),..Default::default()},_=>Default::default()}}
+ fn geometry(self)->(u8,bool){if self.back_center{return(if self.ch==3{4}else{5},false)}if self.alt_lfe{return(match self.ch{3=>2,4=>3,5=>5,_=>unreachable!()},true)}match self.ch{1=>(1,false),2=>(2,false),3=>(3,false),4=>(6,false),5=>(7,false),6=>(7,true),_=>unreachable!()}}
  fn probe(o:&OpenConfig,id:&str,dir:Direction)->Option<Self>{let s=o.stream();
  if o.direction()!=dir||o.threads()!=1||o.options().is_some()||s.kind()!=MediaKind::Audio||s.codec_name()!=id||s.codec_tag().is_some()||
  s.extradata().is_some()||!s.metadata().is_empty()||!s.side_data().is_empty(){return None}
  let p=s.params()?;let MediaParams::Audio(a)=&p.media else{return None};let mut c=Self::new(id,a.sample_rate_hz?,a.channels?)?;
- if dir==Direction::Decode&&matches!(c.ch,3|4|5)&&(c.rate!=44100||c.ch==3)&&p.coding!=c.coding(){c.alt_lfe=true;}
+ if dir==Direction::Decode&&matches!(c.ch,3|4)&&p.coding!=c.coding(){
+   let trial=Self{back_center:true,..c};if p.coding==trial.coding(){c=trial;}
+ }
+ if dir==Direction::Decode&&!c.back_center&&matches!(c.ch,3|4|5)&&(c.rate!=44100||c.ch==3)&&p.coding!=c.coding(){c.alt_lfe=true;}
  if dir==Direction::Encode&&!c.can_encode(){return None}
  let wanted=if dir==Direction::Decode{SampleId::F32Le}else{SampleId::S16Le};
  if p.coding!=c.coding()||s.time_base()!=Some(c.base)||a.sample_id!=Some(wanted)||a.packing!=Some(SamplePacking::Interleaved){return None}Some(c)}
