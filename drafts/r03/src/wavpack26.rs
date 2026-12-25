@@ -20,6 +20,7 @@ use oxideav_wavpack as wp;
 
 #[path="wavpack_surround36.rs"] mod surround;
 #[path="wavpack_float46.rs"] mod float;
+#[path="wavpack_float_low48.rs"] mod float_low;
 #[path="wavpack_float_surround47.rs"] mod float_surround;
 pub const MAX_CODED:usize=2*1024*1024;
 pub const MAX_FRAMES:usize=32768;

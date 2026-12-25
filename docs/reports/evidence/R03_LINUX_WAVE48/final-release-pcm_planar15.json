@@ -1,0 +1,188 @@
+{
+  "profile": "packet-local planar wire PCM with interleaved typed frames; mono/stereo",
+  "candidate": "1705f79781bfdab8d07a84df475d7e6b8c372597aee96b8e343f837866f370de",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "codec": "pcm_s8_planar",
+      "channels": 1,
+      "frames": 1,
+      "rate": 8000,
+      "bytes": 1,
+      "wire_sha": "76be8b528d0075f7aae98d6fa57a6d3c83ae480a8469e668d7b0af968995ac71",
+      "raw_sha": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "codec": "pcm_s8_planar",
+      "channels": 1,
+      "frames": 257,
+      "rate": 48000,
+      "bytes": 257,
+      "wire_sha": "eaf8ff109e76748c06f2307c5dc7032ae693b47aa5a7c4a8c4a58b93a6067988",
+      "raw_sha": "cf12e77c16290c666fa12773d3f7fb1ede312c34d9dd7c685824e481270367ae"
+    },
+    {
+      "codec": "pcm_s8_planar",
+      "channels": 2,
+      "frames": 1,
+      "rate": 8000,
+      "bytes": 2,
+      "wire_sha": "6ea010fa68c11a3cbf9c222c8c28445e94cfa875411ecdac32f0f08a3c1bd64f",
+      "raw_sha": "88750e24b5bd0a5eae833ab5575f0ddf7722a45323a9d90a600862e5d1644dc9"
+    },
+    {
+      "codec": "pcm_s8_planar",
+      "channels": 2,
+      "frames": 257,
+      "rate": 48000,
+      "bytes": 514,
+      "wire_sha": "e2994f9122b009b958ee3144cc3e37718ad0ab39caccff9b71a714e982e06ab0",
+      "raw_sha": "d1f434eea1483127a1cbbd3c1b340ca238e7712bcb9a493e22b98e148ec8d08d"
+    },
+    {
+      "codec": "pcm_s16le_planar",
+      "channels": 1,
+      "frames": 1,
+      "rate": 8000,
+      "bytes": 2,
+      "wire_sha": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "raw_sha": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "codec": "pcm_s16le_planar",
+      "channels": 1,
+      "frames": 257,
+      "rate": 48000,
+      "bytes": 514,
+      "wire_sha": "924b83c13bacc4ca9372b8ccf5a691d219fc329e168debf6bfb15822afbe48a2",
+      "raw_sha": "924b83c13bacc4ca9372b8ccf5a691d219fc329e168debf6bfb15822afbe48a2"
+    },
+    {
+      "codec": "pcm_s16le_planar",
+      "channels": 2,
+      "frames": 1,
+      "rate": 8000,
+      "bytes": 4,
+      "wire_sha": "b7d1b3a1104cc86b1cea310793cf777002db0517281d135a02de079b0ea87c23",
+      "raw_sha": "b7d1b3a1104cc86b1cea310793cf777002db0517281d135a02de079b0ea87c23"
+    },
+    {
+      "codec": "pcm_s16le_planar",
+      "channels": 2,
+      "frames": 257,
+      "rate": 48000,
+      "bytes": 1028,
+      "wire_sha": "91982cde3a21cc175a8a57146179aa63fc947dac294b13c365e249487b3a64af",
+      "raw_sha": "900f95ea0df42c8220556df5bd9d7b63d39ca9ac15ddc4f9c59f9d1c084ca440"
+    },
+    {
+      "codec": "pcm_s16be_planar",
+      "channels": 1,
+      "frames": 1,
+      "rate": 8000,
+      "bytes": 2,
+      "wire_sha": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "raw_sha": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "codec": "pcm_s16be_planar",
+      "channels": 1,
+      "frames": 257,
+      "rate": 48000,
+      "bytes": 514,
+      "wire_sha": "546cb06c6f91fbede1a84197a6f9805b64ed9ac54cd69625f0ff4823c6b330f0",
+      "raw_sha": "924b83c13bacc4ca9372b8ccf5a691d219fc329e168debf6bfb15822afbe48a2"
+    },
+    {
+      "codec": "pcm_s16be_planar",
+      "channels": 2,
+      "frames": 1,
+      "rate": 8000,
+      "bytes": 4,
+      "wire_sha": "b7d1b3a1104cc86b1cea310793cf777002db0517281d135a02de079b0ea87c23",
+      "raw_sha": "b7d1b3a1104cc86b1cea310793cf777002db0517281d135a02de079b0ea87c23"
+    },
+    {
+      "codec": "pcm_s16be_planar",
+      "channels": 2,
+      "frames": 257,
+      "rate": 48000,
+      "bytes": 1028,
+      "wire_sha": "da4351df67ba8db5653b6924426c3c144e69e505c4c1b2b8cf9bc55ec61d7fe5",
+      "raw_sha": "900f95ea0df42c8220556df5bd9d7b63d39ca9ac15ddc4f9c59f9d1c084ca440"
+    },
+    {
+      "codec": "pcm_s24le_planar",
+      "channels": 1,
+      "frames": 1,
+      "rate": 8000,
+      "bytes": 3,
+      "wire_sha": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "raw_sha": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c"
+    },
+    {
+      "codec": "pcm_s24le_planar",
+      "channels": 1,
+      "frames": 257,
+      "rate": 48000,
+      "bytes": 771,
+      "wire_sha": "7d4f8980054d208bb689ab661050c72d69b0ed59c5f77ee87dda8d2ad78046dd",
+      "raw_sha": "7d4f8980054d208bb689ab661050c72d69b0ed59c5f77ee87dda8d2ad78046dd"
+    },
+    {
+      "codec": "pcm_s24le_planar",
+      "channels": 2,
+      "frames": 1,
+      "rate": 8000,
+      "bytes": 6,
+      "wire_sha": "69e4feee9a9dde3fea79f57bf1ac68614581c26bc7562a37ffafce61095e7f61",
+      "raw_sha": "69e4feee9a9dde3fea79f57bf1ac68614581c26bc7562a37ffafce61095e7f61"
+    },
+    {
+      "codec": "pcm_s24le_planar",
+      "channels": 2,
+      "frames": 257,
+      "rate": 48000,
+      "bytes": 1542,
+      "wire_sha": "d946348138c81fc001758b16bbf5902ab9fa929c74737802d0293475c65fcf4e",
+      "raw_sha": "fe05ab43906cdd3cec349253ad64d2df04b87eaa7d76fccde5160279aa9614e1"
+    },
+    {
+      "codec": "pcm_s32le_planar",
+      "channels": 1,
+      "frames": 1,
+      "rate": 8000,
+      "bytes": 4,
+      "wire_sha": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "raw_sha": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    {
+      "codec": "pcm_s32le_planar",
+      "channels": 1,
+      "frames": 257,
+      "rate": 48000,
+      "bytes": 1028,
+      "wire_sha": "3905cccdeef987592cc55e99df3c7d0819ff4e25bc6ddf789d55bb387db40ae2",
+      "raw_sha": "3905cccdeef987592cc55e99df3c7d0819ff4e25bc6ddf789d55bb387db40ae2"
+    },
+    {
+      "codec": "pcm_s32le_planar",
+      "channels": 2,
+      "frames": 1,
+      "rate": 8000,
+      "bytes": 8,
+      "wire_sha": "5981693c8df83eea16da42a0f748facb299546688544a0c2887ed5ffbf086e86",
+      "raw_sha": "5981693c8df83eea16da42a0f748facb299546688544a0c2887ed5ffbf086e86"
+    },
+    {
+      "codec": "pcm_s32le_planar",
+      "channels": 2,
+      "frames": 257,
+      "rate": 48000,
+      "bytes": 2056,
+      "wire_sha": "9f310068d0602b484b4063aff228addbe9c3c1091c79b2013efecaf373a21aad",
+      "raw_sha": "c51c0795faabebccb4e2ee44bdc425a2f998066fc99e777ade98689d227eddbc"
+    }
+  ]
+}

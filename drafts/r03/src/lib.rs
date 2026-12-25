@@ -34,6 +34,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     adpcm_dat445::register(&mut b,budget)?;
     adpcm_cunning46::register(&mut b,budget)?;
     adpcm_sbpro47::register(&mut b,budget)?;
+    adpcm_ea_r48::register(&mut b,budget)?;
     adpcm_amv18::register(&mut b,budget)?;
     adpcm_swf38::register(&mut b,budget)?;
     adpcm_alp18::register(&mut b,budget)?;
@@ -70,11 +71,13 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     av1_hierarchical_decode31::register(&mut b,budget)?;
     vvc_geometry31::register(&mut b,budget)?;
     prores31::register(&mut b,budget)?;
+    prores444_48::register(&mut b,budget)?;
     msrle40::register(&mut b,budget)?;
     huffyuv43::register(&mut b,budget)?;
     zmbv_temporal47::register(&mut b,budget)?;
     ffvhuff44::register(&mut b,budget)?;
     ffvhuff10_45::register(&mut b,budget)?;
+    ffvhuff_pred48::register(&mut b,budget)?;
     smc42::register(&mut b,budget)?;
     h264_encode09::register(&mut b,budget)?;
     h264_sequence11::register(&mut b,budget)?;
@@ -194,6 +197,7 @@ pub mod adpcm_xas44;
 pub mod adpcm_dat445;
 pub mod adpcm_cunning46;
 pub mod adpcm_sbpro47;
+pub mod adpcm_ea_r48;
 pub mod pbm15;
 pub mod sunrast15;
 pub mod xbm15;
@@ -288,6 +292,7 @@ pub mod av1_hierarchical_decode31;
 pub mod mpeg4_unpack31;
 pub mod vvc_geometry31;
 pub mod prores31;
+pub mod prores444_48;
 pub mod vorbis_parser31;
 pub mod flac_parser31;
 
@@ -354,6 +359,7 @@ pub mod ffv1_configured44416_44;
 pub mod ffvhuff44;
 
 pub mod ffvhuff10_45;
+pub mod ffvhuff_pred48;
 
 pub mod ffv1_grid2_45;
 
@@ -370,3 +376,5 @@ pub mod imxdump47;
 pub mod ffv1_grid2_rgb47;
 
 pub mod zmbv_temporal47;
+
+pub mod pgs_merge48;

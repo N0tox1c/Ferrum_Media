@@ -1,0 +1,136 @@
+{
+  "scope": "E-AC-3 full-rate independent syncframe framing only, no CRC or payload decode",
+  "passed": 6,
+  "binaries": {
+    "candidate": "1705f79781bfdab8d07a84df475d7e6b8c372597aee96b8e343f837866f370de",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "cases": [
+    {
+      "name": "eac3:48000:1:96",
+      "result": "PASS",
+      "rate": 48000,
+      "channels": 1,
+      "packets": 10,
+      "sample_ticks": 15360,
+      "bytes": 3840,
+      "fixture_sha256": "60646f1b671610b02f0fcd5dc96733a866074d89da30fc026cb82960f4a1aeed",
+      "chunks": [
+        1,
+        2,
+        5,
+        6,
+        17,
+        257,
+        4096,
+        65536
+      ]
+    },
+    {
+      "name": "eac3:48000:2:384",
+      "result": "PASS",
+      "rate": 48000,
+      "channels": 2,
+      "packets": 10,
+      "sample_ticks": 15360,
+      "bytes": 15360,
+      "fixture_sha256": "8bc37d3fca5b66834c522f9b24fd56f60195a32b0967a3b0133b105395f733bf",
+      "chunks": [
+        1,
+        2,
+        5,
+        6,
+        17,
+        257,
+        4096,
+        65536
+      ]
+    },
+    {
+      "name": "eac3:44100:2:192",
+      "result": "PASS",
+      "rate": 44100,
+      "channels": 2,
+      "packets": 10,
+      "sample_ticks": 15360,
+      "bytes": 8358,
+      "fixture_sha256": "f844117bc75b7ea652a79499a07943cd83192b6a22973c77b01306a256c7bb9a",
+      "chunks": [
+        1,
+        2,
+        5,
+        6,
+        17,
+        257,
+        4096,
+        65536
+      ]
+    },
+    {
+      "name": "eac3:32000:1:128",
+      "result": "PASS",
+      "rate": 32000,
+      "channels": 1,
+      "packets": 10,
+      "sample_ticks": 15360,
+      "bytes": 7680,
+      "fixture_sha256": "34caeb228fac0d35e6c8608c035376eb26af572b3b9a04782a6c933ced7c3a39",
+      "chunks": [
+        1,
+        2,
+        5,
+        6,
+        17,
+        257,
+        4096,
+        65536
+      ]
+    },
+    {
+      "name": "eac3:32000:6:448",
+      "result": "PASS",
+      "rate": 32000,
+      "channels": 6,
+      "packets": 10,
+      "sample_ticks": 15360,
+      "bytes": 26880,
+      "fixture_sha256": "8f36a65cea76a1e661d5017a1a0e0032694cbed71c8c358d954b974248bf5cd2",
+      "chunks": [
+        1,
+        2,
+        5,
+        6,
+        17,
+        257,
+        4096,
+        65536
+      ]
+    },
+    {
+      "name": "eac3:44100:6:640",
+      "result": "PASS",
+      "rate": 44100,
+      "channels": 6,
+      "packets": 10,
+      "sample_ticks": 15360,
+      "bytes": 27864,
+      "fixture_sha256": "73177ed04c39a7479420000890a8284c53fe03415c54be865840438fc0d52942",
+      "chunks": [
+        1,
+        2,
+        5,
+        6,
+        17,
+        257,
+        4096,
+        65536
+      ]
+    }
+  ],
+  "rejected": [
+    "truncated",
+    "bad-sync",
+    "unsupported-dependent"
+  ]
+}

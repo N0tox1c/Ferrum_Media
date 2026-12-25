@@ -778,3 +778,16 @@ Linux debug/release each 552/552 Rust tests, 11,718/11,718 checks
 (4,528 grouped + 7,190 rejections); independent review PASS in scoped
 checks. Full R03 OPEN.
 See [Wave47 report](docs/reports/R03_PREPARATION_47.md).
+
+### R03 mainstream and professional codec wave 48 (isolated)
+
+260 mapped FFmpeg codec directions / 345 registered native profiles
+(261 distinct native directions including PSX E extension), 25 parser
+and 28 BSF registrations. Added EA R1/R2/R3 ADPCM D, FFVHuff gradient D/E,
+bounded ProRes 4:4:4 12-bit no-alpha D/E, WavPack low-anchor FLOAT_DATA
+interoperability (34 previous valid rejects recovered), and PGS merge BSF.
+No dependency lock or patch change, MP4 clip draft preserved. Linux
+debug/release each 560/560 Rust tests, 13,144/13,144 checks
+(5,111 grouped + 8,033 rejections); independent review PASS in scoped
+checks. Full R03 OPEN.
+See [Wave48 report](docs/reports/R03_PREPARATION_48.md).

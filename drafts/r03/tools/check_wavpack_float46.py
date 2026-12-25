@@ -34,11 +34,8 @@ def main():
                     rows=blocks(ref.read_bytes());assert len(rows)==1 and rows[0][0]==n
                     wire=rows[0][1];truth=run([ff,'-v','error','-i',ref,'-f','f32le','pipe:']);assert truth==raw
                     d=subprocess.run([fm,'wavpackf32-decode',str(rate),str(ch),'-17'],input=wire,capture_output=True,timeout=60)
-                    # Pinned foreign low-anchor/subnormal literal fixup may
-                    # fail its CRC; reject rather than return corrupt output.
-                    accepted=pattern not in ('low2','low24')
-                    if accepted:assert d.returncode==0 and d.stdout==raw,(rate,ch,pattern,'D',d.stderr)
-                    else:assert d.returncode and not d.stdout,(rate,ch,pattern,'strict low-anchor reject');rejected.append([rate,ch,pattern,'foreign_low_anchor_crc'])
+                    accepted=True  # Wave48 corrected low-exponent fixup, CRC remains mandatory.
+                    assert d.returncode==0 and d.stdout==raw,(rate,ch,pattern,'D',d.stderr)
                     coded=run([fm,'wavpackf32-encode',rate,ch,-17],raw);native.write_bytes(coded)
                     assert run([fm,'wavpackf32-decode',rate,ch,-17],coded)==raw,(rate,ch,pattern,'roundtrip')
                     stream=json.loads(run([fp,'-v','error','-show_streams','-of','json',native]))['streams'][0]

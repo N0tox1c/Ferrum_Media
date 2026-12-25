@@ -30,41 +30,21 @@ pub(super) fn encode(bits:&[i32],ch:u16,index:u32)->wp::Result<Vec<u8>>{
     let size=(b.len()-8+meta.len())as u32;b[4..8].copy_from_slice(&size.to_le_bytes());b.splice(32..32,meta);Ok(b)
 }
 
-/// The pinned float fixup's denormal arithmetic is inaccurate for very
-/// low exponent anchors without an overflow CRC. Handle only the literal
-/// no-extension/no-fill shape ourselves through the same validated integer
-/// entropy/CRC path; for other low anchors require the extension CRC.
+/// Use bounded low-exponent reconstruction when the pinned normalizer would
+/// cross the denormal boundary; otherwise retain the qualified vendor path.
 pub(super) fn decode(input:&[u8])->super::Result<(Vec<i32>,bool)>{
-    let (info,has_extension)=super::backend(||{
+    let (info,extension,false_stereo)=super::backend(||{
         let (block,_)=wp::parse_block(input)?;
         let info=block.find_sub_block(wp::SubBlockId::FloatInfo).ok_or(wp::Error::BlockMissingFloatInfo)?;
-        Ok((wp::expand_float_info(info.payload)?,block.find_sub_block(wp::SubBlockId::PackedOverflowBits).is_some()))
+        let ext=block.find_sub_block(wp::SubBlockId::PackedOverflowBits).map(|p|p.payload);
+        let (h,_)=wp::parse_block_header(input)?;
+        Ok((wp::expand_float_info(info.payload)?,ext,h.flags.false_stereo&&!h.flags.mono))
     })?;
     if info.float_flags&!0x3f!=0||info.float_shift>31||info.float_norm_exp!=127{
         return Err(super::no("WavPack float metadata outside normalized IEEE profile"))
     }
-    if info.float_max_exp<25&&!has_extension{
-        if info.float_flags!=0{return Err(super::no("WavPack low-exponent float without extension CRC or literal profile"))}
-        // Clear only the float format marker in an unpublished copy. The
-        // primary CRC checks decoded scaled integers, independently of float
-        // formatting. No extension payload exists in this branch.
-        let mut integers=input.to_vec();integers[24]&=!0x80;
-        let (mut vals,ok)=super::backend(||{let (b,_)=wp::parse_block(&integers)?;b.decode_samples_muted()})?;
-        if !ok{return Ok((vals,false))}
-        for v in &mut vals{
-            let sign=if *v<0{0x80000000u32}else{0};
-            let magnitude=u64::from(v.unsigned_abs())<<info.float_shift;
-            if magnitude>0xffffff{return Err(super::bad("WavPack scaled float magnitude"))}
-            if magnitude==0{*v=0;continue}
-            let value=magnitude as u32;let missing=24-(32-value.leading_zeros());
-            let exponent=i32::from(info.float_max_exp)-missing as i32;
-            let bits=if exponent>0{sign|((exponent as u32)<<23)|((value<<missing)&0x7fffff)}else{
-                let mantissa=magnitude<<info.float_max_exp.saturating_sub(1);
-                if mantissa>0x7fffff{return Err(super::bad("WavPack denormal mantissa overflow"))}sign|mantissa as u32
-            };
-            *v=bits as i32;
-        }
-        Ok((vals,true))
+    if info.float_max_exp<25{
+        super::float_low::decode(input,info,extension,false_stereo)
     }else{
         super::backend(||{let (block,_)=wp::parse_block(input)?;block.decode_samples_muted()})
     }

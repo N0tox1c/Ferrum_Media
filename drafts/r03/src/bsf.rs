@@ -27,7 +27,7 @@ impl BsfCatalog {
         b.register(Capability::new("native.extract_extradata".into(),"extract_extradata".into(),vec![],
             MediaKind::Video,Operation::BitstreamFilter,Provider::NativeRust,
             env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?)?;
-        for (name,media) in [("chomp",MediaKind::Data),("remove_extra",MediaKind::Video),("av1_metadata",MediaKind::Video),("h264_metadata",MediaKind::Video),("hevc_metadata",MediaKind::Video),("filter_units",MediaKind::Video),("mov2textsub",MediaKind::Subtitle),("text2movsub",MediaKind::Subtitle),("mpeg2_metadata",MediaKind::Video),("pcm_rechunk",MediaKind::Audio),("opus_metadata",MediaKind::Audio),("vp9_metadata",MediaKind::Video),("vp9_superframe",MediaKind::Video),("mpeg4_unpack_bframes",MediaKind::Video),("prores_metadata",MediaKind::Video),("jpegapp",MediaKind::Video),("mjpeg2jpeg",MediaKind::Video),("mjpegadump",MediaKind::Video),("av1_frame_merge",MediaKind::Video),("av1_frame_split",MediaKind::Video),("imxdump",MediaKind::Video)] {
+        for (name,media) in [("chomp",MediaKind::Data),("remove_extra",MediaKind::Video),("av1_metadata",MediaKind::Video),("h264_metadata",MediaKind::Video),("hevc_metadata",MediaKind::Video),("filter_units",MediaKind::Video),("mov2textsub",MediaKind::Subtitle),("text2movsub",MediaKind::Subtitle),("mpeg2_metadata",MediaKind::Video),("pcm_rechunk",MediaKind::Audio),("opus_metadata",MediaKind::Audio),("vp9_metadata",MediaKind::Video),("vp9_superframe",MediaKind::Video),("mpeg4_unpack_bframes",MediaKind::Video),("prores_metadata",MediaKind::Video),("jpegapp",MediaKind::Video),("mjpeg2jpeg",MediaKind::Video),("mjpegadump",MediaKind::Video),("av1_frame_merge",MediaKind::Video),("av1_frame_split",MediaKind::Video),("imxdump",MediaKind::Video),("pgs_frame_merge",MediaKind::Subtitle)] {
             b.register(Capability::new(format!("native.{name}"),name.into(),vec![],
                 media,Operation::BitstreamFilter,Provider::NativeRust,
                 env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?)?;
@@ -129,6 +129,11 @@ impl BsfCatalog {
         let d=self.registry.select(name,MediaKind::Video,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
         if d.id()!="native.av1_frame_merge"{return Err(MediaError::new(ErrorKind::Unsupported,"wrong AV1 merge profile"));}
         Ok(crate::av1_merge45::Merge::new(budget,stream,epoch))
+    }
+    pub fn open_pgs_merge(&self,name:&str,budget:fm_core::MemoryBudget,stream:StreamId,epoch:Epoch)->Result<crate::pgs_merge48::Merge>{
+        let d=self.registry.select(name,MediaKind::Subtitle,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
+        if d.id()!="native.pgs_frame_merge"{return Err(MediaError::new(ErrorKind::Unsupported,"wrong PGS merge profile"));}
+        Ok(crate::pgs_merge48::Merge::new(budget,stream,epoch))
     }
     pub fn open_vp9_merge(&self,name:&str,budget:fm_core::MemoryBudget,stream:StreamId,epoch:Epoch)->Result<crate::vp9_merge30::Merge>{
         let d=self.registry.select(name,MediaKind::Video,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
@@ -258,7 +263,7 @@ mod tests{
     fn registered_exact_selection_configuration_epoch_and_zero_copy(){
         let c=BsfCatalog::new().unwrap();
         assert!(c.descriptors().iter().any(|d|d.id()=="native.extract_extradata"));
-        assert_eq!(c.descriptors().len(),27);
+        assert_eq!(c.descriptors().len(),28);
         assert!(c.descriptors().iter().any(|d|d.id()=="native.pcm_rechunk"));
         assert!(c.descriptors().iter().any(|d|d.id()=="native.opus_metadata"));
         assert!(c.descriptors().iter().any(|d|d.id()=="native.vp9_metadata"));

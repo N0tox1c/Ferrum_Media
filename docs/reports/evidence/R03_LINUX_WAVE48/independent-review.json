@@ -1,0 +1,158 @@
+{
+  "tests": 560,
+  "checkers": 36,
+  "counts": {
+    "pgs_merge48": [
+      3,
+      10
+    ],
+    "ffv1_v3_grid2_rgb24_47": [
+      10,
+      68
+    ],
+    "wavpack26": [
+      150,
+      8
+    ],
+    "dvdsub_parser41": [
+      24,
+      7
+    ],
+    "cunning46": [
+      60,
+      48
+    ],
+    "wavpack_float_surround47": [
+      132,
+      1896
+    ],
+    "dvbsub_parser42": [
+      18,
+      10
+    ],
+    "temporal_av1_merge45": [
+      3,
+      9
+    ],
+    "xas44": [
+      108,
+      60
+    ],
+    "wavpack24_37": [
+      12,
+      60
+    ],
+    "ffvhuff10_45": [
+      20,
+      22
+    ],
+    "wavpack_surround36": [
+      8,
+      40
+    ],
+    "prores31": [
+      6,
+      11
+    ],
+    "wavpack32_surround44": [
+      56,
+      542
+    ],
+    "dat445": [
+      48,
+      54
+    ],
+    "adpcm_thp41": [
+      108,
+      108
+    ],
+    "huffyuv43": [
+      16,
+      9
+    ],
+    "ffvhuff_pred48": [
+      30,
+      32
+    ],
+    "prores444_48": [
+      6,
+      11
+    ],
+    "zmbv46": [
+      12,
+      8
+    ],
+    "ea_r48": [
+      144,
+      504
+    ],
+    "imxdump47": [
+      4,
+      8
+    ],
+    "older_sub44": [
+      21,
+      35
+    ],
+    "ffv1_v3_grid2_rgba_47": [
+      10,
+      68
+    ],
+    "temporal_av1_split46": [
+      3,
+      9
+    ],
+    "wavpack_71_45": [
+      84,
+      780
+    ],
+    "wavpack_float46": [
+      44,
+      320
+    ],
+    "legacy_sub43": [
+      21,
+      33
+    ],
+    "sbpro47": [
+      90,
+      144
+    ],
+    "ffvhuff44": [
+      30,
+      30
+    ],
+    "packet_bsf25": [
+      15,
+      0
+    ],
+    "wavpack32_43": [
+      28,
+      164
+    ],
+    "adpcm_ea42": [
+      192,
+      96
+    ],
+    "wavpack_float_low48": [
+      400,
+      320
+    ],
+    "prores_bsf32": [
+      33,
+      6
+    ],
+    "ffv1_11": [
+      10,
+      0
+    ]
+  },
+  "positive": 1959,
+  "reject": 5530,
+  "registered": 345,
+  "unique_native": 261,
+  "parsers": 25,
+  "bsfs": 28,
+  "manifest_sha256": "8e79aa205aae3b59d037021181afbd44f55940b639307945fd6e7b4a41946d8a",
+  "candidate": "cfdaa2d62bb9b602353047081fe91a5849985d40e811676e08f06dbc55f74754"
+}
