@@ -226,11 +226,11 @@ fn run_audio_sequence(codec:&str,rate:u32,channels:u16)->Result<Vec<u8>> {
     Ok(output)
 }
 fn run(args:&[String])->Result<Vec<u8>> {
-    if args.len()==4 && args[0]=="qtrle-temporal-decode57" {
+    if args.len()==4 && matches!(args[0].as_str(),"qtrle-temporal-decode57"|"qtrle-temporal-encode59") {
         use fm_core::layout::PixelId;
         let format=match args[1].as_str(){"rgb24"=>PixelId::Rgb24,"rgba"=>PixelId::Rgba8,_=>return Err(invalid("qtrle temporal pixel format"))};
         let shape=fm_r03_draft::video::VideoShape{width:args[2].parse().map_err(|_|invalid("width"))?,height:args[3].parse().map_err(|_|invalid("height"))?,format};
-        return fm_r03_draft::qtrle_temporal57::catalog_fixture(shape,&read_bound(64*1024*1024)?);
+        return if args[0]=="qtrle-temporal-encode59"{fm_r03_draft::qtrle_encode59::fixture(shape,&read_bound(64*1024*1024)?)}else{fm_r03_draft::qtrle_temporal57::catalog_fixture(shape,&read_bound(64*1024*1024)?)};
     }
     if args==["parser-catalog"]||args==["bsf-catalog"] {
         use std::fmt::Write;
@@ -674,6 +674,21 @@ fn run(args:&[String])->Result<Vec<u8>> {
         return Ok(out);
     }
 
+    if args.len()==4&&args[0]=="h264-main-b2-gop-reconstruct59"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad H264 width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad H264 height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad H264 count"))?;
+        let input=read_bound(16*1024*1024)?;
+        return fm_r03_draft::h264_main_b2_gop59::fixture_reconstruct(w,h,n,&input);
+    }
+    if args.len()==4&&args[0]=="h264-main-b2-gop-encode59"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad H264 width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad H264 height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad H264 count"))?;
+        let input=read_bound(16*1024*1024)?;
+        return fm_r03_draft::h264_main_b2_gop59::fixture(w,h,n,&input);
+    }
+
     if args.len()==4&&args[0]=="h264-high-b2-gop-reconstruct58"{
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad H264 width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad H264 height"))?;
@@ -748,6 +763,12 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad RoQ channels"))?;
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad RoQ PTS"))?;
         return fm_r03_draft::roq_encode53::fixture(rate,channels,pts,&read_bound(fm_r03_draft::roq_encode53::MAX_FIXTURE_BYTES)?);
+    }
+    if args.len()==4&&args[0]=="interplay-dpcm-decode59"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad Interplay rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad Interplay channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad Interplay PTS"))?;
+        return fm_r03_draft::interplay_dpcm59::fixture(rate,channels,pts,&read_bound(fm_r03_draft::interplay_dpcm59::MAX_FIXTURE_BYTES)?);
     }
     if args.len()==4&&args[0]=="roq-dpcm-decode52"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad RoQ rate"))?;
@@ -1161,6 +1182,10 @@ fn run(args:&[String])->Result<Vec<u8>> {
     if args==["av1-frame-merge45"]{return fm_r03_draft::av1_merge45::fixture(&read_bound(16*1024*1024)?);}
     if args==["vp9-superframe-merge"]{
         return fm_r03_draft::vp9_merge30::fixture(&read_bound(16*1024*1024)?);
+    }
+    if args.len()==2&&args[0]=="png-parse59"{
+        let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad PNG parser chunk"))?;
+        return fm_r03_draft::png_parser59::fixture(chunk,&read_bound(16*1024*1024)?);
     }
     if args.len()==2&&args[0]=="mjpeg-parse35"{
         let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad MJPEG parser chunk"))?;

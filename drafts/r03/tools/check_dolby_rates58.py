@@ -59,7 +59,7 @@ def main():
             got=load(run(args,seq(pk)),'f');scores=metrics(ref,got,ch)
             need(min(scores)>=40,f'{codec}:{rate}:{ch}:{shape} decode channel SNR below 40 dB: {scores}')
             b=bytearray(pk[0]);b[-3]^=0x40
-            for name,cmd,inp in [('crc',args,seq([b])),('truncated',args,seq([pk[0][:-1]])),('rate',[fm,'audio-sequence-decode',codec,48000,ch],seq(pk)),('channels',[fm,'audio-sequence-decode',codec,rate,3-ch],seq(pk)),('encode',[fm,'dolby-encode',codec,rate,ch,T],pcm)]:
+            for name,cmd,inp in [('crc',args,seq([b])),('truncated',args,seq([pk[0][:-1]])),('rate',[fm,'audio-sequence-decode',codec,48000,ch],seq(pk)),('channels',[fm,'audio-sequence-decode',codec,rate,3-ch],seq(pk)),('encode',[fm,'dolby-encode',codec,24000,ch,T],pcm)]:
                 run(cmd,inp,True);rejected.append([codec,rate,ch,shape,name])
             cases.append(dict(codec=codec,rate=rate,ch=ch,shape=shape,snr_db=scores,packets=len(pk),sha256=sha(data)))
     print(json.dumps(dict(profile='Dolby full-rate 32/44.1kHz decoder',cases=cases,rejected=rejected,binaries={k:getattr(a,k+'_sha') for k in ('candidate','ffmpeg','ffprobe')})));return 0

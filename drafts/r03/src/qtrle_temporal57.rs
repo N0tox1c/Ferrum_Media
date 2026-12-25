@@ -53,11 +53,12 @@ use fm_core::registry::{Availability,Capability,MediaKind,Operation,Provider};
 use fm_core::session::{CodecBackend,DecodeBackend};
 use fm_core::packet::{PacketFlags,PacketHeader};
 use fm_core::stream::StreamOptions;
-const PROFILE:&str="rgb-argb-temporal";
+pub(crate) const PROFILE:&str="rgb-argb-temporal";
 const ID:&str="native.qtrle.rgb-argb-temporal.decode";
-fn clock()->TimeBase{TimeBase::new(1,25).unwrap()}
-fn config(c:&OpenConfig)->Option<VideoShape>{
- let s=c.stream();if c.direction()!=Direction::Decode||c.threads()!=1||c.options().is_some()||s.kind()!=MediaKind::Video||s.codec_name()!="qtrle"||s.time_base()!=Some(clock())||s.codec_tag().is_some()||s.extradata().is_some()||!s.metadata().is_empty()||!s.side_data().is_empty(){return None}
+pub(crate) fn clock()->TimeBase{TimeBase::new(1,25).unwrap()}
+fn config(c:&OpenConfig)->Option<VideoShape>{config_direction(c,Direction::Decode)}
+pub(crate) fn config_direction(c:&OpenConfig,d:Direction)->Option<VideoShape>{
+ let s=c.stream();if c.direction()!=d||c.threads()!=1||c.options().is_some()||s.kind()!=MediaKind::Video||s.codec_name()!="qtrle"||s.time_base()!=Some(clock())||s.codec_tag().is_some()||s.extradata().is_some()||!s.metadata().is_empty()||!s.side_data().is_empty(){return None}
  let p=s.params()?;if p.coding.level.is_some()||p.coding.bitrate_bps.is_some()||!matches!(&p.coding.profile,Some(ProfileId::Named(x)) if x==PROFILE){return None}
  let MediaParams::Video(v)=&p.media else{return None};if v.nominal_fps!=FrameRate::new(25,1).ok(){return None}
  let z=v.coded?;let shape=VideoShape{width:z.width,height:z.height,format:v.pixel_id?};
@@ -85,12 +86,12 @@ impl DecodeFactory for Native{
  fn open(&self,c:&OpenConfig)->Result<Box<DecodeBackend>>{let s=config(c).ok_or_else(bad)?;Ok(Box::new(Backend{shape:s,budget:self.0.clone(),prior:None,pending:None,end:false,next:None,count:0}))}
 }
 pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{b.register(Capability::new(ID.into(),"qtrle".into(),vec![],MediaKind::Video,Operation::Decode,Provider::NativeRust,env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?,Factory::Decode(Box::new(Native(budget.clone()))))?;Ok(())}
-fn cfg(s:VideoShape,profile:&str,d:Direction)->Result<OpenConfig>{OpenConfig::new(fm_core::StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Video,"qtrle",StreamOptions{time_base:Some(clock()),params:Some(CodecParams{media:MediaParams::Video(VideoParams{coded:Some(CodedSize{width:s.width,height:s.height}),pixel_id:Some(s.format),nominal_fps:FrameRate::new(25,1).ok()}),coding:CodingHints{profile:Some(ProfileId::Named(profile.into())),..Default::default()}}),..Default::default()})?,d,BackendPolicy::Exact(Provider::NativeRust),1)}
+pub(crate) fn cfg(s:VideoShape,profile:&str,d:Direction)->Result<OpenConfig>{OpenConfig::new(fm_core::StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Video,"qtrle",StreamOptions{time_base:Some(clock()),params:Some(CodecParams{media:MediaParams::Video(VideoParams{coded:Some(CodedSize{width:s.width,height:s.height}),pixel_id:Some(s.format),nominal_fps:FrameRate::new(25,1).ok()}),coding:CodingHints{profile:Some(ProfileId::Named(profile.into())),..Default::default()}}),..Default::default()})?,d,BackendPolicy::Exact(Provider::NativeRust),1)}
 fn packet(b:&MemoryBudget,p:&[u8],epoch:u64,i:i64,key:bool)->Result<Packet>{let t=Some(Timestamp::new(i,clock()));Packet::new(StreamId(0),Epoch(epoch),SharedBytes::copy_from_slice(b,p)?,PacketHeader{pts:t,dts:t,duration:Some(Timestamp::new(1,clock())),flags:PacketFlags{key,..Default::default()},..Default::default()},Default::default())}
 pub fn catalog_fixture(s:VideoShape,mut packets:&[u8])->Result<Vec<u8>>{
  let n=s.bytes()?;let budget=MemoryBudget::new(96*1024*1024);let cat=crate::catalog(&budget)?;
  let config=cfg(s,PROFILE,Direction::Decode)?;let sel=cat.select(&config)?;if sel.capability().id()!=ID{return Err(state())}
- if cat.select(&cfg(s,"unknown-qtrle-temporal",Direction::Decode)?).is_ok()||cat.select(&cfg(s,PROFILE,Direction::Encode)?).is_ok(){return Err(state())}
+ if cat.select(&cfg(s,"unknown-qtrle-temporal",Direction::Decode)?).is_ok(){return Err(state())}
  let Instance::Decode(mut dec)=sel.open()?.instance else{return Err(state())};
  let mut out=Vec::new();let mut i=0i64;let mut pending=None;let mut first=None;
  while !packets.is_empty(){

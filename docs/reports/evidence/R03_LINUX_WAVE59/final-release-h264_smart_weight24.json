@@ -1,0 +1,60 @@
+{
+  "profile": "h264-cabac-smart-weighted-reference-list",
+  "binary_sha256": {
+    "candidate": "760ccdca950dae2ea84a013c88c7a7194feccb9aab1a67add6acb6eb81bd4737",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+    "producer": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+  },
+  "positive_cases": [
+    {
+      "profile": "main",
+      "width": 96,
+      "height": 64,
+      "frames": 18,
+      "idr_interval": 8,
+      "second_list_entry_pct": 2.6,
+      "older_fourth_entry_pct": 33.7,
+      "smart_reordered_four_entry_tables": 12,
+      "bitstream_sha": "20bd300a07e3217d276d705b0b420d6aad87a19c0ffd13158b514f144cd532dd",
+      "planes_sha": "b62fc5c8f136cec9c02160b3484c7caddc885f977528fad4f0608c3bcd95b86f"
+    },
+    {
+      "profile": "main",
+      "width": 160,
+      "height": 96,
+      "frames": 32,
+      "idr_interval": 32,
+      "second_list_entry_pct": 1.1,
+      "older_fourth_entry_pct": 36.6,
+      "smart_reordered_four_entry_tables": 30,
+      "bitstream_sha": "89e9d265b233ee9468ddc2196b727ed3016c19998ac6fd5cf1e57053913c6fd4",
+      "planes_sha": "47419e4d342c2d8b76dda82036512a52ff3418ea595577c9fe0a6357aa9b3d10"
+    },
+    {
+      "profile": "high",
+      "width": 96,
+      "height": 64,
+      "frames": 18,
+      "idr_interval": 8,
+      "second_list_entry_pct": 2.1,
+      "older_fourth_entry_pct": 32.6,
+      "smart_reordered_four_entry_tables": 12,
+      "bitstream_sha": "45885d557566eafcf8b447af9dc661afd2f61cb546e93a38577d8ed5e690e22d",
+      "planes_sha": "f8bdd482876fa9d8e848cddddebec92473a9c1241f58056095ba69abe8b2f8da"
+    },
+    {
+      "profile": "high",
+      "width": 160,
+      "height": 96,
+      "frames": 32,
+      "idr_interval": 32,
+      "second_list_entry_pct": 1.1,
+      "older_fourth_entry_pct": 37.1,
+      "smart_reordered_four_entry_tables": 30,
+      "bitstream_sha": "00264fbbd4a354e189cb6f866d0641ad84ab346ec03ff10687f269df07c5b001",
+      "planes_sha": "610397d30c7656ba4101d8eb8675d1777858e009a086f68b5192965cb7ec3f2b"
+    }
+  ],
+  "negative_cases": 12
+}

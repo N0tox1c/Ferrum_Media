@@ -52,7 +52,7 @@ const fn crc_table() -> [u32;256] {
     t
 }
 const CRC:[u32;256]=crc_table();
-fn crc(data:&[u8])->u32 {
+pub(crate) fn crc(data:&[u8])->u32 {
     let mut v=u32::MAX;
     for &b in data {v=(v>>8)^CRC[usize::from(v as u8 ^ b)];}
     !v

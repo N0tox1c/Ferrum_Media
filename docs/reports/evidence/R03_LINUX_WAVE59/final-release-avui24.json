@@ -1,0 +1,69 @@
+{
+  "status": "PASS_BOUNDED",
+  "candidate_sha256": "760ccdca950dae2ea84a013c88c7a7194feccb9aab1a67add6acb6eb81bd4737",
+  "reference_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "reference_version": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "passed": 6,
+  "cases": [
+    {
+      "size": [
+        720,
+        486
+      ],
+      "pattern": "ramp",
+      "bytes_per_direction": 699840,
+      "wire_identical": true,
+      "raster_sha256": "1b26cd2fd0f8e57f3ab53a4194ac889b45043da1451afd5d95017708d978ed49"
+    },
+    {
+      "size": [
+        720,
+        486
+      ],
+      "pattern": "flat",
+      "bytes_per_direction": 699840,
+      "wire_identical": true,
+      "raster_sha256": "c9d3a84aa0f7146bba781abe5b459845f0f391986910dccd134f89d5f492f9de"
+    },
+    {
+      "size": [
+        720,
+        486
+      ],
+      "pattern": "lines",
+      "bytes_per_direction": 699840,
+      "wire_identical": true,
+      "raster_sha256": "ba22ddecc185921d8171fccfad361b4a8dd14e0171979293c8409b11f217ac9e"
+    },
+    {
+      "size": [
+        720,
+        576
+      ],
+      "pattern": "ramp",
+      "bytes_per_direction": 829440,
+      "wire_identical": true,
+      "raster_sha256": "d36cec3ce1e9d372bf29347b36339344f808b841ab56c25b03f61c9911e7bf83"
+    },
+    {
+      "size": [
+        720,
+        576
+      ],
+      "pattern": "flat",
+      "bytes_per_direction": 829440,
+      "wire_identical": true,
+      "raster_sha256": "397b488e4d77f60a42f240299aa715070673d35a800d0b351540e1d66c50bd0e"
+    },
+    {
+      "size": [
+        720,
+        576
+      ],
+      "pattern": "lines",
+      "bytes_per_direction": 829440,
+      "wire_identical": true,
+      "raster_sha256": "7292c149371b980d20d4eb3ec9ae5330054e698ffca8fb0ac807c1706ab31361"
+    }
+  ]
+}

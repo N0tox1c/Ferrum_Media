@@ -1,0 +1,40 @@
+{
+  "passed": 3,
+  "cases": [
+    {
+      "pattern": "flat",
+      "profile": "0",
+      "bytes": 12288,
+      "packet_sha": "2dfdce1660ab2775016e5b7891b35fe4a6c036e1d14d484a3c7f2e2eb392b09b",
+      "decoded_sha": "ba345f5c1ea58781baffd6635d3f81d8384b9f9dec564e6dcea50a9397f54874"
+    },
+    {
+      "pattern": "ramp",
+      "profile": "0",
+      "bytes": 12288,
+      "packet_sha": "00dc3680b7d2f466b12d7b0cf718df7cd1032e99400430c6657354358afd38b9",
+      "decoded_sha": "5374010b35499b5459f07c797adf97ebc4ab933260073525ecc6c23be7b10bd2"
+    },
+    {
+      "pattern": "noise",
+      "profile": "0",
+      "bytes": 12288,
+      "packet_sha": "a66f9fc9f5296225b0d94a275efdd4604b067e47a7394bd9fcafca6c3cfc6f81",
+      "decoded_sha": "7c0cd7bbbbddedc89c8986b5919e31d2cda4337fa25687e60aa5caed5f60a8c0"
+    }
+  ],
+  "rejected": [
+    "bad_sps",
+    "truncated",
+    "merged",
+    "oversize",
+    "wrong_geometry",
+    "wrong_precision",
+    "leading_junk"
+  ],
+  "decoded_bytes": 36864,
+  "fixture_origin": "native Wave29 encoder; no independent external VVC encoder available",
+  "candidate_sha": "aa541c073cb8d21e44b454aa797c1c9e29065d23546ab9d6609c19492a1c3434",
+  "reference_sha": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "probe_sha": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+}

@@ -1,4 +1,4 @@
-//! Bounded ATSC A/52 elementary syncframe profile. Full-rate 32/44.1/48 kHz mono/stereo decode; 48 kHz encode,
+//! Bounded ATSC A/52 elementary syncframe profile. Full-rate 32/44.1/48 kHz mono/stereo decode; 32/44.1/48 kHz encode,
 //! no downmix, dependent streams, metadata conversion or automatic resync.
 //! Decode returns interleaved F32 converted from the backend's S16 precision.
 //! AC-3 encodes mono only; E-AC-3 encodes mono/stereo with AHT. Both use
@@ -35,12 +35,12 @@ impl Config {
  if o.direction()!=dir||o.threads()!=1||o.options().is_some()||s.kind()!=MediaKind::Audio||s.codec_name()!=id||s.codec_tag().is_some()||
  s.extradata().is_some()||!s.metadata().is_empty()||!s.side_data().is_empty(){return None}
  let p=s.params()?;let MediaParams::Audio(a)=&p.media else{return None};let c=Self::new(id,a.sample_rate_hz?,a.channels?)?;
- if dir==Direction::Encode&&(c.rate!=48000||id=="ac3"&&c.ch!=1){return None}
+ if dir==Direction::Encode&&id=="ac3"&&c.ch!=1{return None}
  let wanted=if dir==Direction::Decode{SampleId::F32Le}else{SampleId::S16Le};
  if p.coding!=Default::default()||s.time_base()!=Some(c.base)||a.sample_id!=Some(wanted)||a.packing!=Some(SamplePacking::Interleaved){return None}Some(c)}
  fn params(self)->ox::CodecParameters{let mut p=ox::CodecParameters::audio(ox::CodecId::new(self.id));p.channels=Some(self.ch);p.sample_rate=Some(self.rate);p.sample_format=Some(ox::SampleFormat::S16);p.bit_rate=Some(384000);p}
  fn decoder(self)->Result<Box<dyn ox::Decoder>>{oxideav_ac3::decoder::make_decoder(&self.params()).map_err(|_|no("Dolby decoder setup"))}
- fn backend(self)->Result<Box<dyn ox::Encoder>>{if self.rate!=48000{return Err(no("Dolby encoder 48 kHz only"))}if self.id=="ac3"{if self.ch!=1{return Err(no("AC-3 encoder supports mono only"))}return oxideav_ac3::encoder::make_encoder(&self.params()).map_err(|_|no("AC-3 encoder setup"))}
+ fn backend(self)->Result<Box<dyn ox::Encoder>>{if self.id=="ac3"{if self.ch!=1{return Err(no("AC-3 encoder supports mono only"))}return oxideav_ac3::encoder::make_encoder(&self.params()).map_err(|_|no("AC-3 encoder setup"))}
  oxideav_ac3::eac3::encoder::make_encoder_with_aht(&self.params()).map_err(|_|no("E-AC-3 AHT encoder setup"))}
  fn validate(self,b:&[u8])->Result<()>{
  if !(7..=4096).contains(&b.len())||b[..2]!=[0x0b,0x77]{return Err(bad("Dolby syncframe extent or signature"))}
@@ -101,7 +101,8 @@ impl Session{
             PacketHeader{pts:Some(t),dts:Some(t),duration:Some(Timestamp::new(BLOCK as i64,self.c.base)),flags:PacketFlags::default(),..Default::default()},annotations)
     }
     fn preflight(&self)->Result<()> {
-        if 1536+18>self.budget.limit().saturating_sub(self.budget.used()){return Err(limit("Dolby coded payload budget"))}Ok(())
+        let max_coded = ((384_000usize*1536/(self.c.rate as usize*8))+1)&!1;
+        if max_coded+18>self.budget.limit().saturating_sub(self.budget.used()){return Err(limit("Dolby coded payload budget"))}Ok(())
     }
 }
 impl CodecBackend<Frame,Packet> for Session{
