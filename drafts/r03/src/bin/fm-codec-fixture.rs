@@ -175,7 +175,7 @@ fn run_video_extra(action:&str,codec:&str,name:&str,w:u32,h:u32,indexed_bmp:bool
 }
 fn run_audio_sequence(codec:&str,rate:u32,channels:u16)->Result<Vec<u8>> {
     if !matches!(codec,"mp1"|"mp2"|"mp3"|"aac"|"vorbis"|"opus"|"ac3"|"eac3"){return Err(unsupported("unsupported sequence decoder"));}
-    layout(channels)?;
+    if !(matches!(codec,"ac3"|"eac3")&&rate==48000&&matches!(channels,5|6)){layout(channels)?;}
     let bytes=read_bound(16*1024*1024)?;
     fn field<'a>(bytes:&'a [u8],p:&mut usize,n:usize)->Result<&'a[u8]>{
         let end=p.checked_add(n).ok_or_else(||invalid("sequence extent overflow"))?;
@@ -192,7 +192,7 @@ fn run_audio_sequence(codec:&str,rate:u32,channels:u16)->Result<Vec<u8>> {
     let s=StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Audio,codec,StreamOptions{
         time_base:Some(base),extradata:if config.is_empty(){None}else{Some(SharedBytes::copy_from_slice(&budget,config)?)},
         params:Some(CodecParams{media:MediaParams::Audio(AudioParams{sample_rate_hz:Some(rate),
-            channels:Some(channels),sample_id:Some(SampleId::F32Le),packing:Some(SamplePacking::Interleaved)}),coding:Default::default()}),..Default::default()})?;
+            channels:Some(channels),sample_id:Some(SampleId::F32Le),packing:Some(SamplePacking::Interleaved)}),coding:if matches!(codec,"ac3"|"eac3")&&matches!(channels,5|6){fm_core::params::CodingHints{profile:Some(fm_core::params::ProfileId::Named(if channels==5{"5.0-side".into()}else{"5.1-side".into()})),..Default::default()}}else{Default::default()}}),..Default::default()})?;
     let cfg=OpenConfig::new(s,Direction::Decode,BackendPolicy::Exact(Provider::NativeRust),1)?;
     let cat=catalog(&budget)?;
     let Instance::Decode(mut dec)=cat.select(&cfg)?.open()?.instance else{return Err(state("missing sequence decoder"));};
@@ -324,6 +324,15 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let input=read_bound(fm_r03_draft::wavpack26::MAX_CODED)?;
         return fm_r03_draft::wavpack26::fixture(&args[0],rate,channels,pts,&input);
     }
+    if args.len()==5&&args[0]=="h264-b2-decode60" {
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad B-picture width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad B-picture height"))?;
+        let profile=args[3].parse::<u16>().map_err(|_|invalid("bad AVC profile"))?;
+        let count=args[4].parse::<usize>().map_err(|_|invalid("bad B-picture count"))?;
+        let input=read_bound(16*1024*1024)?;
+        return fm_r03_draft::h264_b2_decode60::fixture_decode(w,h,profile,count,&input);
+    }
+
     if args.len()==5&&args[0]=="h264-b-decode" {
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad B-picture width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad B-picture height"))?;
@@ -812,6 +821,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let input=read_bound(fm_r03_draft::dfpwm54::MAX_FIXTURE_BYTES)?;
         return if args[0]=="dfpwm-decode54"{fm_r03_draft::dfpwm54::decode_fixture(rate,channels,pts,packet,&input)}else{fm_r03_draft::dfpwm54::encode_fixture(rate,channels,pts,packet,&input)};
     }
+    if args.len()==5&&args[0]=="wady-decode60"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad WADY rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad WADY channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad WADY PTS"))?;
+        let packet=args[4].parse::<usize>().map_err(|_|invalid("bad WADY packet size"))?;
+        return fm_r03_draft::wady_60::fixture(rate,channels,pts,packet,&read_bound(fm_r03_draft::wady_60::MAX_FIXTURE_BYTES)?);
+    }
     if args.len()==5&&args[0]=="derf-decode58"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad DERF rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad DERF channels"))?;
@@ -1182,6 +1198,10 @@ fn run(args:&[String])->Result<Vec<u8>> {
     if args==["av1-frame-merge45"]{return fm_r03_draft::av1_merge45::fixture(&read_bound(16*1024*1024)?);}
     if args==["vp9-superframe-merge"]{
         return fm_r03_draft::vp9_merge30::fixture(&read_bound(16*1024*1024)?);
+    }
+    if args.len()==2&&args[0]=="latm-parse60"{
+        let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad LATM parser chunk"))?;
+        return fm_r03_draft::aac_latm60::fixture(chunk,&read_bound(16*1024*1024)?);
     }
     if args.len()==2&&args[0]=="png-parse59"{
         let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad PNG parser chunk"))?;

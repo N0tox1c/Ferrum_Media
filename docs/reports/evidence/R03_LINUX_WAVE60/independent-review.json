@@ -1,0 +1,221 @@
+{
+  "verdict": "PASS_BOUNDED_LINUX_SCOPE",
+  "release_r03": "OPEN",
+  "tests": 643,
+  "checkers": 43,
+  "counts": {
+    "aac_encode10": [
+      5,
+      4
+    ],
+    "aac_latm60": [
+      144,
+      78
+    ],
+    "aac_lowrates54": [
+      42,
+      5
+    ],
+    "cbd2_57": [
+      60,
+      48
+    ],
+    "cljr_encode55": [
+      29,
+      60
+    ],
+    "cscd60": [
+      20,
+      104
+    ],
+    "dca_core58": [
+      24,
+      78
+    ],
+    "derf_58": [
+      12,
+      8
+    ],
+    "dolby12": [
+      16,
+      2
+    ],
+    "dolby_encode_rates59": [
+      24,
+      96
+    ],
+    "dolby_rates58": [
+      16,
+      80
+    ],
+    "dolby_surround60": [
+      16,
+      80
+    ],
+    "dts28": [
+      6,
+      5
+    ],
+    "dts_encode29": [
+      8,
+      6
+    ],
+    "dts_parser25": [
+      45,
+      8
+    ],
+    "dts_quad57": [
+      5,
+      7
+    ],
+    "dts_rates55": [
+      20,
+      28
+    ],
+    "dts_surround56": [
+      10,
+      14
+    ],
+    "eac3_core57": [
+      12,
+      72
+    ],
+    "eac3_parser13": [
+      6,
+      3
+    ],
+    "h264_b26": [
+      4,
+      28
+    ],
+    "h264_b2_decode60": [
+      8,
+      72
+    ],
+    "h264_b_encode56": [
+      4,
+      8
+    ],
+    "h264_cabac13": [
+      6,
+      0
+    ],
+    "h264_decode09": [
+      4,
+      0
+    ],
+    "h264_encode09": [
+      7,
+      4
+    ],
+    "h264_high_b2_gop58": [
+      4,
+      14
+    ],
+    "h264_high_encode55": [
+      4,
+      6
+    ],
+    "h264_main_b2_encode57": [
+      4,
+      8
+    ],
+    "h264_main_b2_gop59": [
+      5,
+      25
+    ],
+    "h264_sequence11": [
+      4,
+      6
+    ],
+    "h264_sequence_decode12": [
+      6,
+      24
+    ],
+    "interplay_dpcm59": [
+      12,
+      13
+    ],
+    "legacy_video56": [
+      54,
+      243
+    ],
+    "png_index19": [
+      8,
+      4
+    ],
+    "png_parser59": [
+      144,
+      54
+    ],
+    "qtrle_catalog58": [
+      8,
+      56
+    ],
+    "qtrle_encode59": [
+      8,
+      27
+    ],
+    "qtrle_temporal57": [
+      8,
+      56
+    ],
+    "wady_60": [
+      24,
+      16
+    ],
+    "wave03": [
+      12,
+      0
+    ],
+    "wave08_qtrle": [
+      8,
+      0
+    ],
+    "y411_54": [
+      43,
+      114
+    ]
+  },
+  "positive": 909,
+  "reject": 1564,
+  "new_checkers": {
+    "aac_latm60": [
+      144,
+      78
+    ],
+    "cscd60": [
+      20,
+      104
+    ],
+    "dolby_surround60": [
+      16,
+      80
+    ],
+    "h264_b2_decode60": [
+      8,
+      72
+    ],
+    "wady_60": [
+      24,
+      16
+    ]
+  },
+  "new_positive": 212,
+  "new_reject": 350,
+  "registered": 400,
+  "unique_native": 294,
+  "parsers": 27,
+  "bsfs": 34,
+  "manifest_sha256": "1c64f5a09c657ed738adfd457dc3f55cba979f148dbc1214700f61c63dc3ae8e",
+  "manifest_paths": 7872,
+  "catalogs_parent_equal": 3,
+  "candidate": "87426324393aeb4b2ad4cf2850b18bac38fff6a5bdc2f99de333e3cd3be08923",
+  "scope_notes": [
+    "AC3/EAC3 48kHz side surround decode only; explicit ordered layouts, CRC and strict geometry, per-lane SNR >=40 dB, no surround encoder",
+    "WADY 22050/44100 mono/stereo absolute/delta, persistent wide checked predictor and saturated PCM; measured table checked against pinned packet oracle; no demux/encode",
+    "CSCD LZO1X BGR24 bottom-up intra only; bounded match/literal lengths and exact end marker",
+    "H264 Main/High nonref B max two reorder; nonmonotone packet PTS, sorted display output exact reconstruction against pinned crossread; producer separately pinned",
+    "LOAS/LATM v0 AAC-LC one raw block/stream/layer fixed config per epoch; structural length/padding only, no entropy or timing"
+  ]
+}

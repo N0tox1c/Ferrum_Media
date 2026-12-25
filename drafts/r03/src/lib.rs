@@ -42,6 +42,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     s302m_hires56::register(&mut b,budget)?;
     s302m55::register(&mut b,budget)?;
     dfpwm54::register(&mut b,budget)?;
+    wady_60::register(&mut b,budget)?;
     derf_58::register(&mut b,budget)?;
     cbd2_57::register(&mut b,budget)?;
     sdx2_51::register(&mut b,budget)?;
@@ -122,6 +123,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     vp8_sequence13::register(&mut b,budget)?;
     aac_encode10::register(&mut b,budget)?;
     mp3_encode10::register(&mut b,budget)?;
+    h264_b2_decode60::register(&mut b,budget)?;
     h264_b26::register(&mut b,budget)?;
     wavpack26::register(&mut b,budget)?;
     h263_ip27::register(&mut b,budget)?;
@@ -237,6 +239,7 @@ pub mod roq_dpcm52;
 pub mod s302m_hires56;
 pub mod s302m55;
 pub mod dfpwm54;
+pub mod wady_60;
 pub mod derf_58;
 pub mod cbd2_57;
 pub mod sdx2_51;
@@ -276,6 +279,7 @@ pub mod packed_more53;
 pub mod y411_54;
 pub mod qtrle_temporal57;
 pub mod qtrle_encode59;
+pub mod cscd60;
 pub mod cljr_encode55;
 pub mod legacy_video56;
 pub mod v210x23;
@@ -303,6 +307,7 @@ pub mod vp_parser25;
 pub mod opus_parser25;
 
 pub mod h264_b26;
+pub mod h264_b2_decode60;
 pub mod aud_bsf26;
 
 pub mod vp8_encode26;
@@ -449,3 +454,5 @@ pub mod eac3_core57;
 pub mod dca_core58;
 
 pub mod png_parser59;
+
+pub mod aac_latm60;

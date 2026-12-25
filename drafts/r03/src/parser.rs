@@ -321,7 +321,7 @@ impl ParserCatalog {
         use fm_core::registry::{Availability,Capability,MediaKind,Operation,Provider,RegistryBuilder};
         let mut b=RegistryBuilder::new();
         for (name,media,aliases) in [
-            ("aac",MediaKind::Audio,vec!["adts"]),("ac3",MediaKind::Audio,vec!["eac3"]),
+            ("aac",MediaKind::Audio,vec!["adts"]),("aac_latm",MediaKind::Audio,vec!["loas"]),("ac3",MediaKind::Audio,vec!["eac3"]),
             ("mpegaudio",MediaKind::Audio,vec!["mp1","mp2","mp3"]),
             ("mpegvideo",MediaKind::Video,vec!["mpeg2video"]),
             ("h264",MediaKind::Video,vec![]),("hevc",MediaKind::Video,vec![]),
@@ -340,6 +340,10 @@ impl ParserCatalog {
         let row=self.registry.select(name,media,Operation::Parse,Some(Provider::NativeRust))?;
         if row.id()!=format!("native.parser.{canonical}"){return Err(MediaError::new(ErrorKind::Unsupported,"wrong parser profile constructor"));}
         Ok(())
+    }
+    pub fn open_latm(&self,name:&str,s:StreamId,e:Epoch,b:MemoryBudget)->Result<crate::aac_latm60::Parser>{
+        self.check(name,fm_core::registry::MediaKind::Audio,"aac_latm")?;
+        Ok(crate::aac_latm60::Parser::new(s,e,b))
     }
     pub fn open_adts(&self,name:&str)->Result<crate::adts::AdtsParser>{
         self.check(name,fm_core::registry::MediaKind::Audio,"aac")?;Ok(crate::adts::AdtsParser::new())
@@ -450,7 +454,7 @@ mod registry_tests{
     use super::*;
     #[test]fn parser_catalog_is_typed_and_separate(){
         let c=ParserCatalog::new().unwrap();
-        assert_eq!(c.descriptors().len(),26);
+        assert_eq!(c.descriptors().len(),27);
         assert!(c.descriptors().iter().all(|x|x.operation()==fm_core::registry::Operation::Parse));
         let b=MemoryBudget::new(1024);
         assert!(c.open_av1("av1",StreamId(0),Epoch(0),b.clone()).is_ok());
@@ -459,6 +463,7 @@ mod registry_tests{
         assert!(c.descriptors().iter().any(|d|d.id()=="native.parser.vorbis"));
         assert!(c.descriptors().iter().any(|d|d.id()=="native.parser.flac"));
         assert!(c.descriptors().iter().any(|d|d.id()=="native.parser.png"));
+        assert!(c.descriptors().iter().any(|d|d.id()=="native.parser.aac_latm"));
         assert!(c.open_prores("prores",StreamId(0),Epoch(0),b.clone()).is_ok());
         assert!(c.open_jpeg2000("jpeg2000",StreamId(0),Epoch(0),b.clone()).is_ok());
         assert!(c.open_h261("h261",StreamId(0),Epoch(0),b.clone()).is_ok());

@@ -929,3 +929,15 @@ changes; prior MP4 clip unchanged. Linux debug/release each 634/634
 R03 Rust tests, 18,563/18,563 checks (7,027 groups +11,536 separately
 counted rejects); independent audit PASS in scoped checks. Full R03 OPEN.
 See [Wave59 report](docs/reports/R03_PREPARATION_59.md).
+
+### R03 mainstream and professional codec wave 60 (isolated)
+
+293 mapped FFmpeg codec directions / 400 registered native profiles
+(294 unique native directions including PSX E extension), 27 parser
+and 34 BSF. WADY DPCM and CamStudio CSCD LZO1X D (+2 directions),
+AC3/EAC3 48kHz named 5.0/5.1(side) D, AVC Main/High CABAC B2 reorder D,
+AAC LATM/LOAS structural parser (+1). No dependency/core/patch
+changes; prior MP4 clip unchanged. Linux debug/release each 643/643
+R03 Rust tests, 19,125/19,125 checks (7,239 groups +11,886 separately
+counted rejects); independent audit PASS in scoped checks. Full R03 OPEN.
+See [Wave60 report](docs/reports/R03_PREPARATION_60.md).
