@@ -1,0 +1,1106 @@
+{
+  "profile": "DVD LPCM mono/stereo 16 and 24-bit packets <=240 frames, aligned 4-scalar 24-bit groups; 48/96kHz; canonical 0c/80 header only; no native VOB mux/demux",
+  "candidate": "7138759655c530d5e342b694b0bf0c10445f9b805bd9872aeb7cea7777d2889e",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "pattern": "minimal",
+      "frames_per_packet": 1,
+      "blocks": 1,
+      "wire_sha": "953185fbbcfc6d2efcc5b1f090692b72d4af0045693bea6df452a7058fe207e5",
+      "pcm_sha": "9a079b05b6e3052f5e661baf2a3cad1672b30b951c19a72bbb5f530f2a4a8b7e"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "pattern": "multi-block-noise",
+      "frames_per_packet": 240,
+      "blocks": 4,
+      "wire_sha": "bda71d060f1ebc0577b0f255c0f13b8a52c78d563a5bd36f2760320c855c7b06",
+      "pcm_sha": "a41e945f9eab95492472771d84368aa986ea7550fbd330ee2a2803873f3b4aab"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "pattern": "extremes",
+      "frames_per_packet": 120,
+      "blocks": 3,
+      "wire_sha": "d6b4f6b4f2c8d8b857c48dab9599f6dd7e3d940bdda38ae910a73855b608cf4b",
+      "pcm_sha": "7bcc53e41ebabfc6602ba4aa360b51a81506749200a6204d6c56ed191cd4f48f"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "pattern": "lane-pattern",
+      "frames_per_packet": 32,
+      "blocks": 2,
+      "wire_sha": "ec7dcdafebf0dcbe4bef80b01a9592d4010bb5b66ad3d7f4648c24147a3f47f3",
+      "pcm_sha": "d9f3c8064105485f0821fb42ba0846faef768a4d1987c65cdb7dfdba1e4a5656"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "pattern": "short-noise",
+      "frames_per_packet": 7,
+      "blocks": 3,
+      "wire_sha": "697e8a77bf9ba8ec141635e0448ca4737b8e50ca4289545b163635821420ce40",
+      "pcm_sha": "302f49be9a5edc930504867475fa1a62ec1268462999583e969454745316453b"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 24,
+      "pattern": "minimal",
+      "frames_per_packet": 4,
+      "blocks": 1,
+      "wire_sha": "8d22b9c1dfc8976b17463aa12c685f6b931f35c031e30745c4bd6bfb8608fa08",
+      "pcm_sha": "b9b7a4cfbed6999d853bd689b6395066b4e7ddd0977e88ebe2069c048c33b4e6"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 24,
+      "pattern": "multi-block-noise",
+      "frames_per_packet": 240,
+      "blocks": 4,
+      "wire_sha": "158509b1bed0399696846909f9f3ea2951647be118e9eb2db029631497cd7f39",
+      "pcm_sha": "f4a520a43579a417c2a51ae7821df3cab2ec428b5ec621d041138a45c3badb6b"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 24,
+      "pattern": "extremes",
+      "frames_per_packet": 120,
+      "blocks": 3,
+      "wire_sha": "f68aff453d4aff2670c51e050e047ebdc1141152d29ca0cc1464fa8a6418c973",
+      "pcm_sha": "fc885adf11177817ff92da0824f030cc5ef90f6d21e33acf0cf4ea4398c3d949"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 24,
+      "pattern": "lane-pattern",
+      "frames_per_packet": 32,
+      "blocks": 2,
+      "wire_sha": "1c0750272e7fe14e148af4e18d0626f1b92e6c58da21dba3a9ec376f3eb6f11e",
+      "pcm_sha": "d62c6dc27f2e1aefc91555ee496be62253e794f23698f3ae41e5b66bd5871f9c"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 24,
+      "pattern": "short-noise",
+      "frames_per_packet": 28,
+      "blocks": 3,
+      "wire_sha": "0db4c7e4d654a8c43c3f9e40a0ca64e1cc15d35f6f81ee7144640d09f006114d",
+      "pcm_sha": "aaad0fe7cdf0841f99d4ed3c329e4c0167a1a1aa2d101dd0da7bec27cfe2a782"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "pattern": "minimal",
+      "frames_per_packet": 1,
+      "blocks": 1,
+      "wire_sha": "02e74cfcb76e404f9e82818d326a7bccf23ec52300bfcfffb87cbe3523bd3cc5",
+      "pcm_sha": "0df4b6ae4676cb0ceff7e6cde2418c64651c1a741ec81160e30e3c30e470d347"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "pattern": "multi-block-noise",
+      "frames_per_packet": 240,
+      "blocks": 4,
+      "wire_sha": "b0fb4d38c20ab89d952d9a2ffae80af54fe30ae84a3c53c09c8fb5a2bc359409",
+      "pcm_sha": "ef7b9d8d7eea678d7e9e67592365379f0ea3748acc52e08ed17a639ad52c12a8"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "pattern": "extremes",
+      "frames_per_packet": 120,
+      "blocks": 3,
+      "wire_sha": "126e321e62e2b501a349fcad7e41f9779d40db1fd37f000f6356b4f89ab39bb5",
+      "pcm_sha": "dad32b11a07dff8c82a9bd84e65917b6dbf8c898f9d495d26df1afd37e3620ba"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "pattern": "lane-pattern",
+      "frames_per_packet": 32,
+      "blocks": 2,
+      "wire_sha": "29373fbc590ea9369660a6388d9d3dd75c177b56fe098d2becbfcabb37e45cc6",
+      "pcm_sha": "5aa0c36f4aabc53538fa448b1cd67091035742210df0d4cef96e93b488987ac4"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "pattern": "short-noise",
+      "frames_per_packet": 7,
+      "blocks": 3,
+      "wire_sha": "2e5a366e8a53e718b7a9aedf609ed8747f69d114b8ac6c5ed5357b7d7ba1ce8f",
+      "pcm_sha": "a0fb4b837ce086d11a03da9bdfae677a08bcf76321b48e142ab3bd049ce1afdc"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "pattern": "minimal",
+      "frames_per_packet": 2,
+      "blocks": 1,
+      "wire_sha": "3300a948a0de7470fce41a2e5f088e7320242ee3114d1114a117a62653758a8c",
+      "pcm_sha": "b07e735ad32e633d9e19d6da680ad86658fdef6a2f25e5c734ac6a64b9f77336"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "pattern": "multi-block-noise",
+      "frames_per_packet": 240,
+      "blocks": 4,
+      "wire_sha": "09476370c76f32cbba5e4aaacf7114cfa54c5b9f0b2834fb814e228019f52436",
+      "pcm_sha": "087f5763dc41ca12dcb539f7a3a82655cc7114fbdc9d4f7588e335ba55accaf7"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "pattern": "extremes",
+      "frames_per_packet": 120,
+      "blocks": 3,
+      "wire_sha": "f93dd7cf4ad9ec52ebb5f55789c02ae2253989d5156501bf9f936e281a0a87bb",
+      "pcm_sha": "5a7975c8e7118051aaa06ab707fc1b262412f61f02405b17e1c9313dbc09d2b2"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "pattern": "lane-pattern",
+      "frames_per_packet": 32,
+      "blocks": 2,
+      "wire_sha": "35df80703c060dd05b1bedd1d354faffbb11705c756b7f8478354e38e19dc3bb",
+      "pcm_sha": "f1f96214f06c65b956daa092801fda5a4aba7112da07fb1621d6a28d25fac86a"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "pattern": "short-noise",
+      "frames_per_packet": 14,
+      "blocks": 3,
+      "wire_sha": "64e64e4a12a88994e25c3b62b0390861d9744741d7e1660cb1d6b13324c58568",
+      "pcm_sha": "cac4a94b7a1cff4962ddc2769ef75b0cd269ecc6b6c78098249ab26933792d55"
+    },
+    {
+      "rate": 96000,
+      "channels": 1,
+      "bits": 16,
+      "pattern": "minimal",
+      "frames_per_packet": 1,
+      "blocks": 1,
+      "wire_sha": "a525e66f6a7a12f138e305ef8195ea34ff382ba176ac5b7eb3f4167f7dd70e84",
+      "pcm_sha": "c60f8e74797bfee40b0aab560985e6de6dcda93acc8d443a0de6de11717bae4b"
+    },
+    {
+      "rate": 96000,
+      "channels": 1,
+      "bits": 16,
+      "pattern": "multi-block-noise",
+      "frames_per_packet": 240,
+      "blocks": 4,
+      "wire_sha": "4045eca842019f6b563b98ea634e9177c4af641ee476b9b6af8ae803808b3c1e",
+      "pcm_sha": "39ef41e9c6f57ded4bf74826fabe0884913d991c7a95d3879f5e174f85bc1098"
+    },
+    {
+      "rate": 96000,
+      "channels": 1,
+      "bits": 16,
+      "pattern": "extremes",
+      "frames_per_packet": 120,
+      "blocks": 3,
+      "wire_sha": "73051b6e214b79133952e5580defaf6a4f93217fcabdfba477378467148dcb81",
+      "pcm_sha": "7bcc53e41ebabfc6602ba4aa360b51a81506749200a6204d6c56ed191cd4f48f"
+    },
+    {
+      "rate": 96000,
+      "channels": 1,
+      "bits": 16,
+      "pattern": "lane-pattern",
+      "frames_per_packet": 32,
+      "blocks": 2,
+      "wire_sha": "67b1048036e1be502e1ea4d3046f823dbf316a8c3afe724c06ffff1085fe22e4",
+      "pcm_sha": "d9f3c8064105485f0821fb42ba0846faef768a4d1987c65cdb7dfdba1e4a5656"
+    },
+    {
+      "rate": 96000,
+      "channels": 1,
+      "bits": 16,
+      "pattern": "short-noise",
+      "frames_per_packet": 7,
+      "blocks": 3,
+      "wire_sha": "063291ff7aff0f0711c0edc6d72539b604f4875c7295d46cd3014167b0d715fc",
+      "pcm_sha": "f227be1d0e467797d0a4edbf04c7e6b32fe26c03893790226c567116bba7cb4a"
+    },
+    {
+      "rate": 96000,
+      "channels": 1,
+      "bits": 24,
+      "pattern": "minimal",
+      "frames_per_packet": 4,
+      "blocks": 1,
+      "wire_sha": "9e5285c42b35f5394d8cd2c35653e71943523dd55cfaab8574ed6139e081a518",
+      "pcm_sha": "dcf08b64e5050cb67edb28127422558be78ba50219fe47a5cc40b34e44487605"
+    },
+    {
+      "rate": 96000,
+      "channels": 1,
+      "bits": 24,
+      "pattern": "multi-block-noise",
+      "frames_per_packet": 240,
+      "blocks": 4,
+      "wire_sha": "19b77355e59b822d0f168636e84b009082fab554cedc436a53134c705fe8a498",
+      "pcm_sha": "9cd4010faa101d7db10ffd2f7528a0cb3755c9ac7168a688d2c8ea7d63958db3"
+    },
+    {
+      "rate": 96000,
+      "channels": 1,
+      "bits": 24,
+      "pattern": "extremes",
+      "frames_per_packet": 120,
+      "blocks": 3,
+      "wire_sha": "ec4cc06b222a3771170103b0a76443af9d4523e5d1829ba316b53c03f3da9118",
+      "pcm_sha": "fc885adf11177817ff92da0824f030cc5ef90f6d21e33acf0cf4ea4398c3d949"
+    },
+    {
+      "rate": 96000,
+      "channels": 1,
+      "bits": 24,
+      "pattern": "lane-pattern",
+      "frames_per_packet": 32,
+      "blocks": 2,
+      "wire_sha": "11510f10d8677e26884838f15ada110e1f0557b975ba675350043919ffc15bfe",
+      "pcm_sha": "d62c6dc27f2e1aefc91555ee496be62253e794f23698f3ae41e5b66bd5871f9c"
+    },
+    {
+      "rate": 96000,
+      "channels": 1,
+      "bits": 24,
+      "pattern": "short-noise",
+      "frames_per_packet": 28,
+      "blocks": 3,
+      "wire_sha": "deb0fc3324a3bfcd7b6903b75cb8cc8aee5d947b130b4706f9a9b1bc6c609aef",
+      "pcm_sha": "3f1ae2d3be3fbd9f852541183beb226ca3a7132dddeee262b29a562dd68037a3"
+    },
+    {
+      "rate": 96000,
+      "channels": 2,
+      "bits": 16,
+      "pattern": "minimal",
+      "frames_per_packet": 1,
+      "blocks": 1,
+      "wire_sha": "b785fcec9a1dea04dd86fbf2b57e059533b91144dc2a35f54c670cb7427034ef",
+      "pcm_sha": "8a2edb041d21c65b2986e3ea14e4dd6f682b325ff9325956c40b569ec39c565f"
+    },
+    {
+      "rate": 96000,
+      "channels": 2,
+      "bits": 16,
+      "pattern": "multi-block-noise",
+      "frames_per_packet": 240,
+      "blocks": 4,
+      "wire_sha": "92670133bca663268b582d73d16d44c0e98d82f9088ed8fc61c35bd66a15aece",
+      "pcm_sha": "87ada1453df5d707eec7685a7d6036c6473a1426ab1d46a63c4445c9c8096bc1"
+    },
+    {
+      "rate": 96000,
+      "channels": 2,
+      "bits": 16,
+      "pattern": "extremes",
+      "frames_per_packet": 120,
+      "blocks": 3,
+      "wire_sha": "0b1a70c3a33cc07cdd8daa708e6ab55a18c07d8b3468d5d13b46dd71ac9dd8a7",
+      "pcm_sha": "dad32b11a07dff8c82a9bd84e65917b6dbf8c898f9d495d26df1afd37e3620ba"
+    },
+    {
+      "rate": 96000,
+      "channels": 2,
+      "bits": 16,
+      "pattern": "lane-pattern",
+      "frames_per_packet": 32,
+      "blocks": 2,
+      "wire_sha": "17bdf9b9a5d91ccd4056e30d9614f378fd1a925e2cbd3b78efcea2785353ec39",
+      "pcm_sha": "5aa0c36f4aabc53538fa448b1cd67091035742210df0d4cef96e93b488987ac4"
+    },
+    {
+      "rate": 96000,
+      "channels": 2,
+      "bits": 16,
+      "pattern": "short-noise",
+      "frames_per_packet": 7,
+      "blocks": 3,
+      "wire_sha": "a8d46328120396a772947cbc2d5fba7998990d9111be1480b44129d63ccfc3a1",
+      "pcm_sha": "669579256c7081c9c36e64e5619adbe8732e72295a78dd8517d91ff05b767014"
+    },
+    {
+      "rate": 96000,
+      "channels": 2,
+      "bits": 24,
+      "pattern": "minimal",
+      "frames_per_packet": 2,
+      "blocks": 1,
+      "wire_sha": "d6a3cd3b1ccc2a7c92845045e5ec59bbb222cad5a55def5cda95c5043bce9357",
+      "pcm_sha": "e22c4473965d300578adcaf1688462b54002ebe6d36e1885408b403d4b2849f5"
+    },
+    {
+      "rate": 96000,
+      "channels": 2,
+      "bits": 24,
+      "pattern": "multi-block-noise",
+      "frames_per_packet": 240,
+      "blocks": 4,
+      "wire_sha": "a1be41347cb7f3e3d77168108816a902425621c679f88181691452eb7cb43c46",
+      "pcm_sha": "ce0404f196130324d534385bc9d64b8d15477760469fdb9fc6006b4c7ea20ba0"
+    },
+    {
+      "rate": 96000,
+      "channels": 2,
+      "bits": 24,
+      "pattern": "extremes",
+      "frames_per_packet": 120,
+      "blocks": 3,
+      "wire_sha": "669a647952f8d1e0517a24900212c13e5ea19118d189cc306ef4ea2730b6a931",
+      "pcm_sha": "5a7975c8e7118051aaa06ab707fc1b262412f61f02405b17e1c9313dbc09d2b2"
+    },
+    {
+      "rate": 96000,
+      "channels": 2,
+      "bits": 24,
+      "pattern": "lane-pattern",
+      "frames_per_packet": 32,
+      "blocks": 2,
+      "wire_sha": "f4948fe2ad3c23bd9e32102fe17203e5e30a8838caab7d6b7b7297ee73bb209c",
+      "pcm_sha": "f1f96214f06c65b956daa092801fda5a4aba7112da07fb1621d6a28d25fac86a"
+    },
+    {
+      "rate": 96000,
+      "channels": 2,
+      "bits": 24,
+      "pattern": "short-noise",
+      "frames_per_packet": 14,
+      "blocks": 3,
+      "wire_sha": "edcf4b21f1d9a56aa7adada49764405e70cd35ccb188aa9bc973f6c23769a0f9",
+      "pcm_sha": "65e07d1438c1fab9105ae3142958327a973e4895d091c038d5f65a044fa9564e"
+    }
+  ],
+  "rejected": [
+    [
+      48000,
+      1,
+      16,
+      "short-pcm"
+    ],
+    [
+      48000,
+      1,
+      16,
+      "empty"
+    ],
+    [
+      48000,
+      1,
+      16,
+      "pts-overflow"
+    ],
+    [
+      48000,
+      1,
+      16,
+      "bad-rate"
+    ],
+    [
+      48000,
+      1,
+      16,
+      "bad-ch"
+    ],
+    [
+      48000,
+      1,
+      16,
+      "bad-bits"
+    ],
+    [
+      48000,
+      1,
+      16,
+      "short-wire"
+    ],
+    [
+      48000,
+      1,
+      16,
+      "header-number"
+    ],
+    [
+      48000,
+      1,
+      16,
+      "header-rate"
+    ],
+    [
+      48000,
+      1,
+      16,
+      "header-reserved"
+    ],
+    [
+      48000,
+      1,
+      16,
+      "header-bits"
+    ],
+    [
+      48000,
+      1,
+      16,
+      "oversize"
+    ],
+    [
+      48000,
+      1,
+      16,
+      "frames-zero"
+    ],
+    [
+      48000,
+      1,
+      16,
+      "frames-excess"
+    ],
+    [
+      48000,
+      1,
+      24,
+      "short-pcm"
+    ],
+    [
+      48000,
+      1,
+      24,
+      "empty"
+    ],
+    [
+      48000,
+      1,
+      24,
+      "pts-overflow"
+    ],
+    [
+      48000,
+      1,
+      24,
+      "bad-rate"
+    ],
+    [
+      48000,
+      1,
+      24,
+      "bad-ch"
+    ],
+    [
+      48000,
+      1,
+      24,
+      "bad-bits"
+    ],
+    [
+      48000,
+      1,
+      24,
+      "short-wire"
+    ],
+    [
+      48000,
+      1,
+      24,
+      "header-number"
+    ],
+    [
+      48000,
+      1,
+      24,
+      "header-rate"
+    ],
+    [
+      48000,
+      1,
+      24,
+      "header-reserved"
+    ],
+    [
+      48000,
+      1,
+      24,
+      "header-bits"
+    ],
+    [
+      48000,
+      1,
+      24,
+      "oversize"
+    ],
+    [
+      48000,
+      1,
+      24,
+      "frames-zero"
+    ],
+    [
+      48000,
+      1,
+      24,
+      "frames-excess"
+    ],
+    [
+      48000,
+      1,
+      24,
+      "misaligned-24bit"
+    ],
+    [
+      48000,
+      2,
+      16,
+      "short-pcm"
+    ],
+    [
+      48000,
+      2,
+      16,
+      "empty"
+    ],
+    [
+      48000,
+      2,
+      16,
+      "pts-overflow"
+    ],
+    [
+      48000,
+      2,
+      16,
+      "bad-rate"
+    ],
+    [
+      48000,
+      2,
+      16,
+      "bad-ch"
+    ],
+    [
+      48000,
+      2,
+      16,
+      "bad-bits"
+    ],
+    [
+      48000,
+      2,
+      16,
+      "short-wire"
+    ],
+    [
+      48000,
+      2,
+      16,
+      "header-number"
+    ],
+    [
+      48000,
+      2,
+      16,
+      "header-rate"
+    ],
+    [
+      48000,
+      2,
+      16,
+      "header-reserved"
+    ],
+    [
+      48000,
+      2,
+      16,
+      "header-bits"
+    ],
+    [
+      48000,
+      2,
+      16,
+      "oversize"
+    ],
+    [
+      48000,
+      2,
+      16,
+      "frames-zero"
+    ],
+    [
+      48000,
+      2,
+      16,
+      "frames-excess"
+    ],
+    [
+      48000,
+      2,
+      24,
+      "short-pcm"
+    ],
+    [
+      48000,
+      2,
+      24,
+      "empty"
+    ],
+    [
+      48000,
+      2,
+      24,
+      "pts-overflow"
+    ],
+    [
+      48000,
+      2,
+      24,
+      "bad-rate"
+    ],
+    [
+      48000,
+      2,
+      24,
+      "bad-ch"
+    ],
+    [
+      48000,
+      2,
+      24,
+      "bad-bits"
+    ],
+    [
+      48000,
+      2,
+      24,
+      "short-wire"
+    ],
+    [
+      48000,
+      2,
+      24,
+      "header-number"
+    ],
+    [
+      48000,
+      2,
+      24,
+      "header-rate"
+    ],
+    [
+      48000,
+      2,
+      24,
+      "header-reserved"
+    ],
+    [
+      48000,
+      2,
+      24,
+      "header-bits"
+    ],
+    [
+      48000,
+      2,
+      24,
+      "oversize"
+    ],
+    [
+      48000,
+      2,
+      24,
+      "frames-zero"
+    ],
+    [
+      48000,
+      2,
+      24,
+      "frames-excess"
+    ],
+    [
+      48000,
+      2,
+      24,
+      "misaligned-24bit"
+    ],
+    [
+      96000,
+      1,
+      16,
+      "short-pcm"
+    ],
+    [
+      96000,
+      1,
+      16,
+      "empty"
+    ],
+    [
+      96000,
+      1,
+      16,
+      "pts-overflow"
+    ],
+    [
+      96000,
+      1,
+      16,
+      "bad-rate"
+    ],
+    [
+      96000,
+      1,
+      16,
+      "bad-ch"
+    ],
+    [
+      96000,
+      1,
+      16,
+      "bad-bits"
+    ],
+    [
+      96000,
+      1,
+      16,
+      "short-wire"
+    ],
+    [
+      96000,
+      1,
+      16,
+      "header-number"
+    ],
+    [
+      96000,
+      1,
+      16,
+      "header-rate"
+    ],
+    [
+      96000,
+      1,
+      16,
+      "header-reserved"
+    ],
+    [
+      96000,
+      1,
+      16,
+      "header-bits"
+    ],
+    [
+      96000,
+      1,
+      16,
+      "oversize"
+    ],
+    [
+      96000,
+      1,
+      16,
+      "frames-zero"
+    ],
+    [
+      96000,
+      1,
+      16,
+      "frames-excess"
+    ],
+    [
+      96000,
+      1,
+      24,
+      "short-pcm"
+    ],
+    [
+      96000,
+      1,
+      24,
+      "empty"
+    ],
+    [
+      96000,
+      1,
+      24,
+      "pts-overflow"
+    ],
+    [
+      96000,
+      1,
+      24,
+      "bad-rate"
+    ],
+    [
+      96000,
+      1,
+      24,
+      "bad-ch"
+    ],
+    [
+      96000,
+      1,
+      24,
+      "bad-bits"
+    ],
+    [
+      96000,
+      1,
+      24,
+      "short-wire"
+    ],
+    [
+      96000,
+      1,
+      24,
+      "header-number"
+    ],
+    [
+      96000,
+      1,
+      24,
+      "header-rate"
+    ],
+    [
+      96000,
+      1,
+      24,
+      "header-reserved"
+    ],
+    [
+      96000,
+      1,
+      24,
+      "header-bits"
+    ],
+    [
+      96000,
+      1,
+      24,
+      "oversize"
+    ],
+    [
+      96000,
+      1,
+      24,
+      "frames-zero"
+    ],
+    [
+      96000,
+      1,
+      24,
+      "frames-excess"
+    ],
+    [
+      96000,
+      1,
+      24,
+      "misaligned-24bit"
+    ],
+    [
+      96000,
+      2,
+      16,
+      "short-pcm"
+    ],
+    [
+      96000,
+      2,
+      16,
+      "empty"
+    ],
+    [
+      96000,
+      2,
+      16,
+      "pts-overflow"
+    ],
+    [
+      96000,
+      2,
+      16,
+      "bad-rate"
+    ],
+    [
+      96000,
+      2,
+      16,
+      "bad-ch"
+    ],
+    [
+      96000,
+      2,
+      16,
+      "bad-bits"
+    ],
+    [
+      96000,
+      2,
+      16,
+      "short-wire"
+    ],
+    [
+      96000,
+      2,
+      16,
+      "header-number"
+    ],
+    [
+      96000,
+      2,
+      16,
+      "header-rate"
+    ],
+    [
+      96000,
+      2,
+      16,
+      "header-reserved"
+    ],
+    [
+      96000,
+      2,
+      16,
+      "header-bits"
+    ],
+    [
+      96000,
+      2,
+      16,
+      "oversize"
+    ],
+    [
+      96000,
+      2,
+      16,
+      "frames-zero"
+    ],
+    [
+      96000,
+      2,
+      16,
+      "frames-excess"
+    ],
+    [
+      96000,
+      2,
+      24,
+      "short-pcm"
+    ],
+    [
+      96000,
+      2,
+      24,
+      "empty"
+    ],
+    [
+      96000,
+      2,
+      24,
+      "pts-overflow"
+    ],
+    [
+      96000,
+      2,
+      24,
+      "bad-rate"
+    ],
+    [
+      96000,
+      2,
+      24,
+      "bad-ch"
+    ],
+    [
+      96000,
+      2,
+      24,
+      "bad-bits"
+    ],
+    [
+      96000,
+      2,
+      24,
+      "short-wire"
+    ],
+    [
+      96000,
+      2,
+      24,
+      "header-number"
+    ],
+    [
+      96000,
+      2,
+      24,
+      "header-rate"
+    ],
+    [
+      96000,
+      2,
+      24,
+      "header-reserved"
+    ],
+    [
+      96000,
+      2,
+      24,
+      "header-bits"
+    ],
+    [
+      96000,
+      2,
+      24,
+      "oversize"
+    ],
+    [
+      96000,
+      2,
+      24,
+      "frames-zero"
+    ],
+    [
+      96000,
+      2,
+      24,
+      "frames-excess"
+    ],
+    [
+      96000,
+      2,
+      24,
+      "misaligned-24bit"
+    ]
+  ]
+}

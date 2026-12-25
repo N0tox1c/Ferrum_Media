@@ -1,0 +1,389 @@
+{
+  "result": "PASS",
+  "passed": 6,
+  "cases": [
+    {
+      "codec": "mpeg4",
+      "width": 64,
+      "height": 48,
+      "rate": "25",
+      "bframes": 0,
+      "frames": 8,
+      "kinds": "IPPPIPPP",
+      "chunks": [
+        1,
+        2,
+        7,
+        17,
+        4096
+      ],
+      "coded_sha256": "84c7f0bb0199d13de0995c96ad43413a878952bbc755d58a62998bdac8af723e",
+      "candidate_records_sha256": "224cccc07c436980b1d6b662cb1cd6a079084fb105b179aac91c33d8640045a4",
+      "positions": [
+        [
+          0,
+          1344
+        ],
+        [
+          1344,
+          9
+        ],
+        [
+          1353,
+          9
+        ],
+        [
+          1362,
+          75
+        ],
+        [
+          1437,
+          1345
+        ],
+        [
+          2782,
+          9
+        ],
+        [
+          2791,
+          21
+        ],
+        [
+          2812,
+          24
+        ]
+      ],
+      "oracle_picture_types": [
+        "I",
+        "P",
+        "P",
+        "P",
+        "I",
+        "P",
+        "P",
+        "P"
+      ]
+    },
+    {
+      "codec": "mpeg4",
+      "width": 96,
+      "height": 64,
+      "rate": "30000/1001",
+      "bframes": 2,
+      "frames": 11,
+      "kinds": "IPBBIBBIBBP",
+      "chunks": [
+        1,
+        2,
+        7,
+        17,
+        4096
+      ],
+      "coded_sha256": "c59f73f7c256bf287bd810af8660b1c56d434c5f5ca5a45f14234b71d1ad9409",
+      "candidate_records_sha256": "b268c9385a9ff41d164f3196de7a567cb5b9b08d7fdb5d8c9591160b8741d05f",
+      "positions": [
+        [
+          0,
+          1971
+        ],
+        [
+          1971,
+          747
+        ],
+        [
+          2718,
+          379
+        ],
+        [
+          3097,
+          331
+        ],
+        [
+          3428,
+          2115
+        ],
+        [
+          5543,
+          401
+        ],
+        [
+          5944,
+          391
+        ],
+        [
+          6335,
+          2129
+        ],
+        [
+          8464,
+          536
+        ],
+        [
+          9000,
+          476
+        ],
+        [
+          9476,
+          787
+        ]
+      ],
+      "oracle_picture_types": [
+        "I",
+        "P",
+        "B",
+        "B",
+        "I",
+        "B",
+        "B",
+        "I",
+        "B",
+        "B",
+        "P"
+      ]
+    },
+    {
+      "codec": "mpeg4",
+      "width": 128,
+      "height": 80,
+      "rate": "15",
+      "bframes": 1,
+      "frames": 7,
+      "kinds": "IPBIBIB",
+      "chunks": [
+        1,
+        2,
+        7,
+        17,
+        4096
+      ],
+      "coded_sha256": "01c9af641ad23b94d3eb4911e912db1f168319e6572cc90a159439ae5ce73a69",
+      "candidate_records_sha256": "dd4dc92291a0fec9d519767ae87dc7e3bce8d6bfff52117aadb8a27d6d0d7ab3",
+      "positions": [
+        [
+          0,
+          3251
+        ],
+        [
+          3251,
+          1622
+        ],
+        [
+          4873,
+          1032
+        ],
+        [
+          5905,
+          3273
+        ],
+        [
+          9178,
+          1058
+        ],
+        [
+          10236,
+          3493
+        ],
+        [
+          13729,
+          966
+        ]
+      ],
+      "oracle_picture_types": [
+        "I",
+        "P",
+        "B",
+        "I",
+        "B",
+        "I",
+        "B"
+      ]
+    },
+    {
+      "codec": "h263",
+      "width": 128,
+      "height": 96,
+      "rate": "25",
+      "bframes": 0,
+      "frames": 7,
+      "kinds": "IPPPIPP",
+      "chunks": [
+        1,
+        2,
+        7,
+        17,
+        4096
+      ],
+      "coded_sha256": "00d41711c3152266f4be0136bbc867327ee84d7f3e5164e1d0bd8aab08cd722e",
+      "candidate_records_sha256": "92b3d9ef7d3673ac3a20872b93da3b95b04fe85b1926acee6c55665068c5431b",
+      "positions": [
+        [
+          0,
+          4054
+        ],
+        [
+          4054,
+          1123
+        ],
+        [
+          5177,
+          1222
+        ],
+        [
+          6399,
+          1258
+        ],
+        [
+          7657,
+          3994
+        ],
+        [
+          11651,
+          1278
+        ],
+        [
+          12929,
+          1029
+        ]
+      ],
+      "oracle_picture_types": [
+        "I",
+        "P",
+        "P",
+        "P",
+        "I",
+        "P",
+        "P"
+      ]
+    },
+    {
+      "codec": "h263",
+      "width": 176,
+      "height": 144,
+      "rate": "15",
+      "bframes": 0,
+      "frames": 8,
+      "kinds": "IPPIPPIP",
+      "chunks": [
+        1,
+        2,
+        7,
+        17,
+        4096
+      ],
+      "coded_sha256": "27845c38b00d447e02c583f56827df6dc49fb658f5226d6ca83114d640d39e87",
+      "candidate_records_sha256": "72fcaebd1f9e8ce1715a66780754f79625fc52c363f4f6faf7d29576879bd299",
+      "positions": [
+        [
+          0,
+          6587
+        ],
+        [
+          6587,
+          2197
+        ],
+        [
+          8784,
+          2639
+        ],
+        [
+          11423,
+          6898
+        ],
+        [
+          18321,
+          2455
+        ],
+        [
+          20776,
+          2022
+        ],
+        [
+          22798,
+          7456
+        ],
+        [
+          30254,
+          1908
+        ]
+      ],
+      "oracle_picture_types": [
+        "I",
+        "P",
+        "P",
+        "I",
+        "P",
+        "P",
+        "I",
+        "P"
+      ]
+    },
+    {
+      "codec": "h263",
+      "width": 352,
+      "height": 288,
+      "rate": "30000/1001",
+      "bframes": 0,
+      "frames": 6,
+      "kinds": "IPPPIP",
+      "chunks": [
+        1,
+        2,
+        7,
+        17,
+        4096
+      ],
+      "coded_sha256": "4c72a3cb3f2f0b4cfa05719fecd7a26058d8eaaf07ff6b38e4efdae38bae23e1",
+      "candidate_records_sha256": "ee7b764781e6dd9a9a566c21e1b4ac02555ae5b1e854ebdce9b63c619dc9117b",
+      "positions": [
+        [
+          0,
+          13924
+        ],
+        [
+          13924,
+          4483
+        ],
+        [
+          18407,
+          3652
+        ],
+        [
+          22059,
+          4650
+        ],
+        [
+          26709,
+          14642
+        ],
+        [
+          41351,
+          4779
+        ]
+      ],
+      "oracle_picture_types": [
+        "I",
+        "P",
+        "P",
+        "P",
+        "I",
+        "P"
+      ]
+    }
+  ],
+  "rejected": [
+    "mpeg4:initial-garbage",
+    "mpeg4:truncated-vop",
+    "mpeg4:only-vop-no-vol",
+    "mpeg4:unsupported-s-vop",
+    "mpeg4:changed-vol",
+    "h263:initial-garbage",
+    "h263:truncated-header",
+    "h263:bad-marker",
+    "h263:zero-quantizer",
+    "h263:changed-geometry"
+  ],
+  "ffmpeg_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe_sha256": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "fixture_generator_sha256": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983",
+  "candidate_sha256": "7138759655c530d5e342b694b0bf0c10445f9b805bd9872aeb7cea7777d2889e"
+}

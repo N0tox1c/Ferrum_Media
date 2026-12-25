@@ -27,6 +27,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     adpcm_adx38::register(&mut b,budget)?;
     adpcm_argo39::register(&mut b,budget)?;
     adpcm_afc40::register(&mut b,budget)?;
+    adpcm_ima_mtf72::register(&mut b,budget)?;
     adpcm_aica41::register(&mut b,budget)?;
     adpcm_dtk42::register(&mut b,budget)?;
     adpcm_maxis43::register(&mut b,budget)?;
@@ -241,6 +242,7 @@ pub mod adpcm_yamaha14;
 pub mod adpcm_adx38;
 pub mod adpcm_argo39;
 pub mod adpcm_afc40;
+pub mod adpcm_ima_mtf72;
 pub mod adpcm_aica41;
 pub mod adpcm_dtk42;
 pub mod adpcm_maxis43;
@@ -517,3 +519,7 @@ pub mod g723_parser70;
 pub mod adx_parser70;
 
 pub mod image_parser71;
+
+pub mod dpx_xwd_parser72;
+
+pub mod qt8bps72;

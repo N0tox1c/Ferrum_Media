@@ -54,7 +54,7 @@ impl Config {
            !s.metadata().is_empty() || !s.side_data().is_empty(){return None}
         let mut c=Self::parse(s.extradata()?.as_slice())?;
         let p=s.params()?;let MediaParams::Audio(a)=&p.media else{return None};
-        if c.channels>2 && matches!(c.rate,32000|44100|48000) && p.coding!=c.coding(){c.pns=true;}
+        if c.channels>2 && c.rate>=11025 && p.coding!=c.coding(){c.pns=true;}
         if p.coding!=c.coding() || a.sample_rate_hz!=Some(c.rate) || a.channels!=Some(c.channels) ||
            a.sample_id.is_some_and(|s|s!=SampleId::F32Le) || a.packing.is_some_and(|s|s!=SamplePacking::Interleaved) ||
            s.time_base()!=Some(TimeBase::new(1,c.rate).ok()?){return None}Some(c)
@@ -151,6 +151,7 @@ mod tests{
             let c=Config::parse(&b).unwrap();
             assert_eq!(usize::from(c.channels),if cfg==12{8}else{usize::from(cfg)});
             assert!(c.decoder().is_ok());
+            if c.rate>=11025{let pns=Config{pns:true,..c};assert_ne!(pns.coding(),c.coding());assert!(pns.decoder().is_ok());}
             let mut extended=b.to_vec();extended.extend_from_slice(&[0x56,0xe5,0x00]);
             assert_eq!(Config::parse(&extended).unwrap().asc,b);
             for tail in [&[0x56,0xe5][..], &[0x56,0xe5,0x80], &[0x56,0xe5,0x01], &[0x56,0xe5,0,0]] {

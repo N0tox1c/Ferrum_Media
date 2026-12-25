@@ -1,0 +1,60 @@
+{
+  "profile": "H264 constrained baseline independent intra frames",
+  "passed": 4,
+  "binaries": {
+    "candidate": "bce05662a5191e9c717eff01831b5a1cb83ba57cc06aeb78e7ad03d192a0fcf7",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "fixture_generator_sha256": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983",
+  "cases": [
+    {
+      "shape": [
+        16,
+        16
+      ],
+      "qp": 20,
+      "preset": "ultrafast",
+      "samples": 384,
+      "packet_sha256": "f151d57945db7179c70d812bc69fb1c59ee18f6fca15b4d7e5080403397be46b",
+      "raw_sha256": "3d4497693bbdebafb36a958198982fca2a6c4b57933ceb02e9db7b23d9d8989a",
+      "result": "PASS"
+    },
+    {
+      "shape": [
+        32,
+        32
+      ],
+      "qp": 28,
+      "preset": "veryfast",
+      "samples": 1536,
+      "packet_sha256": "31670d4e77e12a4557ae1607d9b8f3af3dc7ed3548c98542caa84ad772a01627",
+      "raw_sha256": "11161bfb3ecf0931a756a3bd3dd58370efa35ccc7ed827b7ca8727596e4b245a",
+      "result": "PASS"
+    },
+    {
+      "shape": [
+        64,
+        48
+      ],
+      "qp": 20,
+      "preset": "medium",
+      "samples": 4608,
+      "packet_sha256": "f5841e0baf279630a5e7b573452e775260d10681b06c5d02c4471cef5a7944b4",
+      "raw_sha256": "843d8c9189c647a38409674d12ab531415c0a6a93078ca8d948f8a019aa5dcce",
+      "result": "PASS"
+    },
+    {
+      "shape": [
+        128,
+        96
+      ],
+      "qp": 35,
+      "preset": "fast",
+      "samples": 18432,
+      "packet_sha256": "a6d9e6e040e17b1b32f7f2e2c54887b78112be6643befa236498e67a36a8307a",
+      "raw_sha256": "9928d1839239b7acd47f623a5a138e7dd67ae6983341926d7269ca4d142fc19c",
+      "result": "PASS"
+    }
+  ]
+}

@@ -730,19 +730,19 @@ fn run(args:&[String])->Result<Vec<u8>> {
         return Ok(out);
     }
 
-    if args.len()==4&&args[0]=="h264-main-bpyramid-reconstruct71"{
+    if args.len()==4&&matches!(args[0].as_str(),"h264-main-bpyramid-reconstruct71"|"h264-high-bpyramid-reconstruct72"){
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad H264 width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad H264 height"))?;
         let n=args[3].parse::<usize>().map_err(|_|invalid("bad H264 count"))?;
         let input=read_bound(16*1024*1024)?;
-        return fm_r03_draft::h264_main_bpyramid71::fixture_reconstruct(w,h,n,&input);
+        return fm_r03_draft::h264_main_bpyramid71::fixture_reconstruct_flavor(w,h,n,&input,args[0]=="h264-high-bpyramid-reconstruct72");
     }
-    if args.len()==4&&args[0]=="h264-main-bpyramid-encode71"{
+    if args.len()==4&&matches!(args[0].as_str(),"h264-main-bpyramid-encode71"|"h264-high-bpyramid-encode72"){
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad H264 width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad H264 height"))?;
         let n=args[3].parse::<usize>().map_err(|_|invalid("bad H264 count"))?;
         let input=read_bound(16*1024*1024)?;
-        return fm_r03_draft::h264_main_bpyramid71::fixture(w,h,n,&input);
+        return fm_r03_draft::h264_main_bpyramid71::fixture_flavor(w,h,n,&input,args[0]=="h264-high-bpyramid-encode72");
     }
 
     if args.len()==4&&args[0]=="h264-main-b2-gop-reconstruct59"{
@@ -1029,6 +1029,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad DTK PTS"))?;
         let groups=args[4].parse::<usize>().map_err(|_|invalid("bad DTK packet groups"))?;
         return fm_r03_draft::adpcm_dtk42::fixture(rate,channels,pts,groups,&read_bound(fm_r03_draft::adpcm_dtk42::MAX_FIXTURE_BYTES)?);
+    }
+    if args.len()==5&&args[0]=="mtf-decode72"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad MTF rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad MTF channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad MTF PTS"))?;
+        let lane=args[4].parse::<usize>().map_err(|_|invalid("bad MTF packet lane bytes"))?;
+        return fm_r03_draft::adpcm_ima_mtf72::fixture(rate,channels,pts,lane,&read_bound(fm_r03_draft::adpcm_ima_mtf72::MAX_FIXTURE_BYTES)?);
     }
     if args.len()==5&&args[0]=="aica-decode41"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad AICA rate"))?;
@@ -1379,6 +1386,11 @@ fn run(args:&[String])->Result<Vec<u8>> {
     if args.len()==2&&args[0]=="gif-parse66"{
         let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad GIF parser chunk"))?;
         return fm_r03_draft::gif_parser66::fixture(chunk,&read_bound(16*1024*1024)?);
+    }
+    if args.len()==3&&args[0]=="raster-parse72"{
+        let kind=match args[1].as_str(){"dpx"=>fm_r03_draft::dpx_xwd_parser72::Kind::Dpx,"xwd"=>fm_r03_draft::dpx_xwd_parser72::Kind::Xwd,_=>return Err(invalid("bad raster parser kind"))};
+        let chunk=args[2].parse().map_err(|_|invalid("bad raster parser chunk"))?;
+        return fm_r03_draft::dpx_xwd_parser72::fixture(kind,chunk,&read_bound(32<<20)?);
     }
     if args.len()==3&&args[0]=="image-parse71"{
         let kind=match args[1].as_str(){"qoi"=>fm_r03_draft::image_parser71::Kind::Qoi,"pnm"=>fm_r03_draft::image_parser71::Kind::Pnm,_=>return Err(invalid("bad image parser kind"))};

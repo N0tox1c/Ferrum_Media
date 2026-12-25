@@ -1,0 +1,165 @@
+{
+  "profile": "dolby12-coded-48khz",
+  "binaries": {
+    "candidate": "7138759655c530d5e342b694b0bf0c10445f9b805bd9872aeb7cea7777d2889e",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "passed": 16,
+  "cases": [
+    {
+      "name": "ac3:decode:1:tones",
+      "result": "PASS",
+      "packets": 7,
+      "sha256": "a9431d457db40481960efdb9274bb931cb11306969db8f04e4192c93f1bcc359",
+      "channel_snr_db": [
+        75.825
+      ]
+    },
+    {
+      "name": "ac3:encode:1:tones",
+      "result": "PASS",
+      "packets": 7,
+      "sha256": "f188e1fb31cee133b9ef7c04eebe124a3ed7a4e0240495ea1471d5ac8eb4787c",
+      "channel_snr_db": [
+        82.185
+      ]
+    },
+    {
+      "name": "ac3:decode:1:chirp",
+      "result": "PASS",
+      "packets": 7,
+      "sha256": "b64d2f48bbc637bc1b27045cb91a777228b3b04089174ebd11a575d6c1b25a21",
+      "channel_snr_db": [
+        76.583
+      ]
+    },
+    {
+      "name": "ac3:encode:1:chirp",
+      "result": "PASS",
+      "packets": 7,
+      "sha256": "425b605ce64b60fc589cfd5b172bc83c111434f120d32f2487c7ee05521efdbe",
+      "channel_snr_db": [
+        49.964
+      ]
+    },
+    {
+      "name": "ac3:encode:1:transients",
+      "result": "PASS",
+      "packets": 7,
+      "sha256": "135e404c77f6d45ff34fd4fd6a52e5e48321bcd2f9b0f6cfee8969336a8aebbe",
+      "channel_snr_db": [
+        48.535
+      ]
+    },
+    {
+      "name": "ac3:encode:1:mix",
+      "result": "PASS",
+      "packets": 7,
+      "sha256": "4188c90fc9abbc0a72cda5546afa2aea7be05297dbae8ea96c1da262d1d3b78a",
+      "channel_snr_db": [
+        74.735
+      ]
+    },
+    {
+      "name": "ac3:decode:2:tones",
+      "result": "PASS",
+      "packets": 7,
+      "sha256": "e601d64d3eba73e65542e6adb630420e9dce98cb2a907d05073ee0cd837fd1cf",
+      "channel_snr_db": [
+        76.407,
+        76.519
+      ]
+    },
+    {
+      "name": "ac3:decode:2:chirp",
+      "result": "PASS",
+      "packets": 7,
+      "sha256": "56b223b8cabbbccd5dd0641d13c0f336f800a6cef95f820ef68ded6921d5db72",
+      "channel_snr_db": [
+        64.852,
+        61.252
+      ]
+    },
+    {
+      "name": "eac3:decode:1:tones",
+      "result": "PASS",
+      "packets": 7,
+      "sha256": "45b7f6e1a67ce106fa80dbe794f9e456f51787e784bff2f1f62b3fe12090eb64",
+      "channel_snr_db": [
+        75.817
+      ]
+    },
+    {
+      "name": "eac3:encode:1:tones",
+      "result": "PASS",
+      "packets": 7,
+      "sha256": "165572ae505d5a3e19f67ea0202ec7d0055fde2aacf1290ec76a8cd220d75539",
+      "channel_snr_db": [
+        71.767
+      ]
+    },
+    {
+      "name": "eac3:decode:1:chirp",
+      "result": "PASS",
+      "packets": 7,
+      "sha256": "da20e27ecabf059e5ed8ff431df253a9a51f98161d7dc256d5995c5ab5802a29",
+      "channel_snr_db": [
+        76.65
+      ]
+    },
+    {
+      "name": "eac3:encode:1:chirp",
+      "result": "PASS",
+      "packets": 7,
+      "sha256": "21231c07bb13030e3627363180517fca4adc981b4deb2b9cbf751aeb3405e19d",
+      "channel_snr_db": [
+        65.38
+      ]
+    },
+    {
+      "name": "eac3:decode:2:tones",
+      "result": "PASS",
+      "packets": 7,
+      "sha256": "b004a1bf246945935636e4b883df185f97b1354d2ae8b18da8edf31453eed749",
+      "channel_snr_db": [
+        76.227,
+        76.252
+      ]
+    },
+    {
+      "name": "eac3:encode:2:tones",
+      "result": "PASS",
+      "packets": 7,
+      "sha256": "85567226774329520386ecd929ae1b8712a028c826a33a99ea094f2105f2aae1",
+      "channel_snr_db": [
+        54.228,
+        47.37
+      ]
+    },
+    {
+      "name": "eac3:decode:2:chirp",
+      "result": "PASS",
+      "packets": 7,
+      "sha256": "6bf54ecb725538faff371e826aaaee143729f49522a06463ef7e7635b9e207f4",
+      "channel_snr_db": [
+        62.464,
+        58.141
+      ]
+    },
+    {
+      "name": "eac3:encode:2:chirp",
+      "result": "PASS",
+      "packets": 7,
+      "sha256": "c9fc9b581ea1438bf6ea7d76132b0c3e650d07a256fbba110d29bea47cd6f139",
+      "channel_snr_db": [
+        43.242,
+        41.303
+      ]
+    }
+  ],
+  "rejected": [
+    "stereo-ac3-encode",
+    "incomplete-encode-frame"
+  ]
+}
