@@ -1,4 +1,4 @@
-//! Native bounded DVD LPCM 16/24-bit packed mono/stereo audio access units.
+//! Native bounded DVD LPCM 16/20/24-bit packed mono/stereo audio access units.
 use fm_core::{Epoch, ErrorKind, Frame, MediaError, MemoryBudget, Packet, Result, SharedBytes, StreamDesc, StreamId, TimeBase, Timestamp};
 use fm_core::codec::{Decoder,Encoder,PullOutcome,SubmitStatus,PushOutcome};
 use fm_core::frame::{AudioDesc,AudioFrame,ChannelLayout,FrameAnnotations,PcmLayout};
@@ -20,13 +20,13 @@ fn state(s:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidState,s)}
 struct Spec{rate:u32,ch:u16,bytes:usize}
 impl Spec{
  fn new(rate:u32,ch:u16,bits:u8)->Option<Self>{
-  (matches!(rate,48000|96000)&&matches!(ch,1|2)&&matches!(bits,16|24)).then_some(Self{rate,ch,bytes:usize::from(bits/8)})
+  (matches!(rate,48000|96000)&&matches!(ch,1|2)&&matches!(bits,16|20|24)).then_some(Self{rate,ch,bytes:if bits==20{4}else{usize::from(bits/8)}})
  }
- fn sample(self)->SampleId{if self.bytes==2{SampleId::S16Le}else{SampleId::S24Le}}
+ fn sample(self)->SampleId{match self.bytes{2=>SampleId::S16Le,3=>SampleId::S24Le,4=>SampleId::S32Le,_=>unreachable!()}}
  fn layout(self)->ChannelLayout{if self.ch==1{ChannelLayout::Mono}else{ChannelLayout::Stereo}}
  fn clock(self)->TimeBase{TimeBase::new(1,self.rate).expect("checked LPCM rate")}
  fn pcm_len(self,n:usize)->usize{n*usize::from(self.ch)*self.bytes}
- fn wire_len(self,n:usize)->usize{self.pcm_len(n)+3}
+ fn wire_len(self,n:usize)->usize{if self.bytes==4{n*usize::from(self.ch)*5/2+3}else{self.pcm_len(n)+3}}
  fn valid_frames(self,n:usize)->bool{n>0&&n<=240&&(self.bytes==2||(n*usize::from(self.ch))%4==0)}
  fn count(self,b:&[u8])->Result<usize>{
   let stride=self.bytes*usize::from(self.ch);
@@ -34,21 +34,50 @@ impl Spec{
   let n=b.len()/stride;if !self.valid_frames(n){return Err(bad("DVD LPCM bounded aligned packet required"))}Ok(n)
  }
  fn header(self)->[u8;3]{
-  [0x0c,(if self.bytes==2{0}else{0x80})|(if self.rate==48000{0}else{0x10})|(self.ch as u8-1),0x80]
+  [0x0c,(match self.bytes{2=>0,3=>0x80,4=>0x40,_=>unreachable!()})|(if self.rate==48000{0}else{0x10})|(self.ch as u8-1),0x80]
  }
  fn extent(self,b:&[u8])->Result<usize>{
-  if b.len()<=3||b[..3]!=self.header(){return Err(bad("DVD LPCM canonical header required"))}self.count(&b[3..])
+  if b.len()<=3||b[..3]!=self.header(){return Err(bad("DVD LPCM canonical header required"))}
+  if self.bytes==4{
+   let len=b.len()-3;let stride=5*usize::from(self.ch);
+   if len%stride!=0{return Err(bad("DVD LPCM 20-bit packed group required"))}
+   let n=len/stride*2;
+   if !self.valid_frames(n){return Err(bad("DVD LPCM bounded aligned packet required"))}Ok(n)
+  }else{self.count(&b[3..])}
  }
  fn decode(self,b:&[u8])->Result<Vec<u8>>{
   let n=self.extent(b)?;let mut raw=Vec::with_capacity(self.pcm_len(n));
   if self.bytes==2{for p in b[3..].chunks_exact(2){raw.extend([p[1],p[0]]);}}
-  else{let lanes=2*usize::from(self.ch);for g in b[3..].chunks_exact(lanes*3){for i in 0..lanes{raw.extend([g[2*lanes+i],g[2*i+1],g[2*i]]);}}}
+  else if self.bytes==3{let lanes=2*usize::from(self.ch);for g in b[3..].chunks_exact(lanes*3){for i in 0..lanes{raw.extend([g[2*lanes+i],g[2*i+1],g[2*i]]);}}}
+  else{
+   let lanes=2*usize::from(self.ch);
+   for g in b[3..].chunks_exact(lanes*5/2){
+    for i in 0..lanes{
+     let msb=u16::from_be_bytes([g[2*i],g[2*i+1]]);
+     let low=(g[2*lanes+i/2]>>if i%2==0{4}else{0})&15;
+     // 20 bits stored left-aligned in the signed 32-bit lane, exactly as
+     // the external decoded reference. No low bits are invented.
+     let val=(u32::from(msb)<<16)|(u32::from(low)<<12);
+     raw.extend(val.to_le_bytes());
+    }
+   }
+  }
   Ok(raw)
  }
  fn encode(self,b:&[u8])->Result<Vec<u8>>{
   let n=self.count(b)?;let mut wire=Vec::with_capacity(self.wire_len(n));wire.extend(self.header());
   if self.bytes==2{for p in b.chunks_exact(2){wire.extend([p[1],p[0]]);}}
-  else{let lanes=2*usize::from(self.ch);for g in b.chunks_exact(lanes*3){for i in 0..lanes{wire.extend([g[3*i+2],g[3*i+1]]);}for i in 0..lanes{wire.push(g[3*i]);}}}
+  else if self.bytes==3{let lanes=2*usize::from(self.ch);for g in b.chunks_exact(lanes*3){for i in 0..lanes{wire.extend([g[3*i+2],g[3*i+1]]);}for i in 0..lanes{wire.push(g[3*i]);}}}
+  else{
+   let lanes=2*usize::from(self.ch);
+   for g in b.chunks_exact(lanes*4){
+    for i in 0..lanes{
+     if g[4*i]!=0||g[4*i+1]&15!=0{return Err(no("DVD LPCM 20-bit S32 low bits must be zero"))}
+     wire.extend([g[4*i+3],g[4*i+2]]);
+    }
+    for i in (0..lanes).step_by(2){wire.push((g[4*i+1]&0xf0)|(g[4*(i+1)+1]>>4));}
+   }
+  }
   Ok(wire)
  }
 
@@ -58,7 +87,7 @@ fn profile(c:&OpenConfig,dir:Direction)->Option<Spec>{
  if s.kind()!=MediaKind::Audio||s.codec_name()!="pcm_dvd"||c.direction()!=dir||c.threads()!=1
  ||c.options().is_some()||s.codec_tag().is_some()||s.extradata().is_some()||!s.metadata().is_empty()||!s.side_data().is_empty(){return None}
  let p=s.params()?;let MediaParams::Audio(a)=&p.media else{return None};
- let bits=match a.sample_id?{SampleId::S16Le=>16,SampleId::S24Le=>24,_=>return None};
+ let bits=match a.sample_id?{SampleId::S16Le=>16,SampleId::S24Le=>24,SampleId::S32Le=>20,_=>return None};
  let spec=Spec::new(a.sample_rate_hz?,a.channels?,bits)?;
  (p.coding==Default::default()&&s.time_base()==Some(spec.clock())&&a.packing==Some(SamplePacking::Interleaved)).then_some(spec)
 }
@@ -136,7 +165,7 @@ fn frame(b:&MemoryBudget,s:Spec,t:i64,bytes:&[u8])->Result<Frame>{
  Ok(Frame::Audio(AudioFrame::with_typed_annotations(StreamId(0),Epoch(0),Some(Timestamp::new(t,s.clock())),AudioDesc{rate:s.rate,channels:s.layout(),samples_per_channel:n,packing:PcmLayout::Interleaved},s.sample(),SharedBytes::copy_from_slice(b,bytes)?,FrameAnnotations::new(Some(Timestamp::new(n as i64,s.clock())),Default::default())?)?))
 }
 pub fn fixture(rate:u32,ch:u16,bits:u8,pts:i64,n:usize,input:&[u8],encode:bool)->Result<Vec<u8>>{
- let s=Spec::new(rate,ch,bits).ok_or_else(||no("DVD LPCM 16/24-bit mono/stereo supported rates only"))?;
+ let s=Spec::new(rate,ch,bits).ok_or_else(||no("DVD LPCM 16/20/24-bit mono/stereo supported rates only"))?;
  if !s.valid_frames(n){return Err(bad("DVD LPCM fixture packet frames"))}
  let len=if encode{s.pcm_len(n)}else{s.wire_len(n)};
  if input.is_empty()||input.len()>MAX_FIXTURE_BYTES||input.len()%len!=0{return Err(bad("DVD LPCM exact whole blocks required"))}
@@ -178,6 +207,17 @@ mod tests{
  }}}
  let s=Spec::new(48000,1,24).unwrap();let b=[0x11,0x22,0x33,0x44,0x55,0x66,0x77,0x88,0x99,0xaa,0xbb,0xcc];
  assert_eq!(s.encode(&b).unwrap(),[0x0c,0x80,0x80,0x33,0x22,0x66,0x55,0x11,0x44,0x99,0x88,0xcc,0xbb,0x77,0xaa]);assert!(s.encode(&b[..9]).is_err());
+ }
+ #[test]fn exact_20_bit_alignment_and_wire(){
+ for r in [48000,96000]{for ch in [1,2]{
+ let s=Spec::new(r,ch,20).unwrap();let vals=[-524288i32,-1,0,524287];
+ let b=(0..4*usize::from(ch)).flat_map(|i|(vals[i%4]<<12).to_le_bytes()).collect::<Vec<_>>();
+ let w=s.encode(&b).unwrap();assert_eq!(s.decode(&w).unwrap(),b);assert_eq!(w[1]&0xc0,0x40);assert_eq!(w.len(),s.wire_len(4));
+ let mut low=b.clone();low[0]=1;assert!(s.encode(&low).is_err());let mut low=b.clone();low[1]|=1;assert!(s.encode(&low).is_err());
+ assert!(s.decode(&w[..w.len()-1]).is_err());assert!(s.encode(&b[..b.len()-4]).is_err());
+ }}
+ let s=Spec::new(48000,1,20).unwrap();let b=[0,0,0,128,0,240,255,255,0,0,0,0,0,240,255,127];
+ assert_eq!(s.encode(&b).unwrap(),[0x0c,0x40,0x80,0x80,0,0xff,0xff,0x0f,0,0,0x7f,0xff,0x0f]);
  }
  #[test]fn pressure_quota_and_reset(){
  let s=Spec::new(48000,1,16).unwrap();let b=MemoryBudget::new(4096);

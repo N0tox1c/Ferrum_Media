@@ -45,7 +45,7 @@ def main():
      for label,mode,rr,cc,bb,pts,frames,data in [
       ('short-pcm','encode',rate,ch,bits,0,n,raw[:-1]),('empty','encode',rate,ch,bits,0,n,b''),
       ('pts-overflow','encode',rate,ch,bits,2**63-1,n,raw),('bad-rate','encode',rate+1,ch,bits,0,n,raw),
-      ('bad-ch','encode',rate,3,bits,0,n,raw),('bad-bits','encode',rate,ch,20,0,n,raw),
+      ('bad-ch','encode',rate,3,bits,0,n,raw),('bad-bits','encode',rate,ch,28,0,n,raw),
       ('short-wire','decode',rate,ch,bits,0,n,wire[:-1]),('header-number','decode',rate,ch,bits,0,n,bytes([wire[0]^1])+wire[1:]),
       ('header-rate','decode',rate,ch,bits,0,n,wire[:1]+bytes([wire[1]^0x10])+wire[2:]),
       ('header-reserved','decode',rate,ch,bits,0,n,wire[:2]+bytes([wire[2]|1])+wire[3:]),

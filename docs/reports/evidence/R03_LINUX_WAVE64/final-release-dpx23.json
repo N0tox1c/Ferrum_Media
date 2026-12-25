@@ -1,0 +1,225 @@
+{
+  "status": "PASS_BOUNDED",
+  "candidate_sha256": "3874906665b8b18545c0379b39ae1ee1afdb726d70e9372ae4a1b8acd68a0c15",
+  "reference_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "reference_version": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "passed": 18,
+  "cases": [
+    {
+      "fmt": "gray",
+      "size": [
+        1,
+        1
+      ],
+      "pattern": "ramp",
+      "bytes_per_direction": 1,
+      "wire_identical": false,
+      "big_endian_header_verified": true,
+      "raster_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "fmt": "gray",
+      "size": [
+        41,
+        7
+      ],
+      "pattern": "ramp",
+      "bytes_per_direction": 287,
+      "wire_identical": false,
+      "big_endian_header_verified": true,
+      "raster_sha256": "867367a7b480a1eecf2b03bdc7e3337776537a115586c83ebffd5dbd8a50b909"
+    },
+    {
+      "fmt": "gray",
+      "size": [
+        255,
+        2
+      ],
+      "pattern": "flat",
+      "bytes_per_direction": 510,
+      "wire_identical": false,
+      "big_endian_header_verified": true,
+      "raster_sha256": "e3b4c482ba19336f28399a2a3b8e1fc48668aa5f3bf4d33fd47ebaf788c57ea3"
+    },
+    {
+      "fmt": "gray",
+      "size": [
+        256,
+        2
+      ],
+      "pattern": "flat",
+      "bytes_per_direction": 512,
+      "wire_identical": false,
+      "big_endian_header_verified": true,
+      "raster_sha256": "93e4792439d6f59ece138ea0a9afed301918d1e04b3cfb43afcec7dcbac8ae7d"
+    },
+    {
+      "fmt": "gray",
+      "size": [
+        513,
+        3
+      ],
+      "pattern": "runs",
+      "bytes_per_direction": 1539,
+      "wire_identical": false,
+      "big_endian_header_verified": true,
+      "raster_sha256": "d622669a0717406bfcc5c65b0a08d2870af4e6d47c02e58d86a35f505f671e81"
+    },
+    {
+      "fmt": "gray",
+      "size": [
+        4096,
+        1
+      ],
+      "pattern": "runs",
+      "bytes_per_direction": 4096,
+      "wire_identical": false,
+      "big_endian_header_verified": true,
+      "raster_sha256": "bd31d3ed601747ff077bd49a8657ec698c51c719a5d57978c925c9080e9d9311"
+    },
+    {
+      "fmt": "rgb24",
+      "size": [
+        1,
+        1
+      ],
+      "pattern": "ramp",
+      "bytes_per_direction": 3,
+      "wire_identical": false,
+      "big_endian_header_verified": true,
+      "raster_sha256": "29585a328e6963146ff4dca23477c5019c8e80fbf9455ea96a63e91b4cefb14d"
+    },
+    {
+      "fmt": "rgb24",
+      "size": [
+        41,
+        7
+      ],
+      "pattern": "ramp",
+      "bytes_per_direction": 861,
+      "wire_identical": false,
+      "big_endian_header_verified": true,
+      "raster_sha256": "ac9957dc8042efa559aabec93e0977d0d270fb661f1616b47882bef878b0a384"
+    },
+    {
+      "fmt": "rgb24",
+      "size": [
+        255,
+        2
+      ],
+      "pattern": "flat",
+      "bytes_per_direction": 1530,
+      "wire_identical": false,
+      "big_endian_header_verified": true,
+      "raster_sha256": "d702c70c00fcf526c059adb2c992febd7102d5b08d624d71ac11ab55e60a6543"
+    },
+    {
+      "fmt": "rgb24",
+      "size": [
+        256,
+        2
+      ],
+      "pattern": "flat",
+      "bytes_per_direction": 1536,
+      "wire_identical": false,
+      "big_endian_header_verified": true,
+      "raster_sha256": "171bb975f326aaccb8a2182ac6d9b944a4f1f26075c47170f09791678009e0a9"
+    },
+    {
+      "fmt": "rgb24",
+      "size": [
+        513,
+        3
+      ],
+      "pattern": "runs",
+      "bytes_per_direction": 4617,
+      "wire_identical": false,
+      "big_endian_header_verified": true,
+      "raster_sha256": "38bcce3a5e762d9110916dab141f318240831d22950b912cd10e9bc3354e4456"
+    },
+    {
+      "fmt": "rgb24",
+      "size": [
+        4096,
+        1
+      ],
+      "pattern": "runs",
+      "bytes_per_direction": 12288,
+      "wire_identical": false,
+      "big_endian_header_verified": true,
+      "raster_sha256": "d9d594c29e733bed02f57f512e49cba36936552f136a68b66ba052494d6dfe18"
+    },
+    {
+      "fmt": "rgba",
+      "size": [
+        1,
+        1
+      ],
+      "pattern": "ramp",
+      "bytes_per_direction": 4,
+      "wire_identical": false,
+      "big_endian_header_verified": true,
+      "raster_sha256": "ca2bc5f545f46ad0196fde417589212ede2f2653b88922903473c8c0fa0815c1"
+    },
+    {
+      "fmt": "rgba",
+      "size": [
+        41,
+        7
+      ],
+      "pattern": "ramp",
+      "bytes_per_direction": 1148,
+      "wire_identical": false,
+      "big_endian_header_verified": true,
+      "raster_sha256": "a0838d05293302239f0eddd8226c68e8b62273168081b544f9d1180064f74f68"
+    },
+    {
+      "fmt": "rgba",
+      "size": [
+        255,
+        2
+      ],
+      "pattern": "flat",
+      "bytes_per_direction": 2040,
+      "wire_identical": false,
+      "big_endian_header_verified": true,
+      "raster_sha256": "048ecb6a3ae123cd3ca36cada24272413ec939b3aaa06ec9859987ee94e64821"
+    },
+    {
+      "fmt": "rgba",
+      "size": [
+        256,
+        2
+      ],
+      "pattern": "flat",
+      "bytes_per_direction": 2048,
+      "wire_identical": false,
+      "big_endian_header_verified": true,
+      "raster_sha256": "3bd45ff9c52fc024a2e9919b7c91cdb530b1f7453aaf57d828703768705c09c7"
+    },
+    {
+      "fmt": "rgba",
+      "size": [
+        513,
+        3
+      ],
+      "pattern": "runs",
+      "bytes_per_direction": 6156,
+      "wire_identical": false,
+      "big_endian_header_verified": true,
+      "raster_sha256": "e641e6502655f9967cca17d8b2f7b7868d1e87aa1c3b270a9d93a242504cb371"
+    },
+    {
+      "fmt": "rgba",
+      "size": [
+        4096,
+        1
+      ],
+      "pattern": "runs",
+      "bytes_per_direction": 16384,
+      "wire_identical": false,
+      "big_endian_header_verified": true,
+      "raster_sha256": "c35d017990d16a760b3c8ab86ffb5915decaa1ce7760005e17be624435260b79"
+    }
+  ]
+}

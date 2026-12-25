@@ -90,6 +90,11 @@ impl Session{
     fn new(c:Config,budget:MemoryBudget)->Result<Self>{Ok(Self{c,e:c.backend()?,budget,out:None,drain:false,failed:false,next_input:None,origin:None,coded_blocks:0,tail_emitted:false})}
     fn packet(&self,data:&[u8],pts:i64,tail:bool)->Result<Packet>{
         self.c.validate(data)?;
+        if self.c.rate==44100{
+            let i=(self.coded_blocks%49)as usize;
+            let size=1670+2*(((i+1)*45)/49-(i*45)/49);
+            if data.len()!=size{return Err(state("Dolby 44.1 kHz fractional coded frame cadence"))}
+        }
         let (stream,epoch,_)=self.origin.ok_or_else(||state("Dolby origin absent"))?;
         let t=Timestamp::new(pts,self.c.base);
         let mut annotations=PacketAnnotations::default();

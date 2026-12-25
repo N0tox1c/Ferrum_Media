@@ -1,0 +1,4 @@
+patching file src/encoder.rs
+patching file src/encoder.rs
+patching file src/eac3/encoder.rs
+PASS: predecessor and current strict diffs zero-fuzz from same pristine source, replay bytes exact against immutable HEAD and frozen patch; exactly src/encoder.rs and src/eac3/encoder.rs changed; Cargo.lock byte-identical to prior HEAD and receipt.

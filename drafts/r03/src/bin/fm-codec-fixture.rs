@@ -1223,6 +1223,16 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
         return fm_r03_draft::hevc_b32::fixture_decode(w,h,n,&read_bound(16*1024*1024)?);
     }
+    if args.len()==4&&args[0]=="hevc-rext-intra64"{
+        let w=args[2].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[3].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        return fm_r03_draft::hevc_rext64::fixture(&args[1],w,h,&read_bound(16*1024*1024)?);
+    }
+    if args.len()==4&&args[0]=="hevc-rext-reconstruct64"{
+        let w=args[2].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[3].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        return fm_r03_draft::hevc_rext64::fixture_reconstruct(&args[1],w,h,&read_bound(16*1024*1024)?);
+    }
     if args.len()==4&&args[0]=="vp8-altref-decode63"{
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
@@ -1267,6 +1277,10 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let band=match args[1].as_str(){"nb"=>fm_r03_draft::amr_parser63::Band::Narrow,"wb"=>fm_r03_draft::amr_parser63::Band::Wide,_=>return Err(invalid("bad AMR band"))};
         let chunk=args[2].parse::<usize>().map_err(|_|invalid("bad AMR parser chunk"))?;
         return fm_r03_draft::amr_parser63::fixture(band,chunk,&read_bound(16*1024*1024)?);
+    }
+    if args.len()==2&&args[0]=="dirac-parse64"{
+        let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad VC-2 parser chunk"))?;
+        return fm_r03_draft::dirac_parser64::fixture(chunk,&read_bound(16*1024*1024)?);
     }
     if args.len()==2&&args[0]=="webp-parse62"{
         let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad WebP parser chunk"))?;

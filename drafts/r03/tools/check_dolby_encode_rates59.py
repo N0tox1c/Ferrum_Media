@@ -55,7 +55,7 @@ def main():
                 ts,d,lead,tail,n=struct.unpack_from('>qIIII',stream,pos);pos+=24
                 need((ts,d,lead,tail)==(T+i*N-256,N,256 if i==0 else 0,1280 if i==6 else 0),'timing/trim mismatch')
                 pk.append(stream[pos:pos+n]);pos+=n
-                need(n==2304 if rate==32000 else n in (1670,1672),'frame byte budget')
+                need(n==(2304 if rate==32000 else 1670+2*(((i+1)*45)//49-(i*45)//49)),'frame byte budget/cadence')
             need(pos==len(stream),'trailing/short encoder data');data=b''.join(pk)
             meta=json.loads(run([fp,'-v','error','-f',codec,'-show_streams','-show_packets','-of','json','-'],data))
             st=meta['streams'][0];need(st['codec_name']==codec and st['channels']==ch and int(st['sample_rate'])==rate,'oracle stream identity')

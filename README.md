@@ -980,3 +980,16 @@ R03 Rust tests, 20,751/20,751 checks (7,708 groups +13,043 separately
 counted rejects); independent audit PASS, exact zero-fuzz MP3 patch
 replay and lock chain verified. Full R03 OPEN.
 See [Wave63 report](docs/reports/R03_PREPARATION_63.md).
+
+### R03 mainstream and professional codec wave 64 (isolated)
+
+299 mapped FFmpeg codec directions / 415 registered native profiles
+(302 unique directions including PSX, CSCD and VBLE native-only E),
+31 parser and 34 BSF. DVD LPCM20 D/E, exact AC3/EAC3 44.1kHz CBR384
+cadence (same-version oxideav-ac3 audited patch), VBLE lossless D/E
+(+1 mapped direction), HEVC RExt 12-bit 420/444 intra E (42210 excluded),
+VC-2 HQ Dirac structural parser (+1). Core/prior MP4 clip unchanged.
+Linux debug/release each 663/663 Rust tests, 21,171/21,171 checks
+(7,834 groups +13,337 separately counted rejects); independent audit
+PASS, exact prior/current Dolby patch replay and unchanged lock.
+Full R03 OPEN. See [Wave64 report](docs/reports/R03_PREPARATION_64.md).

@@ -2,6 +2,7 @@
 from hashlib import sha256
 import json
 import difflib
+import re
 from pathlib import Path
 import tomllib
 
@@ -118,6 +119,50 @@ def verify():
         must(h(vendor/path) == h(patched/path), "Wave63 unexpected source change " + path)
     for path in ("Cargo.toml", "Cargo.toml.orig", "LICENSE", "LICENSE-libm.txt", "README.md", "UNSAFE.md"):
         must(h(vendor/path) == h(patched/path), "Wave63 unexpected upstream metadata change " + path)
+    dolby = json.loads((base / "wave64-dolby-patch.json").read_text())
+    must(dolby["prior_lock_sha256"] == mp3["lock_sha256"] == dolby["lock_sha256"] == h(root/"Cargo.lock"), "Wave64 unchanged dependency lock")
+    must((dolby["name"],dolby["version"]) == ("oxideav-ac3","0.0.11"), "Wave64 Dolby identity")
+    row = next(r for r in packages if (r["name"],r["version"]) == ("oxideav-ac3","0.0.11"))
+    must(not row["locked_registry"] and (row["registry_archive_sha256"], row["vendor_manifest_sha256"]) == (dolby["archive_sha256"],dolby["vendor_manifest_sha256"]), "Wave64 Dolby pristine admission")
+    vendor = root/"vendor"/"oxideav-ac3-0.0.11"
+    patched = root/"patches"/"oxideav-ac3"
+    changed = dolby["changed_files"]
+    must([f["path"] for f in changed] == ["src/encoder.rs","src/eac3/encoder.rs"], "Wave64 Dolby changed paths")
+    old_diff = base/"wave60-oxideav-ac3.strict.diff"
+    must(h(old_diff) == dolby["prior_strict_diff_sha256"], "Wave64 Dolby predecessor patch digest")
+    # Replay the archived single-file Wave60 patch exactly (no line-offset or
+    # context fuzz). The previous file SHA must be reproduced from the pristine file.
+    original = (vendor/"src/encoder.rs").read_text().splitlines(keepends=True)
+    lines = old_diff.read_text().splitlines(keepends=True)
+    must(lines[:2] == ["--- a/src/encoder.rs\n","+++ b/src/encoder.rs\n"], "Wave60 Dolby predecessor file")
+    pos=0; replay=[]
+    for line in lines[2:]:
+        if line.startswith("@@"):
+            match=re.match(r"^@@ -(\d+)(?:,\d+)? \+\d+(?:,\d+)? @@",line)
+            must(match is not None, "Wave60 Dolby predecessor hunk")
+            start=int(match.group(1))-1
+            must(start>=pos, "Wave60 Dolby predecessor hunk order")
+            replay.extend(original[pos:start]);pos=start
+        elif line.startswith((" ","-")):
+            must(pos<len(original) and original[pos]==line[1:], "Wave60 Dolby predecessor context")
+            if line[0]==" ":replay.append(line[1:])
+            pos+=1
+        elif line.startswith("+"):replay.append(line[1:])
+        else:must(False,"Wave60 Dolby predecessor unexpected diff line")
+    replay.extend(original[pos:])
+    must(sha256("".join(replay).encode()).hexdigest()==changed[0]["prior_sha256"] and changed[1]["prior_sha256"]==changed[1]["pristine_sha256"], "Wave64 Dolby predecessor file receipt")
+    exact_diffs=[]
+    for f in changed:
+        path=f["path"]
+        must(h(vendor/path)==f["pristine_sha256"] and h(patched/path)==f["sha256"], "Wave64 Dolby changed file receipt")
+        exact_diffs.extend(difflib.unified_diff((vendor/path).read_text().splitlines(keepends=True),(patched/path).read_text().splitlines(keepends=True),fromfile="a/"+path,tofile="b/"+path))
+    diff_path=root/"patches"/"oxideav-ac3.strict.diff"
+    must(diff_path.read_bytes()=="".join(exact_diffs).encode() and h(diff_path)==dolby["strict_diff_sha256"], "Wave64 Dolby exact pristine diff")
+    vendor_src={f.relative_to(vendor).as_posix() for f in (vendor/"src").rglob("*") if f.is_file()}
+    patch_src={f.relative_to(patched).as_posix() for f in (patched/"src").rglob("*") if f.is_file()}
+    must(vendor_src == patch_src,"Wave64 Dolby pristine source inventory")
+    for path in patch_src - {f["path"] for f in changed}:
+        must(h(vendor/path)==h(patched/path),"Wave64 unexpected Dolby source change "+path)
     patch_map = {p["name"]: p for p in wave21["local_patch_admissions"] + wave21["local_patch_updates"]}
     for patch in wave23["local_patch_updates"]:
         old = patch_map.get(patch["name"])

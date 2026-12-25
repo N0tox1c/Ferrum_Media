@@ -1582,10 +1582,15 @@ impl Eac3Encoder {
         let mut payload = Vec::<u8>::with_capacity(self.layout_total_frame_bytes());
         // Snapshot the layout once so we don't borrow self while
         // calling emit_substream.
-        let substreams: Vec<SubstreamLayout> = match &self.layout {
+        let mut substreams: Vec<SubstreamLayout> = match &self.layout {
             Layout::Indep(s) => vec![s.clone()],
             Layout::Pair { indep, dep } => vec![indep.clone(), dep.clone()],
         };
+        // The independent six-block 384 kb/s profile also needs fractional
+        // 16-bit word cadence at 44.1 kHz. Set its bit budget and frmsiz together.
+        if self.fscod == 1 && n_per == 1536 && substreams.len() == 1 && substreams[0].kbps == 384 {
+            substreams[0].frame_bytes = crate::encoder::cbr_44100_384_frame_bytes(self.frames_emitted);
+        }
         for (sub_idx, sub) in substreams.iter().enumerate() {
             let bytes = self.emit_substream(sub_idx, sub, &frame_pcm)?;
             payload.extend_from_slice(&bytes);

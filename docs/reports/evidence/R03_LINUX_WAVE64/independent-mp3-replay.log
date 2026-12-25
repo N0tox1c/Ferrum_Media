@@ -1,0 +1,2 @@
+patching file src/lib.rs
+PASS: exact zero-fuzz replay, copied code files byte-equal, only src/lib.rs changed; lock exact two fields removed, same package version and registry manifest receipt.

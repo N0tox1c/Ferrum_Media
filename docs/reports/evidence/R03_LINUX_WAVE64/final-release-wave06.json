@@ -1,0 +1,459 @@
+{
+  "scope": "Wave06 bounded native profiles only",
+  "binary_sha256": {
+    "candidate": "3874906665b8b18545c0379b39ae1ee1afdb726d70e9372ae4a1b8acd68a0c15",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "pillow_fixture_generator_version": "13.0.0",
+  "cases": [
+    {
+      "name": "mjpeg:gray",
+      "result": "PASS",
+      "checks": [
+        {
+          "dimensions": [
+            1,
+            1
+          ],
+          "native_bytes": 311,
+          "reference_fixture_bytes": 160,
+          "native_idct_agreement": {
+            "max_abs": 0,
+            "rms": 0.0
+          },
+          "native_encode_distortion": {
+            "max_abs": 0,
+            "rms": 0.0
+          },
+          "external_idct_agreement": {
+            "max_abs": 0,
+            "rms": 0.0
+          }
+        },
+        {
+          "dimensions": [
+            17,
+            11
+          ],
+          "native_bytes": 352,
+          "reference_fixture_bytes": 198,
+          "native_idct_agreement": {
+            "max_abs": 0,
+            "rms": 0.0
+          },
+          "native_encode_distortion": {
+            "max_abs": 1,
+            "rms": 0.5940885257860046
+          },
+          "external_idct_agreement": {
+            "max_abs": 1,
+            "rms": 0.14625448482542613
+          }
+        },
+        {
+          "dimensions": [
+            64,
+            40
+          ],
+          "native_bytes": 1061,
+          "reference_fixture_bytes": 612,
+          "native_idct_agreement": {
+            "max_abs": 1,
+            "rms": 0.0625
+          },
+          "native_encode_distortion": {
+            "max_abs": 9,
+            "rms": 1.4265890263141658
+          },
+          "external_idct_agreement": {
+            "max_abs": 1,
+            "rms": 0.1479019945774904
+          }
+        }
+      ],
+      "fixture_generator": "Pillow grayscale JPEG"
+    },
+    {
+      "name": "mjpeg:yuv444p",
+      "result": "PASS",
+      "checks": [
+        {
+          "dimensions": [
+            1,
+            1
+          ],
+          "native_bytes": 325,
+          "reference_fixture_bytes": 190,
+          "native_idct_agreement": {
+            "max_abs": 0,
+            "rms": 0.0
+          },
+          "native_encode_distortion": {
+            "max_abs": 0,
+            "rms": 0.0
+          },
+          "external_idct_agreement": {
+            "max_abs": 0,
+            "rms": 0.0
+          }
+        },
+        {
+          "dimensions": [
+            17,
+            11
+          ],
+          "native_bytes": 589,
+          "reference_fixture_bytes": 329,
+          "native_idct_agreement": {
+            "max_abs": 1,
+            "rms": 0.11170370790654759
+          },
+          "native_encode_distortion": {
+            "max_abs": 12,
+            "rms": 2.2495790852081776
+          },
+          "external_idct_agreement": {
+            "max_abs": 1,
+            "rms": 0.14625448482542613
+          }
+        },
+        {
+          "dimensions": [
+            64,
+            40
+          ],
+          "native_bytes": 3493,
+          "reference_fixture_bytes": 1519,
+          "native_idct_agreement": {
+            "max_abs": 1,
+            "rms": 0.10825317547305482
+          },
+          "native_encode_distortion": {
+            "max_abs": 14,
+            "rms": 2.566993012261623
+          },
+          "external_idct_agreement": {
+            "max_abs": 1,
+            "rms": 0.1301041249666333
+          }
+        }
+      ],
+      "fixture_generator": "pinned FFmpeg9.1"
+    },
+    {
+      "name": "mjpeg:yuv422p",
+      "result": "PASS",
+      "checks": [
+        {
+          "dimensions": [
+            1,
+            1
+          ],
+          "native_bytes": 327,
+          "reference_fixture_bytes": 190,
+          "native_idct_agreement": {
+            "max_abs": 0,
+            "rms": 0.0
+          },
+          "native_encode_distortion": {
+            "max_abs": 0,
+            "rms": 0.0
+          },
+          "external_idct_agreement": {
+            "max_abs": 0,
+            "rms": 0.0
+          }
+        },
+        {
+          "dimensions": [
+            17,
+            11
+          ],
+          "native_bytes": 525,
+          "reference_fixture_bytes": 300,
+          "native_idct_agreement": {
+            "max_abs": 1,
+            "rms": 0.12483755678647185
+          },
+          "native_encode_distortion": {
+            "max_abs": 14,
+            "rms": 2.2209159219717285
+          },
+          "external_idct_agreement": {
+            "max_abs": 1,
+            "rms": 0.12483755678647185
+          }
+        },
+        {
+          "dimensions": [
+            64,
+            40
+          ],
+          "native_bytes": 2248,
+          "reference_fixture_bytes": 1067,
+          "native_idct_agreement": {
+            "max_abs": 1,
+            "rms": 0.09682458365518543
+          },
+          "native_encode_distortion": {
+            "max_abs": 14,
+            "rms": 2.2412590630045424
+          },
+          "external_idct_agreement": {
+            "max_abs": 1,
+            "rms": 0.1390537216330437
+          }
+        }
+      ],
+      "fixture_generator": "pinned FFmpeg9.1"
+    },
+    {
+      "name": "mjpeg:yuv420p",
+      "result": "PASS",
+      "checks": [
+        {
+          "dimensions": [
+            1,
+            1
+          ],
+          "native_bytes": 330,
+          "reference_fixture_bytes": 188,
+          "native_idct_agreement": {
+            "max_abs": 0,
+            "rms": 0.0
+          },
+          "native_encode_distortion": {
+            "max_abs": 0,
+            "rms": 0.0
+          },
+          "external_idct_agreement": {
+            "max_abs": 0,
+            "rms": 0.0
+          }
+        },
+        {
+          "dimensions": [
+            17,
+            11
+          ],
+          "native_bytes": 459,
+          "reference_fixture_bytes": 267,
+          "native_idct_agreement": {
+            "max_abs": 1,
+            "rms": 0.11644450194791639
+          },
+          "native_encode_distortion": {
+            "max_abs": 13,
+            "rms": 1.86402153184625
+          },
+          "external_idct_agreement": {
+            "max_abs": 1,
+            "rms": 0.11644450194791639
+          }
+        },
+        {
+          "dimensions": [
+            64,
+            40
+          ],
+          "native_bytes": 1772,
+          "reference_fixture_bytes": 871,
+          "native_idct_agreement": {
+            "max_abs": 1,
+            "rms": 0.08539125638299665
+          },
+          "native_encode_distortion": {
+            "max_abs": 14,
+            "rms": 1.9758964210369598
+          },
+          "external_idct_agreement": {
+            "max_abs": 1,
+            "rms": 0.14523687548277814
+          }
+        }
+      ],
+      "fixture_generator": "pinned FFmpeg9.1"
+    },
+    {
+      "name": "ima_qt:1",
+      "result": "PASS",
+      "channels": 1,
+      "frames": 64,
+      "native_packet_sha256": "3460f32880bc35d07ef55dffafb2aa2097975a48deb72266dcc8b3cae7040060",
+      "reference_pcm_sha256": "daad99dfde398ce6202a35542a38bf12ef9c927123d7ef277a8d2d4ff8285d5e"
+    },
+    {
+      "name": "ima_qt:2",
+      "result": "PASS",
+      "channels": 2,
+      "frames": 64,
+      "native_packet_sha256": "583730411a2b8fcd3998643c64d4220dd7aeb7ac9bea3b5c68c2f156f243f51f",
+      "reference_pcm_sha256": "8b6ff58f52a6c6399d0c433959eb0632f0b9f58504b2d5443eb37927b399a594"
+    },
+    {
+      "name": "alac:1:0",
+      "result": "PASS",
+      "channels": 1,
+      "variant": 0,
+      "frames": 4255,
+      "reference_packet_sizes": [
+        3000,
+        240
+      ],
+      "native_packet_sizes": [
+        3067,
+        203
+      ],
+      "pcm_sha256": "5ded190ae60239b60a7cb61523e0b6f75a61f0c9f54ade4d4a2c987307e11747"
+    },
+    {
+      "name": "alac:1:1",
+      "result": "PASS",
+      "channels": 1,
+      "variant": 1,
+      "frames": 4255,
+      "reference_packet_sizes": [
+        8196,
+        326
+      ],
+      "native_packet_sizes": [
+        8196,
+        326
+      ],
+      "pcm_sha256": "77dd939d56072b574f8a3ec8e8714b52885af989bca56418b373bc3ce718eb32"
+    },
+    {
+      "name": "alac:1:2",
+      "result": "PASS",
+      "channels": 1,
+      "variant": 2,
+      "frames": 4255,
+      "reference_packet_sizes": [
+        19,
+        23
+      ],
+      "native_packet_sizes": [
+        19,
+        23
+      ],
+      "pcm_sha256": "b9de8502ed1cd551daf54b76f8aad797c17ddba9afb5e59910aeede92caa2204"
+    },
+    {
+      "name": "alac:2:0",
+      "result": "PASS",
+      "channels": 2,
+      "variant": 0,
+      "frames": 4255,
+      "reference_packet_sizes": [
+        5128,
+        456
+      ],
+      "native_packet_sizes": [
+        6195,
+        395
+      ],
+      "pcm_sha256": "a6807e8a69320afe6d6d0cd0ec037fb1100efce21e8b635aaef2a7a817d30624"
+    },
+    {
+      "name": "alac:2:1",
+      "result": "PASS",
+      "channels": 2,
+      "variant": 1,
+      "frames": 4255,
+      "reference_packet_sizes": [
+        16388,
+        644
+      ],
+      "native_packet_sizes": [
+        16388,
+        644
+      ],
+      "pcm_sha256": "06d89d99332987b38f590a7bccddb7df9a406ff9cf98db354c608a4af0a2232d"
+    },
+    {
+      "name": "alac:2:2",
+      "result": "PASS",
+      "channels": 2,
+      "variant": 2,
+      "frames": 4255,
+      "reference_packet_sizes": [
+        32,
+        36
+      ],
+      "native_packet_sizes": [
+        32,
+        36
+      ],
+      "pcm_sha256": "69e638e00f2616f48ec85e178b7af22d2c51083cadfe5cd8d57da6e04d70083f"
+    },
+    {
+      "name": "subtitle:subrip",
+      "result": "PASS",
+      "cues": [
+        {
+          "pts_ms": 125,
+          "duration_ms": 1625,
+          "payload_sha256": "1e3776786aa73fdfa1f90873bb4ff420ee73b6ce87be94596183ddf5753d6dbb"
+        },
+        {
+          "pts_ms": 2380,
+          "duration_ms": 875,
+          "payload_sha256": "e770b222d46dae09ad38cc1eedb990991a2d79e00e737372d091c9002ee8a464"
+        }
+      ]
+    },
+    {
+      "name": "subtitle:webvtt",
+      "result": "PASS",
+      "cues": [
+        {
+          "pts_ms": 125,
+          "duration_ms": 1625,
+          "payload_sha256": "1e3776786aa73fdfa1f90873bb4ff420ee73b6ce87be94596183ddf5753d6dbb"
+        },
+        {
+          "pts_ms": 2380,
+          "duration_ms": 875,
+          "payload_sha256": "e770b222d46dae09ad38cc1eedb990991a2d79e00e737372d091c9002ee8a464"
+        }
+      ]
+    },
+    {
+      "name": "subtitle:mov_text",
+      "result": "PASS",
+      "cues": [
+        {
+          "pts_ms": 125,
+          "duration_ms": 1625,
+          "payload_sha256": "4c27b7be0758e687e57113291d70b0a5b008308bdd1c93e8aff26bc133990a39"
+        },
+        {
+          "pts_ms": 2380,
+          "duration_ms": 875,
+          "payload_sha256": "d7e95f7539acf3052999f4bd3b5ca04ec029b9ac0ed56191be3bee3d2acd9440"
+        }
+      ]
+    },
+    {
+      "name": "subtitle:fixture-extent",
+      "result": "PASS",
+      "checks": [
+        {
+          "codec": "mov_text",
+          "text_bytes": 65535,
+          "coded_bytes": 65537,
+          "sha256": "09ab7495d3e61a76f0deb12cb0306f0696cbb17ffc12131368c7a939f12f56d3"
+        },
+        {
+          "codec": "webvtt",
+          "text_bytes": 40000,
+          "coded_bytes": 200000,
+          "sha256": "39b1d68e9ee2a48ec233d3a82061f68b41f491a6de7772a25bd24ea659cbed42"
+        }
+      ]
+    }
+  ],
+  "passed": 16,
+  "total": 16
+}

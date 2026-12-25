@@ -1,0 +1,6490 @@
+{
+  "profile": "APE 3990 Fast/Normal/High/ExtraHigh/Insane U8/S16LE/S24LE mono/stereo aligned packets",
+  "cases": [
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 8,
+      "level": 1000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "40f12fe493d28a9c37ba6c1f760b036439606a501b7a5bde107c4ebb54ef3495"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 8,
+      "level": 1000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "abd489dfb8e712a2754fe6b3926caac6391f36297f7276eb8dd4fdec8e72855d"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 8,
+      "level": 1000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "bb55ae74cf72936254bccd492e0ffc5cc13799a2e9cd386f732b97899abd97fc"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 8,
+      "level": 1000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "e585816e696bb35806c296e58fca7fd3bc03cb22a30993f3c3da49112056862c"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 8,
+      "level": 1000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "b7c3aeb001d20bd5a932d1170dcecdc60dcc3005b656f65ee0a31f909fae2311"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 8,
+      "level": 2000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "078d86acf8c89e485bc91a71071c506aaefa961d829c7508302f2484c7992d4c"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 8,
+      "level": 2000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "abd489dfb8e712a2754fe6b3926caac6391f36297f7276eb8dd4fdec8e72855d"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 8,
+      "level": 2000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "bb55ae74cf72936254bccd492e0ffc5cc13799a2e9cd386f732b97899abd97fc"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 8,
+      "level": 2000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "e585816e696bb35806c296e58fca7fd3bc03cb22a30993f3c3da49112056862c"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 8,
+      "level": 2000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "b7c3aeb001d20bd5a932d1170dcecdc60dcc3005b656f65ee0a31f909fae2311"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 8,
+      "level": 3000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "f59257e1d94182382f006352b914276b9651120cd3aeb6a5bf7f6e47480cfd4d"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 8,
+      "level": 3000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "abd489dfb8e712a2754fe6b3926caac6391f36297f7276eb8dd4fdec8e72855d"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 8,
+      "level": 3000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "bb55ae74cf72936254bccd492e0ffc5cc13799a2e9cd386f732b97899abd97fc"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 8,
+      "level": 3000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "e585816e696bb35806c296e58fca7fd3bc03cb22a30993f3c3da49112056862c"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 8,
+      "level": 3000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "b7c3aeb001d20bd5a932d1170dcecdc60dcc3005b656f65ee0a31f909fae2311"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 8,
+      "level": 4000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "1b57d9eaf1bb665887e25bde773b06b69190122adff6f41309fa9672df3931e8"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 8,
+      "level": 4000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "abd489dfb8e712a2754fe6b3926caac6391f36297f7276eb8dd4fdec8e72855d"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 8,
+      "level": 4000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "bb55ae74cf72936254bccd492e0ffc5cc13799a2e9cd386f732b97899abd97fc"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 8,
+      "level": 4000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "e585816e696bb35806c296e58fca7fd3bc03cb22a30993f3c3da49112056862c"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 8,
+      "level": 4000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "b7c3aeb001d20bd5a932d1170dcecdc60dcc3005b656f65ee0a31f909fae2311"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 8,
+      "level": 5000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "f6335e22d1dbc5188da75e922fc679113926b6e5a32152c6a544c1fcf2886326"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 8,
+      "level": 5000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "abd489dfb8e712a2754fe6b3926caac6391f36297f7276eb8dd4fdec8e72855d"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 8,
+      "level": 5000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "bb55ae74cf72936254bccd492e0ffc5cc13799a2e9cd386f732b97899abd97fc"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 8,
+      "level": 5000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "e585816e696bb35806c296e58fca7fd3bc03cb22a30993f3c3da49112056862c"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 8,
+      "level": 5000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "b7c3aeb001d20bd5a932d1170dcecdc60dcc3005b656f65ee0a31f909fae2311"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "level": 1000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "9dd3c790d7295f9552b66246fea639f39b474f96883f0dc052e58c5881b5a2ee"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "level": 1000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "40f253bc1d088bbf91f95292780c6af02e183c9534f5a7b2d7bb41735e76e2e2"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "level": 1000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "42d5a5fb1ec21262b0e97532f0534f6b6c3cd80c15ec8aadf08a594e1f95906c"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "level": 1000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "6a8a7b97cc24033a34e238f5f4b72befe30b2829ac1c34af7baf250d287f1b32"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "level": 1000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "e4c7bf14ef9c659d0d734c1e64b737d7b5fdda898524ba2d254b7329c7baf48c"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "level": 2000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "d11fd2564c630c7d118b4172d16af7863220e50f2034d5a513ca9b5b430ffe4e"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "level": 2000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "40f253bc1d088bbf91f95292780c6af02e183c9534f5a7b2d7bb41735e76e2e2"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "level": 2000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "42d5a5fb1ec21262b0e97532f0534f6b6c3cd80c15ec8aadf08a594e1f95906c"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "level": 2000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "6a8a7b97cc24033a34e238f5f4b72befe30b2829ac1c34af7baf250d287f1b32"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "level": 2000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "e4c7bf14ef9c659d0d734c1e64b737d7b5fdda898524ba2d254b7329c7baf48c"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "level": 3000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "51102c3176c5bdb444b07f89edc3424a73b871af0a6c3c498d3ac29ac53d7960"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "level": 3000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "40f253bc1d088bbf91f95292780c6af02e183c9534f5a7b2d7bb41735e76e2e2"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "level": 3000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "42d5a5fb1ec21262b0e97532f0534f6b6c3cd80c15ec8aadf08a594e1f95906c"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "level": 3000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "6a8a7b97cc24033a34e238f5f4b72befe30b2829ac1c34af7baf250d287f1b32"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "level": 3000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "e4c7bf14ef9c659d0d734c1e64b737d7b5fdda898524ba2d254b7329c7baf48c"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "level": 4000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "846e4fa81b857553bc0278d9116681bfa7632a9e9a3e5802a2bca331bce1d6b2"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "level": 4000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "40f253bc1d088bbf91f95292780c6af02e183c9534f5a7b2d7bb41735e76e2e2"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "level": 4000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "42d5a5fb1ec21262b0e97532f0534f6b6c3cd80c15ec8aadf08a594e1f95906c"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "level": 4000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "6a8a7b97cc24033a34e238f5f4b72befe30b2829ac1c34af7baf250d287f1b32"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "level": 4000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "e4c7bf14ef9c659d0d734c1e64b737d7b5fdda898524ba2d254b7329c7baf48c"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "level": 5000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "8f8efbcab17fa62928c82b014c0539c60ba828c2bc8c32da448b6938c333a009"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "level": 5000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "40f253bc1d088bbf91f95292780c6af02e183c9534f5a7b2d7bb41735e76e2e2"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "level": 5000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "42d5a5fb1ec21262b0e97532f0534f6b6c3cd80c15ec8aadf08a594e1f95906c"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "level": 5000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "6a8a7b97cc24033a34e238f5f4b72befe30b2829ac1c34af7baf250d287f1b32"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 16,
+      "level": 5000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "e4c7bf14ef9c659d0d734c1e64b737d7b5fdda898524ba2d254b7329c7baf48c"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 24,
+      "level": 1000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "9fe291e87d97b799f88d50a373612583cf1a14e96da7c14f8f152383ea1b9716"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 24,
+      "level": 1000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "389e03bf186da2272ef6b0b28e86d58b9ebc0c65fbcdcc587b51a924eeae9d20"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 24,
+      "level": 1000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "87fddaff17a1ff7339969895acbf8ec4b9cd0daa63a53e6b9a67b829326a3ca6"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 24,
+      "level": 1000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "b764679319347c10fec05b287e7605a2caab0a345cfef7753dd80ca62c5a4307"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 24,
+      "level": 1000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "f74afbda0eb3d50c28a3def5db714406847b587da166d8a507fd303bc84fc357"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 24,
+      "level": 2000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "5f02d6c1fde4a053ed8387aaeef4d7ed6d3d59c6534f585416bdc662b328b360"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 24,
+      "level": 2000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "389e03bf186da2272ef6b0b28e86d58b9ebc0c65fbcdcc587b51a924eeae9d20"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 24,
+      "level": 2000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "87fddaff17a1ff7339969895acbf8ec4b9cd0daa63a53e6b9a67b829326a3ca6"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 24,
+      "level": 2000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "b764679319347c10fec05b287e7605a2caab0a345cfef7753dd80ca62c5a4307"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 24,
+      "level": 2000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "f74afbda0eb3d50c28a3def5db714406847b587da166d8a507fd303bc84fc357"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 24,
+      "level": 3000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "a54c22a2257837d45674d0dbe9b3887a2b04986fb58a11b9ed0c509c6fe93d11"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 24,
+      "level": 3000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "389e03bf186da2272ef6b0b28e86d58b9ebc0c65fbcdcc587b51a924eeae9d20"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 24,
+      "level": 3000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "87fddaff17a1ff7339969895acbf8ec4b9cd0daa63a53e6b9a67b829326a3ca6"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 24,
+      "level": 3000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "b764679319347c10fec05b287e7605a2caab0a345cfef7753dd80ca62c5a4307"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 24,
+      "level": 3000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "f74afbda0eb3d50c28a3def5db714406847b587da166d8a507fd303bc84fc357"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 24,
+      "level": 4000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "95a9282c3abc464c9d0ac62ea0dcae0ad34f9c0078972f78df4ac0070519702a"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 24,
+      "level": 4000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "389e03bf186da2272ef6b0b28e86d58b9ebc0c65fbcdcc587b51a924eeae9d20"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 24,
+      "level": 4000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "87fddaff17a1ff7339969895acbf8ec4b9cd0daa63a53e6b9a67b829326a3ca6"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 24,
+      "level": 4000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "b764679319347c10fec05b287e7605a2caab0a345cfef7753dd80ca62c5a4307"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 24,
+      "level": 4000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "f74afbda0eb3d50c28a3def5db714406847b587da166d8a507fd303bc84fc357"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 24,
+      "level": 5000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "bb63a94a0462c4e2178bdc48f16a955b234027604ff436a7094e727d973e5612"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 24,
+      "level": 5000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "389e03bf186da2272ef6b0b28e86d58b9ebc0c65fbcdcc587b51a924eeae9d20"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 24,
+      "level": 5000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "87fddaff17a1ff7339969895acbf8ec4b9cd0daa63a53e6b9a67b829326a3ca6"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 24,
+      "level": 5000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "b764679319347c10fec05b287e7605a2caab0a345cfef7753dd80ca62c5a4307"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "bits": 24,
+      "level": 5000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "f74afbda0eb3d50c28a3def5db714406847b587da166d8a507fd303bc84fc357"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 8,
+      "level": 1000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "6f8edbccbe4ccee61af6a2c394bf329f50a1e1829b30e1e51476dc41bcd9c8e0"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 8,
+      "level": 1000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "54441c37706522f36043c040b5923a838cb6ad2e66263c17dadc624c4f7414ae"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 8,
+      "level": 1000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "1f6247b22829c98ec33bf716e3c46ff752e18ed7716f488cf1be019aa01f837c"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 8,
+      "level": 1000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "00d1be79ff2de24a2dd3346ca758b48a8ef01add66ce6c08c7da287fe4cb4999"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 8,
+      "level": 1000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "1b707c015afbc2b510bcb7a6975552829ec52d8d1931c487971ffbd924b6aa39"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 8,
+      "level": 2000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "53b7d9d247d17134565946cb8ef96f42b19395f6cb68595fd5d49f2caac76a07"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 8,
+      "level": 2000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "54441c37706522f36043c040b5923a838cb6ad2e66263c17dadc624c4f7414ae"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 8,
+      "level": 2000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "1f6247b22829c98ec33bf716e3c46ff752e18ed7716f488cf1be019aa01f837c"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 8,
+      "level": 2000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "00d1be79ff2de24a2dd3346ca758b48a8ef01add66ce6c08c7da287fe4cb4999"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 8,
+      "level": 2000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "1b707c015afbc2b510bcb7a6975552829ec52d8d1931c487971ffbd924b6aa39"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 8,
+      "level": 3000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "879c672d440a0bd8e93c792fdbe02ea479997f50b0e9207746e11daf41598b2e"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 8,
+      "level": 3000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "54441c37706522f36043c040b5923a838cb6ad2e66263c17dadc624c4f7414ae"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 8,
+      "level": 3000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "1f6247b22829c98ec33bf716e3c46ff752e18ed7716f488cf1be019aa01f837c"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 8,
+      "level": 3000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "00d1be79ff2de24a2dd3346ca758b48a8ef01add66ce6c08c7da287fe4cb4999"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 8,
+      "level": 3000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "1b707c015afbc2b510bcb7a6975552829ec52d8d1931c487971ffbd924b6aa39"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 8,
+      "level": 4000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "1b44463b48812335b5506ff5a02a7e3526a382c0ba0952ea2f27fdc3b602f561"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 8,
+      "level": 4000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "54441c37706522f36043c040b5923a838cb6ad2e66263c17dadc624c4f7414ae"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 8,
+      "level": 4000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "1f6247b22829c98ec33bf716e3c46ff752e18ed7716f488cf1be019aa01f837c"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 8,
+      "level": 4000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "00d1be79ff2de24a2dd3346ca758b48a8ef01add66ce6c08c7da287fe4cb4999"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 8,
+      "level": 4000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "1b707c015afbc2b510bcb7a6975552829ec52d8d1931c487971ffbd924b6aa39"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 8,
+      "level": 5000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "5313330d9bd152b2a72c8a33122d0e9fd0c5eef41721bcc2bdd81b35fcda1146"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 8,
+      "level": 5000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "54441c37706522f36043c040b5923a838cb6ad2e66263c17dadc624c4f7414ae"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 8,
+      "level": 5000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "1f6247b22829c98ec33bf716e3c46ff752e18ed7716f488cf1be019aa01f837c"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 8,
+      "level": 5000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "00d1be79ff2de24a2dd3346ca758b48a8ef01add66ce6c08c7da287fe4cb4999"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 8,
+      "level": 5000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "1b707c015afbc2b510bcb7a6975552829ec52d8d1931c487971ffbd924b6aa39"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 16,
+      "level": 1000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "3e3af0e2f40ae91d4f28d54d367dc1597333b0e9fb9ef39051b20e7e6f61699f"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 16,
+      "level": 1000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "553790a9f639826cc16757e10106c858047b647b485ec4f33276f82d22b267be"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 16,
+      "level": 1000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "930dd2ab34914ca6bd36a61dc99910c9a1bfdf6bddcf0db444427e08dfc7dce9"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 16,
+      "level": 1000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "ae3e92597e11cb9fd8c9281b58348ede5d44ee8770d21bc7c8b7b2dd37f8e508"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 16,
+      "level": 1000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "a787b7fc05e34d98699722cdcf2880ad3ec1763cd342afb34fa1492cc6af7ec6"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 16,
+      "level": 2000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "b8099dbd4e680b7e0dc4e32ba1a7ea9c0b2aae993969bfe130ed551e935197fb"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 16,
+      "level": 2000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "553790a9f639826cc16757e10106c858047b647b485ec4f33276f82d22b267be"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 16,
+      "level": 2000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "930dd2ab34914ca6bd36a61dc99910c9a1bfdf6bddcf0db444427e08dfc7dce9"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 16,
+      "level": 2000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "ae3e92597e11cb9fd8c9281b58348ede5d44ee8770d21bc7c8b7b2dd37f8e508"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 16,
+      "level": 2000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "a787b7fc05e34d98699722cdcf2880ad3ec1763cd342afb34fa1492cc6af7ec6"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 16,
+      "level": 3000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "b1322afca44dcfc23c1dc0f857d4924ea314d833bd258adb71ea6e96751e1e3c"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 16,
+      "level": 3000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "553790a9f639826cc16757e10106c858047b647b485ec4f33276f82d22b267be"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 16,
+      "level": 3000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "930dd2ab34914ca6bd36a61dc99910c9a1bfdf6bddcf0db444427e08dfc7dce9"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 16,
+      "level": 3000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "ae3e92597e11cb9fd8c9281b58348ede5d44ee8770d21bc7c8b7b2dd37f8e508"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 16,
+      "level": 3000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "a787b7fc05e34d98699722cdcf2880ad3ec1763cd342afb34fa1492cc6af7ec6"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 16,
+      "level": 4000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "c8862c5ed49bb8743c353ce9bf9ea44087ed0a1b47c7f5c922c87401c1fc9de6"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 16,
+      "level": 4000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "553790a9f639826cc16757e10106c858047b647b485ec4f33276f82d22b267be"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 16,
+      "level": 4000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "930dd2ab34914ca6bd36a61dc99910c9a1bfdf6bddcf0db444427e08dfc7dce9"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 16,
+      "level": 4000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "ae3e92597e11cb9fd8c9281b58348ede5d44ee8770d21bc7c8b7b2dd37f8e508"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 16,
+      "level": 4000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "a787b7fc05e34d98699722cdcf2880ad3ec1763cd342afb34fa1492cc6af7ec6"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 16,
+      "level": 5000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "ea9b8485891e119a5e7b80dc6e5fbd3043fd3027dd4d8a472507ec56b0de6f3f"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 16,
+      "level": 5000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "553790a9f639826cc16757e10106c858047b647b485ec4f33276f82d22b267be"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 16,
+      "level": 5000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "930dd2ab34914ca6bd36a61dc99910c9a1bfdf6bddcf0db444427e08dfc7dce9"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 16,
+      "level": 5000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "ae3e92597e11cb9fd8c9281b58348ede5d44ee8770d21bc7c8b7b2dd37f8e508"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 16,
+      "level": 5000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "a787b7fc05e34d98699722cdcf2880ad3ec1763cd342afb34fa1492cc6af7ec6"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 24,
+      "level": 1000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "52bc7b8e76173c40029d779bfeda6060230cb856f92ddaff428e219d32a1d45b"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 24,
+      "level": 1000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "e84f7d28c50b05e1de931790545c938e24f9bcc123b9bf959eb70b877ad71369"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 24,
+      "level": 1000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "3be558869b5487858f83da18a9a9c8cf2578ef8a9571cf1c3275c712ae496615"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 24,
+      "level": 1000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "053d8f9897ea6e722bcb2ab3efa5cdb8c6375395db3af6218b6e07e8ddd67de1"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 24,
+      "level": 1000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "5335b7f62f585241ae7fedc23032ed159347939e74134b7fd24cf21858144988"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 24,
+      "level": 2000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "794c83cc22e0a72d79e692d4c36e63bcdb41e64b91b9e1ee05122ef9931a289c"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 24,
+      "level": 2000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "e84f7d28c50b05e1de931790545c938e24f9bcc123b9bf959eb70b877ad71369"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 24,
+      "level": 2000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "3be558869b5487858f83da18a9a9c8cf2578ef8a9571cf1c3275c712ae496615"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 24,
+      "level": 2000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "053d8f9897ea6e722bcb2ab3efa5cdb8c6375395db3af6218b6e07e8ddd67de1"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 24,
+      "level": 2000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "5335b7f62f585241ae7fedc23032ed159347939e74134b7fd24cf21858144988"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 24,
+      "level": 3000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "0366796d0c48dce2efeab64baba7b3251a943a815e23b87c9ec82554c34f3dce"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 24,
+      "level": 3000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "e84f7d28c50b05e1de931790545c938e24f9bcc123b9bf959eb70b877ad71369"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 24,
+      "level": 3000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "3be558869b5487858f83da18a9a9c8cf2578ef8a9571cf1c3275c712ae496615"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 24,
+      "level": 3000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "053d8f9897ea6e722bcb2ab3efa5cdb8c6375395db3af6218b6e07e8ddd67de1"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 24,
+      "level": 3000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "5335b7f62f585241ae7fedc23032ed159347939e74134b7fd24cf21858144988"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 24,
+      "level": 4000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "b0817f6f87aa2a5ce8edfc3cc038d7e593745876fed06e6df62d2ef2ccfb126b"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 24,
+      "level": 4000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "e84f7d28c50b05e1de931790545c938e24f9bcc123b9bf959eb70b877ad71369"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 24,
+      "level": 4000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "3be558869b5487858f83da18a9a9c8cf2578ef8a9571cf1c3275c712ae496615"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 24,
+      "level": 4000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "053d8f9897ea6e722bcb2ab3efa5cdb8c6375395db3af6218b6e07e8ddd67de1"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 24,
+      "level": 4000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "5335b7f62f585241ae7fedc23032ed159347939e74134b7fd24cf21858144988"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 24,
+      "level": 5000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "cc240c3ddb7d7dc29c8e1ca37bef713cdd96eb1a1a24166fbf1036c9eb12a0cd"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 24,
+      "level": 5000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "e84f7d28c50b05e1de931790545c938e24f9bcc123b9bf959eb70b877ad71369"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 24,
+      "level": 5000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "3be558869b5487858f83da18a9a9c8cf2578ef8a9571cf1c3275c712ae496615"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 24,
+      "level": 5000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "053d8f9897ea6e722bcb2ab3efa5cdb8c6375395db3af6218b6e07e8ddd67de1"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "bits": 24,
+      "level": 5000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "5335b7f62f585241ae7fedc23032ed159347939e74134b7fd24cf21858144988"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 8,
+      "level": 1000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "1190375efcacf8a209c3f203d0f308c09a7c24def560064491f8e74a0cbecea9"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 8,
+      "level": 1000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "abd489dfb8e712a2754fe6b3926caac6391f36297f7276eb8dd4fdec8e72855d"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 8,
+      "level": 1000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "bb55ae74cf72936254bccd492e0ffc5cc13799a2e9cd386f732b97899abd97fc"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 8,
+      "level": 1000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "e585816e696bb35806c296e58fca7fd3bc03cb22a30993f3c3da49112056862c"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 8,
+      "level": 1000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "b7c3aeb001d20bd5a932d1170dcecdc60dcc3005b656f65ee0a31f909fae2311"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 8,
+      "level": 2000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "308c76ba132a1ae28979a5ec83ab06e358a0c74b6dc0ed6d4c60d2447d80947d"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 8,
+      "level": 2000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "abd489dfb8e712a2754fe6b3926caac6391f36297f7276eb8dd4fdec8e72855d"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 8,
+      "level": 2000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "bb55ae74cf72936254bccd492e0ffc5cc13799a2e9cd386f732b97899abd97fc"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 8,
+      "level": 2000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "e585816e696bb35806c296e58fca7fd3bc03cb22a30993f3c3da49112056862c"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 8,
+      "level": 2000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "b7c3aeb001d20bd5a932d1170dcecdc60dcc3005b656f65ee0a31f909fae2311"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 8,
+      "level": 3000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "acfd57df65be9682f8585024838b8e871a5acf49abc2c1799afd8424c9ec1e8e"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 8,
+      "level": 3000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "abd489dfb8e712a2754fe6b3926caac6391f36297f7276eb8dd4fdec8e72855d"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 8,
+      "level": 3000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "bb55ae74cf72936254bccd492e0ffc5cc13799a2e9cd386f732b97899abd97fc"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 8,
+      "level": 3000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "e585816e696bb35806c296e58fca7fd3bc03cb22a30993f3c3da49112056862c"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 8,
+      "level": 3000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "b7c3aeb001d20bd5a932d1170dcecdc60dcc3005b656f65ee0a31f909fae2311"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 8,
+      "level": 4000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "ad24fa3383e6ebe78c6e2e7e45f53390ad701fcd9837d8e76dcc8116d9bfbe68"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 8,
+      "level": 4000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "abd489dfb8e712a2754fe6b3926caac6391f36297f7276eb8dd4fdec8e72855d"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 8,
+      "level": 4000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "bb55ae74cf72936254bccd492e0ffc5cc13799a2e9cd386f732b97899abd97fc"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 8,
+      "level": 4000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "e585816e696bb35806c296e58fca7fd3bc03cb22a30993f3c3da49112056862c"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 8,
+      "level": 4000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "b7c3aeb001d20bd5a932d1170dcecdc60dcc3005b656f65ee0a31f909fae2311"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 8,
+      "level": 5000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "46b7759be1ea1367ab6eea405435b5ea36a0e67f6fdd24af1d146be6b4e39d9f"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 8,
+      "level": 5000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "abd489dfb8e712a2754fe6b3926caac6391f36297f7276eb8dd4fdec8e72855d"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 8,
+      "level": 5000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "bb55ae74cf72936254bccd492e0ffc5cc13799a2e9cd386f732b97899abd97fc"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 8,
+      "level": 5000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "e585816e696bb35806c296e58fca7fd3bc03cb22a30993f3c3da49112056862c"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 8,
+      "level": 5000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "b7c3aeb001d20bd5a932d1170dcecdc60dcc3005b656f65ee0a31f909fae2311"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "level": 1000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "1717d1afca440a899a957a6bca6ed0dba30ed06d8ebb4d404bbfcd9b5c930bb6"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "level": 1000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "40f253bc1d088bbf91f95292780c6af02e183c9534f5a7b2d7bb41735e76e2e2"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "level": 1000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "42d5a5fb1ec21262b0e97532f0534f6b6c3cd80c15ec8aadf08a594e1f95906c"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "level": 1000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "6a8a7b97cc24033a34e238f5f4b72befe30b2829ac1c34af7baf250d287f1b32"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "level": 1000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "e4c7bf14ef9c659d0d734c1e64b737d7b5fdda898524ba2d254b7329c7baf48c"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "level": 2000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "42c0b6a82d8df94c632871848d986666f3d6fbb70e96e38c36e8520528ea115d"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "level": 2000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "40f253bc1d088bbf91f95292780c6af02e183c9534f5a7b2d7bb41735e76e2e2"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "level": 2000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "42d5a5fb1ec21262b0e97532f0534f6b6c3cd80c15ec8aadf08a594e1f95906c"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "level": 2000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "6a8a7b97cc24033a34e238f5f4b72befe30b2829ac1c34af7baf250d287f1b32"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "level": 2000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "e4c7bf14ef9c659d0d734c1e64b737d7b5fdda898524ba2d254b7329c7baf48c"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "level": 3000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "8e778c3614453c88b3e37af628c9585ec80b19b0631b661f2ceacc79ec43a30e"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "level": 3000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "40f253bc1d088bbf91f95292780c6af02e183c9534f5a7b2d7bb41735e76e2e2"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "level": 3000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "42d5a5fb1ec21262b0e97532f0534f6b6c3cd80c15ec8aadf08a594e1f95906c"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "level": 3000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "6a8a7b97cc24033a34e238f5f4b72befe30b2829ac1c34af7baf250d287f1b32"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "level": 3000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "e4c7bf14ef9c659d0d734c1e64b737d7b5fdda898524ba2d254b7329c7baf48c"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "level": 4000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "8ca100423008a576f3c9f316d2be3d03e698f5109e69dadfdf9f1fd3cbe25213"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "level": 4000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "40f253bc1d088bbf91f95292780c6af02e183c9534f5a7b2d7bb41735e76e2e2"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "level": 4000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "42d5a5fb1ec21262b0e97532f0534f6b6c3cd80c15ec8aadf08a594e1f95906c"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "level": 4000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "6a8a7b97cc24033a34e238f5f4b72befe30b2829ac1c34af7baf250d287f1b32"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "level": 4000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "e4c7bf14ef9c659d0d734c1e64b737d7b5fdda898524ba2d254b7329c7baf48c"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "level": 5000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "61e9b0ac363cc617637bb03851fb43eda21a0e749ebb0a48c1c9aacc3621bf54"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "level": 5000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "40f253bc1d088bbf91f95292780c6af02e183c9534f5a7b2d7bb41735e76e2e2"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "level": 5000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "42d5a5fb1ec21262b0e97532f0534f6b6c3cd80c15ec8aadf08a594e1f95906c"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "level": 5000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "6a8a7b97cc24033a34e238f5f4b72befe30b2829ac1c34af7baf250d287f1b32"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 16,
+      "level": 5000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "e4c7bf14ef9c659d0d734c1e64b737d7b5fdda898524ba2d254b7329c7baf48c"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 24,
+      "level": 1000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "139f9ca4ffe1aac28907ade689f92eafc8ec5719dd85d46b422b0566b0330bb3"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 24,
+      "level": 1000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "389e03bf186da2272ef6b0b28e86d58b9ebc0c65fbcdcc587b51a924eeae9d20"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 24,
+      "level": 1000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "87fddaff17a1ff7339969895acbf8ec4b9cd0daa63a53e6b9a67b829326a3ca6"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 24,
+      "level": 1000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "b764679319347c10fec05b287e7605a2caab0a345cfef7753dd80ca62c5a4307"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 24,
+      "level": 1000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "f74afbda0eb3d50c28a3def5db714406847b587da166d8a507fd303bc84fc357"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 24,
+      "level": 2000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "6748e9fe4d19515cb806686b86adc1dd6e4d9e363aa238ca646d25bddd32d3d0"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 24,
+      "level": 2000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "389e03bf186da2272ef6b0b28e86d58b9ebc0c65fbcdcc587b51a924eeae9d20"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 24,
+      "level": 2000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "87fddaff17a1ff7339969895acbf8ec4b9cd0daa63a53e6b9a67b829326a3ca6"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 24,
+      "level": 2000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "b764679319347c10fec05b287e7605a2caab0a345cfef7753dd80ca62c5a4307"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 24,
+      "level": 2000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "f74afbda0eb3d50c28a3def5db714406847b587da166d8a507fd303bc84fc357"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 24,
+      "level": 3000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "f81a10e29d9b6e6a8157b427ddf831e4b7fb4f5b80db3d91426cf9568111775c"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 24,
+      "level": 3000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "389e03bf186da2272ef6b0b28e86d58b9ebc0c65fbcdcc587b51a924eeae9d20"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 24,
+      "level": 3000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "87fddaff17a1ff7339969895acbf8ec4b9cd0daa63a53e6b9a67b829326a3ca6"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 24,
+      "level": 3000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "b764679319347c10fec05b287e7605a2caab0a345cfef7753dd80ca62c5a4307"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 24,
+      "level": 3000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "f74afbda0eb3d50c28a3def5db714406847b587da166d8a507fd303bc84fc357"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 24,
+      "level": 4000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "3d0e86ed35d273e7f9420c14350c5a76e96ba4070309ab93133b99415c500c0e"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 24,
+      "level": 4000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "389e03bf186da2272ef6b0b28e86d58b9ebc0c65fbcdcc587b51a924eeae9d20"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 24,
+      "level": 4000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "87fddaff17a1ff7339969895acbf8ec4b9cd0daa63a53e6b9a67b829326a3ca6"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 24,
+      "level": 4000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "b764679319347c10fec05b287e7605a2caab0a345cfef7753dd80ca62c5a4307"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 24,
+      "level": 4000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "f74afbda0eb3d50c28a3def5db714406847b587da166d8a507fd303bc84fc357"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 24,
+      "level": 5000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "545112860302e990f88792b7dae33c663a236f0489fdee496dfde16f34eab567"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 24,
+      "level": 5000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "389e03bf186da2272ef6b0b28e86d58b9ebc0c65fbcdcc587b51a924eeae9d20"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 24,
+      "level": 5000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "87fddaff17a1ff7339969895acbf8ec4b9cd0daa63a53e6b9a67b829326a3ca6"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 24,
+      "level": 5000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "b764679319347c10fec05b287e7605a2caab0a345cfef7753dd80ca62c5a4307"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "bits": 24,
+      "level": 5000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "f74afbda0eb3d50c28a3def5db714406847b587da166d8a507fd303bc84fc357"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 8,
+      "level": 1000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "d83c7869525b3d1ec0421c642ff8c51a7473f7bc35efd24c94b6b98537308e51"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 8,
+      "level": 1000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "54441c37706522f36043c040b5923a838cb6ad2e66263c17dadc624c4f7414ae"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 8,
+      "level": 1000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "1f6247b22829c98ec33bf716e3c46ff752e18ed7716f488cf1be019aa01f837c"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 8,
+      "level": 1000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "00d1be79ff2de24a2dd3346ca758b48a8ef01add66ce6c08c7da287fe4cb4999"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 8,
+      "level": 1000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "1b707c015afbc2b510bcb7a6975552829ec52d8d1931c487971ffbd924b6aa39"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 8,
+      "level": 2000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "6869af2d9c076bc55826478d11be506e8faee8d50305bd1ce7d2a20d6a9faf6f"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 8,
+      "level": 2000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "54441c37706522f36043c040b5923a838cb6ad2e66263c17dadc624c4f7414ae"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 8,
+      "level": 2000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "1f6247b22829c98ec33bf716e3c46ff752e18ed7716f488cf1be019aa01f837c"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 8,
+      "level": 2000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "00d1be79ff2de24a2dd3346ca758b48a8ef01add66ce6c08c7da287fe4cb4999"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 8,
+      "level": 2000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "1b707c015afbc2b510bcb7a6975552829ec52d8d1931c487971ffbd924b6aa39"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 8,
+      "level": 3000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "324fdd74f96d7c2157950e2826da270695ae5c53bf24551e73439c2b917572ec"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 8,
+      "level": 3000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "54441c37706522f36043c040b5923a838cb6ad2e66263c17dadc624c4f7414ae"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 8,
+      "level": 3000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "1f6247b22829c98ec33bf716e3c46ff752e18ed7716f488cf1be019aa01f837c"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 8,
+      "level": 3000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "00d1be79ff2de24a2dd3346ca758b48a8ef01add66ce6c08c7da287fe4cb4999"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 8,
+      "level": 3000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "1b707c015afbc2b510bcb7a6975552829ec52d8d1931c487971ffbd924b6aa39"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 8,
+      "level": 4000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "ca00c5a28335b1e0a6d01676900fbddee194d41ad06b5e6d04b1034f234018d4"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 8,
+      "level": 4000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "54441c37706522f36043c040b5923a838cb6ad2e66263c17dadc624c4f7414ae"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 8,
+      "level": 4000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "1f6247b22829c98ec33bf716e3c46ff752e18ed7716f488cf1be019aa01f837c"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 8,
+      "level": 4000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "00d1be79ff2de24a2dd3346ca758b48a8ef01add66ce6c08c7da287fe4cb4999"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 8,
+      "level": 4000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "1b707c015afbc2b510bcb7a6975552829ec52d8d1931c487971ffbd924b6aa39"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 8,
+      "level": 5000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "5ea93b5c8f22b5f5c79ec5b80689d208a78ad8faf89a5318a34e127d3e49ea8b"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 8,
+      "level": 5000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "54441c37706522f36043c040b5923a838cb6ad2e66263c17dadc624c4f7414ae"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 8,
+      "level": 5000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "1f6247b22829c98ec33bf716e3c46ff752e18ed7716f488cf1be019aa01f837c"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 8,
+      "level": 5000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "00d1be79ff2de24a2dd3346ca758b48a8ef01add66ce6c08c7da287fe4cb4999"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 8,
+      "level": 5000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "1b707c015afbc2b510bcb7a6975552829ec52d8d1931c487971ffbd924b6aa39"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "level": 1000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "16589334fd0ba6c27c9f65f72e2c64ed12d358a3ea026ba2048ade9c69ad3c50"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "level": 1000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "553790a9f639826cc16757e10106c858047b647b485ec4f33276f82d22b267be"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "level": 1000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "930dd2ab34914ca6bd36a61dc99910c9a1bfdf6bddcf0db444427e08dfc7dce9"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "level": 1000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "ae3e92597e11cb9fd8c9281b58348ede5d44ee8770d21bc7c8b7b2dd37f8e508"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "level": 1000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "a787b7fc05e34d98699722cdcf2880ad3ec1763cd342afb34fa1492cc6af7ec6"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "level": 2000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "6376a98137959108cd99e82e601c3470de6c82bee969553aad15ea86bd1c9fbc"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "level": 2000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "553790a9f639826cc16757e10106c858047b647b485ec4f33276f82d22b267be"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "level": 2000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "930dd2ab34914ca6bd36a61dc99910c9a1bfdf6bddcf0db444427e08dfc7dce9"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "level": 2000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "ae3e92597e11cb9fd8c9281b58348ede5d44ee8770d21bc7c8b7b2dd37f8e508"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "level": 2000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "a787b7fc05e34d98699722cdcf2880ad3ec1763cd342afb34fa1492cc6af7ec6"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "level": 3000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "ddc600547f32b70ac9fbd59c03a322dc86c4ec22396561496c68e4418c8dc74a"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "level": 3000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "553790a9f639826cc16757e10106c858047b647b485ec4f33276f82d22b267be"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "level": 3000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "930dd2ab34914ca6bd36a61dc99910c9a1bfdf6bddcf0db444427e08dfc7dce9"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "level": 3000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "ae3e92597e11cb9fd8c9281b58348ede5d44ee8770d21bc7c8b7b2dd37f8e508"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "level": 3000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "a787b7fc05e34d98699722cdcf2880ad3ec1763cd342afb34fa1492cc6af7ec6"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "level": 4000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "f9f8b14c1f7189b51fafe2fb1d121aa5805d8864a02113ef9e913a834ca83da4"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "level": 4000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "553790a9f639826cc16757e10106c858047b647b485ec4f33276f82d22b267be"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "level": 4000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "930dd2ab34914ca6bd36a61dc99910c9a1bfdf6bddcf0db444427e08dfc7dce9"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "level": 4000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "ae3e92597e11cb9fd8c9281b58348ede5d44ee8770d21bc7c8b7b2dd37f8e508"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "level": 4000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "a787b7fc05e34d98699722cdcf2880ad3ec1763cd342afb34fa1492cc6af7ec6"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "level": 5000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "bef07d37fcf3322a65e35647c04214403aa203af20950be14f253e2ada2f18df"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "level": 5000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "553790a9f639826cc16757e10106c858047b647b485ec4f33276f82d22b267be"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "level": 5000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "930dd2ab34914ca6bd36a61dc99910c9a1bfdf6bddcf0db444427e08dfc7dce9"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "level": 5000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "ae3e92597e11cb9fd8c9281b58348ede5d44ee8770d21bc7c8b7b2dd37f8e508"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "level": 5000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "a787b7fc05e34d98699722cdcf2880ad3ec1763cd342afb34fa1492cc6af7ec6"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "level": 1000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "14210591ea64ff1a55d241f4ce57d66121480649620933035768c7362e175762"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "level": 1000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "e84f7d28c50b05e1de931790545c938e24f9bcc123b9bf959eb70b877ad71369"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "level": 1000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "3be558869b5487858f83da18a9a9c8cf2578ef8a9571cf1c3275c712ae496615"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "level": 1000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "053d8f9897ea6e722bcb2ab3efa5cdb8c6375395db3af6218b6e07e8ddd67de1"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "level": 1000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "5335b7f62f585241ae7fedc23032ed159347939e74134b7fd24cf21858144988"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "level": 2000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "24bdcf88c1810ab12f08d6e9c4632959d2b5420c237c666a68a0f89b46f8a2e1"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "level": 2000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "e84f7d28c50b05e1de931790545c938e24f9bcc123b9bf959eb70b877ad71369"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "level": 2000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "3be558869b5487858f83da18a9a9c8cf2578ef8a9571cf1c3275c712ae496615"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "level": 2000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "053d8f9897ea6e722bcb2ab3efa5cdb8c6375395db3af6218b6e07e8ddd67de1"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "level": 2000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "5335b7f62f585241ae7fedc23032ed159347939e74134b7fd24cf21858144988"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "level": 3000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "ff387897cb256e08a9dae99e884859443ca3195a49c2fe7fd1248322c05431e1"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "level": 3000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "e84f7d28c50b05e1de931790545c938e24f9bcc123b9bf959eb70b877ad71369"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "level": 3000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "3be558869b5487858f83da18a9a9c8cf2578ef8a9571cf1c3275c712ae496615"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "level": 3000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "053d8f9897ea6e722bcb2ab3efa5cdb8c6375395db3af6218b6e07e8ddd67de1"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "level": 3000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "5335b7f62f585241ae7fedc23032ed159347939e74134b7fd24cf21858144988"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "level": 4000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "c5e2444998de34ba06859d3010c0614b38d41d43a8333070c87cbfc50b592c77"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "level": 4000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "e84f7d28c50b05e1de931790545c938e24f9bcc123b9bf959eb70b877ad71369"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "level": 4000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "3be558869b5487858f83da18a9a9c8cf2578ef8a9571cf1c3275c712ae496615"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "level": 4000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "053d8f9897ea6e722bcb2ab3efa5cdb8c6375395db3af6218b6e07e8ddd67de1"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "level": 4000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "5335b7f62f585241ae7fedc23032ed159347939e74134b7fd24cf21858144988"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "level": 5000,
+      "pattern": "random",
+      "frames": 993,
+      "sha": "623cbe8b19e0c369c022b9e4227793de6d4f4a3c2df39007349e38a3dd8b9933"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "level": 5000,
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "e84f7d28c50b05e1de931790545c938e24f9bcc123b9bf959eb70b877ad71369"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "level": 5000,
+      "pattern": "ramp",
+      "frames": 993,
+      "sha": "3be558869b5487858f83da18a9a9c8cf2578ef8a9571cf1c3275c712ae496615"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "level": 5000,
+      "pattern": "pseudo",
+      "frames": 993,
+      "sha": "053d8f9897ea6e722bcb2ab3efa5cdb8c6375395db3af6218b6e07e8ddd67de1"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "bits": 24,
+      "level": 5000,
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "5335b7f62f585241ae7fedc23032ed159347939e74134b7fd24cf21858144988"
+    }
+  ],
+  "rejected": [
+    [
+      44100,
+      1,
+      8,
+      1000,
+      "offset"
+    ],
+    [
+      44100,
+      1,
+      8,
+      1000,
+      "extent"
+    ],
+    [
+      44100,
+      1,
+      8,
+      1000,
+      "unaligned"
+    ],
+    [
+      44100,
+      1,
+      8,
+      1000,
+      "crc"
+    ],
+    [
+      44100,
+      1,
+      8,
+      1000,
+      "blocks"
+    ],
+    [
+      44100,
+      1,
+      8,
+      1000,
+      "unsupported_level"
+    ],
+    [
+      44100,
+      1,
+      8,
+      1000,
+      "unsupported_depth"
+    ],
+    [
+      44100,
+      1,
+      8,
+      1000,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      1,
+      8,
+      1000,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      1,
+      8,
+      2000,
+      "offset"
+    ],
+    [
+      44100,
+      1,
+      8,
+      2000,
+      "extent"
+    ],
+    [
+      44100,
+      1,
+      8,
+      2000,
+      "unaligned"
+    ],
+    [
+      44100,
+      1,
+      8,
+      2000,
+      "crc"
+    ],
+    [
+      44100,
+      1,
+      8,
+      2000,
+      "blocks"
+    ],
+    [
+      44100,
+      1,
+      8,
+      2000,
+      "unsupported_level"
+    ],
+    [
+      44100,
+      1,
+      8,
+      2000,
+      "unsupported_depth"
+    ],
+    [
+      44100,
+      1,
+      8,
+      2000,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      1,
+      8,
+      2000,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      1,
+      8,
+      3000,
+      "offset"
+    ],
+    [
+      44100,
+      1,
+      8,
+      3000,
+      "extent"
+    ],
+    [
+      44100,
+      1,
+      8,
+      3000,
+      "unaligned"
+    ],
+    [
+      44100,
+      1,
+      8,
+      3000,
+      "crc"
+    ],
+    [
+      44100,
+      1,
+      8,
+      3000,
+      "blocks"
+    ],
+    [
+      44100,
+      1,
+      8,
+      3000,
+      "unsupported_level"
+    ],
+    [
+      44100,
+      1,
+      8,
+      3000,
+      "unsupported_depth"
+    ],
+    [
+      44100,
+      1,
+      8,
+      3000,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      1,
+      8,
+      3000,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      1,
+      8,
+      4000,
+      "offset"
+    ],
+    [
+      44100,
+      1,
+      8,
+      4000,
+      "extent"
+    ],
+    [
+      44100,
+      1,
+      8,
+      4000,
+      "unaligned"
+    ],
+    [
+      44100,
+      1,
+      8,
+      4000,
+      "crc"
+    ],
+    [
+      44100,
+      1,
+      8,
+      4000,
+      "blocks"
+    ],
+    [
+      44100,
+      1,
+      8,
+      4000,
+      "unsupported_level"
+    ],
+    [
+      44100,
+      1,
+      8,
+      4000,
+      "unsupported_depth"
+    ],
+    [
+      44100,
+      1,
+      8,
+      4000,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      1,
+      8,
+      4000,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      1,
+      8,
+      5000,
+      "offset"
+    ],
+    [
+      44100,
+      1,
+      8,
+      5000,
+      "extent"
+    ],
+    [
+      44100,
+      1,
+      8,
+      5000,
+      "unaligned"
+    ],
+    [
+      44100,
+      1,
+      8,
+      5000,
+      "crc"
+    ],
+    [
+      44100,
+      1,
+      8,
+      5000,
+      "blocks"
+    ],
+    [
+      44100,
+      1,
+      8,
+      5000,
+      "unsupported_level"
+    ],
+    [
+      44100,
+      1,
+      8,
+      5000,
+      "unsupported_depth"
+    ],
+    [
+      44100,
+      1,
+      8,
+      5000,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      1,
+      8,
+      5000,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      1,
+      16,
+      1000,
+      "offset"
+    ],
+    [
+      44100,
+      1,
+      16,
+      1000,
+      "extent"
+    ],
+    [
+      44100,
+      1,
+      16,
+      1000,
+      "unaligned"
+    ],
+    [
+      44100,
+      1,
+      16,
+      1000,
+      "crc"
+    ],
+    [
+      44100,
+      1,
+      16,
+      1000,
+      "blocks"
+    ],
+    [
+      44100,
+      1,
+      16,
+      1000,
+      "unsupported_level"
+    ],
+    [
+      44100,
+      1,
+      16,
+      1000,
+      "unsupported_depth"
+    ],
+    [
+      44100,
+      1,
+      16,
+      1000,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      1,
+      16,
+      1000,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      1,
+      16,
+      2000,
+      "offset"
+    ],
+    [
+      44100,
+      1,
+      16,
+      2000,
+      "extent"
+    ],
+    [
+      44100,
+      1,
+      16,
+      2000,
+      "unaligned"
+    ],
+    [
+      44100,
+      1,
+      16,
+      2000,
+      "crc"
+    ],
+    [
+      44100,
+      1,
+      16,
+      2000,
+      "blocks"
+    ],
+    [
+      44100,
+      1,
+      16,
+      2000,
+      "unsupported_level"
+    ],
+    [
+      44100,
+      1,
+      16,
+      2000,
+      "unsupported_depth"
+    ],
+    [
+      44100,
+      1,
+      16,
+      2000,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      1,
+      16,
+      2000,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      1,
+      16,
+      3000,
+      "offset"
+    ],
+    [
+      44100,
+      1,
+      16,
+      3000,
+      "extent"
+    ],
+    [
+      44100,
+      1,
+      16,
+      3000,
+      "unaligned"
+    ],
+    [
+      44100,
+      1,
+      16,
+      3000,
+      "crc"
+    ],
+    [
+      44100,
+      1,
+      16,
+      3000,
+      "blocks"
+    ],
+    [
+      44100,
+      1,
+      16,
+      3000,
+      "unsupported_level"
+    ],
+    [
+      44100,
+      1,
+      16,
+      3000,
+      "unsupported_depth"
+    ],
+    [
+      44100,
+      1,
+      16,
+      3000,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      1,
+      16,
+      3000,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      1,
+      16,
+      4000,
+      "offset"
+    ],
+    [
+      44100,
+      1,
+      16,
+      4000,
+      "extent"
+    ],
+    [
+      44100,
+      1,
+      16,
+      4000,
+      "unaligned"
+    ],
+    [
+      44100,
+      1,
+      16,
+      4000,
+      "crc"
+    ],
+    [
+      44100,
+      1,
+      16,
+      4000,
+      "blocks"
+    ],
+    [
+      44100,
+      1,
+      16,
+      4000,
+      "unsupported_level"
+    ],
+    [
+      44100,
+      1,
+      16,
+      4000,
+      "unsupported_depth"
+    ],
+    [
+      44100,
+      1,
+      16,
+      4000,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      1,
+      16,
+      4000,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      1,
+      16,
+      5000,
+      "offset"
+    ],
+    [
+      44100,
+      1,
+      16,
+      5000,
+      "extent"
+    ],
+    [
+      44100,
+      1,
+      16,
+      5000,
+      "unaligned"
+    ],
+    [
+      44100,
+      1,
+      16,
+      5000,
+      "crc"
+    ],
+    [
+      44100,
+      1,
+      16,
+      5000,
+      "blocks"
+    ],
+    [
+      44100,
+      1,
+      16,
+      5000,
+      "unsupported_level"
+    ],
+    [
+      44100,
+      1,
+      16,
+      5000,
+      "unsupported_depth"
+    ],
+    [
+      44100,
+      1,
+      16,
+      5000,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      1,
+      16,
+      5000,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      1,
+      24,
+      1000,
+      "offset"
+    ],
+    [
+      44100,
+      1,
+      24,
+      1000,
+      "extent"
+    ],
+    [
+      44100,
+      1,
+      24,
+      1000,
+      "unaligned"
+    ],
+    [
+      44100,
+      1,
+      24,
+      1000,
+      "crc"
+    ],
+    [
+      44100,
+      1,
+      24,
+      1000,
+      "blocks"
+    ],
+    [
+      44100,
+      1,
+      24,
+      1000,
+      "unsupported_level"
+    ],
+    [
+      44100,
+      1,
+      24,
+      1000,
+      "unsupported_depth"
+    ],
+    [
+      44100,
+      1,
+      24,
+      1000,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      1,
+      24,
+      1000,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      1,
+      24,
+      2000,
+      "offset"
+    ],
+    [
+      44100,
+      1,
+      24,
+      2000,
+      "extent"
+    ],
+    [
+      44100,
+      1,
+      24,
+      2000,
+      "unaligned"
+    ],
+    [
+      44100,
+      1,
+      24,
+      2000,
+      "crc"
+    ],
+    [
+      44100,
+      1,
+      24,
+      2000,
+      "blocks"
+    ],
+    [
+      44100,
+      1,
+      24,
+      2000,
+      "unsupported_level"
+    ],
+    [
+      44100,
+      1,
+      24,
+      2000,
+      "unsupported_depth"
+    ],
+    [
+      44100,
+      1,
+      24,
+      2000,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      1,
+      24,
+      2000,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      1,
+      24,
+      3000,
+      "offset"
+    ],
+    [
+      44100,
+      1,
+      24,
+      3000,
+      "extent"
+    ],
+    [
+      44100,
+      1,
+      24,
+      3000,
+      "unaligned"
+    ],
+    [
+      44100,
+      1,
+      24,
+      3000,
+      "crc"
+    ],
+    [
+      44100,
+      1,
+      24,
+      3000,
+      "blocks"
+    ],
+    [
+      44100,
+      1,
+      24,
+      3000,
+      "unsupported_level"
+    ],
+    [
+      44100,
+      1,
+      24,
+      3000,
+      "unsupported_depth"
+    ],
+    [
+      44100,
+      1,
+      24,
+      3000,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      1,
+      24,
+      3000,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      1,
+      24,
+      4000,
+      "offset"
+    ],
+    [
+      44100,
+      1,
+      24,
+      4000,
+      "extent"
+    ],
+    [
+      44100,
+      1,
+      24,
+      4000,
+      "unaligned"
+    ],
+    [
+      44100,
+      1,
+      24,
+      4000,
+      "crc"
+    ],
+    [
+      44100,
+      1,
+      24,
+      4000,
+      "blocks"
+    ],
+    [
+      44100,
+      1,
+      24,
+      4000,
+      "unsupported_level"
+    ],
+    [
+      44100,
+      1,
+      24,
+      4000,
+      "unsupported_depth"
+    ],
+    [
+      44100,
+      1,
+      24,
+      4000,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      1,
+      24,
+      4000,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      1,
+      24,
+      5000,
+      "offset"
+    ],
+    [
+      44100,
+      1,
+      24,
+      5000,
+      "extent"
+    ],
+    [
+      44100,
+      1,
+      24,
+      5000,
+      "unaligned"
+    ],
+    [
+      44100,
+      1,
+      24,
+      5000,
+      "crc"
+    ],
+    [
+      44100,
+      1,
+      24,
+      5000,
+      "blocks"
+    ],
+    [
+      44100,
+      1,
+      24,
+      5000,
+      "unsupported_level"
+    ],
+    [
+      44100,
+      1,
+      24,
+      5000,
+      "unsupported_depth"
+    ],
+    [
+      44100,
+      1,
+      24,
+      5000,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      1,
+      24,
+      5000,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      2,
+      8,
+      1000,
+      "offset"
+    ],
+    [
+      44100,
+      2,
+      8,
+      1000,
+      "extent"
+    ],
+    [
+      44100,
+      2,
+      8,
+      1000,
+      "unaligned"
+    ],
+    [
+      44100,
+      2,
+      8,
+      1000,
+      "crc"
+    ],
+    [
+      44100,
+      2,
+      8,
+      1000,
+      "blocks"
+    ],
+    [
+      44100,
+      2,
+      8,
+      1000,
+      "unsupported_level"
+    ],
+    [
+      44100,
+      2,
+      8,
+      1000,
+      "unsupported_depth"
+    ],
+    [
+      44100,
+      2,
+      8,
+      1000,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      2,
+      8,
+      1000,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      2,
+      8,
+      2000,
+      "offset"
+    ],
+    [
+      44100,
+      2,
+      8,
+      2000,
+      "extent"
+    ],
+    [
+      44100,
+      2,
+      8,
+      2000,
+      "unaligned"
+    ],
+    [
+      44100,
+      2,
+      8,
+      2000,
+      "crc"
+    ],
+    [
+      44100,
+      2,
+      8,
+      2000,
+      "blocks"
+    ],
+    [
+      44100,
+      2,
+      8,
+      2000,
+      "unsupported_level"
+    ],
+    [
+      44100,
+      2,
+      8,
+      2000,
+      "unsupported_depth"
+    ],
+    [
+      44100,
+      2,
+      8,
+      2000,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      2,
+      8,
+      2000,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      2,
+      8,
+      3000,
+      "offset"
+    ],
+    [
+      44100,
+      2,
+      8,
+      3000,
+      "extent"
+    ],
+    [
+      44100,
+      2,
+      8,
+      3000,
+      "unaligned"
+    ],
+    [
+      44100,
+      2,
+      8,
+      3000,
+      "crc"
+    ],
+    [
+      44100,
+      2,
+      8,
+      3000,
+      "blocks"
+    ],
+    [
+      44100,
+      2,
+      8,
+      3000,
+      "unsupported_level"
+    ],
+    [
+      44100,
+      2,
+      8,
+      3000,
+      "unsupported_depth"
+    ],
+    [
+      44100,
+      2,
+      8,
+      3000,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      2,
+      8,
+      3000,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      2,
+      8,
+      4000,
+      "offset"
+    ],
+    [
+      44100,
+      2,
+      8,
+      4000,
+      "extent"
+    ],
+    [
+      44100,
+      2,
+      8,
+      4000,
+      "unaligned"
+    ],
+    [
+      44100,
+      2,
+      8,
+      4000,
+      "crc"
+    ],
+    [
+      44100,
+      2,
+      8,
+      4000,
+      "blocks"
+    ],
+    [
+      44100,
+      2,
+      8,
+      4000,
+      "unsupported_level"
+    ],
+    [
+      44100,
+      2,
+      8,
+      4000,
+      "unsupported_depth"
+    ],
+    [
+      44100,
+      2,
+      8,
+      4000,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      2,
+      8,
+      4000,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      2,
+      8,
+      5000,
+      "offset"
+    ],
+    [
+      44100,
+      2,
+      8,
+      5000,
+      "extent"
+    ],
+    [
+      44100,
+      2,
+      8,
+      5000,
+      "unaligned"
+    ],
+    [
+      44100,
+      2,
+      8,
+      5000,
+      "crc"
+    ],
+    [
+      44100,
+      2,
+      8,
+      5000,
+      "blocks"
+    ],
+    [
+      44100,
+      2,
+      8,
+      5000,
+      "unsupported_level"
+    ],
+    [
+      44100,
+      2,
+      8,
+      5000,
+      "unsupported_depth"
+    ],
+    [
+      44100,
+      2,
+      8,
+      5000,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      2,
+      8,
+      5000,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      2,
+      16,
+      1000,
+      "offset"
+    ],
+    [
+      44100,
+      2,
+      16,
+      1000,
+      "extent"
+    ],
+    [
+      44100,
+      2,
+      16,
+      1000,
+      "unaligned"
+    ],
+    [
+      44100,
+      2,
+      16,
+      1000,
+      "crc"
+    ],
+    [
+      44100,
+      2,
+      16,
+      1000,
+      "blocks"
+    ],
+    [
+      44100,
+      2,
+      16,
+      1000,
+      "unsupported_level"
+    ],
+    [
+      44100,
+      2,
+      16,
+      1000,
+      "unsupported_depth"
+    ],
+    [
+      44100,
+      2,
+      16,
+      1000,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      2,
+      16,
+      1000,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      2,
+      16,
+      2000,
+      "offset"
+    ],
+    [
+      44100,
+      2,
+      16,
+      2000,
+      "extent"
+    ],
+    [
+      44100,
+      2,
+      16,
+      2000,
+      "unaligned"
+    ],
+    [
+      44100,
+      2,
+      16,
+      2000,
+      "crc"
+    ],
+    [
+      44100,
+      2,
+      16,
+      2000,
+      "blocks"
+    ],
+    [
+      44100,
+      2,
+      16,
+      2000,
+      "unsupported_level"
+    ],
+    [
+      44100,
+      2,
+      16,
+      2000,
+      "unsupported_depth"
+    ],
+    [
+      44100,
+      2,
+      16,
+      2000,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      2,
+      16,
+      2000,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      2,
+      16,
+      3000,
+      "offset"
+    ],
+    [
+      44100,
+      2,
+      16,
+      3000,
+      "extent"
+    ],
+    [
+      44100,
+      2,
+      16,
+      3000,
+      "unaligned"
+    ],
+    [
+      44100,
+      2,
+      16,
+      3000,
+      "crc"
+    ],
+    [
+      44100,
+      2,
+      16,
+      3000,
+      "blocks"
+    ],
+    [
+      44100,
+      2,
+      16,
+      3000,
+      "unsupported_level"
+    ],
+    [
+      44100,
+      2,
+      16,
+      3000,
+      "unsupported_depth"
+    ],
+    [
+      44100,
+      2,
+      16,
+      3000,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      2,
+      16,
+      3000,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      2,
+      16,
+      4000,
+      "offset"
+    ],
+    [
+      44100,
+      2,
+      16,
+      4000,
+      "extent"
+    ],
+    [
+      44100,
+      2,
+      16,
+      4000,
+      "unaligned"
+    ],
+    [
+      44100,
+      2,
+      16,
+      4000,
+      "crc"
+    ],
+    [
+      44100,
+      2,
+      16,
+      4000,
+      "blocks"
+    ],
+    [
+      44100,
+      2,
+      16,
+      4000,
+      "unsupported_level"
+    ],
+    [
+      44100,
+      2,
+      16,
+      4000,
+      "unsupported_depth"
+    ],
+    [
+      44100,
+      2,
+      16,
+      4000,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      2,
+      16,
+      4000,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      2,
+      16,
+      5000,
+      "offset"
+    ],
+    [
+      44100,
+      2,
+      16,
+      5000,
+      "extent"
+    ],
+    [
+      44100,
+      2,
+      16,
+      5000,
+      "unaligned"
+    ],
+    [
+      44100,
+      2,
+      16,
+      5000,
+      "crc"
+    ],
+    [
+      44100,
+      2,
+      16,
+      5000,
+      "blocks"
+    ],
+    [
+      44100,
+      2,
+      16,
+      5000,
+      "unsupported_level"
+    ],
+    [
+      44100,
+      2,
+      16,
+      5000,
+      "unsupported_depth"
+    ],
+    [
+      44100,
+      2,
+      16,
+      5000,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      2,
+      16,
+      5000,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      2,
+      24,
+      1000,
+      "offset"
+    ],
+    [
+      44100,
+      2,
+      24,
+      1000,
+      "extent"
+    ],
+    [
+      44100,
+      2,
+      24,
+      1000,
+      "unaligned"
+    ],
+    [
+      44100,
+      2,
+      24,
+      1000,
+      "crc"
+    ],
+    [
+      44100,
+      2,
+      24,
+      1000,
+      "blocks"
+    ],
+    [
+      44100,
+      2,
+      24,
+      1000,
+      "unsupported_level"
+    ],
+    [
+      44100,
+      2,
+      24,
+      1000,
+      "unsupported_depth"
+    ],
+    [
+      44100,
+      2,
+      24,
+      1000,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      2,
+      24,
+      1000,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      2,
+      24,
+      2000,
+      "offset"
+    ],
+    [
+      44100,
+      2,
+      24,
+      2000,
+      "extent"
+    ],
+    [
+      44100,
+      2,
+      24,
+      2000,
+      "unaligned"
+    ],
+    [
+      44100,
+      2,
+      24,
+      2000,
+      "crc"
+    ],
+    [
+      44100,
+      2,
+      24,
+      2000,
+      "blocks"
+    ],
+    [
+      44100,
+      2,
+      24,
+      2000,
+      "unsupported_level"
+    ],
+    [
+      44100,
+      2,
+      24,
+      2000,
+      "unsupported_depth"
+    ],
+    [
+      44100,
+      2,
+      24,
+      2000,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      2,
+      24,
+      2000,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      2,
+      24,
+      3000,
+      "offset"
+    ],
+    [
+      44100,
+      2,
+      24,
+      3000,
+      "extent"
+    ],
+    [
+      44100,
+      2,
+      24,
+      3000,
+      "unaligned"
+    ],
+    [
+      44100,
+      2,
+      24,
+      3000,
+      "crc"
+    ],
+    [
+      44100,
+      2,
+      24,
+      3000,
+      "blocks"
+    ],
+    [
+      44100,
+      2,
+      24,
+      3000,
+      "unsupported_level"
+    ],
+    [
+      44100,
+      2,
+      24,
+      3000,
+      "unsupported_depth"
+    ],
+    [
+      44100,
+      2,
+      24,
+      3000,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      2,
+      24,
+      3000,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      2,
+      24,
+      4000,
+      "offset"
+    ],
+    [
+      44100,
+      2,
+      24,
+      4000,
+      "extent"
+    ],
+    [
+      44100,
+      2,
+      24,
+      4000,
+      "unaligned"
+    ],
+    [
+      44100,
+      2,
+      24,
+      4000,
+      "crc"
+    ],
+    [
+      44100,
+      2,
+      24,
+      4000,
+      "blocks"
+    ],
+    [
+      44100,
+      2,
+      24,
+      4000,
+      "unsupported_level"
+    ],
+    [
+      44100,
+      2,
+      24,
+      4000,
+      "unsupported_depth"
+    ],
+    [
+      44100,
+      2,
+      24,
+      4000,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      2,
+      24,
+      4000,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      2,
+      24,
+      5000,
+      "offset"
+    ],
+    [
+      44100,
+      2,
+      24,
+      5000,
+      "extent"
+    ],
+    [
+      44100,
+      2,
+      24,
+      5000,
+      "unaligned"
+    ],
+    [
+      44100,
+      2,
+      24,
+      5000,
+      "crc"
+    ],
+    [
+      44100,
+      2,
+      24,
+      5000,
+      "blocks"
+    ],
+    [
+      44100,
+      2,
+      24,
+      5000,
+      "unsupported_level"
+    ],
+    [
+      44100,
+      2,
+      24,
+      5000,
+      "unsupported_depth"
+    ],
+    [
+      44100,
+      2,
+      24,
+      5000,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      2,
+      24,
+      5000,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      1,
+      8,
+      1000,
+      "offset"
+    ],
+    [
+      48000,
+      1,
+      8,
+      1000,
+      "extent"
+    ],
+    [
+      48000,
+      1,
+      8,
+      1000,
+      "unaligned"
+    ],
+    [
+      48000,
+      1,
+      8,
+      1000,
+      "crc"
+    ],
+    [
+      48000,
+      1,
+      8,
+      1000,
+      "blocks"
+    ],
+    [
+      48000,
+      1,
+      8,
+      1000,
+      "unsupported_level"
+    ],
+    [
+      48000,
+      1,
+      8,
+      1000,
+      "unsupported_depth"
+    ],
+    [
+      48000,
+      1,
+      8,
+      1000,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      1,
+      8,
+      1000,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      1,
+      8,
+      2000,
+      "offset"
+    ],
+    [
+      48000,
+      1,
+      8,
+      2000,
+      "extent"
+    ],
+    [
+      48000,
+      1,
+      8,
+      2000,
+      "unaligned"
+    ],
+    [
+      48000,
+      1,
+      8,
+      2000,
+      "crc"
+    ],
+    [
+      48000,
+      1,
+      8,
+      2000,
+      "blocks"
+    ],
+    [
+      48000,
+      1,
+      8,
+      2000,
+      "unsupported_level"
+    ],
+    [
+      48000,
+      1,
+      8,
+      2000,
+      "unsupported_depth"
+    ],
+    [
+      48000,
+      1,
+      8,
+      2000,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      1,
+      8,
+      2000,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      1,
+      8,
+      3000,
+      "offset"
+    ],
+    [
+      48000,
+      1,
+      8,
+      3000,
+      "extent"
+    ],
+    [
+      48000,
+      1,
+      8,
+      3000,
+      "unaligned"
+    ],
+    [
+      48000,
+      1,
+      8,
+      3000,
+      "crc"
+    ],
+    [
+      48000,
+      1,
+      8,
+      3000,
+      "blocks"
+    ],
+    [
+      48000,
+      1,
+      8,
+      3000,
+      "unsupported_level"
+    ],
+    [
+      48000,
+      1,
+      8,
+      3000,
+      "unsupported_depth"
+    ],
+    [
+      48000,
+      1,
+      8,
+      3000,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      1,
+      8,
+      3000,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      1,
+      8,
+      4000,
+      "offset"
+    ],
+    [
+      48000,
+      1,
+      8,
+      4000,
+      "extent"
+    ],
+    [
+      48000,
+      1,
+      8,
+      4000,
+      "unaligned"
+    ],
+    [
+      48000,
+      1,
+      8,
+      4000,
+      "crc"
+    ],
+    [
+      48000,
+      1,
+      8,
+      4000,
+      "blocks"
+    ],
+    [
+      48000,
+      1,
+      8,
+      4000,
+      "unsupported_level"
+    ],
+    [
+      48000,
+      1,
+      8,
+      4000,
+      "unsupported_depth"
+    ],
+    [
+      48000,
+      1,
+      8,
+      4000,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      1,
+      8,
+      4000,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      1,
+      8,
+      5000,
+      "offset"
+    ],
+    [
+      48000,
+      1,
+      8,
+      5000,
+      "extent"
+    ],
+    [
+      48000,
+      1,
+      8,
+      5000,
+      "unaligned"
+    ],
+    [
+      48000,
+      1,
+      8,
+      5000,
+      "crc"
+    ],
+    [
+      48000,
+      1,
+      8,
+      5000,
+      "blocks"
+    ],
+    [
+      48000,
+      1,
+      8,
+      5000,
+      "unsupported_level"
+    ],
+    [
+      48000,
+      1,
+      8,
+      5000,
+      "unsupported_depth"
+    ],
+    [
+      48000,
+      1,
+      8,
+      5000,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      1,
+      8,
+      5000,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      1,
+      16,
+      1000,
+      "offset"
+    ],
+    [
+      48000,
+      1,
+      16,
+      1000,
+      "extent"
+    ],
+    [
+      48000,
+      1,
+      16,
+      1000,
+      "unaligned"
+    ],
+    [
+      48000,
+      1,
+      16,
+      1000,
+      "crc"
+    ],
+    [
+      48000,
+      1,
+      16,
+      1000,
+      "blocks"
+    ],
+    [
+      48000,
+      1,
+      16,
+      1000,
+      "unsupported_level"
+    ],
+    [
+      48000,
+      1,
+      16,
+      1000,
+      "unsupported_depth"
+    ],
+    [
+      48000,
+      1,
+      16,
+      1000,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      1,
+      16,
+      1000,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      1,
+      16,
+      2000,
+      "offset"
+    ],
+    [
+      48000,
+      1,
+      16,
+      2000,
+      "extent"
+    ],
+    [
+      48000,
+      1,
+      16,
+      2000,
+      "unaligned"
+    ],
+    [
+      48000,
+      1,
+      16,
+      2000,
+      "crc"
+    ],
+    [
+      48000,
+      1,
+      16,
+      2000,
+      "blocks"
+    ],
+    [
+      48000,
+      1,
+      16,
+      2000,
+      "unsupported_level"
+    ],
+    [
+      48000,
+      1,
+      16,
+      2000,
+      "unsupported_depth"
+    ],
+    [
+      48000,
+      1,
+      16,
+      2000,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      1,
+      16,
+      2000,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      1,
+      16,
+      3000,
+      "offset"
+    ],
+    [
+      48000,
+      1,
+      16,
+      3000,
+      "extent"
+    ],
+    [
+      48000,
+      1,
+      16,
+      3000,
+      "unaligned"
+    ],
+    [
+      48000,
+      1,
+      16,
+      3000,
+      "crc"
+    ],
+    [
+      48000,
+      1,
+      16,
+      3000,
+      "blocks"
+    ],
+    [
+      48000,
+      1,
+      16,
+      3000,
+      "unsupported_level"
+    ],
+    [
+      48000,
+      1,
+      16,
+      3000,
+      "unsupported_depth"
+    ],
+    [
+      48000,
+      1,
+      16,
+      3000,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      1,
+      16,
+      3000,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      1,
+      16,
+      4000,
+      "offset"
+    ],
+    [
+      48000,
+      1,
+      16,
+      4000,
+      "extent"
+    ],
+    [
+      48000,
+      1,
+      16,
+      4000,
+      "unaligned"
+    ],
+    [
+      48000,
+      1,
+      16,
+      4000,
+      "crc"
+    ],
+    [
+      48000,
+      1,
+      16,
+      4000,
+      "blocks"
+    ],
+    [
+      48000,
+      1,
+      16,
+      4000,
+      "unsupported_level"
+    ],
+    [
+      48000,
+      1,
+      16,
+      4000,
+      "unsupported_depth"
+    ],
+    [
+      48000,
+      1,
+      16,
+      4000,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      1,
+      16,
+      4000,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      1,
+      16,
+      5000,
+      "offset"
+    ],
+    [
+      48000,
+      1,
+      16,
+      5000,
+      "extent"
+    ],
+    [
+      48000,
+      1,
+      16,
+      5000,
+      "unaligned"
+    ],
+    [
+      48000,
+      1,
+      16,
+      5000,
+      "crc"
+    ],
+    [
+      48000,
+      1,
+      16,
+      5000,
+      "blocks"
+    ],
+    [
+      48000,
+      1,
+      16,
+      5000,
+      "unsupported_level"
+    ],
+    [
+      48000,
+      1,
+      16,
+      5000,
+      "unsupported_depth"
+    ],
+    [
+      48000,
+      1,
+      16,
+      5000,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      1,
+      16,
+      5000,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      1,
+      24,
+      1000,
+      "offset"
+    ],
+    [
+      48000,
+      1,
+      24,
+      1000,
+      "extent"
+    ],
+    [
+      48000,
+      1,
+      24,
+      1000,
+      "unaligned"
+    ],
+    [
+      48000,
+      1,
+      24,
+      1000,
+      "crc"
+    ],
+    [
+      48000,
+      1,
+      24,
+      1000,
+      "blocks"
+    ],
+    [
+      48000,
+      1,
+      24,
+      1000,
+      "unsupported_level"
+    ],
+    [
+      48000,
+      1,
+      24,
+      1000,
+      "unsupported_depth"
+    ],
+    [
+      48000,
+      1,
+      24,
+      1000,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      1,
+      24,
+      1000,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      1,
+      24,
+      2000,
+      "offset"
+    ],
+    [
+      48000,
+      1,
+      24,
+      2000,
+      "extent"
+    ],
+    [
+      48000,
+      1,
+      24,
+      2000,
+      "unaligned"
+    ],
+    [
+      48000,
+      1,
+      24,
+      2000,
+      "crc"
+    ],
+    [
+      48000,
+      1,
+      24,
+      2000,
+      "blocks"
+    ],
+    [
+      48000,
+      1,
+      24,
+      2000,
+      "unsupported_level"
+    ],
+    [
+      48000,
+      1,
+      24,
+      2000,
+      "unsupported_depth"
+    ],
+    [
+      48000,
+      1,
+      24,
+      2000,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      1,
+      24,
+      2000,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      1,
+      24,
+      3000,
+      "offset"
+    ],
+    [
+      48000,
+      1,
+      24,
+      3000,
+      "extent"
+    ],
+    [
+      48000,
+      1,
+      24,
+      3000,
+      "unaligned"
+    ],
+    [
+      48000,
+      1,
+      24,
+      3000,
+      "crc"
+    ],
+    [
+      48000,
+      1,
+      24,
+      3000,
+      "blocks"
+    ],
+    [
+      48000,
+      1,
+      24,
+      3000,
+      "unsupported_level"
+    ],
+    [
+      48000,
+      1,
+      24,
+      3000,
+      "unsupported_depth"
+    ],
+    [
+      48000,
+      1,
+      24,
+      3000,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      1,
+      24,
+      3000,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      1,
+      24,
+      4000,
+      "offset"
+    ],
+    [
+      48000,
+      1,
+      24,
+      4000,
+      "extent"
+    ],
+    [
+      48000,
+      1,
+      24,
+      4000,
+      "unaligned"
+    ],
+    [
+      48000,
+      1,
+      24,
+      4000,
+      "crc"
+    ],
+    [
+      48000,
+      1,
+      24,
+      4000,
+      "blocks"
+    ],
+    [
+      48000,
+      1,
+      24,
+      4000,
+      "unsupported_level"
+    ],
+    [
+      48000,
+      1,
+      24,
+      4000,
+      "unsupported_depth"
+    ],
+    [
+      48000,
+      1,
+      24,
+      4000,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      1,
+      24,
+      4000,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      1,
+      24,
+      5000,
+      "offset"
+    ],
+    [
+      48000,
+      1,
+      24,
+      5000,
+      "extent"
+    ],
+    [
+      48000,
+      1,
+      24,
+      5000,
+      "unaligned"
+    ],
+    [
+      48000,
+      1,
+      24,
+      5000,
+      "crc"
+    ],
+    [
+      48000,
+      1,
+      24,
+      5000,
+      "blocks"
+    ],
+    [
+      48000,
+      1,
+      24,
+      5000,
+      "unsupported_level"
+    ],
+    [
+      48000,
+      1,
+      24,
+      5000,
+      "unsupported_depth"
+    ],
+    [
+      48000,
+      1,
+      24,
+      5000,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      1,
+      24,
+      5000,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      2,
+      8,
+      1000,
+      "offset"
+    ],
+    [
+      48000,
+      2,
+      8,
+      1000,
+      "extent"
+    ],
+    [
+      48000,
+      2,
+      8,
+      1000,
+      "unaligned"
+    ],
+    [
+      48000,
+      2,
+      8,
+      1000,
+      "crc"
+    ],
+    [
+      48000,
+      2,
+      8,
+      1000,
+      "blocks"
+    ],
+    [
+      48000,
+      2,
+      8,
+      1000,
+      "unsupported_level"
+    ],
+    [
+      48000,
+      2,
+      8,
+      1000,
+      "unsupported_depth"
+    ],
+    [
+      48000,
+      2,
+      8,
+      1000,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      2,
+      8,
+      1000,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      2,
+      8,
+      2000,
+      "offset"
+    ],
+    [
+      48000,
+      2,
+      8,
+      2000,
+      "extent"
+    ],
+    [
+      48000,
+      2,
+      8,
+      2000,
+      "unaligned"
+    ],
+    [
+      48000,
+      2,
+      8,
+      2000,
+      "crc"
+    ],
+    [
+      48000,
+      2,
+      8,
+      2000,
+      "blocks"
+    ],
+    [
+      48000,
+      2,
+      8,
+      2000,
+      "unsupported_level"
+    ],
+    [
+      48000,
+      2,
+      8,
+      2000,
+      "unsupported_depth"
+    ],
+    [
+      48000,
+      2,
+      8,
+      2000,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      2,
+      8,
+      2000,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      2,
+      8,
+      3000,
+      "offset"
+    ],
+    [
+      48000,
+      2,
+      8,
+      3000,
+      "extent"
+    ],
+    [
+      48000,
+      2,
+      8,
+      3000,
+      "unaligned"
+    ],
+    [
+      48000,
+      2,
+      8,
+      3000,
+      "crc"
+    ],
+    [
+      48000,
+      2,
+      8,
+      3000,
+      "blocks"
+    ],
+    [
+      48000,
+      2,
+      8,
+      3000,
+      "unsupported_level"
+    ],
+    [
+      48000,
+      2,
+      8,
+      3000,
+      "unsupported_depth"
+    ],
+    [
+      48000,
+      2,
+      8,
+      3000,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      2,
+      8,
+      3000,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      2,
+      8,
+      4000,
+      "offset"
+    ],
+    [
+      48000,
+      2,
+      8,
+      4000,
+      "extent"
+    ],
+    [
+      48000,
+      2,
+      8,
+      4000,
+      "unaligned"
+    ],
+    [
+      48000,
+      2,
+      8,
+      4000,
+      "crc"
+    ],
+    [
+      48000,
+      2,
+      8,
+      4000,
+      "blocks"
+    ],
+    [
+      48000,
+      2,
+      8,
+      4000,
+      "unsupported_level"
+    ],
+    [
+      48000,
+      2,
+      8,
+      4000,
+      "unsupported_depth"
+    ],
+    [
+      48000,
+      2,
+      8,
+      4000,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      2,
+      8,
+      4000,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      2,
+      8,
+      5000,
+      "offset"
+    ],
+    [
+      48000,
+      2,
+      8,
+      5000,
+      "extent"
+    ],
+    [
+      48000,
+      2,
+      8,
+      5000,
+      "unaligned"
+    ],
+    [
+      48000,
+      2,
+      8,
+      5000,
+      "crc"
+    ],
+    [
+      48000,
+      2,
+      8,
+      5000,
+      "blocks"
+    ],
+    [
+      48000,
+      2,
+      8,
+      5000,
+      "unsupported_level"
+    ],
+    [
+      48000,
+      2,
+      8,
+      5000,
+      "unsupported_depth"
+    ],
+    [
+      48000,
+      2,
+      8,
+      5000,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      2,
+      8,
+      5000,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      2,
+      16,
+      1000,
+      "offset"
+    ],
+    [
+      48000,
+      2,
+      16,
+      1000,
+      "extent"
+    ],
+    [
+      48000,
+      2,
+      16,
+      1000,
+      "unaligned"
+    ],
+    [
+      48000,
+      2,
+      16,
+      1000,
+      "crc"
+    ],
+    [
+      48000,
+      2,
+      16,
+      1000,
+      "blocks"
+    ],
+    [
+      48000,
+      2,
+      16,
+      1000,
+      "unsupported_level"
+    ],
+    [
+      48000,
+      2,
+      16,
+      1000,
+      "unsupported_depth"
+    ],
+    [
+      48000,
+      2,
+      16,
+      1000,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      2,
+      16,
+      1000,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      2,
+      16,
+      2000,
+      "offset"
+    ],
+    [
+      48000,
+      2,
+      16,
+      2000,
+      "extent"
+    ],
+    [
+      48000,
+      2,
+      16,
+      2000,
+      "unaligned"
+    ],
+    [
+      48000,
+      2,
+      16,
+      2000,
+      "crc"
+    ],
+    [
+      48000,
+      2,
+      16,
+      2000,
+      "blocks"
+    ],
+    [
+      48000,
+      2,
+      16,
+      2000,
+      "unsupported_level"
+    ],
+    [
+      48000,
+      2,
+      16,
+      2000,
+      "unsupported_depth"
+    ],
+    [
+      48000,
+      2,
+      16,
+      2000,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      2,
+      16,
+      2000,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      2,
+      16,
+      3000,
+      "offset"
+    ],
+    [
+      48000,
+      2,
+      16,
+      3000,
+      "extent"
+    ],
+    [
+      48000,
+      2,
+      16,
+      3000,
+      "unaligned"
+    ],
+    [
+      48000,
+      2,
+      16,
+      3000,
+      "crc"
+    ],
+    [
+      48000,
+      2,
+      16,
+      3000,
+      "blocks"
+    ],
+    [
+      48000,
+      2,
+      16,
+      3000,
+      "unsupported_level"
+    ],
+    [
+      48000,
+      2,
+      16,
+      3000,
+      "unsupported_depth"
+    ],
+    [
+      48000,
+      2,
+      16,
+      3000,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      2,
+      16,
+      3000,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      2,
+      16,
+      4000,
+      "offset"
+    ],
+    [
+      48000,
+      2,
+      16,
+      4000,
+      "extent"
+    ],
+    [
+      48000,
+      2,
+      16,
+      4000,
+      "unaligned"
+    ],
+    [
+      48000,
+      2,
+      16,
+      4000,
+      "crc"
+    ],
+    [
+      48000,
+      2,
+      16,
+      4000,
+      "blocks"
+    ],
+    [
+      48000,
+      2,
+      16,
+      4000,
+      "unsupported_level"
+    ],
+    [
+      48000,
+      2,
+      16,
+      4000,
+      "unsupported_depth"
+    ],
+    [
+      48000,
+      2,
+      16,
+      4000,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      2,
+      16,
+      4000,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      2,
+      16,
+      5000,
+      "offset"
+    ],
+    [
+      48000,
+      2,
+      16,
+      5000,
+      "extent"
+    ],
+    [
+      48000,
+      2,
+      16,
+      5000,
+      "unaligned"
+    ],
+    [
+      48000,
+      2,
+      16,
+      5000,
+      "crc"
+    ],
+    [
+      48000,
+      2,
+      16,
+      5000,
+      "blocks"
+    ],
+    [
+      48000,
+      2,
+      16,
+      5000,
+      "unsupported_level"
+    ],
+    [
+      48000,
+      2,
+      16,
+      5000,
+      "unsupported_depth"
+    ],
+    [
+      48000,
+      2,
+      16,
+      5000,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      2,
+      16,
+      5000,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      2,
+      24,
+      1000,
+      "offset"
+    ],
+    [
+      48000,
+      2,
+      24,
+      1000,
+      "extent"
+    ],
+    [
+      48000,
+      2,
+      24,
+      1000,
+      "unaligned"
+    ],
+    [
+      48000,
+      2,
+      24,
+      1000,
+      "crc"
+    ],
+    [
+      48000,
+      2,
+      24,
+      1000,
+      "blocks"
+    ],
+    [
+      48000,
+      2,
+      24,
+      1000,
+      "unsupported_level"
+    ],
+    [
+      48000,
+      2,
+      24,
+      1000,
+      "unsupported_depth"
+    ],
+    [
+      48000,
+      2,
+      24,
+      1000,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      2,
+      24,
+      1000,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      2,
+      24,
+      2000,
+      "offset"
+    ],
+    [
+      48000,
+      2,
+      24,
+      2000,
+      "extent"
+    ],
+    [
+      48000,
+      2,
+      24,
+      2000,
+      "unaligned"
+    ],
+    [
+      48000,
+      2,
+      24,
+      2000,
+      "crc"
+    ],
+    [
+      48000,
+      2,
+      24,
+      2000,
+      "blocks"
+    ],
+    [
+      48000,
+      2,
+      24,
+      2000,
+      "unsupported_level"
+    ],
+    [
+      48000,
+      2,
+      24,
+      2000,
+      "unsupported_depth"
+    ],
+    [
+      48000,
+      2,
+      24,
+      2000,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      2,
+      24,
+      2000,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      2,
+      24,
+      3000,
+      "offset"
+    ],
+    [
+      48000,
+      2,
+      24,
+      3000,
+      "extent"
+    ],
+    [
+      48000,
+      2,
+      24,
+      3000,
+      "unaligned"
+    ],
+    [
+      48000,
+      2,
+      24,
+      3000,
+      "crc"
+    ],
+    [
+      48000,
+      2,
+      24,
+      3000,
+      "blocks"
+    ],
+    [
+      48000,
+      2,
+      24,
+      3000,
+      "unsupported_level"
+    ],
+    [
+      48000,
+      2,
+      24,
+      3000,
+      "unsupported_depth"
+    ],
+    [
+      48000,
+      2,
+      24,
+      3000,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      2,
+      24,
+      3000,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      2,
+      24,
+      4000,
+      "offset"
+    ],
+    [
+      48000,
+      2,
+      24,
+      4000,
+      "extent"
+    ],
+    [
+      48000,
+      2,
+      24,
+      4000,
+      "unaligned"
+    ],
+    [
+      48000,
+      2,
+      24,
+      4000,
+      "crc"
+    ],
+    [
+      48000,
+      2,
+      24,
+      4000,
+      "blocks"
+    ],
+    [
+      48000,
+      2,
+      24,
+      4000,
+      "unsupported_level"
+    ],
+    [
+      48000,
+      2,
+      24,
+      4000,
+      "unsupported_depth"
+    ],
+    [
+      48000,
+      2,
+      24,
+      4000,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      2,
+      24,
+      4000,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      2,
+      24,
+      5000,
+      "offset"
+    ],
+    [
+      48000,
+      2,
+      24,
+      5000,
+      "extent"
+    ],
+    [
+      48000,
+      2,
+      24,
+      5000,
+      "unaligned"
+    ],
+    [
+      48000,
+      2,
+      24,
+      5000,
+      "crc"
+    ],
+    [
+      48000,
+      2,
+      24,
+      5000,
+      "blocks"
+    ],
+    [
+      48000,
+      2,
+      24,
+      5000,
+      "unsupported_level"
+    ],
+    [
+      48000,
+      2,
+      24,
+      5000,
+      "unsupported_depth"
+    ],
+    [
+      48000,
+      2,
+      24,
+      5000,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      2,
+      24,
+      5000,
+      "unsupported_channels"
+    ]
+  ],
+  "candidate": "64c01166db07060b69486e6f39dfda9d8fdffca78656f549d560af075269d235",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+}

@@ -1,0 +1,24 @@
+{
+  "archive_sha256": "efb5f931133bf47e30ed9d809ae1cc6b2c95f5643a73b39fc75fffc0329184be",
+  "changed_files": [
+    {
+      "path": "src/encoder.rs",
+      "prior_sha256": "8f8e5ceba2e35616273b093245d9f63aa20ce92c6f799d8597d118d647dc0759",
+      "pristine_sha256": "941258c68e0558617fa0decb41011ae5cb5f32e1144204c7f32af5356ab277a5",
+      "sha256": "ea3c05ac780722c17dde56d8f6ade3f165449c1c049e19712924438a0870f84c"
+    },
+    {
+      "path": "src/eac3/encoder.rs",
+      "prior_sha256": "1d3efb3fdfeeb960b48836ec98abe0f86a41c44cb168578cba406abefa294ed4",
+      "pristine_sha256": "1d3efb3fdfeeb960b48836ec98abe0f86a41c44cb168578cba406abefa294ed4",
+      "sha256": "83f647100b0848c5864dabbae850615239b92b756b2caac4edf352a685c03505"
+    }
+  ],
+  "lock_sha256": "4abec0ba398f06106817a901409988a8e84b81c0be2a6f6fd177634cae953c31",
+  "name": "oxideav-ac3",
+  "prior_lock_sha256": "4abec0ba398f06106817a901409988a8e84b81c0be2a6f6fd177634cae953c31",
+  "prior_strict_diff_sha256": "711ea1b30b7637ff4f49d071878e3740d4c38cf599f3e2dbadacf2c51874cf79",
+  "strict_diff_sha256": "6c494da9f7d3bf1c98f9c38fafa640c67e51e4293357b5e85be85d370afc3452",
+  "vendor_manifest_sha256": "cbd2950edbd9cf8b6e8d488c971415e409b5309b804acbd7f7d02d238ee63d4d",
+  "version": "0.0.11"
+}

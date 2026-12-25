@@ -612,9 +612,21 @@ pub(crate) fn decode_input_samples(
     Ok(out)
 }
 
+/// 384 kb/s, 44.1 kHz, six-block syncframes: 835 + 45/49 16-bit words.
+/// The phase is measured from the first audio frame, not input PTS.
+pub(crate) fn cbr_44100_384_frame_bytes(frame_index: u64) -> usize {
+    let i = frame_index % 49;
+    1670 + 2 * ((((i + 1) * 45) / 49 - (i * 45) / 49) as usize)
+}
+
 impl Ac3Encoder {
     fn emit_syncframe(&mut self) -> Result<()> {
         let n_per = SAMPLES_PER_FRAME as usize;
+        // Select the real Table 5.18 word count before bit allocation and CRC.
+        if self.fscod == 1 && (self.frmsizecod & !1) == 28 {
+            self.frame_bytes = cbr_44100_384_frame_bytes((self.pts as u64) / n_per as u64);
+            self.frmsizecod = 28 + u8::from(self.frame_bytes == 1672);
+        }
         let total_chans = self.channels + usize::from(self.lfeon);
         let lfe_idx = self.channels; // index into pending_samples / delay_line for LFE
                                      // Run the 6-block MDCT pipeline per channel and stash coefficient

@@ -1,0 +1,20 @@
+--- a/src/encoder.rs
++++ b/src/encoder.rs
+@@ -1152,6 +1152,17 @@
+         // fits inside the 192 kbps budget for 2/0 stereo and recovers a
+         // large SNR margin on non-steady-state signals.
+         let exp_strategies: [u8; BLOCKS_PER_FRAME] = [1, 0, 0, 1, 0, 0];
++        // A transmitted exponent bounds every coefficient in the blocks
++        // sharing it, not just the first block's coefficient. Otherwise a
++        // rotating line spectrum clips at +/-1 on reused exponents.
++        // Entries past each channel's coded bandwidth remain unused.
++        for channel in &mut exps {
++            for group in channel.chunks_exact_mut(3) {
++                for bin in 0..N_COEFFS {
++                    group[0][bin] = group[0][bin].min(group[1][bin]).min(group[2][bin]);
++                }
++            }
++        }
+         // Pre-process the D15 exponents: clamp absexp to 4-bit range and
+         // clamp each forward delta to ±2. The output is a legal D15
+         // sequence the decoder will replay verbatim.
