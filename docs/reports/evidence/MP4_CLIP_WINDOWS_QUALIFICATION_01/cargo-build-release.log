@@ -1,0 +1,13 @@
+warning: variable does not need to be mutable
+   --> src\cli.rs:137:9
+    |
+137 |     let mut builder = fs::DirBuilder::new();
+    |         ----^^^^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` on by default
+
+warning: `fm-r02-draft` (lib) generated 1 warning (run `cargo fix --lib -p fm-r02-draft` to apply 1 suggestion)
+   Compiling fm-r02-draft v0.0.1 (D:\a\Ferrum_Media\Ferrum_Media\drafts\r02)
+    Finished `release` profile [optimized] target(s) in 0.74s

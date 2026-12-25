@@ -1215,3 +1215,12 @@ Core/prior MP4 clip unchanged. Linux debug/release each 775/775 Rust
 tests, 38,848/38,848 checks (14,762 groups +24,086 expected rejects).
 Independent audit PASS, dependency lock and prior provenance unchanged.
 Full R03 OPEN. See [Wave82 report](docs/reports/R03_PREPARATION_82.md).
+
+### Native MP4 clip — Windows x64 MSVC qualification (bounded)
+
+Actual Windows x64 runner: 62/62 Rust tests each Debug and Release,
+five 20-second positive MP4 clips and 14 expected rejects; exact
+independent Linux FFmpeg9.1 cross-read. All five outputs byte-identical
+to verified Linux fixture outputs. No FFmpeg runtime. Unsigned CLI
+preview scope only, user host and other profiles not verified.
+[Windows qualification](docs/reports/MP4_CLIP_WINDOWS_QUALIFICATION_01.md).

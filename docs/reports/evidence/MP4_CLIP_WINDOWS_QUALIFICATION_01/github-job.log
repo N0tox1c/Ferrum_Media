@@ -1,0 +1,518 @@
+﻿2026-12-25T18:11:02.4706420Z Current runner version: '2.338.2'
+2026-12-25T18:11:02.4724171Z ##[group]Runner Image Provisioner
+2026-12-25T18:11:02.4724669Z Hosted Compute Agent
+2026-12-25T18:11:02.4725004Z Version: 20261207.648
+2026-12-25T18:11:02.4725352Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-25T18:11:02.4725758Z Build Date: 2026-12-07T12:11:09Z
+2026-12-25T18:11:02.4726135Z Worker ID: {9b4da5e5-67b6-4429-9dd9-afc52e6172f7}
+2026-12-25T18:11:02.4726546Z Region: centralus
+2026-12-25T18:11:02.4726853Z Cloud: Azure
+2026-12-25T18:11:02.4727147Z ##[endgroup]
+2026-12-25T18:11:02.4727829Z ##[group]Operating System
+2026-12-25T18:11:02.4728169Z Microsoft Windows Server 2025
+2026-12-25T18:11:02.4728484Z 10.0.26100
+2026-12-25T18:11:02.4728780Z Datacenter
+2026-12-25T18:11:02.4729070Z ##[endgroup]
+2026-12-25T18:11:02.4729358Z ##[group]Runner Image
+2026-12-25T18:11:02.4729686Z Image: windows-2025-vs2026
+2026-12-25T18:11:02.4730021Z Version: 20261213.340.1
+2026-12-25T18:11:02.4730859Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261213.340/images/windows/Windows2025-VS2026-Readme.md
+2026-12-25T18:11:02.4731728Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261213.340
+2026-12-25T18:11:02.4732290Z ##[endgroup]
+2026-12-25T18:11:02.4732866Z ##[group]GITHUB_TOKEN Permissions
+2026-12-25T18:11:02.4733938Z Contents: read
+2026-12-25T18:11:02.4734238Z Metadata: read
+2026-12-25T18:11:02.4734553Z ##[endgroup]
+2026-12-25T18:11:02.4735736Z Secret source: Actions
+2026-12-25T18:11:02.4736243Z Cache mode: write
+2026-12-25T18:11:02.4736637Z Prepare workflow directory
+2026-12-25T18:11:02.5017763Z Prepare all required actions
+2026-12-25T18:11:02.5047649Z Getting action download info
+2026-12-25T18:11:02.8177215Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-25T18:11:02.8919705Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-25T18:11:03.0385780Z Complete job name: mp4-windows-smoke
+2026-12-25T18:11:03.1620150Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-25T18:11:03.1620880Z with:
+2026-12-25T18:11:03.1621176Z   ref: 63a8dc340785e4956bf86354bdc3e8350a208e0a9e91ba7665c792934472089c
+2026-12-25T18:11:03.1621551Z   persist-credentials: false
+2026-12-25T18:11:03.1621896Z   sparse-checkout: drafts/r02
+crates/fm-core
+crates/fm-foundation
+
+2026-12-25T18:11:03.1622266Z   sparse-checkout-cone-mode: true
+2026-12-25T18:11:03.1622531Z   repository: N0tox1c/Ferrum_Media
+2026-12-25T18:11:03.1624557Z   token: ***
+2026-12-25T18:11:03.1624762Z   ssh-strict: true
+2026-12-25T18:11:03.1624970Z   ssh-user: git
+2026-12-25T18:11:03.1625172Z   clean: true
+2026-12-25T18:11:03.1625369Z   fetch-depth: 1
+2026-12-25T18:11:03.1625574Z   fetch-tags: false
+2026-12-25T18:11:03.1625792Z   show-progress: true
+2026-12-25T18:11:03.1626011Z   lfs: false
+2026-12-25T18:11:03.1626232Z   submodules: false
+2026-12-25T18:11:03.1626454Z   set-safe-directory: true
+2026-12-25T18:11:03.1626720Z   allow-unsafe-pr-checkout: false
+2026-12-25T18:11:03.1627062Z env:
+2026-12-25T18:11:03.1627259Z   CARGO_TERM_COLOR: never
+2026-12-25T18:11:03.1627707Z   PYTHONUTF8: 1
+2026-12-25T18:11:03.1627912Z ##[endgroup]
+2026-12-25T18:11:03.2585548Z Syncing repository: N0tox1c/Ferrum_Media
+2026-12-25T18:11:03.2586710Z ##[group]Getting Git version info
+2026-12-25T18:11:03.2587030Z Working directory is 'D:\a\Ferrum_Media\Ferrum_Media'
+2026-12-25T18:11:03.3039245Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-25T18:11:03.6650987Z git version 2.56.1.windows.2
+2026-12-25T18:11:03.6686293Z ##[endgroup]
+2026-12-25T18:11:03.6697938Z Temporarily overriding HOME='D:\a\_temp\c724d558-97fc-443c-a3a7-b383e9cb0f30' before making global git config changes
+2026-12-25T18:11:03.6698685Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-25T18:11:03.6704933Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Ferrum_Media\Ferrum_Media
+2026-12-25T18:11:03.7256385Z Deleting the contents of 'D:\a\Ferrum_Media\Ferrum_Media'
+2026-12-25T18:11:03.7259936Z ##[group]Determining repository object format
+2026-12-25T18:11:03.7262944Z Detected SHA-256 repository object format
+2026-12-25T18:11:03.7263427Z ##[endgroup]
+2026-12-25T18:11:03.7263826Z ##[group]Initializing the repository
+2026-12-25T18:11:03.7269610Z [command]"C:\Program Files\Git\bin\git.exe" init --object-format=sha256 D:\a\Ferrum_Media\Ferrum_Media
+2026-12-25T18:11:03.7953035Z Initialized empty Git repository in D:/a/Ferrum_Media/Ferrum_Media/.git/
+2026-12-25T18:11:03.7986898Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/N0tox1c/Ferrum_Media
+2026-12-25T18:11:03.8575330Z ##[endgroup]
+2026-12-25T18:11:03.8575890Z ##[group]Disabling automatic garbage collection
+2026-12-25T18:11:03.8581060Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-25T18:11:03.8798303Z ##[endgroup]
+2026-12-25T18:11:03.8798913Z ##[group]Setting up auth
+2026-12-25T18:11:03.8799281Z Removing SSH command configuration
+2026-12-25T18:11:03.8805781Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-25T18:11:03.9023770Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-25T18:11:05.2516624Z Removing HTTP extra header
+2026-12-25T18:11:05.2523427Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-25T18:11:05.2762051Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-25T18:11:05.6133494Z Removing includeIf entries pointing to credentials config files
+2026-12-25T18:11:05.6139968Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T18:11:05.6368387Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-25T18:11:05.9680683Z [command]"C:\Program Files\Git\bin\git.exe" config --file D:\a\_temp\git-credentials-f855227d-c488-4f81-8db2-8291192b0a87.config http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-25T18:11:05.9913541Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/Ferrum_Media/Ferrum_Media/.git.path D:\a\_temp\git-credentials-f855227d-c488-4f81-8db2-8291192b0a87.config
+2026-12-25T18:11:06.0134892Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/Ferrum_Media/Ferrum_Media/.git/worktrees/*.path D:\a\_temp\git-credentials-f855227d-c488-4f81-8db2-8291192b0a87.config
+2026-12-25T18:11:06.0405038Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-f855227d-c488-4f81-8db2-8291192b0a87.config
+2026-12-25T18:11:06.0621981Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-f855227d-c488-4f81-8db2-8291192b0a87.config
+2026-12-25T18:11:06.0837017Z ##[endgroup]
+2026-12-25T18:11:06.0837278Z ##[group]Fetching the repository
+2026-12-25T18:11:06.0844782Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 63a8dc340785e4956bf86354bdc3e8350a208e0a9e91ba7665c792934472089c
+2026-12-25T18:11:07.1820004Z From https://github.com/N0tox1c/Ferrum_Media
+2026-12-25T18:11:07.1820455Z  * branch            63a8dc340785e4956bf86354bdc3e8350a208e0a9e91ba7665c792934472089c -> FETCH_HEAD
+2026-12-25T18:11:07.1856344Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse --verify --quiet 63a8dc340785e4956bf86354bdc3e8350a208e0a9e91ba7665c792934472089c^{object}
+2026-12-25T18:11:07.2131536Z 63a8dc340785e4956bf86354bdc3e8350a208e0a9e91ba7665c792934472089c
+2026-12-25T18:11:07.2154860Z ##[endgroup]
+2026-12-25T18:11:07.2155095Z ##[group]Determining the checkout info
+2026-12-25T18:11:07.2155401Z ##[endgroup]
+2026-12-25T18:11:07.2155578Z ##[group]Setting up sparse checkout
+2026-12-25T18:11:07.2160314Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout set drafts/r02 crates/fm-core crates/fm-foundation
+2026-12-25T18:11:07.2510644Z ##[endgroup]
+2026-12-25T18:11:07.2510900Z ##[group]Checking out the ref
+2026-12-25T18:11:07.2517565Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 63a8dc340785e4956bf86354bdc3e8350a208e0a9e91ba7665c792934472089c
+2026-12-25T18:11:08.2049563Z Note: switching to '63a8dc340785e4956bf86354bdc3e8350a208e0a9e91ba7665c792934472089c'.
+2026-12-25T18:11:08.2049911Z 
+2026-12-25T18:11:08.2050068Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-25T18:11:08.2050315Z changes and commit them, and you can discard any commits you make in this
+2026-12-25T18:11:08.2050564Z state without impacting any branches by switching back to a branch.
+2026-12-25T18:11:08.2050710Z 
+2026-12-25T18:11:08.2050870Z If you want to create a new branch to retain commits you create, you may
+2026-12-25T18:11:08.2051205Z do so (now or later) by using -c with the switch command. Example:
+2026-12-25T18:11:08.2051416Z 
+2026-12-25T18:11:08.2051565Z   git switch -c <new-branch-name>
+2026-12-25T18:11:08.2051696Z 
+2026-12-25T18:11:08.2051753Z Or undo this operation with:
+2026-12-25T18:11:08.2051839Z 
+2026-12-25T18:11:08.2051892Z   git switch -
+2026-12-25T18:11:08.2051998Z 
+2026-12-25T18:11:08.2052155Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-25T18:11:08.2052324Z 
+2026-12-25T18:11:08.2053408Z HEAD is now at 63a8dc3 R04 preserve Windows MP4 fixture manifest exact LF bytes
+2026-12-25T18:11:08.2154048Z ##[endgroup]
+2026-12-25T18:11:08.2514027Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-25T18:11:08.2738497Z 63a8dc340785e4956bf86354bdc3e8350a208e0a9e91ba7665c792934472089c
+2026-12-25T18:11:08.2767088Z ##[group]Removing auth
+2026-12-25T18:11:08.2767277Z Removing SSH command configuration
+2026-12-25T18:11:08.2774663Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-25T18:11:08.3020082Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-25T18:11:08.6976247Z Removing HTTP extra header
+2026-12-25T18:11:08.6982038Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-25T18:11:08.7210280Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-25T18:11:09.0809910Z Removing includeIf entries pointing to credentials config files
+2026-12-25T18:11:09.0816303Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T18:11:09.1048542Z includeif.gitdir:D:/a/Ferrum_Media/Ferrum_Media/.git.path
+2026-12-25T18:11:09.1049717Z includeif.gitdir:D:/a/Ferrum_Media/Ferrum_Media/.git/worktrees/*.path
+2026-12-25T18:11:09.1049986Z includeif.gitdir:/github/workspace/.git.path
+2026-12-25T18:11:09.1050182Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-25T18:11:09.1080056Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/Ferrum_Media/Ferrum_Media/.git.path
+2026-12-25T18:11:09.1295378Z D:\a\_temp\git-credentials-f855227d-c488-4f81-8db2-8291192b0a87.config
+2026-12-25T18:11:09.1324161Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/Ferrum_Media/Ferrum_Media/.git.path D\:\\a\\_temp\\git\-credentials\-f855227d\-c488\-4f81\-8db2\-8291192b0a87\.config
+2026-12-25T18:11:09.1571400Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/Ferrum_Media/Ferrum_Media/.git/worktrees/*.path
+2026-12-25T18:11:09.1773925Z D:\a\_temp\git-credentials-f855227d-c488-4f81-8db2-8291192b0a87.config
+2026-12-25T18:11:09.1798844Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/Ferrum_Media/Ferrum_Media/.git/worktrees/*.path D\:\\a\\_temp\\git\-credentials\-f855227d\-c488\-4f81\-8db2\-8291192b0a87\.config
+2026-12-25T18:11:09.2027435Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-25T18:11:09.2222604Z /github/runner_temp/git-credentials-f855227d-c488-4f81-8db2-8291192b0a87.config
+2026-12-25T18:11:09.2250997Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-f855227d\-c488\-4f81\-8db2\-8291192b0a87\.config
+2026-12-25T18:11:09.2479623Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-25T18:11:09.2684365Z /github/runner_temp/git-credentials-f855227d-c488-4f81-8db2-8291192b0a87.config
+2026-12-25T18:11:09.2712535Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-f855227d\-c488\-4f81\-8db2\-8291192b0a87\.config
+2026-12-25T18:11:09.2960266Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-25T18:11:09.7004072Z Removing credentials config 'D:\a\_temp\git-credentials-f855227d-c488-4f81-8db2-8291192b0a87.config'
+2026-12-25T18:11:09.7011291Z ##[endgroup]
+2026-12-25T18:11:09.7255349Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-25T18:11:09.7255614Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-25T18:11:09.7255843Z [36;1m$artifacts = Join-Path $env:RUNNER_TEMP 'mp4-windows-smoke'[0m
+2026-12-25T18:11:09.7256050Z [36;1m$logs = Join-Path $artifacts 'logs'[0m
+2026-12-25T18:11:09.7256237Z [36;1m$target = Join-Path $env:RUNNER_TEMP 'ferrum-mp4-target'[0m
+2026-12-25T18:11:09.7256480Z [36;1mNew-Item -ItemType Directory -Force -Path $logs | Out-Null[0m
+2026-12-25T18:11:09.7256757Z [36;1m"MP4_ARTIFACTS=$artifacts" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append[0m
+2026-12-25T18:11:09.7257063Z [36;1m"CARGO_TARGET_DIR=$target" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append[0m
+2026-12-25T18:11:09.7257306Z [36;1m$head = git rev-parse HEAD[0m
+2026-12-25T18:11:09.7257523Z [36;1mif ($LASTEXITCODE -ne 0 -or $head -ne $env:GITHUB_SHA) { throw 'Checkout SHA mismatch' }[0m
+2026-12-25T18:11:09.7257873Z [36;1m"source_sha=$head" | Set-Content (Join-Path $logs 'environment.txt') -Encoding utf8[0m
+2026-12-25T18:11:09.7258156Z [36;1m"runner_os=$env:RUNNER_OS" | Add-Content (Join-Path $logs 'environment.txt')[0m
+2026-12-25T18:11:09.7258437Z [36;1m"runner_arch=$env:RUNNER_ARCH" | Add-Content (Join-Path $logs 'environment.txt')[0m
+2026-12-25T18:11:09.7258706Z [36;1m"image_os=$env:ImageOS" | Add-Content (Join-Path $logs 'environment.txt')[0m
+2026-12-25T18:11:09.7258981Z [36;1m"image_version=$env:ImageVersion" | Add-Content (Join-Path $logs 'environment.txt')[0m
+2026-12-25T18:11:09.7259332Z [36;1mif ($env:RUNNER_OS -ne 'Windows' -or $env:RUNNER_ARCH -ne 'X64') { throw 'Expected Windows x64' }[0m
+2026-12-25T18:11:09.7259730Z [36;1mrustup toolchain install 1.85.1-x86_64-pc-windows-msvc --profile minimal 2>&1 | Tee-Object -FilePath (Join-Path $logs 'rustup.log')[0m
+2026-12-25T18:11:09.7260269Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'Pinned Rust toolchain installation failed' }[0m
+2026-12-25T18:11:09.7260538Z [36;1m$rustVersion = rustup run 1.85.1-x86_64-pc-windows-msvc rustc -vV[0m
+2026-12-25T18:11:09.7260963Z [36;1mif ($LASTEXITCODE -ne 0 -or ($rustVersion -notcontains 'release: 1.85.1') -or ($rustVersion -notcontains 'host: x86_64-pc-windows-msvc')) { throw 'Unexpected Rust compiler or host' }[0m
+2026-12-25T18:11:09.7261417Z [36;1m$rustVersion | Tee-Object -FilePath (Join-Path $logs 'environment.txt') -Append[0m
+2026-12-25T18:11:09.7261774Z [36;1mrustup run 1.85.1-x86_64-pc-windows-msvc cargo -V | Tee-Object -FilePath (Join-Path $logs 'environment.txt') -Append[0m
+2026-12-25T18:11:09.7262096Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'Cargo version check failed' }[0m
+2026-12-25T18:11:09.7262360Z [36;1mpython --version | Tee-Object -FilePath (Join-Path $logs 'environment.txt') -Append[0m
+2026-12-25T18:11:09.7262631Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'Python version check failed' }[0m
+2026-12-25T18:11:09.7892314Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-25T18:11:09.7892527Z env:
+2026-12-25T18:11:09.7892643Z   CARGO_TERM_COLOR: never
+2026-12-25T18:11:09.7892766Z   PYTHONUTF8: 1
+2026-12-25T18:11:09.7892872Z ##[endgroup]
+2026-12-25T18:11:10.8958319Z [31;1minfo: syncing channel updates for 1.85.1-x86_64-pc-windows-msvc[0m
+2026-12-25T18:11:11.4362479Z [31;1minfo: latest update on 2025-03-18 for version 1.85.1 (4eb161250 2025-03-15)[0m
+2026-12-25T18:11:11.4446381Z [31;1minfo: downloading 3 components[0m
+2026-12-25T18:11:16.3382579Z 
+2026-12-25T18:11:17.2504038Z   1.85.1-x86_64-pc-windows-msvc installed - rustc 1.85.1 (4eb161250 2025-03-15)
+2026-12-25T18:11:17.2504778Z 
+2026-12-25T18:11:17.3098786Z rustc 1.85.1 (4eb161250 2025-03-15)
+2026-12-25T18:11:17.3099054Z binary: rustc
+2026-12-25T18:11:17.3099918Z commit-hash: 4eb161250e340c8f48f66e2b929ef4a5bed7c181
+2026-12-25T18:11:17.3100700Z commit-date: 2025-03-15
+2026-12-25T18:11:17.3101601Z host: x86_64-pc-windows-msvc
+2026-12-25T18:11:17.3102717Z release: 1.85.1
+2026-12-25T18:11:17.3105094Z LLVM version: 19.1.7
+2026-12-25T18:11:17.3403448Z cargo 1.85.1 (d73d2caf9 2024-12-31)
+2026-12-25T18:11:17.5411764Z Python 3.12.10
+2026-12-25T18:11:17.5993398Z ##[group]Run rustup run 1.85.1-x86_64-pc-windows-msvc cargo test --locked --offline --target x86_64-pc-windows-msvc 2>&1 | Tee-Object -FilePath (Join-Path $env:MP4_ARTIFACTS 'logs/cargo-test-debug.log')
+2026-12-25T18:11:17.5994165Z [36;1mrustup run 1.85.1-x86_64-pc-windows-msvc cargo test --locked --offline --target x86_64-pc-windows-msvc 2>&1 | Tee-Object -FilePath (Join-Path $env:MP4_ARTIFACTS 'logs/cargo-test-debug.log')[0m
+2026-12-25T18:11:17.5994648Z [36;1mif ($LASTEXITCODE -ne 0) { throw "Debug tests failed: $LASTEXITCODE" }[0m
+2026-12-25T18:11:17.6045508Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-25T18:11:17.6045721Z env:
+2026-12-25T18:11:17.6045831Z   CARGO_TERM_COLOR: never
+2026-12-25T18:11:17.6045957Z   PYTHONUTF8: 1
+2026-12-25T18:11:17.6046092Z   MP4_ARTIFACTS: D:\a\_temp\mp4-windows-smoke
+2026-12-25T18:11:17.6046267Z   CARGO_TARGET_DIR: D:\a\_temp\ferrum-mp4-target
+2026-12-25T18:11:17.6046426Z ##[endgroup]
+2026-12-25T18:11:18.0511167Z [31;1m   Compiling fm-core v0.0.1 (D:\a\Ferrum_Media\Ferrum_Media\crates\fm-core)[0m
+2026-12-25T18:11:18.8027665Z [31;1m   Compiling fm-r02-draft v0.0.1 (D:\a\Ferrum_Media\Ferrum_Media\drafts\r02)[0m
+2026-12-25T18:11:19.2189673Z [31;1mwarning: variable does not need to be mutable[0m
+2026-12-25T18:11:19.2190531Z [31;1m   --> src\cli.rs:137:9[0m
+2026-12-25T18:11:19.2226387Z [31;1m    |[0m
+2026-12-25T18:11:19.2233168Z [31;1m137 |     let mut builder = fs::DirBuilder::new();[0m
+2026-12-25T18:11:19.2234024Z [31;1m    |         ----^^^^^^^[0m
+2026-12-25T18:11:19.2268176Z [31;1m    |         |[0m
+2026-12-25T18:11:19.2268779Z [31;1m    |         help: remove this `mut`[0m
+2026-12-25T18:11:19.2270323Z [31;1m    |[0m
+2026-12-25T18:11:19.2270726Z [31;1m    = note: `#[warn(unused_mut)]` on by default[0m
+2026-12-25T18:11:19.2271198Z [31;1m[0m
+2026-12-25T18:11:20.2257482Z [31;1mwarning: `fm-r02-draft` (lib) generated 1 warning (run `cargo fix --lib -p fm-r02-draft` to apply 1 suggestion)[0m
+2026-12-25T18:11:22.2741511Z [31;1mwarning: `fm-r02-draft` (lib test) generated 1 warning (1 duplicate)[0m
+2026-12-25T18:11:22.2752170Z [31;1m    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.41s[0m
+2026-12-25T18:11:22.2758793Z [31;1m     Running unittests src\lib.rs (D:\a\_temp\ferrum-mp4-target\x86_64-pc-windows-msvc\debug\deps\fm_r02_draft-50708b34dae0d9c1.exe)[0m
+2026-12-25T18:11:22.2839046Z 
+2026-12-25T18:11:22.2840509Z running 62 tests
+2026-12-25T18:11:22.2843945Z test cli::tests::bounded_timeout_reaches_real_cancellation_token ... ok
+2026-12-25T18:11:22.2847225Z test cli::tests::clip_options_require_consent_timing_distinct_files_and_no_pipes ... ok
+2026-12-25T18:11:22.2854225Z test cli::tests::resampler_and_explain_are_explicit_and_never_repeat ... ok
+2026-12-25T18:11:22.2856829Z test cli::tests::small_profile_has_scoped_options_and_explicit_metadata_consent ... ok
+2026-12-25T18:11:22.2858910Z test cli::tests::partial_staging_failure_leaves_neither_output_nor_stage ... ok
+2026-12-25T18:11:23.2336864Z test cli::tests::clip_input_and_existing_output_are_preserved_on_errors ... ok
+2026-12-25T18:11:23.2337575Z test cli::tests::unknown_duplicate_malformed_or_wrong_scope_options_are_errors ... ok
+2026-12-25T18:11:23.2422703Z test cli::tests::precommit_stop_removes_finished_stage_before_publication ... ok
+2026-12-25T18:11:23.2426106Z test cli::tests::stage_commits_complete_bytes_and_preserves_existing_output ... ok
+2026-12-25T18:11:23.2430858Z test cli::tests::stage_does_not_replace_destination_appearing_at_commit ... ok
+2026-12-25T18:11:23.2460327Z test dsp::quality_tests::preflight_ratio_rate_count_and_empty ... ok
+2026-12-25T18:11:23.2553057Z test dsp::quality_tests::read_ahead_is_bounded_and_cancel_propagates_on_read_or_write ... ok
+2026-12-25T18:11:23.2595556Z test dsp::tests::cancellation_after_read_prevents_write_and_io_errors_propagate ... ok
+2026-12-25T18:11:23.2602358Z test dsp::quality_tests::normalized_dc_at_both_boundaries_and_extreme_lanes ... ok
+2026-12-25T18:11:23.2604545Z test dsp::tests::exact_count_and_invalid_or_overflow_rates ... ok
+2026-12-25T18:11:23.2607899Z test dsp::tests::identity_downsample_and_discarded_tail ... ok
+2026-12-25T18:11:23.2609807Z test dsp::tests::upsample_stereo_ties_and_endpoint_hold ... ok
+2026-12-25T18:11:23.2613654Z test mp4::parse::tests::atom_bounds ... ok
+2026-12-25T18:11:23.2615645Z test mp4::parse::tests::signed_ctts ... ok
+2026-12-25T18:11:23.2618772Z test mp4::parse::tests::table_counts_and_overflow ... ok
+2026-12-25T18:11:23.2621136Z test mp4::trim::tests::exact_rescaling_and_reject_open_gop_duration_gaps ... ok
+2026-12-25T18:11:23.2626248Z test mp4::trim::tests::preceding_empty_edit_and_nonzero_input_edit_preserve_mapping ... ok
+2026-12-25T18:11:23.2627814Z test mp4::trim::tests::reordered_closed_gops_copy_decode_preroll_and_postroll ... ok
+2026-12-25T18:11:23.2630948Z test mp4::write::tests::invalid_bounds_before_first_write ... ok
+2026-12-25T18:11:23.2632552Z test mp4::write::tests::offset_exact_and_payload_stream_copy ... ok
+2026-12-25T18:11:23.2634508Z test mp4::write::tests::signed_ctts_and_nonkey_rejection ... ok
+2026-12-25T18:11:23.2635887Z test pcm::tests::catalog_rejects_nonmatching_clock_threads_formats_and_unavailable_backend ... ok
+2026-12-25T18:11:23.2638668Z test pcm::tests::decode_rejects_bad_extents_clock_duration_flags_and_even_empty_side_data ... ok
+2026-12-25T18:11:23.2639868Z test pcm::tests::encode_does_not_drop_annotations_or_reinterpret_planar_audio ... ok
+2026-12-25T18:11:23.2675080Z test pcm::tests::native_round_trip_decodes_shared_bytes_and_encodes_budgeted_exact_pcm ... ok
+2026-12-25T18:11:23.2717521Z test pcm::tests::one_slot_backpressures_without_copy_or_loss_and_resets_to_new_epoch ... ok
+2026-12-25T18:11:23.2726952Z test pipeline::tests::cancellation_before_work_and_after_short_write_has_exact_receipt ... ok
+2026-12-25T18:11:23.2740074Z test pipeline::tests::cancellation_after_first_native_mux_block_never_publishes_tail ... ok
+2026-12-25T18:11:23.2745918Z test pipeline::tests::header_only_probe_and_preflight_never_claim_complete_payload ... ok
+2026-12-25T18:11:23.2750128Z test pipeline::tests::native_empty_source_drains_without_any_packet_or_payload_charge ... ok
+2026-12-25T18:11:23.2752053Z test pipeline::tests::output_receipt_includes_partial_header_partial_sample_and_failed_flush ... ok
+2026-12-25T18:11:23.2756657Z test pipeline::tests::sdk_identity_preserves_stereo_and_leaves_next_riff_unconsumed ... ok
+2026-12-25T18:11:23.2758104Z test pipeline::tests::sdk_known_resample_produces_exact_header_and_signed_pairs ... ok
+2026-12-25T18:11:23.2798472Z test pipeline::tests::native_stereo_crosses_decode_and_encode_blocks_with_exact_partial_tail ... ok
+2026-12-25T18:11:23.2813842Z test plan::tests::declared_frame_budgets_cannot_override_riff_extents ... ok
+2026-12-25T18:11:23.2822312Z test plan::tests::each_ceiling_checks_its_own_side_even_for_equal_rates ... ok
+2026-12-25T18:11:23.2825617Z test plan::tests::endpoints_have_distinct_ids_and_exact_sample_clocks ... ok
+2026-12-25T18:11:23.2828493Z test plan::tests::fixed_route_reports_applied_algorithm_and_budget ... ok
+2026-12-25T18:11:23.2831350Z test plan::tests::identity_and_exact_conversion_preserve_channels ... ok
+2026-12-25T18:11:23.2834362Z test plan::tests::invalid_rate_or_unsupported_channels_never_become_defaults ... ok
+2026-12-25T18:11:23.2837370Z test plan::tests::metadata_loss_is_not_silent ... ok
+2026-12-25T18:11:23.2841323Z test plan::tests::unsupported_bandlimited_ratio_is_rejected_not_silently_substituted ... ok
+2026-12-25T18:11:23.2848398Z test wav::tests::aligned_skip_is_counted_bounded_and_not_silently_emitted ... ok
+2026-12-25T18:11:23.2851735Z test wav::tests::block_io_obeys_cap_member_end_and_mixes_with_frame_calls ... ok
+2026-12-25T18:11:23.2854941Z test wav::tests::cancellation_after_short_read_stops_without_another_read ... ok
+2026-12-25T18:11:23.2858717Z test wav::tests::golden_stereo_samples_and_canonical_bytes ... ok
+2026-12-25T18:11:23.2862765Z test wav::tests::large_block_uses_one_payload_call_when_stream_makes_full_progress ... ok
+2026-12-25T18:11:23.2870029Z test wav::tests::malformed_blocks_neither_consume_nor_emit_partial_audio ... ok
+2026-12-25T18:11:23.2878438Z test wav::tests::partial_block_error_is_terminal_and_cannot_replay_prefix ... ok
+2026-12-25T18:11:23.2884270Z test wav::tests::partial_write_and_flush_errors_are_terminal ... ok
+2026-12-25T18:11:23.2887606Z test wav::tests::rejects_inconsistent_bounds_format_and_trailing_chunks ... ok
+2026-12-25T18:11:23.2891741Z test wav::tests::short_payload_never_mutates_partial_frame_or_allows_retry ... ok
+2026-12-25T18:11:23.2894735Z test wav::tests::writer_preflights_lengths_and_rejects_unfilled_finish ... ok
+2026-12-25T18:11:23.2896175Z test wav::tests::zero_mono_does_not_read_past_member ... ok
+2026-12-25T18:11:23.3081551Z test pipeline::tests::selected_bandlimited_mode_reaches_native_output_and_attenuates_alias ... ok
+2026-12-25T18:11:23.3352407Z test dsp::quality_tests::variable_blocks_and_identity_are_bit_exact ... ok
+2026-12-25T18:11:23.3923292Z test dsp::quality_tests::passband_and_folded_stopband_are_separate ... ok
+2026-12-25T18:11:23.3923892Z 
+2026-12-25T18:11:23.3925083Z test result: ok. 62 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.11s
+2026-12-25T18:11:23.3925476Z 
+2026-12-25T18:11:23.3950511Z [31;1m     Running unittests src\bin\rffmpeg.rs (D:\a\_temp\ferrum-mp4-target\x86_64-pc-windows-msvc\debug\deps\rffmpeg-06803fa184ae57ed.exe)[0m
+2026-12-25T18:11:23.4017180Z 
+2026-12-25T18:11:23.4018165Z running 0 tests
+2026-12-25T18:11:23.4018330Z 
+2026-12-25T18:11:23.4018878Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-25T18:11:23.4019489Z 
+2026-12-25T18:11:23.4035979Z [31;1m     Running unittests src\bin\rffprobe.rs (D:\a\_temp\ferrum-mp4-target\x86_64-pc-windows-msvc\debug\deps\rffprobe-e3873e0479ba6db0.exe)[0m
+2026-12-25T18:11:23.4099628Z 
+2026-12-25T18:11:23.4100233Z running 0 tests
+2026-12-25T18:11:23.4100640Z 
+2026-12-25T18:11:23.4101357Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-25T18:11:23.4101691Z 
+2026-12-25T18:11:23.4117807Z [31;1m   Doc-tests fm_r02_draft[0m
+2026-12-25T18:11:23.5201268Z 
+2026-12-25T18:11:23.5202389Z running 0 tests
+2026-12-25T18:11:23.5202584Z 
+2026-12-25T18:11:23.5203299Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-25T18:11:23.5203610Z 
+2026-12-25T18:11:23.5868549Z ##[group]Run rustup run 1.85.1-x86_64-pc-windows-msvc cargo test --release --locked --offline --target x86_64-pc-windows-msvc 2>&1 | Tee-Object -FilePath (Join-Path $env:MP4_ARTIFACTS 'logs/cargo-test-release.log')
+2026-12-25T18:11:23.5869360Z [36;1mrustup run 1.85.1-x86_64-pc-windows-msvc cargo test --release --locked --offline --target x86_64-pc-windows-msvc 2>&1 | Tee-Object -FilePath (Join-Path $env:MP4_ARTIFACTS 'logs/cargo-test-release.log')[0m
+2026-12-25T18:11:23.5869848Z [36;1mif ($LASTEXITCODE -ne 0) { throw "Release tests failed: $LASTEXITCODE" }[0m
+2026-12-25T18:11:23.5917667Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-25T18:11:23.5917873Z env:
+2026-12-25T18:11:23.5917989Z   CARGO_TERM_COLOR: never
+2026-12-25T18:11:23.5918109Z   PYTHONUTF8: 1
+2026-12-25T18:11:23.5918238Z   MP4_ARTIFACTS: D:\a\_temp\mp4-windows-smoke
+2026-12-25T18:11:23.5918408Z   CARGO_TARGET_DIR: D:\a\_temp\ferrum-mp4-target
+2026-12-25T18:11:23.5918603Z ##[endgroup]
+2026-12-25T18:11:23.9278360Z [31;1m   Compiling fm-core v0.0.1 (D:\a\Ferrum_Media\Ferrum_Media\crates\fm-core)[0m
+2026-12-25T18:11:24.5711227Z [31;1m   Compiling fm-r02-draft v0.0.1 (D:\a\Ferrum_Media\Ferrum_Media\drafts\r02)[0m
+2026-12-25T18:11:24.9256640Z [31;1mwarning: variable does not need to be mutable[0m
+2026-12-25T18:11:24.9475012Z [31;1m   --> src\cli.rs:137:9[0m
+2026-12-25T18:11:24.9494334Z [31;1m    |[0m
+2026-12-25T18:11:24.9534161Z [31;1m137 |     let mut builder = fs::DirBuilder::new();[0m
+2026-12-25T18:11:24.9535031Z [31;1m    |         ----^^^^^^^[0m
+2026-12-25T18:11:24.9593074Z [31;1m    |         |[0m
+2026-12-25T18:11:24.9623423Z [31;1m    |         help: remove this `mut`[0m
+2026-12-25T18:11:24.9625003Z [31;1m    |[0m
+2026-12-25T18:11:24.9625732Z [31;1m    = note: `#[warn(unused_mut)]` on by default[0m
+2026-12-25T18:11:24.9838272Z [31;1m[0m
+2026-12-25T18:11:27.4405753Z [31;1mwarning: `fm-r02-draft` (lib) generated 1 warning (run `cargo fix --lib -p fm-r02-draft` to apply 1 suggestion)[0m
+2026-12-25T18:11:31.2581415Z [31;1mwarning: `fm-r02-draft` (lib test) generated 1 warning (1 duplicate)[0m
+2026-12-25T18:11:31.2586847Z [31;1m    Finished `release` profile [optimized] target(s) in 7.41s[0m
+2026-12-25T18:11:31.2598234Z [31;1m     Running unittests src\lib.rs (D:\a\_temp\ferrum-mp4-target\x86_64-pc-windows-msvc\release\deps\fm_r02_draft-ca0a7f0ba9ef1263.exe)[0m
+2026-12-25T18:11:31.2664014Z 
+2026-12-25T18:11:31.2666165Z running 62 tests
+2026-12-25T18:11:31.2667313Z test cli::tests::bounded_timeout_reaches_real_cancellation_token ... ok
+2026-12-25T18:11:31.2673548Z test cli::tests::clip_options_require_consent_timing_distinct_files_and_no_pipes ... ok
+2026-12-25T18:11:31.2675889Z test cli::tests::resampler_and_explain_are_explicit_and_never_repeat ... ok
+2026-12-25T18:11:31.2678643Z test cli::tests::small_profile_has_scoped_options_and_explicit_metadata_consent ... ok
+2026-12-25T18:11:31.2779425Z test cli::tests::partial_staging_failure_leaves_neither_output_nor_stage ... ok
+2026-12-25T18:11:31.2783156Z test cli::tests::precommit_stop_removes_finished_stage_before_publication ... ok
+2026-12-25T18:11:31.2784776Z test cli::tests::unknown_duplicate_malformed_or_wrong_scope_options_are_errors ... ok
+2026-12-25T18:11:31.2844535Z test dsp::quality_tests::normalized_dc_at_both_boundaries_and_extreme_lanes ... ok
+2026-12-25T18:11:31.2858440Z test cli::tests::clip_input_and_existing_output_are_preserved_on_errors ... ok
+2026-12-25T18:11:31.2860705Z test dsp::quality_tests::preflight_ratio_rate_count_and_empty ... ok
+2026-12-25T18:11:31.2862707Z test dsp::quality_tests::read_ahead_is_bounded_and_cancel_propagates_on_read_or_write ... ok
+2026-12-25T18:11:31.2936365Z test cli::tests::stage_commits_complete_bytes_and_preserves_existing_output ... ok
+2026-12-25T18:11:31.2940859Z test dsp::tests::cancellation_after_read_prevents_write_and_io_errors_propagate ... ok
+2026-12-25T18:11:31.2946368Z test dsp::tests::exact_count_and_invalid_or_overflow_rates ... ok
+2026-12-25T18:11:31.2947414Z test cli::tests::stage_does_not_replace_destination_appearing_at_commit ... ok
+2026-12-25T18:11:31.2949214Z test dsp::tests::identity_downsample_and_discarded_tail ... ok
+2026-12-25T18:11:31.2951683Z test dsp::tests::upsample_stereo_ties_and_endpoint_hold ... ok
+2026-12-25T18:11:31.2952796Z test mp4::parse::tests::atom_bounds ... ok
+2026-12-25T18:11:31.2954678Z test mp4::parse::tests::table_counts_and_overflow ... ok
+2026-12-25T18:11:31.2957015Z test mp4::parse::tests::signed_ctts ... ok
+2026-12-25T18:11:31.2957746Z test mp4::trim::tests::exact_rescaling_and_reject_open_gop_duration_gaps ... ok
+2026-12-25T18:11:31.2959169Z test mp4::trim::tests::preceding_empty_edit_and_nonzero_input_edit_preserve_mapping ... ok
+2026-12-25T18:11:31.2962549Z test mp4::trim::tests::reordered_closed_gops_copy_decode_preroll_and_postroll ... ok
+2026-12-25T18:11:31.2963624Z test mp4::write::tests::invalid_bounds_before_first_write ... ok
+2026-12-25T18:11:31.2965917Z test mp4::write::tests::offset_exact_and_payload_stream_copy ... ok
+2026-12-25T18:11:31.2967275Z test mp4::write::tests::signed_ctts_and_nonkey_rejection ... ok
+2026-12-25T18:11:31.2969821Z test pcm::tests::catalog_rejects_nonmatching_clock_threads_formats_and_unavailable_backend ... ok
+2026-12-25T18:11:31.2970840Z test pcm::tests::encode_does_not_drop_annotations_or_reinterpret_planar_audio ... ok
+2026-12-25T18:11:31.2973024Z test pcm::tests::decode_rejects_bad_extents_clock_duration_flags_and_even_empty_side_data ... ok
+2026-12-25T18:11:31.2977342Z test pcm::tests::native_round_trip_decodes_shared_bytes_and_encodes_budgeted_exact_pcm ... ok
+2026-12-25T18:11:31.2979779Z test pcm::tests::one_slot_backpressures_without_copy_or_loss_and_resets_to_new_epoch ... ok
+2026-12-25T18:11:31.2983108Z test pipeline::tests::cancellation_before_work_and_after_short_write_has_exact_receipt ... ok
+2026-12-25T18:11:31.2986775Z test pipeline::tests::cancellation_after_first_native_mux_block_never_publishes_tail ... ok
+2026-12-25T18:11:31.2990317Z test pipeline::tests::header_only_probe_and_preflight_never_claim_complete_payload ... ok
+2026-12-25T18:11:31.2992795Z test pipeline::tests::native_empty_source_drains_without_any_packet_or_payload_charge ... ok
+2026-12-25T18:11:31.2993891Z test pipeline::tests::native_stereo_crosses_decode_and_encode_blocks_with_exact_partial_tail ... ok
+2026-12-25T18:11:31.2995425Z test pipeline::tests::output_receipt_includes_partial_header_partial_sample_and_failed_flush ... ok
+2026-12-25T18:11:31.2998212Z test pipeline::tests::sdk_identity_preserves_stereo_and_leaves_next_riff_unconsumed ... ok
+2026-12-25T18:11:31.3000825Z test pipeline::tests::sdk_known_resample_produces_exact_header_and_signed_pairs ... ok
+2026-12-25T18:11:31.3003996Z test plan::tests::declared_frame_budgets_cannot_override_riff_extents ... ok
+2026-12-25T18:11:31.3005771Z test plan::tests::each_ceiling_checks_its_own_side_even_for_equal_rates ... ok
+2026-12-25T18:11:31.3008127Z test plan::tests::endpoints_have_distinct_ids_and_exact_sample_clocks ... ok
+2026-12-25T18:11:31.3010282Z test plan::tests::fixed_route_reports_applied_algorithm_and_budget ... ok
+2026-12-25T18:11:31.3013016Z test plan::tests::identity_and_exact_conversion_preserve_channels ... ok
+2026-12-25T18:11:31.3016731Z test plan::tests::invalid_rate_or_unsupported_channels_never_become_defaults ... ok
+2026-12-25T18:11:31.3019461Z test plan::tests::metadata_loss_is_not_silent ... ok
+2026-12-25T18:11:31.3022383Z test plan::tests::unsupported_bandlimited_ratio_is_rejected_not_silently_substituted ... ok
+2026-12-25T18:11:31.3026010Z test wav::tests::aligned_skip_is_counted_bounded_and_not_silently_emitted ... ok
+2026-12-25T18:11:31.3028926Z test wav::tests::block_io_obeys_cap_member_end_and_mixes_with_frame_calls ... ok
+2026-12-25T18:11:31.3031789Z test wav::tests::cancellation_after_short_read_stops_without_another_read ... ok
+2026-12-25T18:11:31.3034702Z test wav::tests::golden_stereo_samples_and_canonical_bytes ... ok
+2026-12-25T18:11:31.3038054Z test wav::tests::large_block_uses_one_payload_call_when_stream_makes_full_progress ... ok
+2026-12-25T18:11:31.3041128Z test wav::tests::malformed_blocks_neither_consume_nor_emit_partial_audio ... ok
+2026-12-25T18:11:31.3044623Z test wav::tests::partial_block_error_is_terminal_and_cannot_replay_prefix ... ok
+2026-12-25T18:11:31.3047594Z test wav::tests::partial_write_and_flush_errors_are_terminal ... ok
+2026-12-25T18:11:31.3050377Z test wav::tests::rejects_inconsistent_bounds_format_and_trailing_chunks ... ok
+2026-12-25T18:11:31.3053107Z test wav::tests::short_payload_never_mutates_partial_frame_or_allows_retry ... ok
+2026-12-25T18:11:31.3055790Z test wav::tests::writer_preflights_lengths_and_rejects_unfilled_finish ... ok
+2026-12-25T18:11:31.3057281Z test wav::tests::zero_mono_does_not_read_past_member ... ok
+2026-12-25T18:11:31.3078799Z test pipeline::tests::selected_bandlimited_mode_reaches_native_output_and_attenuates_alias ... ok
+2026-12-25T18:11:31.3125397Z test dsp::quality_tests::variable_blocks_and_identity_are_bit_exact ... ok
+2026-12-25T18:11:31.3262621Z test dsp::quality_tests::passband_and_folded_stopband_are_separate ... ok
+2026-12-25T18:11:31.3263274Z 
+2026-12-25T18:11:31.3264535Z test result: ok. 62 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+2026-12-25T18:11:31.3265019Z 
+2026-12-25T18:11:31.3289090Z [31;1m     Running unittests src\bin\rffmpeg.rs (D:\a\_temp\ferrum-mp4-target\x86_64-pc-windows-msvc\release\deps\rffmpeg-08317c079bb8ef64.exe)[0m
+2026-12-25T18:11:31.3350562Z 
+2026-12-25T18:11:31.3351327Z running 0 tests
+2026-12-25T18:11:31.3351886Z 
+2026-12-25T18:11:31.3353382Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-25T18:11:31.3354124Z 
+2026-12-25T18:11:31.3365093Z [31;1m     Running unittests src\bin\rffprobe.rs (D:\a\_temp\ferrum-mp4-target\x86_64-pc-windows-msvc\release\deps\rffprobe-18a99ef8181dff31.exe)[0m
+2026-12-25T18:11:31.3421424Z 
+2026-12-25T18:11:31.3421932Z running 0 tests
+2026-12-25T18:11:31.3423262Z 
+2026-12-25T18:11:31.3424146Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-25T18:11:31.3424907Z 
+2026-12-25T18:11:31.3434974Z [31;1m   Doc-tests fm_r02_draft[0m
+2026-12-25T18:11:31.3995806Z 
+2026-12-25T18:11:31.3996972Z running 0 tests
+2026-12-25T18:11:31.3997172Z 
+2026-12-25T18:11:31.3998759Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-25T18:11:31.3999105Z 
+2026-12-25T18:11:31.4623930Z ##[group]Run rustup run 1.85.1-x86_64-pc-windows-msvc cargo build --release --locked --offline --target x86_64-pc-windows-msvc --bin rffmpeg 2>&1 | Tee-Object -FilePath (Join-Path $env:MP4_ARTIFACTS 'logs/cargo-build-release.log')
+2026-12-25T18:11:31.4624777Z [36;1mrustup run 1.85.1-x86_64-pc-windows-msvc cargo build --release --locked --offline --target x86_64-pc-windows-msvc --bin rffmpeg 2>&1 | Tee-Object -FilePath (Join-Path $env:MP4_ARTIFACTS 'logs/cargo-build-release.log')[0m
+2026-12-25T18:11:31.4625289Z [36;1mif ($LASTEXITCODE -ne 0) { throw "Release build failed: $LASTEXITCODE" }[0m
+2026-12-25T18:11:31.4670643Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-25T18:11:31.4670984Z env:
+2026-12-25T18:11:31.4671093Z   CARGO_TERM_COLOR: never
+2026-12-25T18:11:31.4671212Z   PYTHONUTF8: 1
+2026-12-25T18:11:31.4671350Z   MP4_ARTIFACTS: D:\a\_temp\mp4-windows-smoke
+2026-12-25T18:11:31.4671515Z   CARGO_TARGET_DIR: D:\a\_temp\ferrum-mp4-target
+2026-12-25T18:11:31.4671698Z ##[endgroup]
+2026-12-25T18:11:31.7778880Z [31;1mwarning: variable does not need to be mutable[0m
+2026-12-25T18:11:31.7788534Z [31;1m   --> src\cli.rs:137:9[0m
+2026-12-25T18:11:31.7792358Z [31;1m    |[0m
+2026-12-25T18:11:31.7796425Z [31;1m137 |     let mut builder = fs::DirBuilder::new();[0m
+2026-12-25T18:11:31.7800988Z [31;1m    |         ----^^^^^^^[0m
+2026-12-25T18:11:31.7806266Z [31;1m    |         |[0m
+2026-12-25T18:11:31.7808582Z [31;1m    |         help: remove this `mut`[0m
+2026-12-25T18:11:31.7811449Z [31;1m    |[0m
+2026-12-25T18:11:31.7816399Z [31;1m    = note: `#[warn(unused_mut)]` on by default[0m
+2026-12-25T18:11:31.7820588Z [31;1m[0m
+2026-12-25T18:11:31.7825616Z [31;1mwarning: `fm-r02-draft` (lib) generated 1 warning (run `cargo fix --lib -p fm-r02-draft` to apply 1 suggestion)[0m
+2026-12-25T18:11:31.7829562Z [31;1m   Compiling fm-r02-draft v0.0.1 (D:\a\Ferrum_Media\Ferrum_Media\drafts\r02)[0m
+2026-12-25T18:11:32.4436135Z [31;1m    Finished `release` profile [optimized] target(s) in 0.74s[0m
+2026-12-25T18:11:32.4986587Z ##[group]Run $candidate = Join-Path $env:CARGO_TARGET_DIR 'x86_64-pc-windows-msvc/release/rffmpeg.exe'
+2026-12-25T18:11:32.4987029Z [36;1m$candidate = Join-Path $env:CARGO_TARGET_DIR 'x86_64-pc-windows-msvc/release/rffmpeg.exe'[0m
+2026-12-25T18:11:32.4987388Z [36;1mif (-not (Test-Path -LiteralPath $candidate -PathType Leaf)) { throw 'Candidate executable not found' }[0m
+2026-12-25T18:11:32.4987670Z [36;1m$smoke = Join-Path $env:MP4_ARTIFACTS 'smoke'[0m
+2026-12-25T18:11:32.4987960Z [36;1m$fixtureManifest = Get-FileHash -LiteralPath 'fixtures/windows-mp4-smoke/manifest.json' -Algorithm SHA256[0m
+2026-12-25T18:11:32.4988506Z [36;1mif ($fixtureManifest.Hash.ToLowerInvariant() -ne '44d314e8d4790b4efcde74f2e8a6b8b6b8092d59d3ef14d3aa785b35089757f3') { throw 'Fixture manifest checkout bytes differ from exact pin' }[0m
+2026-12-25T18:11:32.4988909Z [36;1m$env:TEMP = $env:RUNNER_TEMP[0m
+2026-12-25T18:11:32.4989051Z [36;1m$env:TMP = $env:RUNNER_TEMP[0m
+2026-12-25T18:11:32.4989487Z [36;1mpython tools/run_windows_mp4_smoke.py --candidate $candidate --artifact-dir $smoke --source-sha $env:GITHUB_SHA 2>&1 | Tee-Object -FilePath (Join-Path $env:MP4_ARTIFACTS 'logs/smoke.log')[0m
+2026-12-25T18:11:32.4989944Z [36;1mif ($LASTEXITCODE -ne 0) { throw "MP4 smoke harness failed: $LASTEXITCODE" }[0m
+2026-12-25T18:11:32.5035350Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-25T18:11:32.5035538Z env:
+2026-12-25T18:11:32.5035650Z   CARGO_TERM_COLOR: never
+2026-12-25T18:11:32.5035766Z   PYTHONUTF8: 1
+2026-12-25T18:11:32.5035890Z   MP4_ARTIFACTS: D:\a\_temp\mp4-windows-smoke
+2026-12-25T18:11:32.5036067Z   CARGO_TARGET_DIR: D:\a\_temp\ferrum-mp4-target
+2026-12-25T18:11:32.5036222Z ##[endgroup]
+2026-12-25T18:11:34.2447863Z WINDOWS_NATIVE_SMOKE_PASS: 5 positives; 14 negatives
+2026-12-25T18:11:34.3016037Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-25T18:11:34.3016290Z with:
+2026-12-25T18:11:34.3016502Z   name: mp4-windows-x64-63a8dc340785e4956bf86354bdc3e8350a208e0a9e91ba7665c792934472089c-1
+2026-12-25T18:11:34.3016987Z   path: D:\a\_temp/mp4-windows-smoke/logs/*
+D:\a\_temp/mp4-windows-smoke/smoke/smoke.json
+D:\a\_temp/mp4-windows-smoke/smoke/rffmpeg.exe
+D:\a\_temp/mp4-windows-smoke/smoke/outputs/*.mp4
+
+2026-12-25T18:11:34.3017358Z   retention-days: 5
+2026-12-25T18:11:34.3017473Z   if-no-files-found: error
+2026-12-25T18:11:34.3017595Z   compression-level: 6
+2026-12-25T18:11:34.3017701Z   overwrite: false
+2026-12-25T18:11:34.3017810Z   include-hidden-files: false
+2026-12-25T18:11:34.3017932Z   archive: true
+2026-12-25T18:11:34.3018038Z env:
+2026-12-25T18:11:34.3018293Z   CARGO_TERM_COLOR: never
+2026-12-25T18:11:34.3018406Z   PYTHONUTF8: 1
+2026-12-25T18:11:34.3018525Z   MP4_ARTIFACTS: D:\a\_temp\mp4-windows-smoke
+2026-12-25T18:11:34.3018715Z   CARGO_TARGET_DIR: D:\a\_temp\ferrum-mp4-target
+2026-12-25T18:11:34.3018860Z ##[endgroup]
+2026-12-25T18:11:34.4195519Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-25T18:11:34.4197326Z The least common ancestor is D:\a\_temp\mp4-windows-smoke. This will be the root directory of the artifact
+2026-12-25T18:11:34.4197669Z With the provided path, there will be 13 files uploaded
+2026-12-25T18:11:34.4200617Z Artifact name is valid!
+2026-12-25T18:11:34.4201267Z Root directory input is valid!
+2026-12-25T18:11:34.6571751Z Uploading artifact: mp4-windows-x64-63a8dc340785e4956bf86354bdc3e8350a208e0a9e91ba7665c792934472089c-1.zip
+2026-12-25T18:11:34.6594566Z Beginning upload of artifact content to blob storage
+2026-12-25T18:11:35.3275501Z Uploaded bytes 2848365
+2026-12-25T18:11:35.3649960Z Finished uploading artifact content to blob storage!
+2026-12-25T18:11:35.3650937Z SHA256 digest of uploaded artifact is 6cc447a7d96fd764abd9c9d2fa146dbe527fa107c987c410637e9d244542799b
+2026-12-25T18:11:35.3651329Z Finalizing artifact upload
+2026-12-25T18:11:35.7468305Z Artifact mp4-windows-x64-63a8dc340785e4956bf86354bdc3e8350a208e0a9e91ba7665c792934472089c-1 successfully finalized. Artifact ID 17865245053
+2026-12-25T18:11:35.7468933Z Artifact mp4-windows-x64-63a8dc340785e4956bf86354bdc3e8350a208e0a9e91ba7665c792934472089c-1 has been successfully uploaded! Final size is 2848365 bytes. Artifact ID is 17865245053
+2026-12-25T18:11:35.7474134Z Artifact download URL: https://github.com/N0tox1c/Ferrum_Media/actions/runs/51827123284/artifacts/17865245053
+2026-12-25T18:11:35.7750356Z Post job cleanup.
+2026-12-25T18:11:35.8768208Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-25T18:11:35.8998552Z git version 2.56.1.windows.2
+2026-12-25T18:11:35.9041381Z Temporarily overriding HOME='D:\a\_temp\8dce25f6-35a8-47cb-9ec7-0a7247c10bf2' before making global git config changes
+2026-12-25T18:11:35.9041977Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-25T18:11:35.9047933Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Ferrum_Media\Ferrum_Media
+2026-12-25T18:11:35.9280846Z Removing SSH command configuration
+2026-12-25T18:11:35.9287384Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-25T18:11:35.9529896Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-25T18:11:36.3726118Z Removing HTTP extra header
+2026-12-25T18:11:36.3733574Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-25T18:11:36.3973865Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-25T18:11:36.7665068Z Removing includeIf entries pointing to credentials config files
+2026-12-25T18:11:36.7674276Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T18:11:36.7912083Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-25T18:11:37.1810236Z Cleaning up orphan processes
+2026-12-25T18:11:37.1965528Z Terminate orphan process: pid (3528) (vctip)
+

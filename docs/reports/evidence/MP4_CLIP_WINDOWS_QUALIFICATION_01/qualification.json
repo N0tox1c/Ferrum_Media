@@ -1,0 +1,41 @@
+{
+  "verdict": "PASS_BOUNDED_WINDOWS_X64_MSVC_MP4_CLIP",
+  "qualified_source_sha": "63a8dc340785e4956bf86354bdc3e8350a208e0a9e91ba7665c792934472089c",
+  "qualified_source_tree": "66587502a3ad252a89a95aac96a5b4e1fd0867bf47dd1df00a6a0341f4c1626e",
+  "source_manifest_paths": 79,
+  "source_manifest_sha256": "48ca82f9c524ef80f21a7d5ff9a3a834f9522edb8f451c5ef7094e908a1fea24",
+  "github_run": 51827123284,
+  "github_job": 160227207690,
+  "github_artifact": 17865245053,
+  "github_artifact_zip_sha256": "6cc447a7d96fd764abd9c9d2fa146dbe527fa107c987c410637e9d244542799b",
+  "github_artifact_members": 13,
+  "runner_image": {
+    "ImageOS": "win25-vs2026",
+    "ImageVersion": "20261213.340.1",
+    "RUNNER_OS": "Windows",
+    "RUNNER_ARCH": "X64"
+  },
+  "candidate_sha256": "218e6a65da0d9fa0ccfbb63d95af2c38d0f57e918140cb83c9992a79016977b5",
+  "candidate_pe": {
+    "machine": "AMD64 (0x8664)",
+    "format": "PE32+",
+    "subsystem": "Windows CUI",
+    "sections": 5
+  },
+  "fixture_manifest_sha256": "44d314e8d4790b4efcde74f2e8a6b8b6b8092d59d3ef14d3aa785b35089757f3",
+  "native_debug_tests": 62,
+  "native_release_tests": 62,
+  "unix_only_test_not_applicable": 1,
+  "positive_windows_smoke": 5,
+  "negative_windows_smoke": 14,
+  "all_five_output_sha_match_linux": true,
+  "visible_video_frames_exact": 2500,
+  "decoded_audio_sample_frames_total": 4800000,
+  "copied_video_packets": 2750,
+  "copied_aac_packets": 4695,
+  "crossread_sha256": "bb7ee1865e03252122d2ace6b5ee3854f1d926b77c15e684919cefa858f63d84",
+  "independent_crossread_sha256": "bb7ee1865e03252122d2ace6b5ee3854f1d926b77c15e684919cefa858f63d84",
+  "user_host_not_run": true,
+  "release_r03": "OPEN",
+  "release_authorized": false
+}

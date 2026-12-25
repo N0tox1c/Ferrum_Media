@@ -1,0 +1,397 @@
+{
+  "schema_version": 1,
+  "source_sha": "63a8dc340785e4956bf86354bdc3e8350a208e0a9e91ba7665c792934472089c",
+  "candidate_sha256": "218e6a65da0d9fa0ccfbb63d95af2c38d0f57e918140cb83c9992a79016977b5",
+  "manifest_sha256": "44d314e8d4790b4efcde74f2e8a6b8b6b8092d59d3ef14d3aa785b35089757f3",
+  "fixture_generator_sha256": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983",
+  "platform": "Windows",
+  "qualification": "WINDOWS_NATIVE_SMOKE_PASS",
+  "runner_image": {
+    "ImageOS": "win25-vs2026",
+    "ImageVersion": "20261213.340.1",
+    "RUNNER_OS": "Windows",
+    "RUNNER_ARCH": "X64"
+  },
+  "python_version": "3.12.10",
+  "machine": "AMD64",
+  "hardlink_filesystem": "NTFS",
+  "hardlink_identity_tested": true,
+  "positives": [
+    {
+      "name": "avc-aac-no-b",
+      "input_sha256": "f9b1f8ecb7439997b5c496ff21213f981be5ad8780e159c8aaf9fe34fd202830",
+      "output_sha256": "b8acf285cb792b8919277892b812216711296d48d9ab81bf997cd80768fc1fa8",
+      "cli_result": {
+        "profile": "mp4-stream-copy-clip",
+        "requested_start_ms": 3200,
+        "requested_duration_ms": 20000,
+        "movie_timescale": 1000,
+        "actual_start_ticks": 3200,
+        "actual_duration_ticks": 20000,
+        "actual_range_kind": "visible_movie_timeline",
+        "start_policy": "preceding_sync_sample_preroll_or_aligned_visible_start",
+        "metadata_loss_allowed": true,
+        "metadata_loss_note": "Unmodeled original metadata, rotation, chapters, and track attributes may be omitted; codec sample descriptors and selected sample payloads are preserved."
+      },
+      "output_size_bytes": 648618,
+      "movie": {
+        "movie_scale": 1000,
+        "movie_duration": 20000,
+        "tracks": [
+          {
+            "ctts_version": null,
+            "edits": [
+              [
+                20000,
+                15360
+              ]
+            ]
+          },
+          {
+            "ctts_version": null,
+            "edits": [
+              [
+                20000,
+                1024
+              ]
+            ]
+          }
+        ]
+      },
+      "source_unchanged": true,
+      "exit": 0
+    },
+    {
+      "name": "avc-aac-bframes",
+      "input_sha256": "803fc0f56c48062677cc89cc2431728ad27edca4fe817b77c47e54c5e1dcafbe",
+      "output_sha256": "396a89986cd18ae58c2caa2cd85def022a5d0f27824a0fd7113d15ccdda2eb0f",
+      "cli_result": {
+        "profile": "mp4-stream-copy-clip",
+        "requested_start_ms": 3200,
+        "requested_duration_ms": 20000,
+        "movie_timescale": 1000,
+        "actual_start_ticks": 3200,
+        "actual_duration_ticks": 20000,
+        "actual_range_kind": "visible_movie_timeline",
+        "start_policy": "preceding_sync_sample_preroll_or_aligned_visible_start",
+        "metadata_loss_allowed": true,
+        "metadata_loss_note": "Unmodeled original metadata, rotation, chapters, and track attributes may be omitted; codec sample descriptors and selected sample payloads are preserved."
+      },
+      "output_size_bytes": 546643,
+      "movie": {
+        "movie_scale": 1000,
+        "movie_duration": 20000,
+        "tracks": [
+          {
+            "ctts_version": 0,
+            "edits": [
+              [
+                20000,
+                16384
+              ]
+            ]
+          },
+          {
+            "ctts_version": null,
+            "edits": [
+              [
+                20000,
+                1024
+              ]
+            ]
+          }
+        ]
+      },
+      "source_unchanged": true,
+      "exit": 0
+    },
+    {
+      "name": "hevc-aac-bframes",
+      "input_sha256": "7aa5c2ff0369badabcc2f5fba39387fcb87f4c4a06e3e0e74403a0285285af58",
+      "output_sha256": "0f676f45fb79beca48e73cbc79fe57ac7b2f457118969d8380c12cf5722d8a8b",
+      "cli_result": {
+        "profile": "mp4-stream-copy-clip",
+        "requested_start_ms": 3200,
+        "requested_duration_ms": 20000,
+        "movie_timescale": 1000,
+        "actual_start_ticks": 3200,
+        "actual_duration_ticks": 20000,
+        "actual_range_kind": "visible_movie_timeline",
+        "start_policy": "preceding_sync_sample_preroll_or_aligned_visible_start",
+        "metadata_loss_allowed": true,
+        "metadata_loss_note": "Unmodeled original metadata, rotation, chapters, and track attributes may be omitted; codec sample descriptors and selected sample payloads are preserved."
+      },
+      "output_size_bytes": 384340,
+      "movie": {
+        "movie_scale": 1000,
+        "movie_duration": 20000,
+        "tracks": [
+          {
+            "ctts_version": 0,
+            "edits": [
+              [
+                20000,
+                16384
+              ]
+            ]
+          },
+          {
+            "ctts_version": null,
+            "edits": [
+              [
+                20000,
+                1024
+              ]
+            ]
+          }
+        ]
+      },
+      "source_unchanged": true,
+      "exit": 0
+    },
+    {
+      "name": "avc-negative-ctts-bframes",
+      "input_sha256": "abe90d0f8e4fbac0d290197eb5d6385ed1e0c44450d03049bf7673e3bbccc5c2",
+      "output_sha256": "a6aee17ca52cc5360b9c2f1d596e7a53fab65d23f6a3cbe0f50b22c1eabdd9b5",
+      "cli_result": {
+        "profile": "mp4-stream-copy-clip",
+        "requested_start_ms": 3200,
+        "requested_duration_ms": 20000,
+        "movie_timescale": 1000,
+        "actual_start_ticks": 3200,
+        "actual_duration_ticks": 20000,
+        "actual_range_kind": "visible_movie_timeline",
+        "start_policy": "preceding_sync_sample_preroll_or_aligned_visible_start",
+        "metadata_loss_allowed": true,
+        "metadata_loss_note": "Unmodeled original metadata, rotation, chapters, and track attributes may be omitted; codec sample descriptors and selected sample payloads are preserved."
+      },
+      "output_size_bytes": 546643,
+      "movie": {
+        "movie_scale": 1000,
+        "movie_duration": 20000,
+        "tracks": [
+          {
+            "ctts_version": 1,
+            "edits": [
+              [
+                20000,
+                15360
+              ]
+            ]
+          },
+          {
+            "ctts_version": null,
+            "edits": [
+              [
+                20000,
+                1024
+              ]
+            ]
+          }
+        ]
+      },
+      "source_unchanged": true,
+      "exit": 0
+    },
+    {
+      "name": "avc-delayed-audio-bframes",
+      "input_sha256": "1259daf665f20bf257dddf9cf84ab8e1c01b192b460019ef7557983b701dae79",
+      "output_sha256": "43d31b930c209bd366824ebe88a866e994c3c7bcb9e470677a7b8fa50e5b1402",
+      "cli_result": {
+        "profile": "mp4-stream-copy-clip",
+        "requested_start_ms": 3200,
+        "requested_duration_ms": 20000,
+        "movie_timescale": 1000,
+        "actual_start_ticks": 3200,
+        "actual_duration_ticks": 20000,
+        "actual_range_kind": "visible_movie_timeline",
+        "start_policy": "preceding_sync_sample_preroll_or_aligned_visible_start",
+        "metadata_loss_allowed": true,
+        "metadata_loss_note": "Unmodeled original metadata, rotation, chapters, and track attributes may be omitted; codec sample descriptors and selected sample payloads are preserved."
+      },
+      "output_size_bytes": 546607,
+      "movie": {
+        "movie_scale": 1000,
+        "movie_duration": 20000,
+        "tracks": [
+          {
+            "ctts_version": 0,
+            "edits": [
+              [
+                20000,
+                16384
+              ]
+            ]
+          },
+          {
+            "ctts_version": null,
+            "edits": [
+              [
+                20000,
+                1312
+              ]
+            ]
+          }
+        ]
+      },
+      "source_unchanged": true,
+      "exit": 0
+    }
+  ],
+  "negatives": [
+    {
+      "name": "no-clobber-avc-aac-no-b",
+      "exit": 1,
+      "source_unchanged": true,
+      "output_unchanged": true,
+      "source_sha256_before": "f9b1f8ecb7439997b5c496ff21213f981be5ad8780e159c8aaf9fe34fd202830",
+      "source_sha256_after": "f9b1f8ecb7439997b5c496ff21213f981be5ad8780e159c8aaf9fe34fd202830",
+      "output_sha256_before": "b8acf285cb792b8919277892b812216711296d48d9ab81bf997cd80768fc1fa8",
+      "output_sha256_after": "b8acf285cb792b8919277892b812216711296d48d9ab81bf997cd80768fc1fa8",
+      "stderr": "rffmpeg: refusing existing output: \"D:\\\\a\\\\_temp\\\\ferrum smoke t0ssfwu7\\\\Проверка MP4 с пробелами\\\\avc-aac-no-b результат.mp4\"\n"
+    },
+    {
+      "name": "no-clobber-avc-aac-bframes",
+      "exit": 1,
+      "source_unchanged": true,
+      "output_unchanged": true,
+      "source_sha256_before": "803fc0f56c48062677cc89cc2431728ad27edca4fe817b77c47e54c5e1dcafbe",
+      "source_sha256_after": "803fc0f56c48062677cc89cc2431728ad27edca4fe817b77c47e54c5e1dcafbe",
+      "output_sha256_before": "396a89986cd18ae58c2caa2cd85def022a5d0f27824a0fd7113d15ccdda2eb0f",
+      "output_sha256_after": "396a89986cd18ae58c2caa2cd85def022a5d0f27824a0fd7113d15ccdda2eb0f",
+      "stderr": "rffmpeg: refusing existing output: \"D:\\\\a\\\\_temp\\\\ferrum smoke t0ssfwu7\\\\Проверка MP4 с пробелами\\\\avc-aac-bframes результат.mp4\"\n"
+    },
+    {
+      "name": "no-clobber-hevc-aac-bframes",
+      "exit": 1,
+      "source_unchanged": true,
+      "output_unchanged": true,
+      "source_sha256_before": "7aa5c2ff0369badabcc2f5fba39387fcb87f4c4a06e3e0e74403a0285285af58",
+      "source_sha256_after": "7aa5c2ff0369badabcc2f5fba39387fcb87f4c4a06e3e0e74403a0285285af58",
+      "output_sha256_before": "0f676f45fb79beca48e73cbc79fe57ac7b2f457118969d8380c12cf5722d8a8b",
+      "output_sha256_after": "0f676f45fb79beca48e73cbc79fe57ac7b2f457118969d8380c12cf5722d8a8b",
+      "stderr": "rffmpeg: refusing existing output: \"D:\\\\a\\\\_temp\\\\ferrum smoke t0ssfwu7\\\\Проверка MP4 с пробелами\\\\hevc-aac-bframes результат.mp4\"\n"
+    },
+    {
+      "name": "no-clobber-avc-negative-ctts-bframes",
+      "exit": 1,
+      "source_unchanged": true,
+      "output_unchanged": true,
+      "source_sha256_before": "abe90d0f8e4fbac0d290197eb5d6385ed1e0c44450d03049bf7673e3bbccc5c2",
+      "source_sha256_after": "abe90d0f8e4fbac0d290197eb5d6385ed1e0c44450d03049bf7673e3bbccc5c2",
+      "output_sha256_before": "a6aee17ca52cc5360b9c2f1d596e7a53fab65d23f6a3cbe0f50b22c1eabdd9b5",
+      "output_sha256_after": "a6aee17ca52cc5360b9c2f1d596e7a53fab65d23f6a3cbe0f50b22c1eabdd9b5",
+      "stderr": "rffmpeg: refusing existing output: \"D:\\\\a\\\\_temp\\\\ferrum smoke t0ssfwu7\\\\Проверка MP4 с пробелами\\\\avc-negative-ctts-bframes результат.mp4\"\n"
+    },
+    {
+      "name": "no-clobber-avc-delayed-audio-bframes",
+      "exit": 1,
+      "source_unchanged": true,
+      "output_unchanged": true,
+      "source_sha256_before": "1259daf665f20bf257dddf9cf84ab8e1c01b192b460019ef7557983b701dae79",
+      "source_sha256_after": "1259daf665f20bf257dddf9cf84ab8e1c01b192b460019ef7557983b701dae79",
+      "output_sha256_before": "43d31b930c209bd366824ebe88a866e994c3c7bcb9e470677a7b8fa50e5b1402",
+      "output_sha256_after": "43d31b930c209bd366824ebe88a866e994c3c7bcb9e470677a7b8fa50e5b1402",
+      "stderr": "rffmpeg: refusing existing output: \"D:\\\\a\\\\_temp\\\\ferrum smoke t0ssfwu7\\\\Проверка MP4 с пробелами\\\\avc-delayed-audio-bframes результат.mp4\"\n"
+    },
+    {
+      "name": "metadata-ack-required",
+      "exit": 1,
+      "source_unchanged": true,
+      "output_unchanged": true,
+      "source_sha256_before": "803fc0f56c48062677cc89cc2431728ad27edca4fe817b77c47e54c5e1dcafbe",
+      "source_sha256_after": "803fc0f56c48062677cc89cc2431728ad27edca4fe817b77c47e54c5e1dcafbe",
+      "output_sha256_before": null,
+      "output_sha256_after": null,
+      "stderr": "rffmpeg: clip requires explicit --allow-metadata-loss (unmodeled MP4 metadata may be dropped)\n"
+    },
+    {
+      "name": "same-file",
+      "exit": 1,
+      "source_unchanged": true,
+      "output_unchanged": true,
+      "source_sha256_before": "803fc0f56c48062677cc89cc2431728ad27edca4fe817b77c47e54c5e1dcafbe",
+      "source_sha256_after": "803fc0f56c48062677cc89cc2431728ad27edca4fe817b77c47e54c5e1dcafbe",
+      "output_sha256_before": "803fc0f56c48062677cc89cc2431728ad27edca4fe817b77c47e54c5e1dcafbe",
+      "output_sha256_after": "803fc0f56c48062677cc89cc2431728ad27edca4fe817b77c47e54c5e1dcafbe",
+      "stderr": "rffmpeg: clip input and output must be distinct files\n"
+    },
+    {
+      "name": "hardlink",
+      "exit": 1,
+      "source_unchanged": true,
+      "output_unchanged": true,
+      "source_sha256_before": "803fc0f56c48062677cc89cc2431728ad27edca4fe817b77c47e54c5e1dcafbe",
+      "source_sha256_after": "803fc0f56c48062677cc89cc2431728ad27edca4fe817b77c47e54c5e1dcafbe",
+      "output_sha256_before": "803fc0f56c48062677cc89cc2431728ad27edca4fe817b77c47e54c5e1dcafbe",
+      "output_sha256_after": "803fc0f56c48062677cc89cc2431728ad27edca4fe817b77c47e54c5e1dcafbe",
+      "stderr": "rffmpeg: refusing existing output: \"D:\\\\a\\\\_temp\\\\ferrum smoke t0ssfwu7\\\\Проверка MP4 с пробелами\\\\жесткая ссылка.mp4\"\n"
+    },
+    {
+      "name": "corrupt",
+      "exit": 1,
+      "source_unchanged": true,
+      "output_unchanged": true,
+      "source_sha256_before": "02d4be14179391c11eff77dfd53c3147e3ea3379a6b2ee0d2a381148a989ccc1",
+      "source_sha256_after": "02d4be14179391c11eff77dfd53c3147e3ea3379a6b2ee0d2a381148a989ccc1",
+      "output_sha256_before": null,
+      "output_sha256_after": null,
+      "stderr": "rffmpeg: MP4 top-level box exceeds input\n"
+    },
+    {
+      "name": "truncated",
+      "exit": 1,
+      "source_unchanged": true,
+      "output_unchanged": true,
+      "source_sha256_before": "601e2bf36f5bab3171f3cdb590f2d0237d7c23dee898b864344de0bba2d41203",
+      "source_sha256_after": "601e2bf36f5bab3171f3cdb590f2d0237d7c23dee898b864344de0bba2d41203",
+      "output_sha256_before": null,
+      "output_sha256_after": null,
+      "stderr": "rffmpeg: MP4 top-level box exceeds input\n"
+    },
+    {
+      "name": "start-past-end",
+      "exit": 1,
+      "source_unchanged": true,
+      "output_unchanged": true,
+      "source_sha256_before": "803fc0f56c48062677cc89cc2431728ad27edca4fe817b77c47e54c5e1dcafbe",
+      "source_sha256_after": "803fc0f56c48062677cc89cc2431728ad27edca4fe817b77c47e54c5e1dcafbe",
+      "output_sha256_before": null,
+      "output_sha256_after": null,
+      "stderr": "rffmpeg: requested clip extends beyond movie presentation duration\n"
+    },
+    {
+      "name": "duration-past-end",
+      "exit": 1,
+      "source_unchanged": true,
+      "output_unchanged": true,
+      "source_sha256_before": "803fc0f56c48062677cc89cc2431728ad27edca4fe817b77c47e54c5e1dcafbe",
+      "source_sha256_after": "803fc0f56c48062677cc89cc2431728ad27edca4fe817b77c47e54c5e1dcafbe",
+      "output_sha256_before": null,
+      "output_sha256_after": null,
+      "stderr": "rffmpeg: requested clip extends beyond movie presentation duration\n"
+    },
+    {
+      "name": "zero-duration",
+      "exit": 1,
+      "source_unchanged": true,
+      "output_unchanged": true,
+      "source_sha256_before": "803fc0f56c48062677cc89cc2431728ad27edca4fe817b77c47e54c5e1dcafbe",
+      "source_sha256_after": "803fc0f56c48062677cc89cc2431728ad27edca4fe817b77c47e54c5e1dcafbe",
+      "output_sha256_before": null,
+      "output_sha256_after": null,
+      "stderr": "rffmpeg: --duration-ms requires positive integer milliseconds\n"
+    },
+    {
+      "name": "overlap-leading-empty-edit",
+      "exit": 1,
+      "source_unchanged": true,
+      "output_unchanged": true,
+      "source_sha256_before": "1259daf665f20bf257dddf9cf84ab8e1c01b192b460019ef7557983b701dae79",
+      "source_sha256_after": "1259daf665f20bf257dddf9cf84ab8e1c01b192b460019ef7557983b701dae79",
+      "output_sha256_before": null,
+      "output_sha256_after": null,
+      "stderr": "rffmpeg: MP4 clip overlaps leading empty edit (exact visible playback duration unsupported)\n"
+    }
+  ]
+}
