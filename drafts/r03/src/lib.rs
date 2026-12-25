@@ -47,6 +47,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     dvaudio83::register(&mut b,budget)?;
     dsd84::register(&mut b,budget)?;
     hcom85::register(&mut b,budget)?;
+    smackaud86::register(&mut b,budget)?;
     dvd_pcm63::register(&mut b,budget)?;
     dfpwm54::register(&mut b,budget)?;
     wady_60::register(&mut b,budget)?;
@@ -110,6 +111,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     prores_alpha49::register(&mut b,budget)?;
     msrle40::register(&mut b,budget)?;
     huffyuv43::register(&mut b,budget)?;
+    bfi86::register(&mut b,budget)?;
     vmnc85::register(&mut b,budget)?;
     qpeg84::register(&mut b,budget)?;
     anm83::register(&mut b,budget)?;
@@ -282,6 +284,7 @@ pub mod dvda_pcm79;
 pub mod dvaudio83;
 pub mod dsd84;
 pub mod hcom85;
+pub mod smackaud86;
 pub mod dvd_pcm63;
 pub mod dfpwm54;
 pub mod wady_60;
@@ -461,6 +464,7 @@ pub mod hevc_multiref35;
 
 pub mod sbc_parser36;
 pub mod audio_parser84;
+pub mod xma_parser86;
 pub mod xbm_parser85;
 
 pub mod mjpegadump37;
@@ -607,9 +611,12 @@ pub mod imx82;
 pub mod vp9_raw_reorder82;
 pub mod showinfo83;
 pub mod trace_headers85;
+pub mod trace_avc86;
 
 pub mod anm83;
 
 pub mod qpeg84;
 
 pub mod vmnc85;
+
+pub mod bfi86;

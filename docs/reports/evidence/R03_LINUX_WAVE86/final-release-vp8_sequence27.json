@@ -1,0 +1,64 @@
+{
+  "profile": "VP8 shown keyframes and ZERO_MV predicted inter frames, GOP8 I420 fixed qindex8",
+  "hashes": {
+    "candidate": "4e6facf7678818a76dcb393c0538eab13d025a228b26e1c2d69973f27e46d7bf",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+    "fixture_generator": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+  },
+  "cases": [
+    {
+      "w": 16,
+      "h": 16,
+      "n": 2,
+      "inter": 1,
+      "bytes": 768,
+      "peak": 5,
+      "rms": 1.1168687628066842,
+      "reconstruction_sha": "f9feb328e68a31b58d093b47ba7fea67b6afd9a8ac819278ae3719975913cab2",
+      "ivf_sha": "a2cda0e3573825cf9f14c0cb639a74093595e81f8aa207955b29d8a2c65bc48b"
+    },
+    {
+      "w": 64,
+      "h": 48,
+      "n": 9,
+      "inter": 7,
+      "bytes": 41472,
+      "peak": 6,
+      "rms": 1.0934468274708986,
+      "reconstruction_sha": "683bbe8909b40029e9e0a990f87a1814a664d3b4972b04f2001d8d4046a93727",
+      "ivf_sha": "69b7b3612a25825fa2e46c74d3c8de4bb7813405aec21e93282185a1c505d46a"
+    },
+    {
+      "w": 94,
+      "h": 66,
+      "n": 17,
+      "inter": 14,
+      "bytes": 158202,
+      "peak": 6,
+      "rms": 1.045884149990004,
+      "reconstruction_sha": "31952ea8d2b1fd4ed0f0f1cf20c84703a2913c27279acda820bb6faf3aa934f2",
+      "ivf_sha": "fffff4590316587b174d19a03657f67c15b083ec15321482066d79cabf6a0f9f"
+    },
+    {
+      "w": 160,
+      "h": 96,
+      "n": 10,
+      "inter": 8,
+      "bytes": 230400,
+      "peak": 6,
+      "rms": 1.0248073159000293,
+      "reconstruction_sha": "f98da876226331c1bdfa08e955cb92f778251c83669cef9d18eb2edf570bf8fe",
+      "ivf_sha": "3c88d5a302e852b98b646d7f659a3b3025140a964865912cc54d71f2442179ea"
+    }
+  ],
+  "rejected": [
+    "short",
+    "odd",
+    "excess",
+    "zero"
+  ],
+  "frames": 38,
+  "inter": 30,
+  "plane_bytes": 430842
+}

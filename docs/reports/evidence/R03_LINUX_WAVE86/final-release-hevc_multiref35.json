@@ -1,0 +1,72 @@
+{
+  "profile": "HEVC Main/Main10 consecutive weighted up-to-three-reference IDR/P, 420",
+  "binary_sha256": {
+    "candidate": "4e6facf7678818a76dcb393c0538eab13d025a228b26e1c2d69973f27e46d7bf",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+    "fixture_generator": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+  },
+  "positive_cases": [
+    {
+      "profile": "main",
+      "width": 64,
+      "height": 48,
+      "frames": 10,
+      "max_active_refs": 3,
+      "weighted_flags": 9,
+      "bitstream_sha": "c8bea66545191875e825add4da828e9531537432e2500292a8df943e1c2ab701",
+      "planes_sha": "feed4b640c75c298f2ecd272f888af432c3e90c3a7613eed815be036242c9566"
+    },
+    {
+      "profile": "main",
+      "width": 96,
+      "height": 64,
+      "frames": 13,
+      "max_active_refs": 3,
+      "weighted_flags": 12,
+      "bitstream_sha": "365e180e8854b4fc39ed01fb6ef6e854fecb1232eba4c68bc0c662053faed83d",
+      "planes_sha": "5e6bde801bfa9da7a5c2c344065c6761277d7c10f79f52964d1da9c7584fd656"
+    },
+    {
+      "profile": "main",
+      "width": 128,
+      "height": 96,
+      "frames": 19,
+      "max_active_refs": 3,
+      "weighted_flags": 18,
+      "bitstream_sha": "5df2b8c22a7f8f6b95ea1c36ebf9df160a9979db6e40372c188030fb7bc6f9da",
+      "planes_sha": "c8f41ba0d8b65c069559126ef93759620c96cfdff90b724445bd13bddc843d77"
+    },
+    {
+      "profile": "main10",
+      "width": 64,
+      "height": 48,
+      "frames": 10,
+      "max_active_refs": 3,
+      "weighted_flags": 9,
+      "bitstream_sha": "41593aefdf454a7f69ce46da3900f6fb404f09d4dbe7220ba6e78ad671b3ea85",
+      "planes_sha": "11d880297fca5b85c955d33765f0628baf7a2c05acb1579f73af5a24d33b3258"
+    },
+    {
+      "profile": "main10",
+      "width": 96,
+      "height": 64,
+      "frames": 13,
+      "max_active_refs": 3,
+      "weighted_flags": 12,
+      "bitstream_sha": "f5223226ae3741c389471868fc2b1a8f7a301d4b2225f83e5efdfc05894b34da",
+      "planes_sha": "7117080e1c0c4af53d3934fca26c4274dac8e351c97ffdceb1dd355b0acf2334"
+    },
+    {
+      "profile": "main10",
+      "width": 128,
+      "height": 96,
+      "frames": 19,
+      "max_active_refs": 3,
+      "weighted_flags": 18,
+      "bitstream_sha": "8d9dc5187c33c2494f50d34993c6cef010116dfa7ef77fc76c395d9121dabc6c",
+      "planes_sha": "a49ea14f200d8804da375c0be9c902b21e2faaffe6d3933cd5e311e8d3baf631"
+    }
+  ],
+  "negative_cases": 48
+}

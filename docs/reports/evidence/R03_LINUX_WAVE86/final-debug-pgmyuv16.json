@@ -1,0 +1,73 @@
+{
+  "status": "PASS_BOUNDED",
+  "candidate_sha256": "815f3b7da3bf6b0a06ffb4c62e80c329e7af2aa35fc2c312ca331d3b749b870d",
+  "reference_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "reference_version": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "passed": 8,
+  "cases": [
+    {
+      "fmt": "yuv420p",
+      "width": 2,
+      "height": 2,
+      "operation": "native-decodes-reference",
+      "components": 6,
+      "raster_sha256": "18b5c3c3427cec5c77507e1a393558fef1315c2faa8616029de2fe79e3a5501f"
+    },
+    {
+      "fmt": "yuv420p",
+      "width": 2,
+      "height": 2,
+      "operation": "reference-decodes-native",
+      "components": 6,
+      "raster_sha256": "18b5c3c3427cec5c77507e1a393558fef1315c2faa8616029de2fe79e3a5501f"
+    },
+    {
+      "fmt": "yuv420p",
+      "width": 18,
+      "height": 20,
+      "operation": "native-decodes-reference",
+      "components": 540,
+      "raster_sha256": "636075dfa2760a59d6afbee5a920f42f51714ba18d4e448ac2c6fc85fc661636"
+    },
+    {
+      "fmt": "yuv420p",
+      "width": 18,
+      "height": 20,
+      "operation": "reference-decodes-native",
+      "components": 540,
+      "raster_sha256": "636075dfa2760a59d6afbee5a920f42f51714ba18d4e448ac2c6fc85fc661636"
+    },
+    {
+      "fmt": "yuv420p",
+      "width": 26,
+      "height": 4,
+      "operation": "native-decodes-reference",
+      "components": 156,
+      "raster_sha256": "4d26da74ff7d299539ec38095605e23a44f2215542baff12f4f603e8f85d9834"
+    },
+    {
+      "fmt": "yuv420p",
+      "width": 26,
+      "height": 4,
+      "operation": "reference-decodes-native",
+      "components": 156,
+      "raster_sha256": "4d26da74ff7d299539ec38095605e23a44f2215542baff12f4f603e8f85d9834"
+    },
+    {
+      "fmt": "yuv420p",
+      "width": 160,
+      "height": 96,
+      "operation": "native-decodes-reference",
+      "components": 23040,
+      "raster_sha256": "f88b13568268abeec9f371eda2297e6d51b6515148ef88b48ecc25d8eff6aa29"
+    },
+    {
+      "fmt": "yuv420p",
+      "width": 160,
+      "height": 96,
+      "operation": "reference-decodes-native",
+      "components": 23040,
+      "raster_sha256": "f88b13568268abeec9f371eda2297e6d51b6515148ef88b48ecc25d8eff6aa29"
+    }
+  ]
+}

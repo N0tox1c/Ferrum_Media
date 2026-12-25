@@ -1,0 +1,205 @@
+{
+  "profile": "Westwood SND1 mono U8, 11.025/22.05kHz, exact bounded packets 4096 PCM bytes; no AUD demux/encoder",
+  "candidate": "4f148e80bbb85640425dc50f6268aab942dd51ccd9ffedc72d83eae957a16038",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "rate": 11025,
+      "reference_transport_rate": 192000,
+      "channels": 1,
+      "pattern": "literal",
+      "samples": 5392,
+      "packets": 5,
+      "wire_sha": "d85d01dc4062bcdca029e5519584d50ece7cc8888d7e4513fa947b5880af13ac",
+      "pcm_sha": "1f52b76b63c921e91f0dd1eef2cb857628972a80989095435f7afce47bbf4fe2"
+    },
+    {
+      "rate": 11025,
+      "reference_transport_rate": 192000,
+      "channels": 1,
+      "pattern": "two-bit-all-codes",
+      "samples": 1024,
+      "packets": 4,
+      "wire_sha": "229011fd9602f31e84edfb6da21cf12c77ef300f03943a307d47753d119402ad",
+      "pcm_sha": "802796f48a7d3a74654a1e4311ba428e803859d07a7f6f76dfc9a3ae8da066be"
+    },
+    {
+      "rate": 11025,
+      "reference_transport_rate": 192000,
+      "channels": 1,
+      "pattern": "four-bit-all-codes",
+      "samples": 512,
+      "packets": 4,
+      "wire_sha": "d7fad731741d45a07cae75bc7063057ac029d0e05783aedd7de1e0f3a36fb26f",
+      "pcm_sha": "e57890f59bd3edc9f706137878c390d89cd02e3e080e3dfcf163b87e4cc70f5f"
+    },
+    {
+      "rate": 11025,
+      "reference_transport_rate": 192000,
+      "channels": 1,
+      "pattern": "immediate-deltas",
+      "samples": 2080,
+      "packets": 32,
+      "wire_sha": "ebf7e43e1730220a8be6488da8776734b285dcfa8f7806adb36df01294a4bd0e",
+      "pcm_sha": "ca6b2ca80e8186f3502ca87a3c36f9c8f347b4365485e2e990adf1ef096b213c"
+    },
+    {
+      "rate": 11025,
+      "reference_transport_rate": 192000,
+      "channels": 1,
+      "pattern": "runs",
+      "samples": 171,
+      "packets": 6,
+      "wire_sha": "dbd8d9112dacb5b7f2daa60c10c9b1f3d1721bc747c32d7a3de1229532962934",
+      "pcm_sha": "13599623f40ecdfdd8ce9addeb5ec142c1ee16c322d2008c78c95d6d9e248916"
+    },
+    {
+      "rate": 11025,
+      "reference_transport_rate": 192000,
+      "channels": 1,
+      "pattern": "run-bound",
+      "samples": 4096,
+      "packets": 1,
+      "wire_sha": "c9c352de788160c1c269f44e0830569af8d4f399a2e88c0aabed821c1aa41c54",
+      "pcm_sha": "78aacbc3fb34efb8ffa5467b931291ec2bdf5e19564fc45fe97b5affbc893dc6"
+    },
+    {
+      "rate": 11025,
+      "reference_transport_rate": 192000,
+      "channels": 1,
+      "pattern": "copy-lists",
+      "samples": 473,
+      "packets": 6,
+      "wire_sha": "06edc1348ad3c44f64f3ffaa9b781bc67cf38f1a7da0bb27c98dcc117c7cdeb2",
+      "pcm_sha": "dadb9dbfdbd0ac32732c2171f7e67dee5225c29644020e435515e123d08e3fef"
+    },
+    {
+      "rate": 11025,
+      "reference_transport_rate": 192000,
+      "channels": 1,
+      "pattern": "clamp",
+      "samples": 768,
+      "packets": 2,
+      "wire_sha": "7a8236b240ce9be954e3b0d92b9bd5bddf16f4db5a55f44e75a416305a162150",
+      "pcm_sha": "81ad8d91d4dbd9220edaca2c504e440edd5e7f99071d3a5252815392663a1c47"
+    },
+    {
+      "rate": 11025,
+      "reference_transport_rate": 192000,
+      "channels": 1,
+      "pattern": "mixed",
+      "samples": 170,
+      "packets": 2,
+      "wire_sha": "cf3da9ac58d5f183d9f1c217e30a485524360d355c37ddca9ea0da8230d7b75a",
+      "pcm_sha": "7f5bf36450bc450c8da91d9947346cac05f1357a15b22ed4ceee5f1aa98c4dcc"
+    },
+    {
+      "rate": 22050,
+      "reference_transport_rate": 192000,
+      "channels": 1,
+      "pattern": "literal",
+      "samples": 5392,
+      "packets": 5,
+      "wire_sha": "eeda999cb5539d6d2a0825290cef4c84d88a2cc4e9dae08cd68140c66d1af94c",
+      "pcm_sha": "a393bea8573246ba49a62ace2612b185f743a8bd6d029a5ae670a68cb683eb92"
+    },
+    {
+      "rate": 22050,
+      "reference_transport_rate": 192000,
+      "channels": 1,
+      "pattern": "two-bit-all-codes",
+      "samples": 1024,
+      "packets": 4,
+      "wire_sha": "229011fd9602f31e84edfb6da21cf12c77ef300f03943a307d47753d119402ad",
+      "pcm_sha": "802796f48a7d3a74654a1e4311ba428e803859d07a7f6f76dfc9a3ae8da066be"
+    },
+    {
+      "rate": 22050,
+      "reference_transport_rate": 192000,
+      "channels": 1,
+      "pattern": "four-bit-all-codes",
+      "samples": 512,
+      "packets": 4,
+      "wire_sha": "d7fad731741d45a07cae75bc7063057ac029d0e05783aedd7de1e0f3a36fb26f",
+      "pcm_sha": "e57890f59bd3edc9f706137878c390d89cd02e3e080e3dfcf163b87e4cc70f5f"
+    },
+    {
+      "rate": 22050,
+      "reference_transport_rate": 192000,
+      "channels": 1,
+      "pattern": "immediate-deltas",
+      "samples": 2080,
+      "packets": 32,
+      "wire_sha": "ebf7e43e1730220a8be6488da8776734b285dcfa8f7806adb36df01294a4bd0e",
+      "pcm_sha": "ca6b2ca80e8186f3502ca87a3c36f9c8f347b4365485e2e990adf1ef096b213c"
+    },
+    {
+      "rate": 22050,
+      "reference_transport_rate": 192000,
+      "channels": 1,
+      "pattern": "runs",
+      "samples": 171,
+      "packets": 6,
+      "wire_sha": "dbd8d9112dacb5b7f2daa60c10c9b1f3d1721bc747c32d7a3de1229532962934",
+      "pcm_sha": "13599623f40ecdfdd8ce9addeb5ec142c1ee16c322d2008c78c95d6d9e248916"
+    },
+    {
+      "rate": 22050,
+      "reference_transport_rate": 192000,
+      "channels": 1,
+      "pattern": "run-bound",
+      "samples": 4096,
+      "packets": 1,
+      "wire_sha": "c9c352de788160c1c269f44e0830569af8d4f399a2e88c0aabed821c1aa41c54",
+      "pcm_sha": "78aacbc3fb34efb8ffa5467b931291ec2bdf5e19564fc45fe97b5affbc893dc6"
+    },
+    {
+      "rate": 22050,
+      "reference_transport_rate": 192000,
+      "channels": 1,
+      "pattern": "copy-lists",
+      "samples": 473,
+      "packets": 6,
+      "wire_sha": "c5a56c5a7f12a35ab253c5e974428b6414a5d42b79c02018117e83eedffa3890",
+      "pcm_sha": "8ccc582d0713fde4e97484c1aae9d38810a9410ede0306859d901398feac5530"
+    },
+    {
+      "rate": 22050,
+      "reference_transport_rate": 192000,
+      "channels": 1,
+      "pattern": "clamp",
+      "samples": 768,
+      "packets": 2,
+      "wire_sha": "7a8236b240ce9be954e3b0d92b9bd5bddf16f4db5a55f44e75a416305a162150",
+      "pcm_sha": "81ad8d91d4dbd9220edaca2c504e440edd5e7f99071d3a5252815392663a1c47"
+    },
+    {
+      "rate": 22050,
+      "reference_transport_rate": 192000,
+      "channels": 1,
+      "pattern": "mixed",
+      "samples": 170,
+      "packets": 2,
+      "wire_sha": "cf3da9ac58d5f183d9f1c217e30a485524360d355c37ddca9ea0da8230d7b75a",
+      "pcm_sha": "7f5bf36450bc450c8da91d9947346cac05f1357a15b22ed4ceee5f1aa98c4dcc"
+    }
+  ],
+  "rejected": [
+    "empty",
+    "truncated-prefix",
+    "truncated-packet",
+    "empty-packet",
+    "header-only",
+    "invalid-declaration",
+    "oversize-output",
+    "command-overrun",
+    "command-short-input",
+    "short-output",
+    "trailing-command",
+    "unsupported-channel",
+    "unsupported-clock",
+    "clock-overflow",
+    "oversized-fixture"
+  ]
+}

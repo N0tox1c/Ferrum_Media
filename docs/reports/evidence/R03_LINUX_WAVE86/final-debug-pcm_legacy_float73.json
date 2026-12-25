@@ -1,0 +1,818 @@
+{
+  "profile": "Cool Edit legacy 16.8/24.0 unnormalized finite IEEE float32 PCM decoder mono/stereo; genuine authored WAV crossread, no demux/encoder claim",
+  "candidate": "815f3b7da3bf6b0a06ffb4c62e80c329e7af2aa35fc2c312ca331d3b749b870d",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "codec": "pcm_f16le",
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "one",
+      "samples": 1,
+      "wire_sha": "fcc5a3242a95cfc719e5277a2c16f61d1b592bc938ab829c6f8b8b8062251744",
+      "pcm_sha": "c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "levels",
+      "samples": 12,
+      "wire_sha": "25cae42658f8ac3a2605758a68333e0589a4376c8c522fd4c209dcd937ec45e0",
+      "pcm_sha": "89bec035c0c4b72c034d5c9db001fe0c9c067f39f2e3d370f9786c4d7287456e"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "bits",
+      "samples": 16,
+      "wire_sha": "28fc038996e09271f92b479406cd0010cd6b3a40e689c931cbcc2ff3a227bc4d",
+      "pcm_sha": "ce27a8e2af638f950525ff656c254f7570fd4a70b30b73ee6afbd558f9b55cbb"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "spectrum",
+      "samples": 255,
+      "wire_sha": "dc5f61435d2d33db9cf5777deb20884da70536e561a683c4d7104a584f7fbbd9",
+      "pcm_sha": "0330cbc369b5ebdaf0385d6d172a492b90e600a92ec0a86b570ffc78f77acbf6"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "full-packet",
+      "samples": 1024,
+      "wire_sha": "c20d1c56079fd76cc05986f274dfdc37c59f2a0273640f8f5ec5da242bc718a4",
+      "pcm_sha": "4eee0682a0519a09a824d464caeb7cb2b39e701a6dff6b4997e7bfd2f4e6a39e"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "one",
+      "samples": 2,
+      "wire_sha": "26a8259730e3227340e9b0714558e0ea8635599015af07791fbba0cead149cb7",
+      "pcm_sha": "c1112024d84bac179cfda8df2d45cdb8cb941ec29f75e8cffa61c3b4c46d44a1"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "levels",
+      "samples": 24,
+      "wire_sha": "4e2495ade2cc71eadef786261e656485058248b738029ef931ae6582651c7171",
+      "pcm_sha": "76e1d62f5f74a65d023947274d309a50e5f2b4d066944d3306ea4fb33564c07f"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "bits",
+      "samples": 32,
+      "wire_sha": "b4ca545d15c6d88babb9af93c4b9bea70313d72bcd79575ea2f8f13623135636",
+      "pcm_sha": "ae2be4140318ad8aa4d46dab571e3f0bfd9bd4c4be8b0f78bdcdef1065056e99"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "spectrum",
+      "samples": 510,
+      "wire_sha": "d0174ce97021bd4dc1b11241be7e48ce3a65fc1b9acffa533e48d868347d76a7",
+      "pcm_sha": "c7db3b6d7f1428a7a15929c56d02d860d675f28d576b8e607a5d64bdf521bf9e"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "full-packet",
+      "samples": 1024,
+      "wire_sha": "e4f712d31c4bcf0b4094f71fc961f497927e7de820cc7ee17b2ce9521133ed50",
+      "pcm_sha": "ed507b6e8ee167f9c5dbe002b93cdc5e81eb2ed3738349af54629dba835412f5"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "one",
+      "samples": 1,
+      "wire_sha": "fcc5a3242a95cfc719e5277a2c16f61d1b592bc938ab829c6f8b8b8062251744",
+      "pcm_sha": "c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "levels",
+      "samples": 12,
+      "wire_sha": "25cae42658f8ac3a2605758a68333e0589a4376c8c522fd4c209dcd937ec45e0",
+      "pcm_sha": "89bec035c0c4b72c034d5c9db001fe0c9c067f39f2e3d370f9786c4d7287456e"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "bits",
+      "samples": 16,
+      "wire_sha": "28fc038996e09271f92b479406cd0010cd6b3a40e689c931cbcc2ff3a227bc4d",
+      "pcm_sha": "ce27a8e2af638f950525ff656c254f7570fd4a70b30b73ee6afbd558f9b55cbb"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "spectrum",
+      "samples": 255,
+      "wire_sha": "c6746aee6d8c884947b76595e78b441a0414c5e71e382cf6e93885d8e7bf4625",
+      "pcm_sha": "70dfad87bf54ad307772fbfa1462a30bf5bead38d351c2e1557cd050c3e188a5"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "full-packet",
+      "samples": 1024,
+      "wire_sha": "1747b988ddf56a4af3f96951c3731bc362057000f12030947dc06d908309a501",
+      "pcm_sha": "56f40394661f8effcbb3e3a15ab89ac7e4ff0099fd3ab5fcac3dffd7e8d1607f"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "one",
+      "samples": 2,
+      "wire_sha": "26a8259730e3227340e9b0714558e0ea8635599015af07791fbba0cead149cb7",
+      "pcm_sha": "c1112024d84bac179cfda8df2d45cdb8cb941ec29f75e8cffa61c3b4c46d44a1"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "levels",
+      "samples": 24,
+      "wire_sha": "4e2495ade2cc71eadef786261e656485058248b738029ef931ae6582651c7171",
+      "pcm_sha": "76e1d62f5f74a65d023947274d309a50e5f2b4d066944d3306ea4fb33564c07f"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "bits",
+      "samples": 32,
+      "wire_sha": "b4ca545d15c6d88babb9af93c4b9bea70313d72bcd79575ea2f8f13623135636",
+      "pcm_sha": "ae2be4140318ad8aa4d46dab571e3f0bfd9bd4c4be8b0f78bdcdef1065056e99"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "spectrum",
+      "samples": 510,
+      "wire_sha": "9b5195340b73162996bb0254dc53e6178cf93091e091b2cd9464dfbadf320a46",
+      "pcm_sha": "c552b3316db5ec30c937ba0a53f3e343a0d58cb0f300ea4a3f7c95d4ab3d1b53"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "full-packet",
+      "samples": 1024,
+      "wire_sha": "6e3aa99fc55f442808f46e7988213cc9f20104e60481d19c285da535e861b7ad",
+      "pcm_sha": "da892571f9422eb5d49012e5d2758409b8c8f0c2349c282c779586d3a825c3ed"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "one",
+      "samples": 1,
+      "wire_sha": "fcc5a3242a95cfc719e5277a2c16f61d1b592bc938ab829c6f8b8b8062251744",
+      "pcm_sha": "c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "levels",
+      "samples": 12,
+      "wire_sha": "25cae42658f8ac3a2605758a68333e0589a4376c8c522fd4c209dcd937ec45e0",
+      "pcm_sha": "89bec035c0c4b72c034d5c9db001fe0c9c067f39f2e3d370f9786c4d7287456e"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "bits",
+      "samples": 16,
+      "wire_sha": "28fc038996e09271f92b479406cd0010cd6b3a40e689c931cbcc2ff3a227bc4d",
+      "pcm_sha": "ce27a8e2af638f950525ff656c254f7570fd4a70b30b73ee6afbd558f9b55cbb"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "spectrum",
+      "samples": 255,
+      "wire_sha": "4c781ea18350ff2728dd77f8da5d7d3492c5870579a2cf8877afda659cc8bdac",
+      "pcm_sha": "f8a47c5ac0e74532a035aaa103bbb804dab97545336243ee3884b954d2848dd9"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "full-packet",
+      "samples": 1024,
+      "wire_sha": "255693f8a90b594a8870eab6d8b16ef6b3f3da4e4b172c148ea4efaffeeb913e",
+      "pcm_sha": "9707aaea6d14f1d193e80c4d987b90a52cb21ddd58021b76c90778c3e243d906"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "one",
+      "samples": 2,
+      "wire_sha": "26a8259730e3227340e9b0714558e0ea8635599015af07791fbba0cead149cb7",
+      "pcm_sha": "c1112024d84bac179cfda8df2d45cdb8cb941ec29f75e8cffa61c3b4c46d44a1"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "levels",
+      "samples": 24,
+      "wire_sha": "4e2495ade2cc71eadef786261e656485058248b738029ef931ae6582651c7171",
+      "pcm_sha": "76e1d62f5f74a65d023947274d309a50e5f2b4d066944d3306ea4fb33564c07f"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "bits",
+      "samples": 32,
+      "wire_sha": "b4ca545d15c6d88babb9af93c4b9bea70313d72bcd79575ea2f8f13623135636",
+      "pcm_sha": "ae2be4140318ad8aa4d46dab571e3f0bfd9bd4c4be8b0f78bdcdef1065056e99"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "spectrum",
+      "samples": 510,
+      "wire_sha": "7a9656cfa1b56b9f71d9b13d2eae910c1f7ded5acb231c05e199919927bdeeca",
+      "pcm_sha": "9179eafd6abe6152265e59b2f4422ef532402dfd02e40165ac6844f95a493dc5"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "full-packet",
+      "samples": 1024,
+      "wire_sha": "e8d51e2e58209332f34b783a583789e47c696b2261cea2fb3fa73b80ffb854d4",
+      "pcm_sha": "6f88fde56589afa983e528cee3a5d01ed6a9c1966ad06b8943fa9b3b118983a0"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 96000,
+      "channels": 1,
+      "pattern": "one",
+      "samples": 1,
+      "wire_sha": "fcc5a3242a95cfc719e5277a2c16f61d1b592bc938ab829c6f8b8b8062251744",
+      "pcm_sha": "c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 96000,
+      "channels": 1,
+      "pattern": "levels",
+      "samples": 12,
+      "wire_sha": "25cae42658f8ac3a2605758a68333e0589a4376c8c522fd4c209dcd937ec45e0",
+      "pcm_sha": "89bec035c0c4b72c034d5c9db001fe0c9c067f39f2e3d370f9786c4d7287456e"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 96000,
+      "channels": 1,
+      "pattern": "bits",
+      "samples": 16,
+      "wire_sha": "28fc038996e09271f92b479406cd0010cd6b3a40e689c931cbcc2ff3a227bc4d",
+      "pcm_sha": "ce27a8e2af638f950525ff656c254f7570fd4a70b30b73ee6afbd558f9b55cbb"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 96000,
+      "channels": 1,
+      "pattern": "spectrum",
+      "samples": 255,
+      "wire_sha": "a761bd5f48587ec916f3066fe2a3da9f4a259a93701c61d1b8c50b6c3be761eb",
+      "pcm_sha": "cf6c0173a965734a0539280ff32d645010f9d9419fafe6b9c144dade4f7ff389"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 96000,
+      "channels": 1,
+      "pattern": "full-packet",
+      "samples": 1024,
+      "wire_sha": "d36e2fcb18abc05ce41aeee237705858c41c69356757cccd4202bac27b1ec449",
+      "pcm_sha": "7aee9137f672cc2b723e14a541e60a899d2c5dcf27833b955c749947dadfaab2"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 96000,
+      "channels": 2,
+      "pattern": "one",
+      "samples": 2,
+      "wire_sha": "26a8259730e3227340e9b0714558e0ea8635599015af07791fbba0cead149cb7",
+      "pcm_sha": "c1112024d84bac179cfda8df2d45cdb8cb941ec29f75e8cffa61c3b4c46d44a1"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 96000,
+      "channels": 2,
+      "pattern": "levels",
+      "samples": 24,
+      "wire_sha": "4e2495ade2cc71eadef786261e656485058248b738029ef931ae6582651c7171",
+      "pcm_sha": "76e1d62f5f74a65d023947274d309a50e5f2b4d066944d3306ea4fb33564c07f"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 96000,
+      "channels": 2,
+      "pattern": "bits",
+      "samples": 32,
+      "wire_sha": "b4ca545d15c6d88babb9af93c4b9bea70313d72bcd79575ea2f8f13623135636",
+      "pcm_sha": "ae2be4140318ad8aa4d46dab571e3f0bfd9bd4c4be8b0f78bdcdef1065056e99"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 96000,
+      "channels": 2,
+      "pattern": "spectrum",
+      "samples": 510,
+      "wire_sha": "708ab48b554388b4359672d44346326185c8bcba75fffd270773c9adccf1aaa2",
+      "pcm_sha": "ef11a03e13a41402c3cd62cb447879cb4a9b22441ff2820d3f3a266caa839aa7"
+    },
+    {
+      "codec": "pcm_f16le",
+      "rate": 96000,
+      "channels": 2,
+      "pattern": "full-packet",
+      "samples": 1024,
+      "wire_sha": "a120e01cb1d5ada8a01b8571e8189d1e1d91548934919fd2bdf306142f0bd3ac",
+      "pcm_sha": "c8974b6183c0bec41b9f85b44b06e4e5372919b69314a8554d851d4bc3c6457c"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "one",
+      "samples": 1,
+      "wire_sha": "6fab210557763a07506bb3f6c2efa655586a7e1cadfb0e7360870aef6968a629",
+      "pcm_sha": "c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "levels",
+      "samples": 12,
+      "wire_sha": "4ece95a2ece491079e560a5a3e48733402c45af524012f63b55fc9e00c673494",
+      "pcm_sha": "050e4e2772b518300c3062d7660bf24d08e1fddec3e382f169a386a91cb167dc"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "bits",
+      "samples": 16,
+      "wire_sha": "28fc038996e09271f92b479406cd0010cd6b3a40e689c931cbcc2ff3a227bc4d",
+      "pcm_sha": "fb19ea3f9b84f715fcfb3b6869e47f77ac3c31b7d11be65eec8b67d89d496a0e"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "spectrum",
+      "samples": 255,
+      "wire_sha": "dc5f61435d2d33db9cf5777deb20884da70536e561a683c4d7104a584f7fbbd9",
+      "pcm_sha": "5a4488929b31806fb1f7f58f3c78df015885c1f586efebc659825ef3746c97fb"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "full-packet",
+      "samples": 1024,
+      "wire_sha": "c20d1c56079fd76cc05986f274dfdc37c59f2a0273640f8f5ec5da242bc718a4",
+      "pcm_sha": "aa7885f78a3d54d2c5e9d067af718fa931c69d628f99cd952568e0c0e6f3f92e"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "one",
+      "samples": 2,
+      "wire_sha": "d3c681285727a8a523158b3fb5063556228126633dc94f934c1d52cdaaab1d1a",
+      "pcm_sha": "c1112024d84bac179cfda8df2d45cdb8cb941ec29f75e8cffa61c3b4c46d44a1"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "levels",
+      "samples": 24,
+      "wire_sha": "d9ffab6114f4b3fbedbef51bbcc93c4871380d04520d79f5d5c5da2c3ab5fb34",
+      "pcm_sha": "e8b54c1f6bdc29806a092be4062b3c0220c3ef23b5a7fbede88f21d8c3e4d952"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "bits",
+      "samples": 32,
+      "wire_sha": "b4ca545d15c6d88babb9af93c4b9bea70313d72bcd79575ea2f8f13623135636",
+      "pcm_sha": "814370e272d3ebce2bc9e04f829af8e513e615c4f703152d1592eeee52d7d268"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "spectrum",
+      "samples": 510,
+      "wire_sha": "d0174ce97021bd4dc1b11241be7e48ce3a65fc1b9acffa533e48d868347d76a7",
+      "pcm_sha": "aab6b9417b2a669d6a18e30e30c2ab1729b9d77fb0e7c402c8692d04487833ea"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "full-packet",
+      "samples": 1024,
+      "wire_sha": "e4f712d31c4bcf0b4094f71fc961f497927e7de820cc7ee17b2ce9521133ed50",
+      "pcm_sha": "774e164c7230aaf571a3919af65b229c4e7c275944c1de3501e3f1a49dc8ccaf"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "one",
+      "samples": 1,
+      "wire_sha": "6fab210557763a07506bb3f6c2efa655586a7e1cadfb0e7360870aef6968a629",
+      "pcm_sha": "c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "levels",
+      "samples": 12,
+      "wire_sha": "4ece95a2ece491079e560a5a3e48733402c45af524012f63b55fc9e00c673494",
+      "pcm_sha": "050e4e2772b518300c3062d7660bf24d08e1fddec3e382f169a386a91cb167dc"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "bits",
+      "samples": 16,
+      "wire_sha": "28fc038996e09271f92b479406cd0010cd6b3a40e689c931cbcc2ff3a227bc4d",
+      "pcm_sha": "fb19ea3f9b84f715fcfb3b6869e47f77ac3c31b7d11be65eec8b67d89d496a0e"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "spectrum",
+      "samples": 255,
+      "wire_sha": "c6746aee6d8c884947b76595e78b441a0414c5e71e382cf6e93885d8e7bf4625",
+      "pcm_sha": "ae0c461b0c717219dcf1e21bdffead65858a509501382182fb81faea9d693ae1"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "full-packet",
+      "samples": 1024,
+      "wire_sha": "1747b988ddf56a4af3f96951c3731bc362057000f12030947dc06d908309a501",
+      "pcm_sha": "a9a45a87e5aa2f29aaebd1eda8ae259923860798d6f7f16331c2796109fbc1a0"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "one",
+      "samples": 2,
+      "wire_sha": "d3c681285727a8a523158b3fb5063556228126633dc94f934c1d52cdaaab1d1a",
+      "pcm_sha": "c1112024d84bac179cfda8df2d45cdb8cb941ec29f75e8cffa61c3b4c46d44a1"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "levels",
+      "samples": 24,
+      "wire_sha": "d9ffab6114f4b3fbedbef51bbcc93c4871380d04520d79f5d5c5da2c3ab5fb34",
+      "pcm_sha": "e8b54c1f6bdc29806a092be4062b3c0220c3ef23b5a7fbede88f21d8c3e4d952"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "bits",
+      "samples": 32,
+      "wire_sha": "b4ca545d15c6d88babb9af93c4b9bea70313d72bcd79575ea2f8f13623135636",
+      "pcm_sha": "814370e272d3ebce2bc9e04f829af8e513e615c4f703152d1592eeee52d7d268"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "spectrum",
+      "samples": 510,
+      "wire_sha": "9b5195340b73162996bb0254dc53e6178cf93091e091b2cd9464dfbadf320a46",
+      "pcm_sha": "227d5551237cc02f5bd90ccb4313e58fe01e532cd316e79d7e06763136368ac8"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "full-packet",
+      "samples": 1024,
+      "wire_sha": "6e3aa99fc55f442808f46e7988213cc9f20104e60481d19c285da535e861b7ad",
+      "pcm_sha": "89d26f301a4538f1ad5c5252af984a3ea5be8a60d7df93c6a83e8ece04b101c9"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "one",
+      "samples": 1,
+      "wire_sha": "6fab210557763a07506bb3f6c2efa655586a7e1cadfb0e7360870aef6968a629",
+      "pcm_sha": "c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "levels",
+      "samples": 12,
+      "wire_sha": "4ece95a2ece491079e560a5a3e48733402c45af524012f63b55fc9e00c673494",
+      "pcm_sha": "050e4e2772b518300c3062d7660bf24d08e1fddec3e382f169a386a91cb167dc"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "bits",
+      "samples": 16,
+      "wire_sha": "28fc038996e09271f92b479406cd0010cd6b3a40e689c931cbcc2ff3a227bc4d",
+      "pcm_sha": "fb19ea3f9b84f715fcfb3b6869e47f77ac3c31b7d11be65eec8b67d89d496a0e"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "spectrum",
+      "samples": 255,
+      "wire_sha": "4c781ea18350ff2728dd77f8da5d7d3492c5870579a2cf8877afda659cc8bdac",
+      "pcm_sha": "9614e7d8617e0584a7ce445505df9c8e55a670fd4178883bb6dbb0cc83dfd93d"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "full-packet",
+      "samples": 1024,
+      "wire_sha": "255693f8a90b594a8870eab6d8b16ef6b3f3da4e4b172c148ea4efaffeeb913e",
+      "pcm_sha": "6a81679d33911dd0e9c80300fde22b67955094d1f2c91778511581215157d81e"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "one",
+      "samples": 2,
+      "wire_sha": "d3c681285727a8a523158b3fb5063556228126633dc94f934c1d52cdaaab1d1a",
+      "pcm_sha": "c1112024d84bac179cfda8df2d45cdb8cb941ec29f75e8cffa61c3b4c46d44a1"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "levels",
+      "samples": 24,
+      "wire_sha": "d9ffab6114f4b3fbedbef51bbcc93c4871380d04520d79f5d5c5da2c3ab5fb34",
+      "pcm_sha": "e8b54c1f6bdc29806a092be4062b3c0220c3ef23b5a7fbede88f21d8c3e4d952"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "bits",
+      "samples": 32,
+      "wire_sha": "b4ca545d15c6d88babb9af93c4b9bea70313d72bcd79575ea2f8f13623135636",
+      "pcm_sha": "814370e272d3ebce2bc9e04f829af8e513e615c4f703152d1592eeee52d7d268"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "spectrum",
+      "samples": 510,
+      "wire_sha": "7a9656cfa1b56b9f71d9b13d2eae910c1f7ded5acb231c05e199919927bdeeca",
+      "pcm_sha": "93cc05502d9c4df8431929d89fb22a80fcc5b921de6b49bb38211a0ce69371bd"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "full-packet",
+      "samples": 1024,
+      "wire_sha": "e8d51e2e58209332f34b783a583789e47c696b2261cea2fb3fa73b80ffb854d4",
+      "pcm_sha": "61ce747a784844b11d535b3c285e2858c78f3140e96996b8f9192ab625fee083"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 96000,
+      "channels": 1,
+      "pattern": "one",
+      "samples": 1,
+      "wire_sha": "6fab210557763a07506bb3f6c2efa655586a7e1cadfb0e7360870aef6968a629",
+      "pcm_sha": "c68830a25204a09f8e77aada6bc5807f607cccaaa0ebb2a7122d317584478a8b"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 96000,
+      "channels": 1,
+      "pattern": "levels",
+      "samples": 12,
+      "wire_sha": "4ece95a2ece491079e560a5a3e48733402c45af524012f63b55fc9e00c673494",
+      "pcm_sha": "050e4e2772b518300c3062d7660bf24d08e1fddec3e382f169a386a91cb167dc"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 96000,
+      "channels": 1,
+      "pattern": "bits",
+      "samples": 16,
+      "wire_sha": "28fc038996e09271f92b479406cd0010cd6b3a40e689c931cbcc2ff3a227bc4d",
+      "pcm_sha": "fb19ea3f9b84f715fcfb3b6869e47f77ac3c31b7d11be65eec8b67d89d496a0e"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 96000,
+      "channels": 1,
+      "pattern": "spectrum",
+      "samples": 255,
+      "wire_sha": "a761bd5f48587ec916f3066fe2a3da9f4a259a93701c61d1b8c50b6c3be761eb",
+      "pcm_sha": "5cc824e1ef734f652ddad23f77f2c0c23c24d01d77d8ffc5c2fde095ea08559b"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 96000,
+      "channels": 1,
+      "pattern": "full-packet",
+      "samples": 1024,
+      "wire_sha": "d36e2fcb18abc05ce41aeee237705858c41c69356757cccd4202bac27b1ec449",
+      "pcm_sha": "8bd531d10bfa65a168efa947597183f5bc538aa018a1e8ed1c154d450d92c642"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 96000,
+      "channels": 2,
+      "pattern": "one",
+      "samples": 2,
+      "wire_sha": "d3c681285727a8a523158b3fb5063556228126633dc94f934c1d52cdaaab1d1a",
+      "pcm_sha": "c1112024d84bac179cfda8df2d45cdb8cb941ec29f75e8cffa61c3b4c46d44a1"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 96000,
+      "channels": 2,
+      "pattern": "levels",
+      "samples": 24,
+      "wire_sha": "d9ffab6114f4b3fbedbef51bbcc93c4871380d04520d79f5d5c5da2c3ab5fb34",
+      "pcm_sha": "e8b54c1f6bdc29806a092be4062b3c0220c3ef23b5a7fbede88f21d8c3e4d952"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 96000,
+      "channels": 2,
+      "pattern": "bits",
+      "samples": 32,
+      "wire_sha": "b4ca545d15c6d88babb9af93c4b9bea70313d72bcd79575ea2f8f13623135636",
+      "pcm_sha": "814370e272d3ebce2bc9e04f829af8e513e615c4f703152d1592eeee52d7d268"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 96000,
+      "channels": 2,
+      "pattern": "spectrum",
+      "samples": 510,
+      "wire_sha": "708ab48b554388b4359672d44346326185c8bcba75fffd270773c9adccf1aaa2",
+      "pcm_sha": "b8dc24b2183a6fc473f7729871e9d3731d7063dc7badf31671b9eeec3fc67848"
+    },
+    {
+      "codec": "pcm_f24le",
+      "rate": 96000,
+      "channels": 2,
+      "pattern": "full-packet",
+      "samples": 1024,
+      "wire_sha": "a120e01cb1d5ada8a01b8571e8189d1e1d91548934919fd2bdf306142f0bd3ac",
+      "pcm_sha": "cad76e97df458c32dea46177f47bf0273cb65de7fbd9507668d8c3efdf568c26"
+    }
+  ],
+  "rejected": [
+    [
+      "pcm_f16le",
+      "empty"
+    ],
+    [
+      "pcm_f16le",
+      "truncated"
+    ],
+    [
+      "pcm_f16le",
+      "partial-stereo"
+    ],
+    [
+      "pcm_f16le",
+      "oversize"
+    ],
+    [
+      "pcm_f16le",
+      "unsupported-rate"
+    ],
+    [
+      "pcm_f16le",
+      "channels"
+    ],
+    [
+      "pcm_f16le",
+      "encoder"
+    ],
+    [
+      "pcm_f16le",
+      "nan"
+    ],
+    [
+      "pcm_f16le",
+      "signaling-nan"
+    ],
+    [
+      "pcm_f16le",
+      "infinity"
+    ],
+    [
+      "pcm_f16le",
+      "negative-infinity"
+    ],
+    [
+      "pcm_f24le",
+      "empty"
+    ],
+    [
+      "pcm_f24le",
+      "truncated"
+    ],
+    [
+      "pcm_f24le",
+      "partial-stereo"
+    ],
+    [
+      "pcm_f24le",
+      "oversize"
+    ],
+    [
+      "pcm_f24le",
+      "unsupported-rate"
+    ],
+    [
+      "pcm_f24le",
+      "channels"
+    ],
+    [
+      "pcm_f24le",
+      "encoder"
+    ],
+    [
+      "pcm_f24le",
+      "nan"
+    ],
+    [
+      "pcm_f24le",
+      "signaling-nan"
+    ],
+    [
+      "pcm_f24le",
+      "infinity"
+    ],
+    [
+      "pcm_f24le",
+      "negative-infinity"
+    ]
+  ]
+}

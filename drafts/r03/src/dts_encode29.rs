@@ -5,6 +5,7 @@
 //! Frame queues and per-epoch ingress bounded; no hidden partial padding.
 //! Alternate named 2.1 / 3.1 / 4.1-side at 24/32/48 kHz, mode-2 LFE, 1536 kbit/s.
 //! Additional six indexed clocks for non-LFE modes; 22.05/44.1 kHz 5.1.
+//! Alternate named 2.1 / 3.1 / 4.1-side also at 22.05/44.1 kHz.
 use fm_core::{Epoch, ErrorKind, Frame, MediaError, MemoryBudget, Packet, Result, SharedBytes, StreamDesc, StreamId, TimeBase, Timestamp};
 use fm_core::codec::{PullOutcome,SubmitStatus,PushOutcome,Encoder};
 use fm_core::frame::{AudioDesc,AudioFrame,ChannelLayout,FrameAnnotations,PcmLayout};
@@ -30,7 +31,7 @@ fn state(s:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidState,s)}
 struct Profile{rate:u32,ch:u16,base:TimeBase,alt_lfe:bool}
 impl Profile {
  fn new(rate:u32,ch:u16)->Option<Self>{if !(matches!(rate,8000|11025|12000|16000|22050|24000|32000|44100|48000)&&matches!(ch,1|2|3|4|5)||matches!(rate,22050|24000|32000|44100|48000)&&ch==6){return None}Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?,alt_lfe:false})}
- fn alt(rate:u32,ch:u16)->Option<Self>{if !matches!(rate,24000|32000|48000)||!matches!(ch,3|4|5){return None}Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?,alt_lfe:true})}
+ fn alt(rate:u32,ch:u16)->Option<Self>{if !matches!(rate,22050|24000|32000|44100|48000)||!matches!(ch,3|4|5){return None}Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?,alt_lfe:true})}
  fn has_lfe(self)->bool{self.alt_lfe||self.ch==6}
  fn primary(self)->u16{self.ch-u16::from(self.has_lfe())}
  fn probe(cfg:&OpenConfig)->Option<Self>{
@@ -144,7 +145,8 @@ pub fn fixture_rd80(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{
  if !(rate==48000&&matches!(channels,5|6)){return Err(no("DTS RD encode profile"))}
  fixture_profile(rate,channels,pts,input)
 }
-pub fn fixture_alt81(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{fixture_impl(Profile::alt(rate,channels).ok_or_else(||no("DTS alternate LFE encode profile"))?,pts,input)}
+pub fn fixture_alt81(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{if !matches!(rate,24000|32000|48000){return Err(no("DTS previous alternate LFE clock"))}fixture_impl(Profile::alt(rate,channels).ok_or_else(||no("DTS alternate LFE encode profile"))?,pts,input)}
+pub fn fixture_alt86(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{if !matches!(rate,22050|44100){return Err(no("DTS alternate indexed LFE clock"))}fixture_impl(Profile::alt(rate,channels).ok_or_else(||no("DTS alternate indexed LFE profile"))?,pts,input)}
 pub fn fixture_clock85(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{
  if !matches!(rate,8000|11025|12000|16000|22050|44100){return Err(no("DTS indexed-clock encode profile"))}
  fixture_profile(rate,channels,pts,input)

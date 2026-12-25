@@ -1,0 +1,118 @@
+{
+  "profile": "CSCD LZO1X BGR24 temporal wrapping addition",
+  "positive": 12,
+  "reject_count": 96,
+  "cases": [
+    {
+      "width": 1,
+      "height": 1,
+      "pattern": "noise",
+      "frames": 10,
+      "keyframes": 2,
+      "packet_sha": "ed05c7e35cb3a47d06c4706ef3dcc5339e262fae13d992274e0636d8371d4868",
+      "raw_sha": "297a64d349b97dd43145f327d6afde272222904350707ae1b63dbe6b81304d84"
+    },
+    {
+      "width": 1,
+      "height": 1,
+      "pattern": "overlap",
+      "frames": 10,
+      "keyframes": 2,
+      "packet_sha": "6b6b20fc0c4e3010d6a787ffabeed395b0cafefaa0df5c9529bfd76d7d7f022f",
+      "raw_sha": "ea2f9f2cf67093d9c9aefe79fe7e8145842f6a2fce67d686681028e535305e78"
+    },
+    {
+      "width": 5,
+      "height": 3,
+      "pattern": "noise",
+      "frames": 10,
+      "keyframes": 2,
+      "packet_sha": "82e10c5434152514a727e8d8a58bb4493eceaceaf3a7a486ff605c222ad8b4b9",
+      "raw_sha": "f7eb1cacd63d311e917dd6e7e87ec3838d0e138b6b76cd5fd9923810202cdbd4"
+    },
+    {
+      "width": 5,
+      "height": 3,
+      "pattern": "overlap",
+      "frames": 10,
+      "keyframes": 2,
+      "packet_sha": "37366254b8587e4d7775ba80a576885a585862d3173bb13911c0406f30321558",
+      "raw_sha": "5ea10d68686b8fa346b0e216e961b788313a9680d42f41e90d614772b9a0315c"
+    },
+    {
+      "width": 16,
+      "height": 16,
+      "pattern": "noise",
+      "frames": 10,
+      "keyframes": 2,
+      "packet_sha": "ac3bbc0a4b7b33327859e039a91e794bd75d9c9192af42fbd56674fc7bc0f108",
+      "raw_sha": "e47343773b3c3b7bad685267d698b9d4454805f50470415b11a1f2a031890ce0"
+    },
+    {
+      "width": 16,
+      "height": 16,
+      "pattern": "overlap",
+      "frames": 10,
+      "keyframes": 2,
+      "packet_sha": "b0e513a9c86913268818efe0fa85c73bc4beb892f84727f6ebd88341f98e50ee",
+      "raw_sha": "69a99f90911080940ab1b517cfbb36cc97f2be6075733ded51c4b57ed2c7837d"
+    },
+    {
+      "width": 31,
+      "height": 19,
+      "pattern": "noise",
+      "frames": 10,
+      "keyframes": 2,
+      "packet_sha": "34365ec72a0db15f4bc9c0f1aa7d5193345667128a3951aee0e034f62e54f4e5",
+      "raw_sha": "9d12810ba68807af812b3c643b8120788123f3ac70e02b23c9dd108d3918bcb5"
+    },
+    {
+      "width": 31,
+      "height": 19,
+      "pattern": "overlap",
+      "frames": 10,
+      "keyframes": 2,
+      "packet_sha": "0eb52460af976786fbde69e962ba813451093d7fbf6621133e73c406ec97db11",
+      "raw_sha": "54fca0221dbd505ef0bacff715fb746b8c0ca61742886fe8078900f915c98127"
+    },
+    {
+      "width": 160,
+      "height": 120,
+      "pattern": "noise",
+      "frames": 10,
+      "keyframes": 2,
+      "packet_sha": "4a14daaff1a6a1eb150982ff195dcef40b30680fde3945c6b2e804fb16b80087",
+      "raw_sha": "e78326cc5c25a7bb6d101d1559895a0d9f0de634b8266e575306ac86c47b8520"
+    },
+    {
+      "width": 160,
+      "height": 120,
+      "pattern": "overlap",
+      "frames": 10,
+      "keyframes": 2,
+      "packet_sha": "4e4957bdede65f0f45ff8cfd9bbe51dfdb2ee6edeba43b7db3e822a18aad45c4",
+      "raw_sha": "76d82a8a3e961071a2449eb4ed5a28b3503b61caffce52a6690627a834700f51"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "pattern": "noise",
+      "frames": 10,
+      "keyframes": 2,
+      "packet_sha": "d816d4aebad31a53e9e7b3dfec2a84647015552058bf82bd5aae6aef284d06d7",
+      "raw_sha": "1a702639f6cce4225dc7809584f6aa4e10286a4b55e22675a6c43a081b088289"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "pattern": "overlap",
+      "frames": 10,
+      "keyframes": 2,
+      "packet_sha": "22080b6677d401e87142879fd90390ea5c98dcd6210e47b2e6eaad2b78921389",
+      "raw_sha": "a8d606229c810f2204a77ef180074e7d65fce15ac597d6f87a050b1c1657f401"
+    }
+  ],
+  "candidate": "815f3b7da3bf6b0a06ffb4c62e80c329e7af2aa35fc2c312ca331d3b749b870d",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+}

@@ -1,0 +1,314 @@
+{
+  "profile": "WADY 22050/44100 mono/stereo absolute/delta, persistent wide checked predictor and saturated PCM; no WADY demux or encode",
+  "candidate": "815f3b7da3bf6b0a06ffb4c62e80c329e7af2aa35fc2c312ca331d3b749b870d",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "one",
+      "reference_packets": 1,
+      "native_partitions": 3,
+      "scalar_samples": 1,
+      "wire_sha": "b12dc850a3b0a3b79fc2255e175241ce20489fe45df93ff35c42c6c348df4fbf",
+      "pcm_sha": "0d1abbe3b9da7a48d463edb0a844f3a102dcf7fdea35f9c771d885027b31b322"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "byte-sweep",
+      "reference_packets": 1,
+      "native_partitions": 3,
+      "scalar_samples": 256,
+      "wire_sha": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+      "pcm_sha": "57332ef08b4bd9ad4a0d2c14b5c2cf9b29ad05843ac266bad18a0a4e48d643a7"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "absolute-delta",
+      "reference_packets": 1,
+      "native_partitions": 3,
+      "scalar_samples": 256,
+      "wire_sha": "f0569f9184fe6d2963dd9af311f51fab92e31db521110c9b2cb0afabbad3e1ce",
+      "pcm_sha": "026d3ff7d5784d042f34babc02ae4627038188d8a2e1052c34262c0f1a2cd50e"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "noise",
+      "reference_packets": 5,
+      "native_partitions": 3,
+      "scalar_samples": 8448,
+      "wire_sha": "5bfa697b2d1bbb857269e5d1ade9b84210b0530412b45ece5c7a2ccffc6c6836",
+      "pcm_sha": "de24be1bd8a70a17c604abccde5609344b701b46caab00e582f214866fb22b79"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "wide-positive-negative-recovery",
+      "reference_packets": 3,
+      "native_partitions": 3,
+      "scalar_samples": 4191,
+      "wire_sha": "91a351a58517116ea5010add4b4806098ce34cda63e1f0fa09210ab94dd00cec",
+      "pcm_sha": "790aafdf0116a2b96eabfa08cf49c23dff627d52f54624189816abf7498d63f0"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "scale-cooldown",
+      "reference_packets": 1,
+      "native_partitions": 3,
+      "scalar_samples": 1536,
+      "wire_sha": "83a0366cf821b24ac1e56becac97a2647a22ee1882821b8669b177a8bc66e09f",
+      "pcm_sha": "ee0983194efe9ca1126f98f1df13340b9fc12e7550b118565bb86e6bbd82d13b"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "one",
+      "reference_packets": 1,
+      "native_partitions": 3,
+      "scalar_samples": 2,
+      "wire_sha": "b9c663ca8c1622b3ac665e093e039c9679ce2d745bc6c5ad25480191fc2f05c1",
+      "pcm_sha": "fdc2196f133eb15c2f1ae8f406d4f1538a40bd44e490e399b1413a204b163d45"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "byte-sweep",
+      "reference_packets": 1,
+      "native_partitions": 3,
+      "scalar_samples": 512,
+      "wire_sha": "f00f8feccc6cc99e0a5ed265f4335d2dde4455af410d719009e05b6360ba3938",
+      "pcm_sha": "a892d77edf3b42a708fae78cadbe8384f91eaf272f3b84e0fd88243fa234bbad"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "absolute-delta",
+      "reference_packets": 1,
+      "native_partitions": 3,
+      "scalar_samples": 512,
+      "wire_sha": "15938ba3240752d3068222c9a82eb45a40d3454453424240bc44f0548d79eadd",
+      "pcm_sha": "2a5eae74d1275c8afd5541eb07b5612c0b0648a6c51c6af1728e7ede0d7f702e"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "noise",
+      "reference_packets": 3,
+      "native_partitions": 3,
+      "scalar_samples": 8448,
+      "wire_sha": "7bb0052b80ef893b73badbec29587160db9f753b8ac3445575721dd1384e7f27",
+      "pcm_sha": "912cd540241eaad135202406acc7bc139ff5d8c3e16ff676f5862652b1647c4b"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "wide-positive-negative-recovery",
+      "reference_packets": 3,
+      "native_partitions": 3,
+      "scalar_samples": 8382,
+      "wire_sha": "12aa1fd9e646a54fd95fd1df1b42b0e8d79d6618fcb86755dd88cfc673daba5f",
+      "pcm_sha": "b548ebda47cf2a99564190ea5033f5643a3560d8860d90cc1c6e0ab0e046970b"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "scale-cooldown",
+      "reference_packets": 1,
+      "native_partitions": 3,
+      "scalar_samples": 3072,
+      "wire_sha": "632023cde787a06a0ab8936e437ddd50f46878e280609b09ae0feb8de36d2223",
+      "pcm_sha": "971402549af7428ed71027265f273bf3ab9133a7281e0d4a6cd5f74d3235df68"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "one",
+      "reference_packets": 1,
+      "native_partitions": 3,
+      "scalar_samples": 1,
+      "wire_sha": "b12dc850a3b0a3b79fc2255e175241ce20489fe45df93ff35c42c6c348df4fbf",
+      "pcm_sha": "0d1abbe3b9da7a48d463edb0a844f3a102dcf7fdea35f9c771d885027b31b322"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "byte-sweep",
+      "reference_packets": 1,
+      "native_partitions": 3,
+      "scalar_samples": 256,
+      "wire_sha": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+      "pcm_sha": "57332ef08b4bd9ad4a0d2c14b5c2cf9b29ad05843ac266bad18a0a4e48d643a7"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "absolute-delta",
+      "reference_packets": 1,
+      "native_partitions": 3,
+      "scalar_samples": 256,
+      "wire_sha": "f0569f9184fe6d2963dd9af311f51fab92e31db521110c9b2cb0afabbad3e1ce",
+      "pcm_sha": "026d3ff7d5784d042f34babc02ae4627038188d8a2e1052c34262c0f1a2cd50e"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "noise",
+      "reference_packets": 3,
+      "native_partitions": 3,
+      "scalar_samples": 8448,
+      "wire_sha": "83ce1148da65f0b0cded32055f77c935a40a678eb6cda04788a451f3478ebe7c",
+      "pcm_sha": "4848de2fc47bea02feead200519a1681307d2abc0889d222544d234e3d2657f1"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "wide-positive-negative-recovery",
+      "reference_packets": 2,
+      "native_partitions": 3,
+      "scalar_samples": 4191,
+      "wire_sha": "91a351a58517116ea5010add4b4806098ce34cda63e1f0fa09210ab94dd00cec",
+      "pcm_sha": "790aafdf0116a2b96eabfa08cf49c23dff627d52f54624189816abf7498d63f0"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "scale-cooldown",
+      "reference_packets": 1,
+      "native_partitions": 3,
+      "scalar_samples": 1536,
+      "wire_sha": "83a0366cf821b24ac1e56becac97a2647a22ee1882821b8669b177a8bc66e09f",
+      "pcm_sha": "ee0983194efe9ca1126f98f1df13340b9fc12e7550b118565bb86e6bbd82d13b"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "one",
+      "reference_packets": 1,
+      "native_partitions": 3,
+      "scalar_samples": 2,
+      "wire_sha": "b9c663ca8c1622b3ac665e093e039c9679ce2d745bc6c5ad25480191fc2f05c1",
+      "pcm_sha": "fdc2196f133eb15c2f1ae8f406d4f1538a40bd44e490e399b1413a204b163d45"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "byte-sweep",
+      "reference_packets": 1,
+      "native_partitions": 3,
+      "scalar_samples": 512,
+      "wire_sha": "f00f8feccc6cc99e0a5ed265f4335d2dde4455af410d719009e05b6360ba3938",
+      "pcm_sha": "a892d77edf3b42a708fae78cadbe8384f91eaf272f3b84e0fd88243fa234bbad"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "absolute-delta",
+      "reference_packets": 1,
+      "native_partitions": 3,
+      "scalar_samples": 512,
+      "wire_sha": "15938ba3240752d3068222c9a82eb45a40d3454453424240bc44f0548d79eadd",
+      "pcm_sha": "2a5eae74d1275c8afd5541eb07b5612c0b0648a6c51c6af1728e7ede0d7f702e"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "noise",
+      "reference_packets": 2,
+      "native_partitions": 3,
+      "scalar_samples": 8448,
+      "wire_sha": "cea899387036c21d9e85d73488b5029afc0968413f6bbd9517f7467864f738b1",
+      "pcm_sha": "3f0ce2d632d84336c05afd4c041b8eccafbb54526f7745699305958f1249eac5"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "wide-positive-negative-recovery",
+      "reference_packets": 2,
+      "native_partitions": 3,
+      "scalar_samples": 8382,
+      "wire_sha": "12aa1fd9e646a54fd95fd1df1b42b0e8d79d6618fcb86755dd88cfc673daba5f",
+      "pcm_sha": "b548ebda47cf2a99564190ea5033f5643a3560d8860d90cc1c6e0ab0e046970b"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "scale-cooldown",
+      "reference_packets": 1,
+      "native_partitions": 3,
+      "scalar_samples": 3072,
+      "wire_sha": "632023cde787a06a0ab8936e437ddd50f46878e280609b09ae0feb8de36d2223",
+      "pcm_sha": "971402549af7428ed71027265f273bf3ab9133a7281e0d4a6cd5f74d3235df68"
+    }
+  ],
+  "rejected": [
+    [
+      22050,
+      "partial-stereo"
+    ],
+    [
+      22050,
+      "wrong-channels"
+    ],
+    [
+      22050,
+      "unsupported-rate"
+    ],
+    [
+      22050,
+      "clock-overflow"
+    ],
+    [
+      22050,
+      "packet-zero"
+    ],
+    [
+      22050,
+      "packet-oversized"
+    ],
+    [
+      22050,
+      "fixture-oversized"
+    ],
+    [
+      22050,
+      "empty"
+    ],
+    [
+      44100,
+      "partial-stereo"
+    ],
+    [
+      44100,
+      "wrong-channels"
+    ],
+    [
+      44100,
+      "unsupported-rate"
+    ],
+    [
+      44100,
+      "clock-overflow"
+    ],
+    [
+      44100,
+      "packet-zero"
+    ],
+    [
+      44100,
+      "packet-oversized"
+    ],
+    [
+      44100,
+      "fixture-oversized"
+    ],
+    [
+      44100,
+      "empty"
+    ]
+  ]
+}

@@ -1,0 +1,510 @@
+{
+  "profile": "VMware VMnc screen video sequential RGB24, 32-bit RGB888 RFB LE/BE, WMVi full-coverage key, raw and bounded RFC6143 Hextile rectangle updates; max1920\u00d71080, 1..60fps",
+  "positive": 50,
+  "reject_count": 585,
+  "cases": [
+    {
+      "w": 7,
+      "h": 5,
+      "n": 7,
+      "fps": 30,
+      "endian": "le",
+      "pattern": "raw",
+      "packet": "cf05bd30c46660766843e3ca12aa377f85faf029f88468b03cc5adccf031d173",
+      "raw": "ee0a636bbc4b01ec60de95154d7f955ecf5dcae7009672bab5e512f07101a937"
+    },
+    {
+      "w": 7,
+      "h": 5,
+      "n": 7,
+      "fps": 30,
+      "endian": "le",
+      "pattern": "solid",
+      "packet": "4d47d8235f26a34997a25f33b34e90e559e74dca81d27c930fee38734e1e77c7",
+      "raw": "b28b6205062855441660fd47ae5ba4d8035b327f120274549e6a7d0889aa6f34"
+    },
+    {
+      "w": 7,
+      "h": 5,
+      "n": 7,
+      "fps": 30,
+      "endian": "le",
+      "pattern": "hextile",
+      "packet": "4d47d8235f26a34997a25f33b34e90e559e74dca81d27c930fee38734e1e77c7",
+      "raw": "b28b6205062855441660fd47ae5ba4d8035b327f120274549e6a7d0889aa6f34"
+    },
+    {
+      "w": 7,
+      "h": 5,
+      "n": 7,
+      "fps": 30,
+      "endian": "le",
+      "pattern": "mixed",
+      "packet": "fb60dfd312a69b9cf0c2199529a8d1f0b864d890e8b61c36664979038a1799b4",
+      "raw": "ee0a636bbc4b01ec60de95154d7f955ecf5dcae7009672bab5e512f07101a937"
+    },
+    {
+      "w": 7,
+      "h": 5,
+      "n": 7,
+      "fps": 15,
+      "endian": "be",
+      "pattern": "raw",
+      "packet": "99a1caad1a5de552c976b69cfef0541acd102ad5a94f6523094c0a0843436699",
+      "raw": "ee0a636bbc4b01ec60de95154d7f955ecf5dcae7009672bab5e512f07101a937"
+    },
+    {
+      "w": 7,
+      "h": 5,
+      "n": 7,
+      "fps": 15,
+      "endian": "be",
+      "pattern": "solid",
+      "packet": "e8fe01c2ebc107d824799f9fb8b45fba0074b8fd93492b25d0523f348011a00c",
+      "raw": "5ed3014179b1e2d8f1d3e0775542ad199fc4b2c9d2ead1d573e9c25f0c155834"
+    },
+    {
+      "w": 7,
+      "h": 5,
+      "n": 7,
+      "fps": 15,
+      "endian": "be",
+      "pattern": "hextile",
+      "packet": "e8fe01c2ebc107d824799f9fb8b45fba0074b8fd93492b25d0523f348011a00c",
+      "raw": "5ed3014179b1e2d8f1d3e0775542ad199fc4b2c9d2ead1d573e9c25f0c155834"
+    },
+    {
+      "w": 7,
+      "h": 5,
+      "n": 7,
+      "fps": 15,
+      "endian": "be",
+      "pattern": "mixed",
+      "packet": "b2126c691cd930c7ba92f4a5c96a431fc3fcf91881d66ed69fe6af4a9d7b8719",
+      "raw": "ee0a636bbc4b01ec60de95154d7f955ecf5dcae7009672bab5e512f07101a937"
+    },
+    {
+      "w": 17,
+      "h": 13,
+      "n": 7,
+      "fps": 30,
+      "endian": "le",
+      "pattern": "raw",
+      "packet": "a61ebf836185621119bfbad34927fcf2592beb14305821aa9b6f023e938879ea",
+      "raw": "cb3f98091d819771a3b3d250c8106ec976bf6dfa37321bb13ebffc6f4aaf123c"
+    },
+    {
+      "w": 17,
+      "h": 13,
+      "n": 7,
+      "fps": 30,
+      "endian": "le",
+      "pattern": "solid",
+      "packet": "9cff541b21dd5d15b94cbaada659034903484567d303094a5ed46998d9572baf",
+      "raw": "ef35bc5e66194211f923cb9af62d98a0a40d1dd6d9294fedb413633c4b896a67"
+    },
+    {
+      "w": 17,
+      "h": 13,
+      "n": 7,
+      "fps": 30,
+      "endian": "le",
+      "pattern": "hextile",
+      "packet": "9cff541b21dd5d15b94cbaada659034903484567d303094a5ed46998d9572baf",
+      "raw": "ef35bc5e66194211f923cb9af62d98a0a40d1dd6d9294fedb413633c4b896a67"
+    },
+    {
+      "w": 17,
+      "h": 13,
+      "n": 7,
+      "fps": 30,
+      "endian": "le",
+      "pattern": "mixed",
+      "packet": "0f1564ec39e02722a03dd3e6d9ff2987d0bce0b41d80e4ff85fb9c2411109f57",
+      "raw": "cb3f98091d819771a3b3d250c8106ec976bf6dfa37321bb13ebffc6f4aaf123c"
+    },
+    {
+      "w": 17,
+      "h": 13,
+      "n": 7,
+      "fps": 15,
+      "endian": "be",
+      "pattern": "raw",
+      "packet": "2efc9fed473db070aa56b2f712459a4e6b179ab75f1d95bca3d70a4db573fba4",
+      "raw": "cb3f98091d819771a3b3d250c8106ec976bf6dfa37321bb13ebffc6f4aaf123c"
+    },
+    {
+      "w": 17,
+      "h": 13,
+      "n": 7,
+      "fps": 15,
+      "endian": "be",
+      "pattern": "solid",
+      "packet": "6059a7d8f07178a2aee9328e1067395f65b4867c49f6a1266c9bb82593710fa5",
+      "raw": "ba661a6b97b424338e14f1229f551a7054015f5a0b33b8b17902f568e22a6c73"
+    },
+    {
+      "w": 17,
+      "h": 13,
+      "n": 7,
+      "fps": 15,
+      "endian": "be",
+      "pattern": "hextile",
+      "packet": "6059a7d8f07178a2aee9328e1067395f65b4867c49f6a1266c9bb82593710fa5",
+      "raw": "ba661a6b97b424338e14f1229f551a7054015f5a0b33b8b17902f568e22a6c73"
+    },
+    {
+      "w": 17,
+      "h": 13,
+      "n": 7,
+      "fps": 15,
+      "endian": "be",
+      "pattern": "mixed",
+      "packet": "4381d0fc9eca632883948e2b489d1c8faedc9fa06b1e0cd7c01cc19ce4b7c991",
+      "raw": "cb3f98091d819771a3b3d250c8106ec976bf6dfa37321bb13ebffc6f4aaf123c"
+    },
+    {
+      "w": 33,
+      "h": 35,
+      "n": 7,
+      "fps": 30,
+      "endian": "le",
+      "pattern": "raw",
+      "packet": "432f76b8171fcb97858e5e7f6b3bc365fec49029b3244461fd3e0ba3114e6d0c",
+      "raw": "016299bde8a555573cf83c8e07efbd756aaec77fa5f7f5b477eed1c8052dd114"
+    },
+    {
+      "w": 33,
+      "h": 35,
+      "n": 7,
+      "fps": 30,
+      "endian": "le",
+      "pattern": "solid",
+      "packet": "4cc1831aaf6e9215e265ecb4bde87ec196013b4801b7b4dd16e6ad996596ba41",
+      "raw": "6dfc0d2451f57f050ba31e8853555981e262687a342da173ecad81dcd1f9dbe1"
+    },
+    {
+      "w": 33,
+      "h": 35,
+      "n": 7,
+      "fps": 30,
+      "endian": "le",
+      "pattern": "hextile",
+      "packet": "29eb7d9c40c494fec6784548b10b00100948baee476ebd23d2da106ec4a8d782",
+      "raw": "34a2ef4f8a4a5c10df6406f1c9a6b90f7cca679f1d3a3da8c2db55bf89276757"
+    },
+    {
+      "w": 33,
+      "h": 35,
+      "n": 7,
+      "fps": 30,
+      "endian": "le",
+      "pattern": "mixed",
+      "packet": "8490c7339787f715101e86b075e4476f73b82be211725d2d409cdc8a3c9b11e8",
+      "raw": "32787d863f4998454b105ff257f4aecede93a6a31e160451e9a360e595201e24"
+    },
+    {
+      "w": 33,
+      "h": 35,
+      "n": 7,
+      "fps": 15,
+      "endian": "be",
+      "pattern": "raw",
+      "packet": "95cca068d21f8edab7f8f3237abfe6af2cf47dabf36d3a5e48bd0880f6c5744c",
+      "raw": "016299bde8a555573cf83c8e07efbd756aaec77fa5f7f5b477eed1c8052dd114"
+    },
+    {
+      "w": 33,
+      "h": 35,
+      "n": 7,
+      "fps": 15,
+      "endian": "be",
+      "pattern": "solid",
+      "packet": "eda311c4ca62fbb26de6fe56395290b1354c498d5e231803583090e42eca77cf",
+      "raw": "325c27fdcf308dc52606a560cea7d610c781c317aec97684c0f92323305f4646"
+    },
+    {
+      "w": 33,
+      "h": 35,
+      "n": 7,
+      "fps": 15,
+      "endian": "be",
+      "pattern": "hextile",
+      "packet": "af22575c8afdeb4d389b5f9db9840a40d99deb8ad6f41916ea8d8a99ac755d20",
+      "raw": "cb9388b241c76ca5b8724a68533cd7cfbca51dd350d6263e8f380383d47c6ad2"
+    },
+    {
+      "w": 33,
+      "h": 35,
+      "n": 7,
+      "fps": 15,
+      "endian": "be",
+      "pattern": "mixed",
+      "packet": "c951fc878ec520eb44b7646e33f0ee9de9d94b6bab446ed77ba2a0b89c7c349e",
+      "raw": "bc7daa4de6ca181c8bc9a5b7382117c7f33e7bf726dfbd4df6fef17ecb1f2c42"
+    },
+    {
+      "w": 64,
+      "h": 48,
+      "n": 7,
+      "fps": 30,
+      "endian": "le",
+      "pattern": "raw",
+      "packet": "dd2c5bc3197139e4f4b5663f99f0dba4882b84a2fdfe9627d6ba6a42f44c23a1",
+      "raw": "fa7cd0719c58c29fff3bce9fe1b1d04081d751f771d25b4c1bcbd9a24531631f"
+    },
+    {
+      "w": 64,
+      "h": 48,
+      "n": 7,
+      "fps": 30,
+      "endian": "le",
+      "pattern": "solid",
+      "packet": "47fd9221815f7824e70f8eec8eac47130b7e32c5b95f93ca1b8100299a831fc2",
+      "raw": "1b437de7d45ba952577eaacf732ff4789f7fe5902954d54f76b67d024af973db"
+    },
+    {
+      "w": 64,
+      "h": 48,
+      "n": 7,
+      "fps": 30,
+      "endian": "le",
+      "pattern": "hextile",
+      "packet": "1803c35a7f4e3e6dfbdc9b28fe8c6ef7eb2616ef025859ff03fdaa73492cb60f",
+      "raw": "62b4e3603b6f043f39be24cc2d1d84ae0ca149b61b972170e7fe99c8f76e596e"
+    },
+    {
+      "w": 64,
+      "h": 48,
+      "n": 7,
+      "fps": 30,
+      "endian": "le",
+      "pattern": "mixed",
+      "packet": "7d8e464fcdf68082c472e7f5232e5c77d470a2b2773d8795d0713ad5b576906a",
+      "raw": "f143f8a4e0cefa1a25f66613a193817da5b38aebbaf0d12b3cef866ca735f7e3"
+    },
+    {
+      "w": 64,
+      "h": 48,
+      "n": 7,
+      "fps": 15,
+      "endian": "be",
+      "pattern": "raw",
+      "packet": "8fbbd718512ba8983ed6ecd7a5ce3254084ae739eb422b1cfd80e94dbe4b6f68",
+      "raw": "fa7cd0719c58c29fff3bce9fe1b1d04081d751f771d25b4c1bcbd9a24531631f"
+    },
+    {
+      "w": 64,
+      "h": 48,
+      "n": 7,
+      "fps": 15,
+      "endian": "be",
+      "pattern": "solid",
+      "packet": "f275bd2eb0b372aa14004c4ed8a49fb6139de1208a9973597ea8748fa11c5e39",
+      "raw": "9157e50bead167dc35a7557f0566e1ad863e75b0ed9060f6d81c6f664241b62a"
+    },
+    {
+      "w": 64,
+      "h": 48,
+      "n": 7,
+      "fps": 15,
+      "endian": "be",
+      "pattern": "hextile",
+      "packet": "f0e2547229fe0d17166fdbe333a89bb7239b04e24ed65b92a5426c8c9f3d2a54",
+      "raw": "cc23ad87d4e4d934b79dd866864fa8f7343e03fab30d03df5bb4b30d51691335"
+    },
+    {
+      "w": 64,
+      "h": 48,
+      "n": 7,
+      "fps": 15,
+      "endian": "be",
+      "pattern": "mixed",
+      "packet": "74679f5e6e1cd6668004694278b3c630341f1ce3792946be84fd8e0ead3d209d",
+      "raw": "79a2346c73178b33dc1d855cfa2b036d1eeb4df5951452604e731d66ca2509ee"
+    },
+    {
+      "w": 320,
+      "h": 200,
+      "n": 4,
+      "fps": 30,
+      "endian": "le",
+      "pattern": "raw",
+      "packet": "963bfb98a728250a95de9c9c7e0b7a9a1ff83bd4a1e1d20a9b0720842deb2962",
+      "raw": "867a9ce03cef2612cc64bb73a79a87d3e6e7f326d2b80a352b9c67a08baa78b9"
+    },
+    {
+      "w": 320,
+      "h": 200,
+      "n": 4,
+      "fps": 30,
+      "endian": "le",
+      "pattern": "solid",
+      "packet": "f8976e32f7362977e2ccdba405c4b96b057ffc79d2abd8d4d5d1e2aca3c86725",
+      "raw": "ca8247f988e217611729f97ae95d5216c8aa1626b12b2b17f65fc9925b3b1695"
+    },
+    {
+      "w": 320,
+      "h": 200,
+      "n": 4,
+      "fps": 30,
+      "endian": "le",
+      "pattern": "hextile",
+      "packet": "88a9a58acdaa0c2a384c3a6615102c681d5c0cfc07d0838c22cebef760a46403",
+      "raw": "0f84082734adb1197333861608f165cd7410228bb4dcb7c707f606b86372ad04"
+    },
+    {
+      "w": 320,
+      "h": 200,
+      "n": 4,
+      "fps": 30,
+      "endian": "le",
+      "pattern": "mixed",
+      "packet": "bbdea7f7c63979ebccaa1f8f25b00b4e96e579c5994086c62c9fa629b337a0bb",
+      "raw": "c68b6efdbf7945431e3b9cc296a0bfa576ccedf24bb75b0c06d7750ba58883ec"
+    },
+    {
+      "w": 320,
+      "h": 200,
+      "n": 4,
+      "fps": 15,
+      "endian": "be",
+      "pattern": "raw",
+      "packet": "15ec57fbdcd036b7a6e411c2b6de62fece3c74d1d45d6e540a19762728793418",
+      "raw": "867a9ce03cef2612cc64bb73a79a87d3e6e7f326d2b80a352b9c67a08baa78b9"
+    },
+    {
+      "w": 320,
+      "h": 200,
+      "n": 4,
+      "fps": 15,
+      "endian": "be",
+      "pattern": "solid",
+      "packet": "7ef8056c95417df231db7e31b192ac13d929c859dbc5a198734e4cf4c88b4366",
+      "raw": "30f2f9383d5c94bf99ec7218c2f47385b1671a79a556e144f7efd6f026adfa4c"
+    },
+    {
+      "w": 320,
+      "h": 200,
+      "n": 4,
+      "fps": 15,
+      "endian": "be",
+      "pattern": "hextile",
+      "packet": "b365df3115bd21c933c693b1bc8089c518eb020a87045e3b1cb7bff3d6b5cf3d",
+      "raw": "62fbc1fe85118f195c63db33336c97f371ab21e78840aab6372f4b1529ad53d0"
+    },
+    {
+      "w": 320,
+      "h": 200,
+      "n": 4,
+      "fps": 15,
+      "endian": "be",
+      "pattern": "mixed",
+      "packet": "0f8ed36fac56ae2928c9ed163ca1c03a45f471a1d571b129dfbbeba1c33c6161",
+      "raw": "5135b194be2d638c067bf97add4c94af0d4f84a4b8040f1dfa621d2707e31f33"
+    },
+    {
+      "w": 640,
+      "h": 480,
+      "n": 4,
+      "fps": 30,
+      "endian": "le",
+      "pattern": "raw",
+      "packet": "ea44e7b0b0c32e4011edd0e08078fc40215e4551ed1e3a1a9d0fc5dacae86765",
+      "raw": "d7b432c5ad6dcec4d50a604de84330eb13f4641d68fcdd53bea0fb075693d296"
+    },
+    {
+      "w": 640,
+      "h": 480,
+      "n": 4,
+      "fps": 30,
+      "endian": "le",
+      "pattern": "solid",
+      "packet": "3ba6f638195db977073c690596f486988c50119b7aa5ea2066c469afd70d1470",
+      "raw": "8db4b875eee3906a1c825b959c3848298a5600383a357a84b24c9da6ced1d16d"
+    },
+    {
+      "w": 640,
+      "h": 480,
+      "n": 4,
+      "fps": 30,
+      "endian": "le",
+      "pattern": "hextile",
+      "packet": "06e642bd2e80bb19bfe0eadda01359d120b2ef50c0922baa256c7de64eb59116",
+      "raw": "64be163abb4beac3d7bcb05e0113b8a49cdc6a1f54d02ddc052728a88c85db5f"
+    },
+    {
+      "w": 640,
+      "h": 480,
+      "n": 4,
+      "fps": 30,
+      "endian": "le",
+      "pattern": "mixed",
+      "packet": "b6989a1c26bc8510d085244f93197a5c79bfc0898266e85181600000c900d3e8",
+      "raw": "59d26da86f5a8e577caa9e9a7b707abf026792c19720427c51532366b2b1b719"
+    },
+    {
+      "w": 640,
+      "h": 480,
+      "n": 4,
+      "fps": 15,
+      "endian": "be",
+      "pattern": "raw",
+      "packet": "746be71dfc0d0f7b278e3a9d8d4601c607331e1c5bda4a486ef5e34aa3b4e782",
+      "raw": "d7b432c5ad6dcec4d50a604de84330eb13f4641d68fcdd53bea0fb075693d296"
+    },
+    {
+      "w": 640,
+      "h": 480,
+      "n": 4,
+      "fps": 15,
+      "endian": "be",
+      "pattern": "solid",
+      "packet": "18615eece2d1c7ade66611745a627e8412c4564ac4e4131b02e13464abca5d7e",
+      "raw": "54f33ad7726454eab31c133b739bac61248c3fcb982a921069e06f9ed60c37fd"
+    },
+    {
+      "w": 640,
+      "h": 480,
+      "n": 4,
+      "fps": 15,
+      "endian": "be",
+      "pattern": "hextile",
+      "packet": "0314872811413e949b3625988e35988999869048b44fbf7bc4f144ca197a2d91",
+      "raw": "64345cc3b6111fcf459774a92250cf65981ae30e42a140116e7a913e792131de"
+    },
+    {
+      "w": 640,
+      "h": 480,
+      "n": 4,
+      "fps": 15,
+      "endian": "be",
+      "pattern": "mixed",
+      "packet": "2136c2b19e11da6ec010d878492f87333192dae9533088897379ac66d70f8173",
+      "raw": "9800554eb3a7610b649b97c8b5e506194cdfee8eab07400288e4c57ee065d871"
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "n": 2,
+      "fps": 60,
+      "endian": "le",
+      "pattern": "solid",
+      "packet": "3a1f96045c65cf2ffc8c7909a7349b6112a35f237f1977083d57852e2a0208e2",
+      "raw": "1cef5b00537154df9eb10d14ae7077530e5652752f8401d1ff010bac6ea78223"
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "n": 2,
+      "fps": 60,
+      "endian": "be",
+      "pattern": "solid",
+      "packet": "ffb0ac6179af0202308679a05719c7c7128d874b1a1ec5753bc4b3d27199685a",
+      "raw": "1cef5b00537154df9eb10d14ae7077530e5652752f8401d1ff010bac6ea78223"
+    }
+  ],
+  "candidate": "4f148e80bbb85640425dc50f6268aab942dd51ccd9ffedc72d83eae957a16038",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+}

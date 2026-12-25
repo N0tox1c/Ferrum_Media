@@ -1265,3 +1265,17 @@ each 795/795 Rust tests, 43,419/43,419 checks (16,520 groups +26,899
 expected rejects). Independent audit PASS, dependency lock and prior
 provenance unchanged. Full R03 OPEN.
 See [Wave85 report](docs/reports/R03_PREPARATION_85.md).
+
+### R03 mainstream and professional codec wave 86 (isolated)
+
+347 mapped FFmpeg codec directions / 526 native registered profiles
+(351 distinct directions including PSX, CSCD, VBLE and QOA native-only E),
+50 parser and 48 BSF. Smacker Huffman DPCM audio and BFI video D (+2),
+three RExt HEVC weighted P-only low-delay D profiles, six alternate DTS
+LFE E/D configurations and 16kHz5.1 D-only, AVC trace_headers extension
+and XMA2 packet envelope parser (+1).
+Core/prior Linux and Windows MP4 clip unchanged. Linux debug/release
+each 801/801 Rust tests, 44,955/44,955 checks (17,083 groups +27,872
+expected rejects). Independent audit PASS, dependency lock and prior
+provenance unchanged. Full R03 OPEN.
+See [Wave86 report](docs/reports/R03_PREPARATION_86.md).

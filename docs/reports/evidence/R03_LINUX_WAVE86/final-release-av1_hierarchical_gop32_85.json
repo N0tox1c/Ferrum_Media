@@ -1,0 +1,211 @@
+{
+  "profile": "AV1 native 4208/42010/42012/42210 encode/decode closed GOP32 temporal units",
+  "hashes": {
+    "candidate": "4e6facf7678818a76dcb393c0538eab13d025a228b26e1c2d69973f27e46d7bf",
+    "ffmpeg": "6b3bba63212e6ae3632a617609e80ecb31cea45e617e2f94cf6a50d496f1a662",
+    "ffprobe": "4da69380320160561dc58818162fade986acf1ba6b73a6d91a12e7be37bf4678"
+  },
+  "cases": [
+    {
+      "format": "4208",
+      "w": 48,
+      "h": 32,
+      "n": 33,
+      "key_packets": [
+        0,
+        32
+      ],
+      "hidden": 15,
+      "show_existing": 15,
+      "standalone_gops": 2,
+      "low_bits": 0,
+      "peak": 11,
+      "rms": 0.7825179105317848,
+      "decoded_sha": "66bde3a95eb6a204c277807e5d12a58abe9ab7606a45d0864c746fa6e191a632",
+      "ivf_sha": "f14f8ab4d7973ef99e8332e9416d11d435988b7a46c88944e2022c7086f6b8d9"
+    },
+    {
+      "format": "4208",
+      "w": 32,
+      "h": 32,
+      "n": 96,
+      "key_packets": [
+        0,
+        32,
+        64
+      ],
+      "hidden": 45,
+      "show_existing": 45,
+      "standalone_gops": 3,
+      "low_bits": 0,
+      "peak": 13,
+      "rms": 1.2620485948710423,
+      "decoded_sha": "986a64a897eaa58a18e24382ddc1c06d644aa6c94e39208e63457332e1dfc1d8",
+      "ivf_sha": "92c649f49e2a213a30642d50c2cba6b6103852ae796d23033173a6e6fb7c11d6"
+    },
+    {
+      "format": "42010",
+      "w": 48,
+      "h": 32,
+      "n": 33,
+      "key_packets": [
+        0,
+        32
+      ],
+      "hidden": 15,
+      "show_existing": 15,
+      "standalone_gops": 2,
+      "low_bits": 57123,
+      "peak": 29,
+      "rms": 2.842269034766636,
+      "decoded_sha": "02aa6d3a1afba3662b04bc86d4b8ae65a23cede7cd452971ff909ecf99d0bc97",
+      "ivf_sha": "8bc65ce76b3892036f4929a025d34e443b224b07fde311437671ba8394bec280"
+    },
+    {
+      "format": "42010",
+      "w": 32,
+      "h": 32,
+      "n": 96,
+      "key_packets": [
+        0,
+        32,
+        64
+      ],
+      "hidden": 45,
+      "show_existing": 45,
+      "standalone_gops": 3,
+      "low_bits": 110655,
+      "peak": 38,
+      "rms": 3.7305194241031785,
+      "decoded_sha": "c5edaf5499d02fe3367bdfd119c230ea721943ec640ec90f2782b4ea833c3436",
+      "ivf_sha": "2666cf752df64ba139eb255003d49819e5030703eed8efcefbc2603b1618f48e"
+    },
+    {
+      "format": "42012",
+      "w": 48,
+      "h": 32,
+      "n": 33,
+      "key_packets": [
+        0,
+        32
+      ],
+      "hidden": 15,
+      "show_existing": 15,
+      "standalone_gops": 2,
+      "low_bits": 71302,
+      "peak": 47,
+      "rms": 4.892380041507274,
+      "decoded_sha": "ce5883c458b925f1f3febbe1fe27fe27ab8d24ed49f3dc5dbee903bd704c49e4",
+      "ivf_sha": "86b724cbee3fc1154f3e6c8da5e994c708d6949d4cd1dd70816557ab726d391e"
+    },
+    {
+      "format": "42012",
+      "w": 32,
+      "h": 32,
+      "n": 96,
+      "key_packets": [
+        0,
+        32,
+        64
+      ],
+      "hidden": 45,
+      "show_existing": 45,
+      "standalone_gops": 3,
+      "low_bits": 138145,
+      "peak": 43,
+      "rms": 4.753978111903216,
+      "decoded_sha": "ef8553db3b9bf8bd4e51f9e9645d75375a96b93daaca6ba7cc9b681af735011c",
+      "ivf_sha": "fb4c90cc9971d8151767aca9927ff7fcef311768f019660f73da5c0f4d74f747"
+    },
+    {
+      "format": "42210",
+      "w": 48,
+      "h": 32,
+      "n": 33,
+      "key_packets": [
+        0,
+        32
+      ],
+      "hidden": 15,
+      "show_existing": 15,
+      "standalone_gops": 2,
+      "low_bits": 76081,
+      "peak": 28,
+      "rms": 3.03583819165051,
+      "decoded_sha": "bfb06f061d35df8362a028e59273adfeebbefccbb4c8ce8c340fed1d2ca6666a",
+      "ivf_sha": "68b5e951108acf542bdfa8fa39e1cddd5811afd8fd8a115b422586c3de668e2a"
+    },
+    {
+      "format": "42210",
+      "w": 32,
+      "h": 32,
+      "n": 96,
+      "key_packets": [
+        0,
+        32,
+        64
+      ],
+      "hidden": 45,
+      "show_existing": 45,
+      "standalone_gops": 3,
+      "low_bits": 147572,
+      "peak": 48,
+      "rms": 4.336027823758913,
+      "decoded_sha": "36bcc5ba7d9f19e1440a1c54860b9f5e946bbd28e609e4bd9c5129a57036436a",
+      "ivf_sha": "a28ded7a52b331d74c83b4e52b4421cbc0f921651535a8d9061f16eaf9d10e1d"
+    }
+  ],
+  "rejected": [
+    "4208-old-gop16",
+    "4208-truncated",
+    "4208-old-gop16",
+    "4208-truncated",
+    "4208-unexpected-key",
+    "4208-odd",
+    "4208-zero",
+    "4208-over-count",
+    "4208-trailing",
+    "4208-short",
+    "4208-decode-cap",
+    "4208-cross-format",
+    "42010-old-gop16",
+    "42010-truncated",
+    "42010-old-gop16",
+    "42010-truncated",
+    "42010-unexpected-key",
+    "42010-odd",
+    "42010-zero",
+    "42010-over-count",
+    "42010-trailing",
+    "42010-short",
+    "42010-out-of-depth",
+    "42010-decode-cap",
+    "42010-cross-format",
+    "42012-old-gop16",
+    "42012-truncated",
+    "42012-old-gop16",
+    "42012-truncated",
+    "42012-unexpected-key",
+    "42012-odd",
+    "42012-zero",
+    "42012-over-count",
+    "42012-trailing",
+    "42012-short",
+    "42012-out-of-depth",
+    "42012-decode-cap",
+    "42012-cross-format",
+    "42210-old-gop16",
+    "42210-truncated",
+    "42210-old-gop16",
+    "42210-truncated",
+    "42210-unexpected-key",
+    "42210-odd",
+    "42210-zero",
+    "42210-over-count",
+    "42210-trailing",
+    "42210-short",
+    "42210-out-of-depth",
+    "42210-decode-cap",
+    "42210-cross-format"
+  ]
+}

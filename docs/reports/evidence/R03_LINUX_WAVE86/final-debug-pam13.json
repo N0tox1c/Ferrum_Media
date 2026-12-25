@@ -1,0 +1,93 @@
+{
+  "status": "PASS_BOUNDED",
+  "candidate_sha256": "815f3b7da3bf6b0a06ffb4c62e80c329e7af2aa35fc2c312ca331d3b749b870d",
+  "reference_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "reference_version": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "passed": 12,
+  "cases": [
+    {
+      "fmt": "gray",
+      "width": 1,
+      "height": 1,
+      "operation": "reference-decodes-native",
+      "pixels_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "fmt": "gray",
+      "width": 1,
+      "height": 1,
+      "operation": "native-decodes-reference",
+      "pixels_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "fmt": "gray",
+      "width": 17,
+      "height": 19,
+      "operation": "reference-decodes-native",
+      "pixels_sha256": "f360f2d8849fce9a5d4c19ff03ab641a16f5702cfde4f30c13bacf583c9e7639"
+    },
+    {
+      "fmt": "gray",
+      "width": 17,
+      "height": 19,
+      "operation": "native-decodes-reference",
+      "pixels_sha256": "f360f2d8849fce9a5d4c19ff03ab641a16f5702cfde4f30c13bacf583c9e7639"
+    },
+    {
+      "fmt": "rgb24",
+      "width": 1,
+      "height": 1,
+      "operation": "reference-decodes-native",
+      "pixels_sha256": "df53c1f40c25ea65e0e4244eeb942d7f3640bd6f506f559faad8ad672b5198c0"
+    },
+    {
+      "fmt": "rgb24",
+      "width": 1,
+      "height": 1,
+      "operation": "native-decodes-reference",
+      "pixels_sha256": "df53c1f40c25ea65e0e4244eeb942d7f3640bd6f506f559faad8ad672b5198c0"
+    },
+    {
+      "fmt": "rgb24",
+      "width": 17,
+      "height": 19,
+      "operation": "reference-decodes-native",
+      "pixels_sha256": "3a416123e7fff595cd963c16d493b373e35e7491bf6d90b4ac283c6f0263c2e0"
+    },
+    {
+      "fmt": "rgb24",
+      "width": 17,
+      "height": 19,
+      "operation": "native-decodes-reference",
+      "pixels_sha256": "3a416123e7fff595cd963c16d493b373e35e7491bf6d90b4ac283c6f0263c2e0"
+    },
+    {
+      "fmt": "rgba",
+      "width": 1,
+      "height": 1,
+      "operation": "reference-decodes-native",
+      "pixels_sha256": "8a36a000c0afdc20eb9d3ca2a2a5b0b07382a88fd598708bfd7958b8e77d1328"
+    },
+    {
+      "fmt": "rgba",
+      "width": 1,
+      "height": 1,
+      "operation": "native-decodes-reference",
+      "pixels_sha256": "8a36a000c0afdc20eb9d3ca2a2a5b0b07382a88fd598708bfd7958b8e77d1328"
+    },
+    {
+      "fmt": "rgba",
+      "width": 17,
+      "height": 19,
+      "operation": "reference-decodes-native",
+      "pixels_sha256": "70f689fcf1813b01a16c1374dc3d98ebf74f96740b153cf70ece70fd7f2ed9b3"
+    },
+    {
+      "fmt": "rgba",
+      "width": 17,
+      "height": 19,
+      "operation": "native-decodes-reference",
+      "pixels_sha256": "70f689fcf1813b01a16c1374dc3d98ebf74f96740b153cf70ece70fd7f2ed9b3"
+    }
+  ]
+}

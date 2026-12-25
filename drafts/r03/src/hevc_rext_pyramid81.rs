@@ -1,5 +1,5 @@
-//! HEVC Range Extensions weighted closed GOP4 or GOP8 with a single midpoint B reference.
-//! Uses oxideav strict reconstruction at full native depth, entire bounded GOP drained at finish.
+//! HEVC Range Extensions weighted P-only low delay, or closed GOP4/GOP8 single midpoint B reference.
+//! Uses oxideav strict reconstruction at full native depth; P-only emits each AU immediately, B GOPs drain at finish.
 //! Caller-provided decode/presentation timestamps are validated against POC.
 use crate::video::{copy_tight,VideoShape};
 use crate::hevc_decode10::nals;
@@ -14,13 +14,14 @@ use fm_core::registry::{Availability,Capability,MediaKind,Operation,Provider};
 use fm_core::session::{CodecBackend,DecodeBackend};
 use rusty_h265::{bits::BitReader,nal::{unescape,NalHeader},ps::{parse_vps,parse_sps,parse_pps,Sps,Pps},slice::{parse_slice_header,SliceType}};
 const MAX_PACKET:usize=512*1024;
-#[derive(Clone,Copy,Debug,Eq,PartialEq)]enum Gop{Four,Eight}
+#[derive(Clone,Copy,Debug,Eq,PartialEq)]enum Gop{Four,Eight,LowDelay}
 impl Gop{
- fn step(self)->usize{match self{Self::Four=>4,Self::Eight=>8}}
- fn max(self)->usize{self.step()*4+1}
- fn memory_frames(self)->usize{match self{Self::Four=>64,Self::Eight=>96}}
- fn min_poc_bits(self)->u8{match self{Self::Four=>5,Self::Eight=>6}}
- fn rank(self,i:usize)->usize{if i==0{0}else{let j=(i-1)%self.step();((i-1)/self.step())*self.step()+match self{Self::Four=>[4,2,1,3][j],Self::Eight=>[8,4,1,2,3,5,6,7][j]}}}
+ fn step(self)->usize{match self{Self::Four=>4,Self::Eight=>8,Self::LowDelay=>1}}
+ fn max(self)->usize{if self==Self::LowDelay{33}else{self.step()*4+1}}
+ fn memory_frames(self)->usize{match self{Self::Four=>64,Self::Eight=>96,Self::LowDelay=>24}}
+ fn min_poc_bits(self)->u8{match self{Self::Four=>5,Self::Eight=>6,Self::LowDelay=>6}}
+ fn reorder(self)->u32{if self==Self::LowDelay{0}else{2}}
+ fn rank(self,i:usize)->usize{if i==0{0}else{let j=(i-1)%self.step();((i-1)/self.step())*self.step()+match self{Self::Four=>[4,2,1,3][j],Self::Eight=>[8,4,1,2,3,5,6,7][j],Self::LowDelay=>1}}}
  fn reference(self,i:usize)->bool{i==0||(i-1)%self.step()<2}
 }
 
@@ -30,8 +31,8 @@ const FORMATS:[(PixelId,u8,u8,&str,&str);3]=[
  (PixelId::Yuv444p12Le,3,12,"rext44412-weighted-pyramid4","oxideav_h265.hevc.rext44412-weighted-pyramid4.decode"),
 ];
 fn info(pixel:PixelId)->Option<&'static(PixelId,u8,u8,&'static str,&'static str)>{FORMATS.iter().find(|f|f.0==pixel)}
-fn hint(pixel:PixelId,gop:Gop)->&'static str{if gop==Gop::Four{info(pixel).unwrap().3}else{match pixel{PixelId::Yuv420p12Le=>"rext42012-weighted-pyramid8",PixelId::Yuv422p10Le=>"rext42210-weighted-pyramid8",PixelId::Yuv444p12Le=>"rext44412-weighted-pyramid8",_=>unreachable!()}}}
-fn id(pixel:PixelId,gop:Gop)->&'static str{if gop==Gop::Four{info(pixel).unwrap().4}else{match pixel{PixelId::Yuv420p12Le=>"oxideav_h265.hevc.rext42012-weighted-pyramid8.decode",PixelId::Yuv422p10Le=>"oxideav_h265.hevc.rext42210-weighted-pyramid8.decode",PixelId::Yuv444p12Le=>"oxideav_h265.hevc.rext44412-weighted-pyramid8.decode",_=>unreachable!()}}}
+fn hint(pixel:PixelId,gop:Gop)->&'static str{if gop==Gop::LowDelay{match pixel{PixelId::Yuv420p12Le=>"rext42012-weighted-lowdelay",PixelId::Yuv422p10Le=>"rext42210-weighted-lowdelay",PixelId::Yuv444p12Le=>"rext44412-weighted-lowdelay",_=>unreachable!()}}else if gop==Gop::Four{info(pixel).unwrap().3}else{match pixel{PixelId::Yuv420p12Le=>"rext42012-weighted-pyramid8",PixelId::Yuv422p10Le=>"rext42210-weighted-pyramid8",PixelId::Yuv444p12Le=>"rext44412-weighted-pyramid8",_=>unreachable!()}}}
+fn id(pixel:PixelId,gop:Gop)->&'static str{if gop==Gop::LowDelay{match pixel{PixelId::Yuv420p12Le=>"oxideav_h265.hevc.rext42012-weighted-lowdelay.decode",PixelId::Yuv422p10Le=>"oxideav_h265.hevc.rext42210-weighted-lowdelay.decode",PixelId::Yuv444p12Le=>"oxideav_h265.hevc.rext44412-weighted-lowdelay.decode",_=>unreachable!()}}else if gop==Gop::Four{info(pixel).unwrap().4}else{match pixel{PixelId::Yuv420p12Le=>"oxideav_h265.hevc.rext42012-weighted-pyramid8.decode",PixelId::Yuv422p10Le=>"oxideav_h265.hevc.rext42210-weighted-pyramid8.decode",PixelId::Yuv444p12Le=>"oxideav_h265.hevc.rext44412-weighted-pyramid8.decode",_=>unreachable!()}}}
 fn bad(m:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidData,m)}
 fn unsupported(m:&'static str)->MediaError{MediaError::new(ErrorKind::Unsupported,m)}
 fn limit(m:&'static str)->MediaError{MediaError::new(ErrorKind::ResourceLimit,m)}
@@ -59,17 +60,17 @@ fn inspect<'a>(shape:VideoShape,input:&'a[u8],i:usize,old:Option<&Header>,gop:Go
         if units.len()!=4||units.iter().map(|n|(n[0]>>1)&63).collect::<Vec<_>>()!=[32,33,34,20]{return Err(unsupported("HEVC B initial VPS/SPS/PPS/IDR_N_LP only"))}
         if units[..3].iter().any(|n|n.len()>1024){return Err(limit("HEVC B parameter set cap"))}
         let v=parse_vps(&unescape(&units[0][2..]).data).map_err(|_|bad("HEVC B VPS"))?;
-        if v.max_layers_minus1!=0||v.max_layer_id!=0||v.max_sub_layers_minus1!=0||v.num_layer_sets_minus1!=0||v.ptl.profile()!=ptl||v.ptl.interlaced_source_flag||v.ordering[0].max_num_reorder_pics!=2||v.ordering[0].max_dec_pic_buffering_minus1>5{return Err(unsupported("HEVC B VPS scope"))}
+        if v.max_layers_minus1!=0||v.max_layer_id!=0||v.max_sub_layers_minus1!=0||v.num_layer_sets_minus1!=0||v.ptl.profile()!=ptl||v.ptl.interlaced_source_flag||v.ordering[0].max_num_reorder_pics!=gop.reorder()||v.ordering[0].max_dec_pic_buffering_minus1>5{return Err(unsupported("HEVC B VPS scope"))}
         let s=parse_sps(&unescape(&units[1][2..]).data).map_err(|_|bad("HEVC B SPS"))?;
         if s.vps_id!=v.id||s.ptl.profile()!=ptl||s.ptl.interlaced_source_flag||s.max_sub_layers_minus1!=0||s.chroma_format_idc!=chroma||s.bit_depth_luma!=depth||s.bit_depth_chroma!=depth||
-            (s.width,s.height)!=(shape.width,shape.height)||s.conf_win!=[0;4]||s.ordering[0].max_num_reorder_pics!=2||s.ordering[0].max_dec_pic_buffering_minus1>5||
+            (s.width,s.height)!=(shape.width,shape.height)||s.conf_win!=[0;4]||s.ordering[0].max_num_reorder_pics!=gop.reorder()||s.ordering[0].max_dec_pic_buffering_minus1>5||
             s.separate_colour_plane_flag||s.pcm_enabled||s.multilayer_extension||s.ext_3d||s.scc_extension||s.long_term_ref_pics_present||s.log2_max_poc_lsb<gop.min_poc_bits(){
             return Err(unsupported("HEVC B SPS scope"))
         }
         if let Some(v)=&s.vui{if v.unsupported_display||v.video_full_range_flag||!matches!(v.colour_primaries,0|2)||!matches!(v.transfer_characteristics,0|2)||!matches!(v.matrix_coeffs,0|2)||v.def_disp_win!=[0;4]||
             v.timing_info_present&&(v.num_units_in_tick==0||u64::from(v.time_scale)!=25*u64::from(v.num_units_in_tick)){return Err(unsupported("HEVC B VUI"))}}
         let p=parse_pps(&unescape(&units[2][2..]).data).map_err(|_|bad("HEVC B PPS"))?;
-        if p.sps_id!=s.id||p.dependent_slice_segments_enabled||p.tiles_enabled||p.entropy_coding_sync_enabled||p.cross_component_prediction_enabled||p.chroma_qp_offset_list_enabled||p.multilayer_extension||p.ext_3d||p.scc_extension||p.slice_segment_header_extension_present||!p.weighted_pred||!p.weighted_bipred||p.lists_modification_present{return Err(unsupported("HEVC B PPS scope"))}
+        if p.sps_id!=s.id||p.dependent_slice_segments_enabled||p.tiles_enabled||p.entropy_coding_sync_enabled||p.cross_component_prediction_enabled||p.chroma_qp_offset_list_enabled||p.multilayer_extension||p.ext_3d||p.scc_extension||p.slice_segment_header_extension_present||!p.weighted_pred||p.weighted_bipred!=(gop!=Gop::LowDelay)||p.lists_modification_present{return Err(unsupported("HEVC B PPS scope"))}
         let h=NalHeader::parse(units[3]).ok_or_else(||bad("HEVC B IDR header"))?;
         let r=unescape(&units[3][2..]);
         let sh=parse_slice_header(&mut BitReader::new(&r.data),&h,&|id|(id==p.id).then_some((&s,&p)),None).map_err(|_|bad("HEVC B IDR syntax"))?;
@@ -111,7 +112,7 @@ impl Session{
     fn harvest(&mut self)->Result<()> {
         let mut frames=self.decoder.take_decoded();
         frames.sort_by_key(|f|f.poc);
-        if frames.len()!=self.sent{return Err(bad("RExt picture count"))}
+        if frames.len()!=self.sent-self.emitted{return Err(bad("RExt picture count"))}
         let (stream,epoch,t0)=self.origin.ok_or_else(||internal("RExt timeline"))?;
         let (_,chroma,depth,_,_)=*info(self.shape.format).unwrap();
         for f in frames {
@@ -143,7 +144,7 @@ impl CodecBackend<Packet,Frame> for Session{
         let origin=self.origin.unwrap_or((p.stream(),p.epoch(),pts.ticks()));
         let t=origin.2;
         if (p.stream(),p.epoch())!=(origin.0,origin.1)||t.checked_add(self.gop.rank(self.sent) as i64)!=Some(pts.ticks())||
-            t.checked_sub(2).and_then(|x|x.checked_add(self.sent as i64))!=Some(dts.ticks())||pts.ticks().checked_add(1).is_none(){return Err(bad("HEVC B PTS/DTS cadence contradicts POC"))}
+            t.checked_sub(i64::from(self.gop.reorder())).and_then(|x|x.checked_add(self.sent as i64))!=Some(dts.ticks())||pts.ticks().checked_add(1).is_none(){return Err(bad("HEVC B PTS/DTS cadence contradicts POC"))}
         let input=p.payload().as_slice();if input.len()>MAX_PACKET{return Err(limit("HEVC B packet cap"))}
         if 2*input.len()+self.gop.memory_frames()*self.shape.bytes()?+65536>self.budget.limit().saturating_sub(self.budget.used()){return Err(limit("HEVC B quota"))}
         let (_units,update)=guarded(||inspect(self.shape,input,self.sent,self.header.as_ref(),self.gop))?;
@@ -151,6 +152,10 @@ impl CodecBackend<Packet,Frame> for Session{
         guarded(||self.decoder.push_annexb(input).map_err(|_|bad("RExt B decode failed")))?;
         if let Some(h)=update{self.header=Some(h)}
         self.sent+=1;self.origin=Some(origin);
+        if self.gop==Gop::LowDelay{
+            guarded(||self.decoder.flush().map_err(|_|bad("RExt lowdelay AU flush")))?;
+            guarded(||self.harvest())?;
+        }
         self.failed=false;Ok(SubmitStatus::Accepted)
     }
     fn receive(&mut self)->Result<PullOutcome<Frame>>{
@@ -170,7 +175,7 @@ impl CodecBackend<Packet,Frame> for Session{
     fn discard(&mut self,_:Epoch)->Result<()>{*self=Session::new(self.shape,self.budget.clone(),self.gop);Ok(())}
 }
 pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{
-    for (format,_,_,_,_) in FORMATS{for gop in [Gop::Four,Gop::Eight]{b.register(Capability::new(id(format,gop).into(),"hevc".into(),vec![],MediaKind::Video,Operation::Decode,Provider::NativeRust,"0.0.15".into(),0,Availability::DeclaredAvailable)?,Factory::Decode(Box::new(FactoryImpl(budget.clone(),format,gop))))?;}}
+    for (format,_,_,_,_) in FORMATS{for gop in [Gop::Four,Gop::Eight,Gop::LowDelay]{b.register(Capability::new(id(format,gop).into(),"hevc".into(),vec![],MediaKind::Video,Operation::Decode,Provider::NativeRust,"0.0.15".into(),0,Availability::DeclaredAvailable)?,Factory::Decode(Box::new(FactoryImpl(budget.clone(),format,gop))))?;}}
     Ok(())
 }
 fn fixture_config(shape:VideoShape,gop:Gop)->Result<OpenConfig>{
@@ -184,6 +189,7 @@ fn fixture_config(shape:VideoShape,gop:Gop)->Result<OpenConfig>{
 /// Per decode-order packet record: PTS i64, DTS i64, key byte, u32 AU length,
 /// all big-endian. Output records: presentation PTS i64 + tight planar LE10/12 YUV.
 pub fn fixture_decode(name:&str,w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>{fixture_decode_mode(name,w,h,count,input,false)}
+pub fn fixture_decode_lowdelay(name:&str,w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>{let f=match name{"42012"=>PixelId::Yuv420p12Le,"42210"=>PixelId::Yuv422p10Le,"44412"=>PixelId::Yuv444p12Le,_=>return Err(unsupported("RExt profile"))};fixture(f,w,h,count,input,Gop::LowDelay)}
 pub fn fixture_decode_mode(name:&str,w:u32,h:u32,count:usize,input:&[u8],gop8:bool)->Result<Vec<u8>>{let f=match name{"42012"=>PixelId::Yuv420p12Le,"42210"=>PixelId::Yuv422p10Le,"44412"=>PixelId::Yuv444p12Le,_=>return Err(unsupported("RExt profile"))};fixture(f,w,h,count,input,if gop8{Gop::Eight}else{Gop::Four})}
 fn fixture(format:PixelId,w:u32,h:u32,count:usize,mut input:&[u8],gop:Gop)->Result<Vec<u8>>{
     use fm_core::codec::{Decoder as _,PushOutcome};
@@ -217,8 +223,15 @@ fn fixture(format:PixelId,w:u32,h:u32,count:usize,mut input:&[u8],gop:Gop)->Resu
         let packet=Packet::new(StreamId(0),Epoch(0),SharedBytes::copy_from_slice(&budget,au)?,PacketHeader{
             pts:Some(Timestamp::new(pts,clock())),dts:Some(Timestamp::new(dts,clock())),duration:Some(Timestamp::new(1,clock())),flags:PacketFlags{key,..Default::default()},..Default::default()
         },Default::default())?;
+        let replay=(gop==Gop::LowDelay).then(||packet.clone());
         if !matches!(dec.push(packet).map_err(|e|e.error)?,PushOutcome::Accepted){return Err(internal("HEVC B unexpected backpressure"));}
-        loop{match dec.pull()?{PullOutcome::Item(f)=>append(f)?,PullOutcome::NeedInput=>break,PullOutcome::Eof=>return Err(internal("HEVC B premature EOF"))}}
+        if let Some(replay)=replay{
+            let PushOutcome::NeedOutput(returned)=dec.push(replay.clone()).map_err(|e|e.error)?else{return Err(bad("RExt lowdelay failed backpressure"))};
+            if returned.pts()!=replay.pts()||returned.dts()!=replay.dts()||returned.payload().as_slice()!=replay.payload().as_slice(){return Err(bad("RExt lowdelay ownership mismatch"))}
+            let PullOutcome::Item(f)=dec.pull()?else{return Err(bad("RExt lowdelay missing immediate frame"))};
+            append(f)?;
+            if !matches!(dec.pull()?,PullOutcome::NeedInput){return Err(bad("RExt lowdelay excess picture"))}
+        }else{loop{match dec.pull()?{PullOutcome::Item(f)=>append(f)?,PullOutcome::NeedInput=>break,PullOutcome::Eof=>return Err(internal("HEVC B premature EOF"))}}}
     }
     if !input.is_empty(){return Err(bad("HEVC B fixture trailing bytes"));}
     dec.finish()?;
@@ -234,14 +247,14 @@ fn fixture(format:PixelId,w:u32,h:u32,count:usize,mut input:&[u8],gop:Gop)->Resu
   assert_eq!((0..9).map(|i|g.rank(i)).collect::<Vec<_>>(),[0,8,4,1,2,3,5,6,7]);
   assert_eq!((0..17).filter(|&i|g.reference(i)).collect::<Vec<_>>(),[0,1,2,9,10]);
   let mut p=(0..g.max()).map(|i|g.rank(i)).collect::<Vec<_>>();p.sort_unstable();assert_eq!(p,(0..g.max()).collect::<Vec<_>>());
-  assert_eq!(g.max(),33);assert_eq!(Gop::Four.max(),17);
+  assert_eq!(g.max(),33);assert_eq!(Gop::Four.max(),17);assert_eq!(Gop::LowDelay.max(),33);assert_eq!(Gop::LowDelay.reorder(),0);assert!((0..33).all(|i|Gop::LowDelay.rank(i)==i&&Gop::LowDelay.reference(i)));
   let b=MemoryBudget::new(1<<20);let s=VideoShape{width:128,height:128,format:PixelId::Yuv444p12Le};
   let mut d=Session::new(s,b.clone(),g);
   let p=Packet::new(StreamId(1),Epoch(1),SharedBytes::copy_from_slice(&b,&[0,0,1,0x28,1]).unwrap(),PacketHeader{pts:Some(Timestamp::new(0,clock())),dts:Some(Timestamp::new(-2,clock())),duration:Some(Timestamp::new(1,clock())),flags:PacketFlags{key:true,..Default::default()},..Default::default()},Default::default()).unwrap();
   assert!(d.submit(&p).is_err());assert_eq!(d.sent,0);assert!(!d.failed);
  }
  #[test]fn rext_profiles_and_reset(){
-  for(format,_,_,_,_)in FORMATS{for gop in [Gop::Four,Gop::Eight]{
+  for(format,_,_,_,_)in FORMATS{for gop in [Gop::Four,Gop::Eight,Gop::LowDelay]{
    let shape=VideoShape{width:64,height:48,format};
    let b=MemoryBudget::new(16<<20);
    let cfg=fixture_config(shape,gop).unwrap();
@@ -250,9 +263,9 @@ fn fixture(format:PixelId,w:u32,h:u32,count:usize,mut input:&[u8],gop:Gop)->Resu
    for (other,_,_,_,_)in FORMATS{if format!=other{assert!(shape_for(&cfg,other,gop).is_none());}}
    let mut d=Session::new(shape,b.clone(),gop);
    let packet=|pts,dts,key,ep|Packet::new(StreamId(3),Epoch(ep),SharedBytes::copy_from_slice(&b,&[0,0,1,0x28,1]).unwrap(),PacketHeader{pts:Some(Timestamp::new(pts,clock())),dts:Some(Timestamp::new(dts,clock())),duration:Some(Timestamp::new(1,clock())),flags:PacketFlags{key,..Default::default()},..Default::default()},Default::default()).unwrap();
-   assert!(d.submit(&packet(-3,-3,true,2)).is_err());
-   assert!(d.submit(&packet(-3,-5,false,2)).is_err());
-   assert!(d.submit(&packet(-3,-5,true,2)).is_err());
+   assert!(d.submit(&packet(-3,-3-i64::from(gop.reorder())+1,true,2)).is_err());
+   assert!(d.submit(&packet(-3,-3-i64::from(gop.reorder()),false,2)).is_err());
+   assert!(d.submit(&packet(-3,-3-i64::from(gop.reorder()),true,2)).is_err());
    assert_eq!(d.sent,0);assert!(!d.failed);assert!(d.finish().is_err());
    assert!(matches!(d.receive().unwrap(),PullOutcome::NeedInput));
    d.discard(Epoch(3)).unwrap();assert_eq!(d.sent,0);assert!(d.origin.is_none());

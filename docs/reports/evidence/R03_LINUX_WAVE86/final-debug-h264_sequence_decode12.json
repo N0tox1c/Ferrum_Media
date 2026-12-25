@@ -1,0 +1,68 @@
+{
+  "profile": "h264-constrained-baseline-I-P",
+  "binary_sha256": {
+    "candidate": "815f3b7da3bf6b0a06ffb4c62e80c329e7af2aa35fc2c312ca331d3b749b870d",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+    "producer": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+  },
+  "positive_cases": [
+    {
+      "producer": "ferrum",
+      "width": 32,
+      "height": 32,
+      "frames": 12,
+      "bitstream_sha": "9ce9dd67135a95275c6c210ddeae9ee7b9443cc443c82916a2f5256b7a7dc195",
+      "planes_sha": "2766eb2118971158db4a8789dee8802e31a85c9d5169907b187404a804c42a37"
+    },
+    {
+      "producer": "ferrum",
+      "width": 96,
+      "height": 64,
+      "frames": 18,
+      "bitstream_sha": "3c820845092f275eae26f6beb1645b6add228630cb66a45f1c8a1fc5fb1bbe87",
+      "planes_sha": "8d6f88a5e2223482d93271fcbb646c8ff819301930bef59afae36fc86ee91575"
+    },
+    {
+      "producer": "ferrum",
+      "width": 320,
+      "height": 240,
+      "frames": 32,
+      "bitstream_sha": "cbb5d7fd6dc2d4f1cfb7e9aae1b62d297b96c2dffc509d48eb4884aca993add0",
+      "planes_sha": "490bc00e1325b370968d2f61d74f04348b7ae7d153212348c7091688e1267a5e"
+    },
+    {
+      "producer": "x264",
+      "width": 32,
+      "height": 32,
+      "frames": 12,
+      "bitstream_sha": "7f4d35a26ed0082bbc5e1b3e7ea8f5ecd2871e81b07802b3bde2d1e4b9b6ac1b",
+      "planes_sha": "2766eb2118971158db4a8789dee8802e31a85c9d5169907b187404a804c42a37"
+    },
+    {
+      "producer": "x264",
+      "width": 96,
+      "height": 64,
+      "frames": 18,
+      "bitstream_sha": "366bb9e1ef89cbe9e53e3878554e340d473aaa6982c8964b9d34879bc89f7b0a",
+      "planes_sha": "7494f7d7c64574d6bdcbab3c0b60453defd65bde2e1cd454005c3398dc4e0c78"
+    },
+    {
+      "producer": "x264",
+      "width": 320,
+      "height": 240,
+      "frames": 32,
+      "bitstream_sha": "4c6286437380e54d763deaf81a8fe54c010481e7d00174471e2ff75786015822",
+      "planes_sha": "0090c7b4124893805f74fb0033790135d678f7b0bee9acbe46baf85a5c77ed44"
+    }
+  ],
+  "negative_cases": 24,
+  "rejected_profiles": [
+    "two-references",
+    "two-slices",
+    "weighted-pred-three-references",
+    "b-frames",
+    "cropped",
+    "color-metadata"
+  ]
+}

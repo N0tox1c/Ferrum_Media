@@ -1,0 +1,430 @@
+{
+  "profile": "Simbiosis IMAX sequential 320x160 indexed video expanded RGB24, 1..60 fps, literal/RLE/skip and initialized 32KiB literal history, explicit complete BGRA palette side updates",
+  "positive": 60,
+  "reject_count": 484,
+  "cases": [
+    {
+      "fps": 1,
+      "n": 2,
+      "mode": "literal",
+      "packet": "37aea2a5d578c76260495f1fb595b8aa0ba06a8fd4a317c7286e41dc9318ae7f",
+      "raw": "3ea7904893759d4bdaf3077199621265e721514809e3bb450d4d9ebeb9a9cc0f"
+    },
+    {
+      "fps": 1,
+      "n": 2,
+      "mode": "rle",
+      "packet": "5dc4ecb3dd5ba5ea7df05b59f9f15af23ad6411a4a34b9f128cd746f6a93142a",
+      "raw": "9bc59701b39dfedd5e77b888964fb6bf90f1c4784f9773affe26c9b271dedc9d"
+    },
+    {
+      "fps": 1,
+      "n": 2,
+      "mode": "mixed",
+      "packet": "df28313777d90d5ca148eb69c55645a701e3aee5cd5f2ab554babf4b697bcbff",
+      "raw": "9b15cd40abc8fd234a86924a9101ac3426eda84978a0ff2a085a4a099f867517"
+    },
+    {
+      "fps": 1,
+      "n": 2,
+      "mode": "palette",
+      "packet": "d851f55f7b2a55c5b22b5142b1a9483282737fe0bf64c4cdcd3ae2f81c762f62",
+      "raw": "92d61e75d7c4beda152f9a8a060e8c68fcf9e55335f4bf5d2cb4bae7ed70bf2f"
+    },
+    {
+      "fps": 1,
+      "n": 7,
+      "mode": "literal",
+      "packet": "f87268fd2aa2e2f765f35f80ac7cb566b5d75f263d58e82fea1c4c706e741870",
+      "raw": "ef871a7c21a1e6cc06d45295232abaa79723d383a8151eadcafcb24f5f66dd87"
+    },
+    {
+      "fps": 1,
+      "n": 7,
+      "mode": "rle",
+      "packet": "abf6f4da4e92e9ae4b0f86db67f64a54eb198af7fcce391a1beac22d6ac280b1",
+      "raw": "4d37f0de47a2a06272e8f8b1ff2e8c6a1e7add759052a581b6bfb436238476ac"
+    },
+    {
+      "fps": 1,
+      "n": 7,
+      "mode": "mixed",
+      "packet": "23b77bc0b2222557d5089f1c7c8e7979da7c5eb27f4329649ba49d2531152c89",
+      "raw": "b91f8fec74cf228b9984899f98dbabb953216eb190172d5f4f8f01ca191f0737"
+    },
+    {
+      "fps": 1,
+      "n": 7,
+      "mode": "palette",
+      "packet": "3a9a40fca36f3c43cf7170cfd1b700faaf65a6ae0152f9fc74858cfad471f63b",
+      "raw": "8603f237529023b7d1a03a20d05e9435f736d8c1ff8008af8ab6d29b074348a0"
+    },
+    {
+      "fps": 1,
+      "n": 12,
+      "mode": "literal",
+      "packet": "d2fa5b752acbaa658f8f4c76879c7f1d60868bdeadc1c4bbd0b5b77bb9883787",
+      "raw": "2660c5b0eff1fb8a2e41f26370a17c255413a59ee3686d0cde8f6a622794cb39"
+    },
+    {
+      "fps": 1,
+      "n": 12,
+      "mode": "rle",
+      "packet": "79372fdbdaceed1bc8d15cd7125410ca6044ad3c6accab902afda64272d21423",
+      "raw": "47082050c1413a052f9fd56c34ea00f252aa4617cf42e43a4229c9839760e66f"
+    },
+    {
+      "fps": 1,
+      "n": 12,
+      "mode": "mixed",
+      "packet": "5f00fcf6f4157af49b80a6f9e520e7cb5344fb93d2416e50be99e12b9c070b24",
+      "raw": "2bffcb8d83d7024be2fc7d3844aa8472735e6e352d140421422a7d841ae0a30f"
+    },
+    {
+      "fps": 1,
+      "n": 12,
+      "mode": "palette",
+      "packet": "48bb3f3bffe8c1e1ada3a50f40cafdb95b4cbf66df017560c34ee787ff89a729",
+      "raw": "03b1822e98ddc01bb3916fa13676dfaacfdd5dbee78ba6feb330c0478f3b94c2"
+    },
+    {
+      "fps": 15,
+      "n": 2,
+      "mode": "literal",
+      "packet": "b2402637764c65043591559e2da59873d70549eeb62cb8fbcb659cb0d539ee00",
+      "raw": "07b527e3a0d886b4cf02f78f85a475e03b9675318b9e009da1706b080a0acf66"
+    },
+    {
+      "fps": 15,
+      "n": 2,
+      "mode": "rle",
+      "packet": "9ef46711b45796733d544a88e14c6f8016085d52c71f505f63c272961075b9ba",
+      "raw": "e2fb5573b82603ba2033e9e5b179247974cba220165ac23b821dfacc9c54c5c5"
+    },
+    {
+      "fps": 15,
+      "n": 2,
+      "mode": "mixed",
+      "packet": "b90ef42270048ce944f4ee12c47c1fd1c3b6ae3144bf6b9574c6886c5cb7f250",
+      "raw": "4f1e54164c48dac5400683316d25124e2df51767825930d1b36706a1860a1f03"
+    },
+    {
+      "fps": 15,
+      "n": 2,
+      "mode": "palette",
+      "packet": "37791336ed377e97e54416a0dac9245400465fa71ad8e650b5b585457f736503",
+      "raw": "1efb796e03220806d38a1c4400e09d1a83b8163b773b74d37eeb540c66c23b40"
+    },
+    {
+      "fps": 15,
+      "n": 7,
+      "mode": "literal",
+      "packet": "4fef25d06a8e2c7f9a4900adf90a1d6f46e6e06b150681169db3327ad768b05a",
+      "raw": "e8a35dc5a11eadcfe98357774e7dff0afb66e2c737d741c47c15c5d48e030bf0"
+    },
+    {
+      "fps": 15,
+      "n": 7,
+      "mode": "rle",
+      "packet": "d96db353019bdb8f0b57c68e9718c8248a310b4c57c1ab2c4f48a706aaa689ac",
+      "raw": "8924d844c1d5784da19eef8cc89cb51996e114e8f4a56889018f84d18a9eb686"
+    },
+    {
+      "fps": 15,
+      "n": 7,
+      "mode": "mixed",
+      "packet": "54586f1d3cab5032e741e530a677d42dd2e7daa54f0773fe5693aa9beb66a7d6",
+      "raw": "e1438808c81f3785097e475936a4c4e39ef783ccd66bd983028c7dd99bdc2c94"
+    },
+    {
+      "fps": 15,
+      "n": 7,
+      "mode": "palette",
+      "packet": "e864df6d848bac13db0f6d6a07a4c780fad09bca1791871cd9c0e973690c5c2f",
+      "raw": "ff94d00fdadc6b6c099b1fde25883d8ed579a1231a7588eaca0cff1af1b20820"
+    },
+    {
+      "fps": 15,
+      "n": 12,
+      "mode": "literal",
+      "packet": "41efb1c6b7c8d8795d71995d70ab7809b566a5e34875db778ce08948c1daaaf1",
+      "raw": "045799531489d585034140b413cf3f681495adf1fefc0f09228faddd215a501c"
+    },
+    {
+      "fps": 15,
+      "n": 12,
+      "mode": "rle",
+      "packet": "859d5de121c461111a9da59fb96923b8ceb77ce3b50668aa6393e1e6e840a1f4",
+      "raw": "28f331d936058d678336a278d2d19d4e183a7ff8b4c028da360ccfb9818d7916"
+    },
+    {
+      "fps": 15,
+      "n": 12,
+      "mode": "mixed",
+      "packet": "0500314f6e0a28f30d739527f9212f634743b3e9823b13498b76b2d996edc15f",
+      "raw": "5996b1fe547d4f5d97ace0a5618789ce97eb3a844adfd17d2865aa59646dacd0"
+    },
+    {
+      "fps": 15,
+      "n": 12,
+      "mode": "palette",
+      "packet": "1ad6c5e503d6040f37eaaaa10568f3fcc239a15bf4a5a062765618d00b2fcf31",
+      "raw": "8e51ce0eee787feca0ad7f295499ff86f81da2b36c7cdde792826a76a20db3f7"
+    },
+    {
+      "fps": 24,
+      "n": 2,
+      "mode": "literal",
+      "packet": "75756a4a03778112801e1824e456e05e97e64ae0fab76bccb6e1b018e9593503",
+      "raw": "71f006e4d68e81e63f2129897730bdcd5aa80821951c50c0083ff783dac9fc84"
+    },
+    {
+      "fps": 24,
+      "n": 2,
+      "mode": "rle",
+      "packet": "28a6bb2684148a5f3b483a3e7c0999044ae349c74e4f4c98d5f5ea517428f775",
+      "raw": "ca3ea22f7f29c5b0a51ff7a2bf5510ce5b0fd1951d88efed97922a37b99dde24"
+    },
+    {
+      "fps": 24,
+      "n": 2,
+      "mode": "mixed",
+      "packet": "6c9ed8a713b2413171716ac4bdf23896e82a19ee4f79deb3cf3da394b335d303",
+      "raw": "58e1a538d503c384f95246912b37eddf05cd94c7d0932ef0a185a3a8c6ba2071"
+    },
+    {
+      "fps": 24,
+      "n": 2,
+      "mode": "palette",
+      "packet": "668dd5ad69269838f0ed4d0127623cbc686c007d0b522211a1eb36697143d81a",
+      "raw": "dcf3272ca2ea5e2959324890e848e0ee396a77893d5a13bc7711834f32c44ed1"
+    },
+    {
+      "fps": 24,
+      "n": 7,
+      "mode": "literal",
+      "packet": "dce8698d447b52ec0f76ec0986b566f81e968dbed10a08c78bd4b1faf854c8f4",
+      "raw": "a98721933db872ce4bf5d6f55a7a507bf860ea5f82bf61dc5adac03758463cd8"
+    },
+    {
+      "fps": 24,
+      "n": 7,
+      "mode": "rle",
+      "packet": "339a6427aa7733c48cd8bff997e0e97e7a3d017192905f8855aabdbf4db00fd4",
+      "raw": "cc41fc27fef856806eeaee2192e8d34fafe252f264286ad624e1e81c3c1e0ea3"
+    },
+    {
+      "fps": 24,
+      "n": 7,
+      "mode": "mixed",
+      "packet": "8f0d0eeaa72958d8c7dada7a86de5d06d181b34a834e84f57835d7aa4517cfd4",
+      "raw": "7617481789358f5d80d2fb0e686a8df7cadd155d867a137e6fa10088c578c04b"
+    },
+    {
+      "fps": 24,
+      "n": 7,
+      "mode": "palette",
+      "packet": "d479cdfd8d740596e64acd2e24959cb6189171aefcec4f39fe52822e897ad2c8",
+      "raw": "b4b797abf20a34529bcfbe37d22ef3fbad3612bc3299ca5301b22f311feb0840"
+    },
+    {
+      "fps": 24,
+      "n": 12,
+      "mode": "literal",
+      "packet": "25ad407777f1afbec24f14bdd7ca2150172ce9c42be746e5a37cfdbb99c1878a",
+      "raw": "ce6bb272e9964531e46ad0fcc01007e0ceef6ee507822ecab13ceec51d275970"
+    },
+    {
+      "fps": 24,
+      "n": 12,
+      "mode": "rle",
+      "packet": "7bf1c4ffb8f4d88ac677eb7df2536a620930ec69909dc4a269c79c7278e1d7c1",
+      "raw": "2e0a3534fa2b47186c9376aa757afba3b7f0685e9fcac0b1302d5d8388525691"
+    },
+    {
+      "fps": 24,
+      "n": 12,
+      "mode": "mixed",
+      "packet": "7b2d3f12844ae3d1ec03c1ae22742630c9cd3611e3b4be7c8e3b3d048eff1317",
+      "raw": "c73e9ce6a0ee1f09e659cea29db345c2b120d8a66f35178c43a23eda77268d16"
+    },
+    {
+      "fps": 24,
+      "n": 12,
+      "mode": "palette",
+      "packet": "c26620d5d852db7454b8ac82fac8f017a24d7aebcb70a71beda1f8725682d719",
+      "raw": "b1c51544414d90ddbc4db8391a9119d9f6d988f0b513fa7a02c9ed611fe9e78c"
+    },
+    {
+      "fps": 30,
+      "n": 2,
+      "mode": "literal",
+      "packet": "c7cd7b0e8d9f45e99629efbaffb3924399682fb153c4102f299d31165b6ec5b3",
+      "raw": "278157395add7e39444cf089a14653762506a657e120a75e1703132b1e4e8152"
+    },
+    {
+      "fps": 30,
+      "n": 2,
+      "mode": "rle",
+      "packet": "9ba8b292c1f82a6dcf08c388a68560504ba29335e2676b5c0205df14099f59db",
+      "raw": "9b1ef0240d5c5ef8f840ad8ced08b8e69eaf3992da99531a0928004e8c5da04c"
+    },
+    {
+      "fps": 30,
+      "n": 2,
+      "mode": "mixed",
+      "packet": "430a47b3cfe3ecf1a4c626dd73dd30d5550a863e13504989f3135b16bbac3ef1",
+      "raw": "3e26357b8a12986a8969a8e9b7121848d7e34d3530c4bae7e72a0f7b54d9e81e"
+    },
+    {
+      "fps": 30,
+      "n": 2,
+      "mode": "palette",
+      "packet": "f4fa1c5c2eb42b872fa3ef453d370e35fbc028e8c8a64495b61832c00537acc6",
+      "raw": "7eb3f21921976f583546f4712034d2eb3384314f1bee3ced93504021b664e797"
+    },
+    {
+      "fps": 30,
+      "n": 7,
+      "mode": "literal",
+      "packet": "bdca5c6a19d28d981900400648e4b99a7ee483e8742f6074100714cf00f46848",
+      "raw": "ba4ee98f88e656cd8f43173fdfdd7eb6df620a110835eef58d556ca0d68f39f3"
+    },
+    {
+      "fps": 30,
+      "n": 7,
+      "mode": "rle",
+      "packet": "f5e6200756dbde5581664b8e4346bc9a8fdd0c048af01a6f0d984c49f5aae953",
+      "raw": "7a792d4dcd886490efb3e763212a8cef3ce8d264653da97dc9cafe355120f9c5"
+    },
+    {
+      "fps": 30,
+      "n": 7,
+      "mode": "mixed",
+      "packet": "0ac0f6961375139d1a7ab5ba570a355c584336c654f29c6d575b180e485077d6",
+      "raw": "11d77c1d01870a41c3b4e9f59486a1327b152809161ab5cdc231063db755e558"
+    },
+    {
+      "fps": 30,
+      "n": 7,
+      "mode": "palette",
+      "packet": "b1c5c95be391c949f3f4897337e953db81aebc84dd0f9bf04e8741b94e1c5965",
+      "raw": "2ced22187a118b24c6822d297096bb13644d2bc606289d64a490e90a5cb8e8eb"
+    },
+    {
+      "fps": 30,
+      "n": 12,
+      "mode": "literal",
+      "packet": "1ab486afb2665729d6da73e8955709a5712180da22c15013ea033b8cdd3ec17e",
+      "raw": "9b604962727f5e1d7fd22765615d8d78304b9e743b1c759a162499dba93e70ad"
+    },
+    {
+      "fps": 30,
+      "n": 12,
+      "mode": "rle",
+      "packet": "3b6b546aa4b0099ddb49a9061d0f5daa654688ed4860910736e735672426e567",
+      "raw": "b45fa21b537477f329c867d2dd6e6294ad7cdec010ad3ae91f884c441564f561"
+    },
+    {
+      "fps": 30,
+      "n": 12,
+      "mode": "mixed",
+      "packet": "76a41c32908937c348d78ebf33488da35f8388f3dc578387fb7db64933d5b19d",
+      "raw": "805df614271c8a3118ce2bd268c11a45fb09ce9c7f4b543f22953c2d19158ef8"
+    },
+    {
+      "fps": 30,
+      "n": 12,
+      "mode": "palette",
+      "packet": "282a9656467797633fdfa9d0958a6843938281ffb8c30a53fdeeac5e0832d26e",
+      "raw": "fb5fb2246e13717dc403d6c13e7375eb8d5c5596c2a387f0789eb7e1a1ab8acd"
+    },
+    {
+      "fps": 60,
+      "n": 2,
+      "mode": "literal",
+      "packet": "58046cb0995e05eb83ac23dafec09137e1b09437601e4fb314a48062b96a4c58",
+      "raw": "a032c0bf15f82584f789b5f4a2430db39e4ac8962e59127c8510a80b082edf37"
+    },
+    {
+      "fps": 60,
+      "n": 2,
+      "mode": "rle",
+      "packet": "96baed239a903c4e8420cc5d92c1550b5dfeb2d8088f98ddf1f640feb2d79262",
+      "raw": "4c4bb534f6dc12977882d0d090e1f790d7ba96622d1ac4ef379a952118b6dc08"
+    },
+    {
+      "fps": 60,
+      "n": 2,
+      "mode": "mixed",
+      "packet": "d5838e2ba2618e9b61dfacd5436808ddee712225540fa13ea86a2db857d2ac29",
+      "raw": "328932d7125787bc73585e48d2a65750983f32d8852a8e557794970a1c953eea"
+    },
+    {
+      "fps": 60,
+      "n": 2,
+      "mode": "palette",
+      "packet": "a797cd08fb6e5b55dec6b5aa998cac19cc53b01bd617c9b50eccc2e20174c863",
+      "raw": "9a8eeef315c163eb16a2b7e9264b426d4f39f504de1f0638aeef4e29bd128c0d"
+    },
+    {
+      "fps": 60,
+      "n": 7,
+      "mode": "literal",
+      "packet": "60effd511948a6f202d7ea8e24198d16fa7659c144926422e0b9f89edbf126ec",
+      "raw": "86bf4f4a015e4b64ed77b7638df960235c88fe463b9ea995e5a1591bdcf1162f"
+    },
+    {
+      "fps": 60,
+      "n": 7,
+      "mode": "rle",
+      "packet": "47629b8112a34e66b85ad48d7e7fdc6bf0734d6b03acb39a145f4d26373ae2ae",
+      "raw": "77fb7a9b321e82fe7e722306a83df28bdca5fccad16167a703c9424dfa9658cc"
+    },
+    {
+      "fps": 60,
+      "n": 7,
+      "mode": "mixed",
+      "packet": "af0364f0af17c9c434ee075cf1624c923c751dcc0b87f3a0bfd17a3ad16ca5e8",
+      "raw": "aa833a4646c26dea96f0f8c93fd13f8ccecd4c9682d4275967b7885f31064a30"
+    },
+    {
+      "fps": 60,
+      "n": 7,
+      "mode": "palette",
+      "packet": "9f97a02cd5e59d1cd310ac80ec7f0ae021e6d000417387adc0ccaab60afe41e4",
+      "raw": "19f451131d247e441d504922975dbb3f42d4891928b1bdb7b97d39c1a5738a3b"
+    },
+    {
+      "fps": 60,
+      "n": 12,
+      "mode": "literal",
+      "packet": "1c0d52da1bc30f20fd4e12f7e8d61e8f3aa7be39795680129d0f5eb81da96fa2",
+      "raw": "634c0e4ca8d8053cf276d57fddbf18ad7f13eeb86b692ae34106e3cc6f96173f"
+    },
+    {
+      "fps": 60,
+      "n": 12,
+      "mode": "rle",
+      "packet": "ab1b499d6eb07759390dc78769e7dffcf2056426c0ffd4d7899878cdfd255124",
+      "raw": "4fd86f8ef482e6ee34503074a8075ff072b31cd7997333dc6397228c9d97e5e8"
+    },
+    {
+      "fps": 60,
+      "n": 12,
+      "mode": "mixed",
+      "packet": "f9f141c82bcc0096fc04088c07c65d716602ad9b0b67cfca2b4ec326705a64f7",
+      "raw": "bd2f5525d7ed1db96bfa26097f22517ff6e5460bf6873c9965e9a25dfbdd315f"
+    },
+    {
+      "fps": 60,
+      "n": 12,
+      "mode": "palette",
+      "packet": "7a9c7782b702aa749052e57bbcb7834b18e1367f44a5f52e7bc1ec7d09d68894",
+      "raw": "8bbb3b605ee3c9f312b8bf1b22eb274ae05a0cc050875f2c2dbbe5db1c47fbcb"
+    }
+  ],
+  "candidate": "4e6facf7678818a76dcb393c0538eab13d025a228b26e1c2d69973f27e46d7bf",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+}

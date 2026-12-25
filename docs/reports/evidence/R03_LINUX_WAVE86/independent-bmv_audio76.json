@@ -1,0 +1,101 @@
+{
+  "profile": "Discworld II BMV stereo 22050Hz, 65-byte gain blocks, 32 frames/block; no BMV demux/encoder",
+  "candidate": "4f148e80bbb85640425dc50f6268aab942dd51ccd9ffedc72d83eae957a16038",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "rate": 22050,
+      "reference_transport_rate": 192000,
+      "channels": 2,
+      "pattern": "gains",
+      "blocks_per_packet": 32,
+      "reference_packets": 8,
+      "scalar_samples": 16384,
+      "wire_sha": "dd8645841ff05dbbd48a7ce59fd9afba874c75b45a95bb7e815b6a0a943951f8",
+      "pcm_sha": "c0255373a002f18c9465476b93825347d53943d6f5a38bbbb2e558b804df2da2"
+    },
+    {
+      "rate": 22050,
+      "reference_transport_rate": 192000,
+      "channels": 2,
+      "pattern": "sweep",
+      "blocks_per_packet": 1,
+      "reference_packets": 4,
+      "scalar_samples": 256,
+      "wire_sha": "89e9c84107465aab77ef96e91e6e4370bbc4f6ec00a5ca21e3728e9f7a4b32e3",
+      "pcm_sha": "6358ea54e9b261e85d411651105af45c816104935c682675ee7188270c1f31e2"
+    },
+    {
+      "rate": 22050,
+      "reference_transport_rate": 192000,
+      "channels": 2,
+      "pattern": "noise",
+      "blocks_per_packet": 2,
+      "reference_packets": 5,
+      "scalar_samples": 640,
+      "wire_sha": "17f0e2a91d86dd1a5a786da5d9b741bc2257b01a622527fd3e4b0aa70b2113b5",
+      "pcm_sha": "ead3bbc9874b344bb3a5f1fa50560b105785321f1ff9f24a4d18c85123058036"
+    },
+    {
+      "rate": 22050,
+      "reference_transport_rate": 192000,
+      "channels": 2,
+      "pattern": "noise",
+      "blocks_per_packet": 7,
+      "reference_packets": 4,
+      "scalar_samples": 1792,
+      "wire_sha": "d936cf67d487dbc9d1cdedd52c5090e76e12d807a6cb517d9accbcf78bd2fc58",
+      "pcm_sha": "bba9f45267b9538da9e3a4f1a9e825dcce94ed0867b38c563933cf7e86d05917"
+    },
+    {
+      "rate": 22050,
+      "reference_transport_rate": 192000,
+      "channels": 2,
+      "pattern": "clip",
+      "blocks_per_packet": 3,
+      "reference_packets": 4,
+      "scalar_samples": 768,
+      "wire_sha": "483148055816299dc957b8129c73c53a5dd2b36e0d799b8d421d7b0f805de53f",
+      "pcm_sha": "c5702e6eee4daad1b2f34b4f910b0ed1422288e2765add7e1829c06ae3556e30"
+    },
+    {
+      "rate": 22050,
+      "reference_transport_rate": 192000,
+      "channels": 2,
+      "pattern": "lane",
+      "blocks_per_packet": 5,
+      "reference_packets": 4,
+      "scalar_samples": 1280,
+      "wire_sha": "4ee6b1ba92e301627b98165f7b625fd5591fcad133b5a579c08b838013bd9d68",
+      "pcm_sha": "33f1804844936c8024a46cb9bb08d639903d7f4f83efb9eb9e5bee2353bb9764"
+    },
+    {
+      "rate": 22050,
+      "reference_transport_rate": 192000,
+      "channels": 2,
+      "pattern": "bound",
+      "blocks_per_packet": 63,
+      "reference_packets": 5,
+      "scalar_samples": 20160,
+      "wire_sha": "7f81580d44ab27c6e15b3abecdf072d385ca039b0c14b3d521ed7fe807ae02b2",
+      "pcm_sha": "4f6c01f98b6cd3c07a96748ee640c8418e311f41acee67d88baa64314ee744f1"
+    }
+  ],
+  "rejected": [
+    "empty",
+    "truncated-prefix",
+    "truncated-packet",
+    "empty-packet",
+    "zero-count",
+    "short-block",
+    "trailing-byte",
+    "count-mismatch",
+    "oversize-packet",
+    "unsupported-channel",
+    "unsupported-clock",
+    "clock-overflow",
+    "oversized-fixture",
+    "bad-trailing-packet"
+  ]
+}
