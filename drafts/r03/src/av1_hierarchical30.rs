@@ -36,10 +36,10 @@ const PROFILE42012:&str="hierarchical-gop8-42012";
 const GOP:usize=8;
 pub(crate) const GOP16:usize=16;
 pub(crate) fn gop16_profile(pixel:PixelId)->Option<&'static str>{match pixel{
- PixelId::Yuv420p10Le=>Some("hierarchical-gop16-10bit"),PixelId::Yuv420p12Le=>Some("hierarchical-gop16-42012"),PixelId::Yuv444p12Le=>Some("hierarchical-gop16-44412"),_=>None,
+ PixelId::Yuv420p10Le=>Some("hierarchical-gop16-10bit"),PixelId::Yuv420p12Le=>Some("hierarchical-gop16-42012"),PixelId::Yuv444p12Le=>Some("hierarchical-gop16-44412"),PixelId::Yuv420p8=>Some("hierarchical-gop16-4208"),PixelId::Yuv444p8=>Some("hierarchical-gop16-4448"),PixelId::Yuv422p10Le=>Some("hierarchical-gop16-42210"),PixelId::Gray8=>Some("hierarchical-gop16-gray8"),PixelId::Gray10Le=>Some("hierarchical-gop16-gray10"),PixelId::Gray12Le=>Some("hierarchical-gop16-gray12"),_=>None,
 }}
 fn gop16_id(pixel:PixelId)->Option<&'static str>{match pixel{
- PixelId::Yuv420p10Le=>Some("rav1e.av1.hierarchical-gop16-10bit.encode"),PixelId::Yuv420p12Le=>Some("rav1e.av1.hierarchical-gop16-42012.encode"),PixelId::Yuv444p12Le=>Some("rav1e.av1.hierarchical-gop16-44412.encode"),_=>None,
+ PixelId::Yuv420p10Le=>Some("rav1e.av1.hierarchical-gop16-10bit.encode"),PixelId::Yuv420p12Le=>Some("rav1e.av1.hierarchical-gop16-42012.encode"),PixelId::Yuv444p12Le=>Some("rav1e.av1.hierarchical-gop16-44412.encode"),PixelId::Yuv420p8=>Some("rav1e.av1.hierarchical-gop16-4208.encode"),PixelId::Yuv444p8=>Some("rav1e.av1.hierarchical-gop16-4448.encode"),PixelId::Yuv422p10Le=>Some("rav1e.av1.hierarchical-gop16-42210.encode"),PixelId::Gray8=>Some("rav1e.av1.hierarchical-gop16-gray8.encode"),PixelId::Gray10Le=>Some("rav1e.av1.hierarchical-gop16-gray10.encode"),PixelId::Gray12Le=>Some("rav1e.av1.hierarchical-gop16-gray12.encode"),_=>None,
 }}
 fn frame_cap(gop:usize)->usize{if gop==GOP16{64}else{MAX_FRAMES}}
 
@@ -147,7 +147,7 @@ impl EncodeFactory for Native{
  fn probe(&self,c:&OpenConfig)->Result<Support>{Ok(if shape_for_gop(c,self.2).is_some_and(|s|s.format==self.1){Support::Supported}else{Support::Unsupported})}
  fn open(&self,c:&OpenConfig)->Result<Box<EncodeBackend>>{let s=shape_for_gop(c,self.2).filter(|s|s.format==self.1).ok_or_else(||no("AV1 hierarchical configuration"))?;if crate::av1_encode::bit_depth(s)>8{Ok(Box::new(Session::<u16>::new_gop(s,self.0.clone(),self.2)?))}else{Ok(Box::new(Session::<u8>::new_gop(s,self.0.clone(),self.2)?))}}
 }
-pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{for (id,fmt) in [(ENC,PixelId::Yuv420p8),(ENC10,PixelId::Yuv420p10Le),(ENC444,PixelId::Yuv444p8),(ENC42210,PixelId::Yuv422p10Le),(ENCGRAY12,PixelId::Gray12Le),(ENCGRAY10,PixelId::Gray10Le),(ENCGRAY8,PixelId::Gray8),(ENC44412,PixelId::Yuv444p12Le),(ENC42012,PixelId::Yuv420p12Le)]{b.register(Capability::new(id.into(),"av1".into(),vec![],MediaKind::Video,Operation::Encode,Provider::NativeRust,"0.8.1".into(),0,Availability::DeclaredAvailable)?,Factory::Encode(Box::new(Native(budget.clone(),fmt,GOP))))?;}for fmt in [PixelId::Yuv420p10Le,PixelId::Yuv420p12Le,PixelId::Yuv444p12Le]{b.register(Capability::new(gop16_id(fmt).unwrap().into(),"av1".into(),vec![],MediaKind::Video,Operation::Encode,Provider::NativeRust,"0.8.1".into(),0,Availability::DeclaredAvailable)?,Factory::Encode(Box::new(Native(budget.clone(),fmt,GOP16))))?;}Ok(())}
+pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{for (id,fmt) in [(ENC,PixelId::Yuv420p8),(ENC10,PixelId::Yuv420p10Le),(ENC444,PixelId::Yuv444p8),(ENC42210,PixelId::Yuv422p10Le),(ENCGRAY12,PixelId::Gray12Le),(ENCGRAY10,PixelId::Gray10Le),(ENCGRAY8,PixelId::Gray8),(ENC44412,PixelId::Yuv444p12Le),(ENC42012,PixelId::Yuv420p12Le)]{b.register(Capability::new(id.into(),"av1".into(),vec![],MediaKind::Video,Operation::Encode,Provider::NativeRust,"0.8.1".into(),0,Availability::DeclaredAvailable)?,Factory::Encode(Box::new(Native(budget.clone(),fmt,GOP))))?;}for fmt in [PixelId::Yuv420p10Le,PixelId::Yuv420p12Le,PixelId::Yuv444p12Le,PixelId::Yuv420p8,PixelId::Yuv444p8,PixelId::Yuv422p10Le,PixelId::Gray8,PixelId::Gray10Le,PixelId::Gray12Le]{b.register(Capability::new(gop16_id(fmt).unwrap().into(),"av1".into(),vec![],MediaKind::Video,Operation::Encode,Provider::NativeRust,"0.8.1".into(),0,Availability::DeclaredAvailable)?,Factory::Encode(Box::new(Native(budget.clone(),fmt,GOP16))))?;}Ok(())}
 fn cfg(s:VideoShape,profile:&str)->Result<OpenConfig>{
  use fm_core::params::{CodecParams,CodedSize,VideoParams,CodingHints};use fm_core::provider::BackendPolicy;use fm_core::stream::StreamOptions;
  OpenConfig::new(fm_core::StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Video,"av1",StreamOptions{time_base:Some(clock()),params:Some(CodecParams{media:MediaParams::Video(VideoParams{coded:Some(CodedSize{width:s.width,height:s.height}),pixel_id:Some(s.format),nominal_fps:FrameRate::new(25,1).ok()}),coding:CodingHints{profile:Some(ProfileId::Named(profile.into())),..Default::default()}}),..Default::default()})?,Direction::Encode,BackendPolicy::Exact(Provider::NativeRust),1)
@@ -193,14 +193,14 @@ mod tests{
   canonical_frame(s(),"av1",StreamId(0),Epoch(ep),Some(Timestamp::new(t,clock())),Some(Timestamp::new(1,clock())),SharedBytes::copy_from_slice(b,&raw).unwrap()).unwrap()
  }
  #[test]fn gop16_exact_provider_isolation(){
-  for format in [PixelId::Yuv420p10Le,PixelId::Yuv420p12Le,PixelId::Yuv444p12Le]{
+  for format in [PixelId::Yuv420p10Le,PixelId::Yuv420p12Le,PixelId::Yuv444p12Le,PixelId::Yuv420p8,PixelId::Yuv444p8,PixelId::Yuv422p10Le,PixelId::Gray8,PixelId::Gray10Le,PixelId::Gray12Le]{
    let shape=VideoShape{format,..s()};let c=cfg(shape,gop16_profile(format).unwrap()).unwrap();
    let b=MemoryBudget::new(16<<20);
    assert_eq!(shape_for_gop(&c,GOP16),Some(shape));assert!(shape_for(&c).is_none());
    assert_eq!(crate::catalog(&b).unwrap().select(&c).unwrap().capability().id(),gop16_id(format).unwrap());
-   let mut e=Session::<u16>::new_gop(shape,b,GOP16).unwrap();e.discard(Epoch(3)).unwrap();assert_eq!(e.gop,GOP16);
+   if crate::av1_encode::bit_depth(shape)>8{let mut e=Session::<u16>::new_gop(shape,b,GOP16).unwrap();e.discard(Epoch(3)).unwrap();assert_eq!(e.gop,GOP16);}else{let mut e=Session::<u8>::new_gop(shape,b,GOP16).unwrap();e.discard(Epoch(3)).unwrap();assert_eq!(e.gop,GOP16);}
   }
-  assert_eq!(frame_cap(GOP16),64);assert!(gop16_profile(PixelId::Yuv420p8).is_none());
+  assert_eq!(frame_cap(GOP16),64);assert!(gop16_profile(PixelId::Rgb24).is_none());
  }
  #[test]fn explicit_profile_and_tu_framing(){
   assert_eq!(shape_for(&cfg(s(),PROFILE).unwrap()),Some(s()));assert!(shape_for(&cfg(s(),"other").unwrap()).is_none());

@@ -22,14 +22,14 @@ fn state(s:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidState,s)}
 // Ulead audio-only WAVE packing and tags 0x215/216 were independently
 // established by authored markers and FFmpeg 9.1 black-box comparison.
 #[derive(Clone,Copy,Debug,Eq,PartialEq)]
-struct Spec{half:usize}
+pub(crate) struct Spec{half:usize}
 impl Spec{
- fn new(name:&str)->Option<Self>{Some(Self{half:match name{"dv-ntsc-locked16"=>5,"dv-pal-locked16"=>6,_=>return None}})}
+ pub(crate) fn new(name:&str)->Option<Self>{Some(Self{half:match name{"dv-ntsc-locked16"=>5,"dv-pal-locked16"=>6,_=>return None}})}
  fn name(self)->&'static str{if self.half==5{"dv-ntsc-locked16"}else{"dv-pal-locked16"}}
  fn clock(self)->TimeBase{TimeBase::new(1,48000).expect("DV sample clock")}
  fn bytes(self)->usize{2*self.half*9*80}
  fn pcm_len(self,n:usize)->usize{4*n}
- fn extent(self,b:&[u8])->Result<(usize,usize)>{
+ pub(crate) fn extent(self,b:&[u8])->Result<(usize,usize)>{
   if b.len()!=self.bytes(){return Err(bad("DV exact audio-only DIF frame extent"))}
   let count=usize::from(b[244]&63);
   let samples=if self.half==5{if !matches!(count,20|22){return Err(no("DV NTSC locked sample count"))}1580+count}else{if count!=24{return Err(no("DV PAL locked sample count"))}1920};

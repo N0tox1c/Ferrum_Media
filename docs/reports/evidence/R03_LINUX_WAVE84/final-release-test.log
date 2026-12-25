@@ -1,0 +1,1215 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+warning: unexpected `cfg` condition value: `asmjs`
+ --> patches/jpeg-decoder/src/worker/mod.rs:4:13
+  |
+4 |     not(any(target_arch = "asmjs", target_arch = "wasm32")),
+  |             ^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: expected values for `target_arch` are: `aarch64`, `arm`, `arm64ec`, `avr`, `bpf`, `csky`, `hexagon`, `loongarch64`, `m68k`, `mips`, `mips32r6`, `mips64`, `mips64r6`, `msp430`, `nvptx64`, `powerpc`, `powerpc64`, `riscv32`, `riscv64`, `s390x`, `sparc`, `sparc64`, `wasm32`, `wasm64`, `x86`, `x86_64`, and `xtensa`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unexpected `cfg` condition value: `asmjs`
+  --> patches/jpeg-decoder/src/worker/mod.rs:50:17
+   |
+50 |         not(any(target_arch = "asmjs", target_arch = "wasm32")),
+   |                 ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `target_arch` are: `aarch64`, `arm`, `arm64ec`, `avr`, `bpf`, `csky`, `hexagon`, `loongarch64`, `m68k`, `mips`, `mips32r6`, `mips64`, `mips64r6`, `msp430`, `nvptx64`, `powerpc`, `powerpc64`, `riscv32`, `riscv64`, `s390x`, `sparc`, `sparc64`, `wasm32`, `wasm64`, `x86`, `x86_64`, and `xtensa`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `asmjs`
+  --> patches/jpeg-decoder/src/worker/mod.rs:54:19
+   |
+54 |     #[cfg(not(any(target_arch = "asmjs", target_arch = "wasm32")))]
+   |                   ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `target_arch` are: `aarch64`, `arm`, `arm64ec`, `avr`, `bpf`, `csky`, `hexagon`, `loongarch64`, `m68k`, `mips`, `mips32r6`, `mips64`, `mips64r6`, `msp430`, `nvptx64`, `powerpc`, `powerpc64`, `riscv32`, `riscv64`, `s390x`, `sparc`, `sparc64`, `wasm32`, `wasm64`, `x86`, `x86_64`, and `xtensa`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `asmjs`
+  --> patches/jpeg-decoder/src/worker/mod.rs:74:25
+   |
+74 |                 not(any(target_arch = "asmjs", target_arch = "wasm32")),
+   |                         ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `target_arch` are: `aarch64`, `arm`, `arm64ec`, `avr`, `bpf`, `csky`, `hexagon`, `loongarch64`, `m68k`, `mips`, `mips32r6`, `mips64`, `mips64r6`, `msp430`, `nvptx64`, `powerpc`, `powerpc64`, `riscv32`, `riscv64`, `s390x`, `sparc`, `sparc64`, `wasm32`, `wasm64`, `x86`, `x86_64`, and `xtensa`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `asmjs`
+  --> patches/jpeg-decoder/src/worker/mod.rs:79:27
+   |
+79 |             #[cfg(not(any(target_arch = "asmjs", target_arch = "wasm32")))]
+   |                           ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `target_arch` are: `aarch64`, `arm`, `arm64ec`, `avr`, `bpf`, `csky`, `hexagon`, `loongarch64`, `m68k`, `mips`, `mips32r6`, `mips64`, `mips64r6`, `msp430`, `nvptx64`, `powerpc`, `powerpc64`, `riscv32`, `riscv64`, `s390x`, `sparc`, `sparc64`, `wasm32`, `wasm64`, `x86`, `x86_64`, and `xtensa`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `asmjs`
+  --> patches/jpeg-decoder/src/worker/mod.rs:86:25
+   |
+86 |                 not(any(target_arch = "asmjs", target_arch = "wasm32")),
+   |                         ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `target_arch` are: `aarch64`, `arm`, `arm64ec`, `avr`, `bpf`, `csky`, `hexagon`, `loongarch64`, `m68k`, `mips`, `mips32r6`, `mips64`, `mips64r6`, `msp430`, `nvptx64`, `powerpc`, `powerpc64`, `riscv32`, `riscv64`, `s390x`, `sparc`, `sparc64`, `wasm32`, `wasm64`, `x86`, `x86_64`, and `xtensa`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `asmjs`
+  --> patches/jpeg-decoder/src/worker/mod.rs:90:27
+   |
+90 |             #[cfg(not(any(target_arch = "asmjs", target_arch = "wasm32")))]
+   |                           ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: expected values for `target_arch` are: `aarch64`, `arm`, `arm64ec`, `avr`, `bpf`, `csky`, `hexagon`, `loongarch64`, `m68k`, `mips`, `mips32r6`, `mips64`, `mips64r6`, `msp430`, `nvptx64`, `powerpc`, `powerpc64`, `riscv32`, `riscv64`, `s390x`, `sparc`, `sparc64`, `wasm32`, `wasm64`, `x86`, `x86_64`, and `xtensa`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition value: `asmjs`
+   --> patches/jpeg-decoder/src/worker/mod.rs:104:17
+    |
+104 |         not(any(target_arch = "asmjs", target_arch = "wasm32")),
+    |                 ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: expected values for `target_arch` are: `aarch64`, `arm`, `arm64ec`, `avr`, `bpf`, `csky`, `hexagon`, `loongarch64`, `m68k`, `mips`, `mips32r6`, `mips64`, `mips64r6`, `msp430`, `nvptx64`, `powerpc`, `powerpc64`, `riscv32`, `riscv64`, `s390x`, `sparc`, `sparc64`, `wasm32`, `wasm64`, `x86`, `x86_64`, and `xtensa`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: `jpeg-decoder` (lib) generated 8 warnings
+warning: constant `LEAK_BANDS` is never used
+  --> patches/opus-rs/src/analysis.rs:21:7
+   |
+21 | const LEAK_BANDS: usize = 19;
+   |       ^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: `opus-rs` (lib) generated 1 warning
+   Compiling fm-r03-draft v0.0.1 (/workspace/scratch/1d9c1485472d/ferrum-wave84/drafts/r03)
+warning: unnecessary parentheses around function argument
+   --> src/h264_b2_decode60.rs:479:67
+    |
+479 | ...lf.profile,input,self.params,(self.clock.max_gap==4||(self.clock.normal&&self.implicit&&self.weighted_p)),self.implicit,self.weighted_...
+    |                                 ^                                                                          ^
+    |
+    = note: `#[warn(unused_parens)]` on by default
+help: remove these parentheses
+    |
+479 -         let pic=inspect(self.shape,self.profile,input,self.params,(self.clock.max_gap==4||(self.clock.normal&&self.implicit&&self.weighted_p)),self.implicit,self.weighted_p,self.clock.pyramid,self.clock.sliding,self.clock.normal)?;
+479 +         let pic=inspect(self.shape,self.profile,input,self.params,self.clock.max_gap==4||(self.clock.normal&&self.implicit&&self.weighted_p),self.implicit,self.weighted_p,self.clock.pyramid,self.clock.sliding,self.clock.normal)?;
+    |
+
+warning: unused variable: `shape`
+   --> src/vp8_sequence_encode27.rs:170:6
+    |
+170 |  let shape=s();let n=9;let pixels:Vec<_>=(0..384*n).map(|i|(16+(i%16+i/384)%60)as u8).collect();
+    |      ^^^^^ help: if this is intentional, prefix it with an underscore: `_shape`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: function `config` is never used
+  --> src/sbc81.rs:97:4
+   |
+97 | fn config(rate:u32,ch:u16,direction:Direction)->Result<OpenConfig>{config_profile(rate,ch,direction,None)}
+   |    ^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: unused `parser::Feed` that must be used
+   --> src/mpeg4_parser25.rs:232:9
+    |
+232 |         p.feed(&a[r.consumed..],&t).unwrap();p.finish(&t).unwrap();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_must_use)]` on by default
+help: use `let _ = ...` to ignore the resulting value
+    |
+232 |         let _ = p.feed(&a[r.consumed..],&t).unwrap();p.finish(&t).unwrap();
+    |         +++++++
+
+warning: unused `parser::Feed` that must be used
+   --> src/h264_parser12.rs:246:77
+    |
+246 | ...   let mut p=Parser::new(StreamId(1),Epoch(0),MemoryBudget::new(1024));p.feed(&[0,0,1],&t).unwrap();assert!(p.finish(&t).is_err());ass...
+    |                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+help: use `let _ = ...` to ignore the resulting value
+    |
+246 |         let mut p=Parser::new(StreamId(1),Epoch(0),MemoryBudget::new(1024));let _ = p.feed(&[0,0,1],&t).unwrap();assert!(p.finish(&t).is_err());assert!(p.pull(&t).is_err());
+    |                                                                             +++++++
+
+warning: unused `fm_core::codec::PullOutcome` that must be used
+   --> src/vp9_sequence12.rs:196:86
+    |
+196 |  for i in 0..MAX_FRAMES {s.submit(&packet(&b,if i==0{K}else{P},i as i64,0)).unwrap();s.receive().unwrap();}
+    |                                                                                      ^^^^^^^^^^^^^^^^^^^^
+    |
+help: use `let _ = ...` to ignore the resulting value
+    |
+196 |  for i in 0..MAX_FRAMES {s.submit(&packet(&b,if i==0{K}else{P},i as i64,0)).unwrap();let _ = s.receive().unwrap();}
+    |                                                                                      +++++++
+
+warning: unused `parser::Feed` that must be used
+   --> src/eac3_parser13.rs:143:37
+    |
+143 | ...   let f=frame(0,3,2,false,12);p.feed(&f,&t).unwrap();let PullOutcome::Item(a)=p.pull(&t).unwrap()else{panic!("no frame")};assert_eq!(...
+    |                                   ^^^^^^^^^^^^^^^^^^^^^^
+    |
+help: use `let _ = ...` to ignore the resulting value
+    |
+143 |         let f=frame(0,3,2,false,12);let _ = p.feed(&f,&t).unwrap();let PullOutcome::Item(a)=p.pull(&t).unwrap()else{panic!("no frame")};assert_eq!(a.packet.pts(),None);
+    |                                     +++++++
+
+warning: unused `parser::Feed` that must be used
+   --> src/eac3_parser13.rs:145:44
+    |
+145 |         p.reset(Epoch(2),Some(9)).unwrap();p.feed(&f[..5],&t).unwrap();assert!(p.finish(&t).is_err());
+    |                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+help: use `let _ = ...` to ignore the resulting value
+    |
+145 |         p.reset(Epoch(2),Some(9)).unwrap();let _ = p.feed(&f[..5],&t).unwrap();assert!(p.finish(&t).is_err());
+    |                                            +++++++
+
+warning: unused `parser::Feed` that must be used
+   --> src/hevc_parser14.rs:188:77
+    |
+188 | ...   let mut p=Parser::new(StreamId(1),Epoch(0),MemoryBudget::new(1024));p.feed(&[0,0,1],&t).unwrap();assert!(p.finish(&t).is_err());ass...
+    |                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+help: use `let _ = ...` to ignore the resulting value
+    |
+188 |         let mut p=Parser::new(StreamId(1),Epoch(0),MemoryBudget::new(1024));let _ = p.feed(&[0,0,1],&t).unwrap();assert!(p.finish(&t).is_err());assert!(p.pull(&t).is_err());
+    |                                                                             +++++++
+
+warning: unused `parser::Feed` that must be used
+   --> src/dts_parser25.rs:210:9
+    |
+210 |         p.feed(&b,&t).unwrap();assert!(matches!(p.pull(&t).unwrap(),PullOutcome::Item(_)));
+    |         ^^^^^^^^^^^^^^^^^^^^^^
+    |
+help: use `let _ = ...` to ignore the resulting value
+    |
+210 |         let _ = p.feed(&b,&t).unwrap();assert!(matches!(p.pull(&t).unwrap(),PullOutcome::Item(_)));
+    |         +++++++
+
+warning: unused `parser::Feed` that must be used
+   --> src/dts_parser25.rs:215:9
+    |
+215 |         p.feed(&b,&t).unwrap();
+    |         ^^^^^^^^^^^^^^^^^^^^^^
+    |
+help: use `let _ = ...` to ignore the resulting value
+    |
+215 |         let _ = p.feed(&b,&t).unwrap();
+    |         +++++++
+
+warning: unused `parser::Feed` that must be used
+   --> src/dts_parser25.rs:235:9
+    |
+235 |         p.feed(&b,&t).unwrap();p.finish(&t).unwrap();
+    |         ^^^^^^^^^^^^^^^^^^^^^^
+    |
+help: use `let _ = ...` to ignore the resulting value
+    |
+235 |         let _ = p.feed(&b,&t).unwrap();p.finish(&t).unwrap();
+    |         +++++++
+
+warning: unused `parser::Feed` that must be used
+   --> src/h263_parser25.rs:140:9
+    |
+140 |         p.feed(&a[11..],&t).unwrap();p.finish(&t).unwrap();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+help: use `let _ = ...` to ignore the resulting value
+    |
+140 |         let _ = p.feed(&a[11..],&t).unwrap();p.finish(&t).unwrap();
+    |         +++++++
+
+warning: unused `parser::Feed` that must be used
+   --> src/h263_parser25.rs:156:9
+    |
+156 |         p.feed(&I[..4],&t).unwrap();assert!(p.finish(&t).is_err());
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+help: use `let _ = ...` to ignore the resulting value
+    |
+156 |         let _ = p.feed(&I[..4],&t).unwrap();assert!(p.finish(&t).is_err());
+    |         +++++++
+
+warning: unused `parser::Feed` that must be used
+  --> src/mlp_parser30.rs:89:1010
+   |
+89 | ...::Eof));assert_eq!(p.reset(Epoch(1),None).unwrap(),0);p.feed(&b,&token).unwrap();let PullOutcome::Item(first)=p.pull(&token).unwrap()e...
+   |                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: use `let _ = ...` to ignore the resulting value
+   |
+89 |  #[test]fn chunks_clock_quota_and_reset(){let token=CancellationSource::new(None).token();let b=major();let m=minor();let budget=MemoryBudget::new(b.len());let mut p=Parser::new(Kind::TrueHd,StreamId(7),Epoch(0),Some(-1),budget.clone());for x in &b{assert_eq!(p.feed(&[*x],&token).unwrap().consumed,1)}assert_eq!(p.feed(&m,&token).unwrap().consumed,0);let PullOutcome::Item(first)=p.pull(&token).unwrap()else{panic!("major missing")};assert_eq!(first.packet.pts().unwrap().ticks(),-1);assert!(first.packet.flags().key);assert_eq!(first.header.format.rate,48000);assert_eq!(p.feed(&m,&token).unwrap().consumed,m.len());assert!(p.pull(&token).is_err());drop(first);let PullOutcome::Item(next)=p.pull(&token).unwrap()else{panic!("minor missing")};assert_eq!(next.packet.pts().unwrap().ticks(),39);assert!(!next.packet.flags().key);assert_eq!(next.epoch_byte_offset,36);drop(next);p.finish(&token).unwrap();assert!(matches!(p.pull(&token).unwrap(),PullOutcome::Eof));assert_eq!(p.reset(Epoch(1),None).unwrap(),0);let _ = p.feed(&b,&token).unwrap();let PullOutcome::Item(first)=p.pull(&token).unwrap()else{panic!("reset major missing")};assert_eq!(first.packet.pts(),None);assert_eq!(first.packet.epoch(),Epoch(1));assert_eq!(first.epoch_byte_offset,0)}
+   |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  +++++++
+
+warning: unused `parser::Feed` that must be used
+  --> src/mlp_parser30.rs:90:208
+   |
+90 | ...e(0),MemoryBudget::new(128));let mut b=major();b[30]^=1;p.feed(&b,&t).unwrap();assert!(p.pull(&t).is_err());assert!(p.pull(&t).is_err(...
+   |                                                            ^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: use `let _ = ...` to ignore the resulting value
+   |
+90 |  #[test]fn bad_crc_minor_first_and_truncation(){let t=CancellationSource::new(None).token();let mut p=Parser::new(Kind::TrueHd,StreamId(0),Epoch(0),Some(0),MemoryBudget::new(128));let mut b=major();b[30]^=1;let _ = p.feed(&b,&t).unwrap();assert!(p.pull(&t).is_err());assert!(p.pull(&t).is_err());p.reset(Epoch(1),None).unwrap();p.feed(&minor(),&t).unwrap();assert!(p.pull(&t).is_err());p.reset(Epoch(2),None).unwrap();p.feed(&major()[..20],&t).unwrap();assert!(p.finish(&t).is_err());}
+   |                                                                                                                                                                                                                +++++++
+
+warning: unused `parser::Feed` that must be used
+  --> src/mlp_parser30.rs:90:321
+   |
+90 | ...p.pull(&t).is_err());p.reset(Epoch(1),None).unwrap();p.feed(&minor(),&t).unwrap();assert!(p.pull(&t).is_err());p.reset(Epoch(2),None)....
+   |                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: use `let _ = ...` to ignore the resulting value
+   |
+90 |  #[test]fn bad_crc_minor_first_and_truncation(){let t=CancellationSource::new(None).token();let mut p=Parser::new(Kind::TrueHd,StreamId(0),Epoch(0),Some(0),MemoryBudget::new(128));let mut b=major();b[30]^=1;p.feed(&b,&t).unwrap();assert!(p.pull(&t).is_err());assert!(p.pull(&t).is_err());p.reset(Epoch(1),None).unwrap();let _ = p.feed(&minor(),&t).unwrap();assert!(p.pull(&t).is_err());p.reset(Epoch(2),None).unwrap();p.feed(&major()[..20],&t).unwrap();assert!(p.finish(&t).is_err());}
+   |                                                                                                                                                                                                                                                                                                                                 +++++++
+
+warning: unused `parser::Feed` that must be used
+  --> src/mlp_parser30.rs:90:411
+   |
+90 | ...ull(&t).is_err());p.reset(Epoch(2),None).unwrap();p.feed(&major()[..20],&t).unwrap();assert!(p.finish(&t).is_err());}
+   |                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: use `let _ = ...` to ignore the resulting value
+   |
+90 |  #[test]fn bad_crc_minor_first_and_truncation(){let t=CancellationSource::new(None).token();let mut p=Parser::new(Kind::TrueHd,StreamId(0),Epoch(0),Some(0),MemoryBudget::new(128));let mut b=major();b[30]^=1;p.feed(&b,&t).unwrap();assert!(p.pull(&t).is_err());assert!(p.pull(&t).is_err());p.reset(Epoch(1),None).unwrap();p.feed(&minor(),&t).unwrap();assert!(p.pull(&t).is_err());p.reset(Epoch(2),None).unwrap();let _ = p.feed(&major()[..20],&t).unwrap();assert!(p.finish(&t).is_err());}
+   |                                                                                                                                                                                                                                                                                                                                                                                                                           +++++++
+
+warning: unused `parser::Feed` that must be used
+  --> src/flac_parser31.rs:75:642
+   |
+75 | ....unwrap().ticks(),-5);assert!(first.packet.flags().key);p.feed(&b,&t).unwrap();assert!(p.pull(&t).is_err());drop(first);let PullOutcom...
+   |                                                            ^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: use `let _ = ...` to ignore the resulting value
+   |
+75 |  #[test]fn variable_number_quota_reset_and_drain(){let t=CancellationSource::new(None).token();let a=encoded(32,100);let b=encoded(16,132);let budget=MemoryBudget::new(a.len().max(b.len()));let mut p=Parser::new(StreamId(3),Epoch(0),Some(-5),budget.clone(),format()).unwrap();for x in &a{assert_eq!(p.feed(&[*x],&t).unwrap().consumed,1)}assert_eq!(p.feed(&b,&t).unwrap().consumed,0);let PullOutcome::Item(first)=p.pull(&t).unwrap()else{panic!("FLAC frame missing")};assert_eq!((first.header.number,first.header.frames,first.header.variable),(100,32,true));assert_eq!(first.packet.pts().unwrap().ticks(),-5);assert!(first.packet.flags().key);let _ = p.feed(&b,&t).unwrap();assert!(p.pull(&t).is_err());drop(first);let PullOutcome::Item(next)=p.pull(&t).unwrap()else{panic!("FLAC frame missing")};assert_eq!(next.epoch_byte_offset,a.len()as u64);assert_eq!(next.packet.pts().unwrap().ticks(),27);drop(next);p.finish(&t).unwrap();assert!(matches!(p.pull(&t).unwrap(),PullOutcome::Eof));p.reset(Epoch(1),None).unwrap();p.feed(&a,&t).unwrap();let PullOutcome::Item(first)=p.pull(&t).unwrap()else{panic!("FLAC reset frame missing")};assert_eq!(first.packet.pts(),None);assert_eq!(first.packet.epoch(),Epoch(1));assert_eq!(first.epoch_byte_offset,0)}
+   |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  +++++++
+
+warning: unused `parser::Feed` that must be used
+  --> src/flac_parser31.rs:75:1008
+   |
+75 | ...ap(),PullOutcome::Eof));p.reset(Epoch(1),None).unwrap();p.feed(&a,&t).unwrap();let PullOutcome::Item(first)=p.pull(&t).unwrap()else{pa...
+   |                                                            ^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: use `let _ = ...` to ignore the resulting value
+   |
+75 |  #[test]fn variable_number_quota_reset_and_drain(){let t=CancellationSource::new(None).token();let a=encoded(32,100);let b=encoded(16,132);let budget=MemoryBudget::new(a.len().max(b.len()));let mut p=Parser::new(StreamId(3),Epoch(0),Some(-5),budget.clone(),format()).unwrap();for x in &a{assert_eq!(p.feed(&[*x],&t).unwrap().consumed,1)}assert_eq!(p.feed(&b,&t).unwrap().consumed,0);let PullOutcome::Item(first)=p.pull(&t).unwrap()else{panic!("FLAC frame missing")};assert_eq!((first.header.number,first.header.frames,first.header.variable),(100,32,true));assert_eq!(first.packet.pts().unwrap().ticks(),-5);assert!(first.packet.flags().key);p.feed(&b,&t).unwrap();assert!(p.pull(&t).is_err());drop(first);let PullOutcome::Item(next)=p.pull(&t).unwrap()else{panic!("FLAC frame missing")};assert_eq!(next.epoch_byte_offset,a.len()as u64);assert_eq!(next.packet.pts().unwrap().ticks(),27);drop(next);p.finish(&t).unwrap();assert!(matches!(p.pull(&t).unwrap(),PullOutcome::Eof));p.reset(Epoch(1),None).unwrap();let _ = p.feed(&a,&t).unwrap();let PullOutcome::Item(first)=p.pull(&t).unwrap()else{panic!("FLAC reset frame missing")};assert_eq!(first.packet.pts(),None);assert_eq!(first.packet.epoch(),Epoch(1));assert_eq!(first.epoch_byte_offset,0)}
+   |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                +++++++
+
+warning: unused `parser::Feed` that must be used
+  --> src/flac_parser31.rs:76:209
+   |
+76 | ...h(0),Some(0),MemoryBudget::new(1024),format()).unwrap();p.feed(&a,&t).unwrap();assert!(matches!(p.pull(&t).unwrap(),PullOutcome::Item(...
+   |                                                            ^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: use `let _ = ...` to ignore the resulting value
+   |
+76 |  #[test]fn malformed_number_crc_and_early_short(){let t=CancellationSource::new(None).token();let a=encoded(32,0);let mut p=Parser::new(StreamId(3),Epoch(0),Some(0),MemoryBudget::new(1024),format()).unwrap();let _ = p.feed(&a,&t).unwrap();assert!(matches!(p.pull(&t).unwrap(),PullOutcome::Item(_)));assert!(p.feed(&a,&t).is_err());p.reset(Epoch(1),None).unwrap();let mut broken=a.clone();let last=broken.len()-1;broken[last]^=1;p.feed(&broken,&t).unwrap();assert!(p.finish(&t).is_err());p.reset(Epoch(2),None).unwrap();let short=encoded(8,0);p.feed(&short,&t).unwrap();assert!(matches!(p.pull(&t).unwrap(),PullOutcome::Item(_)));assert!(p.feed(&encoded(32,8),&t).is_err())}
+   |                                                                                                                                                                                                                 +++++++
+
+warning: unused `parser::Feed` that must be used
+  --> src/flac_parser31.rs:76:421
+   |
+76 | ...en=a.clone();let last=broken.len()-1;broken[last]^=1;p.feed(&broken,&t).unwrap();assert!(p.finish(&t).is_err());p.reset(Epoch(2),None)...
+   |                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: use `let _ = ...` to ignore the resulting value
+   |
+76 |  #[test]fn malformed_number_crc_and_early_short(){let t=CancellationSource::new(None).token();let a=encoded(32,0);let mut p=Parser::new(StreamId(3),Epoch(0),Some(0),MemoryBudget::new(1024),format()).unwrap();p.feed(&a,&t).unwrap();assert!(matches!(p.pull(&t).unwrap(),PullOutcome::Item(_)));assert!(p.feed(&a,&t).is_err());p.reset(Epoch(1),None).unwrap();let mut broken=a.clone();let last=broken.len()-1;broken[last]^=1;let _ = p.feed(&broken,&t).unwrap();assert!(p.finish(&t).is_err());p.reset(Epoch(2),None).unwrap();let short=encoded(8,0);p.feed(&short,&t).unwrap();assert!(matches!(p.pull(&t).unwrap(),PullOutcome::Item(_)));assert!(p.feed(&encoded(32,8),&t).is_err())}
+   |                                                                                                                                                                                                                                                                                                                                                                                                                                     +++++++
+
+warning: unused `parser::Feed` that must be used
+  --> src/flac_parser31.rs:76:535
+   |
+76 | ....reset(Epoch(2),None).unwrap();let short=encoded(8,0);p.feed(&short,&t).unwrap();assert!(matches!(p.pull(&t).unwrap(),PullOutcome::Ite...
+   |                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: use `let _ = ...` to ignore the resulting value
+   |
+76 |  #[test]fn malformed_number_crc_and_early_short(){let t=CancellationSource::new(None).token();let a=encoded(32,0);let mut p=Parser::new(StreamId(3),Epoch(0),Some(0),MemoryBudget::new(1024),format()).unwrap();p.feed(&a,&t).unwrap();assert!(matches!(p.pull(&t).unwrap(),PullOutcome::Item(_)));assert!(p.feed(&a,&t).is_err());p.reset(Epoch(1),None).unwrap();let mut broken=a.clone();let last=broken.len()-1;broken[last]^=1;p.feed(&broken,&t).unwrap();assert!(p.finish(&t).is_err());p.reset(Epoch(2),None).unwrap();let short=encoded(8,0);let _ = p.feed(&short,&t).unwrap();assert!(matches!(p.pull(&t).unwrap(),PullOutcome::Item(_)));assert!(p.feed(&encoded(32,8),&t).is_err())}
+   |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       +++++++
+
+warning: `fm-r03-draft` (lib test) generated 23 warnings (run `cargo fix --lib -p fm-r03-draft --tests` to apply 1 suggestion)
+warning: unused import: `canonical_frame`
+ --> src/vp8_sequence_encode27.rs:2:31
+  |
+2 | use crate::video::{VideoShape,canonical_frame,copy_tight};
+  |                               ^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+warning: unused import: `canonical_frame`
+ --> src/hevc_sequence_encode28.rs:2:31
+  |
+2 | use crate::video::{VideoShape,canonical_frame,copy_tight};
+  |                               ^^^^^^^^^^^^^^^
+
+warning: unused import: `canonical_frame`
+ --> src/mpeg4_ip_encode30.rs:2:31
+  |
+2 | use crate::video::{VideoShape,canonical_frame,copy_tight};
+  |                               ^^^^^^^^^^^^^^^
+
+warning: associated function `new` is never used
+  --> src/sbc81.rs:64:17
+   |
+64 | impl Session{fn new(rate:u32,channels:u16,budget:MemoryBudget)->Self{Self::with_profile(rate,channels,budget,None)}fn with_profile(rate:u...
+   | ------------    ^^^
+   | |
+   | associated function in this implementation
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: function `config` is never used
+  --> src/sbc81.rs:97:4
+   |
+97 | fn config(rate:u32,ch:u16,direction:Direction)->Result<OpenConfig>{config_profile(rate,ch,direction,None)}
+   |    ^^^^^^
+
+warning: function `packet` is never used
+   --> src/sbc81.rs:102:4
+    |
+102 | fn packet(b:&MemoryBudget,rate:u32,ch:usize,t:i64,bytes:&[u8])->Result<Packet>{packet_profile(b,rate,ch,t,bytes,None)}
+    |    ^^^^^^
+
+warning: associated function `new` is never used
+   --> src/sbc81.rs:136:18
+    |
+136 | impl Encoding{fn new(rate:u32,channels:u16,budget:MemoryBudget)->Self{Self::with_profile(rate,channels,budget,None)}fn with_profile(rate:...
+    | -------------    ^^^
+    | |
+    | associated function in this implementation
+
+warning: function `pcm_frame` is never used
+   --> src/sbc81.rs:166:4
+    |
+166 | fn pcm_frame(b:&MemoryBudget,rate:u32,ch:u16,pts:i64,input:&[u8])->Result<Frame>{pcm_frame_profile(b,rate,ch,pts,input,None)}
+    |    ^^^^^^^^^
+
+warning: `fm-r03-draft` (lib) generated 9 warnings (1 duplicate) (run `cargo fix --lib -p fm-r03-draft` to apply 3 suggestions)
+    Finished `release` profile [optimized] target(s) in 2m 13s
+     Running unittests src/lib.rs (/workspace/scratch/1d9c1485472d/target-wave84-release/release/deps/fm_r03_draft-1f7bbd485cbbfa49)
+
+running 787 tests
+test aac_decode::tests::asc_profile ... ok
+test aac_encode10::tests::config_and_sample_clock ... ok
+test aac_decode::tests::mono_lc_three_stateful_reference_frames ... ok
+test aac_decode::tests::reject_empty_au_missing_element_and_unhandled_extension ... ok
+test ac3_parser::tests::eof_reset_format_change_and_corrupt_prefix_fail_closed ... ok
+test aac_encode10::tests::raw_element_merge_and_alignment ... ok
+test ac3_parser::tests::frame_table_layout_and_reserved_cases ... ok
+test ac3_parser::tests::arbitrary_chunks_and_vbr_preserve_exact_payloads_positions_and_sample_times ... ok
+test aasc74::raw_padding_flip_and_complete_literal ... ok
+test aac_latm60::state_and_truncation ... ok
+test adpcm_adx38::tests::predictor_roundtrip_and_group_rejection ... ok
+test adpcm_afc40::tests::strict_extradata_and_group_extent ... ok
+test adpcm_agm75::tests::recurrence_and_bounds ... ok
+test ac3_parser::tests::backpressure_cancellation_budget_retry_and_timeline_overflow ... ok
+test adpcm_aica41::tests::pressure_and_reset ... ok
+test adpcm_agm75::tests::pressure_and_packet_restart ... ok
+test adpcm_alp18::tests::stereo_channels_and_high_nibbles_match_known_codes ... ok
+test adpcm_amv18::tests::block_header_count_and_nibbles ... ok
+test adpcm_apm20::tests::apm_msb_first_and_split_rounding ... ok
+test adpcm_apm20::tests::continuous_apm_histories_and_partial_groups ... ok
+test adpcm_apm20::tests::exact_zero_apm_cookie_and_no_hidden_initial_state ... ok
+test adpcm_amv18::tests::independent_encoder_state_and_saturation ... ok
+test adpcm_argo39::tests::state_is_streamed_transactionally ... ok
+test adpcm_ct21::tests::contiguous_history_matches_whole_packet ... ok
+test aac_encode10::tests::full_blocks_prime_and_drain ... ok
+test adpcm_argo39::tests::predictor_roundtrip_and_group_rejection ... ok
+test aac_encode10::tests::state_backpressure_reset_and_reject_before_mutation ... ok
+test adpcm_dat445::tests::geometry_and_known_samples ... ok
+test adpcm_aica41::tests::strict_planar_geometry ... ok
+test adpcm_ct21::tests::creative_decay_and_high_first_lane_mapping ... ok
+test adpcm_alp18::tests::history_continuity_matches_whole_packet_and_zero_is_exact ... ok
+test adpcm_dk3_39::tests::sum_difference_and_wrapping ... ok
+test adpcm_dat445::tests::pressure_and_reset ... ok
+test adpcm_dk4_14::tests::registry_session_matches_clock_and_budget ... ok
+test adpcm_cunning46::tests::terminal_step_and_known_samples ... ok
+test adpcm_dtk42::tests::known_predictor_clip_and_control_validation ... ok
+test adpcm_dtk42::tests::pressure_and_reset ... ok
+test adpcm_dk4_14::tests::bad_blocks ... ok
+test adpcm_dk4_14::tests::sample_order ... ok
+test adpcm_cunning46::tests::pressure_and_reset ... ok
+test adpcm_ea42::tests::anchors_rounding_and_state ... ok
+test adpcm_ea42::tests::sead_clock_budget_reset ... ok
+test adpcm_ea49::tests::geometry_and_known_samples ... ok
+test adpcm_ea_r48::tests::geometry_and_known_samples ... ok
+test adpcm_ea_r48::tests::pressure_and_reset ... ok
+test adpcm_ima_moflex75::tests::groups_and_restart ... ok
+test adpcm_ima_moflex75::tests::pressure_and_packet_restart ... ok
+test adpcm_ima_mtf72::tests::pressure_and_reset ... ok
+test adpcm_ima_mtf72::tests::recurrence_and_partition ... ok
+test adpcm_ima_rad74::tests::block_arithmetic_and_restart ... ok
+test adpcm_ima_rad74::tests::contract_pressure_and_reset ... ok
+test adpcm_ima_xbox77::tests::anchor_and_padding ... ok
+test adpcm_ima_xbox77::tests::pressure_and_packet_restart ... ok
+test adpcm_maxis43::tests::geometry_and_known_samples ... ok
+test adpcm_maxis43::tests::pressure_and_reset ... ok
+test adpcm_mtaf80::tests::recurrence_and_bounds ... ok
+test adpcm_oki21::tests::contiguous_history_matches_whole_packet ... ok
+test adpcm_oki21::tests::dialogic_twelve_bit_saturation_and_nibble_order ... ok
+test adpcm_oki21::tests::i16_ima_rounding_and_state ... ok
+test adpcm_oki21::tests::packet_history_commits_only_after_budget_and_clock_admission ... ok
+test adpcm_oki21::tests::ssi_encoder_history_backpressure_budget_reset ... ok
+test adpcm_sbpro47::tests::known_samples_and_partition ... ok
+test adpcm_mtaf80::tests::pressure_and_packet_restart ... ok
+test adpcm_sbpro47::tests::pressure_and_reset ... ok
+test adpcm_ea49::tests::pressure_and_reset ... ok
+test adpcm_smjpeg20::tests::acorn_and_xm_stereo_headers_and_order ... ok
+test adpcm_smjpeg20::tests::block_header_reanchors_persistent_predictor ... ok
+test adpcm_smjpeg20::tests::iss_anchor_nibble_order_and_rejections ... ok
+test adpcm_smjpeg20::tests::predictor_is_big_endian_and_not_emitted ... ok
+test adpcm_thp41::tests::clock_budget_and_drain ... ok
+test adpcm_thp41::tests::headers_nibbles_and_profile_rejections ... ok
+test adpcm_ws19::tests::westwood_low_first_and_stereo_groups ... ok
+test adpcm_xas44::tests::geometry_and_known_samples ... ok
+test adpcm_xmd74::tests::pressure_and_packet_restart ... ok
+test adpcm_yamaha14::tests::state_is_streamed ... ok
+test adpcm_ws19::tests::continuity_of_persistent_channel_histories ... ok
+test adpcm_zork50::tests::all_weights_and_partition ... ok
+test adpcm_zork50::tests::pressure_and_reset ... ok
+test adpcm_adx38::tests::state_is_streamed_transactionally ... ok
+test adts::tests::bounded_8191_backpressure_and_final_drain ... ok
+test adpcm_afc40::tests::pressure_and_reset ... ok
+test adts::tests::all_single_split_points_and_bytewise_multiframe ... ok
+test adts::tests::eof_changes_and_bad_sync_never_conceal_partial_or_bad_frames ... ok
+test adts::tests::known_44100_stereo_frame_and_exact_one_frame_requirement ... ok
+test adx_parser70::offset_count_clock_footer_and_quota ... ok
+test adx_parser70::state_and_partial ... ok
+test adts::tests::field_checks_and_all_rates ... ok
+test adpcm_swf38::tests::anchors_padding_and_geometry ... ok
+test adpcm_xas44::tests::pressure_and_reset ... ok
+test adpcm_xmd74::tests::wrapping_and_restart ... ok
+test alac::tests::pcm24_exact_width_and_preserves_signed_extrema ... ok
+test alac::tests::pcm32_mono_escape_preserves_extrema_rejects_stereo_escape ... ok
+test alac::tests::registry_precise_cookie_backpressure_unknown_time_budget_and_drain ... ok
+test alac::tests::rejects_extra_elements_shifted_lanes_truncated_bits_and_wrong_duration ... ok
+test alac::tests::rice_symbols_roundtrip_including_zero_run_escape_and_k1 ... ok
+test alac::tests::surround_strict_elements ... ok
+test alias_pix22::tests::split_at_255_and_row_edges ... ok
+test adpcm_yamaha14::tests::known_samples ... ok
+test alias_pix22::tests::strict_packet_boundary_and_scope ... ok
+test amr_parser63::state_and_truncation ... ok
+test anm83::previous_raster_and_stop ... ok
+test ape27::tests::high_rate_clock_and_packet_limit ... ok
+test aud_bsf26::sei_tests::removal_preserves_all_other_bytes_and_noop_is_zero_copy ... ok
+test aud_bsf26::tests::idr_insert_remove_and_budget ... ok
+test aud_bsf26::tests::rejects_duplicate_aud_and_non_idr ... ok
+test audio_parser84::msbc_crc_and_split_epoch ... ok
+test av1_decode11::tests::ordinary_still_reconstruction_and_strict_extent ... ok
+test alac::tests::config_matches_36_byte_box_and_rejects_impossible_caps ... ok
+test av1_decode11::tests::submit_backpressure_drain_reset_timing_and_budget ... ok
+test av1_decode11::tests::ten_bit_main_still_and_depth_mismatch ... ok
+test av1_encode::tests::bounded_shape_and_exact_planes ... ok
+test av1_encode::tests::gray_high_depth_rejects_out_of_range_and_wrong_extent ... ok
+test alac::tests::compressed_and_escape_are_distinct_bit_exact_paths ... ok
+test ape27::tests::named_levels_depths_roundtrip_and_crc_gate ... ok
+test ape27::tests::probe_rejects_version_flags_and_unknown_level ... ok
+test av1_encode::tests::high_depth_extent_and_lane_validation ... ok
+test av1_encode::tests::odd_gray_preserves_tight_extent_and_caps ... ok
+test adts::tests::packet_bsf_preserves_provenance_timing_flags_tags_and_refuses_side_data ... ok
+test av1_encode::tests::factory_only_admits_explicit_still_profile ... ok
+test av1_hierarchical30::tests::explicit_profile_and_tu_framing ... ok
+test alac::tests::actual_reference_compressed_stereo_short_fir_rice_vector ... ok
+test av1_encode::tests::rejects_unrepresentable_frame_color_clock_and_quota ... ok
+test aac_decode::tests::indexed_surround_rate_configs ... ok
+test av1_hierarchical30::tests::preflight_limit_preserves_state ... ok
+test av1_hierarchical30::tests::ten_bit_negotiation_and_atomic_sample_rejection ... ok
+test av1_merge45::tests::delimiters_and_bounds ... ok
+test av1_parser25::tests::arbitrary_chunks_and_quota_retry_exact_offsets ... ok
+test av1_parser25::tests::rejects_incomplete_and_hidden_frames_and_handles_reset ... ok
+test av1_sequence09::tests::empty_epoch_drains_and_resets ... ok
+test av1_hierarchical_decode31::tests::gop16_exact_provider_and_reset ... ok
+test av1_hierarchical30::tests::gop16_exact_provider_isolation ... ok
+test av1_sequence09::tests::rejects_discontinuous_timing_and_epoch_cap ... ok
+test av1_encode::tests::odd_chroma_extent_matches_typed_planes_and_rejects_short_input ... ok
+test av1_sequence_decode13::tests::persistent_backpressure_retry_drain_reset ... ok
+test av1_sequence_decode13::tests::libaom_ip_requires_persistent_refs ... ok
+test av1_sequence_decode13::tests::ten_bit_sequence_persistent_refs_and_depth_mismatch ... ok
+test av1_split46::tests::delimiters_and_bounds ... ok
+test av1_td25::tests::idempotent_insert_and_zero_copy_remove ... ok
+test av1_td25::tests::rejects_bad_lengths_and_multi_units ... ok
+test avs_parser79::sequence_picture_boundary_quota_and_epoch ... ok
+test avs_parser79::state_and_partial ... ok
+test bluray_pcm62::tests::canonical_surround_map_and_layout ... ok
+test av1_encode::tests::independent_key_packet_backpressure_timing_reset_and_drain ... ok
+test av1_sequence_decode13::tests::shape_order_and_extent_are_strict ... ok
+test avui24::tests::both_dimensions_and_plane_order ... ok
+test bluray_pcm62::tests::headers_mono_pad_and_roundtrip ... ok
+test bluray_pcm62::tests::pressure_quota_and_reset ... ok
+test bmp::tests::all_four_padding_widths_preserve_channels_and_rows ... ok
+test bmp::tests::exact_bottom_up_input_and_canonical_encoding ... ok
+test bmp::tests::grayscale_exact_identity_table_and_both_origins ... ok
+test bmp::tests::indexed_exact_palette_and_dense_rle ... ok
+test bmp::tests::top_down_reorders_once_and_extreme_height_never_overflows ... ok
+test bmp::tests::unsupported_headers_metadata_and_reserved_fields_are_never_ignored ... ok
+test bmp_parser69::bounds_epoch_and_offsets ... ok
+test bmp_parser69::state_and_truncation ... ok
+test bmv_audio76::tests::gain_lane_mapping_and_clipping ... ok
+test bmv_audio76::tests::pressure_and_packet_restart ... ok
+test bsf::tests::actual_h264_registry_filters_and_preserves_packet_clock ... ok
+test bsf::tests::actual_hevc_registry_preserves_timing_and_parameter_sets ... ok
+test bsf::tests::registered_exact_selection_configuration_epoch_and_zero_copy ... ok
+test cbd2_57::tests::pressure_and_reset ... ok
+test cbd2_57::tests::signed_cube_saturation_resets_and_partition ... ok
+test cc436m65::checksum_and_seq ... ok
+test cdxl76::indexed_planes_and_ham_hold ... ok
+test cinepak38::tests::intra_extent ... ok
+test av1_hierarchical_decode31::tests::decode_transaction_backpressure_and_reset ... ok
+test av1_sequence09::tests::separate_negotiation_and_ordered_drain ... ok
+test cljr_encode55::tests::exhaustive_minimum_reconstruction ... ok
+test cljr_encode55::tests::known_words_and_lossless_codes ... ok
+test bmp::tests::adaptive_indexed_encode_exact_no_quantization ... ok
+test bmp::tests::all_extents_and_declared_shape_are_checked_before_allocating ... ok
+test cscd60::tests::lzo_match_overlap ... ok
+test derf_58::tests::pressure_and_reset ... ok
+test cscd_encode62::tests::screen_content_compresses ... ok
+test derf_58::tests::signed_delta_saturation_resets_and_partition ... ok
+test dfpwm54::tests::encoder_quota_reset ... ok
+test dirac_parser64::state_and_truncation ... ok
+test cscd_temporal61::tests::wrapped_residual ... ok
+test dca_core58::truncated_framing ... ok
+test dfpwm54::tests::recurrence_and_partition ... ok
+test dfpwm54::tests::decoder_quota_reset ... ok
+test dolby12::tests::limited_profiles ... ok
+test dnxhd_parser61::state_and_truncation ... ok
+test dolby12::tests::surround_config_is_explicit ... ok
+test dovi_split75::wrapper_and_epoch ... ok
+test dpx_xwd_parser72::dpx_frame_size_endian ... ok
+test dpx_xwd_parser72::state_and_truncation ... ok
+test dpx_xwd_parser72::xwd_offset_epoch_budget ... ok
+test dsd84::tests::bit_order_and_lane_isolation ... ok
+test dsd84::tests::pressure_state_and_reset ... ok
+test dsicinaudio76::tests::anchor_and_continuation ... ok
+test dsicinaudio76::tests::pressure_and_packet_restart ... ok
+test dts2pts81::state_and_missing_configuration ... ok
+test dpx23::tests::malformed_geometry_and_packing ... ok
+test dpx23::tests::row_padding_and_channels ... ok
+test dolby12::tests::rejects_clock_before_mutation ... ok
+test dts_encode29::tests::quad32_contract ... ok
+test dts_encode29::tests::quota_failure_does_not_consume_input_or_flush ... ok
+test dts_encode29::tests::pressure_lookahead_clock_reset ... ok
+test av1_hierarchical_decode31::tests::main10_temporal_decode_and_wrong_depth_preflight ... ok
+test dts_parser25::tests::discontinuity_cancel_overflow_and_reset ... ok
+test dts_encode29::tests::surround_named_profile_and_wrong_speaker_rejection ... ok
+test dts_parser25::tests::quota_retry_clock_and_epoch ... ok
+test dv_marker68::dc_block_extent ... ok
+test dv_marker68::timing_flags_quota_reset ... ok
+test dts_parser25::tests::headers_chunks_and_rejections ... ok
+test dvd_pcm63::tests::exact_20_bit_alignment_and_wire ... ok
+test dvd_pcm63::tests::headers_width_and_roundtrip ... ok
+test dvaudio83::tests::shuffle_and_preserve_signed_values ... ok
+test dvaudio83::tests::timing_and_pressure ... ok
+test av1_hierarchical_decode31::tests::reference_preflight_and_display_order ... ok
+test dvdsub_parser41::tests::state_and_partial ... ok
+test eac3_core57::framing ... ok
+test eac3_parser13::tests::block_clock_and_byte_preservation ... ok
+test eac3_parser13::tests::header_mode_bounds_and_strict_epoch ... ok
+test eac3_parser13::tests::pressure_and_cancellation_retain_packet ... ok
+test extract_extra25::tests::exact_annexb_side_data_keep_remove_clock_and_reset ... ok
+test extract_extra25::tests::refuse_partial_sets_multiple_pictures_misalignment_and_budget ... ok
+test ffv1_11::tests::exact_roundtrip_odd_geometry ... ok
+test ffv1_11::tests::shape_and_extent_rejected ... ok
+test ffv1_parser74::key_prefix_footer_shared_and_reset ... ok
+test dvbsub_parser42::tests::state_and_partial ... ok
+test dvda_pcm79::tests::pressure_extent_and_clock ... ok
+test dvd_pcm63::tests::pressure_quota_and_reset ... ok
+test dvda_pcm79::tests::headers_and_pair_order ... ok
+test ffvhuff10_45::tests::complete_explicit_1024_tables ... ok
+test av1_hierarchical30::tests::delayed_hidden_reference_drain_and_reset ... ok
+test ffvhuff_pred48::tests::predictor_wrap_and_roundtrip ... ok
+test fits24::tests::strict_hdu_and_block_bounds ... ok
+test fits24::tests::unsigned16_planes ... ok
+test flac_decode::tests::assignments_and_odd_side_include_both_pcm_extremes ... ok
+test flac_decode::tests::extended_number_and_explicit_sample_rates_validate_before_decode ... ok
+test ffvhuff44::tests::complete_explicit_tables ... ok
+test flac_decode::tests::fixed_orders_zero_through_four_and_lpc_order32 ... ok
+test flac_decode::tests::pcm32_decorrelated_side_uses_full_33_bit_domain ... ok
+test flac_decode::tests::published_one_sample_vector_including_wasted_bits_and_both_crcs ... ok
+test flac_decode::tests::rejects_trailing_reserved_nonzero_padding_oversize_and_prediction_overflow ... ok
+test flac_decode::tests::rice4_rice5_two_partitions_and_signed_unfolding ... ok
+test flac_decode::tests::variable_sample_span_checks_its_last_position_but_not_a_fixed_frame_index ... ok
+test flac_encode::tests::bounded_intake_and_short_final_block ... ok
+test flac::tests::surround_requires_canonical_order_not_just_channel_count ... ok
+test flac_decode::tests::ffmpeg_empty_first_residual_partition_consumes_its_parameter ... ok
+test flac_encode::tests::fixed_predictions_compete_with_real_verbatim_and_constant_cost ... ok
+test flac_encode::tests::golden_constant_frame_and_check_polynomials ... ok
+test flac_encode::tests::pcm24_signed_extrema_and_width_negotiation ... ok
+test flac_encode::tests::shortest_number_fields_and_exact_rate_representations ... ok
+test flac_parser31::tests::malformed_number_crc_and_early_short ... ok
+test flac_parser31::tests::variable_number_quota_reset_and_drain ... ok
+test flic75::full_pixel_run_and_extent ... ok
+test fraps_huff63::tests::equal_frequency_codes ... ok
+test g711::tests::catalog_exercises_native_backpressure_timing_and_both_laws ... ok
+test flac_encode::tests::pcm32_extrema_and_rice5_prediction ... ok
+test flac_encode::tests::surround_keeps_frame_byte_limit_not_an_unbounded_channel_multiplier ... ok
+test g711::tests::exhaustive_codewords_and_monotonic_pcm16_quantization ... ok
+test g711::tests::invalid_or_unbudgeted_packet_returns_original_input ... ok
+test g711::tests::published_wire_layout_extrema_silences_and_segments ... ok
+test g711::tests::rejects_missing_or_inconsistent_timing_without_retaining_samples ... ok
+test g723_parser70::state_clock_and_budget ... ok
+test g723_parser70::strict_tail ... ok
+test g729_parser74::offset_clock_quota_and_reset ... ok
+test gif::tests::aligned_high_width_eoi_accepts_only_one_inert_zero_octet ... ok
+test gif::tests::exact_extent_eoi_and_subblock_completeness_are_required ... ok
+test gif::tests::kwkwk_and_interlace_local_table_match_independent_rasters ... ok
+test gif::tests::reject_timing_transparency_metadata_and_multiple_frames ... ok
+test gif::tests::size_limits_checked_before_allocation ... ok
+test gif_parser66::state_and_truncation ... ok
+test dts_encode29::tests::alternate_lfe_profiles_require_exact_speaker_identity ... ok
+test flac::tests::actual_flac_factories_roundtrip_nonzero_sample_number_and_crc ... ok
+test gremlin_66::tests::pressure_and_reset ... ok
+test gremlin_66::tests::stereo_wrap_resets_and_partition ... ok
+test gsm_decode34::tests::named_gate_and_transactional_state ... ok
+test gsm_encode33::tests::pressure_continuity_reset_and_quota ... ok
+test gsm_parser34::tests::state_and_partial ... ok
+test h261_parser33::tests::state_transitions ... ok
+test h261_ip_decode35::tests::reset_clock_and_reference ... ok
+test h26132::tests::shape_and_extent ... ok
+test h261_ip_encode34::tests::encoder_backpressure_and_reset ... ok
+test h263_ip27::spi_tests::pressure_and_terminal_reset ... ok
+test h263_ip27::tests::reset_clock_and_reference ... ok
+test h263_ip_encode33::tests::encoder_backpressure_and_reset ... ok
+test h263_parser25::tests::rejects_optional_modes_and_truncation ... ok
+test h263_parser25::tests::picture_headers ... ok
+test h264::tests::invalid_config_never_yields_partial_session ... ok
+test h264::tests::malformed_or_unsupported_au_fails_atomically ... ok
+test h263_parser25::tests::backpressure_reset_and_budget ... ok
+test h261_ip_encode34::tests::closed_loop_anchor_and_skips ... ok
+test gif::tests::no_palette_or_alpha_loss_and_deterministic_at_all_code_widths ... ok
+test h264::tests::supported_widths_and_idr_self_containment ... ok
+test h264_b26::tests::actual_b_session_hold_pair_backpressure_drain_reset ... ok
+test h264_b26::tests::caller_clock_decode_and_display_order ... ok
+test h264_b26::tests::poc_wrap_and_idr_continuity ... ok
+test h264_b2_decode60::tests::actual_b_session_hold_pair_backpressure_drain_reset ... ok
+test h264_b2_decode60::tests::caller_clock_decode_and_display_order ... ok
+test h264_b2_decode60::tests::combined_weighted_pb_contract_and_malformed_table ... ok
+test h264::tests::only_well_framed_sps_independent_prefix_sei_is_allowed ... ok
+test h264::tests::multi_set_hydration_inserts_only_absent_identities ... ok
+test h264_b2_decode60::tests::implicit_weighted_b4_negotiated_and_preserved_on_reset ... ok
+test h264_b2_decode60::tests::four_nonreference_b_pictures_share_one_held_anchor ... ok
+test h264_b2_decode60::tests::normal_pyramid_requires_paired_short_term_mmco ... ok
+test h264_b2_decode60::tests::poc_wrap_and_idr_continuity ... ok
+test h264_b2_decode60::tests::sliding_pyramid_admits_exact_retained_reference_count ... ok
+test h264_b2_decode60::tests::strict_pyramid_reorder_mmco_sequence ... ok
+test h264_b2_decode60::tests::two_b_gap_progress_and_reject ... ok
+test h264_b2_decode60::tests::weighted_normal_pyramid_is_separate_provider_and_reset_contract ... ok
+test h264_b_encode56::tests::pressure_reset_and_partial_finish ... ok
+test h264_decode09::tests::cropped_main_high_cabac_idr_geometry_and_rejections ... ok
+test h264_decode09::tests::independent_picture_submit_backpressure_drain_reset ... ok
+test h264_decode09::tests::ordinary_idr_reconstruction_and_extent ... ok
+test h264_encode09::tests::bounded_shape_and_exact_planes ... ok
+test h264_encode09::tests::factory_only_admits_explicit_idr_profile ... ok
+test h264_encode09::tests::independent_key_packet_backpressure_timing_reset_and_drain ... ok
+test h264_encode09::tests::rejects_unrepresentable_frame_color_clock_and_quota ... ok
+test h264_high_b2_gop58::tests::pressure_reset_and_partial_finish ... ok
+test h264_high_encode55::tests::caps_and_nonconsumption_before_backend ... ok
+test h264_high_encode55::tests::real_p_packets_backpressure_exact_clock_and_reset ... ok
+test h264_high_encode55::tests::registry_profile_split ... ok
+test h264_main_b2_encode57::tests::pressure_reset_and_partial_finish ... ok
+test h264_main_b2_gop59::tests::pressure_reset_and_partial_finish ... ok
+test h264_main_bpyramid71::tests::high_flavor_registry_and_reset ... ok
+test h264_main_bpyramid71::tests::pressure_reset_and_partial_finish ... ok
+test h264_parser12::tests::arbitrary_chunks_and_quota_preserve_whole_aus ... ok
+test h264_parser12::tests::matching_sps_entropy_mode_and_high_depth ... ok
+test h264_parser12::tests::pressure_and_cancellation_retain_ready_access_unit ... ok
+test h264_parser12::tests::rejects_incomplete_start_and_changes ... ok
+test h264_pps76::exp_golomb_and_close ... ok
+test h264_sequence11::tests::caps_and_nonconsumption_before_backend ... ok
+test h264_sequence11::tests::empty_finish_and_fixture ... ok
+test h264_sequence11::tests::real_p_packets_backpressure_exact_clock_and_reset ... ok
+test h264_sequence11::tests::registry_profile_split ... ok
+test h264_high_encode55::tests::empty_finish_and_fixture ... ok
+test h264_sequence_decode12::tests::active_l0_override_and_idr_warmup ... ok
+test h264_sequence_decode12::tests::bounded_prediction_weight_syntax ... ok
+test h264_sequence_decode12::tests::persistent_backpressure_retry_drain_reset ... ok
+test h263_ip_encode33::tests::closed_loop_anchor_and_skips ... ok
+test h264_sequence_decode12::tests::profile_and_record_extent_fail_closed ... ok
+test h264_sequence_decode12::tests::short_term_l0_modification_checks_actual_dpb_and_command_extent ... ok
+test hap68::hapq_luma_is_not_opacity ... ok
+test hap68::named_q_profiles_and_alpha ... ok
+test hapqa67::headers_budget_and_epoch ... ok
+test hapqa67::snappy_bounds ... ok
+test hdr_jxl_parser77::state_and_partial ... ok
+test hap68::encode_rgb_and_alpha ... ok
+test hap68::snappy_and_color_bounds ... ok
+test hevc::tests::complete_irap_injects_only_missing_config_all_widths ... ok
+test h264_sequence_decode12::tests::persistent_main_high_cabac_profile_and_timing ... ok
+test hevc_b32::main10_b_negotiation::weighted_main10_provider_exact_selection_and_reset ... ok
+test hevc::tests::configuration_validation_links_sets_and_forbids_unknown_arrays ... ok
+test hevc::tests::errors_are_atomic_and_unsupported_content_is_not_silently_removed ... ok
+test hevc_b32::main10_b_negotiation::exact_pixel_and_named_hint_select_one_b_provider ... ok
+test hevc_b_pyramid34::pyramid_negotiation::exact_pixel_and_named_hint_select_one_b_provider ... ok
+test hevc_b_pyramid34::pyramid_negotiation::weighted_pyramid_providers_keep_mode_on_reset ... ok
+test hevc_b_pyramid52::pyramid_negotiation::exact_pixel_and_named_hint_select_one_b_provider ... ok
+test hevc_decode10::tests::conformance_window_exact_right_bottom ... ok
+test hevc_b_pyramid53::pyramid_negotiation::exact_pixel_and_named_hint_select_one_b_provider ... ok
+test hevc_decode10::tests::ordinary_idr_reconstruction_and_strict_extent ... ok
+test hevc_b_pyramid54::pyramid_negotiation::exact_pixel_and_named_hint_select_one_b_provider ... ok
+test hevc_encode27::tests::shape_and_extent ... ok
+test hevc_decode10::tests::submit_backpressure_drain_reset_timing_and_budget ... ok
+test hevc_main10_encode29::tests::main10_shape_sample_bounds ... ok
+test hevc_main10_encode29::tests::factory_independent_key_packets_preserve_timing_and_backpressure ... ok
+test hevc_parser14::tests::arbitrary_chunks_and_retry_preserve_access_units ... ok
+test hevc_multiref35::tests::exact_named_profile_and_depth ... ok
+test hevc_b_pyramid53::pyramid_negotiation::weighted_gop8_pyramid_exact_provider_and_reset ... ok
+test hevc_decode10::tests::main10_rejects_main8_without_converting ... ok
+test hevc_parser14::tests::truncated_alignment_and_stale_epoch ... ok
+test dolby12::tests::native_roundtrip_retains_coded_clock_and_skip_metadata ... ok
+test hevc_pyramid_encode51::tests::schedule_is_permutation_and_dts_precedes_pts ... ok
+test hevc_rext64::tests::config_and_input_bounds ... ok
+test g711::tests::reference_policy_matches_exhaustive_nearest_decoder_oracle ... ok
+test hevc_pyramid_encode50::tests::pressure_and_partial_finish ... ok
+test hevc_pyramid_encode51::tests::pressure_and_partial_finish ... ok
+test h264::tests::input_count_size_and_expansion_caps ... ok
+test hevc::tests::budgets_cover_configuration_nals_and_inserted_start_codes ... ok
+test hevc_rext_pyramid81::tests::gop8_exact_order_and_bounds ... ok
+test hevc_rext_decode65::tests::config_and_backpressure_reset ... ok
+test hevc_rext_pyramid81::tests::rext_profiles_and_reset ... ok
+test hevc_sequence13::tests::discontinuity_identity_and_reset ... ok
+test huffyuv43::tests::canonical_tables_and_tail ... ok
+test ima::tests::invalid_headers_partial_groups_and_packet_limit ... ok
+test hevc_sequence13::tests::fixture_planes_framing_and_quota ... ok
+test hevc_sequence13::tests::pressure_delayed_output_finish_with_unpulled_frame ... ok
+test hevc_sequence13::tests::renewed_idr_drains_previous_gop_and_keeps_stream_clock ... ok
+test hevc_sequence_encode28::tests::encoder_backpressure_and_reset ... ok
+test ima::tests::metadata_timestamps_and_count_never_silently_disappear ... ok
+test ima::tests::mono_nibble_order_rounding_and_predicted_first_frame ... ok
+test ima::tests::provider_returns_timed_budgeted_frame_backpressure_drain_reset ... ok
+test ima::tests::registry_decode_only_explicit_format_and_fixed_block_validation ... ok
+test ima_encode::tests::both_saturated_endpoints_are_valid_candidates_at_large_step ... ok
+test ima_encode::tests::exact_header_and_zero_error_constant_lanes ... ok
+test ima_encode::tests::no_implicit_timing_extradata_metadata_or_tail_truncation ... ok
+test ima_encode::tests::real_registry_one_slot_budget_timing_drain_and_new_epoch ... ok
+test ima_encode::tests::rejects_partial_frames_groups_and_oversize_without_padding ... ok
+test ima_encode::tests::stereo_quantization_deterministic_with_measured_error_bounds ... ok
+test ima_qt::tests::carry_threshold_is_symmetric_exclusive_and_index_must_match ... ok
+test ima_qt::tests::catalog_adjacent_blocks_backpressure_epoch_and_timing ... ok
+test ima_qt::tests::channel_atoms_big_endian_saturation_and_bad_extent ... ok
+test ima_qt::tests::encoder_emits_deterministic_bounded_stereo_and_follows_decoder_carry ... ok
+test ima_qt::tests::first_nibble_is_sample_zero_header_not_emitted ... ok
+test image_parser71::clock_budget_offsets_and_reset ... ok
+test image_parser71::qoi_run_and_resume ... ok
+test image_parser71::state_and_partial ... ok
+test imx82::dictionary_and_rollback ... ok
+test imxdump47::tests::state_and_truncation ... ok
+test interplay_dpcm59::tests::anchors_deltas_and_saturation ... ok
+test interplay_dpcm59::tests::pressure_and_reset ... ok
+test j2k_parser33::tests::terminal_reset ... ok
+test ima::tests::stereo_channel_groups_are_not_interleaved_nibbles ... ok
+test ima::tests::saturation_and_step_index_limits_hold_on_both_channels ... ok
+test jpeg_decode::tests::handwritten_constant_and_horizontal_ac_are_distinct ... ok
+test jpeg_decode::tests::interleaved_mcu_clips_odd_geometry_and_requires_matching_subsampling ... ok
+test jpeg_decode::tests::invalid_huffman_codes_and_runs_fail_before_output ... ok
+test jpeg_encode::tests::dc_and_zigzag_tables ... ok
+test jpeg_encode::tests::entropy_padding_and_byte_stuffing ... ok
+test jpeg_encode::tests::geometry_markers_and_exact_flat_scan ... ok
+test jpeg_encode::tests::odd_subsampled_geometry_and_frame_headers ... ok
+test jpeg_progressive13::color_tests::cropped_native_odd_components ... ok
+test jpeg_progressive13::tests::geometry_and_full_precision_required ... ok
+test jpeg_progressive13::tests::real_six_scan_odd ... ok
+test jpeg_progressive13::tests::trailing_and_color_rejected ... ok
+test jpegapp34::tests::sidecar_validation ... ok
+test jpegxs_parser80::state_and_partial ... ok
+test legacy_video56::tests::cyuv_row ... ok
+test legacy_video56::tests::fraps_v0_tile ... ok
+test lossless_video08::tests::exact_argb_wire_and_preserved_transparent_rgb ... ok
+test lossless_video08::tests::long_literals_and_negative_128_repeat ... ok
+test lossless_video08::tests::reject_bad_extent_early_end_skip_delta_and_trailers ... ok
+test lossless_video08::tests::tight_shape_only_and_no_truncated_prefix_decodes ... ok
+test m10177::separated_bits_and_stride ... ok
+test metadata_bsf29::tests::config_and_epoch ... ok
+test mjpeg2jpeg35::tests::normative_table_extent ... ok
+test mjpeg_parser35::tests::truncated_state ... ok
+test mlp_parser30::tests::bad_crc_minor_first_and_truncation ... ok
+test mlp_parser30::tests::chunks_clock_quota_and_reset ... ok
+test jpeg_decode::tests::restart_sequence_wraparound_and_padding_are_strict ... ok
+test jpeg_decode::tests::truncated_stream_metadata_and_redefined_tables_are_not_ignored ... ok
+test mp3_encode10::tests::finite_caps_and_registry ... ok
+test jpeg2000_32::tests::reversible_rgb_and_reject_trailing ... ok
+test mpeg1_encode12::tests::bounds_and_structure ... ok
+test mpeg1_encode12::tests::mpeg2_has_sequence_and_picture_extensions ... ok
+test mpeg2_extra::tests::both_modes_insert_once_and_preserve_alias_when_unmodified ... ok
+test mpeg2_extra::tests::bounded_failure_and_epoch_transitions ... ok
+test hevc_sequence_encode28::tests::actual_catalog_roundtrip_closed_gop ... ok
+test mpeg2_extra::tests::preserves_packet_timings_flags_side_data_and_duplicate_tags ... ok
+test mpeg2_extra::tests::refuses_unsupported_config_and_ambiguous_packet_input ... ok
+test mp3_encode10::tests::rejects_format_clock_and_quota_before_backend ... ok
+test mp3_encode10::tests::real_gapless_metadata_and_reset ... ok
+test mp3_encode10::tests::split_input_is_identical_and_short_epoch_is_rejected ... ok
+test mpeg4_ip_encode30::tests::actual_predicted_macroblock_uses_reconstruction ... ok
+test mpeg4_ip_encode30::tests::encoder_backpressure_and_reset ... ok
+test mpeg4_ip28::spi_tests::pressure_and_terminal_reset ... ok
+test mpeg4_ipb32::tests::registered_fixture_reorders_real_b ... ok
+test mpeg4_parser25::tests::backpressure_budget_cancel_eof_and_reset ... ok
+test mpeg4_h263_codec26::tests::bounded_roundtrip_and_rejection ... ok
+test mpeg4_parser25::tests::malformed_or_oversized_is_terminal ... ok
+test mpeg4_parser25::tests::rectangular_vol_and_coded_order_headers ... ok
+test mpeg4_ipb32::tests::delayed_anchor_display_pressure_and_reset ... ok
+test mpeg4_parser25::tests::vos_next_start_code_stuffing_is_exact ... ok
+test mpeg_audio::tests::arbitrary_chunks_and_vbr_preserve_exact_payloads_positions_and_sample_times ... ok
+test mpeg_audio::tests::backpressure_cancellation_budget_retry_and_timeline_overflow ... ok
+test mpeg_audio::tests::eof_reset_format_change_and_corrupt_prefix_fail_closed ... ok
+test mpeg_audio::tests::explicit_layer_parser_frames_and_preserves_ticks ... ok
+test mpeg_audio::tests::headers_cover_all_versions_padding_modes_and_crc_presence ... ok
+test mpeg4_unpack31::tests::n_vop_and_prefix ... ok
+test mpeg_audio::tests::layer_i_and_ii_slot_math_and_profile_separation ... ok
+test mpeg_audio::tests::reserved_freeformat_and_non_es_inputs_are_explicit_errors ... ok
+test mpeg_audio_decode::tests::all_layers_actual_synthesis_backpressure_drain_reset ... ok
+test mpeg_audio_decode::tests::layer3_underflow_not_silent_and_reset_clears_preroll ... ok
+test mpeg_intra_decode13::tests::alternate_scan_is_permutation_and_vertical_first ... ok
+test mpeg_audio_decode::tests::no_partial_output_at_one_byte_below_quota ... ok
+test mpeg_intra_decode13::tests::bounded_sequence_first_i_and_count ... ok
+test mpeg_audio_decode::tests::one_frame_not_free_format_no_extent_aliases ... ok
+test mpeg4_ip_encode30::tests::actual_catalog_roundtrip_closed_gop ... ok
+test mpeg_intra_decode13::tests::halfpel_motion_rounding_and_edge_bounds ... ok
+test mpeg_intra_decode13::tests::crossed_profiles ... ok
+test mpeg_intra_decode13::tests::coded_block_pattern_all_63_nonzero_codes ... ok
+test mpeg_intra_decode13::tests::independent_ac ... ok
+test mp3_encode10::tests::cbr_fractional_cadence_and_parallel_fallback ... ok
+test mpeg_intra_decode13::tests::signed_motion_residual_and_zero_bit_consumption ... ok
+test mpeg_intra_decode13::tests::single_picture_shape_and_boundary ... ok
+test mpeg_intra_decode13::tests::table_one_sign_and_eob_are_distinct_from_table_zero ... ok
+test mpeg_intra_decode13::tests::unsupported_inter_no_silent_reconstruction ... ok
+test mpeg_sequence20::tests::catalog_profile_and_guarded_backpressure_reset ... ok
+test mpeg_sequence20::tests::malformed_packet_atomic_and_terminal_sequence ... ok
+test mpeg_sequence20::tests::partial_macroblock_reference_and_crop_are_separately_charged ... ok
+test mpeg_sequence20::tests::reference_and_pending_frame_share_payload_budget ... ok
+test mpeg_sequence20::tests::renewal_preserves_global_clock_and_atomically_resets_gop_index ... ok
+test mpeg_intra_decode13::tests::long_table_zero_code_takes_exactly_one_sign_bit ... ok
+test mpeg_intra_decode13::tests::nonlinear_quantiser_table_and_bounds ... ok
+test mpeg_intra_decode13::tests::padded_plane_crop_preserves_offsets ... ok
+test mpeg_intra_decode13::tests::sequence_signalling_and_budget ... ok
+test mpeg_video_parser08::tests::arbitrary_chunks_and_lookahead_preserve_ipb_stream_without_invented_timestamps ... ok
+test msadpcm::tests::golden_seed_chronology_negative_division_and_nibble_order ... ok
+test msadpcm::tests::raw_deterministic_exact_seeds_boundaries_and_useful_approximation ... ok
+test mpeg_video_parser08::tests::last_packet_exact_budget_and_truncated_lookahead_at_eof ... ok
+test mpeg2_extra::tests::packet_and_alloc_bounds_are_applied_before_insertion ... ok
+test msadpcm::tests::factory_checks_standard_coefficients_clock_count_and_exact_payload_budget ... ok
+test mpeg_video_parser08::tests::ready_au_survives_backpressure_cancellation_and_budget_retry ... ok
+test msadpcm::tests::stereo_header_fields_and_high_left_low_right ... ok
+test mpeg_video_parser08::tests::nonprogressive_repeat_bad_start_and_incomplete_picture_fail_closed ... ok
+test msrle40::tests::literal_run_and_palette ... ok
+test msadpcm::tests::reject_invalid_shape_signed_step_predictor_and_dynamic_range ... ok
+test msvideo1_39::tests::block_palette ... ok
+test noise73::state_wrap_and_atomic_quota ... ok
+test msadpcm::tests::step_ceiling_is_observable_after_overload_and_quiet_tail ... ok
+test mszh51::tests::overlap_and_bounds ... ok
+test opus09::tests::real_celt_packet_state_and_reset ... ok
+test opus09::tests::rejects_clock_before_backend ... ok
+test opus_parser25::tests::caller_timing_is_not_coded_duration_and_storage_is_shared ... ok
+test opus_parser25::tests::toc_all_configs_and_four_packet_codes ... ok
+test packed_more53::tests::exact_012v ... ok
+test packed_more53::tests::exact_avrp ... ok
+test packed_rgb52::tests::exact_words ... ok
+test packed_video::tests::bitpacked_exact_geometry_and_extent ... ok
+test packed_video::tests::shapes_fail_closed ... ok
+test packed_video::tests::v210_component_order_and_reset_at_each_row ... ok
+test packed_video::tests::v210_strict_range_padding_extent_and_48_pixel_alignment ... ok
+test packed_video::tests::yuv4_four_quadrants_and_signed_chroma ... ok
+test packet_bsf25::tests::chomp_uses_view_and_preserves_empty_packet ... ok
+test packet_bsf25::tests::opaque_offsets_fail_closed_when_changed ... ok
+test packet_bsf25::tests::remove_only_exact_prefix_with_frequency ... ok
+test pam13::tests::raster_is_not_header ... ok
+test pam13::tests::reject_ambiguous ... ok
+test opus_encode11::tests::state_backpressure_reset_and_reject_before_mutation ... ok
+test parser::registry_tests::parser_catalog_is_typed_and_separate ... ok
+test parser::tests::cancellation_and_empty_input_do_not_seal_or_consume ... ok
+test opus09::tests::toc_only_fullband_single_frame_profile ... ok
+test opus_encode11::tests::config_and_delay ... ok
+test parser::tests::backpressure_and_quota_retries_do_not_replace_staged_bytes ... ok
+test opus_encode11::tests::output_timing_trim_and_reject ... ok
+test parser::tests::every_byte_split_preserves_stereo_s24_samples_pts_and_tail ... ok
+test pbm15::tests::exact_rows_and_padding ... ok
+test pbm15::tests::fail_closed ... ok
+test pbm15::tests::raster_prefix_is_opaque ... ok
+test pcm::tests::converted_decode_is_budgeted_and_preserves_wire_on_rejection ... ok
+test pcm::tests::daud_fixed_word_extents_and_auxiliary_rejection ... ok
+test pcm::tests::exactly_one_pending_item_and_budget_tracks_outstanding_packets ... ok
+test parser::tests::configuration_boundaries_and_sample_clock_overflow ... ok
+test parser::tests::malformed_partial_frame_is_not_eof_reset_discards_only_explicitly ... ok
+test pcm::tests::exhaustive_u8_and_signed_16bit_lane_values_through_both_directions ... ok
+test pcm::tests::legacy_float_normalization_and_special_reject ... ok
+test pcm::tests::lxf_replication_and_clock_reject ... ok
+test pcm::tests::byte_ceiling_alignment_and_exact_duration_do_not_consume_bad_inputs ... ok
+test pcm::tests::sga_signed_zero_and_symmetric_extrema ... ok
+test pcm::tests::seven_formats_interpret_golden_lanes_and_preserve_every_encoded_bit ... ok
+test pcm::tests::separate_public_directions_and_exact_codec_sample_matching ... ok
+test parser::tests::one_byte_feeds_drive_real_native_s24_decoder_through_partial_last_packet ... ok
+test pcm::tests::planar_packets_restart_channel_planes_and_preserve_negative_pts ... ok
+test pcm::tests::reject_empty_side_data_and_type_mismatch_before_output_allocation ... ok
+test pcx::tests::canonical_writer_splits_long_runs_and_escapes_ambiguous_values ... ok
+test pcx::tests::indexed_lookup_is_not_an_index_copy_or_implicit_grayscale_conversion ... ok
+test pcx::tests::row_decoder_handles_odd_width_padding_cross_plane_runs_and_escape_literals ... ok
+test pcx::tests::strict_metadata_header_and_palette_boundaries ... ok
+test pcx::tests::reject_truncation_overrun_trailing_bytes_and_storage_amplification ... ok
+test pgmyuv16::tests::chroma_rows ... ok
+test pgmyuv16::tests::strict_header_and_raster ... ok
+test pgs_decode49::tests::named_color_matrix ... ok
+test pgs_decode49::tests::no_partial ... ok
+test pgs_merge48::tests::stage_bounds ... ok
+test png::tests::all_admitted_formats_roundtrip_without_losing_invisible_rgb ... ok
+test png::tests::crc_order_truncation_and_unrepresented_metadata_never_accepted ... ok
+test png::tests::golden_all_filters_split_idat_and_square_pixel_profile ... ok
+test png::tests::indexed_palette_expands_without_compositing ... ok
+test png::tests::sixteen_bit_endian_and_channels ... ok
+test png_parser59::state_and_truncation ... ok
+test pnm::tests::canonical_goldens_validate_width_height_and_raster_order ... ok
+test pnm::tests::comments_and_mixed_separators_are_header_only ... ok
+test pnm::tests::exact_sixteen_bit_wire ... ok
+test pnm::tests::hard_limits_and_last_allowed_separator ... ok
+test pnm::tests::truncation_trailing_bytes_and_bad_tokens_are_never_pixels ... ok
+test prores31::tests::malformed_extent_and_high_bits ... ok
+test prores31::tests::pressure_clock_and_reset ... ok
+test prores444_48::tests::malformed_extent_and_high_bits ... ok
+test prores444_48::tests::pressure_clock_and_reset ... ok
+test prores_alpha49::tests::malformed_extent_and_high_bits ... ok
+test prores_alpha49::tests::pressure_clock_and_reset ... ok
+test prores_bsf32::tests::extent_and_reset ... ok
+test pcm::tests::vidc_signed_segment_extremes ... ok
+test pcm_rechunk28::tests::carry_gap_reset ... ok
+test png::tests::filter_exact_extent_and_chunk_bound_checked_with_valid_checksums ... ok
+test pcm::tests::transformed_decode_preserves_stereo_order_pts_and_duration ... ok
+test psx34::tests::pressure_and_reset ... ok
+test psx_encode35::tests::pressure_quota_and_reset ... ok
+test qdraw79::exact_packbits_and_reject ... ok
+test qoa68::tests::bounded_arithmetic ... ok
+test qoa68::tests::encoder_slot_contract ... ok
+test qoa68::tests::pressure_reset_and_clock ... ok
+test qoa68::tests::silence_anchor_and_partial_frames ... ok
+test qoi::tests::deterministic_roundtrip_handles_hash_collision_and_mixed_alpha ... ok
+test qoi::tests::golden_opcode_families_signed_wrap_and_alpha_retention ... ok
+test qoi::tests::initial_index_transparency_and_run_indexes_are_defined ... ok
+test qoi::tests::malformed_profiles_sizes_truncations_and_trailers_fail_without_conversion ... ok
+test qoi::tests::runs_split_at_62_and_may_cross_rows ... ok
+test qpeg84::raster_and_delta ... ok
+test qt8bps72::rows_planes_and_strict_extent ... ok
+test qtrle_encode59::tests::far_skip_and_repeat ... ok
+test qtrle_temporal57::tests::repeat_requires_reference ... ok
+test rawvideo::tests::all_40_tight_layouts_share_decode_storage_and_preserve_every_row_and_bit ... ok
+test rawvideo::tests::decode_rejects_bad_packet_and_preserves_opaque_input_on_error ... ok
+test rawvideo::tests::encode_canonicalizes_negative_stride_plane_order_and_padding_without_emitting_padding ... ok
+test rawvideo::tests::encode_rejects_unrepresentable_frame_semantics_before_allocation ... ok
+test rawvideo::tests::odd_subsampling_golden_planes_and_raw_high_depth_endianness ... ok
+test rawvideo::tests::profile_requires_declared_bounded_shape_without_container_tags ... ok
+test roq_dpcm52::tests::anchors_squared_and_saturation ... ok
+test roq_dpcm52::tests::pressure_and_reset ... ok
+test roq_encode53::tests::anchor_and_limits ... ok
+test roq_temporal81::transaction_and_reset ... ok
+test roqvideo80::solid_and_reject ... ok
+test rpza41::tests::four_color_and_raw_extent ... ok
+test s302m55::tests::known_pairs_and_phase ... ok
+test s302m55::tests::pressure_quota_reset ... ok
+test s302m_hires56::tests::known_pairs_and_canonical ... ok
+test s302m_hires56::tests::pressure_quota_reset ... ok
+test sbc81::tests::codec_and_backpressure ... ok
+test roq_encode53::tests::pressure_quota_and_reset ... ok
+test sbc81::tests::mid_pool_eight_band_named_profiles ... ok
+test sbc81::tests::msbc_raw_decode_only_and_lower_bitpool_contract ... ok
+test sbc81::tests::named_short_frame_and_exact_configuration_reset ... ok
+test sbc81::tests::reject_crc_and_exact_extent ... ok
+test sdx2_51::tests::pressure_and_reset ... ok
+test sdx2_51::tests::signed_square_saturation_resets_and_partition ... ok
+test setts55::tests::exact_bounded_signed_and_zero_duration ... ok
+test setts55::tests::rejects_unknown_mixed_side_data_and_outside_exact_range ... ok
+test sgi::tests::encoder_counts_table_cost_and_rows_before_selecting_compression ... ok
+test sgi::tests::indexed_rows_may_be_shared_or_physically_out_of_order ... ok
+test sgi::tests::known_raw_rgb_order_and_vertical_direction_are_exact ... ok
+test sgi::tests::no_header_metadata_bad_extents_or_unknown_planes_are_accepted ... ok
+test sgi::tests::rle_terminal_literals_and_maximum_run_lengths ... ok
+test sgi::tests::single_gray_row_reads_legacy_dimension_one_and_emits_2d ... ok
+test sgirle73::literal_repeat_cross_row_and_strict_end ... ok
+test showinfo83::report_and_identity ... ok
+test side_data73::ordered_preservation_and_epoch ... ok
+test smc42::tests::palette_repeat_and_literals ... ok
+test sol_61::tests::all_tags_saturation_and_partition ... ok
+test sol_61::tests::pressure_and_reset ... ok
+test sunrast15::tests::escape_and_long_run ... ok
+test sunrast15::tests::rejects_nonprofile_header ... ok
+test sunrast15::tests::runs_span_and_ignore_row_padding ... ok
+test text_bsf27::tests::timing_view_and_close ... ok
+test text_subtitle::tests::ass_event_roundtrip_and_bounds ... ok
+test text_subtitle::tests::microdvd_plain_frame_ticks ... ok
+test text_subtitle::tests::older_subtitle_plain_packets ... ok
+test text_subtitle::tests::raw_text_accepts_utf8_tag_and_explicit_microsecond_clock ... ok
+test text_subtitle::tests::realtext_plain_sync_packets ... ok
+test text_subtitle::tests::legacy_subtitles_plain_delimiters ... ok
+test text_subtitle::tests::registry_backpressure_reset_budget_and_epoch ... ok
+test text_subtitle::tests::rejects_metadata_timing_changes_and_non_plain_bodies ... ok
+test text_subtitle::tests::sami_negotiation_requires_bare_document_header ... ok
+test text_subtitle::tests::sami_plain_sync_packets ... ok
+test text_subtitle::tests::ttml_fragment_plain_encode_only ... ok
+test text_subtitle::tests::tx3g_config_prefix_clears_and_timebase ... ok
+test qoi::tests::golden_rgb_black_run_and_literal_header ... ok
+test psx_encode35::tests::exact_zero_and_error_bound ... ok
+test text_subtitle::tests::unicode_multiline_and_negative_anchor_via_catalog ... ok
+test tga::tests::golden_odd_rectangle_in_all_four_scan_directions ... ok
+test tga::tests::mixed_run_spanning_bottom_right_scanlines ... ok
+test tga::tests::strict_suffix_after_raster_not_by_signature_guess ... ok
+test tga::tests::validation_catches_geometry_metadata_truncation_and_packet_overshoot ... ok
+test text_subtitle::tests::rejects_invalid_text_controls_blank_lines_and_overflow ... ok
+test qoa68::tests::encode_quality_and_independent_frames ... ok
+test theora28::tests::lifecycle_transaction_and_reset ... ok
+test theora28::tests::headers_geometry_and_invalid_extent ... ok
+test theora_sequence29::tests::explicit_profile_and_quota ... ok
+test tga::tests::canonical_packet_boundaries_and_raw_choice ... ok
+test text_subtitle::tests::webvtt_entities_escape_once_and_do_not_create_markup ... ok
+test tiff::tests::big_endian_two_strips_allow_noop_and_honor_logical_order ... ok
+test tiff::tests::aliases_wrap_extra_page_and_hidden_bytes_are_rejected ... ok
+test tiff::tests::packbits_exact_128_lengths_and_row_limits ... ok
+test tiff::tests::refuses_unsupported_tag_types_values_and_metadata_instead_of_discarding ... ok
+test theora_sequence29::tests::gop_transaction_backpressure_and_reset ... ok
+test tiff::tests::encoding_selects_strictly_smaller_payload_and_roundtrips_both_formats ... ok
+test tiff::tests::exact_sixteen_bit_formats_and_endian ... ok
+test tiff::tests::straight_alpha_required_and_preserved ... ok
+test trim56::tests::exact_msec_range_and_straddling_packets ... ok
+test tta::tests::catalog_backpressure_drain_reset_timing_and_budget_admission ... ok
+test trim56::tests::ranges_atomic_fail_and_reset ... ok
+test tta::tests::golden_single_samples_map_zero_positive_negative_and_crc ... ok
+test tta::tests::header_with_impossible_nominal_frame_is_not_advertised ... ok
+test tta::tests::crc_wrong_count_padding_truncated_unary_and_caps_reject ... ok
+test tta::tests::whole_stream_header_rejects_encrypted_mismatches_and_wrong_frame_position ... ok
+test utvideo_multi50::tests::rgb_and_subsampled_slices ... ok
+test utvideo49::tests::frame_roundtrip_and_constant ... ok
+test v210x23::tests::word_order_and_planes ... ok
+test vble64::tests::all_differences ... ok
+test vbn22::tests::bottom_up_preserves_channels_and_alpha ... ok
+test vbn22::tests::rejects_inconsistent_header_and_trailing ... ok
+test vc1_parser78::state_and_partial ... ok
+test vc2_hq_encode66::catalog_rejects_other_clocks_and_durations ... ok
+test vc2_hq_encode66::hq12_preserves_low_bits_and_rejects_noncanonical_words ... ok
+test truehd_core80::state_and_missing_major ... ok
+test tta::tests::roundtrip_rice_thresholds_stereo_extremes_and_midpoint_sign ... ok
+test vcr178::four_scanline_group_and_chroma ... ok
+test video::tests::image_provider_rejects_color_loss_and_insufficient_quota ... ok
+test video::tests::bmp_adaptive_profile_is_explicit_and_default_unchanged ... ok
+test vc2_hq_encode66::tests::qzero_full_values ... ok
+test vmd_audio78::tests::pressure_and_packet_restart ... ok
+test vorbis_decode::tests::compact_hostile_codebook_bound_precedes_backend ... ok
+test vorbis_decode::tests::headers_enforce_lacing_signature_and_comment_boundaries ... ok
+test vorbis_decode::tests::priming_anchor_survives_zero_frames_and_is_cleared_on_reset ... ok
+test vorbis_decode::tests::real_silent_synthesis_prime_unknown_clock_finish_and_reset ... ok
+test vorbis_decode::tests::trimmed_duration_does_not_silently_discard_overlap_samples ... ok
+test video::tests::qoi_srgb_metadata_is_explicit_and_unrepresentable_primaries_are_rejected ... ok
+test vmd_audio78::tests::anchors_scaling_and_bounds ... ok
+test vorbis_encode29::tests::quota_and_empty_flush ... ok
+test vorbis_parser31::tests::block_overlap_and_reset ... ok
+test hevc_pyramid_encode50::tests::real_bidirectional_mode_selection ... ok
+test vp8_decode11::tests::rejects_missing_entropy_data ... ok
+test vp8_decode11::tests::strict_header_scope_and_geometry ... ok
+test video::tests::actual_image_catalog_all_nineteen_profiles_and_unknown_timestamps ... ok
+test vp8_encode26::tests::exact_extent_and_odd_geometry ... ok
+test vp8_sequence13::tests::bounds_flags_and_partition ... ok
+test vp8_sequence13::tests::references_backpressure_and_reset ... ok
+test vp8_altref_encode62::tests::delayed_group_backpressure_tail_reset ... ok
+test vp8_encode26::tests::factory_independent_key_packets_preserve_timing_and_backpressure ... ok
+test vp8_altref_decode63::tests::hidden_backpressure_timing_and_reset ... ok
+test vp8_sequence_encode27::tests::actual_catalog_roundtrip_closed_gop ... ok
+test vp8_sequence_encode27::tests::encoder_backpressure_and_reset ... ok
+test vp9_altref_encode61::tests::delayed_group_backpressure_tail_reset ... ok
+test theora_sequence29::tests::moving_picture_emits_nonzero_previous_reference_vectors ... ok
+test vp9_decode10::tests::encode_scope_and_extent ... ok
+test vorbis_encode29::tests::lifecycle_and_preroll ... ok
+test vp9_altref_encode61::tests::adaptive_group_threshold_and_reset ... ok
+test vp9_decode10::tests::packet_profile_strict ... ok
+test vp9_decode10::tests::registry_metadata_negotiation_and_timing ... ok
+test vp9_decode10::tests::header_geometry_checked_before_engine ... ok
+test vp9_altref_encode61::tests::group8_renewal_registry_and_backpressure ... ok
+test vp9_merge30::tests::carry_epoch_and_index ... ok
+test vp9_raw_reorder82::prefix_and_epoch ... ok
+test vp9_sequence12::encoder::tests::actual_catalog_roundtrip_closed_gop ... ok
+test vp9_sequence12::tests::references_backpressure_and_reset ... ok
+test vp9_superframe11::tests::all_index_sizes_and_counts_zero_copy_and_clock ... ok
+test vp9_superframe11::tests::index_collision_and_malformed_extent_fail_closed ... ok
+test vp9_temporal_decode32::tests::actual_decode_backpressure_retry_and_reset ... ok
+test vp9_temporal_decode32::tests::extra_profile_selection_and_show_existing_padding ... ok
+test vp9_temporal_decode32::tests::high_depth_header_negotiation_and_existing_refs ... ok
+test vp9_temporal_decode32::tests::independent_hidden_superframe_and_show_existing_preflight ... ok
+test vp_parser25::tests::invalid_hidden_and_superframe_rejected ... ok
+test vp9_sequence12::tests::syntax_error_after_submit_poisons_until_reset ... ok
+test vp9_sequence12::encoder::tests::encoder_backpressure_and_reset ... ok
+test vp9_sequence12::tests::finite_epoch_and_input_quota ... ok
+test vp_parser25::tests::prefix_classification_shares_storage_and_preserves_caller_clock ... ok
+test vvc_aud53::tests::state_and_exact_wire ... ok
+test pcm::tests::vidc_encode_nearest_all_signed_lanes ... ok
+test vp9_sequence12::tests::transport_rejects_non_display_and_size_change ... ok
+test wady_60::tests::pressure_and_reset ... ok
+test vvc_parser30::tests::arbitrary_boundary_and_reset ... ok
+test vvc_mp4toannexb54::tests::config_and_wire ... ok
+test wady_60::tests::absolute_delta_wide_predictor_resets_and_partition ... ok
+test wavpack26::float_low::tests::denormal_shift_is_clamped_by_anchor ... ok
+test wavpack26::float_low::tests::low_anchor_literal_has_no_exponent_field ... ok
+test wavpack26::tests::contiguous_encoder_clock_and_index_backpressure_reset ... ok
+test wavpack26::tests::canonical_six_one_and_seven_one_layout_roundtrip_s16 ... ok
+test wavpack26::tests::lossless_roundtrip_crc_and_profile_rejections ... ok
+test wavpack26::tests::float_ieee_payloads_and_profile_rejections ... ok
+test wbmp20::tests::exact_polarity_and_padding ... ok
+test webp09::tests::exact_rgba_including_hidden_rgb_and_false_alpha_hint ... ok
+test wavpack26::tests::full_32bit_roundtrip_and_depth_rejection ... ok
+test webp09::tests::extent_and_metadata_rejected ... ok
+test wbmp20::tests::dimensions_are_canonical_and_bounded ... ok
+test webp_lossy13::tests::one_padded_chunk_only ... ok
+test webp_parser62::state_and_truncation ... ok
+test ws_snd1_71::tests::pressure_and_packet_restart ... ok
+test webp09::tests::rgb_roundtrip_and_opaque_rgba ... ok
+test ws_snd1_71::tests::literal_commands_and_extent ... ok
+test xa35::tests::pressure_corruption_and_reset ... ok
+test wavpack26::tests::packed_24bit_roundtrip_and_depth_rejection ... ok
+test xbm15::tests::rows_and_lsb ... ok
+test xpm21::tests::duplicate_or_undefined_palette_rejected ... ok
+test xpm21::tests::exact_hex_transparency_and_space_key ... ok
+test xwd16::tests::invalid_header_or_palette ... ok
+test xwd16::tests::padding_and_byte_order ... ok
+test y411_54::tests::known_cljr ... ok
+test y411_54::tests::known_y41p_flips ... ok
+test xan_dpcm70::tests::shift_clamp_and_stereo_isolation ... ok
+test xbm15::tests::reject_nonliteral_and_bounds ... ok
+test zlib::tests::known_stored_fixed_dynamic_and_empty_members ... ok
+test zlib::tests::singleton_absent_distance_and_bad_huffman_trees ... ok
+test zlib::tests::strict_wrapper_lengths_checksum_and_block_ceiling ... ok
+test zmbv46::tests::sync_boundaries ... ok
+test zmbv_temporal47::tests::moving_reference ... ok
+test xan_dpcm70::tests::packet_reset_pressure_and_clock ... ok
+test zlib::tests::respects_declared_history_window_and_rejects_reserved_codes ... ok
+test zlib::tests::deterministic_fixed_and_multiblock_stored_round_trips ... ok
+test hevc_pyramid_encode51::tests::real_bidirectional_mode_selection ... ok
+test vvc_decode30::tests::canonical_decode_and_reject ... ok
+test vvc_encode29::tests::canonical_extent_range ... ok
+test vvc_geometry31::tests::registry_and_profile ... ok
+test dts_encode29::tests::lfe_history_chunking_compaction_and_reset ... ok
+
+test result: ok. 787 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.16s
+
+     Running unittests src/bin/fm-codec-fixture.rs (/workspace/scratch/1d9c1485472d/target-wave84-release/release/deps/fm_codec_fixture-85abf40f38af97d7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests fm_r03_draft
+warning: unnecessary parentheses around function argument
+   --> src/h264_b2_decode60.rs:479:67
+    |
+479 | ...lf.profile,input,self.params,(self.clock.max_gap==4||(self.clock.normal&&self.implicit&&self.weighted_p)),self.implicit,self.weighted_...
+    |                                 ^                                                                          ^
+    |
+    = note: `#[warn(unused_parens)]` on by default
+help: remove these parentheses
+    |
+479 -         let pic=inspect(self.shape,self.profile,input,self.params,(self.clock.max_gap==4||(self.clock.normal&&self.implicit&&self.weighted_p)),self.implicit,self.weighted_p,self.clock.pyramid,self.clock.sliding,self.clock.normal)?;
+479 +         let pic=inspect(self.shape,self.profile,input,self.params,self.clock.max_gap==4||(self.clock.normal&&self.implicit&&self.weighted_p),self.implicit,self.weighted_p,self.clock.pyramid,self.clock.sliding,self.clock.normal)?;
+    |
+
+warning: 1 warning emitted
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

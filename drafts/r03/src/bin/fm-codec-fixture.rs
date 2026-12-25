@@ -881,6 +881,12 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad RoQ PTS"))?;
         return fm_r03_draft::roq_dpcm52::fixture(rate,channels,pts,&read_bound(fm_r03_draft::roq_dpcm52::MAX_FIXTURE_BYTES)?);
     }
+    if args.len()==5&&args[0]=="dsd-decode84"{
+        let rate=args[2].parse::<u32>().map_err(|_|invalid("bad DSD rate"))?;
+        let ch=args[3].parse::<u16>().map_err(|_|invalid("bad DSD channels"))?;
+        let pts=args[4].parse::<i64>().map_err(|_|invalid("bad DSD PTS"))?;
+        return fm_r03_draft::dsd84::fixture(&args[1],rate,ch,pts,&read_bound(fm_r03_draft::dsd84::MAX_FIXTURE_BYTES)?);
+    }
     if args.len()==3&&args[0]=="dvaudio-decode83"{
         let pts=args[2].parse::<i64>().map_err(|_|invalid("bad DV audio PTS"))?;
         return fm_r03_draft::dvaudio83::fixture(&args[1],pts,&read_bound(fm_r03_draft::dvaudio83::MAX_FIXTURE_BYTES)?);
@@ -1269,6 +1275,10 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad parser chunk"))?;
         return fm_r03_draft::dvdsub_parser41::fixture_parser(chunk,&read_bound(16*1024*1024)?);
     }
+    if args.len()==3&&args[0]=="audio-parse84"{
+        let chunk=args[2].parse::<usize>().map_err(|_|invalid("bad parser chunk"))?;
+        return fm_r03_draft::audio_parser84::fixture(&args[1],chunk,&read_bound(16<<20)?);
+    }
     if args.len()==2&&args[0]=="sbc-parse36"{
         let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad parser chunk"))?;
         return fm_r03_draft::sbc_parser36::fixture_parser(chunk,&read_bound(16*1024*1024)?);
@@ -1391,7 +1401,7 @@ fn run(args:&[String])->Result<Vec<u8>> {
         return if args[0]=="av1-hierarchicalgray12-encode40"{fm_r03_draft::av1_hierarchical30::fixture_encodegray12(w,h,n,&input)}else{fm_r03_draft::av1_hierarchical_decode31::fixture_decodegray12(w,h,n,&input)};
     }
     if args.len()==5&&matches!(args[0].as_str(),"av1-hierarchical-gop16-encode83"|"av1-hierarchical-gop16-decode83"){
-        let fmt=match args[1].as_str(){"42010"=>fm_core::layout::PixelId::Yuv420p10Le,"42012"=>fm_core::layout::PixelId::Yuv420p12Le,"44412"=>fm_core::layout::PixelId::Yuv444p12Le,_=>return Err(invalid("AV1 GOP16 profile"))};
+        let fmt=match args[1].as_str(){"42010"=>fm_core::layout::PixelId::Yuv420p10Le,"42012"=>fm_core::layout::PixelId::Yuv420p12Le,"44412"=>fm_core::layout::PixelId::Yuv444p12Le,"4208"=>fm_core::layout::PixelId::Yuv420p8,"4448"=>fm_core::layout::PixelId::Yuv444p8,"42210"=>fm_core::layout::PixelId::Yuv422p10Le,"gray8"=>fm_core::layout::PixelId::Gray8,"gray10"=>fm_core::layout::PixelId::Gray10Le,"gray12"=>fm_core::layout::PixelId::Gray12Le,_=>return Err(invalid("AV1 GOP16 profile"))};
         let w=args[2].parse::<u32>().map_err(|_|invalid("bad video width"))?;
         let h=args[3].parse::<u32>().map_err(|_|invalid("bad video height"))?;
         let n=args[4].parse::<usize>().map_err(|_|invalid("bad count"))?;
@@ -1938,6 +1948,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let w=args[2].parse::<u32>().map_err(|_|invalid("bad video width"))?;
         let h=args[3].parse::<u32>().map_err(|_|invalid("bad video height"))?;
         return fm_r03_draft::ffvhuff44::fixture(args[0]=="ffvhuff-encode44",format,w,h,&read_bound(1544+4+6*512*288)?)
+    }
+    if args.len()==5 && args[0]=="qpeg-decode84"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let fps=args[3].parse::<u32>().map_err(|_|invalid("bad video rate"))?;
+        let n=args[4].parse::<usize>().map_err(|_|invalid("bad video count"))?;
+        return fm_r03_draft::qpeg84::fixture(w,h,fps,n,&read_bound(16*1024*1024)?)
     }
     if args.len()==5 && args[0]=="anm-decode83"{
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;

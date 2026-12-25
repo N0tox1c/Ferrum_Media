@@ -31,8 +31,9 @@ fn named(rate:u32,ch:u16,name:&str)->Option<SbcParameters>{
  let allocation=match v[2]{"loud"=>SbcAllocation::Loudness,"snr"=>SbcAllocation::Snr,_=>return None};
  let blocks=match v[3]{"b4"=>4,"b8"=>8,"b12"=>12,"b16"=>16,_=>return None};
  let subbands=match v[4]{"s4"=>4,"s8"=>8,_=>return None};
- if rate==16000&&mode==SbcChannelMode::JointStereo&&allocation==SbcAllocation::Loudness&&subbands==8&&matches!(blocks,12|16){return None} // independent pulse crossdecode exceeds original RMS gate
- let bitpool=if v.len()==6{if subbands!=4{return None}match (mode,v[5]){(SbcChannelMode::Mono|SbcChannelMode::DualChannel,"p16")=>16,(SbcChannelMode::Stereo|SbcChannelMode::JointStereo,"p32")=>32,_=>return None}}else{match (subbands,mode){(4,SbcChannelMode::Mono|SbcChannelMode::DualChannel)=>32,(4,_)=>53,(8,SbcChannelMode::Mono|SbcChannelMode::DualChannel)=>40,(8,_)=>80,_=>return None}};
+ let bitpool=if v.len()==6{match (subbands,mode,v[5]){(4,SbcChannelMode::Mono|SbcChannelMode::DualChannel,"p16")=>16,(4,SbcChannelMode::Stereo|SbcChannelMode::JointStereo,"p32")=>32,(8,SbcChannelMode::Mono|SbcChannelMode::DualChannel,"p32")=>32,(8,SbcChannelMode::Stereo|SbcChannelMode::JointStereo,"p64")=>64,_=>return None}}else{match (subbands,mode){(4,SbcChannelMode::Mono|SbcChannelMode::DualChannel)=>32,(4,_)=>53,(8,SbcChannelMode::Mono|SbcChannelMode::DualChannel)=>40,(8,_)=>80,_=>return None}};
+ // Independently measured pulse crossdecode failures, not admitted.
+ if rate==16000&&mode==SbcChannelMode::JointStereo&&allocation==SbcAllocation::Loudness&&subbands==8&&((bitpool==80&&matches!(blocks,12|16))||(bitpool==64&&blocks==16)){return None}
  let p=SbcParameters{sample_rate:rate,channel_mode:mode,allocation,blocks,subbands,bitpool};if u16::from(p.channels())!=ch||p.validate().is_err(){return None}Some(p)
 }
 fn extent_profile(b:&[u8],rate:u32,ch:usize,exact:Option<SbcParameters>)->Result<usize>{
@@ -211,6 +212,12 @@ mod tests{
   let mut w=vec![0u8;57];SbcEncoder::new(p).unwrap().encode(&[0i16;120],&mut w).unwrap();assert_eq!(extent_profile(&w,16000,1,Some(p)).unwrap(),120);let mut reserved=w.clone();reserved[1]=1;assert!(extent_profile(&reserved,16000,1,Some(p)).is_err());let mut padded=w.clone();padded[56]|=1;assert!(extent_profile(&padded,16000,1,Some(p)).is_err());
   let m=MemoryBudget::new(1024);let mut session=Session::with_profile(16000,1,m.clone(),Some(p));let packet=packet_profile(&m,16000,1,0,&w,Some(p)).unwrap();session.submit(&packet).unwrap();let PullOutcome::Item(Frame::Audio(a))=session.receive().unwrap()else{panic!()};assert_eq!(a.desc().samples_per_channel,120);assert!(a.bytes().iter().all(|x|*x==0));
   let low=named(44100,2,"sbc-dual-snr-b4-s4-p16").unwrap();assert_eq!(low.bitpool,16);assert!(named(44100,2,"sbc-dual-snr-b4-s4-p32").is_none());assert!(named(44100,2,"sbc-dual-snr-b4-s8-p16").is_none());assert_ne!(low,named(44100,2,"sbc-dual-snr-b4-s4").unwrap());
+ }
+ #[test]fn mid_pool_eight_band_named_profiles(){
+  let p=named(44100,2,"sbc-stereo-snr-b12-s8-p64").unwrap();assert_eq!(p.bitpool,64);assert_eq!(p.samples_per_channel(),96);
+  let m=named(32000,1,"sbc-mono-loud-b8-s8-p32").unwrap();assert_eq!(m.bitpool,32);assert_eq!(m.samples_per_channel(),64);
+  assert!(named(16000,2,"sbc-joint-loud-b12-s8-p64").is_some());assert!(named(16000,2,"sbc-joint-loud-b16-s8-p64").is_none());assert!(named(16000,2,"sbc-joint-loud-b12-s8").is_none());assert!(named(44100,2,"sbc-stereo-snr-b12-s8-p32").is_none());
+  let budget=MemoryBudget::new(2048);let mut enc=Encoding::with_profile(44100,2,budget.clone(),Some(p));let input=vec![0u8;384];let f=pcm_frame_profile(&budget,44100,2,0,&input,Some(p)).unwrap();enc.submit(&f).unwrap();let PullOutcome::Item(packet)=enc.receive().unwrap()else{panic!()};assert_eq!(packet.duration(),Some(Timestamp::new(96,clock(44100))));let old=named(44100,2,"sbc-stereo-snr-b12-s8").unwrap();assert!(extent_profile(packet.payload().as_slice(),44100,2,Some(old)).is_err());let mut d=Session::with_profile(44100,2,budget,Some(p));d.submit(&packet).unwrap();let PullOutcome::Item(Frame::Audio(a))=d.receive().unwrap()else{panic!()};assert_eq!(a.desc().samples_per_channel,96);
  }
  #[test]fn named_short_frame_and_exact_configuration_reset(){
   let mem=MemoryBudget::new(1024);let name="sbc-dual-snr-b4-s4";let p=named(44100,2,name).unwrap();assert_eq!(p.samples_per_channel(),16);assert_eq!(p.bitpool,32);

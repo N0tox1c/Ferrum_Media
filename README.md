@@ -1238,3 +1238,17 @@ each 782/782 Rust tests, 40,193/40,193 checks (15,289 groups +24,904
 expected rejects). Independent audit PASS, dependency lock and prior
 provenance unchanged. Full R03 OPEN.
 See [Wave83 report](docs/reports/R03_PREPARATION_83.md).
+
+### R03 mainstream and professional codec wave 84 (isolated)
+
+343 mapped FFmpeg codec directions / 511 native registered profiles
+(347 distinct directions including PSX, CSCD, VBLE and QOA native-only E),
+48 parser and 47 BSF. Four DSD64/128 D directions and QPEG D
+(+5 mapped directions), six additional AV1 native hierarchical GOP16
+paired E/D profiles, SBC 127 named 8-band middle bitrate profiles,
+mSBC raw parser extension and DV audio-only DIF parser (+1 mapped row).
+Core/prior Linux and Windows MP4 clip unchanged. Linux debug/release
+each 787/787 Rust tests, 41,973/41,973 checks (16,134 groups +25,839
+expected rejects). Independent audit PASS, dependency lock and prior
+provenance unchanged. DNx probe excluded before admission.
+Full R03 OPEN. See [Wave84 report](docs/reports/R03_PREPARATION_84.md).

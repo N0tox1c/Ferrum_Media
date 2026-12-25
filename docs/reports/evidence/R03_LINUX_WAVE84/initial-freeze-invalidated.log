@@ -1,0 +1,14 @@
+Initial freeze ef826861615d4c2fb5dc7a94f5aaf51edd6085b5bc09c8cd517d0922dad3c0bc invalidated by late reference comment correction; root and independent test attempts stopped, no results reused. Exact one-file diff follows.
+--- old-freeze
++++ corrected-reference-comment
+@@ -17,7 +17,9 @@
+ fn cap(s:&'static str)->MediaError{MediaError::new(ErrorKind::ResourceLimit,s)}
+ fn state(s:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidState,s)}
+ 
+-// Philips DSDIFF 1.5 §3.5.1 and Sony DSF format §II: eight 1-bit samples
++// Philips DSDIFF 1.5 §3.3, p.18 (https://www.sonicstudio.com/pdf/dsd/DSDIFF_1.5_Spec.pdf)
++// and Sony DSF File Format Specification pp.4–5
++// (https://dsd-guide.com/sites/default/files/white-papers/DSFFileFormatSpec_E.pdf): eight 1-bit samples
+ // per channel byte, DSDIFF MSB chronological order and DSF selectable
+ // order with planar channel blocks. This standalone 96-tap symmetric FIR
+ // was identified from synthetic ±1 impulse outputs (check_dsd84.py);
