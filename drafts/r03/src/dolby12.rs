@@ -1,5 +1,5 @@
 //! Bounded ATSC A/52 elementary syncframe profile. Full-rate 32/44.1/48 kHz mono/stereo decode; 32/44.1/48 kHz encode,
-//! plus named 48 kHz 5.0(side)/5.1(side) decode; no downmix, dependent streams, metadata conversion or automatic resync.
+//! plus named 32/44.1/48 kHz 5.0(side)/5.1(side) decode (E-AC-3 44.1kHz 5.1 excluded); no downmix, dependent streams, metadata conversion or automatic resync.
 //! Decode returns interleaved F32 converted from the backend's S16 precision.
 //! AC-3 encodes mono only; E-AC-3 encodes mono/stereo with AHT. Both use
 //! 384 kbit/s, S16LE, 1536-frame submits,
@@ -28,7 +28,7 @@ fn limit(m:&'static str)->MediaError{MediaError::new(ErrorKind::ResourceLimit,m)
 fn overflow()->MediaError{MediaError::new(ErrorKind::Overflow,"Dolby sample clock overflow")}
 #[derive(Clone,Copy)] struct Config { id:&'static str,rate:u32,ch:u16,base:TimeBase }
 impl Config {
- fn new(id:&str,rate:u32,ch:u16)->Option<Self>{if !matches!(rate,32000|44100|48000)||!(matches!(ch,1|2)||rate==48000&&matches!(ch,5|6)){return None}
+ fn new(id:&str,rate:u32,ch:u16)->Option<Self>{if !matches!(rate,32000|44100|48000)||!matches!(ch,1|2|5|6)||id=="eac3"&&rate==44100&&ch==6{return None}
  Some(Self{id:match id{"ac3"=>"ac3","eac3"=>"eac3",_=>return None},rate,ch,base:TimeBase::new(1,rate).ok()?})}
  fn layout(self)->ChannelLayout{use fm_core::frame::Speaker::*;match self.ch{1=>ChannelLayout::Mono,2=>ChannelLayout::Stereo,5=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,SideLeft,SideRight]).unwrap(),6=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,LowFrequency,SideLeft,SideRight]).unwrap(),_=>unreachable!()}}
  fn coding(self)->fm_core::params::CodingHints{use fm_core::params::ProfileId;match self.ch{5=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("5.0-side".into())),..Default::default()},6=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("5.1-side".into())),..Default::default()},_=>Default::default()}}
@@ -237,7 +237,7 @@ mod tests{
     assert!(Config::probe(&cfg(Default::default(),Direction::Decode),id,Direction::Decode).is_none());
     assert!(Config::probe(&cfg(c.coding(),Direction::Decode),id,Direction::Decode).is_some());
     assert!(Config::probe(&cfg(c.coding(),Direction::Encode),id,Direction::Encode).is_none());
-    assert!(Config::new(id,44100,6).is_none());
+    assert_eq!(Config::new(id,44100,6).is_some(),id=="ac3");assert!(Config::new(id,24000,6).is_none());
  }
  }
  #[test]fn native_roundtrip_retains_coded_clock_and_skip_metadata(){

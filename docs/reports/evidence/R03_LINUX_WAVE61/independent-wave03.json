@@ -1,0 +1,189 @@
+{
+  "scope": "R03 wave03 narrow compressed-image/audio cross-read; no release acceptance",
+  "binary_sha256": {
+    "candidate": "49ab3fa9a9050c16adca41178a58bde15fbe1a7319a8e3b0f99b388a331d981f",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+    "png_reference": "5669c5ca7d6a3143a68f44ea261c2f0e5c19a1d2cb6d9484f28df5c5901b491a"
+  },
+  "checks": [
+    {
+      "name": "png:gray",
+      "result": "PASS",
+      "pixel_crossread": [
+        {
+          "w": 1,
+          "h": 1,
+          "pixel_sha256": "4a64a107f0cb32536e5bce6c98c393db21cca7f4ea187ba8c4dca8b51d4ea80a",
+          "native_bytes": 67,
+          "reference_bytes": 88
+        },
+        {
+          "w": 17,
+          "h": 9,
+          "pixel_sha256": "9cb0309eda6b84e7f13e1428c1b1c2e392dc238f3b85fc2e34a5710e27e5b0f0",
+          "native_bytes": 104,
+          "reference_bytes": 145
+        },
+        {
+          "w": 64,
+          "h": 13,
+          "pixel_sha256": "ab468efaa645f8adbd0572ca4a3c1ab4bcd76abf76dcc9a5af97beeea227d225",
+          "native_bytes": 100,
+          "reference_bytes": 226
+        }
+      ],
+      "png_reference_sha256": "5669c5ca7d6a3143a68f44ea261c2f0e5c19a1d2cb6d9484f28df5c5901b491a"
+    },
+    {
+      "name": "png:rgb24",
+      "result": "PASS",
+      "pixel_crossread": [
+        {
+          "w": 1,
+          "h": 1,
+          "pixel_sha256": "10d083af91c061f2c89df71ee6928f959756b77c1ad17aa2383457da90524293",
+          "native_bytes": 69,
+          "reference_bytes": 90
+        },
+        {
+          "w": 17,
+          "h": 9,
+          "pixel_sha256": "8a1c0c7df91193ebe003e12a3a4ec68f69d5900600b367cda4946c25a941dff3",
+          "native_bytes": 204,
+          "reference_bytes": 175
+        },
+        {
+          "w": 64,
+          "h": 13,
+          "pixel_sha256": "61b9c98595c6c7168f8bf37382916b8c994d4fdba5125f583582a853c70d3cd9",
+          "native_bytes": 160,
+          "reference_bytes": 181
+        }
+      ],
+      "png_reference_sha256": "5669c5ca7d6a3143a68f44ea261c2f0e5c19a1d2cb6d9484f28df5c5901b491a"
+    },
+    {
+      "name": "png:rgba",
+      "result": "PASS",
+      "pixel_crossread": [
+        {
+          "w": 1,
+          "h": 1,
+          "pixel_sha256": "82ef6f9e48bcbdf232db1d5c5c6e8f390156f5305b35d4b32f75fc92c8126a32",
+          "native_bytes": 68,
+          "reference_bytes": 89
+        },
+        {
+          "w": 17,
+          "h": 9,
+          "pixel_sha256": "d73638e1f6b300750d5444bdef380f108a84f312b7742047b582d07b3c201cfa",
+          "native_bytes": 302,
+          "reference_bytes": 245
+        },
+        {
+          "w": 64,
+          "h": 13,
+          "pixel_sha256": "b66ee3c33c0dc59103d1e21bad2bd42f31720b03799c30248544a4d05fe2b593",
+          "native_bytes": 1405,
+          "reference_bytes": 689
+        }
+      ],
+      "png_reference_sha256": "5669c5ca7d6a3143a68f44ea261c2f0e5c19a1d2cb6d9484f28df5c5901b491a"
+    },
+    {
+      "name": "flac:1ch:constant",
+      "result": "PASS",
+      "frames": 1024,
+      "channels": 1,
+      "native_frame_bytes": 13,
+      "pcm_sha256": "1fe57a7af7f5e67fb5805b9fb74cb99499a1a22f4675e399f5b78bb216fc8b66",
+      "container_bytes": 55
+    },
+    {
+      "name": "flac:1ch:ramp",
+      "result": "PASS",
+      "frames": 1024,
+      "channels": 1,
+      "native_frame_bytes": 144,
+      "pcm_sha256": "a535cc6bf037718ba6efbb05b5634464fdc0af817e7feac254bea22734ac860c",
+      "container_bytes": 186
+    },
+    {
+      "name": "flac:1ch:tone",
+      "result": "PASS",
+      "frames": 1024,
+      "channels": 1,
+      "native_frame_bytes": 752,
+      "pcm_sha256": "1bd303aa3092bf32cc9b61fafc0fb7cbf39d74fa48c2b42ebacc2a9fb53d263c",
+      "container_bytes": 794
+    },
+    {
+      "name": "flac:2ch:constant",
+      "result": "PASS",
+      "frames": 1024,
+      "channels": 2,
+      "native_frame_bytes": 16,
+      "pcm_sha256": "2b625c3471567546dbb10d6d216a38e9ec63297993c2ad724ba3d9a6c220d53a",
+      "container_bytes": 58
+    },
+    {
+      "name": "flac:2ch:ramp",
+      "result": "PASS",
+      "frames": 1024,
+      "channels": 2,
+      "native_frame_bytes": 278,
+      "pcm_sha256": "b524bb5f492a62b031e22150357a3bc125ad3375ff7267b44c8b6f0cc69cbeaf",
+      "container_bytes": 320
+    },
+    {
+      "name": "flac:2ch:tone",
+      "result": "PASS",
+      "frames": 1024,
+      "channels": 2,
+      "native_frame_bytes": 1660,
+      "pcm_sha256": "3e1c0ab57b4302470016bae5b841ed55143c2a96de140976202874035c83aba0",
+      "container_bytes": 1702
+    },
+    {
+      "name": "flac:stereo-multiblock-lpc",
+      "result": "PASS",
+      "frames": 4096,
+      "packets": 4,
+      "first_subframe_types": [
+        43,
+        43,
+        41,
+        43
+      ],
+      "channel_assignments": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "pcm_sha256": "bba4f6179e903a83b7652691f8fe2fa7313a7df4b3a3fb823b6dc71732f431c5"
+    },
+    {
+      "name": "adpcm_ima_wav:encode:1ch",
+      "result": "PASS",
+      "channels": 1,
+      "frames": 249,
+      "coded_bytes": 128,
+      "pcm_sha256": "c8b531d52aefab548c4753a75c3ee5da17d90ebc68c4517ccb83f88f7fcf6f80",
+      "rms_error_lsb": 85.07029930177261
+    },
+    {
+      "name": "adpcm_ima_wav:encode:2ch",
+      "result": "PASS",
+      "channels": 2,
+      "frames": 249,
+      "coded_bytes": 256,
+      "pcm_sha256": "a3a819a6cf381110e7612d6ce7d980e77e72681ca55512443ab1013c971e53d0",
+      "rms_error_lsb": 87.74013520220495
+    }
+  ],
+  "passed": 12,
+  "failed": 0,
+  "result": "PASS"
+}

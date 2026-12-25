@@ -1,0 +1,370 @@
+{
+  "profile": "canonical DK3 stereo sum/difference groups",
+  "cases": [
+    {
+      "rate": 8000,
+      "body": 3,
+      "pattern": "ramp",
+      "frames": 4,
+      "pcm_sha": "1f400eb7af78de2c823a16aef663bded56b218d12f02f4175136d54a2ab2a9c6"
+    },
+    {
+      "rate": 8000,
+      "body": 3,
+      "pattern": "random",
+      "frames": 4,
+      "pcm_sha": "8269e2e52aac9ca112638b681975b5cfeb6345d7ad5a02d073943acbb3e5056c"
+    },
+    {
+      "rate": 8000,
+      "body": 3,
+      "pattern": "positive_saturation",
+      "frames": 4,
+      "pcm_sha": "fa807e009a455215535df2fa59d0c016e3fb60f8e0e7f18e6177131773c9c290"
+    },
+    {
+      "rate": 8000,
+      "body": 3,
+      "pattern": "negative_saturation",
+      "frames": 4,
+      "pcm_sha": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+    },
+    {
+      "rate": 8000,
+      "body": 96,
+      "pattern": "ramp",
+      "frames": 128,
+      "pcm_sha": "1196323fbbdd890ff906eb7a41e6a1445a34564797154667cf719ed6d6f29961"
+    },
+    {
+      "rate": 8000,
+      "body": 96,
+      "pattern": "random",
+      "frames": 128,
+      "pcm_sha": "a691f23ce80a24af5ab8d3b8d6e7b48f0a3ca53711256b6f129dba83119c0c5c"
+    },
+    {
+      "rate": 8000,
+      "body": 96,
+      "pattern": "positive_saturation",
+      "frames": 128,
+      "pcm_sha": "a7e6a5bbda91fda6a9106f59b65348631dba9de800e0fdd1f7a4ed19cb2d2062"
+    },
+    {
+      "rate": 8000,
+      "body": 96,
+      "pattern": "negative_saturation",
+      "frames": 128,
+      "pcm_sha": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+    },
+    {
+      "rate": 8000,
+      "body": 1008,
+      "pattern": "ramp",
+      "frames": 1344,
+      "pcm_sha": "7b81a0e97a6f3ef500a60e95e772837255d2a14ec3f4823cf350907e35ced97f"
+    },
+    {
+      "rate": 8000,
+      "body": 1008,
+      "pattern": "random",
+      "frames": 1344,
+      "pcm_sha": "e63cac40ab3bc123a4faf92cecbc377eac28301d11ce0531fcbbc1def9bc89c1"
+    },
+    {
+      "rate": 8000,
+      "body": 1008,
+      "pattern": "positive_saturation",
+      "frames": 1344,
+      "pcm_sha": "6739ce11ba0ec44524c14d94be7e7012ac562d3ba2a3f84a2e172e3d70b8d501"
+    },
+    {
+      "rate": 8000,
+      "body": 1008,
+      "pattern": "negative_saturation",
+      "frames": 1344,
+      "pcm_sha": "e5de309f5ef2a62e799302c8b6349e5eadc39be00983b349a4298a20ae21b4d5"
+    },
+    {
+      "rate": 22050,
+      "body": 3,
+      "pattern": "ramp",
+      "frames": 4,
+      "pcm_sha": "1f400eb7af78de2c823a16aef663bded56b218d12f02f4175136d54a2ab2a9c6"
+    },
+    {
+      "rate": 22050,
+      "body": 3,
+      "pattern": "random",
+      "frames": 4,
+      "pcm_sha": "0af69b4c97a02740511f7797e9773b066a11971374f5d100e1eb5fe013bd6708"
+    },
+    {
+      "rate": 22050,
+      "body": 3,
+      "pattern": "positive_saturation",
+      "frames": 4,
+      "pcm_sha": "fa807e009a455215535df2fa59d0c016e3fb60f8e0e7f18e6177131773c9c290"
+    },
+    {
+      "rate": 22050,
+      "body": 3,
+      "pattern": "negative_saturation",
+      "frames": 4,
+      "pcm_sha": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+    },
+    {
+      "rate": 22050,
+      "body": 96,
+      "pattern": "ramp",
+      "frames": 128,
+      "pcm_sha": "1196323fbbdd890ff906eb7a41e6a1445a34564797154667cf719ed6d6f29961"
+    },
+    {
+      "rate": 22050,
+      "body": 96,
+      "pattern": "random",
+      "frames": 128,
+      "pcm_sha": "f92af3ab70824e4623243600214fe1b63a76917eee94c47f1b8e6efa733950aa"
+    },
+    {
+      "rate": 22050,
+      "body": 96,
+      "pattern": "positive_saturation",
+      "frames": 128,
+      "pcm_sha": "a7e6a5bbda91fda6a9106f59b65348631dba9de800e0fdd1f7a4ed19cb2d2062"
+    },
+    {
+      "rate": 22050,
+      "body": 96,
+      "pattern": "negative_saturation",
+      "frames": 128,
+      "pcm_sha": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+    },
+    {
+      "rate": 22050,
+      "body": 1008,
+      "pattern": "ramp",
+      "frames": 1344,
+      "pcm_sha": "7b81a0e97a6f3ef500a60e95e772837255d2a14ec3f4823cf350907e35ced97f"
+    },
+    {
+      "rate": 22050,
+      "body": 1008,
+      "pattern": "random",
+      "frames": 1344,
+      "pcm_sha": "b7e9899ab2c4c6a712b7b0296d204d81af8be0e695c4887b9a000b9b7e1dcb34"
+    },
+    {
+      "rate": 22050,
+      "body": 1008,
+      "pattern": "positive_saturation",
+      "frames": 1344,
+      "pcm_sha": "6739ce11ba0ec44524c14d94be7e7012ac562d3ba2a3f84a2e172e3d70b8d501"
+    },
+    {
+      "rate": 22050,
+      "body": 1008,
+      "pattern": "negative_saturation",
+      "frames": 1344,
+      "pcm_sha": "e5de309f5ef2a62e799302c8b6349e5eadc39be00983b349a4298a20ae21b4d5"
+    },
+    {
+      "rate": 44100,
+      "body": 3,
+      "pattern": "ramp",
+      "frames": 4,
+      "pcm_sha": "1f400eb7af78de2c823a16aef663bded56b218d12f02f4175136d54a2ab2a9c6"
+    },
+    {
+      "rate": 44100,
+      "body": 3,
+      "pattern": "random",
+      "frames": 4,
+      "pcm_sha": "9296a5639207bfc9dd108e06ef0f165c59b78027abbcb078b71991d15cb1a57a"
+    },
+    {
+      "rate": 44100,
+      "body": 3,
+      "pattern": "positive_saturation",
+      "frames": 4,
+      "pcm_sha": "fa807e009a455215535df2fa59d0c016e3fb60f8e0e7f18e6177131773c9c290"
+    },
+    {
+      "rate": 44100,
+      "body": 3,
+      "pattern": "negative_saturation",
+      "frames": 4,
+      "pcm_sha": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+    },
+    {
+      "rate": 44100,
+      "body": 96,
+      "pattern": "ramp",
+      "frames": 128,
+      "pcm_sha": "1196323fbbdd890ff906eb7a41e6a1445a34564797154667cf719ed6d6f29961"
+    },
+    {
+      "rate": 44100,
+      "body": 96,
+      "pattern": "random",
+      "frames": 128,
+      "pcm_sha": "b234f2652396c1b7c5ad5afa17970beda740d3c541c9c8675d06d89dee6c792d"
+    },
+    {
+      "rate": 44100,
+      "body": 96,
+      "pattern": "positive_saturation",
+      "frames": 128,
+      "pcm_sha": "a7e6a5bbda91fda6a9106f59b65348631dba9de800e0fdd1f7a4ed19cb2d2062"
+    },
+    {
+      "rate": 44100,
+      "body": 96,
+      "pattern": "negative_saturation",
+      "frames": 128,
+      "pcm_sha": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+    },
+    {
+      "rate": 44100,
+      "body": 1008,
+      "pattern": "ramp",
+      "frames": 1344,
+      "pcm_sha": "7b81a0e97a6f3ef500a60e95e772837255d2a14ec3f4823cf350907e35ced97f"
+    },
+    {
+      "rate": 44100,
+      "body": 1008,
+      "pattern": "random",
+      "frames": 1344,
+      "pcm_sha": "0f482b3159f3af73e68e220d186719b09e782ece4f425e4ad04d333fb35aa68b"
+    },
+    {
+      "rate": 44100,
+      "body": 1008,
+      "pattern": "positive_saturation",
+      "frames": 1344,
+      "pcm_sha": "6739ce11ba0ec44524c14d94be7e7012ac562d3ba2a3f84a2e172e3d70b8d501"
+    },
+    {
+      "rate": 44100,
+      "body": 1008,
+      "pattern": "negative_saturation",
+      "frames": 1344,
+      "pcm_sha": "e5de309f5ef2a62e799302c8b6349e5eadc39be00983b349a4298a20ae21b4d5"
+    }
+  ],
+  "rejected": [
+    [
+      8000,
+      "partial_group"
+    ],
+    [
+      8000,
+      "empty_payload"
+    ],
+    [
+      8000,
+      "bad_sum_index"
+    ],
+    [
+      8000,
+      "bad_diff_index"
+    ],
+    [
+      8000,
+      "noncanonical_header"
+    ],
+    [
+      8000,
+      "wrong_header_rate"
+    ],
+    [
+      8000,
+      "mono"
+    ],
+    [
+      8000,
+      "oversize_decoded"
+    ],
+    [
+      8000,
+      "unsupported_rate"
+    ],
+    [
+      22050,
+      "partial_group"
+    ],
+    [
+      22050,
+      "empty_payload"
+    ],
+    [
+      22050,
+      "bad_sum_index"
+    ],
+    [
+      22050,
+      "bad_diff_index"
+    ],
+    [
+      22050,
+      "noncanonical_header"
+    ],
+    [
+      22050,
+      "wrong_header_rate"
+    ],
+    [
+      22050,
+      "mono"
+    ],
+    [
+      22050,
+      "oversize_decoded"
+    ],
+    [
+      22050,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      "partial_group"
+    ],
+    [
+      44100,
+      "empty_payload"
+    ],
+    [
+      44100,
+      "bad_sum_index"
+    ],
+    [
+      44100,
+      "bad_diff_index"
+    ],
+    [
+      44100,
+      "noncanonical_header"
+    ],
+    [
+      44100,
+      "wrong_header_rate"
+    ],
+    [
+      44100,
+      "mono"
+    ],
+    [
+      44100,
+      "oversize_decoded"
+    ],
+    [
+      44100,
+      "unsupported_rate"
+    ]
+  ],
+  "candidate": "b2aff8d25de3cb626ab39e69d037284f4d6a64e05547ff5b72b2a270f1203de7",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+}

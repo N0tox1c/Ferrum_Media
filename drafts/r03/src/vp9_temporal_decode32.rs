@@ -53,7 +53,7 @@ impl Bits<'_>{
 }
 
 #[derive(Clone,Copy,Debug,PartialEq,Eq)]
-struct Tu{key:bool,hidden:usize,existing:bool,refs:u8}
+pub(crate) struct Tu{pub(crate) key:bool,pub(crate) hidden:usize,pub(crate) existing:bool,pub(crate) refs:u8}
 /// Strict outer superframe index; validate exact coverage and each coded extent.
 fn split(data:&[u8])->Result<Vec<&[u8]>>{
  if data.is_empty()||data.len()>MAX_PACKET{return Err(limit("VP9 temporal packet cap"))}
@@ -92,7 +92,7 @@ fn frame_header(data:&[u8],s:VideoShape,refs:u8)->Result<(bool,bool,bool,u8)>{
  if b.take(1)?!=0{b.geometry(s)?}
  Ok((key,show,false,refs|refresh))
 }
-fn header(data:&[u8],s:VideoShape,mut refs:u8)->Result<Tu>{
+pub(crate) fn header(data:&[u8],s:VideoShape,mut refs:u8)->Result<Tu>{
  let frames=split(data)?;let mut got=Tu{key:false,hidden:0,existing:false,refs};
  for (i,p) in frames.iter().enumerate(){let (key,show,existing,next)=frame_header(p,s,refs)?;
   if key&&frames.len()!=1{return Err(unsupported("VP9 key must be isolated"))}

@@ -1,0 +1,43 @@
+{
+  "profile": "pcm_s24daud canonical zero auxiliary bits; 96kHz mono/stereo elementary PCM",
+  "candidate": "b2aff8d25de3cb626ab39e69d037284f4d6a64e05547ff5b72b2a270f1203de7",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "cases": [
+    {
+      "channels": 1,
+      "frames": 257,
+      "raw_sha": "0e48bfe75d9b33b2ed3f99bdf6d91484e4136d59c7b36458215a2ca1f0793add",
+      "wire_sha": "499ec4299c8634c0af68ca7baa6c5a43b798b2a083fcb8d7ba176ec80c14ecfb"
+    },
+    {
+      "channels": 1,
+      "frames": 257,
+      "raw_sha": "f5f0c393b624c9af1aa12991012c42d92d16d783336e370d80a6f12745340dcc",
+      "wire_sha": "196af68222a05000a8ec3625bdaf9218f0dfd9a5e46062f1a7e7c7250ad655af"
+    },
+    {
+      "channels": 1,
+      "frames": 257,
+      "raw_sha": "33fbe6f5d77d6ac6636a598dc5ed70acafaca8da3d378f5cd31baa92ec28ad07",
+      "wire_sha": "26e59fad3a2f0a8c88fb4fee61353a3dd5f5bf5e3e95818871435878c1c7a88c"
+    },
+    {
+      "channels": 2,
+      "frames": 257,
+      "raw_sha": "7f604a721dba26ab71300a95a699c0b7a4f4f00e36c042334a879fb1b1256d13",
+      "wire_sha": "0748522624125963003535ae569a3a9b97279f203a13032be9360cf6c889ed50"
+    },
+    {
+      "channels": 2,
+      "frames": 257,
+      "raw_sha": "c76526646c742e509fbb66e480fb76e828643c4d26aadd245134d40e88d41195",
+      "wire_sha": "770267ce4f86818f3a4be9c58bcfa4cfa03ca2b75d6744f658785efc4faeb39d"
+    },
+    {
+      "channels": 2,
+      "frames": 257,
+      "raw_sha": "bdf9102357801dee17dc3e58518d5aa84a5e3992f5501005b8e824bc8781e79e",
+      "wire_sha": "8bf05cf3b73252848e6e7e57fc43585ba9095ad634e5acceddab2aa26ac43001"
+    }
+  ]
+}

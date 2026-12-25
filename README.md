@@ -941,3 +941,15 @@ changes; prior MP4 clip unchanged. Linux debug/release each 643/643
 R03 Rust tests, 19,125/19,125 checks (7,239 groups +11,886 separately
 counted rejects); independent audit PASS in scoped checks. Full R03 OPEN.
 See [Wave60 report](docs/reports/R03_PREPARATION_60.md).
+
+### R03 mainstream and professional codec wave 61 (isolated)
+
+294 mapped FFmpeg codec directions / 403 registered native profiles
+(295 unique native directions including PSX E extension), 28 parser
+and 34 BSF. SOL DPCM D (+1 direction), lower-rate AC3/EAC3 surround D
+(EAC3 44.1k 5.1 excluded), registered temporal CSCD LZO1X D, native VP9
+ALTREF temporal E, DNxHD structural parser (+1). No dependency/core/patch
+changes; prior MP4 clip unchanged. Linux debug/release each 648/648
+R03 Rust tests, 19,575/19,575 checks (7,398 groups +12,177 separately
+counted rejects); independent audit PASS in scoped checks. Full R03 OPEN.
+See [Wave61 report](docs/reports/R03_PREPARATION_61.md).

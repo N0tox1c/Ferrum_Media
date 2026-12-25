@@ -32,8 +32,11 @@ fn shape(s:VideoShape)->Result<(usize,usize,usize)>{
 }
 pub fn supported(s:VideoShape)->bool{shape(s).is_ok()}
 pub fn decode(s:VideoShape,b:&[u8])->Result<Vec<u8>>{
+ if b.get(..2)!=Some(&[1,0]){return Err(bad("CSCD requires LZO intra header 01 00"))}decode_residual(s,b)
+}
+pub(crate) fn decode_residual(s:VideoShape,b:&[u8])->Result<Vec<u8>>{
  let(n,row,stride)=shape(s)?;if b.len()>crate::MAX_CODED_VIDEO_BYTES{return Err(cap())}
- if b.get(..2)!=Some(&[1,0]){return Err(bad("CSCD requires LZO intra header 01 00"))}
+ if !matches!(b.get(..2),Some([0,0]|[1,0])){return Err(bad("CSCD bounded LZO header"))}
  let data=inflate(&b[2..],stride*s.height as usize)?;
  let mut out=Vec::new();out.try_reserve_exact(n).map_err(|_|cap())?;
  for line in data.chunks_exact(stride).rev(){out.extend_from_slice(&line[..row])}Ok(out)

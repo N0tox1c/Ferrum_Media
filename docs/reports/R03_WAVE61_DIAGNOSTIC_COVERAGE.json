@@ -1,0 +1,3947 @@
+{
+  "kind": "r03-wave61-diagnostic-source-coverage",
+  "reference_source_sha256": "1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433",
+  "source_registration_counts": {
+    "bsf.transform": 57,
+    "codec.decode": 609,
+    "codec.encode": 273,
+    "parser.parse": 69
+  },
+  "inventory_locked": false,
+  "release_authorized": false,
+  "mapped_codec_directions": 294,
+  "partial_parser_bsf_rows": 62,
+  "rows": [
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ima_wav",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:695",
+        "symbol": "ff_adpcm_ima_wav_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ima_wav",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:694",
+        "symbol": "ff_adpcm_ima_wav_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ms",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:700",
+        "symbol": "ff_adpcm_ms_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ms",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:699",
+        "symbol": "ff_adpcm_ms_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "bmp",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:70",
+        "symbol": "ff_bmp_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED. Wave17: BGR24 and exact Gray8 identity palette"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "bmp",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:69",
+        "symbol": "ff_bmp_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED. Wave17: BGR24 and exact Gray8 identity palette"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "flac",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:477",
+        "symbol": "ff_flac_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED. Wave17: PCM16 and PCM24 mono/stereo bounded lossless"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "flac",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:476",
+        "symbol": "ff_flac_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED. Wave17: PCM16 and PCM24 mono/stereo bounded lossless"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "gif",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:142",
+        "symbol": "ff_gif_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "gif",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:141",
+        "symbol": "ff_gif_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_alaw",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:561",
+        "symbol": "ff_pcm_alaw_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_alaw",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:560",
+        "symbol": "ff_pcm_alaw_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_f32le",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:572",
+        "symbol": "ff_pcm_f32le_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_f32le",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:571",
+        "symbol": "ff_pcm_f32le_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_f64le",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:576",
+        "symbol": "ff_pcm_f64le_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_f64le",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:575",
+        "symbol": "ff_pcm_f64le_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_mulaw",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:579",
+        "symbol": "ff_pcm_mulaw_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_mulaw",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:578",
+        "symbol": "ff_pcm_mulaw_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s16be",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:585",
+        "symbol": "ff_pcm_s16be_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s16be",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:584",
+        "symbol": "ff_pcm_s16be_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s16le",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:589",
+        "symbol": "ff_pcm_s16le_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s16le",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:588",
+        "symbol": "ff_pcm_s16le_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s24le",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:597",
+        "symbol": "ff_pcm_s24le_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s24le",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:596",
+        "symbol": "ff_pcm_s24le_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s32le",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:603",
+        "symbol": "ff_pcm_s32le_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s32le",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:602",
+        "symbol": "ff_pcm_s32le_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_u8",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:612",
+        "symbol": "ff_pcm_u8_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_u8",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:611",
+        "symbol": "ff_pcm_u8_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pgm",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:258",
+        "symbol": "ff_pgm_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED. Wave17: 8/16-bit gray; BE wire"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pgm",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:257",
+        "symbol": "ff_pgm_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED. Wave17: 8/16-bit gray; BE wire"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "png",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:268",
+        "symbol": "ff_png_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED. Wave17: 8/16-bit gray/RGB/RGBA bounded images"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "png",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:267",
+        "symbol": "ff_png_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED. Wave17: 8/16-bit gray/RGB/RGBA bounded images"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "ppm",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:270",
+        "symbol": "ff_ppm_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED. Wave17: 8/16-bit RGB; BE wire"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "ppm",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:269",
+        "symbol": "ff_ppm_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED. Wave17: 8/16-bit RGB; BE wire"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "qoi",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:282",
+        "symbol": "ff_qoi_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "qoi",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:281",
+        "symbol": "ff_qoi_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "rawvideo",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:292",
+        "symbol": "ff_rawvideo_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "rawvideo",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:291",
+        "symbol": "ff_rawvideo_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "targa",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:337",
+        "symbol": "ff_targa_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "targa",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:336",
+        "symbol": "ff_targa_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "tiff",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:344",
+        "symbol": "ff_tiff_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "tiff",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:343",
+        "symbol": "ff_tiff_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "parser",
+        "name": "aac",
+        "operation": "parse",
+        "source": "libavcodec/parsers.c:24",
+        "symbol": "ff_aac_parser"
+      },
+      "native_status": "IMPLEMENTED_SUBSET",
+      "note": "ADTS MPEG4 AAC-LC no CRC one raw block explicit 1/2 channels only; no AAC decode"
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "aac_adtstoasc",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:27",
+        "symbol": "ff_aac_adtstoasc_bsf"
+      },
+      "native_status": "IMPLEMENTED_SUBSET",
+      "note": "Narrow executable ADTS header stripping/ASC; no all upstream variants"
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "h264_mp4toannexb",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:46",
+        "symbol": "ff_h264_mp4toannexb_bsf"
+      },
+      "native_status": "IMPLEMENTED_SUBSET",
+      "note": "Narrow executable AVCC/Annex B; no H264 codec or all variants"
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "hevc_mp4toannexb",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:50",
+        "symbol": "ff_hevc_mp4toannexb_bsf"
+      },
+      "native_status": "IMPLEMENTED_SUBSET",
+      "note": "Narrow executable hvcC/Annex B Main, one complete slice per AU, immutable configuration; not HEVC codec"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcx",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:252",
+        "symbol": "ff_pcx_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native PCX v5, 8-bit RGB/gray with explicit palette handling"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcx",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:251",
+        "symbol": "ff_pcx_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native PCX v5, 8-bit RGB/gray with explicit palette handling"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "sgi",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:316",
+        "symbol": "ff_sgi_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native Gray8/RGB24, raw/RLE bounded SGI profile"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "sgi",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:315",
+        "symbol": "ff_sgi_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native Gray8/RGB24, raw/RLE bounded SGI profile"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "tta",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:540",
+        "symbol": "ff_tta_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native TTA1 PCM16 mono/stereo bounded single-frame D/E; not full container or every TTA variant"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "tta",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:539",
+        "symbol": "ff_tta_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native TTA1 PCM16 mono/stereo bounded single-frame D/E; not full container or every TTA variant"
+    },
+    {
+      "observed_source": {
+        "family": "parser",
+        "name": "mpegaudio",
+        "operation": "parse",
+        "source": "libavcodec/parsers.c:70",
+        "symbol": "ff_mpegaudio_parser"
+      },
+      "native_status": "IMPLEMENTED_SUBSET",
+      "note": "Explicit aligned Layer I/II MPEG1/2 or Layer III MPEG1/2/2.5 non-free-format complete frames, per-epoch sample clock and bounded byte framing, CRC presence only. Layer I/II extend same source parser row, not new registration. No payload decode, free-format, ID3 or sync scanning; Layer I oracle fixtures are authored decodable silence, Layer II actual nonzero encoded fixtures."
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "dump_extradata",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:34",
+        "symbol": "ff_dump_extradata_bsf"
+      },
+      "native_status": "IMPLEMENTED_SUBSET",
+      "note": "Public runtime alias dump_extra; fixed MPEG2 Main@Main 4:2:0 configuration, key/all, not general BSF"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "mjpeg",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:202",
+        "symbol": "ff_mjpeg_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Baseline sequential 8-bit JPEG/MJPEG only; Gray8 and native full-range YCbCr 444/422/420; grayscale native encoder uses standard JPEG and is not an upstream encoder option Wave13 same registered provider also strict grayscale progressive SOF2 with pinned jpeg-decoder0.3.2, <=16384 pixels, no arithmetic/restart/EXIF/ICC and no color progressive claim. Wave14 same provider adds bounded progressive SOF2 YCbCr native planes 444/422/420 incl odd geometry via patched pinned jpeg-decoder0.3.2; no chroma resampling or color conversion, no arbitrary JPEG mode claim."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "mjpeg",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:201",
+        "symbol": "ff_mjpeg_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Baseline sequential 8-bit JPEG/MJPEG only; Gray8 and native full-range YCbCr 444/422/420; grayscale native encoder uses standard JPEG and is not an upstream encoder option"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "alac",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:437",
+        "symbol": "ff_alac_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED. Wave17: PCM16 and PCM24 mono/stereo bounded lossless Wave36: Native canonical 3.0/4.0/5.0(back)/5.1(back)/6.1(back), PCM16/24, strict element order and one END. No front-wide channels. Wave37: PCM32 canonical 2–7 channels, only compressed shifted unweighted type0 order0/31 CPE; SCE raw/compressed. No general 32bit encoder. Wave50 canonical 7.1(wide) correct explicit FLC/FRC, PCM16/24 D/E and shifted-CPE32 D, no ABI claim."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "alac",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:436",
+        "symbol": "ff_alac_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED. Wave17: PCM16 and PCM24 mono/stereo bounded lossless Wave36: Native canonical 3.0/4.0/5.0(back)/5.1(back)/6.1(back), PCM16/24, strict element order and one END. No front-wide channels. Wave50 canonical 7.1(wide) correct explicit FLC/FRC, PCM16/24 D/E and shifted-CPE32 D, no ABI claim."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ima_qt",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:689",
+        "symbol": "ff_adpcm_ima_qt_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native stateful QuickTime IMA4 64 sample frames mono/stereo, no full container"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ima_qt",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:688",
+        "symbol": "ff_adpcm_ima_qt_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native stateful QuickTime IMA4 64 sample frames mono/stereo, no full container"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "subrip",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:744",
+        "symbol": "ff_subrip_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Canonical plain UTF-8 elementary timed text payloads; not file demux or markup"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "subrip",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:743",
+        "symbol": "ff_subrip_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Canonical plain UTF-8 elementary timed text payloads; not file demux or markup"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "webvtt",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:752",
+        "symbol": "ff_webvtt_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Canonical plain UTF-8 timed text, three defined entities; no track header/settings/styling"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "webvtt",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:751",
+        "symbol": "ff_webvtt_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Canonical plain UTF-8 timed text, three defined entities; no track header/settings/styling"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "movtext",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:734",
+        "symbol": "ff_movtext_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Public runtime alias mov_text; canonical default tx3g sample description and plain UTF8, typed clear, no style/box samples"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "movtext",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:733",
+        "symbol": "ff_movtext_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Public runtime alias mov_text; canonical default tx3g sample description and plain UTF8, typed clear, no style/box samples"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "mp1float",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:500",
+        "symbol": "ff_mp1float_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native Rust reuse pinned Symphonia 0.5.5 MP1, bounded mono/stereo F32 output; tested nonzero, no fixed-point row claim"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "mp2float",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:503",
+        "symbol": "ff_mp2float_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native Rust reuse pinned Symphonia 0.5.5 MP2, bounded mono/stereo F32 output; tested exact sample clock"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "mp3float",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:505",
+        "symbol": "ff_mp3float_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native Rust reuse pinned Symphonia 0.5.5 MP3, bounded complete frames, reservoir validation, no free-format/gapless/full parity"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "aac",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:427",
+        "symbol": "ff_aac_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native Rust reuse pinned and locally patched Symphonia 0.5.5 AAC-LC raw MPEG4 AUs, explicit two-byte ASC, mono/stereo, no HE-AAC"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "vorbis",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:544",
+        "symbol": "ff_vorbis_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native Rust reuse pinned Symphonia 0.5.5 Vorbis I, mono/stereo Xiph-laced headers, bounded preflight and overlap, no trimming"
+    },
+    {
+      "observed_source": {
+        "family": "parser",
+        "name": "ac3",
+        "operation": "parse",
+        "source": "libavcodec/parsers.c:26",
+        "symbol": "ff_ac3_parser"
+      },
+      "native_status": "IMPLEMENTED_SUBSET",
+      "note": "Native bounded aligned bsid8 AC3 parser, exact sample clock; no CRC, EAC3 or codec decode Wave13 E-AC-3 independent substream0 bsid16 full-rate 48/44.1/32k, 1/2/3/6 coded blocks, exact incremental payload/clock; real six-block FFmpeg fixtures, header-only tests for other block counts. Same upstream parser row, no CRC or dependent substream assembly."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "qtrle",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:285",
+        "symbol": "ff_qtrle_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native full-frame QuickTime Animation RGB24/RGBA8 (ARGB wire); no paletted, 16-bit, delta, partial or container claim Wave57 temporal RGB24/ARGB32 direct function/CLI fixture with skips, partial updates, repeats; Wave58 now registered named temporal provider with backpressure, checked timestamps, drain/EOF/reset lifecycle."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "v210",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:356",
+        "symbol": "ff_v210_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native 10bit YUV422p little-endian lanes, even width, height >=4, component values 4..1019, canonical 48-pixel stride"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "yuv4",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:417",
+        "symbol": "ff_yuv4_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native 8-bit 4:2:0 signed-chroma packed 2x2 blocks, even both dimensions"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "qtrle",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:284",
+        "symbol": "ff_qtrle_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native full-frame QuickTime Animation RGB24/RGBA8 (ARGB wire); no paletted, 16-bit, delta, partial or container claim Wave59 adds distinct registered RGB24/ARGB32 temporal encoder with actual partial/delta rows, repeats, fixed GOP8. No runtime container."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "v210",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:355",
+        "symbol": "ff_v210_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native 10bit YUV422p little-endian lanes, even width, height >=4, component values 4..1019, canonical 48-pixel stride"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "yuv4",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:416",
+        "symbol": "ff_yuv4_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native 8-bit 4:2:0 signed-chroma packed 2x2 blocks, even both dimensions"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "librav1e",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:811",
+        "symbol": "ff_librav1e_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Canonical AV1 encoder provider rav1e.av1.encode: pinned rav1e 0.8.1 independent Rust reuse; Main reduced still-picture 8-bit limited-range YUV420p with even 16..640 x 16..480; no inter or AV1 decode; FFmpeg wrapper row only mapped by codec algorithm, not CLI options parity Wave09 additional provider rav1e.av1.sequence.encode: Main low-delay fixed 25fps YUV420p8 I/P 1–32 frames/epoch, even 16..320 x 16..240; no B/VFR or arbitrary stream. This is another profile of the same direction, not an extra direction. Wave37: Named High 8-bit 4:4:4 hierarchical temporal profile, actual hidden references and show-existing; bounded GOP and geometry. Wave38: Named Professional 10-bit 4:2:2 hierarchical temporal profile, actual hidden references and show-existing; bounded GOP and geometry."
+    },
+    {
+      "observed_source": {
+        "family": "parser",
+        "name": "mpegvideo",
+        "operation": "parse",
+        "source": "libavcodec/parsers.c:71",
+        "symbol": "ff_mpegvideo_parser"
+      },
+      "native_status": "IMPLEMENTED_SUBSET",
+      "note": "Native byte-preserving progressive MPEG-2 Main@Main header subset I/P/B AU framing; no MPEG-1, entropy decode, timestamp synthesis, full level conformance or container"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "h264",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:151",
+        "symbol": "ff_h264_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Pinned independent Rust rusty_h264 0.17.4 scalar no_std libm; constrained Baseline, CAVLC, exact macroblock-aligned 8-bit YUV420p independent IDR AU, no crop, inter/reorder or unsupported metadata Wave12 additional fixed 25fps persistent Constrained Baseline low-delay I/P profile, one reference, 1..32 packets/epoch, MB-aligned 16..320 x 16..240, no B/reorder or unsupported geometry/color. Wave13 same independent one-IDR provider additionally Main/High CABAC 8-bit 420 and bounded right/bottom crop; no new registered direction nor CABAC inter/B claim. Wave14 existing low-delay sequence provider adds CABAC Main/High I/P exact one-reference profile, no B/reordered, weighted prediction or cropped sequence claim. Wave60 registered Main/High CABAC B2 non-reference display reorder, up to 32 pictures, progressive I420 25 fps, cropped and 320x240 verified; no weighted refs/pyramid/FMO."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "libopenh264",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:872",
+        "symbol": "ff_libopenh264_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Canonical H264 wire format, independent Rust rusty_h264 0.17.4 scalar no_std libm; constrained Baseline independent IDR, even limited geometry; no inter prediction, VUI, OpenH264 provider/API or CLI option parity Wave11 additional persistent H264 Constrained Baseline 25fps I/P profile, one reference/closed GOP8, fixed QP18, MB-aligned 16..320 x 16..240, <=32 frames/epoch, no B/reorder or VUI. Same source direction. Wave55 expands native H264 E with High CABAC GOP8 I/P 8-bit I420, fixed QP18 and 8x8 transform enabled in PPS; same diagnostic mapped wire direction, no additional upstream registration or OpenH264-specific parity. Wave56: native High CABAC single closed odd GOP3..17 with B1, one non-reference B between anchors, signed PTS and DTS. Same diagnostic mapped wire direction. Wave57 native Main CABAC B2, two non-reference B per anchor, single closed GOP; no additional upstream registration. Wave58 native High CABAC B2 multi-GOP7 (2/3 GOPs), global signed PTS/DTS and local reset POC. Wave59 native Main CABAC B2 multi-GOP7 (2/3 GOPs), global signed PTS/DTS and local reset POC; no additional upstream registration."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "opus",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:518",
+        "symbol": "ff_opus_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Pinned local MSRV-patched opus-rs 0.1.42 mono fullband CELT code 0, 48k, F32LE exact time, no stereo, SILK/hybrid or PLC, trim or encode"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "webp",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:391",
+        "symbol": "ff_webp_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Pinned image-webp 0.2.4 patched 64 Huffman group limit; single simple VP8L still RGB/RGBA, bounded shape, no VP8/VP8X/animation/metadata or compressed trailing-bit conformance Wave13 same registered provider direct simple one-chunk lossy VP8 WebP YUV420p8 BT.601 limited, no extended/animation/alpha/metadata; legacy VP8L unchanged."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "libwebp",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:832",
+        "symbol": "ff_libwebp_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Canonical WebP wire format, pinned image-webp 0.2.4 independent Rust reuse; simple VP8L RGB/RGBA lossless still, no libwebp wrapper or option parity"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "hevc",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:161",
+        "symbol": "ff_hevc_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED. Wave17: Main/Main10 bounded periodic closed GOP; fixed configuration and scoped AU framing Wave35: Main/Main10 progressive weighted multi-reference closed I/P GOP, <=3 short-term L0 references, strict cadence and sequence preflight. Wave52: Main/Main10 closed hierarchical GOP4 with signed PTS and genuine B-picture future references. Wave53: Main/Main10 closed GOP8 single-midpoint B-pyramid D, reorder depth2 (not full dyadic encoder schedule). Wave54: Main 8-bit fully dyadic closed GOP8 D, reorder depth3 with actual future refs, compatible with Wave51 encoder; no Main10 dyadic claim."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "vp9",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:382",
+        "symbol": "ff_vp9_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED. Wave17: Profile 0 and Profile 2 10/12-bit bounded still/I-P decode; encoder remains Profile 0 Wave35: Profile3 4:2:2 10-bit and 4:4:4 12-bit; Profile2 4:2:0 12-bit temporal ALTREF and show-existing decode; no 4:4:4 10-bit PixelId. Wave36: Profile1 8-bit 4:2:2 and 4:4:4 temporal ALTREF and show-existing decode."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "libvpx_vp9",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:827",
+        "symbol": "ff_libvpx_vp9_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Canonical VP9 via rusty_vp9 0.4.0 (not libvpx API/option parity), Profile 0 shown keyframes, YUV420p8 BT.601 limited, 16..512 axes, fixed qindex64 speed4, no inter/rate control or other profiles. Wave12 additional persistent I/P closed GOP8 Profile0 BT.601 limited at 25fps, even 16..320 x 16..240, 1..32 frames/epoch, qindex1 speed0, no lookahead, B/reorder or arbitrary streams. Wave61 native actual ALTREF group4 temporal E with hidden+shown superframes, show-existing, delayed output and short-tail flush; no additional upstream registration."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "aac",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:426",
+        "symbol": "ff_aac_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Pinned rust-motion-aacenc 1.3.0 with MSRV patch; AAC-LC mono/stereo F32LE all 13 standard clocks 7.35..96kHz, 1024-sample submissions; high fixed 256kbps/channel target; explicit priming SkipSamplesV1 and tail overlap. No other AAC object types, arbitrary block sizes, container gapless or bitrate/psychoacoustic parity. Target subject to normative per-AU cap."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "libmp3lame",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:802",
+        "symbol": "ff_libmp3lame_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Canonical MPEG1 Layer III via rusty_mp3 1.7.0 (not libmp3lame wrapper/API/option parity), CBR128 32/48kHz mono/stereo S16LE, finite 1152..96000 samples per epoch, exact coded timing and trim annotations, no VBR/muxing."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "libdav1d",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:785",
+        "symbol": "ff_libdav1d_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Canonical AV1 decoder via pinned strict/MSRV-patched fabric_av1 0.1.1 independent Rust (not libdav1d ABI/API/option parity), Main reduced still_picture 8-bit limited-range 420, even 16..640 x 16..480, single self-contained low-overhead OBU AU, no inter, render rescale or grain. Wave13 additional Main bounded low-delay I/P AV1 sequence, 25fps timed or untimed admitted header, even 16..320 x16..240, <=32 frames, both libaom and rav1e reference comparisons; no reorder/unsupported geometry/metadata. Wave14 both existing AV1 reduced-still and persistent I/P sequence providers also accept Main 10-bit YUV420p10LE with explicit low-delay profile; exact independent libaom/reference comparisons; no new registered direction/profile ID. Wave37: Named High 8-bit 4:4:4 hierarchical temporal profile, actual hidden references and show-existing; bounded GOP and geometry. Wave38: Named Professional 10-bit 4:2:2 hierarchical temporal profile, actual hidden references and show-existing; bounded GOP and geometry."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "vp8",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:379",
+        "symbol": "ff_vp8_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Direct elementary VP8 decoding via pinned image-webp VP8 module, not a WebP wrapper. Single shown keyframe version0, 8bit YUV420p BT.601 limited, declared geometry/partition checked, no interframes. Wave13 additional pure Rust fabric_vp8 0.1.3 persistent shown version0 I/P profile, 25fps, 16..320 x16..240 incl odd shapes, <=32 frames, no hidden/reordered pictures. RFC reference zero-fill entropy behavior, not exhaustive corrupt-payload rejection."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "ffv1",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:121",
+        "symbol": "ff_ffv1_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Pinned strict-patched codec_ffv1 0.1.0, bounded v0/v1 independent YUV420p8; configured v3 single-slice YUV420p8/420p10/422p10/444p16; strict v3 2x2 raster YUV420p8/420p10/422p10/444p16/RGB24/RGBA8 with CRC, bounded geometry and explicit extradata. No arbitrary slices/inter; not full row."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "ffv1",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:119",
+        "symbol": "ff_ffv1_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Pinned strict-patched codec_ffv1 0.1.0, bounded v0/v1 independent YUV420p8; configured v3 single-slice YUV420p8/420p10/422p10/444p16; strict v3 2x2 raster YUV420p8/420p10/422p10/444p16/RGB24/RGBA8 with CRC, bounded geometry and explicit extradata. No arbitrary slices/inter; not full row."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "libopus",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:809",
+        "symbol": "ff_libopus_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Canonical Opus via already pinned opus-rs 0.1.42 Rust, fullband mono/stereo CELT one frame code0, 48k F32LE 20ms, fixed 192 kb/s/channel CBR, explicit 120 leading/840 trailing skip, no stereo decoder or SILK/hybrid encoding and no container parity."
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "vp9_superframe_split",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:79",
+        "symbol": "ff_vp9_superframe_split_bsf"
+      },
+      "native_status": "IMPLEMENTED_SUBSET",
+      "note": "Native zero-copy atomic bounded VP9 index split; 1..8 frames and 1..4-byte LE sizes, exact extent required when index markers match. Nonindexed packet passthrough. Preserve inherited DTS/duration/position/flags; hidden pictures clear PTS, shown retain it. No entropy decode, opaque annotations on split rejected."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "mpeg1video",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:207",
+        "symbol": "ff_mpeg1video_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native independent MPEG-1 intra single I picture sequence YUV420p8; MB-aligned 16..256 axes, 25fps square pixels, limited range, independent per-frame DCT/quantization and one slice per MB row; no P/B, decode, rate control or arbitrary timestamps."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "mpeg2video",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:209",
+        "symbol": "ff_mpeg2video_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native independent MPEG-2 Main@High progressive single I picture sequence YUV420p8; MB-aligned 16..256 axes, 25fps square pixels, limited range, per-frame DCT/quantization and one slice per MB row; no P/B, decode or arbitrary timestamps."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "ac3",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:431",
+        "symbol": "ff_ac3_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Patched exact oxideav-ac3 0.0.11 Rust; bsid8, 32/44.1/48kHz mono/stereo no LFE, aligned CRC-checked full 1536-sample syncframe; S16 backend precision converted to F32LE, persistent state and explicit coded timing, no 5.1/7.1/Atmos. Wave58 qualifies lower clocks; encoder scope unchanged. Wave60 named 48kHz 5.0(side)/5.1(side) decode, explicit canonical speaker order, 384/640 kbps, LFE verified; no surround encode claim. Wave61 lower 32/44.1kHz side-surround D with E-AC-3 44.1kHz 5.1 excluded after failed SNR. No surround E claim."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "ac3",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:430",
+        "symbol": "ff_ac3_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Patched exact oxideav-ac3 0.0.11 Rust with bounded reused exponent anchor correction; mono only 48k S16LE 384kbps, exact 1536 submissions, 256 leading/1280 trailing skip and coded clock. Stereo explicitly excluded after differential failure. Wave59 expands encoder to 32/44.1kHz for existing channel profiles, fixed floor 44.1kHz frame size/effective ~383.578 kbps; no exact 384000 claim."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "eac3",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:472",
+        "symbol": "ff_eac3_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Exact patched oxideav-ac3 0.0.11 Rust, bsid16 independent substream0 six blocks, mono/stereo 32/44.1/48kHz no LFE, aligned CRC2 checked, 1536 samples F32LE from S16 precision, no dependent substreams or broad profiles. Wave58 qualifies lower clocks; encoder scope unchanged. Wave60 named 48kHz 5.0(side)/5.1(side) decode, explicit canonical speaker order, 384/640 kbps, LFE verified; no surround encode claim. Wave61 lower 32/44.1kHz side-surround D with E-AC-3 44.1kHz 5.1 excluded after failed SNR. No surround E claim."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "eac3",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:471",
+        "symbol": "ff_eac3_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Exact patched oxideav-ac3 0.0.11 Rust, independent six-block AHT mono/stereo, 48k S16LE 384kbps, 256 leading/1280 trailing skip and coded timing, no general EAC3/Atmos/profile/transport claim. Wave59 expands encoder to 32/44.1kHz for existing channel profiles, fixed floor 44.1kHz frame size/effective ~383.578 kbps; no exact 384000 claim."
+    },
+    {
+      "observed_source": {
+        "family": "parser",
+        "name": "h264",
+        "operation": "parse",
+        "source": "libavcodec/parsers.c:58",
+        "symbol": "ff_h264_parser"
+      },
+      "native_status": "IMPLEMENTED_SUBSET",
+      "note": "Bounded native byte-preserving Annex-B AU framing (3/4-byte start codes), constrained Baseline SPS/PPS IDs and identical config within epoch, optional AUD/prefix SEI, IDR/I and P one slice starting MB0; no entropy conformance, POC or geometry metadata validation, no timing invented."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s24be",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:592",
+        "symbol": "ff_pcm_s24be_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native packed PCM wire-order transform over existing typed little-endian host samples; unsigned PCM flips sign bit, big-endian lane reversal, exact sample payload/clock. No new internal sample descriptor or audio conversion claim."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s24be",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:593",
+        "symbol": "ff_pcm_s24be_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native packed PCM wire-order transform over existing typed little-endian host samples; unsigned PCM flips sign bit, big-endian lane reversal, exact sample payload/clock. No new internal sample descriptor or audio conversion claim."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s32be",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:600",
+        "symbol": "ff_pcm_s32be_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native packed PCM wire-order transform over existing typed little-endian host samples; unsigned PCM flips sign bit, big-endian lane reversal, exact sample payload/clock. No new internal sample descriptor or audio conversion claim."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s32be",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:601",
+        "symbol": "ff_pcm_s32be_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native packed PCM wire-order transform over existing typed little-endian host samples; unsigned PCM flips sign bit, big-endian lane reversal, exact sample payload/clock. No new internal sample descriptor or audio conversion claim."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_f32be",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:569",
+        "symbol": "ff_pcm_f32be_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native packed PCM wire-order transform over existing typed little-endian host samples; unsigned PCM flips sign bit, big-endian lane reversal, exact sample payload/clock. No new internal sample descriptor or audio conversion claim."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_f32be",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:570",
+        "symbol": "ff_pcm_f32be_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native packed PCM wire-order transform over existing typed little-endian host samples; unsigned PCM flips sign bit, big-endian lane reversal, exact sample payload/clock. No new internal sample descriptor or audio conversion claim."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_f64be",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:573",
+        "symbol": "ff_pcm_f64be_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native packed PCM wire-order transform over existing typed little-endian host samples; unsigned PCM flips sign bit, big-endian lane reversal, exact sample payload/clock. No new internal sample descriptor or audio conversion claim."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_f64be",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:574",
+        "symbol": "ff_pcm_f64be_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native packed PCM wire-order transform over existing typed little-endian host samples; unsigned PCM flips sign bit, big-endian lane reversal, exact sample payload/clock. No new internal sample descriptor or audio conversion claim."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_u16le",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:615",
+        "symbol": "ff_pcm_u16le_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native packed PCM wire-order transform over existing typed little-endian host samples; unsigned PCM flips sign bit, big-endian lane reversal, exact sample payload/clock. No new internal sample descriptor or audio conversion claim."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_u16le",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:616",
+        "symbol": "ff_pcm_u16le_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native packed PCM wire-order transform over existing typed little-endian host samples; unsigned PCM flips sign bit, big-endian lane reversal, exact sample payload/clock. No new internal sample descriptor or audio conversion claim."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_u16be",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:613",
+        "symbol": "ff_pcm_u16be_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native packed PCM wire-order transform over existing typed little-endian host samples; unsigned PCM flips sign bit, big-endian lane reversal, exact sample payload/clock. No new internal sample descriptor or audio conversion claim."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_u16be",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:614",
+        "symbol": "ff_pcm_u16be_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native packed PCM wire-order transform over existing typed little-endian host samples; unsigned PCM flips sign bit, big-endian lane reversal, exact sample payload/clock. No new internal sample descriptor or audio conversion claim."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_u24le",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:619",
+        "symbol": "ff_pcm_u24le_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native packed PCM wire-order transform over existing typed little-endian host samples; unsigned PCM flips sign bit, big-endian lane reversal, exact sample payload/clock. No new internal sample descriptor or audio conversion claim."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_u24le",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:620",
+        "symbol": "ff_pcm_u24le_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native packed PCM wire-order transform over existing typed little-endian host samples; unsigned PCM flips sign bit, big-endian lane reversal, exact sample payload/clock. No new internal sample descriptor or audio conversion claim."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_u24be",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:617",
+        "symbol": "ff_pcm_u24be_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native packed PCM wire-order transform over existing typed little-endian host samples; unsigned PCM flips sign bit, big-endian lane reversal, exact sample payload/clock. No new internal sample descriptor or audio conversion claim."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_u24be",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:618",
+        "symbol": "ff_pcm_u24be_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native packed PCM wire-order transform over existing typed little-endian host samples; unsigned PCM flips sign bit, big-endian lane reversal, exact sample payload/clock. No new internal sample descriptor or audio conversion claim."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_u32le",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:623",
+        "symbol": "ff_pcm_u32le_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native packed PCM wire-order transform over existing typed little-endian host samples; unsigned PCM flips sign bit, big-endian lane reversal, exact sample payload/clock. No new internal sample descriptor or audio conversion claim."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_u32le",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:624",
+        "symbol": "ff_pcm_u32le_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native packed PCM wire-order transform over existing typed little-endian host samples; unsigned PCM flips sign bit, big-endian lane reversal, exact sample payload/clock. No new internal sample descriptor or audio conversion claim."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_u32be",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:621",
+        "symbol": "ff_pcm_u32be_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native packed PCM wire-order transform over existing typed little-endian host samples; unsigned PCM flips sign bit, big-endian lane reversal, exact sample payload/clock. No new internal sample descriptor or audio conversion claim."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_u32be",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:622",
+        "symbol": "ff_pcm_u32be_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native packed PCM wire-order transform over existing typed little-endian host samples; unsigned PCM flips sign bit, big-endian lane reversal, exact sample payload/clock. No new internal sample descriptor or audio conversion claim."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "mpeg1video",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:208",
+        "symbol": "ff_mpeg1video_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native single I-picture elementary sequence, one slice/MB row, YUV420p8 16..256 MB-aligned, 25Hz square pixel limited range, default/custom matrix and bounded table-zero EOB/escape and five short VLCs. Independent IDCT reference tested; no P/B or full VLC conformance."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "mpeg2video",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:210",
+        "symbol": "ff_mpeg2video_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED. Wave17: bounded progressive I-picture; both intra VLC tables and linear/nonlinear quantizer updates"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pam",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:248",
+        "symbol": "ff_pam_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native P7 PAM single image Gray8/RGB24/RGBA8 straight alpha, MAXVAL255, exact header/raster size, no higher depth or other tuple types."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pam",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:247",
+        "symbol": "ff_pam_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native P7 PAM single image Gray8/RGB24/RGBA8 straight alpha, MAXVAL255, exact header/raster size, no higher depth or other tuple types."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s8",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:580",
+        "symbol": "ff_pcm_s8_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native packed signed S8 wire mapping exact XOR 0x80 into existing U8 typed sample lane, mono/stereo, no float conversion."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s64le",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:608",
+        "symbol": "ff_pcm_s64le_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native exact 64-bit signed samples, new true S64Le host lane and SampleValue::I64, packed signed LE/BE wire transforms, no float conversion or new C ABI guarantee."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s64be",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:606",
+        "symbol": "ff_pcm_s64be_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native exact 64-bit signed samples, new true S64Le host lane and SampleValue::I64, packed signed LE/BE wire transforms, no float conversion or new C ABI guarantee."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_yamaha",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:717",
+        "symbol": "ff_adpcm_yamaha_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native Yamaha 4-bit differential coding, mono/stereo S16LE, epoch-persistent per-lane predictor/step, explicit sample count and known clock, byte-aligned complete lanes. Encoder independently cross-read with RMSE threshold."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s8",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:581",
+        "symbol": "ff_pcm_s8_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native packed signed S8 wire mapping exact XOR 0x80 into existing U8 typed sample lane, mono/stereo, no float conversion."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s64le",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:609",
+        "symbol": "ff_pcm_s64le_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native exact 64-bit signed samples, new true S64Le host lane and SampleValue::I64, packed signed LE/BE wire transforms, no float conversion or new C ABI guarantee."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s64be",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:607",
+        "symbol": "ff_pcm_s64be_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native exact 64-bit signed samples, new true S64Le host lane and SampleValue::I64, packed signed LE/BE wire transforms, no float conversion or new C ABI guarantee."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_yamaha",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:718",
+        "symbol": "ff_adpcm_yamaha_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native Yamaha 4-bit differential coding, mono/stereo S16LE, epoch-persistent per-lane predictor/step, explicit sample count and known clock, byte-aligned complete lanes. Encoder independently cross-read with RMSE threshold."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ima_dk4",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:676",
+        "symbol": "ff_adpcm_ima_dk4_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native IMA Duck DK4 independent mono/stereo WAV MS-style header, MSB-first nibbles, integer single-product delta and bounded blocks, exact S16LE sample clock. No encoder/container decoder."
+    },
+    {
+      "observed_source": {
+        "family": "parser",
+        "name": "hevc",
+        "operation": "parse",
+        "source": "libavcodec/parsers.c:59",
+        "symbol": "ff_hevc_parser"
+      },
+      "native_status": "IMPLEMENTED_SUBSET",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED. Wave17: Main/Main10 bounded periodic closed GOP; fixed configuration and scoped AU framing"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pbm",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:250",
+        "symbol": "ff_pbm_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s16be_planar",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:587",
+        "symbol": "ff_pcm_s16be_planar_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s16le_planar",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:591",
+        "symbol": "ff_pcm_s16le_planar_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s24le_planar",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:599",
+        "symbol": "ff_pcm_s24le_planar_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s32le_planar",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:605",
+        "symbol": "ff_pcm_s32le_planar_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s8_planar",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:583",
+        "symbol": "ff_pcm_s8_planar_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "sunrast",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:332",
+        "symbol": "ff_sunrast_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "xbm",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:405",
+        "symbol": "ff_xbm_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pbm",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:249",
+        "symbol": "ff_pbm_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s16be_planar",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:586",
+        "symbol": "ff_pcm_s16be_planar_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s16le_planar",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:590",
+        "symbol": "ff_pcm_s16le_planar_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s24le_planar",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:598",
+        "symbol": "ff_pcm_s24le_planar_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s32le_planar",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:604",
+        "symbol": "ff_pcm_s32le_planar_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s8_planar",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:582",
+        "symbol": "ff_pcm_s8_planar_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "sunrast",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:331",
+        "symbol": "ff_sunrast_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "xbm",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:404",
+        "symbol": "ff_xbm_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s24daud",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:595",
+        "symbol": "ff_pcm_s24daud_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_vidc",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:626",
+        "symbol": "ff_pcm_vidc_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pgmyuv",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:260",
+        "symbol": "ff_pgmyuv_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "xwd",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:411",
+        "symbol": "ff_xwd_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pcm_s24daud",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:594",
+        "symbol": "ff_pcm_s24daud_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pgmyuv",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:259",
+        "symbol": "ff_pgmyuv_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "xwd",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:410",
+        "symbol": "ff_xwd_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ima_alp",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:667",
+        "symbol": "ff_adpcm_ima_alp_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ima_amv",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:665",
+        "symbol": "ff_adpcm_ima_amv_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "bitpacked",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:67",
+        "symbol": "ff_bitpacked_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "text",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:748",
+        "symbol": "ff_text_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ima_alp",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:668",
+        "symbol": "ff_adpcm_ima_alp_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ima_amv",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:666",
+        "symbol": "ff_adpcm_ima_amv_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "bitpacked",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:68",
+        "symbol": "ff_bitpacked_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "text",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:747",
+        "symbol": "ff_text_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Specific Linux draft profile; not complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ima_ws",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:697",
+        "symbol": "ff_adpcm_ima_ws_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Westwood IMA bounded Linux mono/stereo elementary codec; no AUD mux/demux or complete upstream row"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ima_ws",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:696",
+        "symbol": "ff_adpcm_ima_ws_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Westwood IMA bounded Linux mono/stereo elementary codec; no AUD mux/demux or complete upstream row"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ima_apm",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:670",
+        "symbol": "ff_adpcm_ima_apm_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded Linux native elementary codec profile; not a complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ima_smjpeg",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:693",
+        "symbol": "ff_adpcm_ima_smjpeg_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded Linux native elementary codec profile; not a complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "wbmp",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:388",
+        "symbol": "ff_wbmp_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded Linux native elementary codec profile; not a complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ima_apm",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:671",
+        "symbol": "ff_adpcm_ima_apm_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded Linux native elementary codec profile; not a complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "wbmp",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:389",
+        "symbol": "ff_wbmp_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded Linux native elementary codec profile; not a complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ct",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:650",
+        "symbol": "ff_adpcm_ct_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded Linux native elementary codec profile; not a complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ima_oki",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:686",
+        "symbol": "ff_adpcm_ima_oki_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded Linux native elementary codec profile; not a complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "xpm",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:409",
+        "symbol": "ff_xpm_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded Linux native elementary codec profile; not a complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ima_iss",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:682",
+        "symbol": "ff_adpcm_ima_iss_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded Linux native elementary codec profile; not a complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "alias_pix",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:40",
+        "symbol": "ff_alias_pix_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded Linux native elementary codec profile; not a complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "vbn",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:360",
+        "symbol": "ff_vbn_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded Linux native elementary codec profile; not a complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "alias_pix",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:39",
+        "symbol": "ff_alias_pix_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded Linux native elementary codec profile; not a complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "vbn",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:359",
+        "symbol": "ff_vbn_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded Linux native elementary codec profile; not a complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_4xm",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:641",
+        "symbol": "ff_adpcm_4xm_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded Linux native elementary codec profile; not a complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ima_acorn",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:664",
+        "symbol": "ff_adpcm_ima_acorn_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded Linux native elementary codec profile; not a complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "dpx",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:98",
+        "symbol": "ff_dpx_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded Linux native elementary codec profile; not a complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "v210x",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:357",
+        "symbol": "ff_v210x_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded Linux native elementary codec profile; not a complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "dpx",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:97",
+        "symbol": "ff_dpx_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded Linux native elementary codec profile; not a complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ima_apc",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:669",
+        "symbol": "ff_adpcm_ima_apc_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded Linux native elementary codec profile; not a complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ima_ssi",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:691",
+        "symbol": "ff_adpcm_ima_ssi_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded Linux native elementary codec profile; not a complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "avui",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:63",
+        "symbol": "ff_avui_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded Linux native elementary codec profile; not a complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "fits",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:126",
+        "symbol": "ff_fits_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded Linux native elementary codec profile; not a complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "avui",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:62",
+        "symbol": "ff_avui_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded Linux native elementary codec profile; not a complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "fits",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:125",
+        "symbol": "ff_fits_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded Linux native elementary codec profile; not a complete upstream row or VERIFIED"
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "av1_metadata",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:32",
+        "symbol": "ff_av1_metadata_bsf"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded parser or BSF profile; not a decoder/encoder, not a complete upstream row or VERIFIED. remove_extradata source registration maps to remove_extra runtime name."
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "chomp",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:33",
+        "symbol": "ff_chomp_bsf"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded parser or BSF profile; not a decoder/encoder, not a complete upstream row or VERIFIED. remove_extradata source registration maps to remove_extra runtime name."
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "extract_extradata",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:43",
+        "symbol": "ff_extract_extradata_bsf"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded parser or BSF profile; not a decoder/encoder, not a complete upstream row or VERIFIED. remove_extradata source registration maps to remove_extra runtime name."
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "remove_extradata",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:67",
+        "symbol": "ff_remove_extradata_bsf"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded parser or BSF profile; not a decoder/encoder, not a complete upstream row or VERIFIED. remove_extradata source registration maps to remove_extra runtime name."
+    },
+    {
+      "observed_source": {
+        "family": "parser",
+        "name": "av1",
+        "operation": "parse",
+        "source": "libavcodec/parsers.c:31",
+        "symbol": "ff_av1_parser"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded parser or BSF profile; not a decoder/encoder, not a complete upstream row or VERIFIED. remove_extradata source registration maps to remove_extra runtime name."
+    },
+    {
+      "observed_source": {
+        "family": "parser",
+        "name": "dca",
+        "operation": "parse",
+        "source": "libavcodec/parsers.c:38",
+        "symbol": "ff_dca_parser"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded parser or BSF profile; not a decoder/encoder, not a complete upstream row or VERIFIED. remove_extradata source registration maps to remove_extra runtime name."
+    },
+    {
+      "observed_source": {
+        "family": "parser",
+        "name": "h263",
+        "operation": "parse",
+        "source": "libavcodec/parsers.c:57",
+        "symbol": "ff_h263_parser"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded parser or BSF profile; not a decoder/encoder, not a complete upstream row or VERIFIED. remove_extradata source registration maps to remove_extra runtime name."
+    },
+    {
+      "observed_source": {
+        "family": "parser",
+        "name": "mpeg4video",
+        "operation": "parse",
+        "source": "libavcodec/parsers.c:69",
+        "symbol": "ff_mpeg4video_parser"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded parser or BSF profile; not a decoder/encoder, not a complete upstream row or VERIFIED. remove_extradata source registration maps to remove_extra runtime name."
+    },
+    {
+      "observed_source": {
+        "family": "parser",
+        "name": "opus",
+        "operation": "parse",
+        "source": "libavcodec/parsers.c:72",
+        "symbol": "ff_opus_parser"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded parser or BSF profile; not a decoder/encoder, not a complete upstream row or VERIFIED. remove_extradata source registration maps to remove_extra runtime name."
+    },
+    {
+      "observed_source": {
+        "family": "parser",
+        "name": "vp8",
+        "operation": "parse",
+        "source": "libavcodec/parsers.c:86",
+        "symbol": "ff_vp8_parser"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded parser or BSF profile; not a decoder/encoder, not a complete upstream row or VERIFIED. remove_extradata source registration maps to remove_extra runtime name."
+    },
+    {
+      "observed_source": {
+        "family": "parser",
+        "name": "vp9",
+        "operation": "parse",
+        "source": "libavcodec/parsers.c:87",
+        "symbol": "ff_vp9_parser"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded parser or BSF profile; not a decoder/encoder, not a complete upstream row or VERIFIED. remove_extradata source registration maps to remove_extra runtime name."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "libvpx_vp8",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:825",
+        "symbol": "ff_libvpx_vp8_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native VP8 shown intra keyframe encode via pinned oxideav-vp8 0.2.7, fixed qindex8, bounded 8-bit I420; mapped by algorithm, not libvpx ABI or option parity. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "mpeg4",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:212",
+        "symbol": "ff_mpeg4_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Independent oxideav-mpeg4video 0.1.8 progressive rectangular self-contained single I picture, baseline 8-bit I420, bounded macroblock aligned geometry. Specific Linux draft profile, not full upstream row or VERIFIED. Wave36: ASP QPEL I/P/B profile, independently generated reference quarter_sample=true; no 4MV-specific conformance claim. Wave37: Progressive ASP default MPEG quant matrices, half-pel I/P/B, no custom matrices/QPEL/GMC/interlace."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "mpeg4",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:211",
+        "symbol": "ff_mpeg4_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Independent oxideav-mpeg4video 0.1.8 progressive rectangular I-only self-contained elementary packet, fixed quantizer 5. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "h263",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:146",
+        "symbol": "ff_h263_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Independent oxideav-h263 0.0.10 baseline single I picture, standard subQCIF/QCIF/CIF, 8-bit I420. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "h263",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:145",
+        "symbol": "ff_h263_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Independent oxideav-h263 0.0.10 baseline self-contained I, fixed quantizer 5 and standard geometry. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "wavpack",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:547",
+        "symbol": "ff_wavpack_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Pinned oxideav-wavpack 0.0.4 with native strict block adapter, mono/stereo and named surround integer PCM16/24/32 44.1/48kHz; F32LE mono/stereo + canonical surround 3.0/quad/5.0(back)/5.1(back)/6.1/7.1 within qualified block subset; Wave48 qualified actual low anchors 0–24, 34 prior valid rejects recovered, no full FLOAT_DATA/hybrid/container claim."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "wavpack",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:546",
+        "symbol": "ff_wavpack_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Pinned oxideav-wavpack 0.0.4 with native strict block adapter, mono/stereo and named surround integer PCM16/24/32 44.1/48kHz; F32LE mono/stereo + canonical surround 3.0/quad/5.0(back)/5.1(back)/6.1/7.1 within qualified block subset; Wave48 qualified actual low anchors 0–24, 34 prior valid rejects recovered, no full FLOAT_DATA/hybrid/container claim."
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "h264_metadata",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:45",
+        "symbol": "ff_h264_metadata_bsf"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded self-contained single-IDR single-slice Annex B AUD pass/insert/remove (existing AUD insert rejected); no general metadata parity. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "hevc_metadata",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:49",
+        "symbol": "ff_hevc_metadata_bsf"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded self-contained single-IDR single-slice Annex B AUD pass/insert/remove; no general metadata parity. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "filter_units",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:44",
+        "symbol": "ff_filter_units_bsf"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Explicit AVC/HEVC SEI-only removal from narrow Annex B IDR packets, intentional metadata removal; no arbitrary NAL selector. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "libx265",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:836",
+        "symbol": "ff_libx265_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Independent oxideav-h265 0.0.15 Main 8-bit I420 aligned bounded IDR intra encode, fixed QP12; maps algorithm only, not libx265 option/ABI parity. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "ape",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:442",
+        "symbol": "ff_ape_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Pinned oxideav-ape0.0.4 native APE3990 D, flags0, all five compression modes 1000..5000, U8/S16LE/S24LE mono/stereo 44.1/48kHz, offset0 aligned bounded packets <=32768 frames/2MiB, CRC. Qualification-only synthetic carrier E, no runtime E/container claim. Wave51 high clocks 88.2/96/176.4/192kHz and bounded aligned 73728-block packets, not arbitrary streaming."
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "mov2textsub",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:60",
+        "symbol": "ff_mov2textsub_bsf"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Strict UTF8 non-empty plain subtitle framing, strips 16-bit length only, rejects styling/trailer. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "text2movsub",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:72",
+        "symbol": "ff_text2movsub_bsf"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Strict UTF8 non-empty plain subtitle framing, prefixes length. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "mpeg2_metadata",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:58",
+        "symbol": "ff_mpeg2_metadata_bsf"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded MPEG2 progressive single-I sequence and GOP picture, sets 4:3 or 16:9 DAR nibble only. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "dca",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:459",
+        "symbol": "ff_dca_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native oxideav-dts0.0.2 bounded DTS Core Raw BE 24/32/48kHz mono/stereo 768 kbps 512-sample frames to S32LE, persistent unnormalized decode; source dca maps runtime dts, no DTS-HD or full decoder parity. Specific Linux draft profile, not full upstream row or VERIFIED. Wave56: named no-LFE quad(side) 48kHz and 5.0(side) 32kHz at 1536kbit/s, canonical channel order FL,FR,(FC),SL,SR. 48kHz 5.0 not admitted. Wave57 adds named quad(side) at 32kHz 1536kbit/s, no new registration."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "theora",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:340",
+        "symbol": "ff_theora_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native oxideav-theora0.0.12 independent Theora 3.2.1 I/P D, macroblock-aligned I420, 25fps and explicit headers/extradata. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "libtheora",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:819",
+        "symbol": "ff_libtheora_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native oxideav-theora0.0.12 bounded I420 Theora 3.2.1 intra encode fixed q63, explicit headers, algorithm not libtheora ABI/option parity. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "pcm_rechunk",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:64",
+        "symbol": "ff_pcm_rechunk_bsf"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "PCM16LE mono/stereo no-padding fixed sample rechunk, contiguous anchored sample clock, carry and terminal tail, bounded packets. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "dca",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:458",
+        "symbol": "ff_dca_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native oxideav-dts Core raw BE 24/32/48kHz mono/stereo 768kbit/s fixed 512 sample S32LE input with bounded lookahead/drain. No DTS-HD. Specific Linux draft profile, not full upstream row or VERIFIED. Wave56: named no-LFE quad(side) 48kHz and 5.0(side) 32kHz at 1536kbit/s, canonical channel order FL,FR,(FC),SL,SR. 48kHz 5.0 not admitted. Wave57 adds named quad(side) at 32kHz 1536kbit/s, no new registration."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "vorbis",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:543",
+        "symbol": "ff_vorbis_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native oxideav-vorbis Vorbis I bounded whole-stream F32LE 44.1/48k mono/stereo, fixed 512/512 blocks and raw packets plus Xiph configuration, no mux claim. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "opus_metadata",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:63",
+        "symbol": "ff_opus_metadata_bsf"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Mapping-family-zero OpusHead signed gain replacement; payload unchanged. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "vp9_metadata",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:76",
+        "symbol": "ff_vp9_metadata_bsf"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Profile0 shown keyframe color space and range rewrite; no superframes or inter. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "libvvenc",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:829",
+        "symbol": "ff_libvvenc_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native oxideav-h2660.0.10 independent 64x64 YUV420p10LE transform-intra IDR at QP12; algorithm mapping only, not libvvenc ABI/option parity or normative Main10 profile. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "vvc",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:387",
+        "symbol": "ff_vvc_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Actual oxideav-h2660.0.10 reconstruction of independent 64x64 YUV420p10LE Wave29 canonical VPS/SPS/PPS/PH/IDR_N_LP access units with exact parameter prefix, bounded packet, cross-decoded native synthetic streams against FFmpeg9.1; no arbitrary external encoder or inter. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "parser",
+        "name": "mlp",
+        "operation": "parse",
+        "source": "libavcodec/parsers.c:68",
+        "symbol": "ff_mlp_parser"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded native raw MLP and TrueHD access unit framing starting at major sync, word extent/signature/CRC/directory checks, fixed profile, sample clock; alias truehd, one FFmpeg registration; no audio decoder. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "parser",
+        "name": "vvc",
+        "operation": "parse",
+        "source": "libavcodec/parsers.c:88",
+        "symbol": "ff_vvc_parser"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Canonical Wave29 independent 64x64 VPS/SPS/PPS/PH/IDR AU framing, exact chunk boundaries and byte offsets, no entropy or broader profile claim. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "vp9_superframe",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:78",
+        "symbol": "ff_vp9_superframe_bsf"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native VP9 profile0 hidden plus shown packet merge, max seven hidden and one shown, fixed clock constraints and bounded charged payload. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "prores",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:272",
+        "symbol": "ff_prores_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native oxideav-prores0.1.1 bounded progressive 422 10-bit raw frame decode, exact input extent/header/slices, explicit timing; no alpha/RAW/interlace. Specific Linux draft profile, not full upstream row or VERIFIED. Wave48: aligned progressive version1 4:4:4 12-bit no-alpha; native genuine low bits, independent FFmpeg 10-bit converted comparison; no full 12-bit normative conformance. Wave49: progressive 4:4:4 alpha16, aligned dimensions, exact native alpha roundtrip, normalized external 10bit evidence only; not normative 16bit color bitstream."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "prores",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:271",
+        "symbol": "ff_prores_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native oxideav-prores0.1.1 bounded progressive YUV422P10LE raw frame encode, fixed QI2 and unspecified color signalling; no normative HQ bitrate certification. Specific Linux draft profile, not full upstream row or VERIFIED. Wave48: aligned progressive version1 4:4:4 12-bit no-alpha; native genuine low bits, independent FFmpeg 10-bit converted comparison; no full 12-bit normative conformance. Wave49: progressive 4:4:4 alpha16, aligned dimensions, exact native alpha roundtrip, normalized external 10bit evidence only; not normative 16bit color bitstream."
+    },
+    {
+      "observed_source": {
+        "family": "parser",
+        "name": "flac",
+        "operation": "parse",
+        "source": "libavcodec/parsers.c:49",
+        "symbol": "ff_flac_parser"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Bounded native raw FLAC frame sequence parser validates rolling CRC candidate endpoints with native strict decoder syntax, supplied 16/24/32bit mono/stereo format, explicit clock; no container metadata. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "parser",
+        "name": "vorbis",
+        "operation": "parse",
+        "source": "libavcodec/parsers.c:84",
+        "symbol": "ff_vorbis_parser"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Packet-aligned Vorbis I, explicit Xiph config, bounded setup parser and coded overlap duration; first packet priming zero, no trim/mux timing. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "mpeg4_unpack_bframes",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:59",
+        "symbol": "ff_mpeg4_unpack_bframes_bsf"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native MPEG4 rectangular 25Hz packed P+B followed by N-VOP dummy replacement; exact packet payload, no DivX marker rewrite or multi-B. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "jpeg2000",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:184",
+        "symbol": "ff_jpeg2000_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native reversible single-tile/layer raw J2K RGB24 16–128 dimensions with bounded header preflight; no JP2/lossy/other color profile. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "jpeg2000",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:183",
+        "symbol": "ff_jpeg2000_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native reversible raw J2K lossless RGB24 independent pictures no MCT. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "h261",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:144",
+        "symbol": "ff_h261_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native QCIF/CIF 8-bit I420 complete intra GOB/macroblocks; no inter/Annex D. Specific Linux draft profile, not full upstream row or VERIFIED. Wave35: Persistent QCIF/CIF I/P decoder, strict complete intra anchors, 30000/1001 fps."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "h261",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:143",
+        "symbol": "ff_h261_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native QCIF/CIF 8-bit I420 independent intra fixed quantizer 3; no inter. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "parser",
+        "name": "prores",
+        "operation": "parse",
+        "source": "libavcodec/parsers.c:73",
+        "symbol": "ff_prores_parser"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native progressive 422 version0 alpha-free extent/header/slice framing, fixed geometry, no entropy or raw container demux. Specific Linux draft profile, not full upstream row or VERIFIED. Wave48: aligned progressive version1 4:4:4 12-bit no-alpha; native genuine low bits, independent FFmpeg 10-bit converted comparison; no full 12-bit normative conformance. Wave49: progressive 4:4:4 alpha16, aligned dimensions, exact native alpha roundtrip, normalized external 10bit evidence only; not normative 16bit color bitstream."
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "prores_metadata",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:66",
+        "symbol": "ff_prores_metadata_bsf"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native progressive 422 version0 color P/T/M header metadata rewrite, packet timing preserved, no pixel conversion. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "libgsm",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:790",
+        "symbol": "ff_libgsm_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native oxideav-gsm0.0.10 GSM FR 8kHz mono S16LE 160-sample frames to raw 33-byte packet, persistent state; algorithm mapped only, no libgsm ABI or GSM decode. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "parser",
+        "name": "h261",
+        "operation": "parse",
+        "source": "libavcodec/parsers.c:56",
+        "symbol": "ff_h261_parser"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native byte-aligned H261 elementary picture boundaries QCIF/CIF, fixed shape, full intra GOB completeness, no invented clock. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "parser",
+        "name": "jpeg2000",
+        "operation": "parse",
+        "source": "libavcodec/parsers.c:62",
+        "symbol": "ff_jpeg2000_parser"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native raw single-tile fixed-shape J2K codestream framing via marker/Psot extent, no JP2 or entropy decoding. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "libgsm",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:791",
+        "symbol": "ff_libgsm_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native oxideav-gsm0.0.10 explicit named libgsm-compatible GSM FR 8kHz mono decode. Exact live libgsm oracle only; FFmpeg internal gsm differs on full-scale noise and randomized fields, no internal parity. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_psx",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:703",
+        "symbol": "ff_adpcm_psx_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native PSX ADPCM mono raw aligned 16-byte blocks, flag zero, fixed predictor and unclipped history; no loop/multichannel or VAG container claim. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "parser",
+        "name": "gsm",
+        "operation": "parse",
+        "source": "libavcodec/parsers.c:55",
+        "symbol": "ff_gsm_parser"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native raw GSM FR 33-byte frame with fixed 160 sample clock, alignment and frame magic. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "jpegapp",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:52",
+        "symbol": "ff_jpegapp_bsf"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native baseline single-scan JPEG insertion of one APP1–APP15 sidecar segment after SOI, no multiple records. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_xa",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:715",
+        "symbol": "ff_adpcm_xa_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native canonical 4-bit CD-XA sector audio payload, 18.9/37.8 kHz mono/stereo with duplicated parameter validation; no container claim. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "parser",
+        "name": "mjpeg",
+        "operation": "parse",
+        "source": "libavcodec/parsers.c:67",
+        "symbol": "ff_mjpeg_parser"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native fixed-shape baseline single-scan self-contained JPEG marker framing; no progressive, entropy decoding or invented clock. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "mjpeg2jpeg",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:56",
+        "symbol": "ff_mjpeg2jpeg_bsf"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native fixed AVI1 abbreviated baseline single-scan JPEG expansion using standard Annex K tables; no optimized Huffman data or field-pair support. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "parser",
+        "name": "sbc",
+        "operation": "parse",
+        "source": "libavcodec/parsers.c:80",
+        "symbol": "ff_sbc_parser"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native standard SBC 0x9c elementary frame boundary/CRC with rate/channel/frame geometry; no mSBC, codec decode or encode. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "mjpega_dump_header",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:57",
+        "symbol": "ff_mjpega_dump_header_bsf"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Runtime name mjpegadump; native insertion of one fixed MJPEG-A APP1 header with exact offsets in a validated single baseline frame; no field pairs or arbitrary variants. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_swf",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:711",
+        "symbol": "ff_adpcm_swf_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native 4-bit independent anchored 4096-sample group; mono/stereo 11025/22050/44100Hz S16LE. No FLV container support. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_adx",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:643",
+        "symbol": "ff_adpcm_adx_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native ADX v3 fixed 500Hz predictor, 18-byte blocks with 32 samples, 8–48k tested mono/stereo. No runtime container/header/EOF or encryption. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "ass",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:725",
+        "symbol": "ff_ass_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native elementary canonical UTF8 ASS v4+ event transport, default style header, read order preserved, no arbitrary styles or rendering. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "cinepak",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:81",
+        "symbol": "ff_cinepak_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native pinned oxideav-cinepak0.0.3 single-strip intra RGB24 16–128 four-aligned dimensions, full V1/V4 codebooks and indexed vectors; no inter/gray/container. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_swf",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:710",
+        "symbol": "ff_adpcm_swf_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native 4-bit independent anchored 4096-sample group; mono/stereo 11025/22050/44100Hz S16LE. No FLV container support. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_adx",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:642",
+        "symbol": "ff_adpcm_adx_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native ADX v3 fixed 500Hz predictor, 18-byte blocks with 32 samples, 8–48k tested mono/stereo. No runtime container/header/EOF or encryption. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "ass",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:724",
+        "symbol": "ff_ass_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native elementary canonical UTF8 ASS v4+ event transport, default style header, read order preserved, no arbitrary styles or rendering. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "cinepak",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:80",
+        "symbol": "ff_cinepak_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native pinned oxideav-cinepak0.0.3 single-strip intra RGB24 16–128 four-aligned dimensions, full V1/V4 codebooks and indexed vectors; no inter/gray/container. Specific Linux draft profile, not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_argo",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:647",
+        "symbol": "ff_adpcm_argo_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native canonical 17-byte per-channel blocks, 32 frames/group, predictor order1/2, scale 0..15, mono/stereo S16LE 8–48k; strict anchors, reserved bits and contiguous clock; no ASF container. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ima_dk3",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:675",
+        "symbol": "ff_adpcm_ima_dk3_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native decode only, canonical 16-byte stereo sum/difference anchors, header rate 8/22.05/44.1k, strict reserved fields and payload extent; no encoder or WAV provider. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "msvideo1",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:234",
+        "symbol": "ff_msvideo1_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native explicit rgb555-intra, solid/two/eight colors decoding, deterministic eight-color block encoding, RGB24 output, four-aligned 4–256 dimensions; no inter skips or 8-bit palette or AVI container. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_argo",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:648",
+        "symbol": "ff_adpcm_argo_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native canonical 17-byte per-channel blocks, 32 frames/group, predictor order1/2, scale 0..15, mono/stereo S16LE 8–48k; strict anchors, reserved bits and contiguous clock; no ASF container. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "msvideo1",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:233",
+        "symbol": "ff_msvideo1_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native explicit rgb555-intra, solid/two/eight colors decoding, deterministic eight-color block encoding, RGB24 output, four-aligned 4–256 dimensions; no inter skips or 8-bit palette or AVI container. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "ttml",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:749",
+        "symbol": "ff_ttml_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native elementary TTML E, plain cue to XML-escaped span with br linebreak, preserved timing and supported time bases; no decoder, document mux, styling or external resources. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_afc",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:644",
+        "symbol": "ff_adpcm_afc_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native explicit stereo 0x10 extra, 2x9-byte groups to 16 samples, 8–48kHz, all 16 filters and scales, clipped history and strict clock; no carrier/container provider. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "microdvd",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:732",
+        "symbol": "ff_microdvd_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native 25fps elementary UTF8, frame clock 1/25, pipe to LF, strict plain text, no markup or styles, file demux or E. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "msrle",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:230",
+        "symbol": "ff_msrle_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native explicit rle8-bgr0-palette-intra, immutable full 256-entry BGR0 palette, RGB24 reconstruction, complete bottom-up rows, bounded 1..512, run/absolute, no delta/reference or RLE4. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ima_ssi",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:692",
+        "symbol": "ff_adpcm_ima_ssi_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native persistent encoder, mono/stereo S16LE 8/22.05/44.1/48kHz, complete nibble pairs, bounded inputs, PTS continuity, transactional reset and backpressure. No new decoder claim. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "msrle",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:229",
+        "symbol": "ff_msrle_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native explicit rle8-bgr0-palette-intra, immutable full 256-entry BGR0 palette, deterministic run-only lossless for selected palette, no palette changes or AVI container. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_aica",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:646",
+        "symbol": "ff_adpcm_aica_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native continuous Yamaha adaptive state, low nibble first and contiguous planes, mono/stereo S16LE 8–48k, 1..4096 bytes/lane, strict clock/identity, budget and reset. No encoder or carrier provider. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_thp",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:712",
+        "symbol": "ff_adpcm_thp_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native BE self-contained packet headers, complete 8-byte channel blocks to 14 frames, signed coefficients, bounded mono/stereo S16LE 32/44.1/48k; no THP container or extradata/partial-tail. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_thp_le",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:713",
+        "symbol": "ff_adpcm_thp_le_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native LE self-contained packet headers, complete 8-byte channel blocks to 14 frames, signed coefficients, bounded mono/stereo S16LE 32/44.1/48k; no THP container or extradata/partial-tail. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "rpza",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:298",
+        "symbol": "ff_rpza_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native RGB555 wire full RGB24, single complete e1 intra chunk, solid run/raw16/explicit or implicit four-color, 4–256 four-aligned top-down blocks; no skip/reference/container. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "rpza",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:297",
+        "symbol": "ff_rpza_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native RGB555 wire intra, RGB24 input nearest5-bit solid runs/raw16, 4–256 four-aligned top-down blocks; no skip/reference/container. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "parser",
+        "name": "dvdsub",
+        "operation": "parse",
+        "source": "libavcodec/parsers.c:46",
+        "symbol": "ff_dvdsub_parser"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native DVD SPU 16-bit packet size framing, valid control extent, no RLE/commands/palette/timestamp recovery/demux/extended-size. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_dtk",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:651",
+        "symbol": "ff_adpcm_dtk_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native stereo S16LE 8–48k, mirrored control bytes, 32B/28 sample block, clipped predictor with unclipped Q6 history, low-left/high-right nibble, no encoder or container. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ima_ea_eacs",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:677",
+        "symbol": "ff_adpcm_ima_ea_eacs_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native explicit count and anchor step indices/signed predictors, complete nibbles, bounded mono/stereo 8/22.05/44.1/48k, strict timestamps; no container. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ima_ea_sead",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:678",
+        "symbol": "ff_adpcm_ima_ea_sead_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native headerless zero-initial persistent state distinct shift6, bounded mono/stereo 8/22.05/44.1/48k, strict clock/identity and transactional quota, no container. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "smc",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:322",
+        "symbol": "ff_smc_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native immutable 256-entry BGR0 palette, RGB24, 4–256 four-aligned top-down complete intra raster, solid/2/4/8/16 colors, local codebook references and within-frame repeats; no skip/reference/mutable palette. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "smc",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:321",
+        "symbol": "ff_smc_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native immutable 256-entry BGR0 palette, RGB24, 4–256 four-aligned top-down complete intra raster, solid and 16-color raw only, lossless selected palette; no skip/reference/container. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "parser",
+        "name": "dvbsub",
+        "operation": "parse",
+        "source": "libavcodec/parsers.c:45",
+        "symbol": "ff_dvbsub_parser"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native DVB subtitle segment framing: 0x20/id0 prefix, one page, first composition, final empty end-of-display-set and 0xff terminal, max65535 bytes/128 segments; no decode/demux/timestamp recovery. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ea_maxis_xa",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:653",
+        "symbol": "ff_adpcm_ea_maxis_xa_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native mono/stereo S16LE 8–48k, header byte per lane, coded channel groups high nibble first, four verified filters and sixteen shifts, clipped persistent history and combined Q6 rounding, maximum 4096B per packet. No encoder/container. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "huffyuv",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:170",
+        "symbol": "ff_huffyuv_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native v2 explicit immutable complete canonical-length tables, left predictor progressive YUV422P8, even width 2..512 height 1..288, no other predictors, FFVHuff, interlace, adaptive or v1 defaults. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "mpl2",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:735",
+        "symbol": "ff_mpl2_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native plain UTF8, clock 1/10, pipe to LF, strict reject styles/tags/physical newlines. No encode/file demux. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pjs",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:737",
+        "symbol": "ff_pjs_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native plain UTF8, clock 1/10, pipe to LF, strict reject styles/tags/physical newlines. No encode/file demux. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "subviewer",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:745",
+        "symbol": "ff_subviewer_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native plain UTF8, clock 1/1000, bracketed br to LF, strict reject styles/tags/physical newlines. No encode/file demux. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "huffyuv",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:169",
+        "symbol": "ff_huffyuv_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native v2 explicit immutable complete canonical-length tables, left predictor progressive YUV422P8, even width 2..512 height 1..288, no other predictors, FFVHuff, interlace, adaptive or v1 defaults. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ea_xas",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:657",
+        "symbol": "ff_adpcm_ea_xas_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native mono/stereo S16LE 8–48k, 76B/channel 128 samples, four individually anchored 32-sample groups, four verified filters x16 shifts, signed anchors, clipped predictor, max4096B per packet. No container or encoder. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "ffvhuff",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:123",
+        "symbol": "ff_ffvhuff_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native progressive 8bit left YUV420P/YUV422P interleaved v2 and YUV444P planar v3, explicit per-format header, immutable complete max16-bit tables, even 2..512x2..288. No gradient/median/interlace/high-depth/contexts/default tables. Specific bounded Linux draft profile; not full upstream row or VERIFIED. Wave48: strict planar gradient YUV444P8 and YUV420/422P10LE, explicit 8/10-bit complete tables, no median."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "stl",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:742",
+        "symbol": "ff_stl_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native Spruce STL plain UTF8, 1/100 clock, pipe to LF; strict reject styles/markup/control/slash/blanklines/unknown duration. No file demux or E. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "subviewer1",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:746",
+        "symbol": "ff_subviewer1_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native plain UTF8, 1/1 explicit ticks, required single trailing NUL, pipe to LF; strict reject styles/markup/control/slash/blanklines/unknown duration. No file demux or E. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "vplayer",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:750",
+        "symbol": "ff_vplayer_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native plain UTF8, 1/100 clock, pipe to LF; strict reject styles/markup/control/slash/blanklines/unknown duration. No file demux or E. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "ffvhuff",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:122",
+        "symbol": "ff_ffvhuff_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native progressive 8bit left YUV420P/YUV422P interleaved v2 and YUV444P planar v3, explicit per-format header, immutable complete max16-bit tables, even 2..512x2..288. No gradient/median/interlace/high-depth/contexts/default tables. Specific bounded Linux draft profile; not full upstream row or VERIFIED. Wave48: strict planar gradient YUV444P8 and YUV420/422P10LE, explicit 8/10-bit complete tables, no median."
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "av1_frame_merge",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:30",
+        "symbol": "ff_av1_frame_merge_bsf"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native sized low-overhead AV1 base-layer complete frame OBUs with TD-started units one shown terminal frame, up to 16 parts/512KiB, same explicit PTS/DTS/duration; bounded reset/flush, no entropy/tile/scalability. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ima_dat4",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:674",
+        "symbol": "ff_adpcm_ima_dat4_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native mono/stereo S16LE 8–48k, equal channel-major regions per packet, each 4-byte opaque prefix, MSB-first product IMA, zero-initial clipped persistent history, bounded max4096B. No header semantics/container/E. Specific bounded Linux draft profile; not full upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ima_cunning",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:673",
+        "symbol": "ff_adpcm_ima_cunning_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native mono/stereo 8/16/22.05/32/44.1/48kHz S16LE, plane per channel, low nibble first signed residual, clipped persistent state, bounded packet, explicit epochs. Wave46 bounded profile. Specific Linux draft scope; not complete upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "zmbv",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:423",
+        "symbol": "ff_zmbv_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native independent version0.1 format8 BGRX wire to BGR24, 16x16 block metadata, zlib sync flush, no palette/delta/inter/carry, 1..512 dimensions. Wave46 bounded profile. Specific Linux draft scope; not complete upstream row or VERIFIED. Wave47: strict 16-aligned temporal BGRX wire/BGR24 bounded 25Hz <=32 frames, actual motion/XOR, key-restarts; no other formats/palette."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "zmbv",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:422",
+        "symbol": "ff_zmbv_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native independent version0.1 format8 BGRX wire from BGR24, 16x16 block metadata, zlib sync flush, no palette/delta/inter/carry, 1..512 dimensions. Wave46 bounded profile. Specific Linux draft scope; not complete upstream row or VERIFIED. Wave47: strict 16-aligned temporal BGRX wire/BGR24 bounded 25Hz <=32 frames, actual motion/XOR, key-restarts; no other formats/palette."
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "av1_frame_split",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:31",
+        "symbol": "ff_av1_frame_split_bsf"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native fixed regular sequence base-layer low-overhead AV1 complete-frame OBUs, TD-started units one shown terminal frame, max16/512KiB, inherited explicit packet timing and checked position. No entropy/tile/scalability. Wave46 bounded profile. Specific Linux draft scope; not complete upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_sbpro_2",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:707",
+        "symbol": "ff_adpcm_sbpro_2_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native mono SBPro 2-bit sign/magnitude MSB-first residual, anchor, persistent clipped history, strict clock and bounds. Specific Wave47 bounded Linux draft scope; not complete upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_sbpro_3",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:708",
+        "symbol": "ff_adpcm_sbpro_3_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native mono SBPro 2.6-bit sign/magnitude MSB-first residual, anchor, persistent clipped history, strict clock and bounds. Specific Wave47 bounded Linux draft scope; not complete upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_sbpro_4",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:709",
+        "symbol": "ff_adpcm_sbpro_4_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native mono SBPro 4-bit sign/magnitude MSB-first residual, anchor, persistent clipped history, strict clock and bounds. Specific Wave47 bounded Linux draft scope; not complete upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "imx_dump_header",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:51",
+        "symbol": "ff_imx_dump_header_bsf"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native MPEG2 4:2:2 intra aligned 720x480/576 frame picture header insertion, SMPTE UL+0x83+24bit BER; no MXF or D-10 full conformance. Specific Wave47 bounded Linux draft scope; not complete upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ea_r1",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:654",
+        "symbol": "ff_adpcm_ea_r1_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native EA R1 mono/stereo 28-sample/15-byte groups, LE offsets + two LE anchors, bounded canonical packet. Specific Wave48 bounded Linux draft scope; not complete upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ea_r2",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:655",
+        "symbol": "ff_adpcm_ea_r2_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native EA R2 mono/stereo 28-sample/15-byte groups, LE offsets, persistent predictor, bounded packet. Specific Wave48 bounded Linux draft scope; not complete upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ea_r3",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:656",
+        "symbol": "ff_adpcm_ea_r3_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native EA R3 mono/stereo 28-sample/15-byte groups, BE offsets, persistent predictor, bounded packet. Specific Wave48 bounded Linux draft scope; not complete upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "pgs_frame_merge",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:65",
+        "symbol": "ff_pgs_frame_merge_bsf"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native whole PGS segment packets, single uncropped unforced object complete display sets or clear, same explicit PTS/DTS/duration=0, no SUP/RLE/render/fragmented objects. Specific Wave48 bounded Linux draft scope; not complete upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_ea",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:652",
+        "symbol": "ff_adpcm_ea_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native classic EA ADPCM, mono/stereo independently anchored LE header and 28-sample/15-byte groups, bounded packet, strict clock. Specific Wave49 bounded Linux draft scope; not complete upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "pgssub",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:736",
+        "symbol": "ff_pgssub_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native hdmv_pgs_subtitle/pgssub complete epoch-start grayscale limited-range binary-alpha single uncropped object, explicit 90kHz durations, clear; no cache/color/fragmented objects. Specific Wave49 bounded Linux draft scope; not complete upstream row or VERIFIED. Wave50 separate SD/HD canonical limited-range color palette + arbitrary alpha profile, still strict complete epoch-start object."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "utvideo",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:354",
+        "symbol": "ff_utvideo_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native single-slice-left progressive UtVideo YUV420/422/444P8, BT.601 matrix, complete 32bit reverse-canonical Huffman tables, explicit ULY0/2/4 metadata, bounded geometry. Specific Wave49 bounded Linux draft scope; not complete upstream row or VERIFIED. Wave50 YUV420/422/444P8 2–4 slice and RGB24/RGBA8 1–4 slice left progressive, strict offsets/geometry; no 8-slice."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "utvideo",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:353",
+        "symbol": "ff_utvideo_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native single-slice-left progressive UtVideo YUV420/422/444P8, BT.601 matrix, complete 32bit reverse-canonical Huffman tables, explicit ULY0/2/4 metadata, bounded geometry. Specific Wave49 bounded Linux draft scope; not complete upstream row or VERIFIED. Wave50 YUV420/422/444P8 2–4 slice and RGB24/RGBA8 1–4 slice left progressive, strict offsets/geometry; no 8-slice."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "adpcm_zork",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:719",
+        "symbol": "ff_adpcm_zork_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native Zork ADPCM D, mono/stereo 8/16/22.05/32/44.1/48kHz S16LE, sign+7bit residual, IMA step persistent state and bounded packets. Specific Wave50 Linux draft scope; not complete upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "mszh",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:235",
+        "symbol": "ff_mszh_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native MSZH BGR24 bottom-up single-slice stored/LZ with explicit LCL private header, width multiple4. Specific Wave51 Linux draft scope; not complete upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "sami",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:739",
+        "symbol": "ff_sami_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native unstyled SAMI elementary one SYNC/P paragraph, br line breaks, explicit ms Start, canonical header; no CSS/entities/language markup. Specific Wave51 Linux draft scope; not complete upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "sdx2_dpcm",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:635",
+        "symbol": "ff_sdx2_dpcm_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native SDX2 mono/stereo signed-square even absolute/odd delta, persistent saturated per-channel predictor, bounded packets. Specific Wave51 Linux draft scope; not complete upstream row or VERIFIED."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "roq_dpcm",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:634",
+        "symbol": "ff_roq_dpcm_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Fixed 22050 Hz mono/stereo RoQ chunks, saturated signed squares, per-packet reset, no mux or encode."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "r210",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:289",
+        "symbol": "ff_r210_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Strict packed big-endian RGB10, 64-pixel aligned stride, RGB48LE upper ten bits."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "r210",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:288",
+        "symbol": "ff_r210_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Strict packed big-endian RGB10, 64-pixel aligned stride, RGB48LE upper ten bits."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "r10k",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:287",
+        "symbol": "ff_r10k_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Strict packed RGB10, tight stride, RGB48LE upper ten bits."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "r10k",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:286",
+        "symbol": "ff_r10k_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Strict packed RGB10, tight stride, RGB48LE upper ten bits."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "realtext",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:738",
+        "symbol": "ff_realtext_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Canonical plain elementary packet, centisecond clock, matched begin/end, line breaks. No styled text."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "roq_dpcm",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:633",
+        "symbol": "ff_roq_dpcm_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native 22050 Hz signed PCM16 mono/stereo, bounded complete packets of 735-sample blocks and reset anchors. No padding or mux."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "avrp",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:59",
+        "symbol": "ff_avrp_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "AVrp packed RGB10, zero padded 64-pixel row alignment, RGB48LE upper ten bits."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "avrp",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:58",
+        "symbol": "ff_avrp_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "AVrp packed RGB10, zero padded 64-pixel row alignment, RGB48LE upper ten bits."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "zero12v",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:418",
+        "symbol": "ff_zero12v_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native codec named 012v: tight packed YUV422 10-bit LE 6-pixel-aligned rows and exact unpack."
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "vvc_metadata",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:80",
+        "symbol": "ff_vvc_metadata_bsf"
+      },
+      "native_status": "IMPLEMENTED_SUBSET",
+      "note": "Native fixed single-IDR I-only Annex B parameter geometry AUD insert/remove/pass; strict canonical framing. No full vvc_metadata option parity."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "dfpwm",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:461",
+        "symbol": "ff_dfpwm_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native mono U8 DFPWM1a adaptive charge and persistent filter, 8/16/22.05/32/44.1/48kHz, whole-byte packets."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "dfpwm",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:460",
+        "symbol": "ff_dfpwm_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native mono U8 DFPWM1a persistent adaptive charge, 8/16/22.05/32/44.1/48kHz, whole-byte geometry."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "y41p",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:413",
+        "symbol": "ff_y41p_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native canonical YUV411P8 packed Y41P complete lines, multiples of 8 pixels."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "y41p",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:412",
+        "symbol": "ff_y41p_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native canonical YUV411P8 packed Y41P complete lines, multiples of 8 pixels."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "cljr",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:84",
+        "symbol": "ff_cljr_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native canonical YUV411P8 CLJR fixed 5/6-bit lane unpack, width multiple of 4. No dither encoder."
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "vvc_mp4toannexb",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:81",
+        "symbol": "ff_vvc_mp4toannexb_bsf"
+      },
+      "native_status": "IMPLEMENTED_SUBSET",
+      "note": "Native fixed 64x64 VVC vvcC PTL, 4-byte NAL lengths, canonical matching configuration and optional AUD; no generic VVC extraction parity."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "s302m",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:310",
+        "symbol": "ff_s302m_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native SMPTE 302M stereo PCM S16LE 48kHz, 1..4096 frames/packet, bit reversed AES3, strict PCM-only framing. Wave56 explicit Numeric(20|24) canonical packed S24LE, stereo48kHz, 20-bit low4 zero, 24-bit full."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "s302m",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:309",
+        "symbol": "ff_s302m_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native SMPTE 302M stereo PCM S16LE 48kHz, 1..4096 frames/packet, continuous 192-frame marker phase. Wave56 explicit Numeric(20|24) canonical packed S24LE, stereo48kHz, 20-bit low4 zero, 24-bit full."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "cljr",
+        "operation": "encode",
+        "source": "libavcodec/allcodecs.c:83",
+        "symbol": "ff_cljr_encoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native deterministic nearest reconstruction quantizer for YUV411P8, no FFmpeg dithering-bitstream parity claim."
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "setts",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:68",
+        "symbol": "ff_setts_bsf"
+      },
+      "native_status": "IMPLEMENTED_SUBSET",
+      "note": "Native zero-copy video affine timestamp transform PTS*K+B, DTS*K+B, duration*K on same explicit clock; finite integer subset, no generic expression or clock-conversion parity."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "fraps",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:136",
+        "symbol": "ff_fraps_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native raw v0 8x2 tiled YUV420P8 full-range BT709 and v1 bottom-up BGR24 tight; no compressed v2+, repeat or delta."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "cyuv",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:91",
+        "symbol": "ff_cyuv_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native row-reset modulo delta YUV411P8 with three supplied 16-byte tables, no encoder."
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "trim",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:74",
+        "symbol": "ff_trim_bsf"
+      },
+      "native_status": "IMPLEMENTED_SUBSET",
+      "note": "Native all-key video whole-packet half-open range by packet index, PTS/DTS absolute ticks or exact integral milliseconds; monotonic non-overlap, no pre/postroll or partial packet/container claim."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "cbd2_dpcm",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:629",
+        "symbol": "ff_cbd2_dpcm_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native CBD2 signed cubic/truncated saturated transfer, persistent DPCM, strict packet and layout; AIFC carrier qualification-only."
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "eac3_core",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:40",
+        "symbol": "ff_eac3_core_bsf"
+      },
+      "native_status": "IMPLEMENTED_SUBSET",
+      "note": "Native limited E-AC-3 independent core extraction, rejects unsupported framing and configuration; no AC-3 conversion."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "derf_dpcm",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:630",
+        "symbol": "ff_derf_dpcm_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Native DERF persistent saturated nonlinear companded DPCM, mono/stereo 22050Hz S16LE, strict interleaved byte geometry."
+    },
+    {
+      "observed_source": {
+        "family": "bsf",
+        "name": "dca_core",
+        "operation": "transform",
+        "source": "libavcodec/bitstream_filters.c:35",
+        "symbol": "ff_dca_core_bsf"
+      },
+      "native_status": "IMPLEMENTED_SUBSET",
+      "note": "Native DTS Core BE16 extraction, limited structurally checked short EXSS substream-zero framing; no DTS-HD audio/CRC/asset validation."
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "interplay_dpcm",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:632",
+        "symbol": "ff_interplay_dpcm_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Wave59 anchored packet decode 22050 Hz mono/stereo, S16LE, limited packet lengths, exact independent transfer probes; no MVE container"
+    },
+    {
+      "observed_source": {
+        "family": "parser",
+        "name": "png",
+        "operation": "parse",
+        "source": "libavcodec/parsers.c:74",
+        "symbol": "ff_png_parser"
+      },
+      "native_status": "IMPLEMENTED_SUBSET",
+      "note": "Wave59 bounded IHDR/IDAT/IEND CRC structural incremental noninterlaced PNG framing, 8/16-bit gray/RGB/RGBA, optional pHYs before IDAT; no inflate/APNG/other ancillary"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "wady_dpcm",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:638",
+        "symbol": "ff_wady_dpcm_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Wave60 bounded 22050/44100 mono/stereo DPCM persistent checked wide predictor, saturated PCM output, independently measured raw packet transfer; no WADY demux"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "cscd",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:90",
+        "symbol": "ff_cscd_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Wave60 CamStudio CSCD LZO1X BGR24 independent keyframe, DWORD padded bottom-up rows, exact output; no delta/zlib/encoder/container claim Wave61 distinct temporal named LZO1X BGR24 decoder with modular residual addition, key refresh, repeat and epoch reset; no zlib or E."
+    },
+    {
+      "observed_source": {
+        "family": "parser",
+        "name": "aac_latm",
+        "operation": "parse",
+        "source": "libavcodec/parsers.c:25",
+        "symbol": "ff_aac_latm_parser"
+      },
+      "native_status": "IMPLEMENTED_SUBSET",
+      "note": "Wave60 AAC-LC version0 single-layer LOAS/LATM fixed configuration, mono/stereo, bounded length and zero padding, no entropy or timing claim"
+    },
+    {
+      "observed_source": {
+        "family": "codec",
+        "name": "sol_dpcm",
+        "operation": "decode",
+        "source": "libavcodec/allcodecs.c:636",
+        "symbol": "ff_sol_dpcm_decoder"
+      },
+      "native_status": "IMPLEMENTED_NARROW_PROFILE",
+      "note": "Wave61 native SOL DPCM tags 1/2 U8 and 3 S16LE, 22050/44100 mono/stereo; anchored packet reference transfer, actual SOL carrier test-only; no demux or encode"
+    },
+    {
+      "observed_source": {
+        "family": "parser",
+        "name": "dnxhd",
+        "operation": "parse",
+        "source": "libavcodec/parsers.c:40",
+        "symbol": "ff_dnxhd_parser"
+      },
+      "native_status": "IMPLEMENTED_SUBSET",
+      "note": "Wave61 bounded fixed CID DNxHD framing, 1080p/720p yuv422 8/10bit, exact extent/header/trailer, no entropy/CRC/DNxHR/interlace/timing"
+    }
+  ],
+  "extra_sdk_framing": "Fixed packed PCM parser is native SDK work, not an asserted FFmpeg parser registration",
+  "remaining": "Full R03 OPEN, no frozen denominator. TrueHD/MLP, AMR, G722/G726/Speex/WMA, strict internal GSM decode parity, Musepack/ATRAC, DNxHD, VC1/VP6, wider WavPack/ALAC and other temporal/professional profiles, major remaining codec directions, parser/BSF, normative corpus and cross-target qualification remain.",
+  "registered_codec_profiles": 394,
+  "expanded_scopes": [
+    "DERF DPCM D",
+    "AC3/EAC3 32/44.1kHz decoder",
+    "QTRLE temporal registered provider",
+    "AVC High CABAC B2 multi-GOP E",
+    "dca_core DTS extraction BSF"
+  ],
+  "registered_parser_profiles": 25,
+  "registered_bsf_profiles": 34,
+  "extra_native_codec_directions": [
+    "adpcm_psx encode: independent native extension, no source registration; excluded from mapped_codec_directions"
+  ]
+}

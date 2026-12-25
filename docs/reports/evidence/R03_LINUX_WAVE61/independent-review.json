@@ -1,0 +1,249 @@
+{
+  "verdict": "PASS_BOUNDED_LINUX_SCOPE",
+  "release_r03": "OPEN",
+  "tests": 648,
+  "checkers": 50,
+  "counts": {
+    "aac_encode10": [
+      5,
+      4
+    ],
+    "aac_latm60": [
+      144,
+      78
+    ],
+    "aac_lowrates54": [
+      42,
+      5
+    ],
+    "cbd2_57": [
+      60,
+      48
+    ],
+    "cljr_encode55": [
+      29,
+      60
+    ],
+    "cscd60": [
+      20,
+      104
+    ],
+    "cscd_temporal61": [
+      12,
+      96
+    ],
+    "dca_core58": [
+      24,
+      78
+    ],
+    "derf_58": [
+      12,
+      8
+    ],
+    "dnxhd_parser61": [
+      50,
+      26
+    ],
+    "dolby12": [
+      16,
+      2
+    ],
+    "dolby_encode_rates59": [
+      24,
+      96
+    ],
+    "dolby_rates58": [
+      16,
+      80
+    ],
+    "dolby_surround60": [
+      16,
+      80
+    ],
+    "dolby_surround_rates61": [
+      28,
+      140
+    ],
+    "dts28": [
+      6,
+      5
+    ],
+    "dts_encode29": [
+      8,
+      6
+    ],
+    "dts_parser25": [
+      45,
+      8
+    ],
+    "dts_quad57": [
+      5,
+      7
+    ],
+    "dts_rates55": [
+      20,
+      28
+    ],
+    "dts_surround56": [
+      10,
+      14
+    ],
+    "eac3_core57": [
+      12,
+      72
+    ],
+    "eac3_parser13": [
+      6,
+      3
+    ],
+    "h264_b26": [
+      4,
+      28
+    ],
+    "h264_b2_decode60": [
+      8,
+      72
+    ],
+    "h264_b_encode56": [
+      4,
+      8
+    ],
+    "h264_cabac13": [
+      6,
+      0
+    ],
+    "h264_decode09": [
+      4,
+      0
+    ],
+    "h264_encode09": [
+      7,
+      4
+    ],
+    "h264_high_b2_gop58": [
+      4,
+      14
+    ],
+    "h264_high_encode55": [
+      4,
+      6
+    ],
+    "h264_main_b2_encode57": [
+      4,
+      8
+    ],
+    "h264_main_b2_gop59": [
+      5,
+      25
+    ],
+    "h264_sequence11": [
+      4,
+      6
+    ],
+    "h264_sequence_decode12": [
+      6,
+      24
+    ],
+    "interplay_dpcm59": [
+      12,
+      13
+    ],
+    "legacy_video56": [
+      54,
+      243
+    ],
+    "png_index19": [
+      8,
+      4
+    ],
+    "png_parser59": [
+      144,
+      54
+    ],
+    "qtrle_catalog58": [
+      8,
+      56
+    ],
+    "qtrle_encode59": [
+      8,
+      27
+    ],
+    "qtrle_temporal57": [
+      8,
+      56
+    ],
+    "sol_61": [
+      62,
+      22
+    ],
+    "vp9_altref_encode61": [
+      7,
+      7
+    ],
+    "vp9_sequence12": [
+      9,
+      4
+    ],
+    "vp9_temporal_decode32": [
+      3,
+      9
+    ],
+    "wady_60": [
+      24,
+      16
+    ],
+    "wave03": [
+      12,
+      0
+    ],
+    "wave08_qtrle": [
+      8,
+      0
+    ],
+    "y411_54": [
+      43,
+      114
+    ]
+  },
+  "positive": 1080,
+  "reject": 1868,
+  "new_checkers": {
+    "cscd_temporal61": [
+      12,
+      96
+    ],
+    "dnxhd_parser61": [
+      50,
+      26
+    ],
+    "dolby_surround_rates61": [
+      28,
+      140
+    ],
+    "sol_61": [
+      62,
+      22
+    ],
+    "vp9_altref_encode61": [
+      7,
+      7
+    ]
+  },
+  "new_positive": 159,
+  "new_reject": 291,
+  "registered": 403,
+  "unique_native": 295,
+  "parsers": 28,
+  "bsfs": 34,
+  "manifest_sha256": "c9a002b61c75e446ef8563527d07970b337d3d4ae0a08db1b7866074f41b2c38",
+  "manifest_paths": 7881,
+  "catalogs_parent_equal": 3,
+  "candidate": "49ab3fa9a9050c16adca41178a58bde15fbe1a7319a8e3b0f99b388a331d981f",
+  "scope_notes": [
+    "Dolby 32/44.1kHz side surround decode only, excludes EAC3 44.1kHz 5.1; per-lane SNR >=40 dB, strict CRC/geometry",
+    "SOL tags1/2 U8 and 3 S16LE packet decode, measured-table provenance from pinned oracle, no native SOL demux",
+    "CSCD temporal LZO1X BGR24 named native provider, wrapped delta, exact key gate/backpressure/reset and old intra regression",
+    "Progressive DNxHD seven fixed CIDs structural extent and end marker only; no DNxHR/interlace/entropy/CRC/timing",
+    "VP9 Profile0 lag4 forced ALTREF group4 single closed GOP, actual hidden/show-existing sequence, no general temporal prefilter; prior VP9 temporal and shown I/P regressions pass"
+  ]
+}

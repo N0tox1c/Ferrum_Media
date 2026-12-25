@@ -175,7 +175,7 @@ fn run_video_extra(action:&str,codec:&str,name:&str,w:u32,h:u32,indexed_bmp:bool
 }
 fn run_audio_sequence(codec:&str,rate:u32,channels:u16)->Result<Vec<u8>> {
     if !matches!(codec,"mp1"|"mp2"|"mp3"|"aac"|"vorbis"|"opus"|"ac3"|"eac3"){return Err(unsupported("unsupported sequence decoder"));}
-    if !(matches!(codec,"ac3"|"eac3")&&rate==48000&&matches!(channels,5|6)){layout(channels)?;}
+    if !(matches!(codec,"ac3"|"eac3")&&matches!(rate,32000|44100|48000)&&matches!(channels,5|6)){layout(channels)?;}
     let bytes=read_bound(16*1024*1024)?;
     fn field<'a>(bytes:&'a [u8],p:&mut usize,n:usize)->Result<&'a[u8]>{
         let end=p.checked_add(n).ok_or_else(||invalid("sequence extent overflow"))?;
@@ -226,6 +226,9 @@ fn run_audio_sequence(codec:&str,rate:u32,channels:u16)->Result<Vec<u8>> {
     Ok(output)
 }
 fn run(args:&[String])->Result<Vec<u8>> {
+    if args.len()==3 && args[0]=="cscd-temporal-decode61"{
+        return fm_r03_draft::cscd_temporal61::fixture(args[1].parse().map_err(|_|invalid("CSCD width"))?,args[2].parse().map_err(|_|invalid("CSCD height"))?,&read_bound(64*1024*1024)?);
+    }
     if args.len()==4 && matches!(args[0].as_str(),"qtrle-temporal-decode57"|"qtrle-temporal-encode59") {
         use fm_core::layout::PixelId;
         let format=match args[1].as_str(){"rgb24"=>PixelId::Rgb24,"rgba"=>PixelId::Rgba8,_=>return Err(invalid("qtrle temporal pixel format"))};
@@ -828,6 +831,14 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let packet=args[4].parse::<usize>().map_err(|_|invalid("bad WADY packet size"))?;
         return fm_r03_draft::wady_60::fixture(rate,channels,pts,packet,&read_bound(fm_r03_draft::wady_60::MAX_FIXTURE_BYTES)?);
     }
+    if args.len()==6&&args[0]=="sol-decode61"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad SOL rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad SOL channels"))?;
+        let tag=args[3].parse::<u32>().map_err(|_|invalid("bad SOL tag"))?;
+        let pts=args[4].parse::<i64>().map_err(|_|invalid("bad SOL PTS"))?;
+        let packet=args[5].parse::<usize>().map_err(|_|invalid("bad SOL packet size"))?;
+        return fm_r03_draft::sol_61::fixture(rate,channels,tag,pts,packet,&read_bound(fm_r03_draft::sol_61::MAX_FIXTURE_BYTES)?);
+    }
     if args.len()==5&&args[0]=="derf-decode58"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad DERF rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad DERF channels"))?;
@@ -1187,6 +1198,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
         return fm_r03_draft::hevc_b32::fixture_decode(w,h,n,&read_bound(16*1024*1024)?);
     }
+    if args.len()==4&&args[0]=="vp9-altref-encode61"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        return fm_r03_draft::vp9_altref_encode61::fixture(w,h,n,&read_bound(16*1024*1024)?);
+    }
+
     if args.len()==4&&args[0]=="vp9-temporal-decode"{
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
@@ -1198,6 +1216,10 @@ fn run(args:&[String])->Result<Vec<u8>> {
     if args==["av1-frame-merge45"]{return fm_r03_draft::av1_merge45::fixture(&read_bound(16*1024*1024)?);}
     if args==["vp9-superframe-merge"]{
         return fm_r03_draft::vp9_merge30::fixture(&read_bound(16*1024*1024)?);
+    }
+    if args.len()==2&&args[0]=="dnxhd-parse61"{
+        let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad DNxHD parser chunk"))?;
+        return fm_r03_draft::dnxhd_parser61::fixture(chunk,&read_bound(16*1024*1024)?);
     }
     if args.len()==2&&args[0]=="latm-parse60"{
         let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad LATM parser chunk"))?;
