@@ -1,0 +1,1206 @@
+{
+  "profile": "DSD64/128 mono/stereo both bit orders packed/planar 96-tap FIR, no full DSD container/encoder/parity claim; float tolerance abs3e-7 RMS1e-7 incl startup",
+  "candidate": "19db0dcdd82b76b201f7553c34a497a1f29cf0b81ddde4886989d02521015e50",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "codec": "dsd_msbf",
+      "rate": 352800,
+      "channels": 1,
+      "pattern": "noise",
+      "samples_per_channel": 8192,
+      "scalar_samples": 8192,
+      "oracle_forced_decoder": false,
+      "wire_sha": "b503ab6272716a72371fb65302905aeb0b76472699cf379153a9cd88391f22a3",
+      "pcm_sha": "33a7e882cc94a687b214de4f33b4fa0614c609b650f32f392ff818ccc848c045",
+      "startup": {
+        "max_abs": 5.960464477539063e-08,
+        "rms": 1.7742837010369374e-08
+      },
+      "max_abs": 5.960464477539063e-08,
+      "rms": 1.0530991187170016e-08
+    },
+    {
+      "codec": "dsd_msbf",
+      "rate": 352800,
+      "channels": 1,
+      "pattern": "step",
+      "samples_per_channel": 8192,
+      "scalar_samples": 8192,
+      "oracle_forced_decoder": false,
+      "wire_sha": "1668ccbf4fa1a6892f66d3c97544637262fe8ad34499d0e7786f8b1b6298e084",
+      "pcm_sha": "b23553c6d00937394319f87e5fe1ed86fdbbf095866e70fe82a60ca8c9b08599",
+      "startup": {
+        "max_abs": 1.1920928955078125e-07,
+        "rms": 3.4417082305570024e-08
+      },
+      "max_abs": 1.1920928955078125e-07,
+      "rms": 1.3172545325627843e-09
+    },
+    {
+      "codec": "dsd_msbf",
+      "rate": 352800,
+      "channels": 1,
+      "pattern": "alternating",
+      "samples_per_channel": 8192,
+      "scalar_samples": 8192,
+      "oracle_forced_decoder": false,
+      "wire_sha": "d008fa5be1260f22c29906066fcf865ea07f5a9ba42eaec44182f82e62cddf98",
+      "pcm_sha": "7ea2415ad306a53d4c7193adfc7f9061065aefe31d2fbf3c0403dc0a39f28275",
+      "startup": {
+        "max_abs": 1.3969838619232178e-09,
+        "rms": 4.1503263818408604e-10
+      },
+      "max_abs": 1.3969838619232178e-09,
+      "rms": 1.5884659221127513e-11
+    },
+    {
+      "codec": "dsd_msbf",
+      "rate": 352800,
+      "channels": 1,
+      "pattern": "isolate",
+      "samples_per_channel": 8192,
+      "scalar_samples": 8192,
+      "oracle_forced_decoder": false,
+      "wire_sha": "b503ab6272716a72371fb65302905aeb0b76472699cf379153a9cd88391f22a3",
+      "pcm_sha": "33a7e882cc94a687b214de4f33b4fa0614c609b650f32f392ff818ccc848c045",
+      "startup": {
+        "max_abs": 5.960464477539063e-08,
+        "rms": 1.7742837010369374e-08
+      },
+      "max_abs": 5.960464477539063e-08,
+      "rms": 1.0530991187170016e-08
+    },
+    {
+      "codec": "dsd_msbf",
+      "rate": 352800,
+      "channels": 2,
+      "pattern": "noise",
+      "samples_per_channel": 8192,
+      "scalar_samples": 16384,
+      "oracle_forced_decoder": false,
+      "wire_sha": "21632a1d80fa3ab55c38bd18d0c5e7ad3341c3f829fed28f8588f9434484e3d7",
+      "pcm_sha": "30c088355767ed6e361a1fd0b2a8c5df33421d08b92fe1889339371c13074234",
+      "startup": {
+        "max_abs": 2.9802322387695312e-08,
+        "rms": 7.81347118847233e-09
+      },
+      "max_abs": 5.960464477539063e-08,
+      "rms": 1.0635929947444517e-08
+    },
+    {
+      "codec": "dsd_msbf",
+      "rate": 352800,
+      "channels": 2,
+      "pattern": "step",
+      "samples_per_channel": 8192,
+      "scalar_samples": 16384,
+      "oracle_forced_decoder": false,
+      "wire_sha": "7e7a6cb425d306f9ddd59ec1816313045accd492f2bb9afd6af840e35d5b78ec",
+      "pcm_sha": "094a183c7b21df069bf16fa10448f076d22bd81f7029b5b27033d10bc4bbc872",
+      "startup": {
+        "max_abs": 1.1920928955078125e-07,
+        "rms": 3.4417082305570024e-08
+      },
+      "max_abs": 1.1920928955078125e-07,
+      "rms": 1.3172545325627843e-09
+    },
+    {
+      "codec": "dsd_msbf",
+      "rate": 352800,
+      "channels": 2,
+      "pattern": "alternating",
+      "samples_per_channel": 8192,
+      "scalar_samples": 16384,
+      "oracle_forced_decoder": false,
+      "wire_sha": "940799057a566266dec5c0e1a4e18db6f422ebf5d224b13d85f822161f503c70",
+      "pcm_sha": "9358b4027d941fad310928a3832ed57a719c022a144204b16a73f1cd9e69cbb9",
+      "startup": {
+        "max_abs": 7.450580596923828e-09,
+        "rms": 1.6685570398540805e-09
+      },
+      "max_abs": 7.450580596923828e-09,
+      "rms": 6.38611461620505e-11
+    },
+    {
+      "codec": "dsd_msbf",
+      "rate": 352800,
+      "channels": 2,
+      "pattern": "isolate",
+      "samples_per_channel": 8192,
+      "scalar_samples": 16384,
+      "oracle_forced_decoder": false,
+      "wire_sha": "4bd9aa88fe7e2ae7893bd23283927d23002a1f281203a53262b36587501ff7f5",
+      "pcm_sha": "a655c4a08f65b45e1a57f1551c3c9ae3669a538450685ff104a9cc794d7a7484",
+      "startup": {
+        "max_abs": 1.4901161193847656e-08,
+        "rms": 3.483618470523861e-09
+      },
+      "max_abs": 5.960464477539063e-08,
+      "rms": 7.527063461591905e-09
+    },
+    {
+      "codec": "dsd_msbf",
+      "rate": 705600,
+      "channels": 1,
+      "pattern": "noise",
+      "samples_per_channel": 8192,
+      "scalar_samples": 8192,
+      "oracle_forced_decoder": false,
+      "wire_sha": "13ad3e4290bd68b12a26d39d3384f73e5fc50220998706f6e12068eee712bd3d",
+      "pcm_sha": "ffbbc58b9c9e1b8144dc5af162197355b49bd2f4b7152b5aea6f24ab90101476",
+      "startup": {
+        "max_abs": 7.450580596923828e-09,
+        "rms": 2.4657804203680234e-09
+      },
+      "max_abs": 1.1920928955078125e-07,
+      "rms": 1.0728105701077898e-08
+    },
+    {
+      "codec": "dsd_msbf",
+      "rate": 705600,
+      "channels": 1,
+      "pattern": "step",
+      "samples_per_channel": 8192,
+      "scalar_samples": 8192,
+      "oracle_forced_decoder": false,
+      "wire_sha": "1668ccbf4fa1a6892f66d3c97544637262fe8ad34499d0e7786f8b1b6298e084",
+      "pcm_sha": "b23553c6d00937394319f87e5fe1ed86fdbbf095866e70fe82a60ca8c9b08599",
+      "startup": {
+        "max_abs": 1.1920928955078125e-07,
+        "rms": 3.4417082305570024e-08
+      },
+      "max_abs": 1.1920928955078125e-07,
+      "rms": 1.3172545325627843e-09
+    },
+    {
+      "codec": "dsd_msbf",
+      "rate": 705600,
+      "channels": 1,
+      "pattern": "alternating",
+      "samples_per_channel": 8192,
+      "scalar_samples": 8192,
+      "oracle_forced_decoder": false,
+      "wire_sha": "d008fa5be1260f22c29906066fcf865ea07f5a9ba42eaec44182f82e62cddf98",
+      "pcm_sha": "7ea2415ad306a53d4c7193adfc7f9061065aefe31d2fbf3c0403dc0a39f28275",
+      "startup": {
+        "max_abs": 1.3969838619232178e-09,
+        "rms": 4.1503263818408604e-10
+      },
+      "max_abs": 1.3969838619232178e-09,
+      "rms": 1.5884659221127513e-11
+    },
+    {
+      "codec": "dsd_msbf",
+      "rate": 705600,
+      "channels": 1,
+      "pattern": "isolate",
+      "samples_per_channel": 8192,
+      "scalar_samples": 8192,
+      "oracle_forced_decoder": false,
+      "wire_sha": "13ad3e4290bd68b12a26d39d3384f73e5fc50220998706f6e12068eee712bd3d",
+      "pcm_sha": "ffbbc58b9c9e1b8144dc5af162197355b49bd2f4b7152b5aea6f24ab90101476",
+      "startup": {
+        "max_abs": 7.450580596923828e-09,
+        "rms": 2.4657804203680234e-09
+      },
+      "max_abs": 1.1920928955078125e-07,
+      "rms": 1.0728105701077898e-08
+    },
+    {
+      "codec": "dsd_msbf",
+      "rate": 705600,
+      "channels": 2,
+      "pattern": "noise",
+      "samples_per_channel": 8192,
+      "scalar_samples": 16384,
+      "oracle_forced_decoder": false,
+      "wire_sha": "bb592b2d4f1ec1533c698221d39f0f30ecb514fe1eb5205408014b8c32b9e404",
+      "pcm_sha": "d4fedb6d6829bb850c2deca9f40b88cd95da9b7cf995b6f40a41ba551ee54dd8",
+      "startup": {
+        "max_abs": 2.9802322387695312e-08,
+        "rms": 7.206243895098251e-09
+      },
+      "max_abs": 5.960464477539063e-08,
+      "rms": 1.0432320973916769e-08
+    },
+    {
+      "codec": "dsd_msbf",
+      "rate": 705600,
+      "channels": 2,
+      "pattern": "step",
+      "samples_per_channel": 8192,
+      "scalar_samples": 16384,
+      "oracle_forced_decoder": false,
+      "wire_sha": "7e7a6cb425d306f9ddd59ec1816313045accd492f2bb9afd6af840e35d5b78ec",
+      "pcm_sha": "094a183c7b21df069bf16fa10448f076d22bd81f7029b5b27033d10bc4bbc872",
+      "startup": {
+        "max_abs": 1.1920928955078125e-07,
+        "rms": 3.4417082305570024e-08
+      },
+      "max_abs": 1.1920928955078125e-07,
+      "rms": 1.3172545325627843e-09
+    },
+    {
+      "codec": "dsd_msbf",
+      "rate": 705600,
+      "channels": 2,
+      "pattern": "alternating",
+      "samples_per_channel": 8192,
+      "scalar_samples": 16384,
+      "oracle_forced_decoder": false,
+      "wire_sha": "940799057a566266dec5c0e1a4e18db6f422ebf5d224b13d85f822161f503c70",
+      "pcm_sha": "9358b4027d941fad310928a3832ed57a719c022a144204b16a73f1cd9e69cbb9",
+      "startup": {
+        "max_abs": 7.450580596923828e-09,
+        "rms": 1.6685570398540805e-09
+      },
+      "max_abs": 7.450580596923828e-09,
+      "rms": 6.38611461620505e-11
+    },
+    {
+      "codec": "dsd_msbf",
+      "rate": 705600,
+      "channels": 2,
+      "pattern": "isolate",
+      "samples_per_channel": 8192,
+      "scalar_samples": 16384,
+      "oracle_forced_decoder": false,
+      "wire_sha": "3acb6c217b8054e35a475b1e5024e01fb45e6547257d143c60d565f7f654ce2f",
+      "pcm_sha": "f618f3fee0e916e814742592587494ae664fef6136324d0e82cedbcba6654ccf",
+      "startup": {
+        "max_abs": 1.4901161193847656e-08,
+        "rms": 4.091343222904199e-09
+      },
+      "max_abs": 5.960464477539063e-08,
+      "rms": 7.491374763725825e-09
+    },
+    {
+      "codec": "dsd_lsbf",
+      "rate": 352800,
+      "channels": 1,
+      "pattern": "noise",
+      "samples_per_channel": 8192,
+      "scalar_samples": 8192,
+      "oracle_forced_decoder": true,
+      "wire_sha": "b503ab6272716a72371fb65302905aeb0b76472699cf379153a9cd88391f22a3",
+      "pcm_sha": "2e0e994d1fb3d9b4486f223e6b6e153ff651178a93d65367632a59931609d9f0",
+      "startup": {
+        "max_abs": 1.4901161193847656e-08,
+        "rms": 4.3706163211243995e-09
+      },
+      "max_abs": 5.960464477539063e-08,
+      "rms": 1.0652186693043871e-08
+    },
+    {
+      "codec": "dsd_lsbf",
+      "rate": 352800,
+      "channels": 1,
+      "pattern": "step",
+      "samples_per_channel": 8192,
+      "scalar_samples": 8192,
+      "oracle_forced_decoder": true,
+      "wire_sha": "1668ccbf4fa1a6892f66d3c97544637262fe8ad34499d0e7786f8b1b6298e084",
+      "pcm_sha": "b23553c6d00937394319f87e5fe1ed86fdbbf095866e70fe82a60ca8c9b08599",
+      "startup": {
+        "max_abs": 1.1920928955078125e-07,
+        "rms": 3.4417082305570024e-08
+      },
+      "max_abs": 1.1920928955078125e-07,
+      "rms": 1.3172545325627843e-09
+    },
+    {
+      "codec": "dsd_lsbf",
+      "rate": 352800,
+      "channels": 1,
+      "pattern": "alternating",
+      "samples_per_channel": 8192,
+      "scalar_samples": 8192,
+      "oracle_forced_decoder": true,
+      "wire_sha": "d008fa5be1260f22c29906066fcf865ea07f5a9ba42eaec44182f82e62cddf98",
+      "pcm_sha": "5d0a7ed9006bd77c9c8015fc55e37371bdd7d1ff1ea1f15fa8d85fc917356757",
+      "startup": {
+        "max_abs": 7.450580596923828e-09,
+        "rms": 2.322910480353296e-09
+      },
+      "max_abs": 7.450580596923828e-09,
+      "rms": 8.890539679732724e-11
+    },
+    {
+      "codec": "dsd_lsbf",
+      "rate": 352800,
+      "channels": 1,
+      "pattern": "isolate",
+      "samples_per_channel": 8192,
+      "scalar_samples": 8192,
+      "oracle_forced_decoder": true,
+      "wire_sha": "b503ab6272716a72371fb65302905aeb0b76472699cf379153a9cd88391f22a3",
+      "pcm_sha": "2e0e994d1fb3d9b4486f223e6b6e153ff651178a93d65367632a59931609d9f0",
+      "startup": {
+        "max_abs": 1.4901161193847656e-08,
+        "rms": 4.3706163211243995e-09
+      },
+      "max_abs": 5.960464477539063e-08,
+      "rms": 1.0652186693043871e-08
+    },
+    {
+      "codec": "dsd_lsbf",
+      "rate": 352800,
+      "channels": 2,
+      "pattern": "noise",
+      "samples_per_channel": 8192,
+      "scalar_samples": 16384,
+      "oracle_forced_decoder": true,
+      "wire_sha": "21632a1d80fa3ab55c38bd18d0c5e7ad3341c3f829fed28f8588f9434484e3d7",
+      "pcm_sha": "aec1ff688ecb00447acb0d17463e18a6238bbaa0506c2d652a89a279c4842ff7",
+      "startup": {
+        "max_abs": 1.4901161193847656e-08,
+        "rms": 3.761664222603684e-09
+      },
+      "max_abs": 1.1920928955078125e-07,
+      "rms": 1.0494700054396718e-08
+    },
+    {
+      "codec": "dsd_lsbf",
+      "rate": 352800,
+      "channels": 2,
+      "pattern": "step",
+      "samples_per_channel": 8192,
+      "scalar_samples": 16384,
+      "oracle_forced_decoder": true,
+      "wire_sha": "7e7a6cb425d306f9ddd59ec1816313045accd492f2bb9afd6af840e35d5b78ec",
+      "pcm_sha": "094a183c7b21df069bf16fa10448f076d22bd81f7029b5b27033d10bc4bbc872",
+      "startup": {
+        "max_abs": 1.1920928955078125e-07,
+        "rms": 3.4417082305570024e-08
+      },
+      "max_abs": 1.1920928955078125e-07,
+      "rms": 1.3172545325627843e-09
+    },
+    {
+      "codec": "dsd_lsbf",
+      "rate": 352800,
+      "channels": 2,
+      "pattern": "alternating",
+      "samples_per_channel": 8192,
+      "scalar_samples": 16384,
+      "oracle_forced_decoder": true,
+      "wire_sha": "940799057a566266dec5c0e1a4e18db6f422ebf5d224b13d85f822161f503c70",
+      "pcm_sha": "9918aafb66679d2fbcb1397dd553d0bad6bd083b7ca2afae8d2fed854394803a",
+      "startup": {
+        "max_abs": 7.450580596923828e-09,
+        "rms": 1.6685570398540805e-09
+      },
+      "max_abs": 7.450580596923828e-09,
+      "rms": 6.38611461620505e-11
+    },
+    {
+      "codec": "dsd_lsbf",
+      "rate": 352800,
+      "channels": 2,
+      "pattern": "isolate",
+      "samples_per_channel": 8192,
+      "scalar_samples": 16384,
+      "oracle_forced_decoder": true,
+      "wire_sha": "4bd9aa88fe7e2ae7893bd23283927d23002a1f281203a53262b36587501ff7f5",
+      "pcm_sha": "1787a49b667eaef240a39580a4bbadc9da512e337abbe2f0d9d32fec92e79a02",
+      "startup": {
+        "max_abs": 1.862645149230957e-09,
+        "rms": 5.215923701140647e-10
+      },
+      "max_abs": 5.960464477539063e-08,
+      "rms": 7.489729893663101e-09
+    },
+    {
+      "codec": "dsd_lsbf",
+      "rate": 705600,
+      "channels": 1,
+      "pattern": "noise",
+      "samples_per_channel": 8192,
+      "scalar_samples": 8192,
+      "oracle_forced_decoder": true,
+      "wire_sha": "13ad3e4290bd68b12a26d39d3384f73e5fc50220998706f6e12068eee712bd3d",
+      "pcm_sha": "320b1685c8b1a8509c11da4770866fcec59897c0ae8112b4599d85f21e8ed5b5",
+      "startup": {
+        "max_abs": 5.960464477539063e-08,
+        "rms": 2.4345944281381665e-08
+      },
+      "max_abs": 5.960464477539063e-08,
+      "rms": 1.0100293107581622e-08
+    },
+    {
+      "codec": "dsd_lsbf",
+      "rate": 705600,
+      "channels": 1,
+      "pattern": "step",
+      "samples_per_channel": 8192,
+      "scalar_samples": 8192,
+      "oracle_forced_decoder": true,
+      "wire_sha": "1668ccbf4fa1a6892f66d3c97544637262fe8ad34499d0e7786f8b1b6298e084",
+      "pcm_sha": "b23553c6d00937394319f87e5fe1ed86fdbbf095866e70fe82a60ca8c9b08599",
+      "startup": {
+        "max_abs": 1.1920928955078125e-07,
+        "rms": 3.4417082305570024e-08
+      },
+      "max_abs": 1.1920928955078125e-07,
+      "rms": 1.3172545325627843e-09
+    },
+    {
+      "codec": "dsd_lsbf",
+      "rate": 705600,
+      "channels": 1,
+      "pattern": "alternating",
+      "samples_per_channel": 8192,
+      "scalar_samples": 8192,
+      "oracle_forced_decoder": true,
+      "wire_sha": "d008fa5be1260f22c29906066fcf865ea07f5a9ba42eaec44182f82e62cddf98",
+      "pcm_sha": "5d0a7ed9006bd77c9c8015fc55e37371bdd7d1ff1ea1f15fa8d85fc917356757",
+      "startup": {
+        "max_abs": 7.450580596923828e-09,
+        "rms": 2.322910480353296e-09
+      },
+      "max_abs": 7.450580596923828e-09,
+      "rms": 8.890539679732724e-11
+    },
+    {
+      "codec": "dsd_lsbf",
+      "rate": 705600,
+      "channels": 1,
+      "pattern": "isolate",
+      "samples_per_channel": 8192,
+      "scalar_samples": 8192,
+      "oracle_forced_decoder": true,
+      "wire_sha": "13ad3e4290bd68b12a26d39d3384f73e5fc50220998706f6e12068eee712bd3d",
+      "pcm_sha": "320b1685c8b1a8509c11da4770866fcec59897c0ae8112b4599d85f21e8ed5b5",
+      "startup": {
+        "max_abs": 5.960464477539063e-08,
+        "rms": 2.4345944281381665e-08
+      },
+      "max_abs": 5.960464477539063e-08,
+      "rms": 1.0100293107581622e-08
+    },
+    {
+      "codec": "dsd_lsbf",
+      "rate": 705600,
+      "channels": 2,
+      "pattern": "noise",
+      "samples_per_channel": 8192,
+      "scalar_samples": 16384,
+      "oracle_forced_decoder": true,
+      "wire_sha": "bb592b2d4f1ec1533c698221d39f0f30ecb514fe1eb5205408014b8c32b9e404",
+      "pcm_sha": "f9bb8e59257b3f6b937b222d8e0b6140948feb7222ed270d36aeac947586a259",
+      "startup": {
+        "max_abs": 2.9802322387695312e-08,
+        "rms": 9.060707394092192e-09
+      },
+      "max_abs": 5.960464477539063e-08,
+      "rms": 1.0420675706035812e-08
+    },
+    {
+      "codec": "dsd_lsbf",
+      "rate": 705600,
+      "channels": 2,
+      "pattern": "step",
+      "samples_per_channel": 8192,
+      "scalar_samples": 16384,
+      "oracle_forced_decoder": true,
+      "wire_sha": "7e7a6cb425d306f9ddd59ec1816313045accd492f2bb9afd6af840e35d5b78ec",
+      "pcm_sha": "094a183c7b21df069bf16fa10448f076d22bd81f7029b5b27033d10bc4bbc872",
+      "startup": {
+        "max_abs": 1.1920928955078125e-07,
+        "rms": 3.4417082305570024e-08
+      },
+      "max_abs": 1.1920928955078125e-07,
+      "rms": 1.3172545325627843e-09
+    },
+    {
+      "codec": "dsd_lsbf",
+      "rate": 705600,
+      "channels": 2,
+      "pattern": "alternating",
+      "samples_per_channel": 8192,
+      "scalar_samples": 16384,
+      "oracle_forced_decoder": true,
+      "wire_sha": "940799057a566266dec5c0e1a4e18db6f422ebf5d224b13d85f822161f503c70",
+      "pcm_sha": "9918aafb66679d2fbcb1397dd553d0bad6bd083b7ca2afae8d2fed854394803a",
+      "startup": {
+        "max_abs": 7.450580596923828e-09,
+        "rms": 1.6685570398540805e-09
+      },
+      "max_abs": 7.450580596923828e-09,
+      "rms": 6.38611461620505e-11
+    },
+    {
+      "codec": "dsd_lsbf",
+      "rate": 705600,
+      "channels": 2,
+      "pattern": "isolate",
+      "samples_per_channel": 8192,
+      "scalar_samples": 16384,
+      "oracle_forced_decoder": true,
+      "wire_sha": "3acb6c217b8054e35a475b1e5024e01fb45e6547257d143c60d565f7f654ce2f",
+      "pcm_sha": "da4d384a14f3b4395ea9c3deeb615815f4f0b0e1ee911400f39de60df190d22f",
+      "startup": {
+        "max_abs": 1.146690919995308e-08,
+        "rms": 2.4958996052839515e-09
+      },
+      "max_abs": 5.960464477539063e-08,
+      "rms": 7.398606305035628e-09
+    },
+    {
+      "codec": "dsd_msbf_planar",
+      "rate": 352800,
+      "channels": 1,
+      "pattern": "noise",
+      "samples_per_channel": 8192,
+      "scalar_samples": 8192,
+      "oracle_forced_decoder": false,
+      "wire_sha": "b503ab6272716a72371fb65302905aeb0b76472699cf379153a9cd88391f22a3",
+      "pcm_sha": "33a7e882cc94a687b214de4f33b4fa0614c609b650f32f392ff818ccc848c045",
+      "startup": {
+        "max_abs": 5.960464477539063e-08,
+        "rms": 1.7742837010369374e-08
+      },
+      "max_abs": 5.960464477539063e-08,
+      "rms": 1.0530991187170016e-08
+    },
+    {
+      "codec": "dsd_msbf_planar",
+      "rate": 352800,
+      "channels": 1,
+      "pattern": "step",
+      "samples_per_channel": 8192,
+      "scalar_samples": 8192,
+      "oracle_forced_decoder": false,
+      "wire_sha": "1668ccbf4fa1a6892f66d3c97544637262fe8ad34499d0e7786f8b1b6298e084",
+      "pcm_sha": "b23553c6d00937394319f87e5fe1ed86fdbbf095866e70fe82a60ca8c9b08599",
+      "startup": {
+        "max_abs": 1.1920928955078125e-07,
+        "rms": 3.4417082305570024e-08
+      },
+      "max_abs": 1.1920928955078125e-07,
+      "rms": 1.3172545325627843e-09
+    },
+    {
+      "codec": "dsd_msbf_planar",
+      "rate": 352800,
+      "channels": 1,
+      "pattern": "alternating",
+      "samples_per_channel": 8192,
+      "scalar_samples": 8192,
+      "oracle_forced_decoder": false,
+      "wire_sha": "d008fa5be1260f22c29906066fcf865ea07f5a9ba42eaec44182f82e62cddf98",
+      "pcm_sha": "7ea2415ad306a53d4c7193adfc7f9061065aefe31d2fbf3c0403dc0a39f28275",
+      "startup": {
+        "max_abs": 1.3969838619232178e-09,
+        "rms": 4.1503263818408604e-10
+      },
+      "max_abs": 1.3969838619232178e-09,
+      "rms": 1.5884659221127513e-11
+    },
+    {
+      "codec": "dsd_msbf_planar",
+      "rate": 352800,
+      "channels": 1,
+      "pattern": "isolate",
+      "samples_per_channel": 8192,
+      "scalar_samples": 8192,
+      "oracle_forced_decoder": false,
+      "wire_sha": "b503ab6272716a72371fb65302905aeb0b76472699cf379153a9cd88391f22a3",
+      "pcm_sha": "33a7e882cc94a687b214de4f33b4fa0614c609b650f32f392ff818ccc848c045",
+      "startup": {
+        "max_abs": 5.960464477539063e-08,
+        "rms": 1.7742837010369374e-08
+      },
+      "max_abs": 5.960464477539063e-08,
+      "rms": 1.0530991187170016e-08
+    },
+    {
+      "codec": "dsd_msbf_planar",
+      "rate": 352800,
+      "channels": 2,
+      "pattern": "noise",
+      "samples_per_channel": 8192,
+      "scalar_samples": 16384,
+      "oracle_forced_decoder": false,
+      "wire_sha": "71c7d193af8a87eee8a7fa0e2f12c86f3ac6daf46d50440c0eae7bad3f0d0720",
+      "pcm_sha": "30c088355767ed6e361a1fd0b2a8c5df33421d08b92fe1889339371c13074234",
+      "startup": {
+        "max_abs": 2.9802322387695312e-08,
+        "rms": 7.81347118847233e-09
+      },
+      "max_abs": 5.960464477539063e-08,
+      "rms": 1.0635929947444517e-08
+    },
+    {
+      "codec": "dsd_msbf_planar",
+      "rate": 352800,
+      "channels": 2,
+      "pattern": "step",
+      "samples_per_channel": 8192,
+      "scalar_samples": 16384,
+      "oracle_forced_decoder": false,
+      "wire_sha": "ec85642e096f446ac07510c097ea4e3836ef968afd78995bf263d88902c1ea25",
+      "pcm_sha": "094a183c7b21df069bf16fa10448f076d22bd81f7029b5b27033d10bc4bbc872",
+      "startup": {
+        "max_abs": 1.1920928955078125e-07,
+        "rms": 3.4417082305570024e-08
+      },
+      "max_abs": 1.1920928955078125e-07,
+      "rms": 1.3172545325627843e-09
+    },
+    {
+      "codec": "dsd_msbf_planar",
+      "rate": 352800,
+      "channels": 2,
+      "pattern": "alternating",
+      "samples_per_channel": 8192,
+      "scalar_samples": 16384,
+      "oracle_forced_decoder": false,
+      "wire_sha": "f3f8fc97db4b0c8ebc4ce5d95782e867d5097e74b0b0ac85bde806486d5e6b87",
+      "pcm_sha": "9358b4027d941fad310928a3832ed57a719c022a144204b16a73f1cd9e69cbb9",
+      "startup": {
+        "max_abs": 7.450580596923828e-09,
+        "rms": 1.6685570398540805e-09
+      },
+      "max_abs": 7.450580596923828e-09,
+      "rms": 6.38611461620505e-11
+    },
+    {
+      "codec": "dsd_msbf_planar",
+      "rate": 352800,
+      "channels": 2,
+      "pattern": "isolate",
+      "samples_per_channel": 8192,
+      "scalar_samples": 16384,
+      "oracle_forced_decoder": false,
+      "wire_sha": "88e08738fb89645b73e1245fd2bbd48f787263c919f8df25679465a50f95ffb8",
+      "pcm_sha": "a655c4a08f65b45e1a57f1551c3c9ae3669a538450685ff104a9cc794d7a7484",
+      "startup": {
+        "max_abs": 1.4901161193847656e-08,
+        "rms": 3.483618470523861e-09
+      },
+      "max_abs": 5.960464477539063e-08,
+      "rms": 7.527063461591905e-09
+    },
+    {
+      "codec": "dsd_msbf_planar",
+      "rate": 705600,
+      "channels": 1,
+      "pattern": "noise",
+      "samples_per_channel": 8192,
+      "scalar_samples": 8192,
+      "oracle_forced_decoder": false,
+      "wire_sha": "13ad3e4290bd68b12a26d39d3384f73e5fc50220998706f6e12068eee712bd3d",
+      "pcm_sha": "ffbbc58b9c9e1b8144dc5af162197355b49bd2f4b7152b5aea6f24ab90101476",
+      "startup": {
+        "max_abs": 7.450580596923828e-09,
+        "rms": 2.4657804203680234e-09
+      },
+      "max_abs": 1.1920928955078125e-07,
+      "rms": 1.0728105701077898e-08
+    },
+    {
+      "codec": "dsd_msbf_planar",
+      "rate": 705600,
+      "channels": 1,
+      "pattern": "step",
+      "samples_per_channel": 8192,
+      "scalar_samples": 8192,
+      "oracle_forced_decoder": false,
+      "wire_sha": "1668ccbf4fa1a6892f66d3c97544637262fe8ad34499d0e7786f8b1b6298e084",
+      "pcm_sha": "b23553c6d00937394319f87e5fe1ed86fdbbf095866e70fe82a60ca8c9b08599",
+      "startup": {
+        "max_abs": 1.1920928955078125e-07,
+        "rms": 3.4417082305570024e-08
+      },
+      "max_abs": 1.1920928955078125e-07,
+      "rms": 1.3172545325627843e-09
+    },
+    {
+      "codec": "dsd_msbf_planar",
+      "rate": 705600,
+      "channels": 1,
+      "pattern": "alternating",
+      "samples_per_channel": 8192,
+      "scalar_samples": 8192,
+      "oracle_forced_decoder": false,
+      "wire_sha": "d008fa5be1260f22c29906066fcf865ea07f5a9ba42eaec44182f82e62cddf98",
+      "pcm_sha": "7ea2415ad306a53d4c7193adfc7f9061065aefe31d2fbf3c0403dc0a39f28275",
+      "startup": {
+        "max_abs": 1.3969838619232178e-09,
+        "rms": 4.1503263818408604e-10
+      },
+      "max_abs": 1.3969838619232178e-09,
+      "rms": 1.5884659221127513e-11
+    },
+    {
+      "codec": "dsd_msbf_planar",
+      "rate": 705600,
+      "channels": 1,
+      "pattern": "isolate",
+      "samples_per_channel": 8192,
+      "scalar_samples": 8192,
+      "oracle_forced_decoder": false,
+      "wire_sha": "13ad3e4290bd68b12a26d39d3384f73e5fc50220998706f6e12068eee712bd3d",
+      "pcm_sha": "ffbbc58b9c9e1b8144dc5af162197355b49bd2f4b7152b5aea6f24ab90101476",
+      "startup": {
+        "max_abs": 7.450580596923828e-09,
+        "rms": 2.4657804203680234e-09
+      },
+      "max_abs": 1.1920928955078125e-07,
+      "rms": 1.0728105701077898e-08
+    },
+    {
+      "codec": "dsd_msbf_planar",
+      "rate": 705600,
+      "channels": 2,
+      "pattern": "noise",
+      "samples_per_channel": 8192,
+      "scalar_samples": 16384,
+      "oracle_forced_decoder": false,
+      "wire_sha": "69860dbef6c407f3580473cb27c471fc9d4d68c4476b25378da0fac274fd8748",
+      "pcm_sha": "d4fedb6d6829bb850c2deca9f40b88cd95da9b7cf995b6f40a41ba551ee54dd8",
+      "startup": {
+        "max_abs": 2.9802322387695312e-08,
+        "rms": 7.206243895098251e-09
+      },
+      "max_abs": 5.960464477539063e-08,
+      "rms": 1.0432320973916769e-08
+    },
+    {
+      "codec": "dsd_msbf_planar",
+      "rate": 705600,
+      "channels": 2,
+      "pattern": "step",
+      "samples_per_channel": 8192,
+      "scalar_samples": 16384,
+      "oracle_forced_decoder": false,
+      "wire_sha": "ec85642e096f446ac07510c097ea4e3836ef968afd78995bf263d88902c1ea25",
+      "pcm_sha": "094a183c7b21df069bf16fa10448f076d22bd81f7029b5b27033d10bc4bbc872",
+      "startup": {
+        "max_abs": 1.1920928955078125e-07,
+        "rms": 3.4417082305570024e-08
+      },
+      "max_abs": 1.1920928955078125e-07,
+      "rms": 1.3172545325627843e-09
+    },
+    {
+      "codec": "dsd_msbf_planar",
+      "rate": 705600,
+      "channels": 2,
+      "pattern": "alternating",
+      "samples_per_channel": 8192,
+      "scalar_samples": 16384,
+      "oracle_forced_decoder": false,
+      "wire_sha": "f3f8fc97db4b0c8ebc4ce5d95782e867d5097e74b0b0ac85bde806486d5e6b87",
+      "pcm_sha": "9358b4027d941fad310928a3832ed57a719c022a144204b16a73f1cd9e69cbb9",
+      "startup": {
+        "max_abs": 7.450580596923828e-09,
+        "rms": 1.6685570398540805e-09
+      },
+      "max_abs": 7.450580596923828e-09,
+      "rms": 6.38611461620505e-11
+    },
+    {
+      "codec": "dsd_msbf_planar",
+      "rate": 705600,
+      "channels": 2,
+      "pattern": "isolate",
+      "samples_per_channel": 8192,
+      "scalar_samples": 16384,
+      "oracle_forced_decoder": false,
+      "wire_sha": "7764f1ece6cad6abf2c4fdc5b1ae585301f9298a83f639526a350d749e5a164e",
+      "pcm_sha": "f618f3fee0e916e814742592587494ae664fef6136324d0e82cedbcba6654ccf",
+      "startup": {
+        "max_abs": 1.4901161193847656e-08,
+        "rms": 4.091343222904199e-09
+      },
+      "max_abs": 5.960464477539063e-08,
+      "rms": 7.491374763725825e-09
+    },
+    {
+      "codec": "dsd_lsbf_planar",
+      "rate": 352800,
+      "channels": 1,
+      "pattern": "noise",
+      "samples_per_channel": 8192,
+      "scalar_samples": 8192,
+      "oracle_forced_decoder": false,
+      "wire_sha": "b503ab6272716a72371fb65302905aeb0b76472699cf379153a9cd88391f22a3",
+      "pcm_sha": "2e0e994d1fb3d9b4486f223e6b6e153ff651178a93d65367632a59931609d9f0",
+      "startup": {
+        "max_abs": 1.4901161193847656e-08,
+        "rms": 4.3706163211243995e-09
+      },
+      "max_abs": 5.960464477539063e-08,
+      "rms": 1.0652186693043871e-08
+    },
+    {
+      "codec": "dsd_lsbf_planar",
+      "rate": 352800,
+      "channels": 1,
+      "pattern": "step",
+      "samples_per_channel": 8192,
+      "scalar_samples": 8192,
+      "oracle_forced_decoder": false,
+      "wire_sha": "1668ccbf4fa1a6892f66d3c97544637262fe8ad34499d0e7786f8b1b6298e084",
+      "pcm_sha": "b23553c6d00937394319f87e5fe1ed86fdbbf095866e70fe82a60ca8c9b08599",
+      "startup": {
+        "max_abs": 1.1920928955078125e-07,
+        "rms": 3.4417082305570024e-08
+      },
+      "max_abs": 1.1920928955078125e-07,
+      "rms": 1.3172545325627843e-09
+    },
+    {
+      "codec": "dsd_lsbf_planar",
+      "rate": 352800,
+      "channels": 1,
+      "pattern": "alternating",
+      "samples_per_channel": 8192,
+      "scalar_samples": 8192,
+      "oracle_forced_decoder": false,
+      "wire_sha": "d008fa5be1260f22c29906066fcf865ea07f5a9ba42eaec44182f82e62cddf98",
+      "pcm_sha": "5d0a7ed9006bd77c9c8015fc55e37371bdd7d1ff1ea1f15fa8d85fc917356757",
+      "startup": {
+        "max_abs": 7.450580596923828e-09,
+        "rms": 2.322910480353296e-09
+      },
+      "max_abs": 7.450580596923828e-09,
+      "rms": 8.890539679732724e-11
+    },
+    {
+      "codec": "dsd_lsbf_planar",
+      "rate": 352800,
+      "channels": 1,
+      "pattern": "isolate",
+      "samples_per_channel": 8192,
+      "scalar_samples": 8192,
+      "oracle_forced_decoder": false,
+      "wire_sha": "b503ab6272716a72371fb65302905aeb0b76472699cf379153a9cd88391f22a3",
+      "pcm_sha": "2e0e994d1fb3d9b4486f223e6b6e153ff651178a93d65367632a59931609d9f0",
+      "startup": {
+        "max_abs": 1.4901161193847656e-08,
+        "rms": 4.3706163211243995e-09
+      },
+      "max_abs": 5.960464477539063e-08,
+      "rms": 1.0652186693043871e-08
+    },
+    {
+      "codec": "dsd_lsbf_planar",
+      "rate": 352800,
+      "channels": 2,
+      "pattern": "noise",
+      "samples_per_channel": 8192,
+      "scalar_samples": 16384,
+      "oracle_forced_decoder": false,
+      "wire_sha": "71c7d193af8a87eee8a7fa0e2f12c86f3ac6daf46d50440c0eae7bad3f0d0720",
+      "pcm_sha": "aec1ff688ecb00447acb0d17463e18a6238bbaa0506c2d652a89a279c4842ff7",
+      "startup": {
+        "max_abs": 1.4901161193847656e-08,
+        "rms": 3.761664222603684e-09
+      },
+      "max_abs": 1.1920928955078125e-07,
+      "rms": 1.0494700054396718e-08
+    },
+    {
+      "codec": "dsd_lsbf_planar",
+      "rate": 352800,
+      "channels": 2,
+      "pattern": "step",
+      "samples_per_channel": 8192,
+      "scalar_samples": 16384,
+      "oracle_forced_decoder": false,
+      "wire_sha": "ec85642e096f446ac07510c097ea4e3836ef968afd78995bf263d88902c1ea25",
+      "pcm_sha": "094a183c7b21df069bf16fa10448f076d22bd81f7029b5b27033d10bc4bbc872",
+      "startup": {
+        "max_abs": 1.1920928955078125e-07,
+        "rms": 3.4417082305570024e-08
+      },
+      "max_abs": 1.1920928955078125e-07,
+      "rms": 1.3172545325627843e-09
+    },
+    {
+      "codec": "dsd_lsbf_planar",
+      "rate": 352800,
+      "channels": 2,
+      "pattern": "alternating",
+      "samples_per_channel": 8192,
+      "scalar_samples": 16384,
+      "oracle_forced_decoder": false,
+      "wire_sha": "f3f8fc97db4b0c8ebc4ce5d95782e867d5097e74b0b0ac85bde806486d5e6b87",
+      "pcm_sha": "9918aafb66679d2fbcb1397dd553d0bad6bd083b7ca2afae8d2fed854394803a",
+      "startup": {
+        "max_abs": 7.450580596923828e-09,
+        "rms": 1.6685570398540805e-09
+      },
+      "max_abs": 7.450580596923828e-09,
+      "rms": 6.38611461620505e-11
+    },
+    {
+      "codec": "dsd_lsbf_planar",
+      "rate": 352800,
+      "channels": 2,
+      "pattern": "isolate",
+      "samples_per_channel": 8192,
+      "scalar_samples": 16384,
+      "oracle_forced_decoder": false,
+      "wire_sha": "88e08738fb89645b73e1245fd2bbd48f787263c919f8df25679465a50f95ffb8",
+      "pcm_sha": "1787a49b667eaef240a39580a4bbadc9da512e337abbe2f0d9d32fec92e79a02",
+      "startup": {
+        "max_abs": 1.862645149230957e-09,
+        "rms": 5.215923701140647e-10
+      },
+      "max_abs": 5.960464477539063e-08,
+      "rms": 7.489729893663101e-09
+    },
+    {
+      "codec": "dsd_lsbf_planar",
+      "rate": 705600,
+      "channels": 1,
+      "pattern": "noise",
+      "samples_per_channel": 8192,
+      "scalar_samples": 8192,
+      "oracle_forced_decoder": false,
+      "wire_sha": "13ad3e4290bd68b12a26d39d3384f73e5fc50220998706f6e12068eee712bd3d",
+      "pcm_sha": "320b1685c8b1a8509c11da4770866fcec59897c0ae8112b4599d85f21e8ed5b5",
+      "startup": {
+        "max_abs": 5.960464477539063e-08,
+        "rms": 2.4345944281381665e-08
+      },
+      "max_abs": 5.960464477539063e-08,
+      "rms": 1.0100293107581622e-08
+    },
+    {
+      "codec": "dsd_lsbf_planar",
+      "rate": 705600,
+      "channels": 1,
+      "pattern": "step",
+      "samples_per_channel": 8192,
+      "scalar_samples": 8192,
+      "oracle_forced_decoder": false,
+      "wire_sha": "1668ccbf4fa1a6892f66d3c97544637262fe8ad34499d0e7786f8b1b6298e084",
+      "pcm_sha": "b23553c6d00937394319f87e5fe1ed86fdbbf095866e70fe82a60ca8c9b08599",
+      "startup": {
+        "max_abs": 1.1920928955078125e-07,
+        "rms": 3.4417082305570024e-08
+      },
+      "max_abs": 1.1920928955078125e-07,
+      "rms": 1.3172545325627843e-09
+    },
+    {
+      "codec": "dsd_lsbf_planar",
+      "rate": 705600,
+      "channels": 1,
+      "pattern": "alternating",
+      "samples_per_channel": 8192,
+      "scalar_samples": 8192,
+      "oracle_forced_decoder": false,
+      "wire_sha": "d008fa5be1260f22c29906066fcf865ea07f5a9ba42eaec44182f82e62cddf98",
+      "pcm_sha": "5d0a7ed9006bd77c9c8015fc55e37371bdd7d1ff1ea1f15fa8d85fc917356757",
+      "startup": {
+        "max_abs": 7.450580596923828e-09,
+        "rms": 2.322910480353296e-09
+      },
+      "max_abs": 7.450580596923828e-09,
+      "rms": 8.890539679732724e-11
+    },
+    {
+      "codec": "dsd_lsbf_planar",
+      "rate": 705600,
+      "channels": 1,
+      "pattern": "isolate",
+      "samples_per_channel": 8192,
+      "scalar_samples": 8192,
+      "oracle_forced_decoder": false,
+      "wire_sha": "13ad3e4290bd68b12a26d39d3384f73e5fc50220998706f6e12068eee712bd3d",
+      "pcm_sha": "320b1685c8b1a8509c11da4770866fcec59897c0ae8112b4599d85f21e8ed5b5",
+      "startup": {
+        "max_abs": 5.960464477539063e-08,
+        "rms": 2.4345944281381665e-08
+      },
+      "max_abs": 5.960464477539063e-08,
+      "rms": 1.0100293107581622e-08
+    },
+    {
+      "codec": "dsd_lsbf_planar",
+      "rate": 705600,
+      "channels": 2,
+      "pattern": "noise",
+      "samples_per_channel": 8192,
+      "scalar_samples": 16384,
+      "oracle_forced_decoder": false,
+      "wire_sha": "69860dbef6c407f3580473cb27c471fc9d4d68c4476b25378da0fac274fd8748",
+      "pcm_sha": "f9bb8e59257b3f6b937b222d8e0b6140948feb7222ed270d36aeac947586a259",
+      "startup": {
+        "max_abs": 2.9802322387695312e-08,
+        "rms": 9.060707394092192e-09
+      },
+      "max_abs": 5.960464477539063e-08,
+      "rms": 1.0420675706035812e-08
+    },
+    {
+      "codec": "dsd_lsbf_planar",
+      "rate": 705600,
+      "channels": 2,
+      "pattern": "step",
+      "samples_per_channel": 8192,
+      "scalar_samples": 16384,
+      "oracle_forced_decoder": false,
+      "wire_sha": "ec85642e096f446ac07510c097ea4e3836ef968afd78995bf263d88902c1ea25",
+      "pcm_sha": "094a183c7b21df069bf16fa10448f076d22bd81f7029b5b27033d10bc4bbc872",
+      "startup": {
+        "max_abs": 1.1920928955078125e-07,
+        "rms": 3.4417082305570024e-08
+      },
+      "max_abs": 1.1920928955078125e-07,
+      "rms": 1.3172545325627843e-09
+    },
+    {
+      "codec": "dsd_lsbf_planar",
+      "rate": 705600,
+      "channels": 2,
+      "pattern": "alternating",
+      "samples_per_channel": 8192,
+      "scalar_samples": 16384,
+      "oracle_forced_decoder": false,
+      "wire_sha": "f3f8fc97db4b0c8ebc4ce5d95782e867d5097e74b0b0ac85bde806486d5e6b87",
+      "pcm_sha": "9918aafb66679d2fbcb1397dd553d0bad6bd083b7ca2afae8d2fed854394803a",
+      "startup": {
+        "max_abs": 7.450580596923828e-09,
+        "rms": 1.6685570398540805e-09
+      },
+      "max_abs": 7.450580596923828e-09,
+      "rms": 6.38611461620505e-11
+    },
+    {
+      "codec": "dsd_lsbf_planar",
+      "rate": 705600,
+      "channels": 2,
+      "pattern": "isolate",
+      "samples_per_channel": 8192,
+      "scalar_samples": 16384,
+      "oracle_forced_decoder": false,
+      "wire_sha": "7764f1ece6cad6abf2c4fdc5b1ae585301f9298a83f639526a350d749e5a164e",
+      "pcm_sha": "da4d384a14f3b4395ea9c3deeb615815f4f0b0e1ee911400f39de60df190d22f",
+      "startup": {
+        "max_abs": 1.146690919995308e-08,
+        "rms": 2.4958996052839515e-09
+      },
+      "max_abs": 5.960464477539063e-08,
+      "rms": 7.398606305035628e-09
+    },
+    {
+      "codec": "dsd_msbf",
+      "rate": 352800,
+      "channels": 1,
+      "pattern": "impulse-bit-0",
+      "samples_per_channel": 100,
+      "scalar_samples": 100,
+      "wire_sha": "933137263a2b923aca35c88969e35fcc0abce37a89f84511663815fcc01deafc",
+      "pcm_sha": "08397cf5b225d293443d740468131e88d84515931b2fdbdabc3db185122d30c6",
+      "max_abs": 1.3969838619232178e-09,
+      "rms": 1.4377152322683758e-10
+    },
+    {
+      "codec": "dsd_msbf",
+      "rate": 352800,
+      "channels": 1,
+      "pattern": "impulse-bit-1",
+      "samples_per_channel": 100,
+      "scalar_samples": 100,
+      "wire_sha": "ce977230a13189058b3b402e7cba945bea7c200b606b9b912627d7f611ddb4f6",
+      "pcm_sha": "3e3df7d15be594bedb54df8f11e6dfe22b93249ac925bb66fe16c7675d7ba357",
+      "max_abs": 1.3969838619232178e-09,
+      "rms": 1.4377152322683758e-10
+    },
+    {
+      "codec": "dsd_msbf",
+      "rate": 352800,
+      "channels": 1,
+      "pattern": "impulse-bit-2",
+      "samples_per_channel": 100,
+      "scalar_samples": 100,
+      "wire_sha": "c005c32495a7db5d490224653dea7aace8368bd699f5507786cfb69edc8695f6",
+      "pcm_sha": "310d8b75c285db9dd71702ef1327259198fa56a293808e6b2a5e0e68e782c3d0",
+      "max_abs": 1.3969838619232178e-09,
+      "rms": 1.4377152322683758e-10
+    },
+    {
+      "codec": "dsd_msbf",
+      "rate": 352800,
+      "channels": 1,
+      "pattern": "impulse-bit-3",
+      "samples_per_channel": 100,
+      "scalar_samples": 100,
+      "wire_sha": "758dd0d4bca7bed530a0524ecd7c2e73bcf376e43ca51bf96da33bc260eaa52a",
+      "pcm_sha": "66be63db948e446a9ab2fdabe0b4915d1f9761279476273b1584fb8fae639ba0",
+      "max_abs": 1.3969838619232178e-09,
+      "rms": 1.4377152322683758e-10
+    },
+    {
+      "codec": "dsd_msbf",
+      "rate": 352800,
+      "channels": 1,
+      "pattern": "impulse-bit-4",
+      "samples_per_channel": 100,
+      "scalar_samples": 100,
+      "wire_sha": "5475cfd4ebef3ed26671c652732f009bce854b67f4370b404988879fd23546eb",
+      "pcm_sha": "06e94f33aa93de8446cbaf39f1a06f4af52d79264dd94e7e575ef055d10cca75",
+      "max_abs": 1.3969838619232178e-09,
+      "rms": 1.4377152322683758e-10
+    },
+    {
+      "codec": "dsd_msbf",
+      "rate": 352800,
+      "channels": 1,
+      "pattern": "impulse-bit-5",
+      "samples_per_channel": 100,
+      "scalar_samples": 100,
+      "wire_sha": "595a97161a6e3307c23aad3a7330d42008f9497135186f13990cc0b8a4a5bee0",
+      "pcm_sha": "d193469deccf69d1961ce6388afd602518133f1aed553ef4f9b7065c4e96f126",
+      "max_abs": 1.3969838619232178e-09,
+      "rms": 1.4377152322683758e-10
+    },
+    {
+      "codec": "dsd_msbf",
+      "rate": 352800,
+      "channels": 1,
+      "pattern": "impulse-bit-6",
+      "samples_per_channel": 100,
+      "scalar_samples": 100,
+      "wire_sha": "de60afd3521d9f3daebc327d5e5d8c57910e60e456fd3dcf2ea2b2389819cfad",
+      "pcm_sha": "0d1bcdbd23f1924092ce1a1c1857988d3390c7533537a5c8c24da753b4dd7802",
+      "max_abs": 1.3969838619232178e-09,
+      "rms": 1.4377152322683758e-10
+    },
+    {
+      "codec": "dsd_msbf",
+      "rate": 352800,
+      "channels": 1,
+      "pattern": "impulse-bit-7",
+      "samples_per_channel": 100,
+      "scalar_samples": 100,
+      "wire_sha": "10298e46c8988fdc660fcbbe23d72f00182ae370d85e735c4e0a0d9ec2e6f2b2",
+      "pcm_sha": "2d7b51e2a8822e559337ac7b0bf54b0400a4861ad254f2d4de477917e538b08a",
+      "max_abs": 1.3969838619232178e-09,
+      "rms": 1.4377152322683758e-10
+    }
+  ],
+  "rejected": [
+    "empty",
+    "truncated-prefix",
+    "truncated-block",
+    "empty-packet",
+    "partial-stereo",
+    "oversized-packet",
+    "unknown-codec",
+    "rate",
+    "channels",
+    "clock-overflow",
+    "trailing",
+    "oversized-fixture"
+  ]
+}

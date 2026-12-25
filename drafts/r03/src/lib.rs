@@ -49,6 +49,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     hcom85::register(&mut b,budget)?;
     smackaud86::register(&mut b,budget)?;
     adpcm_vima87::register(&mut b,budget)?;
+    shorten88::register(&mut b,budget)?;
     dvd_pcm63::register(&mut b,budget)?;
     dfpwm54::register(&mut b,budget)?;
     wady_60::register(&mut b,budget)?;
@@ -288,6 +289,7 @@ pub mod dsd84;
 pub mod hcom85;
 pub mod smackaud86;
 pub mod adpcm_vima87;
+pub mod shorten88;
 pub mod dvd_pcm63;
 pub mod dfpwm54;
 pub mod wady_60;
@@ -597,6 +599,7 @@ pub mod vc1_parser78;
 
 pub mod avs_parser79;
 pub mod avs3_parser87;
+pub mod ipu_parser88;
 
 pub mod qdraw79;
 
@@ -617,6 +620,7 @@ pub mod showinfo83;
 pub mod trace_headers85;
 pub mod trace_avc86;
 pub mod trace_hevc87;
+pub mod trace_av1_88;
 
 pub mod anm83;
 

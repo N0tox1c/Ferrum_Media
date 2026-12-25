@@ -1,0 +1,57 @@
+{
+  "result": "PASS",
+  "profile": "vp9-profile0-intra-fixed-q64",
+  "binaries": {
+    "candidate": "cf695a95f7f8c10d9a660222d4d8bdb13cfc15660203eb94ac7821b79498c6e7",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "passed": 5,
+  "cases": [
+    {
+      "name": "vp9-encode:16x16",
+      "result": "PASS",
+      "samples": 384,
+      "recon_sha256": "eea0b3e1d5da18044b165b13b6a1ae4474687eaa20a46f3959be77005a76ea05",
+      "packet_bytes": 84,
+      "peak_error": 6,
+      "rms_error": 1.3501543121683042
+    },
+    {
+      "name": "vp9-encode:33x29",
+      "result": "PASS",
+      "samples": 1467,
+      "recon_sha256": "d2914b83ffb473e68ba7762a2d4b113ed0a82937777088d939e262fbcaa2976e",
+      "packet_bytes": 175,
+      "peak_error": 6,
+      "rms_error": 1.0672672133554355
+    },
+    {
+      "name": "vp9-encode:64x48",
+      "result": "PASS",
+      "samples": 4608,
+      "recon_sha256": "2194a053d02c5bf314cff073aeb4cb293785316aa8535ada637c2ead586293b1",
+      "packet_bytes": 517,
+      "peak_error": 7,
+      "rms_error": 1.1601379826938212
+    },
+    {
+      "name": "vp9-encode:129x97",
+      "result": "PASS",
+      "samples": 18883,
+      "recon_sha256": "7eafcca71975c26ef9a108024ea84553ed87db4541aba366e19f54c27ddeffc8",
+      "packet_bytes": 2474,
+      "peak_error": 10,
+      "rms_error": 1.2356039628435793
+    },
+    {
+      "name": "vp9-encode:256x144",
+      "result": "PASS",
+      "samples": 55296,
+      "recon_sha256": "414ec30cad23ddba1bbacef8dbf3a95bf9c8c796d2a39ce24e3fcdbd783cd98d",
+      "packet_bytes": 6812,
+      "peak_error": 8,
+      "rms_error": 1.2898452659854922
+    }
+  ]
+}

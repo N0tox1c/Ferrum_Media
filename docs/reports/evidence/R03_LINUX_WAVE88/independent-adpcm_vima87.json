@@ -1,0 +1,1564 @@
+{
+  "profile": "VIMA variable 4\u20137 bit mono/stereo signed16, 8/11.025/16/22.05/32/44.1/48kHz, 12\u20134096 samples per lane, signed keyframe escapes, explicit hint and packet bounds; no alternate IMA4, complete SANM demux or encoder.",
+  "candidate": "74f50b4295a153e010ff69e3e58609b044fa380490774fdecd9b84025e3f9c4a",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "rate": 8000,
+      "channels": 1,
+      "pattern": "zero",
+      "packets": 3,
+      "scalar_samples": 36,
+      "escapes": 0,
+      "widths": [
+        4
+      ],
+      "wire_sha": "875740b88c7c0da8af742a1a1001f904063432ab026234dbcc3c60e760713b87",
+      "pcm_sha": "933a6b6e80133a4e30ece6d56042ce36fb9dd85580e01fee8f4a500382ba0ebb"
+    },
+    {
+      "rate": 8000,
+      "channels": 1,
+      "pattern": "escapes",
+      "packets": 3,
+      "scalar_samples": 183,
+      "escapes": 123,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "646146b6d63b1bb36015d6b5da63456fab482d513b00ed39fcac54922e967c13",
+      "pcm_sha": "09beb06f7d08eb68b11f53d12fad59bc9efd7e1a3531b21ba74f53642f721acc"
+    },
+    {
+      "rate": 8000,
+      "channels": 1,
+      "pattern": "growth",
+      "packets": 3,
+      "scalar_samples": 387,
+      "escapes": 0,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "a63576e42efbda3d0f815d036aa2f7f68947cf75297024f23bc3dd19081bf761",
+      "pcm_sha": "2c5ba65b96bb7da933ffc578d599a0fcfff5da36cdc1a3767d47c06fbb6af8ae"
+    },
+    {
+      "rate": 8000,
+      "channels": 1,
+      "pattern": "extrema",
+      "packets": 3,
+      "scalar_samples": 291,
+      "escapes": 0,
+      "widths": [
+        7
+      ],
+      "wire_sha": "282acc4c8ec377e4bad7c09541ec67901c9f609048e0795dfc0c572a0f0b83cc",
+      "pcm_sha": "7bbdfd5c91c4ce1777295a42f1ae46bfc0a554575c905d03c8d3c645e8429784"
+    },
+    {
+      "rate": 8000,
+      "channels": 1,
+      "pattern": "random",
+      "packets": 4,
+      "scalar_samples": 1028,
+      "escapes": 17,
+      "widths": [
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "9c880dfc6d31f181044a820ad46fcd661d9687f81cacc6645eb9aab730137f86",
+      "pcm_sha": "c39384a7e6a1c7e194d1ff9aa75bba960391dcc735291314b01607cbb9316e4f"
+    },
+    {
+      "rate": 8000,
+      "channels": 1,
+      "pattern": "isolate",
+      "packets": 2,
+      "scalar_samples": 146,
+      "escapes": 2,
+      "widths": [
+        6,
+        7
+      ],
+      "wire_sha": "19a76113e9ef2f9a16d753db067c12cf737bd0968284ba54ef4ceae121f67e4e",
+      "pcm_sha": "7ba947b90df8c20f949fa288e950e16b0380737bcb4b13b7d6b3523234cff5df"
+    },
+    {
+      "rate": 8000,
+      "channels": 1,
+      "pattern": "bound",
+      "packets": 1,
+      "scalar_samples": 4096,
+      "escapes": 50,
+      "widths": [
+        6,
+        7
+      ],
+      "wire_sha": "cf87dc351a06c1ec5af598063b0d7a7961c77501804f55ccf0fea818725ac22b",
+      "pcm_sha": "9469d1b69f62fb3d626591c3f3d7b7aad8f8150042793dd437aa162c6ca02ccc"
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "pattern": "zero",
+      "packets": 3,
+      "scalar_samples": 72,
+      "escapes": 0,
+      "widths": [
+        4,
+        7
+      ],
+      "wire_sha": "79b956480f6c8cd2d50b0a3b9dbeec7f923ffbd4f20041514b2114b3aba4c9e3",
+      "pcm_sha": "b9de1396dab37b184b0cffa2fe2c8857cd3a681d5197e949382ba3553b220cd5"
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "pattern": "escapes",
+      "packets": 3,
+      "scalar_samples": 366,
+      "escapes": 246,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "79d9a2d522eaad83bc307553e9b3341f4230aa02320bd0746bd1db857e8f0110",
+      "pcm_sha": "d8cd5fafec1ce86b45fc8657ee4316b857d7f4fe6733930a3709d7330af645ba"
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "pattern": "growth",
+      "packets": 3,
+      "scalar_samples": 774,
+      "escapes": 0,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "032ee5350c64fc199ee7317dd6ab55cc5bd0aeb1fb0f5621c0afd2d68fbfa6d1",
+      "pcm_sha": "e950120d847e8cbd41583613693ccacb8d92509848c6115140d3bb88ff4f1297"
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "pattern": "extrema",
+      "packets": 3,
+      "scalar_samples": 582,
+      "escapes": 0,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "bfb6b223de977a256b337b0324d1f8b59f556a8990c2076312687e2ab3f68b73",
+      "pcm_sha": "5887328e5e9d8119a63e91d83c1ea8d72d25e4ebfb20d78c4e534d53f5225df2"
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "pattern": "random",
+      "packets": 4,
+      "scalar_samples": 2056,
+      "escapes": 44,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "0dd13553216ce3a1fc8ab41a597a7175afcd50c270a40c2b29daccd9993be20d",
+      "pcm_sha": "7845eaa74d59fd3792da3c015a20ad7734e0cf8e76563e3072e11d218c19185c"
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "pattern": "isolate",
+      "packets": 2,
+      "scalar_samples": 292,
+      "escapes": 3,
+      "widths": [
+        4,
+        6,
+        7
+      ],
+      "wire_sha": "fbde07a3576de05878e7326017e23bbec1257a2150d3dc79d735742ed04c9a00",
+      "pcm_sha": "21d152e5452a95b8ddce907171a5d83bfa27bd5aa471c76cf48c4b9df15e304b"
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "pattern": "bound",
+      "packets": 1,
+      "scalar_samples": 8192,
+      "escapes": 125,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "c339f4e32057934c27d5eb99001a5509c509972479536fa3850e4ec575276b25",
+      "pcm_sha": "fd15eac83b6c9bb4577fd909e53392281a3380ef2bc57ed160d663a6cb9a891d"
+    },
+    {
+      "rate": 11025,
+      "channels": 1,
+      "pattern": "zero",
+      "packets": 3,
+      "scalar_samples": 36,
+      "escapes": 0,
+      "widths": [
+        4
+      ],
+      "wire_sha": "04f7355145c837565cdc685ec03b83489d98f1ce2ae493f8589b020e883e7ea5",
+      "pcm_sha": "9a11a74d0741954748c12038081d4c514139a4b6d5766259ce51ec760469d3db"
+    },
+    {
+      "rate": 11025,
+      "channels": 1,
+      "pattern": "escapes",
+      "packets": 3,
+      "scalar_samples": 183,
+      "escapes": 123,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "3f14b3ead4b4be269639d1e59530ae28972ccd5ed6b4da7bab9544f98b8a024c",
+      "pcm_sha": "e504732010f68ec2659442e24ad5f33ca7d5c310cce8c05cb566aef68f022820"
+    },
+    {
+      "rate": 11025,
+      "channels": 1,
+      "pattern": "growth",
+      "packets": 3,
+      "scalar_samples": 387,
+      "escapes": 0,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "0cc690dec51efb850fae13423a8849235c5a261dbe7d06a4327f712021635b6f",
+      "pcm_sha": "c08e2abd9c224be27f0adbea636cdac091e9a5a6b238ce51cad382c2bef1a5d7"
+    },
+    {
+      "rate": 11025,
+      "channels": 1,
+      "pattern": "extrema",
+      "packets": 3,
+      "scalar_samples": 291,
+      "escapes": 0,
+      "widths": [
+        7
+      ],
+      "wire_sha": "282acc4c8ec377e4bad7c09541ec67901c9f609048e0795dfc0c572a0f0b83cc",
+      "pcm_sha": "7bbdfd5c91c4ce1777295a42f1ae46bfc0a554575c905d03c8d3c645e8429784"
+    },
+    {
+      "rate": 11025,
+      "channels": 1,
+      "pattern": "random",
+      "packets": 4,
+      "scalar_samples": 1028,
+      "escapes": 10,
+      "widths": [
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "0d0c97f7619c8831953081bd900b90d12607278932a4de3791f9645915988ba4",
+      "pcm_sha": "4a404b70eedfd695d7080b10da2e82caed780a525bad0dddf862fa77e3dc6443"
+    },
+    {
+      "rate": 11025,
+      "channels": 1,
+      "pattern": "isolate",
+      "packets": 2,
+      "scalar_samples": 146,
+      "escapes": 2,
+      "widths": [
+        6,
+        7
+      ],
+      "wire_sha": "5a14a66de15e4efbcd9dd95a5d9f702f760848f857ec25a29e665f59d3da1e13",
+      "pcm_sha": "049b7836587933d5619e1c408b630cfc9e40d9a4d1d02e19ec0851a21d908ebb"
+    },
+    {
+      "rate": 11025,
+      "channels": 1,
+      "pattern": "bound",
+      "packets": 1,
+      "scalar_samples": 4096,
+      "escapes": 63,
+      "widths": [
+        6,
+        7
+      ],
+      "wire_sha": "e5e227f1f7eeeaf4ac8035f6b283e9eb34a6eccb03e63c937371b4700f550a8b",
+      "pcm_sha": "fa393777143dadab7cb847c770378ce136c14044ac7269713120d071e6a05bcd"
+    },
+    {
+      "rate": 11025,
+      "channels": 2,
+      "pattern": "zero",
+      "packets": 3,
+      "scalar_samples": 72,
+      "escapes": 0,
+      "widths": [
+        4,
+        7
+      ],
+      "wire_sha": "e19ea3b4e192f7961ced27dab4134cbaf649df7bd7a36a78d8af0b80950ee4d1",
+      "pcm_sha": "3485edcdb6e5cd22f7654e21fc9192ce70d2bdc1e55c5421289a3600cc4c3963"
+    },
+    {
+      "rate": 11025,
+      "channels": 2,
+      "pattern": "escapes",
+      "packets": 3,
+      "scalar_samples": 366,
+      "escapes": 246,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "a737de3fff247826e303ac12ace6956c4228fa2ba1a03a01ca1242a34996048d",
+      "pcm_sha": "f022159515220c12632b91a538d2ed0e9f2d8efd4fe421e8b15d7a29937b8809"
+    },
+    {
+      "rate": 11025,
+      "channels": 2,
+      "pattern": "growth",
+      "packets": 3,
+      "scalar_samples": 774,
+      "escapes": 0,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "27542ead625b68268d934cc4fddd911fa5ed34ac39f41b081bc3b589b6634d98",
+      "pcm_sha": "6f951544fb9224f21575da8a7e669590886e4f6a96a1af04220083bc8cfd7e7d"
+    },
+    {
+      "rate": 11025,
+      "channels": 2,
+      "pattern": "extrema",
+      "packets": 3,
+      "scalar_samples": 582,
+      "escapes": 0,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "bfb6b223de977a256b337b0324d1f8b59f556a8990c2076312687e2ab3f68b73",
+      "pcm_sha": "5887328e5e9d8119a63e91d83c1ea8d72d25e4ebfb20d78c4e534d53f5225df2"
+    },
+    {
+      "rate": 11025,
+      "channels": 2,
+      "pattern": "random",
+      "packets": 4,
+      "scalar_samples": 2056,
+      "escapes": 48,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "6cf6ab30e37ef9b14623537d658b131f8d24a4099b2fe5bd014bf300073c1cdd",
+      "pcm_sha": "625dc70381ca281f4a1aa372114c5fe4b20434e492811de6421ca8905f62b05c"
+    },
+    {
+      "rate": 11025,
+      "channels": 2,
+      "pattern": "isolate",
+      "packets": 2,
+      "scalar_samples": 292,
+      "escapes": 5,
+      "widths": [
+        4,
+        6,
+        7
+      ],
+      "wire_sha": "85bf01433f5be00a506110bc1ac2147c65bf751dff38797df23e636ae6294143",
+      "pcm_sha": "825bebf2839068d7bbdd00a7b1b77e6bb56abdec4ad2a2aba9ba1fa91bae640c"
+    },
+    {
+      "rate": 11025,
+      "channels": 2,
+      "pattern": "bound",
+      "packets": 1,
+      "scalar_samples": 8192,
+      "escapes": 123,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "210a2981440278f09e391b6657508a0d7dff8c8c160a343c7246cc21b2d97566",
+      "pcm_sha": "8b9cfe57157ee5cdc1eb3f4bf6384044af96aa13e8f4e0264feef844ce1303ad"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "pattern": "zero",
+      "packets": 3,
+      "scalar_samples": 36,
+      "escapes": 0,
+      "widths": [
+        4
+      ],
+      "wire_sha": "c87486798d69fe122d69c2593bb4141aae56337c3c73f5541082db620dde4388",
+      "pcm_sha": "7d51b23e02a4a2dcd5d5a185a8ce2bc85be7cf22f57b7d694ed4e0308f2f8363"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "pattern": "escapes",
+      "packets": 3,
+      "scalar_samples": 183,
+      "escapes": 123,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "4be61fe1fa6d448c6e5c34e8486851677a9b9484dec39bcdd462cf926bae9e3d",
+      "pcm_sha": "230cce45dac6207ab896124a25a2afb64742207fdd9653f1e8bb9642c167d350"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "pattern": "growth",
+      "packets": 3,
+      "scalar_samples": 387,
+      "escapes": 0,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "f7884b2c8280a8503b04e5fb0bb5d38e0c7efddfadc3c0e8f754d9a23e086522",
+      "pcm_sha": "2faba5372c7f420356260480dfe58fd828e33749fd12557a6450febd47f0ab71"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "pattern": "extrema",
+      "packets": 3,
+      "scalar_samples": 291,
+      "escapes": 0,
+      "widths": [
+        7
+      ],
+      "wire_sha": "282acc4c8ec377e4bad7c09541ec67901c9f609048e0795dfc0c572a0f0b83cc",
+      "pcm_sha": "7bbdfd5c91c4ce1777295a42f1ae46bfc0a554575c905d03c8d3c645e8429784"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "pattern": "random",
+      "packets": 4,
+      "scalar_samples": 1028,
+      "escapes": 21,
+      "widths": [
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "5049c6ac0952761e7c64808b88cdf7805f484e0a53809f637765b45bada7691c",
+      "pcm_sha": "80c794bcc3cfdd74706e96bc07e62654b54a87f6a65d6cc680c268a8c316b717"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "pattern": "isolate",
+      "packets": 2,
+      "scalar_samples": 146,
+      "escapes": 3,
+      "widths": [
+        6,
+        7
+      ],
+      "wire_sha": "90af5359a3c4bc48be4c8fdadf3c8dac462393ffa1d9d3af7cfabf1254f22436",
+      "pcm_sha": "9803b85229eef9dd011dcc6f74fc61c946613f2521c9f3e6ef61cf46d477f752"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "pattern": "bound",
+      "packets": 1,
+      "scalar_samples": 4096,
+      "escapes": 77,
+      "widths": [
+        6,
+        7
+      ],
+      "wire_sha": "fa44c319640fecaa9afb58b8dfc112c1ac88c2cfadf32eee5105abab30b52536",
+      "pcm_sha": "98615a84ff5d10d71910fdf7313fc3e694a0c6dcace114a3461b636e7604752a"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "pattern": "zero",
+      "packets": 3,
+      "scalar_samples": 72,
+      "escapes": 0,
+      "widths": [
+        4,
+        7
+      ],
+      "wire_sha": "f929c96eab903ac55fe34cebeddf2fdce137469604c86e3c94319c496e987f04",
+      "pcm_sha": "4460c06ee56294c71c80cacb8d206f254728ce55e21fb61574e144c61769028e"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "pattern": "escapes",
+      "packets": 3,
+      "scalar_samples": 366,
+      "escapes": 246,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "82afa56960a736c3eaeef0a38a6ef58ab0b7a312ed753028706662fa229b668b",
+      "pcm_sha": "71322d034773d66b7b433852761df63fe5b77bd43029c3d3bd2229f07bb8beda"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "pattern": "growth",
+      "packets": 3,
+      "scalar_samples": 774,
+      "escapes": 0,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "75cf652185304d12598f943f70c2b826e8bd28eaa2a6bb656b15ba2266e81e78",
+      "pcm_sha": "c182d31464afec6cdbb1ebe0ae78b63654a20ed83ccdaf7e49dfc19a0cc3f14e"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "pattern": "extrema",
+      "packets": 3,
+      "scalar_samples": 582,
+      "escapes": 0,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "bfb6b223de977a256b337b0324d1f8b59f556a8990c2076312687e2ab3f68b73",
+      "pcm_sha": "5887328e5e9d8119a63e91d83c1ea8d72d25e4ebfb20d78c4e534d53f5225df2"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "pattern": "random",
+      "packets": 4,
+      "scalar_samples": 2056,
+      "escapes": 51,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "e1ce2d50e748afa0d1e07c05de2d1202f866edfa1f95c5c0709974f77fde4d57",
+      "pcm_sha": "2edcffe280c29ca29c8094afb0776cadc79f99cf21a13fac15ef41b4c466a984"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "pattern": "isolate",
+      "packets": 2,
+      "scalar_samples": 292,
+      "escapes": 3,
+      "widths": [
+        4,
+        6,
+        7
+      ],
+      "wire_sha": "96af15a6526a69ab47fbf6598b2e4d4d8024f3dbbf58fe02aec2c1bdff1f9f00",
+      "pcm_sha": "958210d59b78ace83aeb25254fb029286f3dfedee0a269350d5066b6e2d3bf64"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "pattern": "bound",
+      "packets": 1,
+      "scalar_samples": 8192,
+      "escapes": 129,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "010314de8e0d74b637bb9770fc80e7183a181188075eea67031c94ccb4ed7423",
+      "pcm_sha": "fcf7ecbdc5ade9cff2acbbf1ddcc1fc1d6c46bca88b6289b4fe267c7473cbbbc"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "zero",
+      "packets": 3,
+      "scalar_samples": 36,
+      "escapes": 0,
+      "widths": [
+        4
+      ],
+      "wire_sha": "9740fc6a1bd9bc50490d6a63f9392a121c7d182be560d4680ab5223b3359f77d",
+      "pcm_sha": "e5d8f10e103267fa759e8f7a099675e510081c70daafe7b629eb60782589bef0"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "escapes",
+      "packets": 3,
+      "scalar_samples": 183,
+      "escapes": 123,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "7981440d2bc5927e008c908f09dfb8430d657427bce240ff39040963ed55f184",
+      "pcm_sha": "a4e5be8bcab63d314b7deda6b7dcdd435beef71d18559d837861b6823d0b698c"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "growth",
+      "packets": 3,
+      "scalar_samples": 387,
+      "escapes": 0,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "25e06f5976fc22e160e051024b55e68e52eda51725f5eec50122c8d0e0ffd392",
+      "pcm_sha": "401393be914cf76b2bbd29748ac58d1ad957ec5d98817a4ff01327928798fb7f"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "extrema",
+      "packets": 3,
+      "scalar_samples": 291,
+      "escapes": 0,
+      "widths": [
+        7
+      ],
+      "wire_sha": "282acc4c8ec377e4bad7c09541ec67901c9f609048e0795dfc0c572a0f0b83cc",
+      "pcm_sha": "7bbdfd5c91c4ce1777295a42f1ae46bfc0a554575c905d03c8d3c645e8429784"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "random",
+      "packets": 4,
+      "scalar_samples": 1028,
+      "escapes": 11,
+      "widths": [
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "b7d682660a17ede251bf6931c459b13195a1adfda3f9cf3342ecb137da186599",
+      "pcm_sha": "2942280061c734724303ccefe5f65ccef299ecf46e83e43c605339bf669e0fe1"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "isolate",
+      "packets": 2,
+      "scalar_samples": 146,
+      "escapes": 4,
+      "widths": [
+        6,
+        7
+      ],
+      "wire_sha": "b2aacae9cb3ad8986dba1bb23f793b7be989c88da413cd0b6a72c599551d4036",
+      "pcm_sha": "78337faf0346abef73ca04f30fbfcb37a9a22f02ae2b26639f0f91fadfd8526e"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "bound",
+      "packets": 1,
+      "scalar_samples": 4096,
+      "escapes": 63,
+      "widths": [
+        6,
+        7
+      ],
+      "wire_sha": "859f2a217b7b1f6bb179948185dc4cb960e0afdab1c7d972fc8595f8ee9a06df",
+      "pcm_sha": "ac9d7214637b0391730d6884cdf482a9f879a27c7f2e77a09352257651751412"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "zero",
+      "packets": 3,
+      "scalar_samples": 72,
+      "escapes": 0,
+      "widths": [
+        4,
+        7
+      ],
+      "wire_sha": "d5cc89a854005f227a448a134fd151563a3589c1a361694541f1f79c84b60184",
+      "pcm_sha": "6915202466842a39795be0ac7865023b315887d9e119220ceeae3d5d460675f0"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "escapes",
+      "packets": 3,
+      "scalar_samples": 366,
+      "escapes": 246,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "5faa247f4e5ae00eb0b0af549e54671183f1180e77574088aff6ed819d12ee9e",
+      "pcm_sha": "a89bfb8ae5b5cb7175acf490df91b2f4fab03e21cd40c134bbefbdcb391b999c"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "growth",
+      "packets": 3,
+      "scalar_samples": 774,
+      "escapes": 0,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "ab998f7205ff0fd0978dc00b087b39df960d9cb7b36860e7c7b2adf7da0b2b7e",
+      "pcm_sha": "b9999479f4d5f050e611657736ddfdca72b3fa04b97a907d4324c8661fb9765d"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "extrema",
+      "packets": 3,
+      "scalar_samples": 582,
+      "escapes": 0,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "bfb6b223de977a256b337b0324d1f8b59f556a8990c2076312687e2ab3f68b73",
+      "pcm_sha": "5887328e5e9d8119a63e91d83c1ea8d72d25e4ebfb20d78c4e534d53f5225df2"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "random",
+      "packets": 4,
+      "scalar_samples": 2056,
+      "escapes": 54,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "648628fd40ed49253b6fab24cf756a4a9366ca85922a691fd7edf241b0988a4e",
+      "pcm_sha": "32705392bcc39a1a07c0c5f663e8856bcf01dc63eb3cd78a48ccdec7caba565d"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "isolate",
+      "packets": 2,
+      "scalar_samples": 292,
+      "escapes": 5,
+      "widths": [
+        4,
+        6,
+        7
+      ],
+      "wire_sha": "2dc04818d18172c784219c5cd25e1c6834d8601b686591df25cf464048d7cb4c",
+      "pcm_sha": "34b9fcee1edcbd7b9f0818c33c93d41b9dd0b3151a00fab00ee4f70f17de6afe"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "bound",
+      "packets": 1,
+      "scalar_samples": 8192,
+      "escapes": 156,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "f8a633d42ff958f7bf4425362a466b89d6c1a0cfe631ef6d9567c5a8c822c256",
+      "pcm_sha": "df626d0e5a5136f157f9ae1776a25d4850eede603790e2986178c3a7bbcbfd07"
+    },
+    {
+      "rate": 32000,
+      "channels": 1,
+      "pattern": "zero",
+      "packets": 3,
+      "scalar_samples": 36,
+      "escapes": 0,
+      "widths": [
+        4
+      ],
+      "wire_sha": "22d6fcf9918c8f793aea9b43d919dea887c146c42c95db4e1c20dbc9d3f65ed6",
+      "pcm_sha": "219834e955ee5467064497d965a6978936a2f934017e10ca1fb08c4d8ca6e25b"
+    },
+    {
+      "rate": 32000,
+      "channels": 1,
+      "pattern": "escapes",
+      "packets": 3,
+      "scalar_samples": 183,
+      "escapes": 123,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "5d2f01f08fa55db69ed1fd5c7c3f82da6d696acc0322935445e342d3ba83c5d0",
+      "pcm_sha": "a5f5e7d602edc1ab99924f51a9fa84d3bcccca6020881882638a16ffc0e9d714"
+    },
+    {
+      "rate": 32000,
+      "channels": 1,
+      "pattern": "growth",
+      "packets": 3,
+      "scalar_samples": 387,
+      "escapes": 0,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "c7a7ddeeca172377078390d992ded28e422bfb994c7ff63f19f09f5c4bf1b8eb",
+      "pcm_sha": "c51860f8988886be3bcef465c2e071f6c366a9631c0d76b6280708f755ab49e4"
+    },
+    {
+      "rate": 32000,
+      "channels": 1,
+      "pattern": "extrema",
+      "packets": 3,
+      "scalar_samples": 291,
+      "escapes": 0,
+      "widths": [
+        7
+      ],
+      "wire_sha": "282acc4c8ec377e4bad7c09541ec67901c9f609048e0795dfc0c572a0f0b83cc",
+      "pcm_sha": "7bbdfd5c91c4ce1777295a42f1ae46bfc0a554575c905d03c8d3c645e8429784"
+    },
+    {
+      "rate": 32000,
+      "channels": 1,
+      "pattern": "random",
+      "packets": 4,
+      "scalar_samples": 1028,
+      "escapes": 13,
+      "widths": [
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "7ec13a7ed73e24dd4eddeff068d1a658191a7eb32e9430e2ef27d9b2b3c2a69b",
+      "pcm_sha": "89335d9d3e7fb63a8881a5eb8e5ac6a82778654486ab2f0585210ffb8d3c9ddc"
+    },
+    {
+      "rate": 32000,
+      "channels": 1,
+      "pattern": "isolate",
+      "packets": 2,
+      "scalar_samples": 146,
+      "escapes": 4,
+      "widths": [
+        6,
+        7
+      ],
+      "wire_sha": "31b5bbbf0ca9ef2a77dc899c962b78a73cb4fa8dafd42f0703a7b7bf00f3f9dc",
+      "pcm_sha": "5ee9715ea0f4c1085e8a4817098f91313a100c199ab0527ad62c01cba7a466dc"
+    },
+    {
+      "rate": 32000,
+      "channels": 1,
+      "pattern": "bound",
+      "packets": 1,
+      "scalar_samples": 4096,
+      "escapes": 57,
+      "widths": [
+        6,
+        7
+      ],
+      "wire_sha": "94c94ee96b87d9dab72a427ad879e3c62f4177a40a71e12d8e1b720ce9cbe307",
+      "pcm_sha": "71eb960cfe97b342dc9c97d5b4a4b81d76c880d5fbb2151caf8c70e6cb571d53"
+    },
+    {
+      "rate": 32000,
+      "channels": 2,
+      "pattern": "zero",
+      "packets": 3,
+      "scalar_samples": 72,
+      "escapes": 0,
+      "widths": [
+        4,
+        7
+      ],
+      "wire_sha": "e698ea7387a31cdb9eed6f8a98c0d281f4bb8baa24ebbc52591c3b10461728df",
+      "pcm_sha": "13632fa18ebcf6754c42d1694622aa1cf568fe7fe7a4519ec1f0d20e13bb3ef7"
+    },
+    {
+      "rate": 32000,
+      "channels": 2,
+      "pattern": "escapes",
+      "packets": 3,
+      "scalar_samples": 366,
+      "escapes": 246,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "4ded51e66ac95f1434062233f0e78b929d66b421734a1b43717bebb35eeafe10",
+      "pcm_sha": "1d1c7cf85582e73b15113e55fe7f657ddf4cee49cd3948589b514948d4b6a9c3"
+    },
+    {
+      "rate": 32000,
+      "channels": 2,
+      "pattern": "growth",
+      "packets": 3,
+      "scalar_samples": 774,
+      "escapes": 0,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "d5b0a4ef4b7e528376e9d005b5757b01036cc9400e460a71ac59980c0bbaf366",
+      "pcm_sha": "513d969fc41b148fbd8235421ef90e2ba556377234962128b6b10413900c6565"
+    },
+    {
+      "rate": 32000,
+      "channels": 2,
+      "pattern": "extrema",
+      "packets": 3,
+      "scalar_samples": 582,
+      "escapes": 0,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "bfb6b223de977a256b337b0324d1f8b59f556a8990c2076312687e2ab3f68b73",
+      "pcm_sha": "5887328e5e9d8119a63e91d83c1ea8d72d25e4ebfb20d78c4e534d53f5225df2"
+    },
+    {
+      "rate": 32000,
+      "channels": 2,
+      "pattern": "random",
+      "packets": 4,
+      "scalar_samples": 2056,
+      "escapes": 41,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "4607033ac5b9b6ad776bb9f95b1668d2bdf41a273ee3d62054b8cc6e6157f7bb",
+      "pcm_sha": "99427da33635261b01b5807c7e9f058a755d8347cde4f46f4a61fe71da5da72c"
+    },
+    {
+      "rate": 32000,
+      "channels": 2,
+      "pattern": "isolate",
+      "packets": 2,
+      "scalar_samples": 292,
+      "escapes": 2,
+      "widths": [
+        4,
+        6,
+        7
+      ],
+      "wire_sha": "c1e1cb620c490c9671bb2eadb057d93bde0f15972ab13cceb8c7a0fd84893afe",
+      "pcm_sha": "52e05ca44812aa563c9872739b6e3ffeb3700d3b39c23d30c275130d58203419"
+    },
+    {
+      "rate": 32000,
+      "channels": 2,
+      "pattern": "bound",
+      "packets": 1,
+      "scalar_samples": 8192,
+      "escapes": 123,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "418f7aa6a68e6f4fb01003b6b98665b7a6f175492dd94e60dd90525b02c9bf6b",
+      "pcm_sha": "7c89db6102d92aa42bf0b025a2156d01bd90aafcb1e44f92c654af56d7ab3897"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "zero",
+      "packets": 3,
+      "scalar_samples": 36,
+      "escapes": 0,
+      "widths": [
+        4
+      ],
+      "wire_sha": "b492f5650ef61c19921a575c92eb9350faf9681404a86532b61036557fe9d007",
+      "pcm_sha": "af25b04682125eaf3c7da924ab42b58de3787618bf4f70ed76eefa260f920e49"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "escapes",
+      "packets": 3,
+      "scalar_samples": 183,
+      "escapes": 123,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "bf2b9d5e677ff5966f6fa655b8363e4896a20d1df8865e64a11dded54daec4d2",
+      "pcm_sha": "97aeb1123f323565e6f311bc33584cf7d7ac5dcb3fbd9ac17840902f0db2f297"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "growth",
+      "packets": 3,
+      "scalar_samples": 387,
+      "escapes": 0,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "e5f269dc9b8602466dd3796a67840b7a487098884b97e8c8d4140b3e3b36afdd",
+      "pcm_sha": "48848fcab9da15b4b949834dae3b25269cf6a772b0f36dd20369170255877f4d"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "extrema",
+      "packets": 3,
+      "scalar_samples": 291,
+      "escapes": 0,
+      "widths": [
+        7
+      ],
+      "wire_sha": "282acc4c8ec377e4bad7c09541ec67901c9f609048e0795dfc0c572a0f0b83cc",
+      "pcm_sha": "7bbdfd5c91c4ce1777295a42f1ae46bfc0a554575c905d03c8d3c645e8429784"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "random",
+      "packets": 4,
+      "scalar_samples": 1028,
+      "escapes": 13,
+      "widths": [
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "b29db51489b5afb1d3f1c453b7e2fd094633eaa03421014cc2255d4dbb6ef9c6",
+      "pcm_sha": "36eb905c4412692db944d672511efab9c7839baabcb62bbdb70c1b3cfa1fa5dc"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "isolate",
+      "packets": 2,
+      "scalar_samples": 146,
+      "escapes": 1,
+      "widths": [
+        6,
+        7
+      ],
+      "wire_sha": "6472b9c3c892e0bb02518824611e6bb297d70e2698e21a7acbe31a0cea67e8c0",
+      "pcm_sha": "aae647e075cc0a14f01ea96d13545b3c65b1950395c12f21b1c466b8115772e3"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "bound",
+      "packets": 1,
+      "scalar_samples": 4096,
+      "escapes": 62,
+      "widths": [
+        6,
+        7
+      ],
+      "wire_sha": "03c40c5df06fa5d2147f540c0d32c6760b4f6c051c4ea5e73c06308c7065a6de",
+      "pcm_sha": "a3bc4e5b0e81d5b1a037a6bdea6ff8b11d639f2125f2236aec78ee3a71672bbe"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "zero",
+      "packets": 3,
+      "scalar_samples": 72,
+      "escapes": 0,
+      "widths": [
+        4,
+        7
+      ],
+      "wire_sha": "7378999c6e381754d975ef78e6cd5b7fda7f2224a82e02161bedffb5744f97e5",
+      "pcm_sha": "fa4f1923a6d1a6220d2fdbc65a7e230490a0b51532df0b227397e9dc80336c0d"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "escapes",
+      "packets": 3,
+      "scalar_samples": 366,
+      "escapes": 246,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "6c867e0826708f75d82e9b6cf30348ab11de897122a5b1924584083578eebd75",
+      "pcm_sha": "7ffaa594a3f681c8dfcb2b2a36660e24cf7ebda9499a04d1139b5b1ba7fa3fa5"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "growth",
+      "packets": 3,
+      "scalar_samples": 774,
+      "escapes": 0,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "161ba9288bd2048c22466d3cf7b97deed1c65f0272994e271cc0975580faf065",
+      "pcm_sha": "93235a17907483b470a4741fef9c03b02fb910ef020fc17af3e3c755a32c0880"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "extrema",
+      "packets": 3,
+      "scalar_samples": 582,
+      "escapes": 0,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "bfb6b223de977a256b337b0324d1f8b59f556a8990c2076312687e2ab3f68b73",
+      "pcm_sha": "5887328e5e9d8119a63e91d83c1ea8d72d25e4ebfb20d78c4e534d53f5225df2"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "random",
+      "packets": 4,
+      "scalar_samples": 2056,
+      "escapes": 53,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "dff928bf3440ae67293d6fcf3fb6637aa7b7fdd3b9ba26e82c02dfc11c7998ef",
+      "pcm_sha": "7222488c37f488031a4cf7bd42890a5e7d4d1ce8dbff7518aab245bc67de7f37"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "isolate",
+      "packets": 2,
+      "scalar_samples": 292,
+      "escapes": 2,
+      "widths": [
+        4,
+        6,
+        7
+      ],
+      "wire_sha": "f6d974e6e5cb9bbeba624a5f79494006ff0dbc7384fa97fed814d3389577eded",
+      "pcm_sha": "7c1c1860b318caf86fb8a1a56a55fc0bae04adf85cbc6c0f9e63ee64e25a178e"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "bound",
+      "packets": 1,
+      "scalar_samples": 8192,
+      "escapes": 138,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "0f1d622453965c1b255d4e31c789c38d8d63bdf09d7c3fe374eaf020d4513210",
+      "pcm_sha": "af50885046aeb5103a19dd9c5091c6abc337d33524f771831fbcb53ca0a51e00"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "zero",
+      "packets": 3,
+      "scalar_samples": 36,
+      "escapes": 0,
+      "widths": [
+        4
+      ],
+      "wire_sha": "17f40ca53e63a8ebf0447215233e61549e8d33d91bc85bd43e2ac32c13060cd3",
+      "pcm_sha": "970dfd53b780714eebb26ccec3386c241f80b8fc433e7366c41749a2ef632d1a"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "escapes",
+      "packets": 3,
+      "scalar_samples": 183,
+      "escapes": 123,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "6d9afe8d5d484332f3e47125e17caebcc1bfddeb44c2a6ecca01aa45a50ccf9e",
+      "pcm_sha": "acfba33c1320f03e339b2b81e2312df980b32a5f95e99474231de3f6799b2472"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "growth",
+      "packets": 3,
+      "scalar_samples": 387,
+      "escapes": 0,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "e4f19e87df823bed1fbd0bf300f3425432e3cec0244266f667fd8ac60f46ebb3",
+      "pcm_sha": "e18964d7cf1c2aebd33a0cb8a6a85dd1a07fd52b1f940b39503f3139590df9b8"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "extrema",
+      "packets": 3,
+      "scalar_samples": 291,
+      "escapes": 0,
+      "widths": [
+        7
+      ],
+      "wire_sha": "282acc4c8ec377e4bad7c09541ec67901c9f609048e0795dfc0c572a0f0b83cc",
+      "pcm_sha": "7bbdfd5c91c4ce1777295a42f1ae46bfc0a554575c905d03c8d3c645e8429784"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "random",
+      "packets": 4,
+      "scalar_samples": 1028,
+      "escapes": 22,
+      "widths": [
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "97c932d5af446fb0c38456358f3ab1c083eb4c7ed1fee4971a0db152fc3274a9",
+      "pcm_sha": "ba9efc866edb634ba8267fb85645f1fc72043b82d2f580971966088c3fbcfc42"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "isolate",
+      "packets": 2,
+      "scalar_samples": 146,
+      "escapes": 1,
+      "widths": [
+        6,
+        7
+      ],
+      "wire_sha": "d3a5f801054c5f793938e06a5004407e99f3ecb3fcafc561c4c05ac75b47ef24",
+      "pcm_sha": "d4c2979f4eb2a50f93561d701ccdfc2258475f87497658d7ecb0fdb104536a47"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "bound",
+      "packets": 1,
+      "scalar_samples": 4096,
+      "escapes": 65,
+      "widths": [
+        6,
+        7
+      ],
+      "wire_sha": "967b5c92c7094484ef65980189bfacb28a2c2bd48f4936be5ed1e10d36c220af",
+      "pcm_sha": "9a0d47cb4a10edb047a37844aa24ddda3c2d0198eeb7023a732900bcc77d6020"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "zero",
+      "packets": 3,
+      "scalar_samples": 72,
+      "escapes": 0,
+      "widths": [
+        4,
+        7
+      ],
+      "wire_sha": "d75b0f439b792552d8e8fdbcd5185172b5be1e6726003edd0c5d9993d179b2de",
+      "pcm_sha": "a520662d8adaf344ea6fdd351dbba4b1ba4aae9f177726485a67dd81ccb4fdf2"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "escapes",
+      "packets": 3,
+      "scalar_samples": 366,
+      "escapes": 246,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "b6645ec690cdcb113c75683746a93515c6b612ecbb22a6653bf5593a4e41a7da",
+      "pcm_sha": "8da02697e62f159ac3f24dd8021aaa924c18a01627cc6fee732f29a16f4bc787"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "growth",
+      "packets": 3,
+      "scalar_samples": 774,
+      "escapes": 0,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "5cbada69d38d40b92cb3d5ed5f7dd6d797940a99f8f9db3db322be3392779d05",
+      "pcm_sha": "bc3144ccd3c89827ce01e30c252f54778157a23b186deeaeb4fb483ddc4132c2"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "extrema",
+      "packets": 3,
+      "scalar_samples": 582,
+      "escapes": 0,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "bfb6b223de977a256b337b0324d1f8b59f556a8990c2076312687e2ab3f68b73",
+      "pcm_sha": "5887328e5e9d8119a63e91d83c1ea8d72d25e4ebfb20d78c4e534d53f5225df2"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "random",
+      "packets": 4,
+      "scalar_samples": 2056,
+      "escapes": 50,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "9390bb1e1aadcdc30bd7dff0747b1b9f8fbcbdcd062fcf3e1b41e549803b687b",
+      "pcm_sha": "fdd1648daea50eca4d2c475db48910094e78b1bf9f951711fde41ae4c6f45b85"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "isolate",
+      "packets": 2,
+      "scalar_samples": 292,
+      "escapes": 0,
+      "widths": [
+        4,
+        6,
+        7
+      ],
+      "wire_sha": "6bad7609381a581a7b69700858d5a41a88a61c978032e03f3a966d17a0c0bae6",
+      "pcm_sha": "c93adab836aab45423935b9076b4af9f74c7bd4805125e21b5594c1ac5dffe91"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "bound",
+      "packets": 1,
+      "scalar_samples": 8192,
+      "escapes": 117,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "7ee1c533a3ed594b27cfef12f5b04a614a4d1d96e96898fdacd1f05b9408ff4f",
+      "pcm_sha": "7a01d8bec4af87db616de6dfda72852df161a67f9803e665ddfa608f75d134f5"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "initial-index-code-sweep-0-44",
+      "packets": 720,
+      "scalar_samples": 8640,
+      "escapes": 1022,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "0768e1650acfd976d0d91340b4ecf75daf87ad448d1d1c5ad1238f56a03a5c6c",
+      "pcm_sha": "a3d7ec33c23a844da7df8eec1c930b9b16d376e74c55f223af9de01f874f6519"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "initial-index-code-sweep-45-58",
+      "packets": 448,
+      "scalar_samples": 5376,
+      "escapes": 276,
+      "widths": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "19e0c736b565dc562d06ca38a583660d3e058a392cb704c69b1e3c71f135ef59",
+      "pcm_sha": "38761f56e73f23c062cb5be1384245fa4d3a32e191d9ece926eab5bc11b36470"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "initial-index-code-sweep-59-73",
+      "packets": 960,
+      "scalar_samples": 11520,
+      "escapes": 296,
+      "widths": [
+        5,
+        6,
+        7
+      ],
+      "wire_sha": "f5a59e0bef7892bb17d38246d8e257378a0da049d3dc3d8efdb744c5354a3e6a",
+      "pcm_sha": "b3ded983ee62bf0c9bce40011e83583397834d648642b06c5fce4a3b2aaff225"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "initial-index-code-sweep-74-88",
+      "packets": 1920,
+      "scalar_samples": 23040,
+      "escapes": 371,
+      "widths": [
+        6,
+        7
+      ],
+      "wire_sha": "aae3d5617b28037e78218253cd3aa9bf90e3589e5c1279c0c8e94c7fa99f93af",
+      "pcm_sha": "a10544e4fbec20f8d64bd39d1c72ebbba1ef4be45ad6cefbd44c42217f891730"
+    }
+  ],
+  "rejected": [
+    "mono-stereo-flag",
+    "mono-index",
+    "stereo-mono-flag",
+    "stereo-left-index",
+    "stereo-right-index",
+    "empty",
+    "truncated-prefix",
+    "empty-packet",
+    "truncated-packet",
+    "truncated-header",
+    "truncated-extended-header",
+    "truncated-codes",
+    "zero-count",
+    "short-count",
+    "oversize-count",
+    "oversize-packet",
+    "trailing-zero-byte",
+    "trailing-nonzero-bits",
+    "unknown-rate",
+    "channels",
+    "clock-overflow",
+    "bad-tail",
+    "oversized-fixture"
+  ]
+}

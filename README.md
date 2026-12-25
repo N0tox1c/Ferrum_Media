@@ -1292,3 +1292,16 @@ clip unchanged. Linux debug/release each 808/808 Rust tests,
 47,643/47,643 checks (18,229 groups +29,414 expected rejects).
 Independent audit PASS, dependency lock and prior provenance unchanged.
 Full R03 OPEN. See [Wave87 report](docs/reports/R03_PREPARATION_87.md).
+
+### R03 mainstream and professional codec wave 88 (isolated)
+
+350 mapped FFmpeg codec directions / 548 native registered profiles
+(355 distinct directions including PSX, CSCD, VBLE, QOA and TSCC
+native-only E), 52 parser and 48 BSF. Shorten v2 whole-stream lossless D
+(+1), TSCC1 RGB555/fixed palette8 temporal D/E, five further paired
+AV1 GOP32 E/D formats, ten extra Dolby LFE decode profiles, AV1
+trace_headers extension and IPU packet parser. Core/prior Linux and
+Windows MP4 clip unchanged. Linux debug/release each 813/813 Rust tests,
+48,984/48,984 checks (18,777 groups +30,207 expected rejects).
+Independent audit PASS, dependency lock and prior provenance unchanged.
+Full R03 OPEN. See [Wave88 report](docs/reports/R03_PREPARATION_88.md).

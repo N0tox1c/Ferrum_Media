@@ -43,12 +43,12 @@ fn gop16_id(pixel:PixelId)->Option<&'static str>{match pixel{
  PixelId::Yuv420p10Le=>Some("rav1e.av1.hierarchical-gop16-10bit.encode"),PixelId::Yuv420p12Le=>Some("rav1e.av1.hierarchical-gop16-42012.encode"),PixelId::Yuv444p12Le=>Some("rav1e.av1.hierarchical-gop16-44412.encode"),PixelId::Yuv420p8=>Some("rav1e.av1.hierarchical-gop16-4208.encode"),PixelId::Yuv444p8=>Some("rav1e.av1.hierarchical-gop16-4448.encode"),PixelId::Yuv422p10Le=>Some("rav1e.av1.hierarchical-gop16-42210.encode"),PixelId::Gray8=>Some("rav1e.av1.hierarchical-gop16-gray8.encode"),PixelId::Gray10Le=>Some("rav1e.av1.hierarchical-gop16-gray10.encode"),PixelId::Gray12Le=>Some("rav1e.av1.hierarchical-gop16-gray12.encode"),_=>None,
 }}
 pub(crate) fn gop32_profile(pixel:PixelId)->Option<&'static str>{match pixel{
- PixelId::Yuv420p8=>Some("hierarchical-gop32-4208"),PixelId::Yuv420p10Le=>Some("hierarchical-gop32-42010"),PixelId::Yuv420p12Le=>Some("hierarchical-gop32-42012"),PixelId::Yuv422p10Le=>Some("hierarchical-gop32-42210"),_=>None,
+ PixelId::Yuv420p8=>Some("hierarchical-gop32-4208"),PixelId::Yuv420p10Le=>Some("hierarchical-gop32-42010"),PixelId::Yuv420p12Le=>Some("hierarchical-gop32-42012"),PixelId::Yuv422p10Le=>Some("hierarchical-gop32-42210"),PixelId::Yuv444p8=>Some("hierarchical-gop32-4448"),PixelId::Yuv444p12Le=>Some("hierarchical-gop32-44412"),PixelId::Gray8=>Some("hierarchical-gop32-gray8"),PixelId::Gray10Le=>Some("hierarchical-gop32-gray10"),PixelId::Gray12Le=>Some("hierarchical-gop32-gray12"),_=>None,
 }}
 fn gop32_id(pixel:PixelId)->Option<&'static str>{match pixel{
- PixelId::Yuv420p8=>Some("rav1e.av1.hierarchical-gop32-4208.encode"),PixelId::Yuv420p10Le=>Some("rav1e.av1.hierarchical-gop32-42010.encode"),PixelId::Yuv420p12Le=>Some("rav1e.av1.hierarchical-gop32-42012.encode"),PixelId::Yuv422p10Le=>Some("rav1e.av1.hierarchical-gop32-42210.encode"),_=>None,
+ PixelId::Yuv420p8=>Some("rav1e.av1.hierarchical-gop32-4208.encode"),PixelId::Yuv420p10Le=>Some("rav1e.av1.hierarchical-gop32-42010.encode"),PixelId::Yuv420p12Le=>Some("rav1e.av1.hierarchical-gop32-42012.encode"),PixelId::Yuv422p10Le=>Some("rav1e.av1.hierarchical-gop32-42210.encode"),PixelId::Yuv444p8=>Some("rav1e.av1.hierarchical-gop32-4448.encode"),PixelId::Yuv444p12Le=>Some("rav1e.av1.hierarchical-gop32-44412.encode"),PixelId::Gray8=>Some("rav1e.av1.hierarchical-gop32-gray8.encode"),PixelId::Gray10Le=>Some("rav1e.av1.hierarchical-gop32-gray10.encode"),PixelId::Gray12Le=>Some("rav1e.av1.hierarchical-gop32-gray12.encode"),_=>None,
 }}
-pub(crate) const GOP32_FORMATS:[PixelId;4]=[PixelId::Yuv420p8,PixelId::Yuv420p10Le,PixelId::Yuv420p12Le,PixelId::Yuv422p10Le];
+pub(crate) const GOP32_FORMATS:[PixelId;9]=[PixelId::Yuv420p8,PixelId::Yuv420p10Le,PixelId::Yuv420p12Le,PixelId::Yuv422p10Le,PixelId::Yuv444p8,PixelId::Yuv444p12Le,PixelId::Gray8,PixelId::Gray10Le,PixelId::Gray12Le];
 pub(crate) fn frame_cap(gop:usize)->usize{match gop{GOP32=>96,GOP16=>64,_=>MAX_FRAMES}}
 
 

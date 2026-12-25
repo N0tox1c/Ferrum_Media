@@ -61,6 +61,11 @@ impl BsfCatalog {
         if d.id()!="native.setts"{return Err(MediaError::new(ErrorKind::Unsupported,"wrong setts profile"));}
         crate::setts55::Filter::new(scale,offset,clock,stream,epoch)
     }
+    pub fn open_trace_av1_88(&self,name:&str,s:StreamId,e:Epoch)->Result<crate::trace_av1_88::Filter>{
+        let d=self.registry.select(name,MediaKind::Video,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
+        if d.id()!="native.trace_headers"{return Err(MediaError::new(ErrorKind::Unsupported,"wrong AV1 trace header profile"))}
+        Ok(crate::trace_av1_88::Filter::new(s,e))
+    }
     pub fn open_trace_hevc87(&self,name:&str,s:StreamId,e:Epoch)->Result<crate::trace_hevc87::Filter>{
         let d=self.registry.select(name,MediaKind::Video,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
         if d.id()!="native.trace_headers"{return Err(MediaError::new(ErrorKind::Unsupported,"wrong HEVC trace header profile"))}

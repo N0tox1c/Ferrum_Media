@@ -177,7 +177,8 @@ fn run_video_profile(action:&str,codec:&str,name:&str,w:u32,h:u32,indexed_bmp:bo
     }
 }
 fn run_audio_sequence(codec:&str,rate:u32,channels:u16)->Result<Vec<u8>> {
-    let pns=codec=="aac-pns";let dolby_alt=matches!(codec,"ac3-lfe"|"eac3-lfe");let dolby_back=matches!(codec,"ac3-back"|"eac3-back");let codec=if pns{"aac"}else if dolby_alt{codec.strip_suffix("-lfe").unwrap()}else if dolby_back{codec.strip_suffix("-back").unwrap()}else{codec};
+    let pns=codec=="aac-pns";let dolby_alt=matches!(codec,"ac3-lfe"|"eac3-lfe");let dolby_back=matches!(codec,"ac3-back"|"eac3-back");let dolby_extra=matches!(codec,"ac3-extra-lfe"|"eac3-extra-lfe");let codec=if pns{"aac"}else if dolby_extra{codec.strip_suffix("-extra-lfe").unwrap()}else if dolby_alt{codec.strip_suffix("-lfe").unwrap()}else if dolby_back{codec.strip_suffix("-back").unwrap()}else{codec};
+    if dolby_extra&&!matches!(channels,2|4){return Err(unsupported("Dolby extra LFE fixture shape"));}
     if dolby_back&&!matches!(channels,3|4){return Err(unsupported("Dolby back-center fixture shape"));}
     if dolby_alt&&!matches!(channels,3|4|5){return Err(unsupported("Dolby alternate LFE fixture shape"));}
     if pns&&!matches!(channels,3|4|5|6|8){return Err(unsupported("AAC PNS fixture surround"));}
@@ -199,7 +200,7 @@ fn run_audio_sequence(codec:&str,rate:u32,channels:u16)->Result<Vec<u8>> {
     let s=StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Audio,codec,StreamOptions{
         time_base:Some(base),extradata:if config.is_empty(){None}else{Some(SharedBytes::copy_from_slice(&budget,config)?)},
         params:Some(CodecParams{media:MediaParams::Audio(AudioParams{sample_rate_hz:Some(rate),
-            channels:Some(channels),sample_id:Some(SampleId::F32Le),packing:Some(SamplePacking::Interleaved)}),coding:if matches!(codec,"ac3"|"eac3")&&matches!(channels,3|4|5|6){fm_core::params::CodingHints{profile:Some(fm_core::params::ProfileId::Named(if dolby_alt{match channels{3=>"2.1",4=>"3.1",5=>"4.1",_=>unreachable!()}.into()}else if dolby_back{if channels==3{"3.0-back".into()}else{"4.0".into()}}else{match channels{3=>"3.0",4=>"quad-side",5=>"5.0-side",_=>"5.1-side"}.into()})),..Default::default()}}else if codec=="aac"&&matches!(channels,3|4|5|6|8){fm_core::params::CodingHints{profile:Some(fm_core::params::ProfileId::Named({let n=match channels{3=>"3.0-no-pns",4=>"4.0-no-pns",5=>"5.0-back-no-pns",6=>"5.1-back-no-pns",_=>"7.1-no-pns"};if pns{n.replace("no-pns","pns")}else{n.into()}})),..Default::default()}}else{Default::default()}}),..Default::default()})?;
+            channels:Some(channels),sample_id:Some(SampleId::F32Le),packing:Some(SamplePacking::Interleaved)}),coding:if dolby_extra{fm_core::params::CodingHints{profile:Some(fm_core::params::ProfileId::Named(if channels==2{"mono-lfe".into()}else{"2.1-back".into()})),..Default::default()}}else if matches!(codec,"ac3"|"eac3")&&matches!(channels,3|4|5|6){fm_core::params::CodingHints{profile:Some(fm_core::params::ProfileId::Named(if dolby_alt{match channels{3=>"2.1",4=>"3.1",5=>"4.1",_=>unreachable!()}.into()}else if dolby_back{if channels==3{"3.0-back".into()}else{"4.0".into()}}else{match channels{3=>"3.0",4=>"quad-side",5=>"5.0-side",_=>"5.1-side"}.into()})),..Default::default()}}else if codec=="aac"&&matches!(channels,3|4|5|6|8){fm_core::params::CodingHints{profile:Some(fm_core::params::ProfileId::Named({let n=match channels{3=>"3.0-no-pns",4=>"4.0-no-pns",5=>"5.0-back-no-pns",6=>"5.1-back-no-pns",_=>"7.1-no-pns"};if pns{n.replace("no-pns","pns")}else{n.into()}})),..Default::default()}}else{Default::default()}}),..Default::default()})?;
     let cfg=OpenConfig::new(s,Direction::Decode,BackendPolicy::Exact(Provider::NativeRust),1)?;
     let cat=catalog(&budget)?;
     let Instance::Decode(mut dec)=cat.select(&cfg)?.open()?.instance else{return Err(state("missing sequence decoder"));};
@@ -233,6 +234,7 @@ fn run_audio_sequence(codec:&str,rate:u32,channels:u16)->Result<Vec<u8>> {
     Ok(output)
 }
 fn run(args:&[String])->Result<Vec<u8>> {
+    if args.len()==1&&args[0]=="trace-av1-88"{return fm_r03_draft::trace_av1_88::fixture(&read_bound(16<<20)?);}
     if args.len()==1&&args[0]=="trace-hevc-87"{return fm_r03_draft::trace_hevc87::fixture(&read_bound(16<<20)?);}
     if args.len()==1&&args[0]=="trace-avc-86"{return fm_r03_draft::trace_avc86::fixture(&read_bound(16<<20)?);}
     if args.len()==1&&args[0]=="trace-mpeg2-85"{return fm_r03_draft::trace_headers85::fixture(&read_bound(16<<20)?);}
@@ -891,6 +893,12 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad RoQ PTS"))?;
         return fm_r03_draft::roq_dpcm52::fixture(rate,channels,pts,&read_bound(fm_r03_draft::roq_dpcm52::MAX_FIXTURE_BYTES)?);
     }
+    if args.len()==4&&args[0]=="shorten-decode88"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad Shorten rate"))?;
+        let ch=args[2].parse::<u16>().map_err(|_|invalid("bad Shorten channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad Shorten PTS"))?;
+        return fm_r03_draft::shorten88::fixture(rate,ch,pts,&read_bound(fm_r03_draft::shorten88::MAX_FIXTURE_BYTES)?);
+    }
     if args.len()==4&&args[0]=="vima-decode87"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad VIMA rate"))?;
         let ch=args[2].parse::<u16>().map_err(|_|invalid("bad VIMA channels"))?;
@@ -1452,7 +1460,7 @@ fn run(args:&[String])->Result<Vec<u8>> {
         return if args[0]=="av1-hierarchicalgray12-encode40"{fm_r03_draft::av1_hierarchical30::fixture_encodegray12(w,h,n,&input)}else{fm_r03_draft::av1_hierarchical_decode31::fixture_decodegray12(w,h,n,&input)};
     }
     if args.len()==5&&matches!(args[0].as_str(),"av1-hierarchical-gop32-encode85"|"av1-hierarchical-gop32-decode85"){
-        let fmt=match args[1].as_str(){"42010"=>fm_core::layout::PixelId::Yuv420p10Le,"42012"=>fm_core::layout::PixelId::Yuv420p12Le,"4208"=>fm_core::layout::PixelId::Yuv420p8,"42210"=>fm_core::layout::PixelId::Yuv422p10Le,_=>return Err(invalid("AV1 GOP32 profile"))};
+        let fmt=match args[1].as_str(){"42010"=>fm_core::layout::PixelId::Yuv420p10Le,"42012"=>fm_core::layout::PixelId::Yuv420p12Le,"4208"=>fm_core::layout::PixelId::Yuv420p8,"42210"=>fm_core::layout::PixelId::Yuv422p10Le,"4448"=>fm_core::layout::PixelId::Yuv444p8,"44412"=>fm_core::layout::PixelId::Yuv444p12Le,"gray8"=>fm_core::layout::PixelId::Gray8,"gray10"=>fm_core::layout::PixelId::Gray10Le,"gray12"=>fm_core::layout::PixelId::Gray12Le,_=>return Err(invalid("AV1 GOP32 profile"))};
         let w=args[2].parse::<u32>().map_err(|_|invalid("bad video width"))?;
         let h=args[3].parse::<u32>().map_err(|_|invalid("bad video height"))?;
         let n=args[4].parse::<usize>().map_err(|_|invalid("bad count"))?;
@@ -1618,6 +1626,10 @@ fn run(args:&[String])->Result<Vec<u8>> {
     if args.len()==2&&args[0]=="gif-parse66"{
         let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad GIF parser chunk"))?;
         return fm_r03_draft::gif_parser66::fixture(chunk,&read_bound(16*1024*1024)?);
+    }
+    if args.len()==2&&args[0]=="ipu-parse88"{
+        let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad parser chunk"))?;
+        return fm_r03_draft::ipu_parser88::fixture(chunk,&read_bound(16<<20)?);
     }
     if args.len()==2&&args[0]=="avs3-parse87"{
         let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad parser chunk"))?;

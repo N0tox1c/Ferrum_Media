@@ -1,0 +1,55 @@
+{
+  "scope": "Wave07 bounded decode / parser only",
+  "binary_sha256": {
+    "candidate": "74f50b4295a153e010ff69e3e58609b044fa380490774fdecd9b84025e3f9c4a",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "fixture_generator": {
+    "version": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "sha256": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+  },
+  "cases": [
+    {
+      "name": "aac-lc:44100:2",
+      "result": "PASS",
+      "packets": 16,
+      "asc": "1210",
+      "comparison": {
+        "scalars": 32768,
+        "peak_abs": 2.384185791015625e-07,
+        "rms_abs": 4.9194976881917434e-08,
+        "actual_sha256": "f0fc4241db7895686acf331d1f96805ed44f14cd2c9b9098efc97331c671e34d",
+        "ref_sha256": "f2a52cc5b2e4a82786b90e2f6ef45862a659742e4d3f6a479c95d24a392fa44d"
+      }
+    },
+    {
+      "name": "aac-lc:48000:1",
+      "result": "PASS",
+      "packets": 17,
+      "asc": "1188",
+      "comparison": {
+        "scalars": 17408,
+        "peak_abs": 2.682209014892578e-07,
+        "rms_abs": 6.05180646997443e-08,
+        "actual_sha256": "f42f973d9ce5cd2e36e84e92958f03cbdcbcfac8e481175e45f501a3480ab9ca",
+        "ref_sha256": "9c8d8c0b1e69cf85f0e02d3d06a32751ed3da894175295c766a8458de063db23"
+      }
+    },
+    {
+      "name": "aac-lc:32000:2",
+      "result": "PASS",
+      "packets": 12,
+      "asc": "1290",
+      "comparison": {
+        "scalars": 24576,
+        "peak_abs": 3.5762786865234375e-07,
+        "rms_abs": 4.91954369456286e-08,
+        "actual_sha256": "b9205b43e56f76f6593b7c699c0eb07918c7fdcd8f12f5769f92aa667f109a2f",
+        "ref_sha256": "47d451a64b17922be1e29fdb981bcee032c5f899e76b81b4cb1795165d94b69d"
+      }
+    }
+  ],
+  "passed": 3,
+  "total": 3
+}

@@ -1,0 +1,281 @@
+{
+  "profile": "Ulead DV audio-only DIF 48k stereo 16-bit locked 1600/1602 NTSC or 1920 PAL. No nonlinear PCM/other rates/whole DV demux/auxiliary interpretation.",
+  "candidate": "19db0dcdd82b76b201f7553c34a497a1f29cf0b81ddde4886989d02521015e50",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "profile": "dv-ntsc-locked16",
+      "pattern": "noise",
+      "frames": 1,
+      "samples_per_channel": 1600,
+      "scalar_samples": 3200,
+      "reference_packets": 1,
+      "wire_sha": "1c7e88cd0cee6836780ce415f64699b4128ca5dd5262bce870a904c6babdccbd",
+      "pcm_sha": "e8da7f37670fd8ea1a02831072afecac5eae9ed9f2640dc29b9d3f7c3d7544db"
+    },
+    {
+      "profile": "dv-ntsc-locked16",
+      "pattern": "noise",
+      "frames": 1,
+      "samples_per_channel": 1602,
+      "scalar_samples": 3204,
+      "reference_packets": 1,
+      "wire_sha": "ad739740d38bf0713a3c2a92ba9bc34b3416eebda0be5d7070769a3e8089b8af",
+      "pcm_sha": "7485da2784d6f2a9d5ee43dea7062082d41c59d97d9c2bc99ccf0275d44b51ce"
+    },
+    {
+      "profile": "dv-ntsc-locked16",
+      "pattern": "noise",
+      "frames": 5,
+      "samples_per_channel": 8006,
+      "scalar_samples": 16012,
+      "reference_packets": 3,
+      "wire_sha": "1203e17e43fe23902d61cd251d0207fd295ce6a178654f052ab3b5ac79f997af",
+      "pcm_sha": "d139d8295f708fe5d09d361e8bb03dc07a9ff05a86b8327e6f8b346035e017ec"
+    },
+    {
+      "profile": "dv-ntsc-locked16",
+      "pattern": "marker",
+      "frames": 1,
+      "samples_per_channel": 1600,
+      "scalar_samples": 3200,
+      "reference_packets": 1,
+      "wire_sha": "706efd8c32551bc420dcfa4576e1c8ac96335f7dcd4565c875a7272682cf262b",
+      "pcm_sha": "a5eaa5fe3777a86ebd95149ff3b450f08778e93a21d10a21ec28947938008214"
+    },
+    {
+      "profile": "dv-ntsc-locked16",
+      "pattern": "marker",
+      "frames": 1,
+      "samples_per_channel": 1602,
+      "scalar_samples": 3204,
+      "reference_packets": 1,
+      "wire_sha": "9bf1bdb47b30eee2fd8abe31e6ca05307b37b533a7fe5efcf8b6263ead60822c",
+      "pcm_sha": "a1f8d7edcc83d3a9353f146b969a78c77f6ed4d33511b05090ce459936a2f77a"
+    },
+    {
+      "profile": "dv-ntsc-locked16",
+      "pattern": "marker",
+      "frames": 5,
+      "samples_per_channel": 8006,
+      "scalar_samples": 16012,
+      "reference_packets": 3,
+      "wire_sha": "86af110d1903676fdbbd6a6becf9aa91c884053ca245bfe43349802c9d377880",
+      "pcm_sha": "bf89e7be059ccf7383ca077d22bdbb929ffeb2e145ac1490867dff5a4b38c384"
+    },
+    {
+      "profile": "dv-ntsc-locked16",
+      "pattern": "extrema",
+      "frames": 1,
+      "samples_per_channel": 1600,
+      "scalar_samples": 3200,
+      "reference_packets": 1,
+      "wire_sha": "9b22f1ef367a7e866ab90b63366ea197e72e1b46cd41ef58b6d5391596f5bffe",
+      "pcm_sha": "9c09a8ecc5e79803a40eddb2b20b8aa4ddf9b7a51a843632b3e8ff09a175f600"
+    },
+    {
+      "profile": "dv-ntsc-locked16",
+      "pattern": "extrema",
+      "frames": 1,
+      "samples_per_channel": 1602,
+      "scalar_samples": 3204,
+      "reference_packets": 1,
+      "wire_sha": "7bcba9872e4e3104c41fbf58dca0c795fae667290988f4d75be571f3cefe7f36",
+      "pcm_sha": "0538a2c635dcec218edaf5653cfdc5ea1c35db7870dd152b78ac9a9dc47bd189"
+    },
+    {
+      "profile": "dv-ntsc-locked16",
+      "pattern": "extrema",
+      "frames": 5,
+      "samples_per_channel": 8006,
+      "scalar_samples": 16012,
+      "reference_packets": 3,
+      "wire_sha": "b26738bc5dd0967a8383b25075f2d580cf7a059e5eb3f39b29acd9a39693d184",
+      "pcm_sha": "71f065a3fd510f40c319c02c1fda9f7751ac8171c6d6b12a56d20fbbcbe86cc8"
+    },
+    {
+      "profile": "dv-ntsc-locked16",
+      "pattern": "isolate",
+      "frames": 1,
+      "samples_per_channel": 1600,
+      "scalar_samples": 3200,
+      "reference_packets": 1,
+      "wire_sha": "b607ea508b17ab96932f6d6abcd4ea4788c3ec5f53b2ccf8e56c402108fb4293",
+      "pcm_sha": "1cfee2ba060ea3f41a9e25c019e1e74e89b97db8e526c6926aa65d739bbb1f5b"
+    },
+    {
+      "profile": "dv-ntsc-locked16",
+      "pattern": "isolate",
+      "frames": 1,
+      "samples_per_channel": 1602,
+      "scalar_samples": 3204,
+      "reference_packets": 1,
+      "wire_sha": "14206b806ff19a2ec8afae08c2ec8cc9ce8ade8242191e37c13301120f1a104d",
+      "pcm_sha": "cf83f5806871104c3e1b56b96e10c02ffb9512eb4a46142010c649588242dc9e"
+    },
+    {
+      "profile": "dv-ntsc-locked16",
+      "pattern": "isolate",
+      "frames": 5,
+      "samples_per_channel": 8006,
+      "scalar_samples": 16012,
+      "reference_packets": 3,
+      "wire_sha": "438c1b0c0fd092378091c7ff0ea3bd15ebb6f6fad9ba962b2c3b372e2e802a07",
+      "pcm_sha": "870ffabbcd0702e94ed24b0c56161ae3e150ca0fb981ba1e3c5dddb90bbc08d1"
+    },
+    {
+      "profile": "dv-ntsc-locked16",
+      "pattern": "silence",
+      "frames": 1,
+      "samples_per_channel": 1600,
+      "scalar_samples": 3200,
+      "reference_packets": 1,
+      "wire_sha": "b63ac1b7843e7d8b35015ca28ea187c99415e31d3e1e57af4f3cfbf5ffcae70d",
+      "pcm_sha": "56a43ef88ddfcd0f56f7dd973312c0e73d62f59655c01d7b4e59aaa3be8b3fb6"
+    },
+    {
+      "profile": "dv-ntsc-locked16",
+      "pattern": "silence",
+      "frames": 1,
+      "samples_per_channel": 1602,
+      "scalar_samples": 3204,
+      "reference_packets": 1,
+      "wire_sha": "b57e54b36a7e528e308f4ef5fe31b14a6116415cac935aa614b18805d11ac4e4",
+      "pcm_sha": "bff1473b9af980beb4073fc97d1f88820ac05396325d1b1bfd26850fcd34078f"
+    },
+    {
+      "profile": "dv-ntsc-locked16",
+      "pattern": "silence",
+      "frames": 5,
+      "samples_per_channel": 8006,
+      "scalar_samples": 16012,
+      "reference_packets": 3,
+      "wire_sha": "dcd096bf1c03f3880de62429ab54ac09aa4f5b93460cf75fb66743deb434c116",
+      "pcm_sha": "b1dadcfe843bdb818163cde9795a7015d74d106cb62c1a6ebab189003d69e0d0"
+    },
+    {
+      "profile": "dv-pal-locked16",
+      "pattern": "noise",
+      "frames": 1,
+      "samples_per_channel": 1920,
+      "scalar_samples": 3840,
+      "reference_packets": 1,
+      "wire_sha": "0e07ebd09ecb66b823fcc23a6a480ece815b4bce5058dda1ea888b21e0b4985e",
+      "pcm_sha": "b3a9576baa4e1f6cba400734c4ac406e1ad9914c5c1b9716fa441efa8e6bc4bf"
+    },
+    {
+      "profile": "dv-pal-locked16",
+      "pattern": "noise",
+      "frames": 4,
+      "samples_per_channel": 7680,
+      "scalar_samples": 15360,
+      "reference_packets": 2,
+      "wire_sha": "574cf33634fb5c74b1ee9d6b435ab93efd198794d68740eef7f187241e788bcc",
+      "pcm_sha": "1cb86884ff3700a1eeb347975bd478684ed63a2a639f7e4df8d545872beebf6d"
+    },
+    {
+      "profile": "dv-pal-locked16",
+      "pattern": "marker",
+      "frames": 1,
+      "samples_per_channel": 1920,
+      "scalar_samples": 3840,
+      "reference_packets": 1,
+      "wire_sha": "c97b2aa2c9ea95c12259a3da59efbaa688a7fc66d2551a256e7fef206770fb3d",
+      "pcm_sha": "20ffe8dadbfd1cc90906fddf4aa44a527c97cfdab951f0890ca1c7f1437a33c5"
+    },
+    {
+      "profile": "dv-pal-locked16",
+      "pattern": "marker",
+      "frames": 4,
+      "samples_per_channel": 7680,
+      "scalar_samples": 15360,
+      "reference_packets": 2,
+      "wire_sha": "edf5482bb70045068f4641006ac83ae0125ef8d4604c2db9b0177f595b7cf813",
+      "pcm_sha": "87d80b9a462707e985a5835f3d1f150fa1f9471531719fd8f09f64fe94ccfe13"
+    },
+    {
+      "profile": "dv-pal-locked16",
+      "pattern": "extrema",
+      "frames": 1,
+      "samples_per_channel": 1920,
+      "scalar_samples": 3840,
+      "reference_packets": 1,
+      "wire_sha": "191e17751764856ee298e8b0f39b9b41fd7965dbabcc2226da52066a1bc8a8ff",
+      "pcm_sha": "af2b91a55e8d56bfe9ae622b69d10f00f23c652c8d40c91a0d1ea709067484c1"
+    },
+    {
+      "profile": "dv-pal-locked16",
+      "pattern": "extrema",
+      "frames": 4,
+      "samples_per_channel": 7680,
+      "scalar_samples": 15360,
+      "reference_packets": 2,
+      "wire_sha": "17ea4613981e5a592f6f11cc23ea9c6e4d00521c03d017dd162efc8c6de943b4",
+      "pcm_sha": "6551ab68d91919aac2db1be8ee5c74a16688edf1c4740eb469c80a825c5d4310"
+    },
+    {
+      "profile": "dv-pal-locked16",
+      "pattern": "isolate",
+      "frames": 1,
+      "samples_per_channel": 1920,
+      "scalar_samples": 3840,
+      "reference_packets": 1,
+      "wire_sha": "4b53c8f6dea968582a8de8ab68eb94d18ff7869b0588f4627d56639ae2eb1559",
+      "pcm_sha": "8c2ce4f9b84414c1acc455bb6921ae5a4d57016deba13d3a811bef5af6634049"
+    },
+    {
+      "profile": "dv-pal-locked16",
+      "pattern": "isolate",
+      "frames": 4,
+      "samples_per_channel": 7680,
+      "scalar_samples": 15360,
+      "reference_packets": 2,
+      "wire_sha": "caaf80c24629c0a9fdf6cf14f0519ee2ebf9052448bb7ad872f7a3050d2277c5",
+      "pcm_sha": "7b74f6ca2d1f31dd4539268f839f01836cf332c08d4b793aadf9f752285b1c32"
+    },
+    {
+      "profile": "dv-pal-locked16",
+      "pattern": "silence",
+      "frames": 1,
+      "samples_per_channel": 1920,
+      "scalar_samples": 3840,
+      "reference_packets": 1,
+      "wire_sha": "934be13b86500a0e8481e2ac7e901c268cb3f45b86230309296c8a6dca0006e1",
+      "pcm_sha": "f6e28ad1753237d42be72be187a88f09a269097eeda24bcf12908db6bd361246"
+    },
+    {
+      "profile": "dv-pal-locked16",
+      "pattern": "silence",
+      "frames": 4,
+      "samples_per_channel": 7680,
+      "scalar_samples": 15360,
+      "reference_packets": 2,
+      "wire_sha": "e469623df9b6456a4f94a74c94e29271d11a2e61f771751e450f0785716a4253",
+      "pcm_sha": "4c7eea521d2218c5965fd3666c694a967a939e29a6928d528b6ed1101176b8ac"
+    }
+  ],
+  "rejected": [
+    "DIF-section",
+    "DIF-sequence",
+    "DIF-index",
+    "source-pack",
+    "locked-count",
+    "channel-mode",
+    "system",
+    "nonlinear-mode",
+    "rate",
+    "control-pack",
+    "emphasis",
+    "fade",
+    "reverse",
+    "second-lane-source",
+    "empty",
+    "truncated",
+    "trailing",
+    "wrong-profile",
+    "unknown-profile",
+    "overflow",
+    "oversize"
+  ]
+}
