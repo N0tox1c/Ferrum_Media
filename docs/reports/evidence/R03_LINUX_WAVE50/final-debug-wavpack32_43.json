@@ -1,0 +1,1174 @@
+{
+  "profile": "full S32LE standalone integer mono/stereo WavPack",
+  "cases": [
+    {
+      "rate": 44100,
+      "layout": "mono",
+      "pattern": "random",
+      "frames": 993,
+      "sha": "b44c17bd0f0a5228de8a3f2f72c29f6c30a7640bad1e7bf0fdd63e4a17bcb298"
+    },
+    {
+      "rate": 44100,
+      "layout": "mono",
+      "pattern": "zeros",
+      "frames": 993,
+      "sha": "1a1f4b0e7628b8e3b5d97c735691ae6251535a254f51821e90246b22e4b9ee4f"
+    },
+    {
+      "rate": 44100,
+      "layout": "mono",
+      "pattern": "ones",
+      "frames": 993,
+      "sha": "43ddd358d465d3294abff2e829761a1cc1f644cbffe331bd1ac5c42bc073b466"
+    },
+    {
+      "rate": 44100,
+      "layout": "mono",
+      "pattern": "low",
+      "frames": 993,
+      "sha": "709962c0afb8f5e5ca3b80312416e3768ff640234cab00e93c5a8762130a2788"
+    },
+    {
+      "rate": 44100,
+      "layout": "mono",
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "edbd0fe07041c6f5dc4797913b6766ddd0d70496b1c0cf6bfbc1d0b7047ba473"
+    },
+    {
+      "rate": 44100,
+      "layout": "mono",
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "553790a9f639826cc16757e10106c858047b647b485ec4f33276f82d22b267be"
+    },
+    {
+      "rate": 44100,
+      "layout": "mono",
+      "pattern": "dups",
+      "frames": 993,
+      "sha": "ff9d55e5c109bd07f84652026512350789ef705aa2c927770c216e0de9e137db"
+    },
+    {
+      "rate": 44100,
+      "layout": "stereo",
+      "pattern": "random",
+      "frames": 993,
+      "sha": "08c13c8e89c16d5ba203989dd4cf1b0738ecc079dc642ce8087c161b29c2b18b"
+    },
+    {
+      "rate": 44100,
+      "layout": "stereo",
+      "pattern": "zeros",
+      "frames": 993,
+      "sha": "4b09bcc78b2a3ca1dc9f9484b6f6cf2e953789d1fd06ead66d73cb74351dd028"
+    },
+    {
+      "rate": 44100,
+      "layout": "stereo",
+      "pattern": "ones",
+      "frames": 993,
+      "sha": "e80e67a461ca0eae35476398e71175780a954139420d933e4790bf6bcb88b685"
+    },
+    {
+      "rate": 44100,
+      "layout": "stereo",
+      "pattern": "low",
+      "frames": 993,
+      "sha": "505a318090f22b2022242f2486ee279131f1bb7f38e2be2b0ff0b129f4415845"
+    },
+    {
+      "rate": 44100,
+      "layout": "stereo",
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "cd483b3615161f4b9890d7c3dcbb738a187bd0984180a663d67224d3a9480627"
+    },
+    {
+      "rate": 44100,
+      "layout": "stereo",
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "b4c45f5266cbc663ad416af064011ef46ab0dd52c43f5eb9b75bb49767b08fb8"
+    },
+    {
+      "rate": 44100,
+      "layout": "stereo",
+      "pattern": "dups",
+      "frames": 993,
+      "sha": "70fea6d7200b9039e2985977bded0af947ed1aa2032c63c9a7da6fb91cd02a3c"
+    },
+    {
+      "rate": 48000,
+      "layout": "mono",
+      "pattern": "random",
+      "frames": 993,
+      "sha": "f86f4e945f4f6d478fddb555b94be535b6b8fc2fab269a7df7a24e6a49e7af5a"
+    },
+    {
+      "rate": 48000,
+      "layout": "mono",
+      "pattern": "zeros",
+      "frames": 993,
+      "sha": "3343f5e6c0615361fb5f1564fe44c60b5fed723eba2fd63bb101eeb019cf8932"
+    },
+    {
+      "rate": 48000,
+      "layout": "mono",
+      "pattern": "ones",
+      "frames": 993,
+      "sha": "fc26060428c58b7b22bbf09b596f81fa9fe59f749e5bc52fe98afb11212bc10b"
+    },
+    {
+      "rate": 48000,
+      "layout": "mono",
+      "pattern": "low",
+      "frames": 993,
+      "sha": "4a1ff72c929b336267ae97c9451e3f2097c10eec4844c1e8ffe6f539d3703a21"
+    },
+    {
+      "rate": 48000,
+      "layout": "mono",
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "edbd0fe07041c6f5dc4797913b6766ddd0d70496b1c0cf6bfbc1d0b7047ba473"
+    },
+    {
+      "rate": 48000,
+      "layout": "mono",
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "553790a9f639826cc16757e10106c858047b647b485ec4f33276f82d22b267be"
+    },
+    {
+      "rate": 48000,
+      "layout": "mono",
+      "pattern": "dups",
+      "frames": 993,
+      "sha": "df869550b871dd50596475a9b36e41734a63ee777d0215d5adc368dfbde1bf13"
+    },
+    {
+      "rate": 48000,
+      "layout": "stereo",
+      "pattern": "random",
+      "frames": 993,
+      "sha": "a4169a4e47535b817c9036bd04730b70f92d83f123cb934eae82c2e62e6d3d13"
+    },
+    {
+      "rate": 48000,
+      "layout": "stereo",
+      "pattern": "zeros",
+      "frames": 993,
+      "sha": "130689966b93f167bf6c6c0d0132cef8baf75f728095ca9a087d53c68fd2e904"
+    },
+    {
+      "rate": 48000,
+      "layout": "stereo",
+      "pattern": "ones",
+      "frames": 993,
+      "sha": "a20854949852a1a4cd8745bf315d9aa1f0373f77d8f7fdd72c21f5483c4a6b16"
+    },
+    {
+      "rate": 48000,
+      "layout": "stereo",
+      "pattern": "low",
+      "frames": 993,
+      "sha": "f9c33f6ff0c1a4ddd44b1d9c0a1c05f8022f8adfb1a7f019c74be500b4bce9e5"
+    },
+    {
+      "rate": 48000,
+      "layout": "stereo",
+      "pattern": "extreme",
+      "frames": 993,
+      "sha": "cd483b3615161f4b9890d7c3dcbb738a187bd0984180a663d67224d3a9480627"
+    },
+    {
+      "rate": 48000,
+      "layout": "stereo",
+      "pattern": "silence",
+      "frames": 993,
+      "sha": "b4c45f5266cbc663ad416af064011ef46ab0dd52c43f5eb9b75bb49767b08fb8"
+    },
+    {
+      "rate": 48000,
+      "layout": "stereo",
+      "pattern": "dups",
+      "frames": 993,
+      "sha": "e4ef0aedf680cfc95cffcb70d07458522d7a2e4209819ff3d5bca91fb9c1bb57"
+    }
+  ],
+  "rejected": [
+    [
+      44100,
+      1,
+      "random",
+      "index_overflow"
+    ],
+    [
+      44100,
+      1,
+      "random",
+      "bad_total"
+    ],
+    [
+      44100,
+      1,
+      "random",
+      "truncated"
+    ],
+    [
+      44100,
+      1,
+      "random",
+      "extra_block"
+    ],
+    [
+      44100,
+      1,
+      "random",
+      "main_crc"
+    ],
+    [
+      44100,
+      1,
+      "random",
+      "extension_crc"
+    ],
+    [
+      44100,
+      1,
+      "zeros",
+      "index_overflow"
+    ],
+    [
+      44100,
+      1,
+      "zeros",
+      "bad_total"
+    ],
+    [
+      44100,
+      1,
+      "zeros",
+      "truncated"
+    ],
+    [
+      44100,
+      1,
+      "zeros",
+      "extra_block"
+    ],
+    [
+      44100,
+      1,
+      "zeros",
+      "main_crc"
+    ],
+    [
+      44100,
+      1,
+      "ones",
+      "index_overflow"
+    ],
+    [
+      44100,
+      1,
+      "ones",
+      "bad_total"
+    ],
+    [
+      44100,
+      1,
+      "ones",
+      "truncated"
+    ],
+    [
+      44100,
+      1,
+      "ones",
+      "extra_block"
+    ],
+    [
+      44100,
+      1,
+      "ones",
+      "main_crc"
+    ],
+    [
+      44100,
+      1,
+      "low",
+      "index_overflow"
+    ],
+    [
+      44100,
+      1,
+      "low",
+      "bad_total"
+    ],
+    [
+      44100,
+      1,
+      "low",
+      "truncated"
+    ],
+    [
+      44100,
+      1,
+      "low",
+      "extra_block"
+    ],
+    [
+      44100,
+      1,
+      "low",
+      "main_crc"
+    ],
+    [
+      44100,
+      1,
+      "extreme",
+      "index_overflow"
+    ],
+    [
+      44100,
+      1,
+      "extreme",
+      "bad_total"
+    ],
+    [
+      44100,
+      1,
+      "extreme",
+      "truncated"
+    ],
+    [
+      44100,
+      1,
+      "extreme",
+      "extra_block"
+    ],
+    [
+      44100,
+      1,
+      "extreme",
+      "main_crc"
+    ],
+    [
+      44100,
+      1,
+      "extreme",
+      "extension_crc"
+    ],
+    [
+      44100,
+      1,
+      "silence",
+      "index_overflow"
+    ],
+    [
+      44100,
+      1,
+      "silence",
+      "bad_total"
+    ],
+    [
+      44100,
+      1,
+      "silence",
+      "truncated"
+    ],
+    [
+      44100,
+      1,
+      "silence",
+      "extra_block"
+    ],
+    [
+      44100,
+      1,
+      "silence",
+      "main_crc"
+    ],
+    [
+      44100,
+      1,
+      "dups",
+      "index_overflow"
+    ],
+    [
+      44100,
+      1,
+      "dups",
+      "bad_total"
+    ],
+    [
+      44100,
+      1,
+      "dups",
+      "truncated"
+    ],
+    [
+      44100,
+      1,
+      "dups",
+      "extra_block"
+    ],
+    [
+      44100,
+      1,
+      "dups",
+      "main_crc"
+    ],
+    [
+      44100,
+      1,
+      "wrong_depth"
+    ],
+    [
+      44100,
+      1,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      1,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      1,
+      "partial_pcm"
+    ],
+    [
+      44100,
+      2,
+      "random",
+      "index_overflow"
+    ],
+    [
+      44100,
+      2,
+      "random",
+      "bad_total"
+    ],
+    [
+      44100,
+      2,
+      "random",
+      "truncated"
+    ],
+    [
+      44100,
+      2,
+      "random",
+      "extra_block"
+    ],
+    [
+      44100,
+      2,
+      "random",
+      "main_crc"
+    ],
+    [
+      44100,
+      2,
+      "random",
+      "extension_crc"
+    ],
+    [
+      44100,
+      2,
+      "zeros",
+      "index_overflow"
+    ],
+    [
+      44100,
+      2,
+      "zeros",
+      "bad_total"
+    ],
+    [
+      44100,
+      2,
+      "zeros",
+      "truncated"
+    ],
+    [
+      44100,
+      2,
+      "zeros",
+      "extra_block"
+    ],
+    [
+      44100,
+      2,
+      "zeros",
+      "main_crc"
+    ],
+    [
+      44100,
+      2,
+      "ones",
+      "index_overflow"
+    ],
+    [
+      44100,
+      2,
+      "ones",
+      "bad_total"
+    ],
+    [
+      44100,
+      2,
+      "ones",
+      "truncated"
+    ],
+    [
+      44100,
+      2,
+      "ones",
+      "extra_block"
+    ],
+    [
+      44100,
+      2,
+      "ones",
+      "main_crc"
+    ],
+    [
+      44100,
+      2,
+      "low",
+      "index_overflow"
+    ],
+    [
+      44100,
+      2,
+      "low",
+      "bad_total"
+    ],
+    [
+      44100,
+      2,
+      "low",
+      "truncated"
+    ],
+    [
+      44100,
+      2,
+      "low",
+      "extra_block"
+    ],
+    [
+      44100,
+      2,
+      "low",
+      "main_crc"
+    ],
+    [
+      44100,
+      2,
+      "extreme",
+      "index_overflow"
+    ],
+    [
+      44100,
+      2,
+      "extreme",
+      "bad_total"
+    ],
+    [
+      44100,
+      2,
+      "extreme",
+      "truncated"
+    ],
+    [
+      44100,
+      2,
+      "extreme",
+      "extra_block"
+    ],
+    [
+      44100,
+      2,
+      "extreme",
+      "main_crc"
+    ],
+    [
+      44100,
+      2,
+      "extreme",
+      "extension_crc"
+    ],
+    [
+      44100,
+      2,
+      "silence",
+      "index_overflow"
+    ],
+    [
+      44100,
+      2,
+      "silence",
+      "bad_total"
+    ],
+    [
+      44100,
+      2,
+      "silence",
+      "truncated"
+    ],
+    [
+      44100,
+      2,
+      "silence",
+      "extra_block"
+    ],
+    [
+      44100,
+      2,
+      "silence",
+      "main_crc"
+    ],
+    [
+      44100,
+      2,
+      "dups",
+      "index_overflow"
+    ],
+    [
+      44100,
+      2,
+      "dups",
+      "bad_total"
+    ],
+    [
+      44100,
+      2,
+      "dups",
+      "truncated"
+    ],
+    [
+      44100,
+      2,
+      "dups",
+      "extra_block"
+    ],
+    [
+      44100,
+      2,
+      "dups",
+      "main_crc"
+    ],
+    [
+      44100,
+      2,
+      "wrong_depth"
+    ],
+    [
+      44100,
+      2,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      2,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      2,
+      "partial_pcm"
+    ],
+    [
+      48000,
+      1,
+      "random",
+      "index_overflow"
+    ],
+    [
+      48000,
+      1,
+      "random",
+      "bad_total"
+    ],
+    [
+      48000,
+      1,
+      "random",
+      "truncated"
+    ],
+    [
+      48000,
+      1,
+      "random",
+      "extra_block"
+    ],
+    [
+      48000,
+      1,
+      "random",
+      "main_crc"
+    ],
+    [
+      48000,
+      1,
+      "random",
+      "extension_crc"
+    ],
+    [
+      48000,
+      1,
+      "zeros",
+      "index_overflow"
+    ],
+    [
+      48000,
+      1,
+      "zeros",
+      "bad_total"
+    ],
+    [
+      48000,
+      1,
+      "zeros",
+      "truncated"
+    ],
+    [
+      48000,
+      1,
+      "zeros",
+      "extra_block"
+    ],
+    [
+      48000,
+      1,
+      "zeros",
+      "main_crc"
+    ],
+    [
+      48000,
+      1,
+      "ones",
+      "index_overflow"
+    ],
+    [
+      48000,
+      1,
+      "ones",
+      "bad_total"
+    ],
+    [
+      48000,
+      1,
+      "ones",
+      "truncated"
+    ],
+    [
+      48000,
+      1,
+      "ones",
+      "extra_block"
+    ],
+    [
+      48000,
+      1,
+      "ones",
+      "main_crc"
+    ],
+    [
+      48000,
+      1,
+      "low",
+      "index_overflow"
+    ],
+    [
+      48000,
+      1,
+      "low",
+      "bad_total"
+    ],
+    [
+      48000,
+      1,
+      "low",
+      "truncated"
+    ],
+    [
+      48000,
+      1,
+      "low",
+      "extra_block"
+    ],
+    [
+      48000,
+      1,
+      "low",
+      "main_crc"
+    ],
+    [
+      48000,
+      1,
+      "extreme",
+      "index_overflow"
+    ],
+    [
+      48000,
+      1,
+      "extreme",
+      "bad_total"
+    ],
+    [
+      48000,
+      1,
+      "extreme",
+      "truncated"
+    ],
+    [
+      48000,
+      1,
+      "extreme",
+      "extra_block"
+    ],
+    [
+      48000,
+      1,
+      "extreme",
+      "main_crc"
+    ],
+    [
+      48000,
+      1,
+      "extreme",
+      "extension_crc"
+    ],
+    [
+      48000,
+      1,
+      "silence",
+      "index_overflow"
+    ],
+    [
+      48000,
+      1,
+      "silence",
+      "bad_total"
+    ],
+    [
+      48000,
+      1,
+      "silence",
+      "truncated"
+    ],
+    [
+      48000,
+      1,
+      "silence",
+      "extra_block"
+    ],
+    [
+      48000,
+      1,
+      "silence",
+      "main_crc"
+    ],
+    [
+      48000,
+      1,
+      "dups",
+      "index_overflow"
+    ],
+    [
+      48000,
+      1,
+      "dups",
+      "bad_total"
+    ],
+    [
+      48000,
+      1,
+      "dups",
+      "truncated"
+    ],
+    [
+      48000,
+      1,
+      "dups",
+      "extra_block"
+    ],
+    [
+      48000,
+      1,
+      "dups",
+      "main_crc"
+    ],
+    [
+      48000,
+      1,
+      "wrong_depth"
+    ],
+    [
+      48000,
+      1,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      1,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      1,
+      "partial_pcm"
+    ],
+    [
+      48000,
+      2,
+      "random",
+      "index_overflow"
+    ],
+    [
+      48000,
+      2,
+      "random",
+      "bad_total"
+    ],
+    [
+      48000,
+      2,
+      "random",
+      "truncated"
+    ],
+    [
+      48000,
+      2,
+      "random",
+      "extra_block"
+    ],
+    [
+      48000,
+      2,
+      "random",
+      "main_crc"
+    ],
+    [
+      48000,
+      2,
+      "random",
+      "extension_crc"
+    ],
+    [
+      48000,
+      2,
+      "zeros",
+      "index_overflow"
+    ],
+    [
+      48000,
+      2,
+      "zeros",
+      "bad_total"
+    ],
+    [
+      48000,
+      2,
+      "zeros",
+      "truncated"
+    ],
+    [
+      48000,
+      2,
+      "zeros",
+      "extra_block"
+    ],
+    [
+      48000,
+      2,
+      "zeros",
+      "main_crc"
+    ],
+    [
+      48000,
+      2,
+      "ones",
+      "index_overflow"
+    ],
+    [
+      48000,
+      2,
+      "ones",
+      "bad_total"
+    ],
+    [
+      48000,
+      2,
+      "ones",
+      "truncated"
+    ],
+    [
+      48000,
+      2,
+      "ones",
+      "extra_block"
+    ],
+    [
+      48000,
+      2,
+      "ones",
+      "main_crc"
+    ],
+    [
+      48000,
+      2,
+      "low",
+      "index_overflow"
+    ],
+    [
+      48000,
+      2,
+      "low",
+      "bad_total"
+    ],
+    [
+      48000,
+      2,
+      "low",
+      "truncated"
+    ],
+    [
+      48000,
+      2,
+      "low",
+      "extra_block"
+    ],
+    [
+      48000,
+      2,
+      "low",
+      "main_crc"
+    ],
+    [
+      48000,
+      2,
+      "extreme",
+      "index_overflow"
+    ],
+    [
+      48000,
+      2,
+      "extreme",
+      "bad_total"
+    ],
+    [
+      48000,
+      2,
+      "extreme",
+      "truncated"
+    ],
+    [
+      48000,
+      2,
+      "extreme",
+      "extra_block"
+    ],
+    [
+      48000,
+      2,
+      "extreme",
+      "main_crc"
+    ],
+    [
+      48000,
+      2,
+      "extreme",
+      "extension_crc"
+    ],
+    [
+      48000,
+      2,
+      "silence",
+      "index_overflow"
+    ],
+    [
+      48000,
+      2,
+      "silence",
+      "bad_total"
+    ],
+    [
+      48000,
+      2,
+      "silence",
+      "truncated"
+    ],
+    [
+      48000,
+      2,
+      "silence",
+      "extra_block"
+    ],
+    [
+      48000,
+      2,
+      "silence",
+      "main_crc"
+    ],
+    [
+      48000,
+      2,
+      "dups",
+      "index_overflow"
+    ],
+    [
+      48000,
+      2,
+      "dups",
+      "bad_total"
+    ],
+    [
+      48000,
+      2,
+      "dups",
+      "truncated"
+    ],
+    [
+      48000,
+      2,
+      "dups",
+      "extra_block"
+    ],
+    [
+      48000,
+      2,
+      "dups",
+      "main_crc"
+    ],
+    [
+      48000,
+      2,
+      "wrong_depth"
+    ],
+    [
+      48000,
+      2,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      2,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      2,
+      "partial_pcm"
+    ]
+  ],
+  "candidate": "b842d5af8250af383cfef26ce57783fd1389bfa8983272e1f3d10df7695a7af4",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+}

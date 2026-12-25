@@ -102,7 +102,7 @@ impl VideoFrame {
 pub use crate::layout::SampleId;
 use crate::layout::{AudioShape,SamplePacking};
 #[derive(Clone,Copy,Debug,Eq,PartialEq)]
-pub enum Speaker { FrontLeft, FrontRight, FrontCenter, LowFrequency, BackLeft, BackRight, SideLeft, SideRight, BackCenter, TopCenter, Discrete(u8) }
+pub enum Speaker { FrontLeft, FrontRight, FrontCenter, LowFrequency, BackLeft, BackRight, SideLeft, SideRight, BackCenter, TopCenter, Discrete(u8), FrontLeftOfCenter, FrontRightOfCenter }
 /// A bounded ordered map. Inactive backing cells are private, initialized identically, and omitted from Debug/accessors.
 #[derive(Clone,Copy,Eq,PartialEq)]
 pub struct OrderedChannels { slots:[Speaker;8], len:u8 }

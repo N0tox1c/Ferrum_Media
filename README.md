@@ -804,3 +804,17 @@ debug/release each 568/568 Rust tests, 14,281/14,281 checks
 (5,504 grouped + 8,777 rejections); independent review PASS in scoped
 checks. Full R03 OPEN.
 See [Wave49 report](docs/reports/R03_PREPARATION_49.md).
+
+### R03 mainstream and professional codec wave 50 (isolated)
+
+265 mapped FFmpeg codec directions / 356 registered native profiles
+(266 distinct native directions including PSX E extension), 25 parser
+and 28 BSF registrations. Added Zork ADPCM D, actual HEVC Main
+hierarchical B-frame E, multislice/RGB/RGBA UtVideo D/E, canonical
+ALAC 7.1(wide) (named FLC/FRC speakers), and PGS color/alpha decode.
+No dependency lock or patch change, shared-core 238/238 and R02
+63/63 tests in both profiles; WAV and MP4 clip regressions PASS.
+Linux debug/release each 574/574 R03 Rust tests, 14,685/14,685 checks
+(5,739 grouped + 8,946 rejections); independent review PASS in scoped
+checks. Full R03 OPEN.
+See [Wave50 report](docs/reports/R03_PREPARATION_50.md).

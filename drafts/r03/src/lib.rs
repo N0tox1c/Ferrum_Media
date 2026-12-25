@@ -36,6 +36,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     adpcm_sbpro47::register(&mut b,budget)?;
     adpcm_ea_r48::register(&mut b,budget)?;
     adpcm_ea49::register(&mut b,budget)?;
+    adpcm_zork50::register(&mut b,budget)?;
     adpcm_amv18::register(&mut b,budget)?;
     adpcm_swf38::register(&mut b,budget)?;
     adpcm_alp18::register(&mut b,budget)?;
@@ -82,6 +83,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     ffvhuff10_45::register(&mut b,budget)?;
     ffvhuff_pred48::register(&mut b,budget)?;
     utvideo49::register(&mut b,budget)?;
+    utvideo_multi50::register(&mut b,budget)?;
     smc42::register(&mut b,budget)?;
     h264_encode09::register(&mut b,budget)?;
     h264_sequence11::register(&mut b,budget)?;
@@ -108,6 +110,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     ape27::register(&mut b,budget)?;
     vp8_sequence_encode27::register(&mut b,budget)?;
     hevc_sequence_encode28::register(&mut b,budget)?;
+    hevc_pyramid_encode50::register(&mut b,budget)?;
     mpeg4_ip28::register(&mut b,budget)?;
     mpeg4_ip_encode30::register(&mut b,budget)?;
     mpeg4_ipb32::register(&mut b,budget)?;
@@ -203,6 +206,7 @@ pub mod adpcm_cunning46;
 pub mod adpcm_sbpro47;
 pub mod adpcm_ea_r48;
 pub mod adpcm_ea49;
+pub mod adpcm_zork50;
 pub mod pbm15;
 pub mod sunrast15;
 pub mod xbm15;
@@ -270,6 +274,7 @@ pub mod h263_ip27;
 pub mod text_bsf27;
 
 pub mod hevc_sequence_encode28;
+pub mod hevc_pyramid_encode50;
 
 pub mod mpeg4_ip28;
 
@@ -367,6 +372,7 @@ pub mod ffvhuff44;
 pub mod ffvhuff10_45;
 pub mod ffvhuff_pred48;
 pub mod utvideo49;
+pub mod utvideo_multi50;
 
 pub mod ffv1_grid2_45;
 

@@ -34,8 +34,8 @@ fn config(c:&OpenConfig,d:Direction)->Option<VideoShape>{
 fn counts(s:VideoShape)->[usize;3]{let n=s.width as usize*s.height as usize;let ch=match s.format{PixelId::Yuv420p8=>n/4,PixelId::Yuv422p8=>n/2,_=>n};[n,ch,ch]}
 // UtVideo ranks longer lengths first and higher symbols first within a length.
 // Length 255 is absent; the unique length-zero table encodes a constant residual.
-struct Table{first:[u64;33],count:[u16;33],offset:[usize;33],symbols:[u8;256],codes:[(u8,u32);256]}
-fn table(lens:&[u8])->Result<Table>{
+pub(crate) struct Table{first:[u64;33],count:[u16;33],offset:[usize;33],symbols:[u8;256],pub(crate) codes:[(u8,u32);256]}
+pub(crate) fn table(lens:&[u8])->Result<Table>{
  if lens.len()!=256||lens.iter().any(|&v|v>32&&v!=255){return Err(bad("UtVideo invalid code lengths"))}
  let mut t=Table{first:[0;33],count:[0;33],offset:[0;33],symbols:[0;256],codes:[(0,0);256]};
  if let Some(i)=lens.iter().position(|&x|x==0){if lens.iter().filter(|&&x|x!=255).count()!=1{return Err(bad("UtVideo ambiguous constant table"))}t.count[0]=1;t.symbols[0]=i as u8;return Ok(t)}
@@ -46,7 +46,7 @@ fn table(lens:&[u8])->Result<Table>{
  }}if code%2!=0{return Err(bad("UtVideo incomplete code"))}code/=2;}
  if code!=1||at<2{return Err(bad("UtVideo incomplete code"))}Ok(t)
 }
-fn get(r:&mut Reader<'_>,t:&Table)->Result<u8>{
+pub(crate) fn get(r:&mut Reader<'_>,t:&Table)->Result<u8>{
  if t.count[0]==1{return Ok(t.symbols[0])}
  let mut code=0u64;for len in 1..=32{code=code*2+u64::from(r.bit()?);if let Some(i)=code.checked_sub(t.first[len]){if i<u64::from(t.count[len]){return Ok(t.symbols[t.offset[len]+i as usize])}}}Err(bad("UtVideo invalid code"))
 }
@@ -63,7 +63,7 @@ fn decode(s:VideoShape,b:&[u8])->Result<Vec<u8>>{
  }
  if pos!=end{return Err(bad("UtVideo trailing packet data"))}Ok(raw)
 }
-fn lengths(residuals:&[u8])->[u8;256]{
+pub(crate) fn lengths(residuals:&[u8])->[u8;256]{
  use std::cmp::Reverse;use std::collections::BinaryHeap;
  let mut hist=[0u32;256];for &x in residuals{hist[x as usize]+=1}
  let mut q=BinaryHeap::new();let mut parent=[usize::MAX;511];let mut lens=[255u8;256];

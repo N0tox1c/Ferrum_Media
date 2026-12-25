@@ -1,4 +1,4 @@
-//! Apple Lossless packet codec. Canonical 16/24-bit SCE/CPE groups for 1–7 channels, with optional shifted
+//! Apple Lossless packet codec. Canonical 16/24-bit SCE/CPE groups for 1–8 channels, with optional shifted
 //! low bytes for 24-bit decode; no extra or reordered channel elements. Adaptive Rice zero runs and type-0 FIR;
 //! PCM escape packets use the same timing and signed integer contract. PCM32 decode
 //! admits type-0 order 0/31 with 0/8/16 shifted low bits for SCE; CPE requires compressed 8/16 shifted bits, no weighted interlacing. No muxer.
@@ -23,6 +23,7 @@ pub fn channel_layout(ch:u16)->Result<ChannelLayout>{
     use fm_core::frame::Speaker::*; match ch{
       4=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,BackCenter]),
       7=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,LowFrequency,BackLeft,BackRight,BackCenter]),
+      8=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,LowFrequency,BackLeft,BackRight,FrontLeftOfCenter,FrontRightOfCenter]),
       1|2|3|5|6=>crate::flac::channel_layout(ch),_=>Err(unsup("ALAC layout"))}
 }
 impl Config{
@@ -32,8 +33,8 @@ impl Config{
         let u32at=|i:usize|u32::from_be_bytes([h[i],h[i+1],h[i+2],h[i+3]]);
         let frames=u32at(0) as usize;let ch=u16::from(h[9]);let rate=u32at(20);
         if frames==0||frames>MAX_FRAMES{return Err(cap("ALAC configured block extent"))}
-        if h[4]!=0||!matches!(h[5],16|24|32)||!(1..=7).contains(&ch)||!(1..=384_000).contains(&rate)
-            ||!(1..=14).contains(&h[8]){return Err(unsup("ALAC requires v0 PCM16/24 one to seven canonical channels or PCM32 canonical decode and bounded Rice parameters"))}
+        if h[4]!=0||!matches!(h[5],16|24|32)||!(1..=8).contains(&ch)||!(1..=384_000).contains(&rate)
+            ||!(1..=14).contains(&h[8]){return Err(unsup("ALAC requires v0 PCM16/24 one to eight canonical channels or PCM32 canonical decode and bounded Rice parameters"))}
         // maxRun is informational; maxFrameBytes=0 denotes unknown.
         let stated=u32at(12) as usize;
         // A selected configuration must admit at least the canonical one-sample
@@ -145,7 +146,9 @@ fn elements(ch:u16)->Result<&'static [(u32,&'static [usize])]>{
     Ok(match ch{1=>&[(0,&[0])],2=>&[(0,&[0,1])],3=>&[(0,&[2]),(0,&[0,1])],
     4=>&[(0,&[2]),(0,&[0,1]),(1,&[3])],5=>&[(0,&[2]),(0,&[0,1]),(1,&[3,4])],
     6=>&[(0,&[2]),(0,&[0,1]),(1,&[4,5]),(1,&[3])],
-    7=>&[(0,&[2]),(0,&[0,1]),(1,&[4,5]),(1,&[6]),(2,&[3])],_=>return Err(unsup("ALAC layout"))})
+    7=>&[(0,&[2]),(0,&[0,1]),(1,&[4,5]),(1,&[6]),(2,&[3])],
+    // Canonical Apple eight-channel wide layout: FC, FLC/FRC, FL/FR, BL/BR, LFE.
+    8=>&[(0,&[2]),(0,&[6,7]),(1,&[0,1]),(2,&[4,5]),(1,&[3])],_=>return Err(unsup("ALAC layout"))})
 }
 fn element(c:Config,b:&mut Bits<'_>,expected:usize,instance:u32)->Result<Vec<i32>>{
     if b.get(3)?!=u32::from(c.ch-1)||b.get(4)?!=instance||b.get(12)?!=0{return Err(unsup("ALAC requires one matching element with instance zero"))}
@@ -414,7 +417,7 @@ mod tests{
         assert!(decode_wide(c,&bad,3).is_err());
     }
     #[test]fn surround_strict_elements(){
-        for ch in 3..=7 {
+        for ch in 3..=8 {
             let c=Config::parse(&cookie(ch,8,0)).unwrap();
             let pcm:Vec<i16>=(0..8*i16::from(ch)).map(|i|i*97-987).collect();
             let wire=encode_block(c,&pcm).unwrap();assert_eq!(decode_block(c,&wire,8).unwrap(),pcm);
@@ -435,7 +438,7 @@ mod tests{
                 assert_eq!(decode_block(c,&p,1).unwrap(),samples);
             }
         }}
-        for (i,v) in [(4,1),(5,20),(8,0),(8,15),(9,8)]{
+        for (i,v) in [(4,1),(5,20),(8,0),(8,15),(9,9)]{
             let mut a=cookie(2,4096,0);a[i]=v;assert!(Config::parse(&a).is_err())
         }
         assert!(Config::parse(&cookie(1,(MAX_FRAMES+1) as u32,0)).is_err());

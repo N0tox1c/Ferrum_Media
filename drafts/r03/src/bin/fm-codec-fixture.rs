@@ -560,6 +560,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let input=read_bound(16*1024*1024)?;
         return fm_r03_draft::hevc_sequence_encode28::fixture_encode(w,h,n,&input);
     }
+    if args.len()==4&&args[0]=="hevc-pyramid-encode50"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        let input=read_bound(16*1024*1024)?;
+        return fm_r03_draft::hevc_pyramid_encode50::fixture(w,h,n,&input);
+    }
     if args.len()==4&&args[0]=="vp8-sequence-encode"{
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
@@ -633,6 +640,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let channels=args[2].parse().map_err(|_|invalid("bad channels"))?;
         let pts=args[3].parse().map_err(|_|invalid("bad PTS"))?;
         return fm_r03_draft::psx_encode35::fixture(rate,channels,pts,&read_bound(114688)?);
+    }
+    if args.len()==5&&args[0]=="zork-decode50"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad Zork rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad Zork channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad Zork PTS"))?;
+        let packet=args[4].parse::<usize>().map_err(|_|invalid("bad Zork packet size"))?;
+        return fm_r03_draft::adpcm_zork50::fixture(rate,channels,pts,packet,&read_bound(fm_r03_draft::adpcm_zork50::MAX_FIXTURE_BYTES)?);
     }
     if args.len()==5&&args[0]=="ea-decode49"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad EA rate"))?;
@@ -1264,6 +1278,12 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
         return fm_r03_draft::smc42::fixture(args[0]=="smc-encode42",w,h,&read_bound(1024+256*256*3)?)
     }
+    if args.len()==4 && matches!(args[0].as_str(),"utvideo-decode50"|"utvideo-encode50"){
+        let format=match args[1].as_str(){"420"=>fm_core::layout::PixelId::Yuv420p8,"422"=>fm_core::layout::PixelId::Yuv422p8,"444"=>fm_core::layout::PixelId::Yuv444p8,"rgb"=>fm_core::layout::PixelId::Rgb24,"rgba"=>fm_core::layout::PixelId::Rgba8,_=>return Err(invalid("bad UtVideo format"))};
+        let w=args[2].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[3].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        return fm_r03_draft::utvideo_multi50::fixture(args[0]=="utvideo-encode50",format,w,h,&read_bound(20+1156+16*512*288)?)
+    }
     if args.len()==4 && matches!(args[0].as_str(),"utvideo-decode49"|"utvideo-encode49"){
         let format=match args[1].as_str(){"420"=>fm_core::layout::PixelId::Yuv420p8,"422"=>fm_core::layout::PixelId::Yuv422p8,"444"=>fm_core::layout::PixelId::Yuv444p8,_=>return Err(invalid("bad UtVideo format"))};
         let w=args[2].parse::<u32>().map_err(|_|invalid("bad video width"))?;
@@ -1366,6 +1386,11 @@ fn run(args:&[String])->Result<Vec<u8>> {
                 return Ok(packet.payload().as_slice().to_vec())
             }
         }
+    }
+    if args.len()==3 && args[0]=="pgs-color-decode50" {
+        let pts=args[1].parse::<i64>().map_err(|_|invalid("bad PGS PTS"))?;
+        let duration=args[2].parse::<i64>().map_err(|_|invalid("bad PGS duration"))?;
+        return fm_r03_draft::pgs_decode49::fixture_color(pts,duration,&read_bound(512<<10)?);
     }
     if args.len()==3 && args[0]=="pgs-decode49" {
         let pts=args[1].parse::<i64>().map_err(|_|invalid("bad PGS PTS"))?;

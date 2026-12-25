@@ -91,6 +91,17 @@ mod tests {
     }
 
     #[test]
+    fn wide_front_center_speakers_are_not_side_or_discrete_aliases() {
+        use Speaker::*;
+        let wide=ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,LowFrequency,BackLeft,BackRight,FrontLeftOfCenter,FrontRightOfCenter]).unwrap();
+        let rear_side=ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,LowFrequency,BackLeft,BackRight,SideLeft,SideRight]).unwrap();
+        let reordered=ChannelLayout::ordered(&[FrontCenter,FrontLeftOfCenter,FrontRightOfCenter,FrontLeft,FrontRight,BackLeft,BackRight,LowFrequency]).unwrap();
+        assert_eq!(ChannelPermutation::new(wide,reordered).unwrap().input_slots(), &[2,6,7,0,1,4,5,3]);
+        assert!(ChannelPermutation::new(wide,rear_side).is_err());
+        assert_ne!(FrontLeftOfCenter,FrontLeft);assert_ne!(FrontRightOfCenter,FrontRight);assert_ne!(FrontLeftOfCenter,Discrete(6));
+    }
+
+    #[test]
     fn borrowed_lanes_follow_order_not_packing_or_numeric_value() {
         use Speaker::*;
         let reversed = ChannelLayout::ordered(&[FrontRight, FrontLeft]).unwrap();

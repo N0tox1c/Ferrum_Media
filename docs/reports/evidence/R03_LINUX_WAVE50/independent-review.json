@@ -1,0 +1,174 @@
+{
+  "tests": 574,
+  "checkers": 40,
+  "counts": {
+    "pgs_merge48": [
+      3,
+      10
+    ],
+    "hevc_multiref35": [
+      6,
+      48
+    ],
+    "pcm_planar15": [
+      20,
+      0
+    ],
+    "utvideo49": [
+      36,
+      36
+    ],
+    "dvdsub_parser41": [
+      24,
+      7
+    ],
+    "cunning46": [
+      60,
+      48
+    ],
+    "hevc_encode27": [
+      5,
+      4
+    ],
+    "wavpack_float_surround47": [
+      132,
+      1896
+    ],
+    "alac24_17": [
+      6,
+      0
+    ],
+    "hevc_b32": [
+      3,
+      21
+    ],
+    "pgs_decode49": [
+      3,
+      12
+    ],
+    "alac_wide50": [
+      32,
+      38
+    ],
+    "dvbsub_parser42": [
+      18,
+      10
+    ],
+    "pgs_color50": [
+      4,
+      10
+    ],
+    "xas44": [
+      108,
+      60
+    ],
+    "zork50": [
+      60,
+      48
+    ],
+    "alac32_24": [
+      28,
+      7
+    ],
+    "ffvhuff10_45": [
+      20,
+      22
+    ],
+    "wavpack_surround36": [
+      8,
+      40
+    ],
+    "pcm_rechunk28": [
+      96,
+      6
+    ],
+    "dat445": [
+      48,
+      54
+    ],
+    "huffyuv43": [
+      16,
+      9
+    ],
+    "hevc_b_pyramid34": [
+      6,
+      48
+    ],
+    "ffvhuff_pred48": [
+      30,
+      32
+    ],
+    "hevc_main10_encode29": [
+      4,
+      4
+    ],
+    "hevc_sequence_encode28": [
+      4,
+      4
+    ],
+    "hevc_pyramid_encode50": [
+      4,
+      8
+    ],
+    "ea_r48": [
+      144,
+      504
+    ],
+    "utvideo_multi50": [
+      135,
+      65
+    ],
+    "wavpack_71_45": [
+      84,
+      780
+    ],
+    "alac_surround36": [
+      30,
+      0
+    ],
+    "flac_surround33": [
+      54,
+      36
+    ],
+    "alac32_surround37": [
+      96,
+      42
+    ],
+    "sbpro47": [
+      90,
+      144
+    ],
+    "ffvhuff44": [
+      30,
+      30
+    ],
+    "packet_bsf25": [
+      15,
+      0
+    ],
+    "pcm_wire13": [
+      20,
+      0
+    ],
+    "adpcm_ea42": [
+      192,
+      96
+    ],
+    "wavpack_float_low48": [
+      400,
+      320
+    ],
+    "ea49": [
+      48,
+      144
+    ]
+  },
+  "positive": 2122,
+  "reject": 4643,
+  "registered": 356,
+  "unique_native": 266,
+  "parsers": 25,
+  "bsfs": 28,
+  "manifest_sha256": "f8f621b80fc31aa61b1bd46236c4acaad8b9e8d81b05d9d846a1f5081051aae7",
+  "candidate": "d1d14987bee5c06b42fe0310d314e5e32e59b1530c53fdde20411a5c4908995a"
+}

@@ -1,0 +1,15 @@
+patching file src/decoder.rs
+patching file src/params.rs
+patching file src/quant.rs
+patching file src/slice.rs
+
+{
+  "exact_replayed_files": 34,
+  "changed_files": [
+    "src/decoder.rs",
+    "src/params.rs",
+    "src/quant.rs",
+    "src/slice.rs"
+  ],
+  "no_patch_change": true
+}

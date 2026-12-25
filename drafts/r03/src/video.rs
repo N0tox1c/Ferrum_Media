@@ -35,6 +35,7 @@ pub fn color_for(codec:&str)->ColorInfo {
     else{ColorInfo{matrix:Matrix::Unspecified,range:ColorRange::Unspecified,primaries:Primaries::Unspecified,transfer:Transfer::Unspecified}}
 }
 fn image_color(codec:&str,format:PixelId)->ColorInfo {
+    if codec=="utvideo"&&matches!(format,PixelId::Rgb24|PixelId::Rgba8){return ColorInfo{matrix:Matrix::Rgb,range:ColorRange::Full,primaries:Primaries::Unspecified,transfer:Transfer::Unspecified};}
     let c=color_for(codec);
     if codec=="webp"&&format==PixelId::Yuv420p8{return ColorInfo{matrix:Matrix::Bt601,range:ColorRange::Limited,primaries:Primaries::Unspecified,transfer:Transfer::Unspecified};}
     if codec=="mjpeg" && format!=PixelId::Gray8{ColorInfo{matrix:Matrix::Bt601,..c}}else{c}
