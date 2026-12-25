@@ -1,0 +1,5 @@
+patching file src/aac/mod.rs
+patching file src/aac/cpe.rs
+patching file src/aac/mod.rs
+patching file src/common.rs
+PASS: prior/current strict diffs zero-fuzz from same pristine source, current exact immutable Wave65 HEAD; working patch already concurrently edited by Wave66 worker, not used as baseline. Exactly three changed paths. Prior lock exact reverse Dirac delta, null AAC lock delta.

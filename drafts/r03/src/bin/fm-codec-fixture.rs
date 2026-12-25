@@ -175,7 +175,7 @@ fn run_video_extra(action:&str,codec:&str,name:&str,w:u32,h:u32,indexed_bmp:bool
 }
 fn run_audio_sequence(codec:&str,rate:u32,channels:u16)->Result<Vec<u8>> {
     if !matches!(codec,"mp1"|"mp2"|"mp3"|"aac"|"vorbis"|"opus"|"ac3"|"eac3"){return Err(unsupported("unsupported sequence decoder"));}
-    if !(matches!(codec,"ac3"|"eac3")&&matches!(rate,32000|44100|48000)&&matches!(channels,5|6))&&!(codec=="aac"&&rate==48000&&matches!(channels,3|5|6)){layout(channels)?;}
+    if !(matches!(codec,"ac3"|"eac3")&&matches!(rate,32000|44100|48000)&&matches!(channels,5|6))&&!(codec=="aac"&&matches!(rate,32000|44100|48000)&&matches!(channels,3|4|5|6|8)){layout(channels)?;}
     let bytes=read_bound(16*1024*1024)?;
     fn field<'a>(bytes:&'a [u8],p:&mut usize,n:usize)->Result<&'a[u8]>{
         let end=p.checked_add(n).ok_or_else(||invalid("sequence extent overflow"))?;
@@ -192,7 +192,7 @@ fn run_audio_sequence(codec:&str,rate:u32,channels:u16)->Result<Vec<u8>> {
     let s=StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Audio,codec,StreamOptions{
         time_base:Some(base),extradata:if config.is_empty(){None}else{Some(SharedBytes::copy_from_slice(&budget,config)?)},
         params:Some(CodecParams{media:MediaParams::Audio(AudioParams{sample_rate_hz:Some(rate),
-            channels:Some(channels),sample_id:Some(SampleId::F32Le),packing:Some(SamplePacking::Interleaved)}),coding:if matches!(codec,"ac3"|"eac3")&&matches!(channels,5|6){fm_core::params::CodingHints{profile:Some(fm_core::params::ProfileId::Named(if channels==5{"5.0-side".into()}else{"5.1-side".into()})),..Default::default()}}else if codec=="aac"&&matches!(channels,3|5|6){fm_core::params::CodingHints{profile:Some(fm_core::params::ProfileId::Named(match channels{3=>"3.0-no-pns",5=>"5.0-back-no-pns",_=>"5.1-back-no-pns"}.into())),..Default::default()}}else{Default::default()}}),..Default::default()})?;
+            channels:Some(channels),sample_id:Some(SampleId::F32Le),packing:Some(SamplePacking::Interleaved)}),coding:if matches!(codec,"ac3"|"eac3")&&matches!(channels,5|6){fm_core::params::CodingHints{profile:Some(fm_core::params::ProfileId::Named(if channels==5{"5.0-side".into()}else{"5.1-side".into()})),..Default::default()}}else if codec=="aac"&&matches!(channels,3|4|5|6|8){fm_core::params::CodingHints{profile:Some(fm_core::params::ProfileId::Named(match channels{3=>"3.0-no-pns",4=>"4.0-no-pns",5=>"5.0-back-no-pns",6=>"5.1-back-no-pns",_=>"7.1-no-pns"}.into())),..Default::default()}}else{Default::default()}}),..Default::default()})?;
     let cfg=OpenConfig::new(s,Direction::Decode,BackendPolicy::Exact(Provider::NativeRust),1)?;
     let cat=catalog(&budget)?;
     let Instance::Decode(mut dec)=cat.select(&cfg)?.open()?.instance else{return Err(state("missing sequence decoder"));};
@@ -876,6 +876,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let packet=args[5].parse::<usize>().map_err(|_|invalid("bad SOL packet size"))?;
         return fm_r03_draft::sol_61::fixture(rate,channels,tag,pts,packet,&read_bound(fm_r03_draft::sol_61::MAX_FIXTURE_BYTES)?);
     }
+    if args.len()==5&&args[0]=="gremlin-decode66"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad Gremlin DPCM rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad Gremlin DPCM channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad Gremlin DPCM PTS"))?;
+        let packet=args[4].parse::<usize>().map_err(|_|invalid("bad Gremlin DPCM packet size"))?;
+        return fm_r03_draft::gremlin_66::fixture(rate,channels,pts,packet,&read_bound(fm_r03_draft::gremlin_66::MAX_FIXTURE_BYTES)?);
+    }
     if args.len()==5&&args[0]=="derf-decode58"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad DERF rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad DERF channels"))?;
@@ -1299,6 +1306,10 @@ fn run(args:&[String])->Result<Vec<u8>> {
     if args.len()==2&&args[0]=="dirac-parse64"{
         let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad VC-2 parser chunk"))?;
         return fm_r03_draft::dirac_parser64::fixture(chunk,&read_bound(16*1024*1024)?);
+    }
+    if args.len()==2&&args[0]=="gif-parse66"{
+        let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad GIF parser chunk"))?;
+        return fm_r03_draft::gif_parser66::fixture(chunk,&read_bound(16*1024*1024)?);
     }
     if args.len()==2&&args[0]=="webp-parse62"{
         let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad WebP parser chunk"))?;

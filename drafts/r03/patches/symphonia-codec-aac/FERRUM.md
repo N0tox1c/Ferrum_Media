@@ -18,3 +18,9 @@ Exactly three upstream source files changed; prior mono/stereo guards and
 PCM layout unchanged. The immutable earlier diff is stored alongside the
 Wave65 receipt; no new dependencies or registry lock change attributable
 to this patch.
+
+Wave66 adds strict named 4.0 and MPEG-4 AAC LC configuration 12 (7.1:
+front L/R/C, LFE, rear L/R, side L/R) and 32/44.1 kHz to existing surround
+profiles. Configuration 7 and PCE remain unsupported; only the explicit
+standard element order and IDs are admitted. No PNS remains mandatory.
+No source change to prior mono/stereo transform, overlap or tools.

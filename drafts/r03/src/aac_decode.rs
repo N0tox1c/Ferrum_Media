@@ -24,20 +24,22 @@ impl Config {
     fn parse(bytes:&[u8])->Option<Self>{
         let asc:[u8;2]=bytes.try_into().ok()?;
         let bits=u16::from_be_bytes(asc);
-        let channels=(bits>>3)&15;
-        if bits>>11!=2 || bits&7!=0 || !matches!(channels,1|2|3|5|6){return None}
+        let channels=match (bits>>3)&15{12=>8,ch@ (1|2|3|4|5|6)=>ch,_=>return None};
+        if bits>>11!=2 || bits&7!=0 || !matches!(channels,1|2|3|4|5|6|8){return None}
         let rate=*[96000,88200,64000,48000,44100,32000,24000,22050,16000,12000,11025,8000,7350].get(((bits>>7)&15) as usize)?;
-        if channels>2&&rate!=48000{return None}
+        if channels>2&&!matches!(rate,32000|44100|48000){return None}
         Some(Self{asc,rate,channels})
     }
     fn coding(self)->fm_core::params::CodingHints{
         use fm_core::params::ProfileId;
-        let name=match self.channels{3=>"3.0-no-pns",5=>"5.0-back-no-pns",6=>"5.1-back-no-pns",_=>return Default::default()};
+        let name=match self.channels{3=>"3.0-no-pns",4=>"4.0-no-pns",8=>"7.1-no-pns",5=>"5.0-back-no-pns",6=>"5.1-back-no-pns",_=>return Default::default()};
         fm_core::params::CodingHints{profile:Some(ProfileId::Named(name.into())),..Default::default()}
     }
     fn layout(self)->ChannelLayout{use fm_core::frame::Speaker::*;match self.channels{
         1=>ChannelLayout::Mono,2=>ChannelLayout::Stereo,
         3=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter]).unwrap(),
+        4=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,BackCenter]).unwrap(),
+        8=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,LowFrequency,BackLeft,BackRight,SideLeft,SideRight]).unwrap(),
         5=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,BackLeft,BackRight]).unwrap(),
         6=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,LowFrequency,BackLeft,BackRight]).unwrap(),_=>unreachable!()}}
     fn probe(cfg:&OpenConfig)->Option<Self>{
@@ -129,7 +131,7 @@ mod tests{
         for (b,hz,ch) in [([0x12,0x10],44100,2),([0x11,0x88],48000,1)]{
             let c=Config::parse(&b).unwrap();assert_eq!((c.rate,c.channels),(hz,ch));assert!(c.decoder().is_ok());
         }
-        for b in [[0x2a,0x10],[0x12,0x14],[0x12,0x00],[0x17,0x90],[0x12,0x18]]{assert!(Config::parse(&b).is_none())}
+        for b in [[0x2a,0x10],[0x12,0x14],[0x12,0x00],[0x17,0x90],[0x12,0x38]]{assert!(Config::parse(&b).is_none())}
     }
 
     fn session()->Session{

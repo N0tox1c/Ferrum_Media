@@ -1,5 +1,5 @@
 //! HEVC Range Extensions high-bit-depth single-IDR transform intra encoding.
-//! Distinct 4:2:0 12-bit and 4:4:4 12-bit profiles.
+//! 4:2:0 12-bit, 4:4:4 12/8-bit and monochrome 10/12-bit profiles.
 use crate::video::{VideoShape,canonical_frame,copy_tight};
 use fm_core::{Epoch, ErrorKind, Frame, MediaError, MemoryBudget, Packet, Result, SharedBytes, StreamId, TimeBase, Timestamp};
 use fm_core::codec::{PullOutcome,SubmitStatus};
@@ -12,9 +12,12 @@ use fm_core::session::{CodecBackend,EncodeBackend};
 use oxideav_core::{CodecParameters,Frame as OxFrame,PixelFormat,VideoFrame,VideoPlane};
 use rusty_h265::{bits::BitReader,nal::{NalHeader,unescape},ps::{parse_vps,parse_sps,parse_pps,Vps,Sps,Pps},slice::parse_slice_header};
 const MAX_PACKET:usize=512*1024;
-const FORMATS:[(PixelId,PixelFormat,u8,u8,&str,&str);2]=[
+const FORMATS:[(PixelId,PixelFormat,u8,u8,&str,&str);5]=[
  (PixelId::Yuv420p12Le,PixelFormat::Yuv420P12Le,1,12,"rext-42012-intra","oxideav-h265.hevc.rext42012.intra.encode"),
- (PixelId::Yuv444p12Le,PixelFormat::Yuv444P12Le,3,12,"rext-44412-intra","oxideav-h265.hevc.rext44412.intra.encode")
+ (PixelId::Yuv444p12Le,PixelFormat::Yuv444P12Le,3,12,"rext-44412-intra","oxideav-h265.hevc.rext44412.intra.encode"),
+ (PixelId::Gray10Le,PixelFormat::Gray10Le,0,10,"rext-gray10-intra","oxideav-h265.hevc.rextgray10.intra.encode"),
+ (PixelId::Gray12Le,PixelFormat::Gray12Le,0,12,"rext-gray12-intra","oxideav-h265.hevc.rextgray12.intra.encode"),
+ (PixelId::Yuv444p8,PixelFormat::Yuv444P,3,8,"rext-4448-intra","oxideav-h265.hevc.rext4448.intra.encode"),
 ];
 fn no(m:&'static str)->MediaError{MediaError::new(ErrorKind::Unsupported,m)}
 fn bad(m:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidData,m)}
@@ -55,11 +58,11 @@ fn validate(s:VideoShape,au:&[u8])->Result<()>{
 fn encode(s:VideoShape,input:&[u8])->Result<Vec<u8>>{
  if !profile(s)||input.len()!=s.bytes()?{return Err(no("HEVC RExt input extent"))}
  let (_,format,_,depth,_,_)=info(s.format).unwrap();
- if input.chunks_exact(2).any(|p|u16::from_le_bytes([p[0],p[1]])>=(1u16<<depth)){return Err(bad("HEVC RExt noncanonical sample"))}
+ if *depth>8&&input.chunks_exact(2).any(|p|u16::from_le_bytes([p[0],p[1]])>=(1u16<<depth)){return Err(bad("HEVC RExt noncanonical sample"))}
  let mut cp=CodecParameters::video("h265".into());cp.width=Some(s.width);cp.height=Some(s.height);cp.pixel_format=Some(*format);
  cp.options.insert("mode","intra");cp.options.insert("qp","12");cp.options.insert("ctb","16");
  let mut planes=vec![];let mut pos=0;
- for i in 0..3{let d=s.format.plane_shape(i,s.width as usize,s.height as usize)?;planes.push(VideoPlane{stride:d.row_bytes,data:input[pos..pos+d.tight_bytes].to_vec()});pos+=d.tight_bytes;}
+ for i in 0..s.format.planes().len(){let d=s.format.plane_shape(i,s.width as usize,s.height as usize)?;planes.push(VideoPlane{stride:d.row_bytes,data:input[pos..pos+d.tight_bytes].to_vec()});pos+=d.tight_bytes;}
  let out=std::panic::catch_unwind(std::panic::AssertUnwindSafe(||->Result<Vec<u8>>{
   let mut e=oxideav_h265::make_encoder(&cp).map_err(|_|bad("HEVC RExt initialize"))?;
   e.send_frame(&OxFrame::Video(VideoFrame{pts:Some(0),planes})).map_err(|_|bad("HEVC RExt encode"))?;
@@ -85,7 +88,7 @@ struct Native(PixelId,MemoryBudget);
 impl EncodeFactory for Native{fn probe(&self,c:&OpenConfig)->Result<Support>{Ok(if shape_for(c,self.0).is_some(){Support::Supported}else{Support::Unsupported})}fn open(&self,c:&OpenConfig)->Result<Box<EncodeBackend>>{Ok(Box::new(Session{shape:shape_for(c,self.0).ok_or_else(||no("HEVC RExt config"))?,budget:self.1.clone(),clock:c.stream().time_base(),pending:None,end:false}))}}
 pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{for f in &FORMATS{b.register(Capability::new(f.5.into(),"hevc".into(),vec![],MediaKind::Video,Operation::Encode,Provider::NativeRust,"0.0.15".into(),0,Availability::DeclaredAvailable)?,Factory::Encode(Box::new(Native(f.0,budget.clone()))))?;}Ok(())}
 fn cfg(s:VideoShape)->Result<OpenConfig>{use fm_core::params::{CodecParams,CodedSize,VideoParams};use fm_core::provider::BackendPolicy;use fm_core::stream::StreamOptions;OpenConfig::new(fm_core::StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Video,"hevc",StreamOptions{time_base:Some(TimeBase::new(1,25)?),params:Some(CodecParams{media:MediaParams::Video(VideoParams{coded:Some(CodedSize{width:s.width,height:s.height}),pixel_id:Some(s.format),nominal_fps:None}),coding:CodingHints{profile:Some(ProfileId::Named(info(s.format).ok_or_else(||no("HEVC RExt profile"))?.4.into())),..Default::default()}}),..Default::default()})?,Direction::Encode,BackendPolicy::Exact(Provider::NativeRust),1)}
-fn fmt(name:&str)->Result<PixelId>{match name{"42012"=>Ok(PixelId::Yuv420p12Le),"44412"=>Ok(PixelId::Yuv444p12Le),_=>Err(no("HEVC RExt pixel profile"))}}
+fn fmt(name:&str)->Result<PixelId>{match name{"42012"=>Ok(PixelId::Yuv420p12Le),"44412"=>Ok(PixelId::Yuv444p12Le),"gray10"=>Ok(PixelId::Gray10Le),"gray12"=>Ok(PixelId::Gray12Le),"4448"=>Ok(PixelId::Yuv444p8),_=>Err(no("HEVC RExt pixel profile"))}}
 pub fn fixture(name:&str,w:u32,h:u32,raw:&[u8])->Result<Vec<u8>>{
  use fm_core::codec::{Encoder,PushOutcome};use fm_core::provider::Instance;
  let s=VideoShape{width:w,height:h,format:fmt(name)?};if !profile(s)||raw.len()!=s.bytes()?{return Err(no("HEVC RExt fixture extent"))}
@@ -101,8 +104,8 @@ pub fn fixture_reconstruct(name:&str,w:u32,h:u32,au:&[u8])->Result<Vec<u8>>{
  let s=VideoShape{width:w,height:h,format:fmt(name)?};validate(s,au)?;let (_,_,chroma,depth,_,_)=info(s.format).unwrap();
  let frames=std::panic::catch_unwind(||oxideav_h265::sequence::decode_annexb_sequence(au)).map_err(|_|bad("HEVC RExt reconstruct panic"))?.map_err(|_|bad("HEVC RExt reconstruct error"))?;
  let [frame]=frames.as_slice()else{return Err(bad("HEVC RExt output count"))};let p=frame.output_picture();if !frame.output||frame.layer_id!=0||p.width_luma()!=w as usize||p.height_luma()!=h as usize||p.chroma_array_type()!=*chroma||p.bit_depth_luma()!=*depth||p.bit_depth_chroma()!=*depth{return Err(bad("HEVC RExt reconstruction geometry"))}
- let mut out=Vec::new();for plane in [Plane::Luma,Plane::Cb,Plane::Cr]{for v in p.plane(plane){out.extend_from_slice(&v.to_le_bytes());}}if out.len()!=s.bytes()?{return Err(bad("HEVC RExt output extent"))}Ok(out)
+ let mut out=Vec::new();for plane in [Plane::Luma,Plane::Cb,Plane::Cr].into_iter().take(if *chroma==0{1}else{3}){for v in p.plane(plane){if *depth==8{out.push(u8::try_from(*v).map_err(|_|bad("HEVC RExt 8-bit sample"))?)}else{out.extend_from_slice(&v.to_le_bytes());}}}if out.len()!=s.bytes()?{return Err(bad("HEVC RExt output extent"))}Ok(out)
 }
 #[cfg(test)]mod tests{use super::*;
- #[test]fn config_and_input_bounds(){for f in &FORMATS{let s=VideoShape{width:16,height:16,format:f.0};assert!(shape_for(&cfg(s).unwrap(),f.0).is_some());assert!(encode(s,&[0;2]).is_err());assert!(encode(s,&vec![255;s.bytes().unwrap()]).is_err());let raw=(1u16<<(f.3-1)).to_le_bytes().repeat(s.bytes().unwrap()/2);assert!(!encode(s,&raw).unwrap().is_empty());}}
+ #[test]fn config_and_input_bounds(){for f in &FORMATS{let s=VideoShape{width:16,height:16,format:f.0};assert!(shape_for(&cfg(s).unwrap(),f.0).is_some());assert!(encode(s,&[0;2]).is_err());if f.3>8{assert!(encode(s,&vec![255;s.bytes().unwrap()]).is_err())}let raw=if f.3==8{vec![128;s.bytes().unwrap()]}else{(1u16<<(f.3-1)).to_le_bytes().repeat(s.bytes().unwrap()/2)};assert!(!encode(s,&raw).unwrap().is_empty());}}
 }

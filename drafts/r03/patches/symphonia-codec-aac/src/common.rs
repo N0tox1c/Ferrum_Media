@@ -197,8 +197,8 @@ pub fn map_channels(channels: u32) -> Option<Channels> {
                 | Channels::FRONT_RIGHT
                 | Channels::SIDE_LEFT
                 | Channels::SIDE_RIGHT
-                | Channels::FRONT_LEFT_WIDE
-                | Channels::FRONT_RIGHT_WIDE
+                | Channels::REAR_LEFT
+                | Channels::REAR_RIGHT
                 | Channels::LFE1,
         ),
         _ => None,

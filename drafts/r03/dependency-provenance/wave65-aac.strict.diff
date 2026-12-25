@@ -1,0 +1,155 @@
+--- a/src/aac/cpe.rs
++++ b/src/aac/cpe.rs
+@@ -149,6 +149,11 @@
+         Ok(())
+     }
+ 
++    pub fn uses_noise(&self) -> bool {
++        let noisy = |ics: &ics::Ics| (0..ics.info.window_groups).any(|g| (0..ics.info.max_sfb).any(|sfb| ics.is_noise(g,sfb)));
++        noisy(&self.ics0) || (self.is_pair && noisy(&self.ics1))
++    }
++
+     pub fn synth_audio(
+         &mut self,
+         dsp: &mut dsp::Dsp,
+--- a/src/aac/mod.rs
++++ b/src/aac/mod.rs
+@@ -317,22 +317,35 @@
+     fn decode_ga<B: ReadBitsLtr + FiniteBitStream>(&mut self, bs: &mut B) -> Result<()> {
+         let mut cur_pair = 0;
+         let mut cur_ch = 0;
+-        while bs.bits_left() > 3 {
++        // Ferrum strict complete-AU profile: require a real terminator.
++        loop {
+             let id = bs.read_bits_leq32(3)?;
+ 
+             match id {
+                 0 => {
+                     // ID_SCE
+-                    let _tag = bs.read_bits_leq32(4)?;
+-                    self.set_pair(cur_pair, cur_ch, false)?;
++                    let tag = bs.read_bits_leq32(4)?;
++                    let channel = match (self.m4ainfo.channels, cur_pair, cur_ch) {
++                        (1, 0, 0) => 0,
++                        (3 | 5 | 6, 0, 0) if tag == 0 => 2,
++                        _ => return unsupported_error("aac: unexpected SCE layout"),
++                    };
++                    self.set_pair(cur_pair, channel, false)?;
+                     self.pairs[cur_pair].decode_ga_sce(bs, self.m4ainfo.otype)?;
+                     cur_pair += 1;
+                     cur_ch += 1;
+                 }
+                 1 => {
+                     // ID_CPE
+-                    let _tag = bs.read_bits_leq32(4)?;
+-                    self.set_pair(cur_pair, cur_ch, true)?;
++                    let tag = bs.read_bits_leq32(4)?;
++                    let channel = match (self.m4ainfo.channels, cur_pair, cur_ch) {
++                        (2, 0, 0) => 0,
++                        (3 | 5 | 6, 1, 1) if tag == 0 => 0,
++                        (5, 2, 3) if tag == 1 => 3,
++                        (6, 2, 3) if tag == 1 => 4,
++                        _ => return unsupported_error("aac: unexpected CPE layout"),
++                    };
++                    self.set_pair(cur_pair, channel, true)?;
+                     self.pairs[cur_pair].decode_ga_cpe(bs, self.m4ainfo.otype)?;
+                     cur_pair += 1;
+                     cur_ch += 2;
+@@ -342,26 +355,14 @@
+                     return unsupported_error("aac: coupling channel element");
+                 }
+                 3 => {
+-                    // ID_LFE
+-                    let _tag = bs.read_bits_leq32(4)?;
+-                    self.set_pair(cur_pair, cur_ch, false)?;
++                    let tag = bs.read_bits_leq32(4)?;
++                    validate!(self.m4ainfo.channels == 6 && cur_pair == 3 && cur_ch == 5 && tag == 0);
++                    self.set_pair(cur_pair, 3, false)?;
+                     self.pairs[cur_pair].decode_ga_sce(bs, self.m4ainfo.otype)?;
+                     cur_pair += 1;
+                     cur_ch += 1;
+                 }
+-                4 => {
+-                    // ID_DSE
+-                    let _id = bs.read_bits_leq32(4)?;
+-                    let align = bs.read_bool()?;
+-                    let mut count = bs.read_bits_leq32(8)?;
+-                    if count == 255 {
+-                        count += bs.read_bits_leq32(8)?;
+-                    }
+-                    if align {
+-                        bs.realign(); // ????
+-                    }
+-                    bs.ignore_bits(count * 8)?; // no SBR payload or such
+-                }
++                4 => return unsupported_error("aac: data stream element outside strict LC profile"),
+                 5 => {
+                     // ID_PCE
+                     return unsupported_error("aac: program config");
+@@ -373,13 +374,23 @@
+                         count += bs.read_bits_leq32(8)? as usize;
+                         count -= 1;
+                     }
+-                    for _ in 0..count {
+-                        // ext payload
+-                        bs.ignore_bits(8)?;
++                    if count != 0 {
++                        // Only EXT_FILL (0) consumes all remaining fill bytes
++                        // without interpretation. Refuse SBR/PS, DRC and other
++                        // extensions instead of silently decoding the LC core.
++                        if bs.read_bits_leq32(4)? != 0 {
++                            return unsupported_error("aac: non-fill extension outside strict LC profile");
++                        }
++                        bs.ignore_bits((count * 8 - 4) as u32)?;
+                     }
+                 }
+                 7 => {
+-                    // ID_TERM
++                    validate!(cur_ch == self.m4ainfo.channels);
++                    let left = bs.bits_left();
++                    validate!(left < 8);
++                    if left != 0 {
++                        validate!(bs.read_bits_leq32(left as u32)? == 0);
++                    }
+                     break;
+                 }
+                 _ => unreachable!(),
+@@ -387,6 +398,7 @@
+         }
+         let rate_idx = GASubbandInfo::find_idx(self.m4ainfo.srate);
+         for pair in 0..cur_pair {
++            if self.m4ainfo.channels > 2 && self.pairs[pair].uses_noise() {return unsupported_error("aac: PNS outside qualified surround profile");}
+             self.pairs[pair].synth_audio(&mut self.dsp, &mut self.buf, rate_idx);
+         }
+         Ok(())
+@@ -453,7 +465,7 @@
+ 
+         //print!("edata:"); for s in edata.iter() { print!(" {:02X}", *s);}println!("");
+ 
+-        if (m4ainfo.otype != M4AType::Lc) || (m4ainfo.channels > 2) || (m4ainfo.samples != 1024) {
++        if (m4ainfo.otype != M4AType::Lc) || (!matches!(m4ainfo.channels, 1 | 2 | 3 | 5 | 6)) || (m4ainfo.samples != 1024) {
+             return unsupported_error("aac: aac too complex");
+         }
+ 
+--- a/src/common.rs
++++ b/src/common.rs
+@@ -179,15 +179,15 @@
+             Channels::FRONT_CENTRE
+                 | Channels::FRONT_LEFT
+                 | Channels::FRONT_RIGHT
+-                | Channels::SIDE_LEFT
+-                | Channels::SIDE_RIGHT,
++                | Channels::REAR_LEFT
++                | Channels::REAR_RIGHT,
+         ),
+         6 => Some(
+             Channels::FRONT_CENTRE
+                 | Channels::FRONT_LEFT
+                 | Channels::FRONT_RIGHT
+-                | Channels::SIDE_LEFT
+-                | Channels::SIDE_RIGHT
++                | Channels::REAR_LEFT
++                | Channels::REAR_RIGHT
+                 | Channels::LFE1,
+         ),
+         7 => None,

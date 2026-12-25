@@ -1,0 +1,30 @@
+{
+  "archive_sha256": "4c263845aa86881416849c1729a54c7f55164f8b96111dba59de46849e73a790",
+  "changed_files": [
+    {
+      "path": "src/aac/cpe.rs",
+      "prior_sha256": "6610d0f4034c2ca493bc2c2d0042af66fe0a347e2da8963cb817c648841ea9e2",
+      "pristine_sha256": "5ced5fde641d824c50894d10e6e37b9854e74f35ad76c90213084f612907f8b8",
+      "sha256": "6610d0f4034c2ca493bc2c2d0042af66fe0a347e2da8963cb817c648841ea9e2"
+    },
+    {
+      "path": "src/aac/mod.rs",
+      "prior_sha256": "404eaf0da3395c8ca6cc15cc53b8f912254c1b3e446f7a7689abeee2a624f9bb",
+      "pristine_sha256": "994da76b360ded2bfe396c63b074c8c526053c0a0639d8ec7b56eefabd52866e",
+      "sha256": "3a33c9296bcabb836cafa4e77c896c7f6e3aefecafa75a3210295ca6459e6696"
+    },
+    {
+      "path": "src/common.rs",
+      "prior_sha256": "053914ffe4304f74c884dec314f7820787a368b74dc1072dd5eaefd8f36c33be",
+      "pristine_sha256": "88725d8c97229f02a2d7e737d57411d80ecf18eb8912faa6a271762e469f196b",
+      "sha256": "fdda04c8c4430bd2a4ea9076cc31b672b995a87c7be94b07c51c995ed88ba258"
+    }
+  ],
+  "lock_delta": null,
+  "name": "symphonia-codec-aac",
+  "prior_lock_sha256": "87e2be3ddcef371a6021423396cd5d9d651749b11c96a71fea7473086681cd92",
+  "prior_strict_diff_sha256": "bc2fd647b04310fb6c4bdc51ec6759fcccbf3b14288d9547d6b0d070ac0d7d58",
+  "strict_diff_sha256": "a1d9543cbe96c8abc68780e825f1e105c569c7e38d78ccedd10532a5f4b284db",
+  "vendor_manifest_sha256": "8270a8c12a9a9d81a5875089dbb676a8073bb5d6a48ba1e3687d80684ce0ee28",
+  "version": "0.5.5"
+}

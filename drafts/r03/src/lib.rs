@@ -46,6 +46,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     dfpwm54::register(&mut b,budget)?;
     wady_60::register(&mut b,budget)?;
     sol_61::register(&mut b,budget)?;
+    gremlin_66::register(&mut b,budget)?;
     derf_58::register(&mut b,budget)?;
     cbd2_57::register(&mut b,budget)?;
     sdx2_51::register(&mut b,budget)?;
@@ -254,6 +255,7 @@ pub mod dvd_pcm63;
 pub mod dfpwm54;
 pub mod wady_60;
 pub mod sol_61;
+pub mod gremlin_66;
 pub mod derf_58;
 pub mod cbd2_57;
 pub mod sdx2_51;
@@ -299,6 +301,7 @@ pub mod cscd_encode62;
 pub mod fraps_huff63;
 pub mod vble64;
 pub mod vc2_hq65;
+pub mod vc2_hq_encode66;
 pub mod cljr_encode55;
 pub mod legacy_video56;
 pub mod v210x23;
@@ -490,3 +493,5 @@ pub mod amr_parser63;
 pub mod dirac_parser64;
 
 pub mod cc436m65;
+
+pub mod gif_parser66;

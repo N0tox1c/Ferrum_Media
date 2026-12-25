@@ -27,5 +27,5 @@ for w,h,pix in [(64,48,'yuv420p'),(128,96,'yuv422p'),(96,64,'yuv444p'),(128,96,'
    for invalid in [wire[:-1],wire+b'\0',b'X'+wire[1:],wire[:at+4]+b'\x08'+wire[at+5:],wire[:at+17]+b'\0'*8+wire[at+25:],wire[:at+5]+struct.pack('>I',n+1)+wire[at+9:]]:
     run(cmd,invalid,False);reject+=1
    cases.append(dict(width=w,height=h,pixel=pix,wavelet=wave,depth=dep,bitrate=rate,packet_sha=sha(wire),raw_sha=sha(raw)))
-run([a.candidate,'video-encode','dirac','yuv420p','64','48'],bytes(4608),False);reject+=1
+run([a.candidate,'video-encode','dirac','yuv420p','8','8'],bytes(96),False);reject+=1
 print(json.dumps(dict(profile='VC-2 HQ symmetric intra version 2 default matrix wavelets 0,1,3,4',positive=len(cases),reject_count=reject,cases=cases,candidate=a.candidate_sha,ffmpeg=a.ffmpeg_sha,ffprobe=a.ffprobe_sha),indent=2))

@@ -5,7 +5,7 @@ import json
 import re
 from pathlib import Path
 
-def verify_wave65_aac(root, base, packages, prior_lock_sha256):
+def verify_wave65_aac(root, base, packages, prior_lock_sha256, patch_root=None, diff_path=None):
     def must(ok,msg):
         if not ok: raise SystemExit(msg)
     def h(p):return sha256(p.read_bytes()).hexdigest()
@@ -14,7 +14,7 @@ def verify_wave65_aac(root, base, packages, prior_lock_sha256):
     must((aac['name'],aac['version'])==('symphonia-codec-aac','0.5.5'),'Wave65 AAC identity')
     row=next(r for r in packages if (r['name'],r['version'])==('symphonia-codec-aac','0.5.5'))
     must(not row['locked_registry'] and (row['registry_archive_sha256'],row['vendor_manifest_sha256'])==(aac['archive_sha256'],aac['vendor_manifest_sha256']),'Wave65 AAC pristine admission')
-    vendor=root/'vendor'/'symphonia-codec-aac-0.5.5';patched=root/'patches'/'symphonia-codec-aac'
+    vendor=root/'vendor'/'symphonia-codec-aac-0.5.5';patched=patch_root or root/'patches'/'symphonia-codec-aac'
     changed=aac['changed_files'];paths=['src/aac/cpe.rs','src/aac/mod.rs','src/common.rs']
     must([f['path'] for f in changed]==paths,'Wave65 AAC changed paths')
     old=base/'pre-wave65-aac.strict.diff'
@@ -41,7 +41,7 @@ def verify_wave65_aac(root, base, packages, prior_lock_sha256):
     for f in changed:
         path=f['path'];must(h(vendor/path)==f['pristine_sha256'] and h(patched/path)==f['sha256'],'Wave65 AAC changed file receipt')
         exact.extend(difflib.unified_diff((vendor/path).read_text().splitlines(keepends=True),(patched/path).read_text().splitlines(keepends=True),fromfile='a/'+path,tofile='b/'+path))
-    d=root/'patches'/'symphonia-codec-aac.strict.diff'
+    d=diff_path or root/'patches'/'symphonia-codec-aac.strict.diff'
     must(d.read_bytes()==''.join(exact).encode() and h(d)==aac['strict_diff_sha256'],'Wave65 AAC exact pristine diff')
     orig={f.relative_to(vendor).as_posix() for f in (vendor/'src').rglob('*') if f.is_file()}
     live={f.relative_to(patched).as_posix() for f in (patched/'src').rglob('*') if f.is_file()}

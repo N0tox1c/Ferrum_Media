@@ -80,6 +80,8 @@ impl M4AInfo {
 
     fn read_channel_config<B: ReadBitsLtr>(bs: &mut B) -> Result<usize> {
         let chidx = bs.read_bits_leq32(4)? as usize;
+        if chidx==12 {return Ok(8)}
+        if chidx==7 || chidx>=8 {return unsupported_error("aac: unsupported channel configuration") }
         if chidx < AAC_CHANNELS.len() {
             Ok(AAC_CHANNELS[chidx])
         }
@@ -327,7 +329,8 @@ impl AacDecoder {
                     let tag = bs.read_bits_leq32(4)?;
                     let channel = match (self.m4ainfo.channels, cur_pair, cur_ch) {
                         (1, 0, 0) => 0,
-                        (3 | 5 | 6, 0, 0) if tag == 0 => 2,
+                        (4, 2, 3) if tag == 1 => 3,
+                        (3 | 4 | 5 | 6 | 8, 0, 0) if tag == 0 => 2,
                         _ => return unsupported_error("aac: unexpected SCE layout"),
                     };
                     self.set_pair(cur_pair, channel, false)?;
@@ -340,9 +343,11 @@ impl AacDecoder {
                     let tag = bs.read_bits_leq32(4)?;
                     let channel = match (self.m4ainfo.channels, cur_pair, cur_ch) {
                         (2, 0, 0) => 0,
-                        (3 | 5 | 6, 1, 1) if tag == 0 => 0,
+                        (3 | 4 | 5 | 6 | 8, 1, 1) if tag == 0 => 0,
                         (5, 2, 3) if tag == 1 => 3,
                         (6, 2, 3) if tag == 1 => 4,
+                        (8, 2, 3) if tag == 1 => 6,
+                        (8, 3, 5) if tag == 2 => 4,
                         _ => return unsupported_error("aac: unexpected CPE layout"),
                     };
                     self.set_pair(cur_pair, channel, true)?;
@@ -356,7 +361,7 @@ impl AacDecoder {
                 }
                 3 => {
                     let tag = bs.read_bits_leq32(4)?;
-                    validate!(self.m4ainfo.channels == 6 && cur_pair == 3 && cur_ch == 5 && tag == 0);
+                    validate!(((self.m4ainfo.channels == 6 && cur_pair == 3 && cur_ch == 5) || (self.m4ainfo.channels == 8 && cur_pair == 4 && cur_ch == 7)) && tag == 0);
                     self.set_pair(cur_pair, 3, false)?;
                     self.pairs[cur_pair].decode_ga_sce(bs, self.m4ainfo.otype)?;
                     cur_pair += 1;
@@ -465,7 +470,7 @@ impl Decoder for AacDecoder {
 
         //print!("edata:"); for s in edata.iter() { print!(" {:02X}", *s);}println!("");
 
-        if (m4ainfo.otype != M4AType::Lc) || (!matches!(m4ainfo.channels, 1 | 2 | 3 | 5 | 6)) || (m4ainfo.samples != 1024) {
+        if (m4ainfo.otype != M4AType::Lc) || (!matches!(m4ainfo.channels, 1 | 2 | 3 | 4 | 5 | 6 | 8)) || (m4ainfo.samples != 1024) {
             return unsupported_error("aac: aac too complex");
         }
 

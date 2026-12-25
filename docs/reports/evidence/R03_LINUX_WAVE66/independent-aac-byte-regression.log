@@ -1,0 +1,5 @@
+PASS: actual decoded PCM hashes for 3 prior AAC mono/stereo groups exactly identical against immutable Wave65 receipt:  {'aac-lc:44100:2': 'f0fc4241db7895686acf331d1f96805ed44f14cd2c9b9098efc97331c671e34d', 'aac-lc:48000:1': 'f42f973d9ce5cd2e36e84e92958f03cbdcbcfac8e481175e45f501a3480ab9ca', 'aac-lc:32000:2': 'b9205b43e56f76f6593b7c699c0eb07918c7fdcd8f12f5769f92aa667f109a2f'}
+PASS: exact prior/current comparison receipt metrics and packet SHA fields aac_encode10, 5 groups
+PASS: exact prior/current comparison receipt metrics and packet SHA fields aac_lowrates54, 42 groups
+PASS: exact prior/current comparison receipt metrics and packet SHA fields aac_rates52, 16 groups
+PASS: exact prior/current comparison receipt metrics and packet SHA fields aac_surround65, 9 groups

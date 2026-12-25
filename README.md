@@ -1006,3 +1006,16 @@ Core/prior MP4 clip unchanged. Linux debug/release each 666/666
 Rust tests, 22,131/22,131 checks (8,062 groups +14,069 separately
 counted rejects); independent audit PASS, exact archive/lock/patch
 chain verified. Full R03 OPEN. See [Wave65 report](docs/reports/R03_PREPARATION_65.md).
+
+### R03 mainstream and professional codec wave 66 (isolated)
+
+302 mapped FFmpeg codec directions / 427 native registered profiles
+(305 unique directions including PSX, CSCD and VBLE native-only E),
+32 parser and 36 BSF. Gremlin DPCM stereo D and VC-2 HQ lossless
+Haar0 intra E (+2 mapped directions), AAC-LC no-PNS D 4.0/7.1 and
+lower-rate surround (same-version audited patch), HEVC RExt gray10/12
+and 4448 D/E, GIF parser (+1). Core/prior MP4 clip unchanged.
+Linux debug/release each 671/671 Rust tests, 22,559/22,559 checks
+(8,236 groups +14,323 separately counted rejects), independent audit
+PASS with exact AAC prior/current patch replay. Full R03 OPEN.
+See [Wave66 report](docs/reports/R03_PREPARATION_66.md).

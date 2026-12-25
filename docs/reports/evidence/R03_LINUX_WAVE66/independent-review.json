@@ -1,0 +1,382 @@
+{
+  "verdict": "PASS_BOUNDED_LINUX_SCOPE",
+  "release_r03": "OPEN",
+  "tests": 671,
+  "checkers": 83,
+  "counts": {
+    "aac_encode10": [
+      5,
+      4
+    ],
+    "aac_latm60": [
+      144,
+      78
+    ],
+    "aac_lowrates54": [
+      42,
+      5
+    ],
+    "aac_rates52": [
+      16,
+      5
+    ],
+    "aac_surround65": [
+      9,
+      27
+    ],
+    "aac_surround66": [
+      36,
+      96
+    ],
+    "aac_wave07_only": [
+      3,
+      0
+    ],
+    "amr_parser63": [
+      48,
+      60
+    ],
+    "bluray_pcm62": [
+      48,
+      150
+    ],
+    "bluray_surround65": [
+      132,
+      420
+    ],
+    "cbd2_57": [
+      60,
+      48
+    ],
+    "cc436m65": [
+      32,
+      26
+    ],
+    "cljr_encode55": [
+      29,
+      60
+    ],
+    "cscd60": [
+      20,
+      104
+    ],
+    "cscd_encode62": [
+      12,
+      39
+    ],
+    "cscd_temporal61": [
+      12,
+      96
+    ],
+    "dca_core58": [
+      24,
+      78
+    ],
+    "derf_58": [
+      12,
+      8
+    ],
+    "dirac_parser64": [
+      60,
+      48
+    ],
+    "dnxhd_parser61": [
+      50,
+      26
+    ],
+    "dolby12": [
+      16,
+      2
+    ],
+    "dolby_cadence64": [
+      12,
+      48
+    ],
+    "dolby_encode_rates59": [
+      24,
+      96
+    ],
+    "dolby_rates58": [
+      16,
+      80
+    ],
+    "dolby_surround60": [
+      16,
+      80
+    ],
+    "dolby_surround_rates61": [
+      28,
+      140
+    ],
+    "dts28": [
+      6,
+      5
+    ],
+    "dts_encode29": [
+      8,
+      6
+    ],
+    "dts_lfe62": [
+      8,
+      12
+    ],
+    "dts_parser25": [
+      45,
+      8
+    ],
+    "dts_quad57": [
+      5,
+      7
+    ],
+    "dts_rates55": [
+      20,
+      28
+    ],
+    "dts_surround56": [
+      10,
+      14
+    ],
+    "dvd20_pcm64": [
+      20,
+      60
+    ],
+    "dvd_pcm63": [
+      40,
+      116
+    ],
+    "eac3_core57": [
+      12,
+      72
+    ],
+    "eac3_parser13": [
+      6,
+      3
+    ],
+    "fraps_huff63": [
+      60,
+      364
+    ],
+    "gif_parser66": [
+      72,
+      48
+    ],
+    "gremlin_66": [
+      12,
+      20
+    ],
+    "h264_b26": [
+      4,
+      28
+    ],
+    "h264_b2_decode60": [
+      8,
+      72
+    ],
+    "h264_b_encode56": [
+      4,
+      8
+    ],
+    "h264_cabac13": [
+      6,
+      0
+    ],
+    "h264_decode09": [
+      4,
+      0
+    ],
+    "h264_encode09": [
+      7,
+      4
+    ],
+    "h264_high_b2_gop58": [
+      4,
+      14
+    ],
+    "h264_high_encode55": [
+      4,
+      6
+    ],
+    "h264_main_b2_encode57": [
+      4,
+      8
+    ],
+    "h264_main_b2_gop59": [
+      5,
+      25
+    ],
+    "h264_sequence11": [
+      4,
+      6
+    ],
+    "h264_sequence_decode12": [
+      6,
+      24
+    ],
+    "hevc_rext64": [
+      10,
+      13
+    ],
+    "hevc_rext_decode65": [
+      15,
+      18
+    ],
+    "hevc_rext_layout66": [
+      30,
+      29
+    ],
+    "interplay_dpcm59": [
+      12,
+      13
+    ],
+    "legacy_video56": [
+      54,
+      243
+    ],
+    "mp3_32k53": [
+      6,
+      6
+    ],
+    "mp3_44100_63": [
+      8,
+      6
+    ],
+    "mp3_encode10": [
+      6,
+      6
+    ],
+    "png_index19": [
+      8,
+      4
+    ],
+    "png_parser59": [
+      144,
+      54
+    ],
+    "qtrle_catalog58": [
+      8,
+      56
+    ],
+    "qtrle_encode59": [
+      8,
+      27
+    ],
+    "qtrle_temporal57": [
+      8,
+      56
+    ],
+    "sol_61": [
+      62,
+      22
+    ],
+    "vble64": [
+      24,
+      125
+    ],
+    "vc2_hq65": [
+      40,
+      241
+    ],
+    "vc2_hq_encode66": [
+      24,
+      61
+    ],
+    "vp8_altref_decode63": [
+      7,
+      63
+    ],
+    "vp8_altref_encode62": [
+      7,
+      14
+    ],
+    "vp8_sequence13": [
+      5,
+      15
+    ],
+    "vp8_sequence27": [
+      4,
+      4
+    ],
+    "vp9_altref_encode61": [
+      7,
+      7
+    ],
+    "vp9_sequence12": [
+      9,
+      4
+    ],
+    "vp9_temporal_decode32": [
+      3,
+      9
+    ],
+    "wady_60": [
+      24,
+      16
+    ],
+    "wave03": [
+      12,
+      0
+    ],
+    "wave08_qtrle": [
+      8,
+      0
+    ],
+    "webp09": [
+      10,
+      0
+    ],
+    "webp_lossy13": [
+      6,
+      18
+    ],
+    "webp_parser62": [
+      72,
+      42
+    ],
+    "y411_54": [
+      43,
+      114
+    ]
+  },
+  "positive": 1974,
+  "reject": 4068,
+  "new_checkers": {
+    "aac_surround66": [
+      36,
+      96
+    ],
+    "gif_parser66": [
+      72,
+      48
+    ],
+    "gremlin_66": [
+      12,
+      20
+    ],
+    "hevc_rext_layout66": [
+      30,
+      29
+    ],
+    "vc2_hq_encode66": [
+      24,
+      61
+    ]
+  },
+  "new_positive": 174,
+  "new_reject": 254,
+  "registered": 427,
+  "unique_native": 305,
+  "parsers": 32,
+  "bsfs": 36,
+  "manifest_sha256": "0a2dd93405da929b9aa338ffac8560aca1c7c6563ec6eb2f10f361b1f71139bc",
+  "manifest_paths": 8068,
+  "catalogs_parent_equal": 3,
+  "candidate": "ef5f992b3636da71ccf91dbe48d83a24097f7fd352edb33bd4dca789a5ec5b49",
+  "provenance": "125 locked registry,11 pristine; immutable prior Wave65 AAC and current Wave66 exact zero-fuzz replay from pristine with two source paths changed this wave and cpe.rs unchanged; lock exactly prior 87e2be...; Dirac bundled receipt and 60 vendor digests verified; native linkage no external media libs",
+  "scope_notes": [
+    "AAC LC 32/44.1/48kHz new 4.0/7.1 config12 plus lower-rate 3.0/5.0/5.1 no-PNS D, no surround E; 3 prior PCM hashes +72 group packet/metric receipts exact",
+    "GIF87a/GIF89a fixed logical screen still/animation palette/GCE/loop/rectangles/LZW subblocks, final trailer first key only; no entropy/timing",
+    "Gremlin DPCM stereo wrapping nonlinear delta predictor persistent lanes, empirically measured oracle table; no general demux/encoder",
+    "HEVC RExt registered 4448,gray10,gray12 independent transform intra E/D, native plus independent x265 decode reconstruction exact to pinned reference; prior 42210 E remains excluded",
+    "VC-2 HQ v2 25fps reversible Haar0 depth2 qindex0 8/10bit video range independent frame E, actual native bytes decoded exact by FFmpeg and native"
+  ]
+}

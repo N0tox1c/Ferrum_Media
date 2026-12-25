@@ -1,0 +1,4 @@
+patching file src/aac/cpe.rs
+patching file src/aac/mod.rs
+patching file src/common.rs
+PASS: predecessor/current strict diffs zero-fuzz from same pristine source, Wave65 prior exact immutable HEAD and Wave66 current exact patch src inventory. Only src/aac/mod.rs and src/common.rs changed this wave; src/aac/cpe.rs retained prior bytes. Existing metadata exact HEAD; lock byte-identical to prior 87e2be... receipt, null AAC lock delta.
