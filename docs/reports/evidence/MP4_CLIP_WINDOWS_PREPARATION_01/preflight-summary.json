@@ -1,0 +1,15 @@
+{
+  "candidate_source": "e6e9c098279b96c72e0af197cf3bd7c023ab4a0f18e40abbce1d7ff47c501e11",
+  "product_changes": false,
+  "fixture_manifest_sha256": "44d314e8d4790b4efcde74f2e8a6b8b6b8092d59d3ef14d3aa785b35089757f3",
+  "linux_debug_tests": 63,
+  "linux_release_tests": 63,
+  "linux_wav_checks_each": 43,
+  "linux_mp4_positives_each": 5,
+  "linux_mp4_rejects_each": 8,
+  "linux_harness_positives": 5,
+  "linux_harness_negatives": 14,
+  "linux_harness_result": "LINUX_HARNESS_ONLY",
+  "windows_execution": "NOT_RUN",
+  "status": "PREPARATION_ONLY"
+}

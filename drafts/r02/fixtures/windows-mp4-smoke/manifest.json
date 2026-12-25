@@ -1,0 +1,364 @@
+{
+  "fixture_generator_sha256": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983",
+  "fixtures": [
+    {
+      "audio_channels": 1,
+      "audio_codec": "aac",
+      "audio_profile": "LC",
+      "audio_sample_rate": 48000,
+      "b_frames": 0,
+      "delayed_audio": false,
+      "duration_ms": 20000,
+      "expected": {
+        "audio_decode_samples_per_channel": 960000,
+        "output_sha256": "b8acf285cb792b8919277892b812216711296d48d9ab81bf997cd80768fc1fa8",
+        "preceding_keyframe_ms": "2000",
+        "streams": [
+          {
+            "codec": "h264",
+            "first_input_sample": 50,
+            "packet_sha256_sequence": "72f74b2812750f034072dd5d2c7fab95bd500e27064b4e5726f177fdee69b1d9",
+            "packets": 550,
+            "projected_pts_compared": 500,
+            "type": "video"
+          },
+          {
+            "codec": "aac",
+            "first_input_sample": 150,
+            "packet_sha256_sequence": "31f97e150b2a21e7676e91e5b752ef55baa021c9ba3cdf035aa8fbfb3b63f14c",
+            "packets": 939,
+            "projected_pts_compared": 938,
+            "type": "audio"
+          }
+        ],
+        "video_decode_exact_frames": 500,
+        "video_decode_sha256": "fadda75ac568a9e88669fd04c15b967c5a8b112ad736acbe6216cfeb2f997441"
+      },
+      "file": "avc-aac-no-b.mp4.b64",
+      "name": "avc-aac-no-b",
+      "sha256": "f9b1f8ecb7439997b5c496ff21213f981be5ad8780e159c8aaf9fe34fd202830",
+      "signed_ctts": false,
+      "size_bytes": 795265,
+      "source_duration_ms": 26000,
+      "source_movie": {
+        "movie_duration": 26000,
+        "movie_scale": 1000,
+        "tracks": [
+          {
+            "ctts_version": null,
+            "edits": [
+              [
+                26000,
+                0
+              ]
+            ]
+          },
+          {
+            "ctts_version": null,
+            "edits": [
+              [
+                26000,
+                1024
+              ]
+            ]
+          }
+        ]
+      },
+      "start_ms": 3200,
+      "video_codec": "h264",
+      "video_fps": 25,
+      "video_height": 64,
+      "video_tag": "avc1",
+      "video_width": 96
+    },
+    {
+      "audio_channels": 1,
+      "audio_codec": "aac",
+      "audio_profile": "LC",
+      "audio_sample_rate": 48000,
+      "b_frames": 3,
+      "delayed_audio": false,
+      "duration_ms": 20000,
+      "expected": {
+        "audio_decode_samples_per_channel": 960000,
+        "output_sha256": "396a89986cd18ae58c2caa2cd85def022a5d0f27824a0fd7113d15ccdda2eb0f",
+        "preceding_keyframe_ms": "2000",
+        "streams": [
+          {
+            "codec": "h264",
+            "first_input_sample": 50,
+            "packet_sha256_sequence": "1ea5eb17842482b0f3b0f622a8b77944bfee50fff8c02b9155ee61d40aa98259",
+            "packets": 550,
+            "projected_pts_compared": 500,
+            "type": "video"
+          },
+          {
+            "codec": "aac",
+            "first_input_sample": 150,
+            "packet_sha256_sequence": "31f97e150b2a21e7676e91e5b752ef55baa021c9ba3cdf035aa8fbfb3b63f14c",
+            "packets": 939,
+            "projected_pts_compared": 938,
+            "type": "audio"
+          }
+        ],
+        "video_decode_exact_frames": 500,
+        "video_decode_sha256": "86e471f69d9868c3dfc63ad2fed65e6f1a9d5dfea1b4245ec2c873aec4e7a0a8"
+      },
+      "file": "avc-aac-bframes.mp4.b64",
+      "name": "avc-aac-bframes",
+      "sha256": "803fc0f56c48062677cc89cc2431728ad27edca4fe817b77c47e54c5e1dcafbe",
+      "signed_ctts": false,
+      "size_bytes": 672291,
+      "source_duration_ms": 26000,
+      "source_movie": {
+        "movie_duration": 26000,
+        "movie_scale": 1000,
+        "tracks": [
+          {
+            "ctts_version": 0,
+            "edits": [
+              [
+                26000,
+                1024
+              ]
+            ]
+          },
+          {
+            "ctts_version": null,
+            "edits": [
+              [
+                26000,
+                1024
+              ]
+            ]
+          }
+        ]
+      },
+      "start_ms": 3200,
+      "video_codec": "h264",
+      "video_fps": 25,
+      "video_height": 64,
+      "video_tag": "avc1",
+      "video_width": 96
+    },
+    {
+      "audio_channels": 1,
+      "audio_codec": "aac",
+      "audio_profile": "LC",
+      "audio_sample_rate": 48000,
+      "b_frames": 2,
+      "delayed_audio": false,
+      "duration_ms": 20000,
+      "expected": {
+        "audio_decode_samples_per_channel": 960000,
+        "output_sha256": "0f676f45fb79beca48e73cbc79fe57ac7b2f457118969d8380c12cf5722d8a8b",
+        "preceding_keyframe_ms": "2000",
+        "streams": [
+          {
+            "codec": "hevc",
+            "first_input_sample": 50,
+            "packet_sha256_sequence": "e18b5b5176dc5503766ac41754ff63c9a7c9703bd3ff67eaa0cd906ac135bee2",
+            "packets": 550,
+            "projected_pts_compared": 500,
+            "type": "video"
+          },
+          {
+            "codec": "aac",
+            "first_input_sample": 150,
+            "packet_sha256_sequence": "31f97e150b2a21e7676e91e5b752ef55baa021c9ba3cdf035aa8fbfb3b63f14c",
+            "packets": 939,
+            "projected_pts_compared": 938,
+            "type": "audio"
+          }
+        ],
+        "video_decode_exact_frames": 500,
+        "video_decode_sha256": "4ed3f8f0c1c46e3c4846e9401683311a0f02d4af77212d4fd296de7bc73bcfb8"
+      },
+      "file": "hevc-aac-bframes.mp4.b64",
+      "name": "hevc-aac-bframes",
+      "sha256": "7aa5c2ff0369badabcc2f5fba39387fcb87f4c4a06e3e0e74403a0285285af58",
+      "signed_ctts": false,
+      "size_bytes": 480641,
+      "source_duration_ms": 26000,
+      "source_movie": {
+        "movie_duration": 26000,
+        "movie_scale": 1000,
+        "tracks": [
+          {
+            "ctts_version": 0,
+            "edits": [
+              [
+                26000,
+                1024
+              ]
+            ]
+          },
+          {
+            "ctts_version": null,
+            "edits": [
+              [
+                26000,
+                1024
+              ]
+            ]
+          }
+        ]
+      },
+      "start_ms": 3200,
+      "video_codec": "hevc",
+      "video_fps": 25,
+      "video_height": 64,
+      "video_tag": "hvc1",
+      "video_width": 96
+    },
+    {
+      "audio_channels": 1,
+      "audio_codec": "aac",
+      "audio_profile": "LC",
+      "audio_sample_rate": 48000,
+      "b_frames": 3,
+      "delayed_audio": false,
+      "duration_ms": 20000,
+      "expected": {
+        "audio_decode_samples_per_channel": 960000,
+        "output_sha256": "a6aee17ca52cc5360b9c2f1d596e7a53fab65d23f6a3cbe0f50b22c1eabdd9b5",
+        "preceding_keyframe_ms": "2000",
+        "streams": [
+          {
+            "codec": "h264",
+            "first_input_sample": 50,
+            "packet_sha256_sequence": "1ea5eb17842482b0f3b0f622a8b77944bfee50fff8c02b9155ee61d40aa98259",
+            "packets": 550,
+            "projected_pts_compared": 500,
+            "type": "video"
+          },
+          {
+            "codec": "aac",
+            "first_input_sample": 150,
+            "packet_sha256_sequence": "31f97e150b2a21e7676e91e5b752ef55baa021c9ba3cdf035aa8fbfb3b63f14c",
+            "packets": 939,
+            "projected_pts_compared": 938,
+            "type": "audio"
+          }
+        ],
+        "video_decode_exact_frames": 500,
+        "video_decode_sha256": "86e471f69d9868c3dfc63ad2fed65e6f1a9d5dfea1b4245ec2c873aec4e7a0a8"
+      },
+      "file": "avc-negative-ctts-bframes.mp4.b64",
+      "name": "avc-negative-ctts-bframes",
+      "sha256": "abe90d0f8e4fbac0d290197eb5d6385ed1e0c44450d03049bf7673e3bbccc5c2",
+      "signed_ctts": true,
+      "size_bytes": 672295,
+      "source_duration_ms": 26000,
+      "source_movie": {
+        "movie_duration": 26000,
+        "movie_scale": 1000,
+        "tracks": [
+          {
+            "ctts_version": 1,
+            "edits": [
+              [
+                26000,
+                0
+              ]
+            ]
+          },
+          {
+            "ctts_version": null,
+            "edits": [
+              [
+                26000,
+                1024
+              ]
+            ]
+          }
+        ]
+      },
+      "start_ms": 3200,
+      "video_codec": "h264",
+      "video_fps": 25,
+      "video_height": 64,
+      "video_tag": "avc1",
+      "video_width": 96
+    },
+    {
+      "audio_channels": 1,
+      "audio_codec": "aac",
+      "audio_profile": "LC",
+      "audio_sample_rate": 48000,
+      "b_frames": 3,
+      "delayed_audio": true,
+      "duration_ms": 20000,
+      "expected": {
+        "audio_decode_samples_per_channel": 960000,
+        "output_sha256": "43d31b930c209bd366824ebe88a866e994c3c7bcb9e470677a7b8fa50e5b1402",
+        "preceding_keyframe_ms": "2000",
+        "streams": [
+          {
+            "codec": "h264",
+            "first_input_sample": 50,
+            "packet_sha256_sequence": "1ea5eb17842482b0f3b0f622a8b77944bfee50fff8c02b9155ee61d40aa98259",
+            "packets": 550,
+            "projected_pts_compared": 500,
+            "type": "video"
+          },
+          {
+            "codec": "aac",
+            "first_input_sample": 131,
+            "packet_sha256_sequence": "763bbf74375ffbc298c2eab35b44adc3e7efc9743943baf46c88860f1f4e28ff",
+            "packets": 939,
+            "projected_pts_compared": 938,
+            "type": "audio"
+          }
+        ],
+        "video_decode_exact_frames": 500,
+        "video_decode_sha256": "86e471f69d9868c3dfc63ad2fed65e6f1a9d5dfea1b4245ec2c873aec4e7a0a8"
+      },
+      "file": "avc-delayed-audio-bframes.mp4.b64",
+      "name": "avc-delayed-audio-bframes",
+      "sha256": "1259daf665f20bf257dddf9cf84ab8e1c01b192b460019ef7557983b701dae79",
+      "signed_ctts": false,
+      "size_bytes": 668862,
+      "source_duration_ms": 26000,
+      "source_movie": {
+        "movie_duration": 26000,
+        "movie_scale": 1000,
+        "tracks": [
+          {
+            "ctts_version": 0,
+            "edits": [
+              [
+                26000,
+                1024
+              ]
+            ]
+          },
+          {
+            "ctts_version": null,
+            "edits": [
+              [
+                378,
+                -1
+              ],
+              [
+                25622,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "start_ms": 3200,
+      "video_codec": "h264",
+      "video_fps": 25,
+      "video_height": 64,
+      "video_tag": "avc1",
+      "video_width": 96
+    }
+  ],
+  "linux_candidate_sha256": "12985ca2a25a039de7955b6919f06e844896819eec1fab2b1930baf515c9d917",
+  "oracle_ffmpeg_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "oracle_ffprobe_sha256": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "provenance": "Deterministic synthetic testsrc2 96x64 at 25fps and anoisesrc white noise seeded 42, generated by check_mp4_clip.py make(); no protected or human-performed media.",
+  "schema_version": 1
+}

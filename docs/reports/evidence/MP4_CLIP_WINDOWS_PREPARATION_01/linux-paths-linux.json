@@ -1,0 +1,48 @@
+{
+  "candidate": "4524248adae90f39006ccd4425de339acaf875a5059ef254256e8abfcc79e98f",
+  "source_sha256": "b3552edc8ccc035909c535bf499f2d712a0120955c4d2a75b55fb6d807079949",
+  "checks": [
+    {
+      "name": "unicode-space-leading-dash",
+      "report": {
+        "profile": "mp4-stream-copy-clip",
+        "requested_start_ms": 1200,
+        "requested_duration_ms": 1000,
+        "movie_timescale": 1000,
+        "actual_start_ticks": 1200,
+        "actual_duration_ticks": 1000,
+        "actual_range_kind": "visible_movie_timeline",
+        "start_policy": "preceding_sync_sample_preroll_or_aligned_visible_start",
+        "metadata_loss_allowed": true,
+        "metadata_loss_note": "Unmodeled original metadata, rotation, chapters, and track attributes may be omitted; codec sample descriptors and selected sample payloads are preserved."
+      },
+      "output_sha256": "b2ef14845299c2824a33c8c57c9963f8a8a5a622213e1ccd876498389037441a"
+    },
+    {
+      "name": "existing-destination",
+      "exit": 1,
+      "stderr": "rffmpeg: refusing existing output: \"/tmp/win83-paths-g04r0x6f/Папка с пробелами 日本語/-результат 録画.mp4\"\n"
+    },
+    {
+      "name": "literal-same-path",
+      "exit": 1,
+      "stderr": "rffmpeg: clip input and output must be distinct files\n"
+    },
+    {
+      "name": "hardlink-alias",
+      "exit": 1,
+      "stderr": "rffmpeg: refusing existing output: \"/tmp/win83-paths-g04r0x6f/Папка с пробелами 日本語/input hardlink.mp4\"\n"
+    },
+    {
+      "name": "symlink-alias",
+      "exit": 1,
+      "stderr": "rffmpeg: refusing existing output: \"/tmp/win83-paths-g04r0x6f/Папка с пробелами 日本語/output symlink.mp4\"\n"
+    },
+    {
+      "name": "dangling-symlink",
+      "exit": 1,
+      "stderr": "rffmpeg: refusing existing output: \"/tmp/win83-paths-g04r0x6f/Папка с пробелами 日本語/dangling symlink.mp4\"\n"
+    }
+  ],
+  "no_stage_left": true
+}
