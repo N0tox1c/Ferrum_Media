@@ -1,0 +1,195 @@
+{
+  "scope": "Wave07 bounded decode / parser only",
+  "binary_sha256": {
+    "candidate": "e6812911490e3de64b8560cf97b3f35185691ee20303424ddf52a69c49d18276",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "fixture_generator": {
+    "version": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "sha256": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+  },
+  "cases": [
+    {
+      "name": "mp1:44100:2:silence",
+      "result": "PASS",
+      "packets": 12,
+      "fixture_sha256": "831768e5432e959b08be69adc52488eb804406af5d5a46ce4d557189bd91f27f",
+      "comparison": {
+        "scalars": 9216,
+        "peak_abs": 0.0,
+        "rms_abs": 0.0,
+        "actual_sha256": "1c0273095382988333e2f2b5ae487cea460737ed9be65cbad9c5de537f95bf75",
+        "ref_sha256": "1c0273095382988333e2f2b5ae487cea460737ed9be65cbad9c5de537f95bf75"
+      }
+    },
+    {
+      "name": "mp1:44100:2:nonzero",
+      "result": "PASS",
+      "packets": 10,
+      "fixture_sha256": "bab6be7894a34c0565c3072cf6c1e96e8d6453ca8fad8991417b298943e88c8e",
+      "comparison": {
+        "scalars": 7680,
+        "peak_abs": 1.4901161193847656e-07,
+        "rms_abs": 4.291013114958294e-08,
+        "actual_sha256": "20df4ce778f82571899d97debfb27e7f099a477a1f623cc3a98ba26ada1e1c59",
+        "ref_sha256": "9fc7c065d5c3ddee9aae1e6867a6d3614806129368e5fa6bde696dc085470c82"
+      }
+    },
+    {
+      "name": "mp2:44100:2",
+      "result": "PASS",
+      "packets": 13,
+      "fixture_sha256": "747dc5c58f45695ff9527ca47bba1f512470586ead386ae426cdf317750b3b21",
+      "comparison": {
+        "scalars": 29952,
+        "peak_abs": 4.991888999938965e-07,
+        "rms_abs": 1.1456253186776732e-07,
+        "actual_sha256": "90fe87aab4fc966c2f211e8f1cf99d6b8ab62a3e2de17b64ba855c3ff3b83738",
+        "ref_sha256": "341257d6cceb6457a0e3fc180c41449121d39e49400cec2cbbd87df833cb7e6f"
+      }
+    },
+    {
+      "name": "mp2:48000:1",
+      "result": "PASS",
+      "packets": 14,
+      "fixture_sha256": "67c9b43466c059a319d1cb68f8acf5381452dafd54e62dab1f017d6ce1e2f8e7",
+      "comparison": {
+        "scalars": 16128,
+        "peak_abs": 7.413327693939209e-07,
+        "rms_abs": 1.4271109022845465e-07,
+        "actual_sha256": "46a77f0a8388475ef66ada98092fff5c325fa00ffaba8491e061fc21486fa04c",
+        "ref_sha256": "5290cd9e117e9be7e4aa46121b8b10338bcb2bbe135cc5cb8e3d9cb1b680248c"
+      }
+    },
+    {
+      "name": "mp3:44100:2",
+      "result": "PASS",
+      "packets": 14,
+      "fixture_sha256": "9d18618a7f1996fbee6e4b071e6d88aaae6951cf25547f4b0d1ea8596755cd8b",
+      "comparison": {
+        "scalars": 32256,
+        "peak_abs": 7.152557373046875e-07,
+        "rms_abs": 9.076448293999129e-08,
+        "actual_sha256": "e098eb3ca56fe6f4d9047ddc31fc138319b2f6d9558f28fad0cf089d41f7584a",
+        "ref_sha256": "a3394e5ada9ab84d6121d1abc1a311a1d69027cfa51c0912a45e84e223d552d2"
+      }
+    },
+    {
+      "name": "mp3:22050:1",
+      "result": "PASS",
+      "packets": 15,
+      "fixture_sha256": "4b2d2203b4ed1a0bb288b1b29e0ce884c8eaf75e2a2b72dcbedf1f3c4581e127",
+      "comparison": {
+        "scalars": 8640,
+        "peak_abs": 5.066394805908203e-07,
+        "rms_abs": 9.472972068410431e-08,
+        "actual_sha256": "f6319210c99b8e4c64597e411ec16075a783b3d2a8b84a32bee0d8dc48a79a45",
+        "ref_sha256": "24903a103620c7e3efc1b40c0503afe5d3767a9d07651fc4f8ea42b1012dd4f3"
+      }
+    },
+    {
+      "name": "mp3:11025:1",
+      "result": "PASS",
+      "packets": 9,
+      "fixture_sha256": "1afc7137da72471fb4e24e61d82c2baf701abf1e7f7c724d41e8d8f4b78a2b28",
+      "comparison": {
+        "scalars": 5184,
+        "peak_abs": 5.066394805908203e-07,
+        "rms_abs": 9.727693495344644e-08,
+        "actual_sha256": "9e3ad7f3f085d27be69507236d339400350c37e4ca81a350b9982ba3bbad3b61",
+        "ref_sha256": "b0afe4e70f38eb4af08a1a91a1040b003b581545e832e52eaa4cf696aca68b0d"
+      }
+    },
+    {
+      "name": "aac-lc:44100:2",
+      "result": "PASS",
+      "packets": 16,
+      "asc": "1210",
+      "comparison": {
+        "scalars": 32768,
+        "peak_abs": 2.384185791015625e-07,
+        "rms_abs": 4.9194976881917434e-08,
+        "actual_sha256": "f0fc4241db7895686acf331d1f96805ed44f14cd2c9b9098efc97331c671e34d",
+        "ref_sha256": "f2a52cc5b2e4a82786b90e2f6ef45862a659742e4d3f6a479c95d24a392fa44d"
+      }
+    },
+    {
+      "name": "aac-lc:48000:1",
+      "result": "PASS",
+      "packets": 17,
+      "asc": "1188",
+      "comparison": {
+        "scalars": 17408,
+        "peak_abs": 2.682209014892578e-07,
+        "rms_abs": 6.05180646997443e-08,
+        "actual_sha256": "f42f973d9ce5cd2e36e84e92958f03cbdcbcfac8e481175e45f501a3480ab9ca",
+        "ref_sha256": "9c8d8c0b1e69cf85f0e02d3d06a32751ed3da894175295c766a8458de063db23"
+      }
+    },
+    {
+      "name": "aac-lc:32000:2",
+      "result": "PASS",
+      "packets": 12,
+      "asc": "1290",
+      "comparison": {
+        "scalars": 24576,
+        "peak_abs": 3.5762786865234375e-07,
+        "rms_abs": 4.91954369456286e-08,
+        "actual_sha256": "b9205b43e56f76f6593b7c699c0eb07918c7fdcd8f12f5769f92aa667f109a2f",
+        "ref_sha256": "47d451a64b17922be1e29fdb981bcee032c5f899e76b81b4cb1795165d94b69d"
+      }
+    },
+    {
+      "name": "vorbis:44100:2",
+      "result": "PASS",
+      "packets": 124,
+      "excluded_terminal_packet": true,
+      "primer_no_pcm": true,
+      "comparison": {
+        "scalars": 44032,
+        "peak_abs": 1.7881393432617188e-07,
+        "rms_abs": 3.365106593896023e-08,
+        "actual_sha256": "f7d20f884a1ed4d9dc23d3414e127a71572069f3394857998a573128614aad9a",
+        "ref_sha256": "59dbc914d75e6f1c673e20ea6b74181619b1dde9b68742c33d47331c3158c828"
+      }
+    },
+    {
+      "name": "vorbis:48000:1",
+      "result": "PASS",
+      "packets": 139,
+      "excluded_terminal_packet": true,
+      "primer_no_pcm": true,
+      "comparison": {
+        "scalars": 23936,
+        "peak_abs": 2.086162567138672e-07,
+        "rms_abs": 3.277029199871967e-08,
+        "actual_sha256": "dfcbe762f95effeacef34b0734f92f4740a7a14c49ecb1a9652b2238bd968191",
+        "ref_sha256": "bd94aaba8bbdaaa0ba3f5d90b3271f858fde0b4c656620d169a0af27da26e08a"
+      }
+    },
+    {
+      "name": "ac3-parser:44100:2",
+      "result": "PASS",
+      "packets": 10,
+      "sample_ticks": 15360,
+      "fixture_sha256": "7cb7cc7acd86c02b4f4d853376884b06d574f1e57782e6974c1c12928c2d57f6"
+    },
+    {
+      "name": "ac3-parser:48000:1",
+      "result": "PASS",
+      "packets": 11,
+      "sample_ticks": 16896,
+      "fixture_sha256": "e3aac0da482d083e544a36744e86d859224bd0ca3d4a148e44e2129550a9feed"
+    },
+    {
+      "name": "ac3-parser:32000:2",
+      "result": "PASS",
+      "packets": 8,
+      "sample_ticks": 12288,
+      "fixture_sha256": "8c4f33cb57d5c9dd9726a60ec19db3a4ad3f7e0f17e27f207e5fa45304a32ab7"
+    }
+  ],
+  "passed": 15,
+  "total": 15
+}

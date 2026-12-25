@@ -361,6 +361,11 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let result=f.transform(&source)?;f.finish()?;
         return Ok(result.payload().as_slice().to_vec());
     }
+    if args.len()==2&&args[0]=="vvc-aud53" {
+        use fm_r03_draft::vvc_aud53::Mode;
+        let mode=match args[1].as_str(){"pass"=>Mode::Pass,"insert"=>Mode::Insert,"remove"=>Mode::Remove,_=>return Err(invalid("bad VVC AUD mode"))};
+        return fm_r03_draft::vvc_aud53::fixture(mode,&read_bound(16*1024)?);
+    }
     if args.len()==3&&args[0]=="aud-bsf" {
         use fm_r03_draft::aud_bsf26::Mode;
         let name=match args[1].as_str(){"h264"=>"h264_metadata","hevc"=>"hevc_metadata",_=>return Err(invalid("bad AUD codec"))};
@@ -651,6 +656,12 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let pts=args[3].parse().map_err(|_|invalid("bad PTS"))?;
         return fm_r03_draft::psx_encode35::fixture(rate,channels,pts,&read_bound(114688)?);
     }
+    if args.len()==4&&args[0]=="roq-dpcm-encode53"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad RoQ rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad RoQ channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad RoQ PTS"))?;
+        return fm_r03_draft::roq_encode53::fixture(rate,channels,pts,&read_bound(fm_r03_draft::roq_encode53::MAX_FIXTURE_BYTES)?);
+    }
     if args.len()==4&&args[0]=="roq-dpcm-decode52"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad RoQ rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad RoQ channels"))?;
@@ -785,6 +796,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
         let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
         return fm_r03_draft::h261_ip_encode34::fixture_encode(w,h,n,&read_bound(16*1024*1024)?);
+    }
+    if args.len()==4&&matches!(args[0].as_str(),"hevc-pyramid8-single-mid-decode"|"hevc-main10-pyramid8-single-mid-decode"){
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        let input=read_bound(16*1024*1024)?;
+        return if args[0]=="hevc-pyramid8-single-mid-decode"{fm_r03_draft::hevc_b_pyramid53::fixture_decode(w,h,n,&input)}else{fm_r03_draft::hevc_b_pyramid53::fixture_decode_main10(w,h,n,&input)};
     }
     if args.len()==4&&matches!(args[0].as_str(),"hevc-pyramid4-decode"|"hevc-main10-pyramid4-decode"){
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;

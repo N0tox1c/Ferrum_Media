@@ -1,0 +1,202 @@
+{
+  "verdict": "PASS_BOUNDED_LINUX_SCOPE",
+  "release_r03": "OPEN",
+  "tests": 594,
+  "checkers": 46,
+  "counts": {
+    "pgs_merge48": [
+      3,
+      10
+    ],
+    "vvc_aud53": [
+      27,
+      90
+    ],
+    "hevc_multiref35": [
+      6,
+      48
+    ],
+    "pcm_planar15": [
+      20,
+      0
+    ],
+    "roq_dpcm52": [
+      40,
+      25
+    ],
+    "utvideo49": [
+      36,
+      36
+    ],
+    "hevc_pyramid_encode51": [
+      4,
+      8
+    ],
+    "dvdsub_parser41": [
+      24,
+      7
+    ],
+    "cunning46": [
+      60,
+      48
+    ],
+    "hevc_encode27": [
+      5,
+      4
+    ],
+    "wavpack_float_surround47": [
+      132,
+      1896
+    ],
+    "alac24_17": [
+      6,
+      0
+    ],
+    "hevc_b32": [
+      3,
+      21
+    ],
+    "pgs_decode49": [
+      3,
+      12
+    ],
+    "alac_wide50": [
+      32,
+      38
+    ],
+    "dvbsub_parser42": [
+      18,
+      10
+    ],
+    "vvc_decode30": [
+      3,
+      7
+    ],
+    "pgs_color50": [
+      4,
+      10
+    ],
+    "xas44": [
+      108,
+      60
+    ],
+    "zork50": [
+      60,
+      48
+    ],
+    "alac32_24": [
+      28,
+      7
+    ],
+    "ffvhuff10_45": [
+      20,
+      22
+    ],
+    "mp3_encode10": [
+      6,
+      6
+    ],
+    "mszh51": [
+      19,
+      53
+    ],
+    "wavpack_surround36": [
+      8,
+      40
+    ],
+    "pcm_rechunk28": [
+      96,
+      6
+    ],
+    "dat445": [
+      48,
+      54
+    ],
+    "ape_hires51": [
+      124,
+      16
+    ],
+    "aac_rates52": [
+      16,
+      5
+    ],
+    "vvc_encode29": [
+      3,
+      5
+    ],
+    "hevc_pyramid_encode50": [
+      4,
+      8
+    ],
+    "packed_more53": [
+      48,
+      200
+    ],
+    "hevc_b_pyramid52": [
+      6,
+      48
+    ],
+    "ea_r48": [
+      144,
+      504
+    ],
+    "utvideo_multi50": [
+      135,
+      65
+    ],
+    "realtext52": [
+      14,
+      17
+    ],
+    "aud_bsf26": [
+      33,
+      0
+    ],
+    "hevc_b_pyramid53": [
+      8,
+      64
+    ],
+    "vvc_parser30": [
+      9,
+      5
+    ],
+    "sami51": [
+      7,
+      17
+    ],
+    "packed_rgb52": [
+      60,
+      264
+    ],
+    "aac_encode10": [
+      5,
+      4
+    ],
+    "roq_encode53": [
+      80,
+      14
+    ],
+    "mp3_32k53": [
+      6,
+      6
+    ],
+    "sdx2_51": [
+      60,
+      48
+    ],
+    "ea49": [
+      48,
+      144
+    ]
+  },
+  "positive": 1629,
+  "reject": 4000,
+  "registered": 374,
+  "unique_native": 279,
+  "parsers": 25,
+  "bsfs": 29,
+  "manifest_sha256": "f29fbb9e0d9be4425003d608792308b4ba5189762cd7f0fd6560b99f62eb9db3",
+  "manifest_paths": 7810,
+  "catalogs_parent_equal": 3,
+  "candidate": "132eb2630068cda3c03af5cb5fdb970699d24f4dd755b166e1866bb905078036"
+}

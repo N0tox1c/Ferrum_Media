@@ -36,6 +36,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     adpcm_sbpro47::register(&mut b,budget)?;
     adpcm_ea_r48::register(&mut b,budget)?;
     adpcm_ea49::register(&mut b,budget)?;
+    roq_encode53::register(&mut b,budget)?;
     roq_dpcm52::register(&mut b,budget)?;
     sdx2_51::register(&mut b,budget)?;
     adpcm_zork50::register(&mut b,budget)?;
@@ -101,6 +102,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     hevc_b32::register(&mut b,budget)?;
     hevc_b_pyramid34::register(&mut b,budget)?;
     hevc_b_pyramid52::register(&mut b,budget)?;
+    hevc_b_pyramid53::register(&mut b,budget)?;
     hevc_multiref35::register(&mut b,budget)?;
     av1_sequence_decode13::register(&mut b,budget)?;
     vp8_sequence13::register(&mut b,budget)?;
@@ -210,6 +212,7 @@ pub mod adpcm_cunning46;
 pub mod adpcm_sbpro47;
 pub mod adpcm_ea_r48;
 pub mod adpcm_ea49;
+pub mod roq_encode53;
 pub mod roq_dpcm52;
 pub mod sdx2_51;
 pub mod adpcm_zork50;
@@ -244,6 +247,7 @@ pub mod dpx23;
 
 pub mod mszh51;
 pub mod packed_rgb52;
+pub mod packed_more53;
 pub mod v210x23;
 
 pub mod fits24;
@@ -306,6 +310,7 @@ pub mod vp9_merge30;
 pub mod vvc_decode30;
 pub mod mlp_parser30;
 pub mod vvc_parser30;
+pub mod vvc_aud53;
 
 pub mod av1_hierarchical_decode31;
 pub mod mpeg4_unpack31;
@@ -332,6 +337,7 @@ pub mod gsm_decode34;
 pub mod h261_ip_encode34;
 pub mod hevc_b_pyramid34;
 pub mod hevc_b_pyramid52;
+pub mod hevc_b_pyramid53;
 pub mod gsm_parser34;
 pub mod jpegapp34;
 pub mod mjpeg2jpeg35;

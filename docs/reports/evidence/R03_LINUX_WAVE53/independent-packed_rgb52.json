@@ -1,0 +1,2394 @@
+{
+  "profile": "r210 padded and r10k tight, BE RGB10 packed D/E, RGB48LE aligned carrier",
+  "candidate": "132eb2630068cda3c03af5cb5fdb970699d24f4dd755b166e1866bb905078036",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "positive": 60,
+  "reject_count": 264,
+  "cases": [
+    {
+      "codec": "r210",
+      "w": 1,
+      "h": 1,
+      "pattern": "gradient",
+      "packet_sha": "0a5b2f1e2e9f4561bf95261c4a1e260e21dc92cf6bff93ebd7fe1c2a40ca7edc",
+      "raw_sha": "0b722e5c9202dbbf73fc1e0a8dfc0ecf3ef5d9497c61c98a784eb40c0fc72616",
+      "packet_bytes": 256
+    },
+    {
+      "codec": "r210",
+      "w": 1,
+      "h": 1,
+      "pattern": "noise",
+      "packet_sha": "afdd6fe6ceb99a988bc815e77d13b55826298bd06fd903fdcf4bd9e7d5717869",
+      "raw_sha": "cf77dc687f8af9f3893c846f9223713aea8426f88d012ce3adeb2c3f21cfb09a",
+      "packet_bytes": 256
+    },
+    {
+      "codec": "r210",
+      "w": 1,
+      "h": 1,
+      "pattern": "ends",
+      "packet_sha": "2bb06ea8a31ae2ac30d4f69bfadef8eb131b503e10c0b36670443b70be76d9db",
+      "raw_sha": "b16d897663d241df43e4ede846b732ce2f4c32e3269588913a6c030fa98279b0",
+      "packet_bytes": 256
+    },
+    {
+      "codec": "r210",
+      "w": 3,
+      "h": 7,
+      "pattern": "gradient",
+      "packet_sha": "334dcbc513451020f0b6eec2fce3f12bf824bad0cc20d80a6e7d5e82eb473570",
+      "raw_sha": "bbaa992b8e823574e1162a7f112c3c21849e113cef05f772effec6b060bdd203",
+      "packet_bytes": 1792
+    },
+    {
+      "codec": "r210",
+      "w": 3,
+      "h": 7,
+      "pattern": "noise",
+      "packet_sha": "309da8eba42049b09dead6e9d34c90f84ee42f0289d2a072fc046c6ef5cb6ded",
+      "raw_sha": "ece9e552469feaaa4ef91566551d877888327fa242a14a41ab75917d8b241d75",
+      "packet_bytes": 1792
+    },
+    {
+      "codec": "r210",
+      "w": 3,
+      "h": 7,
+      "pattern": "ends",
+      "packet_sha": "a88ba09087fa70c974cf4655c229e8a554b2288bb8a68a3908a9c448647b7a15",
+      "raw_sha": "a45e579652f450ccdfe1ac045ac989086338c64f12e1eb0f9024ffb8c146804d",
+      "packet_bytes": 1792
+    },
+    {
+      "codec": "r210",
+      "w": 63,
+      "h": 4,
+      "pattern": "gradient",
+      "packet_sha": "93a8b6b9d60ce7bf6d6ab0df8e3adfbb0b16cd3ec38fb0538ca2783557165c8e",
+      "raw_sha": "831953935790e198629411a5464e1ade23a21934a5f63012a81bb457996f386b",
+      "packet_bytes": 1024
+    },
+    {
+      "codec": "r210",
+      "w": 63,
+      "h": 4,
+      "pattern": "noise",
+      "packet_sha": "cb77be8508993fecc57e71c86de32ad0690b3019ef45307d5590ea0562e38de0",
+      "raw_sha": "0397946ee426efa67a218fa4edf0a62718c55f72ada7fe13c68fd123c89b41fa",
+      "packet_bytes": 1024
+    },
+    {
+      "codec": "r210",
+      "w": 63,
+      "h": 4,
+      "pattern": "ends",
+      "packet_sha": "9e07f14deffa5908c810f7c8f1191bf5fbcd6a31eecf70010519c79600438ed5",
+      "raw_sha": "e15107df282a60c7cb8cb0a93207c9760a3694b00443ff05e2f1750a106b8a74",
+      "packet_bytes": 1024
+    },
+    {
+      "codec": "r210",
+      "w": 64,
+      "h": 3,
+      "pattern": "gradient",
+      "packet_sha": "47437b3ae26b41f19834e04d5982745608f01a6ad8f53869b09512f92c4c5805",
+      "raw_sha": "4b6a31a4c780ab34f82f159b08a9ee2dd3849e15b685a545d178e799022f986c",
+      "packet_bytes": 768
+    },
+    {
+      "codec": "r210",
+      "w": 64,
+      "h": 3,
+      "pattern": "noise",
+      "packet_sha": "9577923bea0a0e854d0c3707f8840a5b3eb3432331042172c9ee655840f868dd",
+      "raw_sha": "568b302959dadcf275d54c11ddb73ee8bb8e5daa249b74197c454422fec8a437",
+      "packet_bytes": 768
+    },
+    {
+      "codec": "r210",
+      "w": 64,
+      "h": 3,
+      "pattern": "ends",
+      "packet_sha": "cdbf5fb131f7eb17aea48fb2d133fb7ff9687f96e286493982c242352ff07fc0",
+      "raw_sha": "30284f195b704bf690758414514bdecf465bb67eb376ab287bd99c56c5bf6603",
+      "packet_bytes": 768
+    },
+    {
+      "codec": "r210",
+      "w": 65,
+      "h": 2,
+      "pattern": "gradient",
+      "packet_sha": "08f8f374fd9205cc7f5810229c5bc23c48fd254d501432bc885e075e791a0119",
+      "raw_sha": "1dcdda8889324f97f3c8152c1221a61b680abcc4a5fcab2bd612dc5a39461107",
+      "packet_bytes": 1024
+    },
+    {
+      "codec": "r210",
+      "w": 65,
+      "h": 2,
+      "pattern": "noise",
+      "packet_sha": "11162a9f03cf5c6b4d2f5b2a49eaeb963ddd1a7229be4df9a7f18f04c275fa6c",
+      "raw_sha": "4212b130cde40d8a0f6f0ba981f98b149774593be2772ad7298074d63f0ee31f",
+      "packet_bytes": 1024
+    },
+    {
+      "codec": "r210",
+      "w": 65,
+      "h": 2,
+      "pattern": "ends",
+      "packet_sha": "7e1d51248c2d016df02bfe3f4c6a40abeb924be60335ff692467f4c62e00fe10",
+      "raw_sha": "7fe110b314851ccba19e46a4eb00347c81f8f4fdaca2936a43e934ad2c69a748",
+      "packet_bytes": 1024
+    },
+    {
+      "codec": "r210",
+      "w": 127,
+      "h": 6,
+      "pattern": "gradient",
+      "packet_sha": "40c7ed284ccdb12683256f085b5746043444a9f7c9415462de43b032c1fa7fed",
+      "raw_sha": "2afe7b6c60c8140baabc14c72a3fbfa42e8f686d3b80f980670353fd9d3c7969",
+      "packet_bytes": 3072
+    },
+    {
+      "codec": "r210",
+      "w": 127,
+      "h": 6,
+      "pattern": "noise",
+      "packet_sha": "c0ab2ec1923b6a96c365d2ac5f486cc06b9d4a774f5e45a0db5b806e7aeca520",
+      "raw_sha": "04f4dc390a079fcb39b28c461275e8937c4fe6a28eeb6a61e0bfeda6738d1643",
+      "packet_bytes": 3072
+    },
+    {
+      "codec": "r210",
+      "w": 127,
+      "h": 6,
+      "pattern": "ends",
+      "packet_sha": "bc75524581c20a84e52dd082c59930718289246fb2d2c69ebebfae0d2f07de42",
+      "raw_sha": "2260452d99c66bc0cb8001d9e119e0ba53a663b3fc7718f8f80c5753e8e8bd14",
+      "packet_bytes": 3072
+    },
+    {
+      "codec": "r210",
+      "w": 128,
+      "h": 4,
+      "pattern": "gradient",
+      "packet_sha": "15297591d82ab170d97e59cf73c9d93273eb4dfb22e52353b9e7344b56d9e7a2",
+      "raw_sha": "fe28114a308c0265c416e9f053557e334417471ec39188d2a877b34fbca1146f",
+      "packet_bytes": 2048
+    },
+    {
+      "codec": "r210",
+      "w": 128,
+      "h": 4,
+      "pattern": "noise",
+      "packet_sha": "c60248dc100248c809a468790328faf2aa358c8210697cdea584efbb1c046174",
+      "raw_sha": "cdb8e470343460a53a1787dfc411d7d7c44ca8fe7f5e4f22e9c6089ed05f77d8",
+      "packet_bytes": 2048
+    },
+    {
+      "codec": "r210",
+      "w": 128,
+      "h": 4,
+      "pattern": "ends",
+      "packet_sha": "6709c5002c3ff4e4fabfa6b1f588b3fddb17250f74b60f297c7c62c9a5a63ac7",
+      "raw_sha": "eaa1b02100bc55257615654a74f6f357a223033eb9eaddd823aa4167aef5445a",
+      "packet_bytes": 2048
+    },
+    {
+      "codec": "r210",
+      "w": 129,
+      "h": 7,
+      "pattern": "gradient",
+      "packet_sha": "872ab80799ac14ae53fd87a1fdf9d97239dbf8c925479b11a270b77f6e735231",
+      "raw_sha": "f255fb4d09392b344a5ccf1f77e6bb57d6ce08e0a84196529b41f24baa45314e",
+      "packet_bytes": 5376
+    },
+    {
+      "codec": "r210",
+      "w": 129,
+      "h": 7,
+      "pattern": "noise",
+      "packet_sha": "ddc9ba65112cfdf7332728ee6bfad3690979b46e3a391512951f7bb15ea9bcc2",
+      "raw_sha": "f5c47c4600f391e477d532b77833849c823ce661e096e290f1a9dc7e8cde7983",
+      "packet_bytes": 5376
+    },
+    {
+      "codec": "r210",
+      "w": 129,
+      "h": 7,
+      "pattern": "ends",
+      "packet_sha": "0e797e40bf487698e9008c23d2bc4630b9033a5113ad58522dab288d8c6d9635",
+      "raw_sha": "f4bca2a5ad3c7e3b27d951b802ade9fc4b60cafc57878584f2b1301d1067d2da",
+      "packet_bytes": 5376
+    },
+    {
+      "codec": "r210",
+      "w": 1920,
+      "h": 3,
+      "pattern": "gradient",
+      "packet_sha": "a22502c12de5e9115577d318c8414d3ce1f5384d2835512707da2e2e083dfa49",
+      "raw_sha": "9b7bf56f162f02f16a5310cf0a4e7187817bd9aa1a65fe7227912bc1846ccdcb",
+      "packet_bytes": 23040
+    },
+    {
+      "codec": "r210",
+      "w": 1920,
+      "h": 3,
+      "pattern": "noise",
+      "packet_sha": "15ce1d09efd02a747b1396f7b59729cccbbd46251bef0274706a59de9e156256",
+      "raw_sha": "4b35a83c18309d4c73d976030a3ef3ed7ad91b49c470219073296defc9a43c38",
+      "packet_bytes": 23040
+    },
+    {
+      "codec": "r210",
+      "w": 1920,
+      "h": 3,
+      "pattern": "ends",
+      "packet_sha": "3937a845d55477fc374d75ccf3953b0460633b28420d5aed8fdbf7a6073554a5",
+      "raw_sha": "406a7bdcff527b8ed93bcddca63f4f2ede7f06ae8cd596d20a76dfe33ca6acc7",
+      "packet_bytes": 23040
+    },
+    {
+      "codec": "r210",
+      "w": 320,
+      "h": 240,
+      "pattern": "gradient",
+      "packet_sha": "95317eb0baeb9b9b56555ebf55049476b3c75b88dd22fc61ba2b08e1d4d2c2de",
+      "raw_sha": "ab43f3860c26299289c3d46483ae172962c1f90cb84fdccf1e067aa75172824a",
+      "packet_bytes": 307200
+    },
+    {
+      "codec": "r210",
+      "w": 320,
+      "h": 240,
+      "pattern": "noise",
+      "packet_sha": "9236aecbaaa7ced9635c809db5a283da5e4048060fc9f5bf4aa8f6c00fc933c1",
+      "raw_sha": "5e3ee8e435860982635af9e042c429eeec0504063916e19376ca067d7e6ac552",
+      "packet_bytes": 307200
+    },
+    {
+      "codec": "r210",
+      "w": 320,
+      "h": 240,
+      "pattern": "ends",
+      "packet_sha": "2ae8bbd5831f5dfbbac4177018845f3947c3cf9dcf9842642a1d92b56edba44c",
+      "raw_sha": "63f6af65d57760d6bb49d722842d8a052bb96c74ed1d9b0f5693e99ad7407642",
+      "packet_bytes": 307200
+    },
+    {
+      "codec": "r10k",
+      "w": 1,
+      "h": 1,
+      "pattern": "gradient",
+      "packet_sha": "38598162a3ecbaaa7d57d780e9fe46b71899f6f6998d75f7fa9569d9303d7b8e",
+      "raw_sha": "0b722e5c9202dbbf73fc1e0a8dfc0ecf3ef5d9497c61c98a784eb40c0fc72616",
+      "packet_bytes": 4
+    },
+    {
+      "codec": "r10k",
+      "w": 1,
+      "h": 1,
+      "pattern": "noise",
+      "packet_sha": "b61ac5fe20b89bc0e86f891c5d633a38ef8712dc9e4c5b2882af98732c73b0b3",
+      "raw_sha": "cf77dc687f8af9f3893c846f9223713aea8426f88d012ce3adeb2c3f21cfb09a",
+      "packet_bytes": 4
+    },
+    {
+      "codec": "r10k",
+      "w": 1,
+      "h": 1,
+      "pattern": "ends",
+      "packet_sha": "0b4e8a82969d7c59df3cb0a6e871a38327168ade4ffbfa3a3f8542c2526f43dc",
+      "raw_sha": "b16d897663d241df43e4ede846b732ce2f4c32e3269588913a6c030fa98279b0",
+      "packet_bytes": 4
+    },
+    {
+      "codec": "r10k",
+      "w": 3,
+      "h": 7,
+      "pattern": "gradient",
+      "packet_sha": "5bb7c9e4d4167d8bab087338ca4ec1cf1ad7b5662c378a52d2ffd774fbb7b1ce",
+      "raw_sha": "bbaa992b8e823574e1162a7f112c3c21849e113cef05f772effec6b060bdd203",
+      "packet_bytes": 84
+    },
+    {
+      "codec": "r10k",
+      "w": 3,
+      "h": 7,
+      "pattern": "noise",
+      "packet_sha": "fd5580e2d060b1050d522f23e8fa05de9aa3d1b612332468c70ba38fba85c314",
+      "raw_sha": "ece9e552469feaaa4ef91566551d877888327fa242a14a41ab75917d8b241d75",
+      "packet_bytes": 84
+    },
+    {
+      "codec": "r10k",
+      "w": 3,
+      "h": 7,
+      "pattern": "ends",
+      "packet_sha": "d60a0726da5f69c09a2fb1a647b3663e06c1b54a0c399c3c66231dcb1fab43fa",
+      "raw_sha": "a45e579652f450ccdfe1ac045ac989086338c64f12e1eb0f9024ffb8c146804d",
+      "packet_bytes": 84
+    },
+    {
+      "codec": "r10k",
+      "w": 63,
+      "h": 4,
+      "pattern": "gradient",
+      "packet_sha": "827bee025596430d243f7ffce151847cd6c12823e15666006efce2122e78bd79",
+      "raw_sha": "831953935790e198629411a5464e1ade23a21934a5f63012a81bb457996f386b",
+      "packet_bytes": 1008
+    },
+    {
+      "codec": "r10k",
+      "w": 63,
+      "h": 4,
+      "pattern": "noise",
+      "packet_sha": "21b600ba2c57a53e05a11224fe8a7921373f128aa23c3ad9f85eb1f498e84ac2",
+      "raw_sha": "0397946ee426efa67a218fa4edf0a62718c55f72ada7fe13c68fd123c89b41fa",
+      "packet_bytes": 1008
+    },
+    {
+      "codec": "r10k",
+      "w": 63,
+      "h": 4,
+      "pattern": "ends",
+      "packet_sha": "0c8e45ef8ce40931bcf40b04ca70e7b1c5f37b97f03149b8c10314a07fec0d55",
+      "raw_sha": "e15107df282a60c7cb8cb0a93207c9760a3694b00443ff05e2f1750a106b8a74",
+      "packet_bytes": 1008
+    },
+    {
+      "codec": "r10k",
+      "w": 64,
+      "h": 3,
+      "pattern": "gradient",
+      "packet_sha": "7ac4d290e201acbc90af96f868569585551771b7d21f820be975ce120970b83e",
+      "raw_sha": "4b6a31a4c780ab34f82f159b08a9ee2dd3849e15b685a545d178e799022f986c",
+      "packet_bytes": 768
+    },
+    {
+      "codec": "r10k",
+      "w": 64,
+      "h": 3,
+      "pattern": "noise",
+      "packet_sha": "f2e8dfd266b85baa3dcbd9224e5197b26e7e5b9868745a6e9a79468dc902ec37",
+      "raw_sha": "568b302959dadcf275d54c11ddb73ee8bb8e5daa249b74197c454422fec8a437",
+      "packet_bytes": 768
+    },
+    {
+      "codec": "r10k",
+      "w": 64,
+      "h": 3,
+      "pattern": "ends",
+      "packet_sha": "4e186f06fccb72194ea4fe56d756ebf840aadcb4ace5d10552483df3814be122",
+      "raw_sha": "30284f195b704bf690758414514bdecf465bb67eb376ab287bd99c56c5bf6603",
+      "packet_bytes": 768
+    },
+    {
+      "codec": "r10k",
+      "w": 65,
+      "h": 2,
+      "pattern": "gradient",
+      "packet_sha": "b9a5ec19ae8b092fd559fd94c9346717de14c473584afb73dff0084f98d314ce",
+      "raw_sha": "1dcdda8889324f97f3c8152c1221a61b680abcc4a5fcab2bd612dc5a39461107",
+      "packet_bytes": 520
+    },
+    {
+      "codec": "r10k",
+      "w": 65,
+      "h": 2,
+      "pattern": "noise",
+      "packet_sha": "e3c096c86d5bbf07f61feb5adc9ddcf620b8c0dc9183e48b5ff31a71f782d680",
+      "raw_sha": "4212b130cde40d8a0f6f0ba981f98b149774593be2772ad7298074d63f0ee31f",
+      "packet_bytes": 520
+    },
+    {
+      "codec": "r10k",
+      "w": 65,
+      "h": 2,
+      "pattern": "ends",
+      "packet_sha": "1decd12e6a09d7187d81b3f3126055ff0ba839470250999d8ad0fbcec59497d1",
+      "raw_sha": "7fe110b314851ccba19e46a4eb00347c81f8f4fdaca2936a43e934ad2c69a748",
+      "packet_bytes": 520
+    },
+    {
+      "codec": "r10k",
+      "w": 127,
+      "h": 6,
+      "pattern": "gradient",
+      "packet_sha": "cd7036f675fc2d56e7176b3eb5cc7b795088247a94795ff2f66271b8b64f41e1",
+      "raw_sha": "2afe7b6c60c8140baabc14c72a3fbfa42e8f686d3b80f980670353fd9d3c7969",
+      "packet_bytes": 3048
+    },
+    {
+      "codec": "r10k",
+      "w": 127,
+      "h": 6,
+      "pattern": "noise",
+      "packet_sha": "5ccda0defcb95522c518a21d5251f66698f9fdc4ffd4bb0ce257c5a759e99f25",
+      "raw_sha": "04f4dc390a079fcb39b28c461275e8937c4fe6a28eeb6a61e0bfeda6738d1643",
+      "packet_bytes": 3048
+    },
+    {
+      "codec": "r10k",
+      "w": 127,
+      "h": 6,
+      "pattern": "ends",
+      "packet_sha": "f01987fd97d4a9481c9fe7b2c83b170184d58324e5bf844ffdf545c576e1d87e",
+      "raw_sha": "2260452d99c66bc0cb8001d9e119e0ba53a663b3fc7718f8f80c5753e8e8bd14",
+      "packet_bytes": 3048
+    },
+    {
+      "codec": "r10k",
+      "w": 128,
+      "h": 4,
+      "pattern": "gradient",
+      "packet_sha": "1f7a52abe9b53a9d2111e2bce8a0dcf793d5cb022e33c6de2886219b616e3172",
+      "raw_sha": "fe28114a308c0265c416e9f053557e334417471ec39188d2a877b34fbca1146f",
+      "packet_bytes": 2048
+    },
+    {
+      "codec": "r10k",
+      "w": 128,
+      "h": 4,
+      "pattern": "noise",
+      "packet_sha": "afa741f97281c4e6d52a1b3cf122c6c8adf8bd1b2090dd7dafa8b9079743851f",
+      "raw_sha": "cdb8e470343460a53a1787dfc411d7d7c44ca8fe7f5e4f22e9c6089ed05f77d8",
+      "packet_bytes": 2048
+    },
+    {
+      "codec": "r10k",
+      "w": 128,
+      "h": 4,
+      "pattern": "ends",
+      "packet_sha": "6978f572669e6e9c0befeb6c08801fece14d9d04a39e03c605f9da52da428017",
+      "raw_sha": "eaa1b02100bc55257615654a74f6f357a223033eb9eaddd823aa4167aef5445a",
+      "packet_bytes": 2048
+    },
+    {
+      "codec": "r10k",
+      "w": 129,
+      "h": 7,
+      "pattern": "gradient",
+      "packet_sha": "00228ed0368337315542f5b25015d87ece3c576e75955d7e32f69135ca041e14",
+      "raw_sha": "f255fb4d09392b344a5ccf1f77e6bb57d6ce08e0a84196529b41f24baa45314e",
+      "packet_bytes": 3612
+    },
+    {
+      "codec": "r10k",
+      "w": 129,
+      "h": 7,
+      "pattern": "noise",
+      "packet_sha": "88221ca0a8b36b2eec5c241823fe0cefd0f7d9b70eeefe50959a320a378ffac8",
+      "raw_sha": "f5c47c4600f391e477d532b77833849c823ce661e096e290f1a9dc7e8cde7983",
+      "packet_bytes": 3612
+    },
+    {
+      "codec": "r10k",
+      "w": 129,
+      "h": 7,
+      "pattern": "ends",
+      "packet_sha": "acc253c70b998163be1be7c6bb4d1d96e0a684dd1961c28aad8e5f357efece09",
+      "raw_sha": "f4bca2a5ad3c7e3b27d951b802ade9fc4b60cafc57878584f2b1301d1067d2da",
+      "packet_bytes": 3612
+    },
+    {
+      "codec": "r10k",
+      "w": 1920,
+      "h": 3,
+      "pattern": "gradient",
+      "packet_sha": "edd95bda531ee3e82d55e3bba2d7b3ea2603bce1289e965a771b486ad455938a",
+      "raw_sha": "9b7bf56f162f02f16a5310cf0a4e7187817bd9aa1a65fe7227912bc1846ccdcb",
+      "packet_bytes": 23040
+    },
+    {
+      "codec": "r10k",
+      "w": 1920,
+      "h": 3,
+      "pattern": "noise",
+      "packet_sha": "13b9629a617db3313ec0766f689fc5983371fe324ab33eb237fe098ff2704190",
+      "raw_sha": "4b35a83c18309d4c73d976030a3ef3ed7ad91b49c470219073296defc9a43c38",
+      "packet_bytes": 23040
+    },
+    {
+      "codec": "r10k",
+      "w": 1920,
+      "h": 3,
+      "pattern": "ends",
+      "packet_sha": "2b37d4e233fe422099d1a83a54631cd4cbf36e5ba69a8c38994692222ffcb1c4",
+      "raw_sha": "406a7bdcff527b8ed93bcddca63f4f2ede7f06ae8cd596d20a76dfe33ca6acc7",
+      "packet_bytes": 23040
+    },
+    {
+      "codec": "r10k",
+      "w": 320,
+      "h": 240,
+      "pattern": "gradient",
+      "packet_sha": "bd0c62df75c525120b0052c6ad64a77deaa58f4563972e82d75fd726c7ae8a8f",
+      "raw_sha": "ab43f3860c26299289c3d46483ae172962c1f90cb84fdccf1e067aa75172824a",
+      "packet_bytes": 307200
+    },
+    {
+      "codec": "r10k",
+      "w": 320,
+      "h": 240,
+      "pattern": "noise",
+      "packet_sha": "e3ad191413e77befe6f3f6dc7f0e0bcf28c9f20e2fccba6ce1a35a862f065a11",
+      "raw_sha": "5e3ee8e435860982635af9e042c429eeec0504063916e19376ca067d7e6ac552",
+      "packet_bytes": 307200
+    },
+    {
+      "codec": "r10k",
+      "w": 320,
+      "h": 240,
+      "pattern": "ends",
+      "packet_sha": "c0d586ff670d3391064da4f23d27ac01e9e6a3272934316a44dc81a4ab093bec",
+      "raw_sha": "63f6af65d57760d6bb49d722842d8a052bb96c74ed1d9b0f5693e99ad7407642",
+      "packet_bytes": 307200
+    }
+  ],
+  "rejected": [
+    [
+      "r210",
+      1,
+      1,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "r210",
+      1,
+      1,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "r210",
+      1,
+      1,
+      "gradient",
+      "raw-unquantized"
+    ],
+    [
+      "r210",
+      1,
+      1,
+      "gradient",
+      "reserved bits"
+    ],
+    [
+      "r210",
+      1,
+      1,
+      "gradient",
+      "stride pad"
+    ],
+    [
+      "r210",
+      1,
+      1,
+      "noise",
+      "truncated"
+    ],
+    [
+      "r210",
+      1,
+      1,
+      "noise",
+      "trailing"
+    ],
+    [
+      "r210",
+      1,
+      1,
+      "noise",
+      "raw-unquantized"
+    ],
+    [
+      "r210",
+      1,
+      1,
+      "noise",
+      "reserved bits"
+    ],
+    [
+      "r210",
+      1,
+      1,
+      "noise",
+      "stride pad"
+    ],
+    [
+      "r210",
+      1,
+      1,
+      "ends",
+      "truncated"
+    ],
+    [
+      "r210",
+      1,
+      1,
+      "ends",
+      "trailing"
+    ],
+    [
+      "r210",
+      1,
+      1,
+      "ends",
+      "raw-unquantized"
+    ],
+    [
+      "r210",
+      1,
+      1,
+      "ends",
+      "reserved bits"
+    ],
+    [
+      "r210",
+      1,
+      1,
+      "ends",
+      "stride pad"
+    ],
+    [
+      "r210",
+      3,
+      7,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "r210",
+      3,
+      7,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "r210",
+      3,
+      7,
+      "gradient",
+      "raw-unquantized"
+    ],
+    [
+      "r210",
+      3,
+      7,
+      "gradient",
+      "reserved bits"
+    ],
+    [
+      "r210",
+      3,
+      7,
+      "gradient",
+      "stride pad"
+    ],
+    [
+      "r210",
+      3,
+      7,
+      "noise",
+      "truncated"
+    ],
+    [
+      "r210",
+      3,
+      7,
+      "noise",
+      "trailing"
+    ],
+    [
+      "r210",
+      3,
+      7,
+      "noise",
+      "raw-unquantized"
+    ],
+    [
+      "r210",
+      3,
+      7,
+      "noise",
+      "reserved bits"
+    ],
+    [
+      "r210",
+      3,
+      7,
+      "noise",
+      "stride pad"
+    ],
+    [
+      "r210",
+      3,
+      7,
+      "ends",
+      "truncated"
+    ],
+    [
+      "r210",
+      3,
+      7,
+      "ends",
+      "trailing"
+    ],
+    [
+      "r210",
+      3,
+      7,
+      "ends",
+      "raw-unquantized"
+    ],
+    [
+      "r210",
+      3,
+      7,
+      "ends",
+      "reserved bits"
+    ],
+    [
+      "r210",
+      3,
+      7,
+      "ends",
+      "stride pad"
+    ],
+    [
+      "r210",
+      63,
+      4,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "r210",
+      63,
+      4,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "r210",
+      63,
+      4,
+      "gradient",
+      "raw-unquantized"
+    ],
+    [
+      "r210",
+      63,
+      4,
+      "gradient",
+      "reserved bits"
+    ],
+    [
+      "r210",
+      63,
+      4,
+      "gradient",
+      "stride pad"
+    ],
+    [
+      "r210",
+      63,
+      4,
+      "noise",
+      "truncated"
+    ],
+    [
+      "r210",
+      63,
+      4,
+      "noise",
+      "trailing"
+    ],
+    [
+      "r210",
+      63,
+      4,
+      "noise",
+      "raw-unquantized"
+    ],
+    [
+      "r210",
+      63,
+      4,
+      "noise",
+      "reserved bits"
+    ],
+    [
+      "r210",
+      63,
+      4,
+      "noise",
+      "stride pad"
+    ],
+    [
+      "r210",
+      63,
+      4,
+      "ends",
+      "truncated"
+    ],
+    [
+      "r210",
+      63,
+      4,
+      "ends",
+      "trailing"
+    ],
+    [
+      "r210",
+      63,
+      4,
+      "ends",
+      "raw-unquantized"
+    ],
+    [
+      "r210",
+      63,
+      4,
+      "ends",
+      "reserved bits"
+    ],
+    [
+      "r210",
+      63,
+      4,
+      "ends",
+      "stride pad"
+    ],
+    [
+      "r210",
+      64,
+      3,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "r210",
+      64,
+      3,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "r210",
+      64,
+      3,
+      "gradient",
+      "raw-unquantized"
+    ],
+    [
+      "r210",
+      64,
+      3,
+      "gradient",
+      "reserved bits"
+    ],
+    [
+      "r210",
+      64,
+      3,
+      "noise",
+      "truncated"
+    ],
+    [
+      "r210",
+      64,
+      3,
+      "noise",
+      "trailing"
+    ],
+    [
+      "r210",
+      64,
+      3,
+      "noise",
+      "raw-unquantized"
+    ],
+    [
+      "r210",
+      64,
+      3,
+      "noise",
+      "reserved bits"
+    ],
+    [
+      "r210",
+      64,
+      3,
+      "ends",
+      "truncated"
+    ],
+    [
+      "r210",
+      64,
+      3,
+      "ends",
+      "trailing"
+    ],
+    [
+      "r210",
+      64,
+      3,
+      "ends",
+      "raw-unquantized"
+    ],
+    [
+      "r210",
+      64,
+      3,
+      "ends",
+      "reserved bits"
+    ],
+    [
+      "r210",
+      65,
+      2,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "r210",
+      65,
+      2,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "r210",
+      65,
+      2,
+      "gradient",
+      "raw-unquantized"
+    ],
+    [
+      "r210",
+      65,
+      2,
+      "gradient",
+      "reserved bits"
+    ],
+    [
+      "r210",
+      65,
+      2,
+      "gradient",
+      "stride pad"
+    ],
+    [
+      "r210",
+      65,
+      2,
+      "noise",
+      "truncated"
+    ],
+    [
+      "r210",
+      65,
+      2,
+      "noise",
+      "trailing"
+    ],
+    [
+      "r210",
+      65,
+      2,
+      "noise",
+      "raw-unquantized"
+    ],
+    [
+      "r210",
+      65,
+      2,
+      "noise",
+      "reserved bits"
+    ],
+    [
+      "r210",
+      65,
+      2,
+      "noise",
+      "stride pad"
+    ],
+    [
+      "r210",
+      65,
+      2,
+      "ends",
+      "truncated"
+    ],
+    [
+      "r210",
+      65,
+      2,
+      "ends",
+      "trailing"
+    ],
+    [
+      "r210",
+      65,
+      2,
+      "ends",
+      "raw-unquantized"
+    ],
+    [
+      "r210",
+      65,
+      2,
+      "ends",
+      "reserved bits"
+    ],
+    [
+      "r210",
+      65,
+      2,
+      "ends",
+      "stride pad"
+    ],
+    [
+      "r210",
+      127,
+      6,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "r210",
+      127,
+      6,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "r210",
+      127,
+      6,
+      "gradient",
+      "raw-unquantized"
+    ],
+    [
+      "r210",
+      127,
+      6,
+      "gradient",
+      "reserved bits"
+    ],
+    [
+      "r210",
+      127,
+      6,
+      "gradient",
+      "stride pad"
+    ],
+    [
+      "r210",
+      127,
+      6,
+      "noise",
+      "truncated"
+    ],
+    [
+      "r210",
+      127,
+      6,
+      "noise",
+      "trailing"
+    ],
+    [
+      "r210",
+      127,
+      6,
+      "noise",
+      "raw-unquantized"
+    ],
+    [
+      "r210",
+      127,
+      6,
+      "noise",
+      "reserved bits"
+    ],
+    [
+      "r210",
+      127,
+      6,
+      "noise",
+      "stride pad"
+    ],
+    [
+      "r210",
+      127,
+      6,
+      "ends",
+      "truncated"
+    ],
+    [
+      "r210",
+      127,
+      6,
+      "ends",
+      "trailing"
+    ],
+    [
+      "r210",
+      127,
+      6,
+      "ends",
+      "raw-unquantized"
+    ],
+    [
+      "r210",
+      127,
+      6,
+      "ends",
+      "reserved bits"
+    ],
+    [
+      "r210",
+      127,
+      6,
+      "ends",
+      "stride pad"
+    ],
+    [
+      "r210",
+      128,
+      4,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "r210",
+      128,
+      4,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "r210",
+      128,
+      4,
+      "gradient",
+      "raw-unquantized"
+    ],
+    [
+      "r210",
+      128,
+      4,
+      "gradient",
+      "reserved bits"
+    ],
+    [
+      "r210",
+      128,
+      4,
+      "noise",
+      "truncated"
+    ],
+    [
+      "r210",
+      128,
+      4,
+      "noise",
+      "trailing"
+    ],
+    [
+      "r210",
+      128,
+      4,
+      "noise",
+      "raw-unquantized"
+    ],
+    [
+      "r210",
+      128,
+      4,
+      "noise",
+      "reserved bits"
+    ],
+    [
+      "r210",
+      128,
+      4,
+      "ends",
+      "truncated"
+    ],
+    [
+      "r210",
+      128,
+      4,
+      "ends",
+      "trailing"
+    ],
+    [
+      "r210",
+      128,
+      4,
+      "ends",
+      "raw-unquantized"
+    ],
+    [
+      "r210",
+      128,
+      4,
+      "ends",
+      "reserved bits"
+    ],
+    [
+      "r210",
+      129,
+      7,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "r210",
+      129,
+      7,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "r210",
+      129,
+      7,
+      "gradient",
+      "raw-unquantized"
+    ],
+    [
+      "r210",
+      129,
+      7,
+      "gradient",
+      "reserved bits"
+    ],
+    [
+      "r210",
+      129,
+      7,
+      "gradient",
+      "stride pad"
+    ],
+    [
+      "r210",
+      129,
+      7,
+      "noise",
+      "truncated"
+    ],
+    [
+      "r210",
+      129,
+      7,
+      "noise",
+      "trailing"
+    ],
+    [
+      "r210",
+      129,
+      7,
+      "noise",
+      "raw-unquantized"
+    ],
+    [
+      "r210",
+      129,
+      7,
+      "noise",
+      "reserved bits"
+    ],
+    [
+      "r210",
+      129,
+      7,
+      "noise",
+      "stride pad"
+    ],
+    [
+      "r210",
+      129,
+      7,
+      "ends",
+      "truncated"
+    ],
+    [
+      "r210",
+      129,
+      7,
+      "ends",
+      "trailing"
+    ],
+    [
+      "r210",
+      129,
+      7,
+      "ends",
+      "raw-unquantized"
+    ],
+    [
+      "r210",
+      129,
+      7,
+      "ends",
+      "reserved bits"
+    ],
+    [
+      "r210",
+      129,
+      7,
+      "ends",
+      "stride pad"
+    ],
+    [
+      "r210",
+      1920,
+      3,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "r210",
+      1920,
+      3,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "r210",
+      1920,
+      3,
+      "gradient",
+      "raw-unquantized"
+    ],
+    [
+      "r210",
+      1920,
+      3,
+      "gradient",
+      "reserved bits"
+    ],
+    [
+      "r210",
+      1920,
+      3,
+      "noise",
+      "truncated"
+    ],
+    [
+      "r210",
+      1920,
+      3,
+      "noise",
+      "trailing"
+    ],
+    [
+      "r210",
+      1920,
+      3,
+      "noise",
+      "raw-unquantized"
+    ],
+    [
+      "r210",
+      1920,
+      3,
+      "noise",
+      "reserved bits"
+    ],
+    [
+      "r210",
+      1920,
+      3,
+      "ends",
+      "truncated"
+    ],
+    [
+      "r210",
+      1920,
+      3,
+      "ends",
+      "trailing"
+    ],
+    [
+      "r210",
+      1920,
+      3,
+      "ends",
+      "raw-unquantized"
+    ],
+    [
+      "r210",
+      1920,
+      3,
+      "ends",
+      "reserved bits"
+    ],
+    [
+      "r210",
+      320,
+      240,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "r210",
+      320,
+      240,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "r210",
+      320,
+      240,
+      "gradient",
+      "raw-unquantized"
+    ],
+    [
+      "r210",
+      320,
+      240,
+      "gradient",
+      "reserved bits"
+    ],
+    [
+      "r210",
+      320,
+      240,
+      "noise",
+      "truncated"
+    ],
+    [
+      "r210",
+      320,
+      240,
+      "noise",
+      "trailing"
+    ],
+    [
+      "r210",
+      320,
+      240,
+      "noise",
+      "raw-unquantized"
+    ],
+    [
+      "r210",
+      320,
+      240,
+      "noise",
+      "reserved bits"
+    ],
+    [
+      "r210",
+      320,
+      240,
+      "ends",
+      "truncated"
+    ],
+    [
+      "r210",
+      320,
+      240,
+      "ends",
+      "trailing"
+    ],
+    [
+      "r210",
+      320,
+      240,
+      "ends",
+      "raw-unquantized"
+    ],
+    [
+      "r210",
+      320,
+      240,
+      "ends",
+      "reserved bits"
+    ],
+    [
+      "r210",
+      0,
+      1,
+      "rgb48le"
+    ],
+    [
+      "r210",
+      4097,
+      1,
+      "rgb48le"
+    ],
+    [
+      "r210",
+      2,
+      2,
+      "rgb24"
+    ],
+    [
+      "r10k",
+      1,
+      1,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "r10k",
+      1,
+      1,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "r10k",
+      1,
+      1,
+      "gradient",
+      "raw-unquantized"
+    ],
+    [
+      "r10k",
+      1,
+      1,
+      "gradient",
+      "reserved bits"
+    ],
+    [
+      "r10k",
+      1,
+      1,
+      "noise",
+      "truncated"
+    ],
+    [
+      "r10k",
+      1,
+      1,
+      "noise",
+      "trailing"
+    ],
+    [
+      "r10k",
+      1,
+      1,
+      "noise",
+      "raw-unquantized"
+    ],
+    [
+      "r10k",
+      1,
+      1,
+      "noise",
+      "reserved bits"
+    ],
+    [
+      "r10k",
+      1,
+      1,
+      "ends",
+      "truncated"
+    ],
+    [
+      "r10k",
+      1,
+      1,
+      "ends",
+      "trailing"
+    ],
+    [
+      "r10k",
+      1,
+      1,
+      "ends",
+      "raw-unquantized"
+    ],
+    [
+      "r10k",
+      1,
+      1,
+      "ends",
+      "reserved bits"
+    ],
+    [
+      "r10k",
+      3,
+      7,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "r10k",
+      3,
+      7,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "r10k",
+      3,
+      7,
+      "gradient",
+      "raw-unquantized"
+    ],
+    [
+      "r10k",
+      3,
+      7,
+      "gradient",
+      "reserved bits"
+    ],
+    [
+      "r10k",
+      3,
+      7,
+      "noise",
+      "truncated"
+    ],
+    [
+      "r10k",
+      3,
+      7,
+      "noise",
+      "trailing"
+    ],
+    [
+      "r10k",
+      3,
+      7,
+      "noise",
+      "raw-unquantized"
+    ],
+    [
+      "r10k",
+      3,
+      7,
+      "noise",
+      "reserved bits"
+    ],
+    [
+      "r10k",
+      3,
+      7,
+      "ends",
+      "truncated"
+    ],
+    [
+      "r10k",
+      3,
+      7,
+      "ends",
+      "trailing"
+    ],
+    [
+      "r10k",
+      3,
+      7,
+      "ends",
+      "raw-unquantized"
+    ],
+    [
+      "r10k",
+      3,
+      7,
+      "ends",
+      "reserved bits"
+    ],
+    [
+      "r10k",
+      63,
+      4,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "r10k",
+      63,
+      4,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "r10k",
+      63,
+      4,
+      "gradient",
+      "raw-unquantized"
+    ],
+    [
+      "r10k",
+      63,
+      4,
+      "gradient",
+      "reserved bits"
+    ],
+    [
+      "r10k",
+      63,
+      4,
+      "noise",
+      "truncated"
+    ],
+    [
+      "r10k",
+      63,
+      4,
+      "noise",
+      "trailing"
+    ],
+    [
+      "r10k",
+      63,
+      4,
+      "noise",
+      "raw-unquantized"
+    ],
+    [
+      "r10k",
+      63,
+      4,
+      "noise",
+      "reserved bits"
+    ],
+    [
+      "r10k",
+      63,
+      4,
+      "ends",
+      "truncated"
+    ],
+    [
+      "r10k",
+      63,
+      4,
+      "ends",
+      "trailing"
+    ],
+    [
+      "r10k",
+      63,
+      4,
+      "ends",
+      "raw-unquantized"
+    ],
+    [
+      "r10k",
+      63,
+      4,
+      "ends",
+      "reserved bits"
+    ],
+    [
+      "r10k",
+      64,
+      3,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "r10k",
+      64,
+      3,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "r10k",
+      64,
+      3,
+      "gradient",
+      "raw-unquantized"
+    ],
+    [
+      "r10k",
+      64,
+      3,
+      "gradient",
+      "reserved bits"
+    ],
+    [
+      "r10k",
+      64,
+      3,
+      "noise",
+      "truncated"
+    ],
+    [
+      "r10k",
+      64,
+      3,
+      "noise",
+      "trailing"
+    ],
+    [
+      "r10k",
+      64,
+      3,
+      "noise",
+      "raw-unquantized"
+    ],
+    [
+      "r10k",
+      64,
+      3,
+      "noise",
+      "reserved bits"
+    ],
+    [
+      "r10k",
+      64,
+      3,
+      "ends",
+      "truncated"
+    ],
+    [
+      "r10k",
+      64,
+      3,
+      "ends",
+      "trailing"
+    ],
+    [
+      "r10k",
+      64,
+      3,
+      "ends",
+      "raw-unquantized"
+    ],
+    [
+      "r10k",
+      64,
+      3,
+      "ends",
+      "reserved bits"
+    ],
+    [
+      "r10k",
+      65,
+      2,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "r10k",
+      65,
+      2,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "r10k",
+      65,
+      2,
+      "gradient",
+      "raw-unquantized"
+    ],
+    [
+      "r10k",
+      65,
+      2,
+      "gradient",
+      "reserved bits"
+    ],
+    [
+      "r10k",
+      65,
+      2,
+      "noise",
+      "truncated"
+    ],
+    [
+      "r10k",
+      65,
+      2,
+      "noise",
+      "trailing"
+    ],
+    [
+      "r10k",
+      65,
+      2,
+      "noise",
+      "raw-unquantized"
+    ],
+    [
+      "r10k",
+      65,
+      2,
+      "noise",
+      "reserved bits"
+    ],
+    [
+      "r10k",
+      65,
+      2,
+      "ends",
+      "truncated"
+    ],
+    [
+      "r10k",
+      65,
+      2,
+      "ends",
+      "trailing"
+    ],
+    [
+      "r10k",
+      65,
+      2,
+      "ends",
+      "raw-unquantized"
+    ],
+    [
+      "r10k",
+      65,
+      2,
+      "ends",
+      "reserved bits"
+    ],
+    [
+      "r10k",
+      127,
+      6,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "r10k",
+      127,
+      6,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "r10k",
+      127,
+      6,
+      "gradient",
+      "raw-unquantized"
+    ],
+    [
+      "r10k",
+      127,
+      6,
+      "gradient",
+      "reserved bits"
+    ],
+    [
+      "r10k",
+      127,
+      6,
+      "noise",
+      "truncated"
+    ],
+    [
+      "r10k",
+      127,
+      6,
+      "noise",
+      "trailing"
+    ],
+    [
+      "r10k",
+      127,
+      6,
+      "noise",
+      "raw-unquantized"
+    ],
+    [
+      "r10k",
+      127,
+      6,
+      "noise",
+      "reserved bits"
+    ],
+    [
+      "r10k",
+      127,
+      6,
+      "ends",
+      "truncated"
+    ],
+    [
+      "r10k",
+      127,
+      6,
+      "ends",
+      "trailing"
+    ],
+    [
+      "r10k",
+      127,
+      6,
+      "ends",
+      "raw-unquantized"
+    ],
+    [
+      "r10k",
+      127,
+      6,
+      "ends",
+      "reserved bits"
+    ],
+    [
+      "r10k",
+      128,
+      4,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "r10k",
+      128,
+      4,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "r10k",
+      128,
+      4,
+      "gradient",
+      "raw-unquantized"
+    ],
+    [
+      "r10k",
+      128,
+      4,
+      "gradient",
+      "reserved bits"
+    ],
+    [
+      "r10k",
+      128,
+      4,
+      "noise",
+      "truncated"
+    ],
+    [
+      "r10k",
+      128,
+      4,
+      "noise",
+      "trailing"
+    ],
+    [
+      "r10k",
+      128,
+      4,
+      "noise",
+      "raw-unquantized"
+    ],
+    [
+      "r10k",
+      128,
+      4,
+      "noise",
+      "reserved bits"
+    ],
+    [
+      "r10k",
+      128,
+      4,
+      "ends",
+      "truncated"
+    ],
+    [
+      "r10k",
+      128,
+      4,
+      "ends",
+      "trailing"
+    ],
+    [
+      "r10k",
+      128,
+      4,
+      "ends",
+      "raw-unquantized"
+    ],
+    [
+      "r10k",
+      128,
+      4,
+      "ends",
+      "reserved bits"
+    ],
+    [
+      "r10k",
+      129,
+      7,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "r10k",
+      129,
+      7,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "r10k",
+      129,
+      7,
+      "gradient",
+      "raw-unquantized"
+    ],
+    [
+      "r10k",
+      129,
+      7,
+      "gradient",
+      "reserved bits"
+    ],
+    [
+      "r10k",
+      129,
+      7,
+      "noise",
+      "truncated"
+    ],
+    [
+      "r10k",
+      129,
+      7,
+      "noise",
+      "trailing"
+    ],
+    [
+      "r10k",
+      129,
+      7,
+      "noise",
+      "raw-unquantized"
+    ],
+    [
+      "r10k",
+      129,
+      7,
+      "noise",
+      "reserved bits"
+    ],
+    [
+      "r10k",
+      129,
+      7,
+      "ends",
+      "truncated"
+    ],
+    [
+      "r10k",
+      129,
+      7,
+      "ends",
+      "trailing"
+    ],
+    [
+      "r10k",
+      129,
+      7,
+      "ends",
+      "raw-unquantized"
+    ],
+    [
+      "r10k",
+      129,
+      7,
+      "ends",
+      "reserved bits"
+    ],
+    [
+      "r10k",
+      1920,
+      3,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "r10k",
+      1920,
+      3,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "r10k",
+      1920,
+      3,
+      "gradient",
+      "raw-unquantized"
+    ],
+    [
+      "r10k",
+      1920,
+      3,
+      "gradient",
+      "reserved bits"
+    ],
+    [
+      "r10k",
+      1920,
+      3,
+      "noise",
+      "truncated"
+    ],
+    [
+      "r10k",
+      1920,
+      3,
+      "noise",
+      "trailing"
+    ],
+    [
+      "r10k",
+      1920,
+      3,
+      "noise",
+      "raw-unquantized"
+    ],
+    [
+      "r10k",
+      1920,
+      3,
+      "noise",
+      "reserved bits"
+    ],
+    [
+      "r10k",
+      1920,
+      3,
+      "ends",
+      "truncated"
+    ],
+    [
+      "r10k",
+      1920,
+      3,
+      "ends",
+      "trailing"
+    ],
+    [
+      "r10k",
+      1920,
+      3,
+      "ends",
+      "raw-unquantized"
+    ],
+    [
+      "r10k",
+      1920,
+      3,
+      "ends",
+      "reserved bits"
+    ],
+    [
+      "r10k",
+      320,
+      240,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "r10k",
+      320,
+      240,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "r10k",
+      320,
+      240,
+      "gradient",
+      "raw-unquantized"
+    ],
+    [
+      "r10k",
+      320,
+      240,
+      "gradient",
+      "reserved bits"
+    ],
+    [
+      "r10k",
+      320,
+      240,
+      "noise",
+      "truncated"
+    ],
+    [
+      "r10k",
+      320,
+      240,
+      "noise",
+      "trailing"
+    ],
+    [
+      "r10k",
+      320,
+      240,
+      "noise",
+      "raw-unquantized"
+    ],
+    [
+      "r10k",
+      320,
+      240,
+      "noise",
+      "reserved bits"
+    ],
+    [
+      "r10k",
+      320,
+      240,
+      "ends",
+      "truncated"
+    ],
+    [
+      "r10k",
+      320,
+      240,
+      "ends",
+      "trailing"
+    ],
+    [
+      "r10k",
+      320,
+      240,
+      "ends",
+      "raw-unquantized"
+    ],
+    [
+      "r10k",
+      320,
+      240,
+      "ends",
+      "reserved bits"
+    ],
+    [
+      "r10k",
+      0,
+      1,
+      "rgb48le"
+    ],
+    [
+      "r10k",
+      4097,
+      1,
+      "rgb48le"
+    ],
+    [
+      "r10k",
+      2,
+      2,
+      "rgb24"
+    ]
+  ]
+}
