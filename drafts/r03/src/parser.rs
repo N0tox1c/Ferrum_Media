@@ -321,7 +321,7 @@ impl ParserCatalog {
         use fm_core::registry::{Availability,Capability,MediaKind,Operation,Provider,RegistryBuilder};
         let mut b=RegistryBuilder::new();
         for (name,media,aliases) in [
-            ("aac",MediaKind::Audio,vec!["adts"]),("aac_latm",MediaKind::Audio,vec!["loas"]),("ac3",MediaKind::Audio,vec!["eac3"]),
+            ("aac",MediaKind::Audio,vec!["adts"]),("aac_latm",MediaKind::Audio,vec!["loas"]),("amr",MediaKind::Audio,vec!["amr_nb","amr_wb"]),("ac3",MediaKind::Audio,vec!["eac3"]),
             ("mpegaudio",MediaKind::Audio,vec!["mp1","mp2","mp3"]),
             ("mpegvideo",MediaKind::Video,vec!["mpeg2video"]),
             ("h264",MediaKind::Video,vec![]),("hevc",MediaKind::Video,vec![]),
@@ -340,6 +340,11 @@ impl ParserCatalog {
         let row=self.registry.select(name,media,Operation::Parse,Some(Provider::NativeRust))?;
         if row.id()!=format!("native.parser.{canonical}"){return Err(MediaError::new(ErrorKind::Unsupported,"wrong parser profile constructor"));}
         Ok(())
+    }
+    pub fn open_amr(&self,name:&str,s:StreamId,e:Epoch,band:crate::amr_parser63::Band,anchor:Option<i64>,b:MemoryBudget)->Result<crate::amr_parser63::Parser>{
+        self.check(name,fm_core::registry::MediaKind::Audio,"amr")?;
+        if name!="amr" && !matches!((name,band),("amr_nb",crate::amr_parser63::Band::Narrow)|("amr_wb",crate::amr_parser63::Band::Wide)){return Err(MediaError::new(ErrorKind::Unsupported,"AMR alias/band mismatch"));}
+        Ok(crate::amr_parser63::Parser::new(s,e,band,anchor,b))
     }
     pub fn open_latm(&self,name:&str,s:StreamId,e:Epoch,b:MemoryBudget)->Result<crate::aac_latm60::Parser>{
         self.check(name,fm_core::registry::MediaKind::Audio,"aac_latm")?;
@@ -462,7 +467,7 @@ mod registry_tests{
     use super::*;
     #[test]fn parser_catalog_is_typed_and_separate(){
         let c=ParserCatalog::new().unwrap();
-        assert_eq!(c.descriptors().len(),29);
+        assert_eq!(c.descriptors().len(),30);
         assert!(c.descriptors().iter().all(|x|x.operation()==fm_core::registry::Operation::Parse));
         let b=MemoryBudget::new(1024);
         assert!(c.open_av1("av1",StreamId(0),Epoch(0),b.clone()).is_ok());
@@ -474,6 +479,7 @@ mod registry_tests{
         assert!(c.descriptors().iter().any(|d|d.id()=="native.parser.aac_latm"));
         assert!(c.descriptors().iter().any(|d|d.id()=="native.parser.dnxhd"));
         assert!(c.descriptors().iter().any(|d|d.id()=="native.parser.webp"));
+        assert!(c.descriptors().iter().any(|d|d.id()=="native.parser.amr"));
         assert!(c.open_prores("prores",StreamId(0),Epoch(0),b.clone()).is_ok());
         assert!(c.open_jpeg2000("jpeg2000",StreamId(0),Epoch(0),b.clone()).is_ok());
         assert!(c.open_h261("h261",StreamId(0),Epoch(0),b.clone()).is_ok());

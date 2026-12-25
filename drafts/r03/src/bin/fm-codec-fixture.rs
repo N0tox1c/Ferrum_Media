@@ -226,6 +226,12 @@ fn run_audio_sequence(codec:&str,rate:u32,channels:u16)->Result<Vec<u8>> {
     Ok(output)
 }
 fn run(args:&[String])->Result<Vec<u8>> {
+    if args.len()==4 && args[0]=="fraps-huff-decode63" {
+        use fm_core::layout::PixelId;
+        let format=match args[1].as_str(){"bgr24"=>PixelId::Bgr24,"yuv420p"=>PixelId::Yuv420p8,_=>return Err(invalid("Fraps compressed format"))};
+        let shape=fm_r03_draft::video::VideoShape{width:args[2].parse().map_err(|_|invalid("Fraps width"))?,height:args[3].parse().map_err(|_|invalid("Fraps height"))?,format};
+        return fm_r03_draft::fraps_huff63::fixture(shape,&read_bound(fm_r03_draft::MAX_CODED_VIDEO_BYTES)?);
+    }
     if args.len()==3 && args[0]=="cscd-temporal-encode62"{
         let s=fm_r03_draft::video::VideoShape{width:args[1].parse().map_err(|_|invalid("CSCD width"))?,height:args[2].parse().map_err(|_|invalid("CSCD height"))?,format:fm_core::layout::PixelId::Bgr24};
         return fm_r03_draft::cscd_encode62::fixture(s,&read_bound(64*1024*1024)?);
@@ -792,6 +798,14 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad RoQ PTS"))?;
         return fm_r03_draft::roq_dpcm52::fixture(rate,channels,pts,&read_bound(fm_r03_draft::roq_dpcm52::MAX_FIXTURE_BYTES)?);
     }
+    if args.len()==6&&matches!(args[0].as_str(),"dvd-pcm-decode63"|"dvd-pcm-encode63"){
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad DVD LPCM rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad DVD LPCM channels"))?;
+        let bits=args[3].parse::<u8>().map_err(|_|invalid("bad DVD LPCM bits"))?;
+        let pts=args[4].parse::<i64>().map_err(|_|invalid("bad DVD LPCM PTS"))?;
+        let frames=args[5].parse::<usize>().map_err(|_|invalid("bad DVD LPCM frames"))?;
+        return fm_r03_draft::dvd_pcm63::fixture(rate,channels,bits,pts,frames,&read_bound(fm_r03_draft::dvd_pcm63::MAX_FIXTURE_BYTES)?,args[0]=="dvd-pcm-encode63");
+    }
     if args.len()==5&&matches!(args[0].as_str(),"bluray-pcm-decode62"|"bluray-pcm-encode62"){
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad LPCM rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad LPCM channels"))?;
@@ -1209,6 +1223,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
         return fm_r03_draft::hevc_b32::fixture_decode(w,h,n,&read_bound(16*1024*1024)?);
     }
+    if args.len()==4&&args[0]=="vp8-altref-decode63"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        return fm_r03_draft::vp8_altref_decode63::fixture(w,h,n,&read_bound(16*1024*1024)?);
+    }
+
     if args.len()==4&&args[0]=="vp8-altref-reconstruct62"{
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
@@ -1241,6 +1262,11 @@ fn run(args:&[String])->Result<Vec<u8>> {
     if args==["av1-frame-merge45"]{return fm_r03_draft::av1_merge45::fixture(&read_bound(16*1024*1024)?);}
     if args==["vp9-superframe-merge"]{
         return fm_r03_draft::vp9_merge30::fixture(&read_bound(16*1024*1024)?);
+    }
+    if args.len()==3&&args[0]=="amr-parse63"{
+        let band=match args[1].as_str(){"nb"=>fm_r03_draft::amr_parser63::Band::Narrow,"wb"=>fm_r03_draft::amr_parser63::Band::Wide,_=>return Err(invalid("bad AMR band"))};
+        let chunk=args[2].parse::<usize>().map_err(|_|invalid("bad AMR parser chunk"))?;
+        return fm_r03_draft::amr_parser63::fixture(band,chunk,&read_bound(16*1024*1024)?);
     }
     if args.len()==2&&args[0]=="webp-parse62"{
         let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad WebP parser chunk"))?;

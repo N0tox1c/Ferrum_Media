@@ -1,0 +1,45 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -1258,6 +1258,8 @@
+     resv_frames_pcm: Vec<(FrameHeader, Vec<Vec<f32>>)>,
+     assembler: encode::bitstream::Assembler,
+     vbr_banked: usize,
++    // Fractional CBR frame bytes carried across all serial audio submissions.
++    cbr_padding_accum: u64,
+     eof: bool,
+ }
+ 
+@@ -1512,7 +1514,7 @@
+             // lookahead on the dynamic clip (vocal@128 −0.156 vs −0.205) — the 511 B
+             // bank is a short-term smoother, so a LOCAL demand signal fits it better;
+             // and causal is streaming-friendly (no full-file PCM buffer). See tune-quality.
+-            self.resv_lookahead = crate::tuning("MP3_RESV_LOOKAHEAD").is_ok_and(|v| v != "0");
++            self.resv_lookahead = sample_rate != 44100 && crate::tuning("MP3_RESV_LOOKAHEAD").is_ok_and(|v| v != "0");
+         }
+         // Cannot fail: the block above either found `Some` or assigned it (an
+         // unsupported rate returns `Err` from `encoder_header` before this).
+@@ -1730,6 +1732,7 @@
+                     && threads > 1
+                     && !cfg!(target_arch = "wasm32")
+                     && self.reservoir
++                    && header.sample_rate != 44100
+                     && !self.resv_lookahead
+                     && samples >= header.version.samples_per_frame() =>
+             {
+@@ -1805,6 +1808,16 @@
+                 &self.pcm[nch - 1][off..off + spf],
+             ];
+             let block = &block[..nch];
++            // MPEG-1 Layer III CBR at 44.1 kHz has fractional byte slots.
++            // Supply the actual padding bit before reservoir budgeting/packing,
++            // not after the bytes are emitted (main_data_begin depends on it).
++            let mut header = header.clone();
++            if self.quality.is_none() && header.sample_rate == 44100 {
++                let rate = u64::from(header.sample_rate);
++                self.cbr_padding_accum += (144_000 * u64::from(header.bitrate_kbps)) % rate;
++                header.padding = self.cbr_padding_accum >= rate;
++                if header.padding {self.cbr_padding_accum -= rate;}
++            }
+             if self.reservoir && self.resv_lookahead {
+                 // Lookahead: buffer PCM; analyse-all + allocate + assemble at
+                 // flush. This path must OWN the frame, so it alone copies.

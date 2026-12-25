@@ -147,7 +147,7 @@ def main():
                           'decoded_samples_per_channel':count*SPF,'snr_db':metrics,'interior_silence_rms':silence_rms,'source_sha256':sha(raw),
                           'coded_sha256':sha(coded),'decoded_sha256':sha(decoded),'transcript_sha256':sha(t)})
         for tag,r,ch,p,raw in (
-            ('rate',44100,1,0,bytes(2304)),('channels',RATE,3,0,bytes(6912)),
+            ('rate',22050,1,0,bytes(2304)),('channels',RATE,3,0,bytes(6912)),
             ('partial',RATE,2,0,bytes(4607)),('short',RATE,1,0,bytes(2302)),
             ('over-limit',RATE,1,0,bytes(2*96001)),('timestamp-underflow',RATE,1,-2**63,bytes(2304))):
             run([fm,'mp3-sequence-encode',r,ch,p],raw,success=False)

@@ -42,6 +42,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     s302m_hires56::register(&mut b,budget)?;
     s302m55::register(&mut b,budget)?;
     bluray_pcm62::register(&mut b,budget)?;
+    dvd_pcm63::register(&mut b,budget)?;
     dfpwm54::register(&mut b,budget)?;
     wady_60::register(&mut b,budget)?;
     sol_61::register(&mut b,budget)?;
@@ -95,6 +96,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     qtrle_encode59::register(&mut b,budget)?;
     cscd_temporal61::register(&mut b,budget)?;
     cscd_encode62::register(&mut b,budget)?;
+    fraps_huff63::register(&mut b,budget)?;
     ffvhuff44::register(&mut b,budget)?;
     ffvhuff10_45::register(&mut b,budget)?;
     ffvhuff_pred48::register(&mut b,budget)?;
@@ -111,6 +113,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     h264_decode09::register(&mut b,budget)?;
     h264_sequence_decode12::register(&mut b,budget)?;
     vp9_sequence12::register(&mut b,budget)?;
+    vp8_altref_decode63::register(&mut b,budget)?;
     vp8_altref_encode62::register(&mut b,budget)?;
     vp9_altref_encode61::register(&mut b,budget)?;
     vp9_temporal_decode32::register(&mut b,budget)?;
@@ -245,6 +248,7 @@ pub mod roq_dpcm52;
 pub mod s302m_hires56;
 pub mod s302m55;
 pub mod bluray_pcm62;
+pub mod dvd_pcm63;
 pub mod dfpwm54;
 pub mod wady_60;
 pub mod sol_61;
@@ -290,6 +294,7 @@ pub mod qtrle_encode59;
 pub mod cscd60;
 pub mod cscd_temporal61;
 pub mod cscd_encode62;
+pub mod fraps_huff63;
 pub mod cljr_encode55;
 pub mod legacy_video56;
 pub mod v210x23;
@@ -373,6 +378,7 @@ pub mod prores_bsf32;
 pub mod vp9_temporal_decode32;
 pub mod vp9_altref_encode61;
 pub mod vp8_altref_encode62;
+pub mod vp8_altref_decode63;
 pub mod hevc_b32;
 pub mod mpeg4_ipb32;
 pub mod jpeg2000_32;
@@ -472,3 +478,5 @@ pub mod aac_latm60;
 pub mod dnxhd_parser61;
 
 pub mod webp_parser62;
+
+pub mod amr_parser63;

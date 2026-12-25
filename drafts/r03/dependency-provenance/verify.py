@@ -1,6 +1,7 @@
 """Offline vendoring/patch integrity check. From any cwd: python3 .../verify.py."""
 from hashlib import sha256
 import json
+import difflib
 from pathlib import Path
 import tomllib
 
@@ -84,7 +85,39 @@ def verify():
     must(wave33["prior_lock_sha256"] == wave32["lock_sha256"], "wave33 previous lock digest differs")
     wave38 = json.loads((base / "wave38-vendor.json").read_text())
     must(wave38["prior_lock_sha256"] == wave33["lock_sha256"], "wave38 previous lock digest differs")
-    must(h(root / "Cargo.lock") == wave38["lock_sha256"], "wave38 current lock digest differs")
+    mp3 = json.loads((base / "wave63-mp3-patch.json").read_text())
+    must(mp3["prior_lock_sha256"] == wave38["lock_sha256"], "Wave63 previous lock digest differs")
+    must(h(root / "Cargo.lock") == mp3["lock_sha256"], "Wave63 current lock digest differs")
+    must((mp3["name"], mp3["version"], mp3["package_path"]) == ("rusty_mp3", "1.7.0", "patches/rusty_mp3"), "Wave63 package identity")
+    row = next(r for r in packages if (r["name"], r["version"]) == (mp3["name"], mp3["version"]))
+    must(not row["locked_registry"] and mp3["archive_sha256"] == row["registry_archive_sha256"] and mp3["vendor_manifest_sha256"] == row["vendor_manifest_sha256"], "Wave63 pristine provenance")
+    # Prove the only lock-byte change was the removal of this exact registry
+    # source/checksum pair; the earlier lock digest binds every other byte.
+    fields = mp3["removed_lock_fields"]
+    must(fields == {"source":"registry+https://github.com/rust-lang/crates.io-index", "checksum":mp3["archive_sha256"]}, "Wave63 lock fields")
+    lock_text = (root / "Cargo.lock").read_text()
+    local_row = 'name = "rusty_mp3"\nversion = "1.7.0"\n'
+    reg_row = local_row + f'source = "{fields["source"]}"\nchecksum = "{fields["checksum"]}"\n'
+    must(lock_text.count(local_row) == 1 and sha256(lock_text.replace(local_row, reg_row).encode()).hexdigest() == mp3["prior_lock_sha256"], "Wave63 exact registry-to-local lock delta")
+    must(tomllib.loads((root / "Cargo.toml").read_text())["patch"]["crates-io"]["rusty_mp3"] == {"path":mp3["package_path"]}, "Wave63 Cargo patch mapping")
+    vendor = root / "vendor" / "rusty_mp3-1.7.0"
+    patched = root / mp3["package_path"]
+    changed = mp3["changed_files"]
+    must([f["path"] for f in changed] == ["src/lib.rs"], "Wave63 changed paths")
+    f = changed[0]
+    must(h(vendor / f["path"]) == f["pristine_sha256"] and h(patched / f["path"]) == f["sha256"], "Wave63 changed file receipt")
+    exact_diff = "".join(difflib.unified_diff((vendor/f["path"]).read_text().splitlines(keepends=True),
+                   (patched/f["path"]).read_text().splitlines(keepends=True),
+                   fromfile="a/src/lib.rs", tofile="b/src/lib.rs")).encode()
+    diff_path = root / "patches" / "rusty_mp3.strict.diff"
+    must(diff_path.read_bytes() == exact_diff and h(diff_path) == mp3["strict_diff_sha256"], "Wave63 exact pristine diff")
+    vendor_src = {f.relative_to(vendor).as_posix() for f in (vendor/"src").rglob("*") if f.is_file()}
+    patch_src = {f.relative_to(patched).as_posix() for f in (patched/"src").rglob("*") if f.is_file()}
+    must(vendor_src == patch_src, "Wave63 pristine source inventory")
+    for path in patch_src - {"src/lib.rs"}:
+        must(h(vendor/path) == h(patched/path), "Wave63 unexpected source change " + path)
+    for path in ("Cargo.toml", "Cargo.toml.orig", "LICENSE", "LICENSE-libm.txt", "README.md", "UNSAFE.md"):
+        must(h(vendor/path) == h(patched/path), "Wave63 unexpected upstream metadata change " + path)
     patch_map = {p["name"]: p for p in wave21["local_patch_admissions"] + wave21["local_patch_updates"]}
     for patch in wave23["local_patch_updates"]:
         old = patch_map.get(patch["name"])
@@ -125,7 +158,7 @@ def verify():
         for path in r["intentional_omissions"]:
             must(not (root / "vendor" / name / path).exists() and not (extra / path).exists(),
                  name + " excluded file present")
-    print(f"Verified {len(live)} locked registry packages, 10 pristine upstreams (AAC decode, WebP, Opus, HEVC, AAC encode, AV1 decode, FFV1, AC3, JPEG, AVC decode), registry extras, "
+    print(f"Verified {len(live)} locked registry packages, 11 pristine upstreams (AAC decode, WebP, Opus, HEVC, AAC encode, AV1 decode, FFV1, AC3, JPEG, AVC decode, MP3), registry extras, "
           f"local patch and {len(omitted)} declared non-product exclusions.")
 
 if __name__ == "__main__":

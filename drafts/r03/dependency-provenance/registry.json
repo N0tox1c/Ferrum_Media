@@ -3662,7 +3662,7 @@
       "LICENSE",
       "LICENSE-libm.txt"
     ],
-    "locked_registry": true,
+    "locked_registry": false,
     "name": "rusty_mp3",
     "proc_macro": false,
     "registry_archive_sha256": "b1bb87dc727fcee22c4ff325b07a021b6892967095fbc950ce37649d406e0a04",

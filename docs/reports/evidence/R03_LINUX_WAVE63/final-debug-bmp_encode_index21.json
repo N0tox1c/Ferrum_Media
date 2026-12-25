@@ -1,0 +1,97 @@
+{
+  "status": "PASS_BOUNDED",
+  "candidate_sha256": "020616d692b4687b58a5b4cf0befe72e9af45fdf376b0eead23aaf3f77f42202",
+  "reference_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "reference_version": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "passed": 8,
+  "cases": [
+    {
+      "width": 129,
+      "height": 3,
+      "bits": 1,
+      "compression": 0,
+      "colors": 2,
+      "components": 1161,
+      "native_bytes": 122,
+      "canonical_bytes": 1218,
+      "raster_sha256": "8fb70c7176c28d9b51c4c5d0ee4939b71368f5f2ce2839705ec4a4e573a7bfa4"
+    },
+    {
+      "width": 129,
+      "height": 3,
+      "bits": 4,
+      "compression": 0,
+      "colors": 9,
+      "components": 1161,
+      "native_bytes": 294,
+      "canonical_bytes": 1218,
+      "raster_sha256": "cf9ddfb1d5895c69fd1e252bb64a63f9416c8bc809739eba7d24f81b96073c9d"
+    },
+    {
+      "width": 129,
+      "height": 3,
+      "bits": 8,
+      "compression": 0,
+      "colors": 40,
+      "components": 1161,
+      "native_bytes": 610,
+      "canonical_bytes": 1218,
+      "raster_sha256": "34e774920b6e3dff1d5a0f423744b4ad34b0698ada48d5890ce6d0facafe56ca"
+    },
+    {
+      "width": 257,
+      "height": 5,
+      "bits": 8,
+      "compression": 0,
+      "colors": 256,
+      "components": 3855,
+      "native_bytes": 2378,
+      "canonical_bytes": 3914,
+      "raster_sha256": "3882e41a2cbdb62477ccc5e0773b957b296de5ce9b32c1818fc2c17be4ca0c94"
+    },
+    {
+      "width": 257,
+      "height": 2,
+      "bits": 24,
+      "compression": 0,
+      "colors": 257,
+      "components": 1542,
+      "native_bytes": 1598,
+      "canonical_bytes": 1598,
+      "raster_sha256": "9b1f051eecb0badf06cbb223d6141bd4c6b4cd66cf928e1439f9dc26b2ecf535"
+    },
+    {
+      "width": 1,
+      "height": 1,
+      "bits": 24,
+      "compression": 0,
+      "colors": 1,
+      "components": 3,
+      "native_bytes": 58,
+      "canonical_bytes": 58,
+      "raster_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c"
+    },
+    {
+      "width": 129,
+      "height": 3,
+      "bits": 8,
+      "compression": 1,
+      "colors": 1,
+      "components": 1161,
+      "native_bytes": 72,
+      "canonical_bytes": 1218,
+      "raster_sha256": "1fc01311ae66f7800d151b2f9d68097f3874a8ff1c490b7a94ffeca4aa0df9ce"
+    },
+    {
+      "width": 520,
+      "height": 3,
+      "bits": 8,
+      "compression": 1,
+      "colors": 11,
+      "components": 4680,
+      "native_bytes": 160,
+      "canonical_bytes": 4734,
+      "raster_sha256": "9fa5c95f72571fdee7535b575fec3ed9f0097641bbe565a45787bb93bef61126"
+    }
+  ]
+}

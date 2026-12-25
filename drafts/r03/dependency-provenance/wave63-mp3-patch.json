@@ -1,0 +1,21 @@
+{
+  "archive_sha256": "b1bb87dc727fcee22c4ff325b07a021b6892967095fbc950ce37649d406e0a04",
+  "changed_files": [
+    {
+      "path": "src/lib.rs",
+      "pristine_sha256": "019a410a7f240c8a6f76f0aacc85a83eaffe1101ad21c6a670b1966d5c59dfa9",
+      "sha256": "e46b7ba237a074feeaae830a5a1409a87dfacda8ac87c0527fe2e28ffb601744"
+    }
+  ],
+  "lock_sha256": "4abec0ba398f06106817a901409988a8e84b81c0be2a6f6fd177634cae953c31",
+  "name": "rusty_mp3",
+  "package_path": "patches/rusty_mp3",
+  "prior_lock_sha256": "a4d5b960eab28777341c4e92ecd889c6bc66b527c1fefac0ed01d5e46f1fecf4",
+  "removed_lock_fields": {
+    "checksum": "b1bb87dc727fcee22c4ff325b07a021b6892967095fbc950ce37649d406e0a04",
+    "source": "registry+https://github.com/rust-lang/crates.io-index"
+  },
+  "strict_diff_sha256": "6e75126d2cdecda4dcb002f173b0a10020b64fb7274f7abce56f2ce56163a91e",
+  "vendor_manifest_sha256": "a26292c6519e1beb7ac8b04292dfe5a96cf2be7b8455471c449973768d9e1dd2",
+  "version": "1.7.0"
+}

@@ -70,3 +70,5 @@ oxideav-ac3 = { path = "patches/oxideav-ac3" }
 jpeg-decoder = { path = "patches/jpeg-decoder" }
 
 rusty_h264-decoder = { path = "patches/rusty_h264-decoder" }
+
+rusty_mp3 = { path = "patches/rusty_mp3" }

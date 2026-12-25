@@ -966,3 +966,17 @@ debug/release each 653/653 R03 Rust tests, 19,979/19,979 checks
 (7,545 groups +12,434 separately counted rejects); independent audit
 PASS in scoped checks. Full R03 OPEN.
 See [Wave62 report](docs/reports/R03_PREPARATION_62.md).
+
+### R03 mainstream and professional codec wave 63 (isolated)
+
+298 mapped FFmpeg codec directions / 411 registered native profiles
+(300 unique native directions including PSX and CSCD E extensions),
+30 parser and 34 BSF. DVD LPCM 16/24-bit D/E (+2 mapped directions),
+MP3 44.1kHz CBR128 with fractional padding (same-version audited
+rusty_mp3 patch), Fraps compressed Huffman v2–5 D, registered
+VP8 ALTREF temporal D, AMR-NB/WB framing parser (+1).
+Core/prior MP4 clip unchanged. Linux debug/release each 659/659
+R03 Rust tests, 20,751/20,751 checks (7,708 groups +13,043 separately
+counted rejects); independent audit PASS, exact zero-fuzz MP3 patch
+replay and lock chain verified. Full R03 OPEN.
+See [Wave63 report](docs/reports/R03_PREPARATION_63.md).

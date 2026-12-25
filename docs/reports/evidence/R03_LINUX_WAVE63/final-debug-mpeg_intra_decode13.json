@@ -1,0 +1,109 @@
+{
+  "result": "PASS",
+  "profile": "I-frame table-zero short VLCs and escape; one slice per macroblock row",
+  "passed": 10,
+  "cases": [
+    {
+      "codec": "mpeg1video",
+      "kind": "flat",
+      "width": 16,
+      "height": 16,
+      "peak_error": 0,
+      "coded_sha256": "81a5efef36a9d75e496be62cafb9685be76ea6bdb84d3f9d2a7a7f580c31435a",
+      "decoded_sha256": "babd661a5510afd4d94d0bbaedadd77649c2f2629651c28f528e8a9deea86e38",
+      "oracle_sha256": "babd661a5510afd4d94d0bbaedadd77649c2f2629651c28f528e8a9deea86e38"
+    },
+    {
+      "codec": "mpeg1video",
+      "kind": "external-ac",
+      "width": 32,
+      "height": 32,
+      "peak_error": 0,
+      "coded_sha256": "dcfc78480ec85336851359499c98ca8a9e6bfd300c50a643239f3136a8fa26ab",
+      "decoded_sha256": "695e57d2acd472af694c8550425a8304fef099050c3a78df5d990a441b514e28",
+      "oracle_sha256": "695e57d2acd472af694c8550425a8304fef099050c3a78df5d990a441b514e28"
+    },
+    {
+      "codec": "mpeg1video",
+      "kind": "frozen-external-ac",
+      "width": 32,
+      "height": 32,
+      "peak_error": 0,
+      "coded_sha256": "dcfc78480ec85336851359499c98ca8a9e6bfd300c50a643239f3136a8fa26ab",
+      "decoded_sha256": "695e57d2acd472af694c8550425a8304fef099050c3a78df5d990a441b514e28",
+      "oracle_sha256": "695e57d2acd472af694c8550425a8304fef099050c3a78df5d990a441b514e28"
+    },
+    {
+      "codec": "mpeg1video",
+      "kind": "escape-noise",
+      "width": 80,
+      "height": 64,
+      "peak_error": 1,
+      "coded_sha256": "1cfe8ecfae5f4c4f7775974084aca6428b9592ec2105fe4276184661b7c8a2e4",
+      "decoded_sha256": "61e9c01c851fea3bca44036342bffed3621766179e55b17b4343dd240e87d059",
+      "oracle_sha256": "d1809206f828538ad2f5777c313eb1eb32d1b99fb436510e3f79be9de840b677"
+    },
+    {
+      "codec": "mpeg1video",
+      "kind": "escape-large",
+      "width": 256,
+      "height": 256,
+      "peak_error": 1,
+      "coded_sha256": "b2e23bebefbac0c7246a6514b3eeb2c8f7ee076b73c9e801850a26cce63cccfc",
+      "decoded_sha256": "407a130c881cf6370472df14c9b0403adae123b43a27f3e25249104b20f75806",
+      "oracle_sha256": "3aa5c5f7e44516ec04954edba8bba5f1fc5e56ba6a7143337baf6023d40816f8"
+    },
+    {
+      "codec": "mpeg2video",
+      "kind": "flat",
+      "width": 16,
+      "height": 16,
+      "peak_error": 0,
+      "coded_sha256": "eb100d9793bb8b35d4e69a4c445fb60d875b6df869b3bf758eda3f26b11ad6e2",
+      "decoded_sha256": "babd661a5510afd4d94d0bbaedadd77649c2f2629651c28f528e8a9deea86e38",
+      "oracle_sha256": "babd661a5510afd4d94d0bbaedadd77649c2f2629651c28f528e8a9deea86e38"
+    },
+    {
+      "codec": "mpeg2video",
+      "kind": "external-ac",
+      "width": 32,
+      "height": 32,
+      "peak_error": 0,
+      "coded_sha256": "a05f5bceeddf7709ba2436b7a8feafb3b12208e4dfac4d65bbd2525b01eed10c",
+      "decoded_sha256": "949be167008e79fcc31270fd9bf87b392b153cf7e71e728a6874628e6ec40c03",
+      "oracle_sha256": "949be167008e79fcc31270fd9bf87b392b153cf7e71e728a6874628e6ec40c03"
+    },
+    {
+      "codec": "mpeg2video",
+      "kind": "frozen-external-ac",
+      "width": 32,
+      "height": 32,
+      "peak_error": 0,
+      "coded_sha256": "a05f5bceeddf7709ba2436b7a8feafb3b12208e4dfac4d65bbd2525b01eed10c",
+      "decoded_sha256": "949be167008e79fcc31270fd9bf87b392b153cf7e71e728a6874628e6ec40c03",
+      "oracle_sha256": "949be167008e79fcc31270fd9bf87b392b153cf7e71e728a6874628e6ec40c03"
+    },
+    {
+      "codec": "mpeg2video",
+      "kind": "escape-noise",
+      "width": 80,
+      "height": 64,
+      "peak_error": 1,
+      "coded_sha256": "a3dd54c710349ed8d7e16b2780f06e7bbd622aac6935c0f95e9161c2d657ace7",
+      "decoded_sha256": "4f0d9c907b8a5dadbb631437bcf2f64d4984617edc64ecf1f8271aa32695c2aa",
+      "oracle_sha256": "11e43c34e565f1c20fe66bd86adebc4847b89de0c309e2a8edd5a3ff425f04e6"
+    },
+    {
+      "codec": "mpeg2video",
+      "kind": "escape-large",
+      "width": 256,
+      "height": 256,
+      "peak_error": 1,
+      "coded_sha256": "a40587f68a0db1135d38f0c915d9c22113b8f6a9d2bb47b110ad3cca4f0347e4",
+      "decoded_sha256": "feffaa79cf5d61347a487085d43748c596d9ca7fc94ca9cd4e9e2f0cfa28c569",
+      "oracle_sha256": "46b8081b9c3d87dda5586930c4ba9e65e182adc32d79d0eb831cf8654a6ffe3b"
+    }
+  ],
+  "ffmpeg_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "candidate_sha256": "020616d692b4687b58a5b4cf0befe72e9af45fdf376b0eead23aaf3f77f42202"
+}

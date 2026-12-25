@@ -1,4 +1,4 @@
-//! Finite MPEG-1 Layer III CBR encode profile; 32/48 kHz mono/stereo signed
+//! Finite MPEG-1 Layer III CBR encode profile; 32/44.1/48 kHz mono/stereo signed
 //! packed PCM, 128 kb/s; no resampling, container muxing, or VBR.
 //! The pinned independent Rust encoder supplies transform/quantization and
 //! reservoir coding. Its leading Info tag is a muxer record, not audio;
@@ -24,6 +24,8 @@ const BITRATE:u16=128;
 const MAX_INPUT_BLOCK:usize=8192;
 const MAX_FRAMES:usize=(MAX_SAMPLES+1057+SPF-1)/SPF;
 fn frame_bytes(rate:u32)->usize { 144*usize::from(BITRATE)*1000/rate as usize }
+fn frame_remainder(rate:u32)->usize { 144*usize::from(BITRATE)*1000%rate as usize }
+fn padded(rate:u32,i:usize)->bool { let r=rate as usize;let rem=frame_remainder(rate);((i+1)*rem/r) != (i*rem/r) }
 const LEADING:usize=1057; // backend ENCODER_DELAY=528 + DECODER_DELAY=529
 const ADMISSION_QUOTA:usize=2*1024*1024; // conservative preflight only; not allocator accounting
 
@@ -41,7 +43,7 @@ fn probe(c:&OpenConfig)->Option<(u32,u16)>{
         s.codec_tag().is_some()||!s.metadata().is_empty()||!s.side_data().is_empty(){return None}
     let p=s.params()?;let MediaParams::Audio(a)=&p.media else{return None};
     let ch=a.channels?;let rate=a.sample_rate_hz?;
-    if !matches!(rate,32000|48000)||s.time_base()!=Some(clock(rate)){return None}
+    if !matches!(rate,32000|44100|48000)||s.time_base()!=Some(clock(rate)){return None}
     if p.coding!=Default::default()||
        a.sample_id!=Some(SampleId::S16Le)||a.packing!=Some(SamplePacking::Interleaved){return None}
     layout(ch)?;Some((rate,ch))
@@ -49,22 +51,22 @@ fn probe(c:&OpenConfig)->Option<(u32,u16)>{
 fn backend()->rusty_mp3::Mp3Encoder{
     rusty_mp3::Mp3Encoder::new(rusty_mp3::Mp3EncoderConfig{bitrate_kbps:BITRATE.into(),vbr_quality:None})
 }
-fn checked_header(bytes:&[u8],rate:u32,ch:u16)->Result<MpegAudioHeader>{
+fn checked_header(bytes:&[u8],rate:u32,ch:u16,padded:bool)->Result<MpegAudioHeader>{
     let h=MpegAudioHeader::parse(bytes)?;
     if h.version!=MpegVersion::Mpeg1||h.channels!=ch||h.sample_rate!=rate||
-       h.bitrate_kbps!=BITRATE||h.has_crc||h.padding||h.frame_bytes!=frame_bytes(rate)||
-       bytes.len()!=frame_bytes(rate)||h.samples_per_frame!=SPF as u16 {
+       h.bitrate_kbps!=BITRATE||h.has_crc||h.padding!=padded||h.frame_bytes!=frame_bytes(rate)+usize::from(padded)||
+       bytes.len()!=frame_bytes(rate)+usize::from(padded)||h.samples_per_frame!=SPF as u16 {
         return Err(internal("MP3 backend emitted a frame outside negotiated CBR profile"))
     }
     Ok(h)
 }
 fn read_32(b:&[u8])->Result<usize>{Ok(u32::from_be_bytes(b.try_into().map_err(|_|internal("MP3 Info extent"))?) as usize)}
 fn validate_tag(tag:&[u8],rate:u32,ch:u16,n:usize,count:usize)->Result<usize>{
-    checked_header(tag,rate,ch)?;
+    checked_header(tag,rate,ch,false)?;
     let start=4+if ch==1{17}else{32};
     let info=tag.get(start..).ok_or_else(||internal("MP3 Info tag absent"))?;
     if info.get(..4)!=Some(b"Info")||read_32(&info[4..8])?!=15||
-       read_32(&info[8..12])?!=count||read_32(&info[12..16])?!=(count+1)*frame_bytes(rate)||
+       read_32(&info[8..12])?!=count||read_32(&info[12..16])?!=(count+1)*frame_bytes(rate)+count*frame_remainder(rate)/rate as usize||
        info.get(120..129)!=Some(b"LAMErusty") {
         return Err(internal("MP3 Info tag frame/byte totals or marker mismatch"))
     }
@@ -106,7 +108,7 @@ impl Session {
         let first=anchor.checked_sub(LEADING as i64).ok_or(limit("MP3 priming timestamp overflow"))?;
         for i in 0..count {
             let bytes=self.enc.next_packet().map_err(|_|internal("MP3 backend truncated drain"))?;
-            checked_header(&bytes,self.rate,self.ch)?;
+            checked_header(&bytes,self.rate,self.ch,padded(self.rate,i))?;
             let side=&bytes[4..];
             let reservoir=(u16::from(side[0])<<1)|u16::from(side[1]>>7);
             if i==0&&reservoir!=0 {return Err(internal("MP3 first audio frame references missing reservoir"))}
@@ -199,7 +201,7 @@ pub fn fixture_encode(rate:u32,ch:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{
     use fm_core::codec::{Encoder,PushOutcome};
     use fm_core::provider::Instance;
     use fm_core::side_semantics::{inspect_skip_samples_v1,SkipLookup};
-    if !matches!(rate,32000|48000)||layout(ch).is_none(){return Err(unsupported("MP3 fixture profile"))}
+    if !matches!(rate,32000|44100|48000)||layout(ch).is_none(){return Err(unsupported("MP3 fixture profile"))}
     let stride=usize::from(ch)*2;
     if input.len()%stride!=0||!(MIN_SAMPLES..=MAX_SAMPLES).contains(&(input.len()/stride)){return Err(bad("MP3 fixture sample extent"))}
     let budget=MemoryBudget::new(8*1024*1024);
@@ -238,6 +240,26 @@ mod tests{
     use super::*;
     use fm_core::side_semantics::{inspect_skip_samples_v1,SkipLookup};
     fn make(ch:u16,pts:i64,n:usize,b:&MemoryBudget)->Frame{frame(b,RATE,ch,Epoch(0),pts,&vec![0;n*usize::from(ch)*2]).unwrap()}
+    #[test]fn cbr_fractional_cadence_and_parallel_fallback(){
+        let rate=44100;let ch=2u16;let n=56543usize;
+        let pcm:Vec<i16>=(0..n*usize::from(ch)).map(|i|((i.wrapping_mul(37)%16000)as i16)-8000).collect();
+        let data:Vec<u8>=pcm.iter().flat_map(|x|x.to_le_bytes()).collect();
+        let float:Vec<f32>=pcm.iter().map(|&x|f32::from(x)/32768.).collect();
+        fn serial(data:&[u8],block:usize,rate:u32,ch:u16)->Vec<u8>{
+            let mut e=backend();for b in data.chunks(block){e.push_pcm_s16le(b,ch,rate).unwrap();}
+            e.finish();let mut out=Vec::new();while let Ok(p)=e.next_packet(){out.extend(p);}out
+        }
+        let one=serial(&data,data.len(),rate,ch);
+        assert_eq!(one,serial(&data,333*4,rate,ch));
+        assert_eq!(one,backend().encode_f32_parallel(&float,ch,rate,4).unwrap());
+        let mut off=0;let mut index=0;
+        while off<one.len(){
+            let h=MpegAudioHeader::parse(&one[off..]).unwrap();
+            assert_eq!(h.padding,index!=0&&padded(rate,index-1));
+            off+=h.frame_bytes;index+=1;
+        }
+        assert_eq!(off,one.len());assert_eq!(index,(n+LEADING).div_ceil(SPF)+1);
+    }
     #[test]fn real_gapless_metadata_and_reset(){
         let b=MemoryBudget::new(8*1024*1024);let mut s=Session::new((RATE,1),b.clone());
         assert!(matches!(s.submit(&make(1,-100,1300,&b)).unwrap(),SubmitStatus::Accepted));
@@ -289,7 +311,7 @@ mod tests{
         assert!(probe(&config(RATE,3).unwrap()).is_none());assert_eq!(probe(&config(32000,2).unwrap()),Some((32000,2)));
         let opts=fm_core::options::Schema::new("rusty_mp3.mp3.cbr.encode",1,&[]).unwrap().resolve(&[]).unwrap();
         assert!(probe(&config(RATE,1).unwrap().with_options(opts)).is_none());
-        assert!(fixture_encode(44100,1,0,&[0;2304]).is_err());assert!(fixture_encode(RATE,1,0,&[0;2303]).is_err());
+        assert!(fixture_encode(22050,1,0,&[0;2304]).is_err());assert!(fixture_encode(RATE,1,0,&[0;2303]).is_err());
         assert!(fixture_encode(RATE,1,0,&vec![0;2*(MAX_SAMPLES+1)]).is_err());
         let out=fixture_encode(RATE,1,0,&[0;2304]).unwrap();assert_eq!(&out[..4],b"M3E1");
     }
