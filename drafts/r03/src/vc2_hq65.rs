@@ -7,9 +7,9 @@ use crate::video::VideoShape;use fm_core::{ErrorKind,MediaError,Result};use fm_c
 use oxideav_dirac::{parse_info::ParseInfo,sequence::{parse_sequence_header,PictureCodingMode,SequenceHeader},video_format::{ChromaFormat,ScanFormat},picture::decode_picture,wavelet::WaveletFilter,quant::{QuantMatrix,slice_quantisers,quant_factor,quant_offset},subband::{subband_dims,slice_band_order}};
 fn bad()->MediaError{MediaError::new(ErrorKind::InvalidData,"VC-2 HQ bounded packet/parameters")}
 fn cap()->MediaError{MediaError::new(ErrorKind::ResourceLimit,"VC-2 HQ bounds")}
-fn spec(s:VideoShape)->Option<(ChromaFormat,u32)>{
+pub(super) fn spec(s:VideoShape)->Option<(ChromaFormat,u32)>{
  if s.bytes().is_err()||s.width<16||s.height<16||s.width>1920||s.height>1080||s.width%2!=0||s.height%2!=0{return None}
- Some(match s.format{PixelId::Yuv420p8=>(ChromaFormat::Yuv420,8),PixelId::Yuv422p8=>(ChromaFormat::Yuv422,8),PixelId::Yuv444p8=>(ChromaFormat::Yuv444,8),PixelId::Yuv420p10Le=>(ChromaFormat::Yuv420,10),PixelId::Yuv422p10Le=>(ChromaFormat::Yuv422,10),_=>return None})
+ Some(match s.format{PixelId::Yuv420p8=>(ChromaFormat::Yuv420,8),PixelId::Yuv422p8=>(ChromaFormat::Yuv422,8),PixelId::Yuv444p8=>(ChromaFormat::Yuv444,8),PixelId::Yuv420p10Le=>(ChromaFormat::Yuv420,10),PixelId::Yuv422p10Le=>(ChromaFormat::Yuv422,10),PixelId::Yuv420p12Le=>(ChromaFormat::Yuv420,12),PixelId::Yuv444p12Le=>(ChromaFormat::Yuv444,12),_=>return None})
 }
 pub fn supported(s:VideoShape)->bool{spec(s).is_some()}
 struct Bits<'a>{b:&'a[u8],i:usize}

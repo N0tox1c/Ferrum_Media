@@ -45,7 +45,9 @@ const PLANAR: [Wire;5] = [
     Wire { codec:"pcm_s24le_planar", sample:SampleId::S24Le, reverse:false, flip_sign:false, planar:true },
     Wire { codec:"pcm_s32le_planar", sample:SampleId::S32Le, reverse:false, flip_sign:false, planar:true },
 ];
-const EXTRA: [Wire;14] = [
+const EXTRA: [Wire;16] = [
+    Wire { codec:"pcm_lxf", sample:SampleId::S32Le, reverse:false, flip_sign:false, planar:false },
+    Wire { codec:"pcm_sga", sample:SampleId::U8, reverse:false, flip_sign:false, planar:false },
     Wire { codec:"pcm_vidc", sample:SampleId::S16Le, reverse:false, flip_sign:false, planar:false },
     Wire { codec:"pcm_s24daud", sample:SampleId::S16Le, reverse:false, flip_sign:false, planar:false },
     Wire { codec:"pcm_s64be", sample:SampleId::S64Le, reverse:true, flip_sign:false, planar:false },
@@ -87,11 +89,13 @@ impl Format {
         let params = s.params()?;
         let MediaParams::Audio(a) = &params.media else { return None };
         let rate = a.sample_rate_hz.filter(|v| (1..=384_000).contains(v))?;
+        if (wire.codec=="pcm_sga" && !matches!(rate,8000|22050|44100|48000))
+            || (wire.codec=="pcm_lxf" && !matches!(rate,32000|44100|48000)) {return None;}
         let clock = s.time_base()?;
         let layout = match a.channels? {
             1 => ChannelLayout::Mono, 2 => ChannelLayout::Stereo, _ => return None,
         };
-        let bits_per_second = u64::from(rate) * layout.channels() as u64 * wire.coded_bytes() as u64 * 8;
+        let bits_per_second = u64::from(rate) * layout.channels() as u64 * if wire.codec=="pcm_lxf" {20} else {wire.coded_bytes() as u64 * 8};
         if a.sample_id != Some(sample) || a.packing != Some(SamplePacking::Interleaved)
             || (clock.num(), clock.den()) != (1,rate)
             || params.coding.profile.is_some() || params.coding.level.is_some()
@@ -103,6 +107,12 @@ impl Format {
     fn count(self, bytes: usize, coded:bool) -> Result<usize> {
         if bytes > MAX_PACKET_BYTES {
             return Err(MediaError::new(ErrorKind::ResourceLimit, "PCM block exceeds byte limit"));
+        }
+        if coded && self.wire.codec=="pcm_lxf" {
+            let group=5*self.layout.channels();
+            if bytes==0 || bytes%group!=0{return Err(invalid("LXF requires channel planes of whole 5-byte pairs"));}
+            if bytes/5*8>MAX_PACKET_BYTES{return Err(MediaError::new(ErrorKind::ResourceLimit,"LXF decoded block exceeds byte limit"));}
+            return Ok(bytes/group*2);
         }
         let stride = (if coded {self.wire.coded_bytes()} else {usize::from(self.sample.lane().bytes)}) * self.layout.channels();
         if bytes == 0 || bytes % stride != 0 { return Err(invalid("empty or incomplete PCM sample frame")); }
@@ -168,6 +178,27 @@ impl Format {
                 lane.copy_from_slice(&((u>>4) as u16).reverse_bits().to_le_bytes());
             }
             data=SharedBytes::copy_from_slice(budget,&raw[..len])?;
+        } else if self.wire.codec=="pcm_lxf" {
+            // Each channel plane contains pairs of little-endian 20-bit words.
+            // Expand by repeating the high 12 bits into the low 12 bits.
+            let ch=self.layout.channels();
+            let mut out=[0u8;MAX_PACKET_BYTES];
+            for (c,plane) in p.payload().as_slice().chunks_exact(samples/2*5).enumerate() {
+                for (pair,w) in plane.chunks_exact(5).enumerate() {
+                    let bits=u64::from_le_bytes([w[0],w[1],w[2],w[3],w[4],0,0,0]);
+                    for j in 0..2 {
+                        let v=((bits>>(20*j))&0xfffff) as u32;
+                        let at=((2*pair+j)*ch+c)*4;
+                        out[at..at+4].copy_from_slice(&((v<<12)|(v>>8)).to_le_bytes());
+                    }
+                }
+            }
+            data=SharedBytes::copy_from_slice(budget,&out[..samples*ch*4])?;
+        } else if self.wire.codec=="pcm_sga" {
+            // Sign-magnitude; both 0x00 and 0x80 represent silence.
+            for v in data.make_mut_in(budget)? {
+                let m=*v & 127; *v=if *v<128 {128+m} else {128-m};
+            }
         } else if self.wire.vidc() {
             let len=samples*self.layout.channels()*2;
             if len>MAX_PACKET_BYTES{return Err(MediaError::new(ErrorKind::ResourceLimit,"VIDC decoded block exceeds byte limit"))}
@@ -262,13 +293,13 @@ impl EncodeFactory for PcmFactory {
     }
 }
 
-/// Register fifty-three executable, independent rows. The caller should discard
+/// Register independent native PCM directions. The caller should discard
 /// the unfinished builder on any error. All encoder sessions share this budget.
 pub fn register(builder:&mut CatalogBuilder, budget:&MemoryBudget)->Result<()> {
     for wire in SampleId::ALL.into_iter().map(Wire::native).chain(EXTRA).chain(PLANAR) {
         let codec=wire.codec;
         for (dir,op) in [("decode",Operation::Decode),("encode",Operation::Encode)] {
-            if wire.vidc() && op==Operation::Encode {continue;}
+            if (wire.vidc() || matches!(wire.codec,"pcm_lxf"|"pcm_sga")) && op==Operation::Encode {continue;}
             let f=PcmFactory{wire,budget:budget.clone()};
             let factory=if op==Operation::Decode {Factory::Decode(Box::new(f))} else {Factory::Encode(Box::new(f))};
             let cap=Capability::new(format!("native.{codec}.{dir}"),codec.into(),Vec::new(),
@@ -335,11 +366,11 @@ mod tests {
         let rows=[("pcm_u8",SampleId::U8),("pcm_s16le",SampleId::S16Le),("pcm_s16be",SampleId::S16Be),
             ("pcm_s24le",SampleId::S24Le),("pcm_s32le",SampleId::S32Le),("pcm_f32le",SampleId::F32Le),
             ("pcm_f64le",SampleId::F64Le),("pcm_s64le",SampleId::S64Le)];
-        assert_eq!(c.descriptors().len(),53);
+        assert_eq!(c.descriptors().len(),55);
         for (codec,sample) in rows.into_iter().chain(EXTRA.into_iter().chain(PLANAR).map(|w|(w.codec,w.sample))) {
             for (dir,op) in [(Direction::Encode,Operation::Encode),(Direction::Decode,Operation::Decode)] {
                 let cfg=config(dir,codec,options(sample,2));
-                if codec=="pcm_vidc" && dir==Direction::Encode{
+                if matches!(codec,"pcm_vidc"|"pcm_sga"|"pcm_lxf") && dir==Direction::Encode{
                     assert_eq!(c.select(&cfg).err().unwrap().kind,ErrorKind::Unsupported);continue;
                 }
                 let sel=c.select(&cfg).unwrap();
@@ -351,6 +382,29 @@ mod tests {
                 assert_eq!(c.select(&config(dir,codec,opts)).err().unwrap().kind,ErrorKind::Unsupported);
             }
         }
+    }
+
+    #[test]
+    fn sga_signed_zero_and_symmetric_extrema() {
+        let c=catalog(&MemoryBudget::new(32));
+        let cfg=config(Direction::Decode,"pcm_sga",options(SampleId::U8,1));
+        let Instance::Decode(mut d)=c.select(&cfg).unwrap().open().unwrap().instance else { panic!() };
+        assert!(matches!(d.push(packet(0,&[0,128,127,255,1,129],6)),Ok(PushOutcome::Accepted)));
+        let PullOutcome::Item(Frame::Audio(a))=d.pull().unwrap() else { panic!() };
+        assert_eq!(a.bytes(),[128,128,255,1,129,127]);
+    }
+
+    #[test]
+    fn lxf_replication_and_clock_reject() {
+        let c=catalog(&MemoryBudget::new(32));
+        let cfg=config(Direction::Decode,"pcm_lxf",options(SampleId::S32Le,2));
+        let Instance::Decode(mut d)=c.select(&cfg).unwrap().open().unwrap().instance else { panic!() };
+        let data=[1,0,32,0,0, 0,0,248,255,255];
+        assert!(matches!(d.push(packet(0,&data,2)),Ok(PushOutcome::Accepted)));
+        let PullOutcome::Item(Frame::Audio(a))=d.pull().unwrap() else { panic!() };
+        let lanes:Vec<_>=a.bytes().chunks_exact(4).map(|p|u32::from_le_bytes(p.try_into().unwrap())).collect();
+        assert_eq!(lanes,[0x1000,0x80000800,0x2000,0xffffffff]);
+        assert_eq!(d.push(packet(0,&data,1)).unwrap_err().error.kind,ErrorKind::InvalidData);
     }
 
     #[test]

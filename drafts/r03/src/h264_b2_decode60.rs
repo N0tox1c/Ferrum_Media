@@ -1,5 +1,5 @@
 //! Bounded Annex-B Main/High CABAC closed GOP I/P/non-reference B decode.
-//! Caller timestamps determine display order; up to two non-reference B pictures between anchors.
+//! Caller timestamps determine display order; up to two non-reference B pictures between anchors (Wave67 additionally negotiates up to four).
 use crate::video::{copy_tight, VideoShape};
 use fm_core::codec::{PullOutcome, SubmitStatus};
 use fm_core::layout::PixelId;
@@ -36,7 +36,7 @@ fn profile(s: VideoShape) -> bool {
         && s.width % 2 == 0
         && s.height % 2 == 0
 }
-fn shape_for(c: &OpenConfig) -> Option<(VideoShape,u32)> {
+fn shape_for(c: &OpenConfig, gap:u8) -> Option<(VideoShape,u32)> {
     let s = c.stream();
     if c.direction() != Direction::Decode
         || c.threads() != 1
@@ -52,7 +52,7 @@ fn shape_for(c: &OpenConfig) -> Option<(VideoShape,u32)> {
         return None;
     }
     let p = s.params()?;
-    let profile_id=match &p.coding.profile { Some(ProfileId::Named(n)) if n=="main-cabac-b2"=>77,Some(ProfileId::Named(n)) if n=="high-cabac-b2"=>100,_=>return None };
+    let profile_id=match &p.coding.profile { Some(ProfileId::Named(n)) if n==label(77,gap)=>77,Some(ProfileId::Named(n)) if n==label(100,gap)=>100,_=>return None };
     if p.coding.level.is_some() || p.coding.bitrate_bps.is_some() { return None; }
     let MediaParams::Video(v) = &p.media else {
         return None;
@@ -278,7 +278,7 @@ fn pps(b: &mut Bits, s: (u32, usize, usize, u32, u32)) -> Result<Params> {
 enum Kind { Idr, P, B }
 #[derive(Copy,Clone)]
 struct Picture { kind:Kind, params:Params, frame:u32, poc:u32 }
-fn inspect(shape:VideoShape, expected_profile:u32, bytes:&[u8], prev:Option<Params>)->Result<Picture>{
+fn inspect(shape:VideoShape, expected_profile:u32, bytes:&[u8], prev:Option<Params>, allow_temporal_direct:bool)->Result<Picture>{
     if bytes.is_empty()||bytes.len()>MAX_PACKET {return Err(limit("AVC B AU extent"));}
     let (mut at,mut s,mut p,mut sei,mut result)=(0,None,None,false,None);
     while at<bytes.len(){
@@ -323,7 +323,7 @@ fn inspect(shape:VideoShape, expected_profile:u32, bytes:&[u8], prev:Option<Para
                 let frame=b.read(params.fb)?;
                 if kind==Kind::Idr&&b.ue()?>65535{return Err(bad("AVC B IDR id"));}
                 let poc=b.read(params.pb)?;
-                if kind==Kind::B&&b.read(1)?!=1{return Err(unsupported("AVC B spatial direct only"));}
+                if kind==Kind::B&&b.read(1)?!=1&&!allow_temporal_direct{return Err(unsupported("AVC B spatial direct only"));}
                 if kind!=Kind::Idr {
                     if b.read(1)?!=0&&(b.ue()?!=0||(kind==Kind::B&&b.ue()?!=0)){return Err(unsupported("AVC B one active reference per list"));}
                     if b.read(1)?!=0||(kind==Kind::B&&b.read(1)?!=0){return Err(unsupported("AVC B reference list modification"));}
@@ -348,10 +348,10 @@ fn inspect(shape:VideoShape, expected_profile:u32, bytes:&[u8], prev:Option<Para
 
 #[derive(Copy,Clone,Debug)]
 struct Timing {
-    next_pts:Option<i64>, next_dts:Option<i64>, gop_pts:i64, last_ref:u32, held:u8,
+    next_pts:Option<i64>, next_dts:Option<i64>, gop_pts:i64, last_ref:u32, held:u8, max_gap:u8,
 }
 impl Default for Timing {
-    fn default()->Self {Self{next_pts:None,next_dts:None,gop_pts:0,last_ref:0,held:0}}
+    fn default()->Self {Self{next_pts:None,next_dts:None,gop_pts:0,last_ref:0,held:0,max_gap:2}}
 }
 #[derive(Copy,Clone,Debug,PartialEq,Eq)]
 enum Emit { Single, Hold, Pair }
@@ -371,11 +371,11 @@ impl Timing {
             Kind::P=>{
                 if self.next_pts.is_none()||self.held!=0||pic.frame!=(self.last_ref+1)%(1<<pic.params.fb){return Err(bad("AVC B reference continuity"));}
                 after.last_ref=pic.frame;
-                if pts==next{Emit::Single}else if matches!(pts.checked_sub(next),Some(1|2)){after.held=(pts-next) as u8;Emit::Hold}else{return Err(unsupported("AVC B at most two reordered pictures"));}
+                if pts==next{Emit::Single}else if pts.checked_sub(next).is_some_and(|gap| (1..=i64::from(self.max_gap)).contains(&gap)){after.held=(pts-next) as u8;Emit::Hold}else{return Err(unsupported("AVC B exceeds negotiated presentation gap"));}
             }
             Kind::B=>{
                 if self.held==0||pts!=next||pic.frame!=(self.last_ref+1)%(1<<pic.params.fb){return Err(bad("AVC B missing or inconsistent reference pair"));}
-                if self.held==2{after.held=1;Emit::Single}else{Emit::Pair}
+                if self.held>1{after.held-=1;Emit::Single}else{Emit::Pair}
             }
         };
         let rank=pts.checked_sub(after.gop_pts).filter(|r|(0..MAX_FRAMES as i64).contains(r)).ok_or_else(||bad("AVC B PTS outside GOP"))?;
@@ -390,7 +390,11 @@ impl Timing {
         Ok((after,emit,poc))
     }
 }
-struct FactoryImpl(MemoryBudget);
+fn label(profile:u16,gap:u8)->&'static str {
+    match (profile,gap) {(77,2)=>"main-cabac-b2",(100,2)=>"high-cabac-b2",(77,4)=>"main-cabac-b4",(100,4)=>"high-cabac-b4",_=>"invalid"}
+}
+fn id(gap:u8)->&'static str {if gap==4 {"rusty_h264.h264.b4-reorder.decode"} else {"rusty_h264.h264.b2-reorder.decode"}}
+struct FactoryImpl(MemoryBudget,u8);
 struct Session {
     shape:VideoShape, profile:u32, budget:MemoryBudget, decoder:rusty_h264::Decoder,
     params:Option<Params>, clock:Timing, identity:Option<(StreamId,Epoch)>, sent:usize,
@@ -402,10 +406,10 @@ impl Session {
     }
 }
 impl DecodeFactory for FactoryImpl {
-    fn probe(&self,c:&OpenConfig)->Result<Support>{Ok(if shape_for(c).is_some(){Support::Supported}else{Support::Unsupported})}
+    fn probe(&self,c:&OpenConfig)->Result<Support>{Ok(if shape_for(c,self.1).is_some(){Support::Supported}else{Support::Unsupported})}
     fn open(&self,c:&OpenConfig)->Result<Box<DecodeBackend>>{
-        let (shape,profile)=shape_for(c).ok_or_else(||unsupported("AVC B config"))?;
-        Ok(Box::new(Session::new(shape,profile,self.0.clone())))
+        let (shape,profile)=shape_for(c,self.1).ok_or_else(||unsupported("AVC B config"))?;
+        let mut session=Session::new(shape,profile,self.0.clone());session.clock.max_gap=self.1;Ok(Box::new(session))
     }
 }
 impl CodecBackend<Packet,Frame> for Session {
@@ -422,7 +426,7 @@ impl CodecBackend<Packet,Frame> for Session {
         let coded=VideoShape{width:self.shape.width.next_multiple_of(16),height:self.shape.height.next_multiple_of(16),..self.shape};
         let need=2*input.len().min(MAX_PACKET)+16*coded.bytes()?+65536;
         if need>self.budget.limit().saturating_sub(self.budget.used()){return Err(limit("AVC B scratch/output budget"));}
-        let pic=inspect(self.shape,self.profile,input,self.params)?;
+        let pic=inspect(self.shape,self.profile,input,self.params,self.clock.max_gap==4)?;
         if p.flags().key!=(pic.kind==Kind::Idr){return Err(bad("AVC B key flag"));}
         let (timing,emit,poc)=self.clock.admit(pic,pts.ticks(),dts.ticks())?;
         self.failed=true;
@@ -453,32 +457,33 @@ impl CodecBackend<Packet,Frame> for Session {
         if self.held.is_some(){return Err(bad("AVC B incomplete presentation gap"));}
         self.end=true;Ok(())
     }
-    fn discard(&mut self,_:Epoch)->Result<()>{*self=Session::new(self.shape,self.profile,self.budget.clone());Ok(())}
+    fn discard(&mut self,_:Epoch)->Result<()>{let gap=self.clock.max_gap;*self=Session::new(self.shape,self.profile,self.budget.clone());self.clock.max_gap=gap;Ok(())}
 }
 pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{
-    b.register(Capability::new("rusty_h264.h264.b2-reorder.decode".into(),"h264".into(),vec![],MediaKind::Video,Operation::Decode,Provider::NativeRust,"0.17.4".into(),1,Availability::DeclaredAvailable)?,Factory::Decode(Box::new(FactoryImpl(budget.clone()))))?;
+    for gap in [2,4] { b.register(Capability::new(id(gap).into(),"h264".into(),vec![],MediaKind::Video,Operation::Decode,Provider::NativeRust,"0.17.4".into(),1,Availability::DeclaredAvailable)?,Factory::Decode(Box::new(FactoryImpl(budget.clone(),gap))))?; }
     Ok(())
 }
-fn fixture_config(shape:VideoShape,profile:u16)->Result<OpenConfig>{
+fn fixture_config(shape:VideoShape,profile:u16,gap:u8)->Result<OpenConfig>{
     use fm_core::params::{CodecParams,CodedSize,VideoParams};
     use fm_core::provider::BackendPolicy;
     use fm_core::stream::StreamOptions;
     OpenConfig::new(fm_core::StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Video,"h264",StreamOptions{
-        time_base:Some(clock()),params:Some(CodecParams{media:MediaParams::Video(VideoParams{coded:Some(CodedSize{width:shape.width,height:shape.height}),pixel_id:Some(shape.format),nominal_fps:FrameRate::new(25,1).ok()}),coding:CodingHints{profile:Some(ProfileId::Named(if profile==77{"main-cabac-b2".into()}else{"high-cabac-b2".into()})),..Default::default()}}),..Default::default()
+        time_base:Some(clock()),params:Some(CodecParams{media:MediaParams::Video(VideoParams{coded:Some(CodedSize{width:shape.width,height:shape.height}),pixel_id:Some(shape.format),nominal_fps:FrameRate::new(25,1).ok()}),coding:CodingHints{profile:Some(ProfileId::Named(label(profile,gap).into())),..Default::default()}}),..Default::default()
     })?,Direction::Decode,BackendPolicy::Exact(Provider::NativeRust),1)
 }
 /// Per decode-order packet record: PTS i64, DTS i64, key byte, u32 AU length,
 /// all big-endian. Output records: presentation PTS i64 + tight I420 frame.
-pub fn fixture_decode(w:u32,h:u32,profile:u16,count:usize,mut input:&[u8])->Result<Vec<u8>>{
+pub fn fixture_decode(w:u32,h:u32,profile:u16,count:usize,input:&[u8])->Result<Vec<u8>>{fixture_decode_gap(w,h,profile,count,input,2)}
+pub fn fixture_decode_gap(w:u32,h:u32,profile:u16,count:usize,mut input:&[u8],gap:u8)->Result<Vec<u8>>{
     use fm_core::codec::{Decoder as _,PushOutcome};
     use fm_core::provider::Instance;
     let shape=VideoShape{width:w,height:h,format:PixelId::Yuv420p8};
-    if !matches!(profile,77|100)||!self::profile(shape)||!(1..=MAX_FRAMES).contains(&count){return Err(unsupported("AVC B fixture profile/shape/count"));}
+    if !matches!(gap,2|4)||!matches!(profile,77|100)||!self::profile(shape)||!(1..=MAX_FRAMES).contains(&count){return Err(unsupported("AVC B fixture profile/shape/count"));}
     let budget=MemoryBudget::new(16*1024*1024);
     let cat=crate::catalog(&budget)?;
-    let c=fixture_config(shape,profile)?;
+    let c=fixture_config(shape,profile,gap)?;
     let selected=cat.select(&c)?;
-    if selected.capability().id()!="rusty_h264.h264.b2-reorder.decode"{return Err(internal("wrong AVC B provider"));}
+    if selected.capability().id()!=id(gap){return Err(internal("wrong AVC B provider"));}
     let Instance::Decode(mut dec)=selected.open()?.instance else{return Err(internal("missing AVC B decoder"));};
     let mut out=Vec::new();
     let mut frames=0usize;
@@ -515,6 +520,21 @@ pub fn fixture_decode(w:u32,h:u32,profile:u16,count:usize,mut input:&[u8])->Resu
 mod tests{
     use super::*;
     fn pic(kind:Kind,frame:u32,poc:u32)->Picture { Picture{kind,frame,poc,params:Params{sps:0,pps:0,fb:4,pb:4,qp:26,filter:true,profile_id:77}} }
+    #[test]
+    fn four_nonreference_b_pictures_share_one_held_anchor(){
+        let t=Timing{max_gap:4,..Default::default()};
+        let(t,_,_)=t.admit(pic(Kind::Idr,0,0),0,-1).unwrap();
+        assert!(t.admit(pic(Kind::P,1,12),6,0).is_err());
+        let(mut t,e,_)=t.admit(pic(Kind::P,1,10),5,0).unwrap();
+        assert_eq!(e,Emit::Hold);
+        for rank in 1..=4 {
+            let(next,e,_)=t.admit(pic(Kind::B,2,2*rank),i64::from(rank),i64::from(rank)).unwrap();
+            assert_eq!(e,if rank==4{Emit::Pair}else{Emit::Single});
+            assert_eq!(next.held,4-rank as u8);
+            t=next;
+        }
+        assert_eq!(t.next_pts,Some(6));
+    }
     #[test]
     fn two_b_gap_progress_and_reject(){
         let (t,_,_)=Timing::default().admit(pic(Kind::Idr,0,0),-3,-4).unwrap();

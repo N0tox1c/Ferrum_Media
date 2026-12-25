@@ -1,20 +1,20 @@
 //! VC-2 HQ independent progressive 25fps pictures, native Rust backend
 //! oxideav-dirac 0.0.9. Fixed reversible Haar0 depth-2 default quant
-//! matrix, qindex 0, limited-range 8/10-bit YUV. Independent sequence
+//! matrix, qindex 0, limited-range 8/10/12-bit YUV. Independent sequence
 //! header + auxiliary user bytes + HQ picture + EOS; no rate control,
 //! sequence continuation, inter-picture syntax, metadata or window claim.
-use crate::video::VideoShape;use fm_core::{ErrorKind,MediaError,Result};use fm_core::layout::PixelId;
+use crate::video::VideoShape;use fm_core::{ErrorKind,MediaError,Result};#[cfg(test)]use fm_core::layout::PixelId;
 use oxideav_dirac::{encoder::{EncoderParams,make_minimal_sequence_with_signal_range,encode_sequence_header,encode_hq_intra_picture,encode_hq_intra_picture_u16,write_parse_info},video_format::{ChromaFormat,SignalRange},wavelet::WaveletFilter};
 fn bad()->MediaError{MediaError::new(ErrorKind::InvalidData,"VC-2 HQ encoder frame/shape")}
 fn cap()->MediaError{MediaError::new(ErrorKind::ResourceLimit,"VC-2 HQ encoder bounds")}
 fn spec(s:VideoShape)->Option<(ChromaFormat,u32)>{
- if !crate::vc2_hq65::supported(s)||s.width>1280||s.height>720{return None}
- Some(match s.format{PixelId::Yuv420p8=>(ChromaFormat::Yuv420,8),PixelId::Yuv422p8=>(ChromaFormat::Yuv422,8),PixelId::Yuv444p8=>(ChromaFormat::Yuv444,8),PixelId::Yuv420p10Le=>(ChromaFormat::Yuv420,10),PixelId::Yuv422p10Le=>(ChromaFormat::Yuv422,10),_=>return None})
+ if s.width>1280||s.height>720{return None}
+ crate::vc2_hq65::spec(s)
 }
 pub fn supported(s:VideoShape)->bool{spec(s).is_some()}
 pub fn encode(s:VideoShape,raw:&[u8])->Result<Vec<u8>>{
  let(chroma,depth)=spec(s).ok_or_else(bad)?;if raw.len()!=s.bytes()?{return Err(bad())}
- let range=if depth==8{SignalRange::PRESET_8BIT_VIDEO}else{SignalRange::PRESET_10BIT_VIDEO};
+ let range=match depth{8=>SignalRange::PRESET_8BIT_VIDEO,10=>SignalRange::PRESET_10BIT_VIDEO,12=>SignalRange::PRESET_12BIT_VIDEO,_=>return Err(bad())};
  let mut seq=make_minimal_sequence_with_signal_range(s.width,s.height,chroma,range);
  // Level 3 mirrors the qualified FFmpeg custom-format envelope; no
  // normative level-compliance claim is made for arbitrary dimensions.
@@ -29,7 +29,7 @@ pub fn encode(s:VideoShape,raw:&[u8])->Result<Vec<u8>>{
   std::panic::catch_unwind(||encode_hq_intra_picture(&seq,&params,0,&raw[..n],&raw[n..n+c],&raw[n+c..])).map_err(|_|bad())?
  }else{
   let mut vals=Vec::new();vals.try_reserve_exact(n+2*c).map_err(|_|cap())?;
-  for b in raw.chunks_exact(2){let v=u16::from_le_bytes([b[0],b[1]]);if v>=1024{return Err(bad())}vals.push(v)}
+  for b in raw.chunks_exact(2){let v=u16::from_le_bytes([b[0],b[1]]);if u32::from(v)>=(1<<depth){return Err(bad())}vals.push(v)}
   if vals.len()!=n+2*c{return Err(bad())}
   std::panic::catch_unwind(||encode_hq_intra_picture_u16(&seq,&params,0,&vals[..n],&vals[n..n+c],&vals[n+c..])).map_err(|_|bad())?
  };
@@ -58,4 +58,22 @@ pub fn encode(s:VideoShape,raw:&[u8])->Result<Vec<u8>>{
  let valid=cfg(25,25);let slot=cat.select(&valid).unwrap();assert_eq!(slot.capability().id(),"native.dirac.encode");
  let Instance::Encode(mut e)=slot.open().unwrap().instance else{panic!()};let clock=TimeBase::new(1,25).unwrap();let raw=vec![0;s.bytes().unwrap()];
  let f=crate::video::canonical_frame(s,"dirac",StreamId(0),Epoch(0),Some(Timestamp::new(0,clock)),Some(Timestamp::new(2,clock)),SharedBytes::copy_from_slice(&b,&raw).unwrap()).unwrap();assert!(e.push(f).is_err());
+}
+
+#[cfg(test)]
+#[test]
+fn hq12_preserves_low_bits_and_rejects_noncanonical_words() {
+    for format in [PixelId::Yuv420p12Le, PixelId::Yuv444p12Le] {
+        let s = VideoShape { width: 32, height: 24, format };
+        let mut raw = vec![0; s.bytes().unwrap()];
+        for (i,word) in raw.chunks_exact_mut(2).enumerate() {
+            word.copy_from_slice(&((i as u16).wrapping_mul(47) & 4095).to_le_bytes());
+        }
+        let packet = encode(s, &raw).unwrap();
+        assert_eq!(crate::vc2_hq65::decode(s, &packet).unwrap(), raw);
+        let wrong = VideoShape { format: PixelId::Yuv420p10Le, ..s };
+        assert!(crate::vc2_hq65::decode(wrong, &packet).is_err());
+        raw[..2].copy_from_slice(&4096u16.to_le_bytes());
+        assert!(encode(s,&raw).is_err());
+    }
 }

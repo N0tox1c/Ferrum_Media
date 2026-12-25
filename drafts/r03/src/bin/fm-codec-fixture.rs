@@ -22,9 +22,9 @@ fn accepted<T>(outcome:PushResult<T>)->Result<()> {
 }
 fn format(codec:&str)->Result<(SampleId,usize)> {
     Ok(match codec {
-        "pcm_u8"|"pcm_s8"|"pcm_s8_planar"=>(SampleId::U8,1),
+        "pcm_u8"|"pcm_sga"|"pcm_s8"|"pcm_s8_planar"=>(SampleId::U8,1),
         "pcm_s16le"|"pcm_vidc"|"pcm_s24daud"|"pcm_s16le_planar"|"pcm_s16be_planar"|"pcm_u16le"|"pcm_u16be"=>(SampleId::S16Le,2),"pcm_s16be"=>(SampleId::S16Be,2),
-        "pcm_s24le"|"pcm_s24le_planar"|"pcm_s24be"|"pcm_u24le"|"pcm_u24be"=>(SampleId::S24Le,3),"pcm_s32le"|"pcm_s32le_planar"|"pcm_s32be"|"pcm_u32le"|"pcm_u32be"=>(SampleId::S32Le,4),
+        "pcm_s24le"|"pcm_s24le_planar"|"pcm_s24be"|"pcm_u24le"|"pcm_u24be"=>(SampleId::S24Le,3),"pcm_s32le"|"pcm_lxf"|"pcm_s32le_planar"|"pcm_s32be"|"pcm_u32le"|"pcm_u32be"=>(SampleId::S32Le,4),
         "pcm_f32le"|"pcm_f32be"=>(SampleId::F32Le,4),"pcm_f64le"|"pcm_f64be"=>(SampleId::F64Le,8),"pcm_s64le"|"pcm_s64be"=>(SampleId::S64Le,8),
         "adpcm_argo"=>(SampleId::S16Le,2),
         "pcm_mulaw"|"pcm_alaw"|"adpcm_ima_wav"|"adpcm_swf"|"adpcm_ima_amv"|"adpcm_ima_alp"|"adpcm_ima_ws"|"adpcm_ima_apm"|"adpcm_ima_smjpeg"|"adpcm_ima_iss"|"adpcm_4xm"|"adpcm_ima_acorn"|"adpcm_ima_ea_eacs"|"adpcm_ima_ea_sead"|"adpcm_ima_oki"|"adpcm_ima_ssi"|"adpcm_ima_apc"|"adpcm_ct"|"adpcm_thp"|"adpcm_thp_le"|"adpcm_ima_dk3"|"adpcm_ima_dk4"|"adpcm_yamaha"|"adpcm_adx"|"adpcm_ms"|"flac"|"tta"|"adpcm_ima_qt"|"alac"=>(SampleId::S16Le,2),
@@ -71,7 +71,7 @@ fn run_codec_typed(action:&str,codec:&str,rate:u32,channels:u16,pts_ticks:i64,ex
     let pts=Some(Timestamp::new(pts_ticks,base));
     match opened.instance {
         Instance::Decode(mut decoder)=>{
-            let frames = if codec=="adpcm_argo"{if input.len()%(17*c)!=0{return Err(invalid("ARGO group extent"))}input.len()/(17*c)*32}else if codec=="adpcm_swf"{4096}else if codec=="adpcm_ima_qt"{if input.len()!=34*c{return Err(invalid("wrong IMA QT atom extent"));}64}else if matches!(codec,"flac"|"tta"){explicit_frames.ok_or_else(||invalid("lossless fixture requires frame size from demuxer"))?}else if codec=="adpcm_ms"{
+            let frames = if codec=="pcm_lxf"{if input.len()%(5*c)!=0{return Err(invalid("incomplete LXF packet"))}input.len()/(5*c)*2}else if codec=="adpcm_argo"{if input.len()%(17*c)!=0{return Err(invalid("ARGO group extent"))}input.len()/(17*c)*32}else if codec=="adpcm_swf"{4096}else if codec=="adpcm_ima_qt"{if input.len()!=34*c{return Err(invalid("wrong IMA QT atom extent"));}64}else if matches!(codec,"flac"|"tta"){explicit_frames.ok_or_else(||invalid("lossless fixture requires frame size from demuxer"))?}else if codec=="adpcm_ms"{
                 let header=7*c;
                 if input.len()<header||(2*(input.len()-header))%c!=0{return Err(invalid("invalid MS ADPCM block length"));}
                 2+(2*(input.len()-header))/c
@@ -175,7 +175,7 @@ fn run_video_extra(action:&str,codec:&str,name:&str,w:u32,h:u32,indexed_bmp:bool
 }
 fn run_audio_sequence(codec:&str,rate:u32,channels:u16)->Result<Vec<u8>> {
     if !matches!(codec,"mp1"|"mp2"|"mp3"|"aac"|"vorbis"|"opus"|"ac3"|"eac3"){return Err(unsupported("unsupported sequence decoder"));}
-    if !(matches!(codec,"ac3"|"eac3")&&matches!(rate,32000|44100|48000)&&matches!(channels,5|6))&&!(codec=="aac"&&matches!(rate,32000|44100|48000)&&matches!(channels,3|4|5|6|8)){layout(channels)?;}
+    if !(matches!(codec,"ac3"|"eac3")&&matches!(rate,32000|44100|48000)&&matches!(channels,5|6))&&!(codec=="aac"&&matches!(channels,3|4|5|6|8)){layout(channels)?;}
     let bytes=read_bound(16*1024*1024)?;
     fn field<'a>(bytes:&'a [u8],p:&mut usize,n:usize)->Result<&'a[u8]>{
         let end=p.checked_add(n).ok_or_else(||invalid("sequence extent overflow"))?;
@@ -337,13 +337,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let input=read_bound(fm_r03_draft::wavpack26::MAX_CODED)?;
         return fm_r03_draft::wavpack26::fixture(&args[0],rate,channels,pts,&input);
     }
-    if args.len()==5&&args[0]=="h264-b2-decode60" {
+    if args.len()==5&&matches!(args[0].as_str(),"h264-b2-decode60"|"h264-b4-decode67") {
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad B-picture width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad B-picture height"))?;
         let profile=args[3].parse::<u16>().map_err(|_|invalid("bad AVC profile"))?;
         let count=args[4].parse::<usize>().map_err(|_|invalid("bad B-picture count"))?;
         let input=read_bound(16*1024*1024)?;
-        return fm_r03_draft::h264_b2_decode60::fixture_decode(w,h,profile,count,&input);
+        return fm_r03_draft::h264_b2_decode60::fixture_decode_gap(w,h,profile,count,&input,if args[0]=="h264-b4-decode67"{4}else{2});
     }
 
     if args.len()==5&&args[0]=="h264-b-decode" {
@@ -388,6 +388,16 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let mut f=fm_r03_draft::bsf::BsfCatalog::new()?.open_mpeg2_aspect("mpeg2_metadata",wide,budget,StreamId(0),Epoch(0))?;
         let result=f.transform(&source)?;f.finish()?;
         return Ok(result.payload().as_slice().to_vec());
+    }
+    if args.len()==4&&args[0]=="hapqa-extract67"{
+        use fm_r03_draft::hapqa67::Texture;
+        let tex=match args[1].as_str(){"color"=>Texture::Color,"alpha"=>Texture::Alpha,_=>return Err(invalid("bad HAP texture"))};
+        let w=args[2].parse().map_err(|_|invalid("bad HAP width"))?;
+        let h=args[3].parse().map_err(|_|invalid("bad HAP height"))?;
+        let budget=MemoryBudget::new(64<<20);let s=StreamId(0);let e=Epoch(0);
+        let mut f=fm_r03_draft::bsf::BsfCatalog::new()?.open_hapqa("hapqa_extract",tex,w,h,budget.clone(),s,e)?;
+        let p=Packet::new(s,e,SharedBytes::copy_from_slice(&budget,&read_bound(32<<20)?)?,Default::default(),Default::default())?;
+        let q=f.transform(&p)?;f.finish()?;return Ok(q.payload().as_slice().to_vec());
     }
     if args.len()==1&&args[0]=="cc436m-decode65" {
         return fm_r03_draft::cc436m65::fixture(fm_r03_draft::cc436m65::Mode::Decode,&read_bound(16<<20)?);

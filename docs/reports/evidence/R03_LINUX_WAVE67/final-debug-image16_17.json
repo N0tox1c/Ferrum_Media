@@ -1,0 +1,551 @@
+{
+  "status": "PASS_BOUNDED",
+  "candidate_sha256": "5b0ace758f3db12fc4e601793c145639a7b0b7336131c785a3d44885608be562",
+  "reference_sha256": {
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "png_ffmpeg": "5669c5ca7d6a3143a68f44ea261c2f0e5c19a1d2cb6d9484f28df5c5901b491a"
+  },
+  "passed": 60,
+  "cases": [
+    {
+      "codec": "pgm",
+      "fmt": "gray16le",
+      "width": 1,
+      "height": 1,
+      "operation": "native-decodes-reference",
+      "samples": 1,
+      "raster_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "codec": "pgm",
+      "fmt": "gray16le",
+      "width": 1,
+      "height": 1,
+      "operation": "reference-decodes-native",
+      "samples": 1,
+      "raster_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "codec": "pgm",
+      "fmt": "gray16le",
+      "width": 17,
+      "height": 19,
+      "operation": "native-decodes-reference",
+      "samples": 323,
+      "raster_sha256": "e9e8f13ca5488de007978766258a621d1af4ca2acd4b611898f3094a75ba95cf"
+    },
+    {
+      "codec": "pgm",
+      "fmt": "gray16le",
+      "width": 17,
+      "height": 19,
+      "operation": "reference-decodes-native",
+      "samples": 323,
+      "raster_sha256": "e9e8f13ca5488de007978766258a621d1af4ca2acd4b611898f3094a75ba95cf"
+    },
+    {
+      "codec": "pgm",
+      "fmt": "gray16le",
+      "width": 64,
+      "height": 13,
+      "operation": "native-decodes-reference",
+      "samples": 832,
+      "raster_sha256": "9a432682e503a9bc0c75879c5bc26d420933f596136e1d06789a9685bce51f6a"
+    },
+    {
+      "codec": "pgm",
+      "fmt": "gray16le",
+      "width": 64,
+      "height": 13,
+      "operation": "reference-decodes-native",
+      "samples": 832,
+      "raster_sha256": "9a432682e503a9bc0c75879c5bc26d420933f596136e1d06789a9685bce51f6a"
+    },
+    {
+      "codec": "pgm",
+      "fmt": "gray16be",
+      "width": 1,
+      "height": 1,
+      "operation": "native-decodes-reference",
+      "samples": 1,
+      "raster_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "codec": "pgm",
+      "fmt": "gray16be",
+      "width": 1,
+      "height": 1,
+      "operation": "reference-decodes-native",
+      "samples": 1,
+      "raster_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "codec": "pgm",
+      "fmt": "gray16be",
+      "width": 17,
+      "height": 19,
+      "operation": "native-decodes-reference",
+      "samples": 323,
+      "raster_sha256": "e10a478dbf392596387186ba314c602ebe218d0a69d400807a1e7efa284c1a9a"
+    },
+    {
+      "codec": "pgm",
+      "fmt": "gray16be",
+      "width": 17,
+      "height": 19,
+      "operation": "reference-decodes-native",
+      "samples": 323,
+      "raster_sha256": "e10a478dbf392596387186ba314c602ebe218d0a69d400807a1e7efa284c1a9a"
+    },
+    {
+      "codec": "pgm",
+      "fmt": "gray16be",
+      "width": 64,
+      "height": 13,
+      "operation": "native-decodes-reference",
+      "samples": 832,
+      "raster_sha256": "4e9f066b66c28b039bcae813f5310acac1582bf66fcc1fa6a776e76f34ca84c9"
+    },
+    {
+      "codec": "pgm",
+      "fmt": "gray16be",
+      "width": 64,
+      "height": 13,
+      "operation": "reference-decodes-native",
+      "samples": 832,
+      "raster_sha256": "4e9f066b66c28b039bcae813f5310acac1582bf66fcc1fa6a776e76f34ca84c9"
+    },
+    {
+      "codec": "ppm",
+      "fmt": "rgb48le",
+      "width": 1,
+      "height": 1,
+      "operation": "native-decodes-reference",
+      "samples": 3,
+      "raster_sha256": "cdc76c983b90d981c5e859c09e0b67fbbef5afb167c83981ef058a701d9c0948"
+    },
+    {
+      "codec": "ppm",
+      "fmt": "rgb48le",
+      "width": 1,
+      "height": 1,
+      "operation": "reference-decodes-native",
+      "samples": 3,
+      "raster_sha256": "cdc76c983b90d981c5e859c09e0b67fbbef5afb167c83981ef058a701d9c0948"
+    },
+    {
+      "codec": "ppm",
+      "fmt": "rgb48le",
+      "width": 17,
+      "height": 19,
+      "operation": "native-decodes-reference",
+      "samples": 969,
+      "raster_sha256": "5e0dfae50b1528074d1b532b916de6aa4292c249488cd2cd359cfb97ab858c4b"
+    },
+    {
+      "codec": "ppm",
+      "fmt": "rgb48le",
+      "width": 17,
+      "height": 19,
+      "operation": "reference-decodes-native",
+      "samples": 969,
+      "raster_sha256": "5e0dfae50b1528074d1b532b916de6aa4292c249488cd2cd359cfb97ab858c4b"
+    },
+    {
+      "codec": "ppm",
+      "fmt": "rgb48le",
+      "width": 64,
+      "height": 13,
+      "operation": "native-decodes-reference",
+      "samples": 2496,
+      "raster_sha256": "8e4e7e702bac46fdf470b9e4f9c0e19bb5d2cb714bff8692bc5240de9f6776e2"
+    },
+    {
+      "codec": "ppm",
+      "fmt": "rgb48le",
+      "width": 64,
+      "height": 13,
+      "operation": "reference-decodes-native",
+      "samples": 2496,
+      "raster_sha256": "8e4e7e702bac46fdf470b9e4f9c0e19bb5d2cb714bff8692bc5240de9f6776e2"
+    },
+    {
+      "codec": "ppm",
+      "fmt": "rgb48be",
+      "width": 1,
+      "height": 1,
+      "operation": "native-decodes-reference",
+      "samples": 3,
+      "raster_sha256": "b1299beba79828cb85107147deb37e5a2876cfebc4b462efcf578d65829f14a8"
+    },
+    {
+      "codec": "ppm",
+      "fmt": "rgb48be",
+      "width": 1,
+      "height": 1,
+      "operation": "reference-decodes-native",
+      "samples": 3,
+      "raster_sha256": "b1299beba79828cb85107147deb37e5a2876cfebc4b462efcf578d65829f14a8"
+    },
+    {
+      "codec": "ppm",
+      "fmt": "rgb48be",
+      "width": 17,
+      "height": 19,
+      "operation": "native-decodes-reference",
+      "samples": 969,
+      "raster_sha256": "642e65205598868fec0c441cb9c4ef8c39a6c47fc99789fabafaadadca8c9b91"
+    },
+    {
+      "codec": "ppm",
+      "fmt": "rgb48be",
+      "width": 17,
+      "height": 19,
+      "operation": "reference-decodes-native",
+      "samples": 969,
+      "raster_sha256": "642e65205598868fec0c441cb9c4ef8c39a6c47fc99789fabafaadadca8c9b91"
+    },
+    {
+      "codec": "ppm",
+      "fmt": "rgb48be",
+      "width": 64,
+      "height": 13,
+      "operation": "native-decodes-reference",
+      "samples": 2496,
+      "raster_sha256": "f678ba477b00bf1b55fb5b4a87bc6dbfd375326d88e49151177acac374c3d541"
+    },
+    {
+      "codec": "ppm",
+      "fmt": "rgb48be",
+      "width": 64,
+      "height": 13,
+      "operation": "reference-decodes-native",
+      "samples": 2496,
+      "raster_sha256": "f678ba477b00bf1b55fb5b4a87bc6dbfd375326d88e49151177acac374c3d541"
+    },
+    {
+      "codec": "png",
+      "fmt": "gray16le",
+      "width": 1,
+      "height": 1,
+      "operation": "native-decodes-reference",
+      "samples": 1,
+      "raster_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "codec": "png",
+      "fmt": "gray16le",
+      "width": 1,
+      "height": 1,
+      "operation": "reference-decodes-native",
+      "samples": 1,
+      "raster_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "codec": "png",
+      "fmt": "gray16le",
+      "width": 17,
+      "height": 19,
+      "operation": "native-decodes-reference",
+      "samples": 323,
+      "raster_sha256": "e9e8f13ca5488de007978766258a621d1af4ca2acd4b611898f3094a75ba95cf"
+    },
+    {
+      "codec": "png",
+      "fmt": "gray16le",
+      "width": 17,
+      "height": 19,
+      "operation": "reference-decodes-native",
+      "samples": 323,
+      "raster_sha256": "e9e8f13ca5488de007978766258a621d1af4ca2acd4b611898f3094a75ba95cf"
+    },
+    {
+      "codec": "png",
+      "fmt": "gray16le",
+      "width": 64,
+      "height": 13,
+      "operation": "native-decodes-reference",
+      "samples": 832,
+      "raster_sha256": "9a432682e503a9bc0c75879c5bc26d420933f596136e1d06789a9685bce51f6a"
+    },
+    {
+      "codec": "png",
+      "fmt": "gray16le",
+      "width": 64,
+      "height": 13,
+      "operation": "reference-decodes-native",
+      "samples": 832,
+      "raster_sha256": "9a432682e503a9bc0c75879c5bc26d420933f596136e1d06789a9685bce51f6a"
+    },
+    {
+      "codec": "png",
+      "fmt": "gray16be",
+      "width": 1,
+      "height": 1,
+      "operation": "native-decodes-reference",
+      "samples": 1,
+      "raster_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "codec": "png",
+      "fmt": "gray16be",
+      "width": 1,
+      "height": 1,
+      "operation": "reference-decodes-native",
+      "samples": 1,
+      "raster_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "codec": "png",
+      "fmt": "gray16be",
+      "width": 17,
+      "height": 19,
+      "operation": "native-decodes-reference",
+      "samples": 323,
+      "raster_sha256": "e10a478dbf392596387186ba314c602ebe218d0a69d400807a1e7efa284c1a9a"
+    },
+    {
+      "codec": "png",
+      "fmt": "gray16be",
+      "width": 17,
+      "height": 19,
+      "operation": "reference-decodes-native",
+      "samples": 323,
+      "raster_sha256": "e10a478dbf392596387186ba314c602ebe218d0a69d400807a1e7efa284c1a9a"
+    },
+    {
+      "codec": "png",
+      "fmt": "gray16be",
+      "width": 64,
+      "height": 13,
+      "operation": "native-decodes-reference",
+      "samples": 832,
+      "raster_sha256": "4e9f066b66c28b039bcae813f5310acac1582bf66fcc1fa6a776e76f34ca84c9"
+    },
+    {
+      "codec": "png",
+      "fmt": "gray16be",
+      "width": 64,
+      "height": 13,
+      "operation": "reference-decodes-native",
+      "samples": 832,
+      "raster_sha256": "4e9f066b66c28b039bcae813f5310acac1582bf66fcc1fa6a776e76f34ca84c9"
+    },
+    {
+      "codec": "png",
+      "fmt": "rgb48le",
+      "width": 1,
+      "height": 1,
+      "operation": "native-decodes-reference",
+      "samples": 3,
+      "raster_sha256": "cdc76c983b90d981c5e859c09e0b67fbbef5afb167c83981ef058a701d9c0948"
+    },
+    {
+      "codec": "png",
+      "fmt": "rgb48le",
+      "width": 1,
+      "height": 1,
+      "operation": "reference-decodes-native",
+      "samples": 3,
+      "raster_sha256": "cdc76c983b90d981c5e859c09e0b67fbbef5afb167c83981ef058a701d9c0948"
+    },
+    {
+      "codec": "png",
+      "fmt": "rgb48le",
+      "width": 17,
+      "height": 19,
+      "operation": "native-decodes-reference",
+      "samples": 969,
+      "raster_sha256": "5e0dfae50b1528074d1b532b916de6aa4292c249488cd2cd359cfb97ab858c4b"
+    },
+    {
+      "codec": "png",
+      "fmt": "rgb48le",
+      "width": 17,
+      "height": 19,
+      "operation": "reference-decodes-native",
+      "samples": 969,
+      "raster_sha256": "5e0dfae50b1528074d1b532b916de6aa4292c249488cd2cd359cfb97ab858c4b"
+    },
+    {
+      "codec": "png",
+      "fmt": "rgb48le",
+      "width": 64,
+      "height": 13,
+      "operation": "native-decodes-reference",
+      "samples": 2496,
+      "raster_sha256": "8e4e7e702bac46fdf470b9e4f9c0e19bb5d2cb714bff8692bc5240de9f6776e2"
+    },
+    {
+      "codec": "png",
+      "fmt": "rgb48le",
+      "width": 64,
+      "height": 13,
+      "operation": "reference-decodes-native",
+      "samples": 2496,
+      "raster_sha256": "8e4e7e702bac46fdf470b9e4f9c0e19bb5d2cb714bff8692bc5240de9f6776e2"
+    },
+    {
+      "codec": "png",
+      "fmt": "rgb48be",
+      "width": 1,
+      "height": 1,
+      "operation": "native-decodes-reference",
+      "samples": 3,
+      "raster_sha256": "b1299beba79828cb85107147deb37e5a2876cfebc4b462efcf578d65829f14a8"
+    },
+    {
+      "codec": "png",
+      "fmt": "rgb48be",
+      "width": 1,
+      "height": 1,
+      "operation": "reference-decodes-native",
+      "samples": 3,
+      "raster_sha256": "b1299beba79828cb85107147deb37e5a2876cfebc4b462efcf578d65829f14a8"
+    },
+    {
+      "codec": "png",
+      "fmt": "rgb48be",
+      "width": 17,
+      "height": 19,
+      "operation": "native-decodes-reference",
+      "samples": 969,
+      "raster_sha256": "642e65205598868fec0c441cb9c4ef8c39a6c47fc99789fabafaadadca8c9b91"
+    },
+    {
+      "codec": "png",
+      "fmt": "rgb48be",
+      "width": 17,
+      "height": 19,
+      "operation": "reference-decodes-native",
+      "samples": 969,
+      "raster_sha256": "642e65205598868fec0c441cb9c4ef8c39a6c47fc99789fabafaadadca8c9b91"
+    },
+    {
+      "codec": "png",
+      "fmt": "rgb48be",
+      "width": 64,
+      "height": 13,
+      "operation": "native-decodes-reference",
+      "samples": 2496,
+      "raster_sha256": "f678ba477b00bf1b55fb5b4a87bc6dbfd375326d88e49151177acac374c3d541"
+    },
+    {
+      "codec": "png",
+      "fmt": "rgb48be",
+      "width": 64,
+      "height": 13,
+      "operation": "reference-decodes-native",
+      "samples": 2496,
+      "raster_sha256": "f678ba477b00bf1b55fb5b4a87bc6dbfd375326d88e49151177acac374c3d541"
+    },
+    {
+      "codec": "png",
+      "fmt": "rgba64le",
+      "width": 1,
+      "height": 1,
+      "operation": "native-decodes-reference",
+      "samples": 4,
+      "raster_sha256": "c62c3b85defba0ff2be56637956a172db55d37917487a3fa605e45871ff8c0e2"
+    },
+    {
+      "codec": "png",
+      "fmt": "rgba64le",
+      "width": 1,
+      "height": 1,
+      "operation": "reference-decodes-native",
+      "samples": 4,
+      "raster_sha256": "c62c3b85defba0ff2be56637956a172db55d37917487a3fa605e45871ff8c0e2"
+    },
+    {
+      "codec": "png",
+      "fmt": "rgba64le",
+      "width": 17,
+      "height": 19,
+      "operation": "native-decodes-reference",
+      "samples": 1292,
+      "raster_sha256": "a43184020985f9871002202b234aa846d1d0d87ef0f2543957bfc16697b62f43"
+    },
+    {
+      "codec": "png",
+      "fmt": "rgba64le",
+      "width": 17,
+      "height": 19,
+      "operation": "reference-decodes-native",
+      "samples": 1292,
+      "raster_sha256": "a43184020985f9871002202b234aa846d1d0d87ef0f2543957bfc16697b62f43"
+    },
+    {
+      "codec": "png",
+      "fmt": "rgba64le",
+      "width": 64,
+      "height": 13,
+      "operation": "native-decodes-reference",
+      "samples": 3328,
+      "raster_sha256": "99ca4123f16668b8e5b9c523242fa4f53a84d28c24a756a6e1120137993bc6de"
+    },
+    {
+      "codec": "png",
+      "fmt": "rgba64le",
+      "width": 64,
+      "height": 13,
+      "operation": "reference-decodes-native",
+      "samples": 3328,
+      "raster_sha256": "99ca4123f16668b8e5b9c523242fa4f53a84d28c24a756a6e1120137993bc6de"
+    },
+    {
+      "codec": "png",
+      "fmt": "rgba64be",
+      "width": 1,
+      "height": 1,
+      "operation": "native-decodes-reference",
+      "samples": 4,
+      "raster_sha256": "a5826062d61f3b2537f6d3ef4063a4e21d79b9b6f71bc9a63318e9b62f2b65c1"
+    },
+    {
+      "codec": "png",
+      "fmt": "rgba64be",
+      "width": 1,
+      "height": 1,
+      "operation": "reference-decodes-native",
+      "samples": 4,
+      "raster_sha256": "a5826062d61f3b2537f6d3ef4063a4e21d79b9b6f71bc9a63318e9b62f2b65c1"
+    },
+    {
+      "codec": "png",
+      "fmt": "rgba64be",
+      "width": 17,
+      "height": 19,
+      "operation": "native-decodes-reference",
+      "samples": 1292,
+      "raster_sha256": "0afc859624ec7f458ab6da2a069611bbc7184e1de42666462cfcf008f09f27fd"
+    },
+    {
+      "codec": "png",
+      "fmt": "rgba64be",
+      "width": 17,
+      "height": 19,
+      "operation": "reference-decodes-native",
+      "samples": 1292,
+      "raster_sha256": "0afc859624ec7f458ab6da2a069611bbc7184e1de42666462cfcf008f09f27fd"
+    },
+    {
+      "codec": "png",
+      "fmt": "rgba64be",
+      "width": 64,
+      "height": 13,
+      "operation": "native-decodes-reference",
+      "samples": 3328,
+      "raster_sha256": "634bff696f58aec1898359ad215acf648c9e0711ef696b67683b2d5603169d4a"
+    },
+    {
+      "codec": "png",
+      "fmt": "rgba64be",
+      "width": 64,
+      "height": 13,
+      "operation": "reference-decodes-native",
+      "samples": 3328,
+      "raster_sha256": "634bff696f58aec1898359ad215acf648c9e0711ef696b67683b2d5603169d4a"
+    }
+  ]
+}

@@ -495,3 +495,5 @@ pub mod dirac_parser64;
 pub mod cc436m65;
 
 pub mod gif_parser66;
+
+pub mod hapqa67;

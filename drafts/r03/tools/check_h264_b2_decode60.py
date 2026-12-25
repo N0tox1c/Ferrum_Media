@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Qualify bounded AVC B-picture presentation order with explicit container clock and two consecutive nonref B pictures."""
-import argparse,json,struct,tempfile
+import argparse,json,re,struct,tempfile
 from pathlib import Path
-from check_h264_sequence11 import require,sha,run,sample
+from check_h264_sequence11 import require,sha,run,sample,Bits
 
 def pack(records):
     return b''.join(struct.pack('>qqBI',pts,dts,key,len(au))+au for pts,dts,key,au in records)
 
-def main():
+def main(max_b=2):
+    require(max_b in (2,4), "unqualified reorder limit")
+    cmd="h264-b4-decode67" if max_b==4 else "h264-b2-decode60"
     p=argparse.ArgumentParser(description=__doc__)
     names=('candidate','ffmpeg','ffprobe','producer')
     for n in names:
@@ -25,8 +27,9 @@ def main():
         for profile,num in [('main',77),('high',100)]:
             for w,h,count,keyint in [(96,64,18,8),(160,96,31,16),(162,98,15,8),(320,240,15,8)]:
                 raw=b''.join(sample(w,h,i) for i in range(count))
+                direct='temporal' if max_b==4 and w in (96,162) else 'spatial'
                 def encode(bframes,weightb=0,pyramid='none'):
-                    settings=f'cabac=1:ref=1:bframes={bframes}:b-adapt=0:b-pyramid={pyramid}:weightp=0:weightb={weightb}:keyint={keyint}:min-keyint={keyint}:scenecut=0:slices=1:aud=0:repeat-headers=1'
+                    settings=f'direct={direct}:cabac=1:ref=1:bframes={bframes}:b-adapt=0:b-pyramid={pyramid}:weightp=0:weightb={weightb}:keyint={keyint}:min-keyint={keyint}:scenecut=0:slices=1:aud=0:repeat-headers=1'
                     run([gen,'-v','error','-y','-f','rawvideo','-pix_fmt','yuv420p','-s',f'{w}x{h}','-r','25','-i','pipe:','-c:v','libx264','-threads','1','-profile:v',profile,'-level','3.1','-x264-params',settings,'-video_track_timescale','25',mp4],raw)
                     probe=json.loads(run([fp,'-v','error','-select_streams','v','-show_packets','-show_streams','-of','json',mp4]))
                     packets=probe['packets'];s=probe['streams'][0]
@@ -43,25 +46,42 @@ def main():
                     records=[(int(x['pts'])-3,int(x['dts'])-3,int('K'in x['flags']),au) for x,au in zip(packets,aus)]
                     require(all(int(x['duration'])==1 for x in packets),'non-unit duration')
                     return records,coded
-                records,coded=encode(2)
+                bframes=3 if max_b==4 and w==160 else max_b
+                records,coded=encode(bframes)
                 pts=[x[0] for x in records]
                 require(any(y<x for x,y in zip(pts,pts[1:])) and sorted(pts)==list(range(-3,count-3)),'no actual nonmonotone presentation timing')
                 frames=json.loads(run([fp,'-v','error','-select_streams','v','-show_frames','-show_entries','frame=pict_type,pts','-of','json',mp4]))['frames']
                 bcount=sum(x['pict_type']=='B' for x in frames)
-                require(len(frames)==count and bcount>0 and 'BB' in ''.join(x['pict_type'] for x in frames),'reference source lacks consecutive B pictures')
+                require(len(frames)==count and bcount>0 and 'B'*bframes in ''.join(x['pict_type'] for x in frames),'reference source lacks consecutive B pictures')
+                # Independently inspect direct_spatial_mv_pred_flag in each B slice;
+                # a producer setting alone does not demonstrate temporal-direct input.
+                flags=[]
+                for nal in re.split(b'\x00{2,3}\x01',coded)[1:]:
+                    b=Bits(nal[1:])
+                    if nal[0]&31==7:
+                        pid=b.read(8);b.read(16);b.ue()
+                        if pid==100:
+                            require(b.ue()==1 and b.ue()==0 and b.ue()==0 and b.read(2)==0,'unexpected high-profile SPS')
+                        fb=b.ue()+4;require(b.ue()==0,'unexpected POC mode');pb=b.ue()+4
+                    if nal[0]&31==1:
+                        b.ue();ty=b.ue()%5;b.ue();b.read(fb);b.read(pb)
+                        if ty==1:flags.append(b.read(1))
+                require(len(flags)==bcount and set(flags)=={int(direct=='spatial')},'B direct syntax mismatch')
                 ref=run([ff,'-v','error','-xerror','-threads','1','-i',mp4,'-pix_fmt','yuv420p','-f','rawvideo','-threads','1','pipe:'])
-                got=run([fm,'h264-b2-decode60',w,h,num,count],pack(records))
+                got=run([fm,cmd,w,h,num,count],pack(records))
                 extent=w*h*3//2
                 require(len(got)==count*(8+extent),'output record extent')
                 display=[(struct.unpack('>q',got[i:i+8])[0],got[i+8:i+8+extent]) for i in range(0,len(got),8+extent)]
                 require([p for p,_ in display]==list(range(-3,count-3)),'presentation PTS order mismatch')
                 require(b''.join(x for _,x in display)==ref,'B-frame reconstructed planes mismatch')
-                cases.append(dict(profile=profile,width=w,height=h,frames=count,b_frames=bcount,keyint=keyint,decode_order_pts=pts,output_pts=[p for p,_ in display],bitstream_sha=sha(coded),planes_sha=sha(ref)))
+                cases.append(dict(profile=profile,b_run=bframes,direct=direct,width=w,height=h,frames=count,b_frames=bcount,keyint=keyint,decode_order_pts=pts,output_pts=[p for p,_ in display],bitstream_sha=sha(coded),planes_sha=sha(ref)))
                 # Missing B (finish gap), bad DTS, PTS disagreement, missing initial IDR.
                 q=list(records);pt,dt,key,au=q[2]
                 for bad in [q[:2],q[:3],q[:2]+[(pt,dt,1-key,au)]+q[3:],q[:2]+[(pt,dt+1,key,au)]+q[3:],q[:2]+[(pt+1,dt,key,au)]+q[3:],q[1:]]:
-                    run([fm,'h264-b2-decode60',w,h,num,len(bad)],pack(bad),False);negative+=1
-                for other in [encode(3)[0],encode(1,1)[0],encode(2,0,'normal')[0]]:
-                    run([fm,'h264-b2-decode60',w,h,num,len(other)],pack(other),False);negative+=1
-    print(json.dumps(dict(profile='h264-main-high-nonref-b-max-two-reorder',binary_sha256=pins,positive_cases=cases,negative_cases=negative),indent=2))
+                    run([fm,cmd,w,h,num,len(bad)],pack(bad),False);negative+=1
+                if max_b==4:
+                    run([fm,'h264-b2-decode60',w,h,num,count],pack(records),False);negative+=1
+                for other in [encode(max_b+1)[0],encode(1,1)[0],encode(2,0,'normal')[0]]:
+                    run([fm,cmd,w,h,num,len(other)],pack(other),False);negative+=1
+    print(json.dumps(dict(profile=f'h264-main-high-nonref-b-max-{max_b}-reorder',binary_sha256=pins,positive_cases=cases,negative_cases=negative),indent=2))
 if __name__=='__main__':main()

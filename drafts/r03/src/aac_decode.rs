@@ -1,4 +1,4 @@
-//! MPEG-4 AAC LC, complete raw access units with a two-byte AudioSpecificConfig.
+//! MPEG-4 AAC LC, complete raw access units with a compact AudioSpecificConfig.
 //! Each AU yields 1024 coded samples (not gapless audible duration). Transport,
 //! trimming, explicit HE-AAC, PCE, 960-sample frames and configuration changes
 //! are not provided. This uses the Rust Symphonia codec, not libavcodec.
@@ -22,12 +22,17 @@ fn unsupported(m:&'static str)->MediaError{MediaError::new(ErrorKind::Unsupporte
 struct Config { asc:[u8;2], rate:u32, channels:u16 }
 impl Config {
     fn parse(bytes:&[u8])->Option<Self>{
-        let asc:[u8;2]=bytes.try_into().ok()?;
+        // The only admitted trailing form is syncExtensionType=0x2b7,
+        // extensionAudioObjectType=5, sbrPresentFlag=0 and zero alignment.
+        // Never strip arbitrary extensions: they may change the output clock.
+        let asc=match bytes {
+            [hi,lo] | [hi,lo,0x56,0xe5,0x00] => [*hi,*lo],
+            _=>return None,
+        };
         let bits=u16::from_be_bytes(asc);
         let channels=match (bits>>3)&15{12=>8,ch@ (1|2|3|4|5|6)=>ch,_=>return None};
         if bits>>11!=2 || bits&7!=0 || !matches!(channels,1|2|3|4|5|6|8){return None}
         let rate=*[96000,88200,64000,48000,44100,32000,24000,22050,16000,12000,11025,8000,7350].get(((bits>>7)&15) as usize)?;
-        if channels>2&&!matches!(rate,32000|44100|48000){return None}
         Some(Self{asc,rate,channels})
     }
     fn coding(self)->fm_core::params::CodingHints{
@@ -80,7 +85,10 @@ impl Session {
         }
         let input=SymPacket::new_from_slice(0,0,N as u64,bytes);
         if c.channels>2{self.failed=true;}
-        let decoded=self.decoder.decode(&input).map_err(|_|bad("AAC-LC invalid or unsupported coded access unit"))?;
+        let decoded=self.decoder.decode(&input).map_err(|e|match e {
+            symphonia_core::errors::Error::Unsupported(reason)=>unsupported(reason),
+            _=>bad("AAC-LC invalid coded access unit"),
+        })?;
         let AudioBufferRef::F32(pcm)=decoded else{return Err(unsupported("AAC-LC backend format"))};
         if pcm.frames()!=N||pcm.spec().rate!=c.rate||pcm.spec().channels.count()!=ch{return Err(bad("AAC-LC backend format mismatch"))}
         let mut buf=Vec::with_capacity(extent);
@@ -134,6 +142,20 @@ mod tests{
         for b in [[0x2a,0x10],[0x12,0x14],[0x12,0x00],[0x17,0x90],[0x12,0x38]]{assert!(Config::parse(&b).is_none())}
     }
 
+    #[test]fn indexed_surround_rate_configs(){
+        for idx in 0u16..13 {for cfg in [3u16,4,5,6,12] {
+            let b=((2u16<<11)|(idx<<7)|(cfg<<3)).to_be_bytes();
+            let c=Config::parse(&b).unwrap();
+            assert_eq!(usize::from(c.channels),if cfg==12{8}else{usize::from(cfg)});
+            assert!(c.decoder().is_ok());
+            let mut extended=b.to_vec();extended.extend_from_slice(&[0x56,0xe5,0x00]);
+            assert_eq!(Config::parse(&extended).unwrap().asc,b);
+            for tail in [&[0x56,0xe5][..], &[0x56,0xe5,0x80], &[0x56,0xe5,0x01], &[0x56,0xe5,0,0]] {
+                let mut invalid=b.to_vec();invalid.extend_from_slice(tail);assert!(Config::parse(&invalid).is_none());
+            }
+        }}
+        for idx in 13u16..=15 {assert!(Config::parse(&((2u16<<11)|(idx<<7)|(6<<3)).to_be_bytes()).is_none());}
+    }
     fn session()->Session{
         let c=Config::parse(&[0x12,0x10]).unwrap();
         Session{decoder:c.decoder().unwrap(),c,out:None,end:false,failed:false,next:None,budget:MemoryBudget::new(65536)}
