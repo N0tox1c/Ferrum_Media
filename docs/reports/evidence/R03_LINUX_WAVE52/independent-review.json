@@ -1,0 +1,162 @@
+{
+  "verdict": "PASS_BOUNDED_LINUX_SCOPE",
+  "release_r03": "OPEN",
+  "tests": 588,
+  "checkers": 36,
+  "counts": {
+    "pgs_merge48": [
+      3,
+      10
+    ],
+    "hevc_multiref35": [
+      6,
+      48
+    ],
+    "pcm_planar15": [
+      20,
+      0
+    ],
+    "roq_dpcm52": [
+      40,
+      25
+    ],
+    "utvideo49": [
+      36,
+      36
+    ],
+    "hevc_pyramid_encode51": [
+      4,
+      8
+    ],
+    "dvdsub_parser41": [
+      24,
+      7
+    ],
+    "cunning46": [
+      60,
+      48
+    ],
+    "hevc_encode27": [
+      5,
+      4
+    ],
+    "wavpack_float_surround47": [
+      132,
+      1896
+    ],
+    "alac24_17": [
+      6,
+      0
+    ],
+    "hevc_b32": [
+      3,
+      21
+    ],
+    "pgs_decode49": [
+      3,
+      12
+    ],
+    "alac_wide50": [
+      32,
+      38
+    ],
+    "dvbsub_parser42": [
+      18,
+      10
+    ],
+    "pgs_color50": [
+      4,
+      10
+    ],
+    "xas44": [
+      108,
+      60
+    ],
+    "zork50": [
+      60,
+      48
+    ],
+    "alac32_24": [
+      28,
+      7
+    ],
+    "ffvhuff10_45": [
+      20,
+      22
+    ],
+    "mszh51": [
+      19,
+      53
+    ],
+    "wavpack_surround36": [
+      8,
+      40
+    ],
+    "pcm_rechunk28": [
+      96,
+      6
+    ],
+    "dat445": [
+      48,
+      54
+    ],
+    "ape_hires51": [
+      124,
+      16
+    ],
+    "aac_rates52": [
+      16,
+      5
+    ],
+    "hevc_pyramid_encode50": [
+      4,
+      8
+    ],
+    "hevc_b_pyramid52": [
+      6,
+      48
+    ],
+    "ea_r48": [
+      144,
+      504
+    ],
+    "utvideo_multi50": [
+      135,
+      65
+    ],
+    "realtext52": [
+      14,
+      17
+    ],
+    "sami51": [
+      7,
+      17
+    ],
+    "packed_rgb52": [
+      60,
+      264
+    ],
+    "aac_encode10": [
+      5,
+      4
+    ],
+    "sdx2_51": [
+      60,
+      48
+    ],
+    "ea49": [
+      48,
+      144
+    ]
+  },
+  "positive": 1406,
+  "reject": 3603,
+  "registered": 368,
+  "unique_native": 275,
+  "parsers": 25,
+  "bsfs": 28,
+  "manifest_sha256": "0d32b673fded3e2f29e3cee58f6dc23bd95e679418d6585038d76d6082499e7b",
+  "manifest_paths": 7801,
+  "catalogs_parent_equal": 3,
+  "candidate": "2f2caf87dd80bdf094e9b0dc0f867acb4d77af71bd5553dd7c281b914c3edd1b"
+}

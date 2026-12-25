@@ -651,6 +651,12 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let pts=args[3].parse().map_err(|_|invalid("bad PTS"))?;
         return fm_r03_draft::psx_encode35::fixture(rate,channels,pts,&read_bound(114688)?);
     }
+    if args.len()==4&&args[0]=="roq-dpcm-decode52"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad RoQ rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad RoQ channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad RoQ PTS"))?;
+        return fm_r03_draft::roq_dpcm52::fixture(rate,channels,pts,&read_bound(fm_r03_draft::roq_dpcm52::MAX_FIXTURE_BYTES)?);
+    }
     if args.len()==5&&args[0]=="sdx2-decode51"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad SDX2 rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad SDX2 channels"))?;
@@ -779,6 +785,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
         let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
         return fm_r03_draft::h261_ip_encode34::fixture_encode(w,h,n,&read_bound(16*1024*1024)?);
+    }
+    if args.len()==4&&matches!(args[0].as_str(),"hevc-pyramid4-decode"|"hevc-main10-pyramid4-decode"){
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        let input=read_bound(16*1024*1024)?;
+        return if args[0]=="hevc-pyramid4-decode"{fm_r03_draft::hevc_b_pyramid52::fixture_decode(w,h,n,&input)}else{fm_r03_draft::hevc_b_pyramid52::fixture_decode_main10(w,h,n,&input)};
     }
     if args.len()==4&&matches!(args[0].as_str(),"hevc-pyramid-decode"|"hevc-main10-pyramid-decode"){
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;

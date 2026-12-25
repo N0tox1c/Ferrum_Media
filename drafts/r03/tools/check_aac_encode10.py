@@ -11,7 +11,7 @@ def run(args,data=None):
     return p.stdout
 def packetize(data,rate,ch,origin,n):
     need(len(data)>=6 and data[:4]==b'\0\0\0\x02','bad ASC extent')
-    asc=data[4:6];index={44100:4,48000:3}[rate];need(int.from_bytes(asc,'big')==(2<<11)|(index<<7)|(ch<<3),'wrong ASC')
+    asc=data[4:6];index={96000:0,88200:1,64000:2,48000:3,44100:4,32000:5}[rate];need(int.from_bytes(asc,'big')==(2<<11)|(index<<7)|(ch<<3),'wrong ASC')
     pos=6;rows=[];adts=bytearray()
     while pos<len(data):
         need(pos+16<=len(data),'truncated record')

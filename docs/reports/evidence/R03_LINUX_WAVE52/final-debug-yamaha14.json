@@ -1,0 +1,129 @@
+{
+  "status": "PASS_BOUNDED",
+  "passed": 16,
+  "candidate_sha256": "cc09963ec895dc2880d750958b8e3f0f38edf3b0a6d81107e7f92a3cb95555b9",
+  "reference_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "reference_version": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "cases": [
+    {
+      "mode": "decode",
+      "ch": 1,
+      "rate": 8000,
+      "frames": 64,
+      "sha256": "78c94f5711d394adda0e7ef9742cb3080662b85effc347c29a64b2331c235620"
+    },
+    {
+      "mode": "encode-cross-read",
+      "ch": 1,
+      "rate": 8000,
+      "frames": 64,
+      "native_rmse": 727.4105615125477,
+      "reference_rmse": 727.4105615125477
+    },
+    {
+      "mode": "decode",
+      "ch": 1,
+      "rate": 8000,
+      "frames": 512,
+      "sha256": "a7486bc5ff3626f80648f2ceb7442d68c81b3adb8bce4a6d92f1cd9a5d745f02"
+    },
+    {
+      "mode": "encode-cross-read",
+      "ch": 1,
+      "rate": 8000,
+      "frames": 512,
+      "native_rmse": 281.8552723140903,
+      "reference_rmse": 281.8552723140903
+    },
+    {
+      "mode": "decode",
+      "ch": 1,
+      "rate": 44100,
+      "frames": 64,
+      "sha256": "78c94f5711d394adda0e7ef9742cb3080662b85effc347c29a64b2331c235620"
+    },
+    {
+      "mode": "encode-cross-read",
+      "ch": 1,
+      "rate": 44100,
+      "frames": 64,
+      "native_rmse": 24.657972848553467,
+      "reference_rmse": 24.657972848553467
+    },
+    {
+      "mode": "decode",
+      "ch": 1,
+      "rate": 44100,
+      "frames": 512,
+      "sha256": "a7486bc5ff3626f80648f2ceb7442d68c81b3adb8bce4a6d92f1cd9a5d745f02"
+    },
+    {
+      "mode": "encode-cross-read",
+      "ch": 1,
+      "rate": 44100,
+      "frames": 512,
+      "native_rmse": 23.26448641438276,
+      "reference_rmse": 22.22386983909418
+    },
+    {
+      "mode": "decode",
+      "ch": 2,
+      "rate": 8000,
+      "frames": 64,
+      "sha256": "0eeddccb9cd5374ac5ed665bf0a12b6e151ab645f96ebf0b68b88f9e92367898"
+    },
+    {
+      "mode": "encode-cross-read",
+      "ch": 2,
+      "rate": 8000,
+      "frames": 64,
+      "native_rmse": 1018.0204826647645,
+      "reference_rmse": 1018.0204826647645
+    },
+    {
+      "mode": "decode",
+      "ch": 2,
+      "rate": 8000,
+      "frames": 512,
+      "sha256": "e6a32f9e3b82db3ed9ec1f2b73fe3429df04e8f68eb68693107c3f51ed17a516"
+    },
+    {
+      "mode": "encode-cross-read",
+      "ch": 2,
+      "rate": 8000,
+      "frames": 512,
+      "native_rmse": 389.36794360580393,
+      "reference_rmse": 389.4563769297532
+    },
+    {
+      "mode": "decode",
+      "ch": 2,
+      "rate": 44100,
+      "frames": 64,
+      "sha256": "0eeddccb9cd5374ac5ed665bf0a12b6e151ab645f96ebf0b68b88f9e92367898"
+    },
+    {
+      "mode": "encode-cross-read",
+      "ch": 2,
+      "rate": 44100,
+      "frames": 64,
+      "native_rmse": 47.15971864313866,
+      "reference_rmse": 47.15971864313866
+    },
+    {
+      "mode": "decode",
+      "ch": 2,
+      "rate": 44100,
+      "frames": 512,
+      "sha256": "e6a32f9e3b82db3ed9ec1f2b73fe3429df04e8f68eb68693107c3f51ed17a516"
+    },
+    {
+      "mode": "encode-cross-read",
+      "ch": 2,
+      "rate": 44100,
+      "frames": 512,
+      "native_rmse": 30.937784089604737,
+      "reference_rmse": 30.55288064364799
+    }
+  ]
+}

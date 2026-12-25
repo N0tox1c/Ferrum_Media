@@ -1,4 +1,4 @@
-//! Fixed AAC-LC encoding profile: 44.1/48 kHz mono/stereo F32LE,
+//! Fixed AAC-LC encoding profile: 32/44.1/48/64/88.2/96 kHz mono/stereo F32LE,
 //! exact 1024-sample submissions; 256 kbit/s/channel target, long windows.
 //! Packet clock starts 1024 samples before first input PTS (one priming
 //! frame, explicitly marked SkipSamplesV1); drain adds one trailing overlap packet. The caller must
@@ -26,10 +26,10 @@ fn overflow()->MediaError{MediaError::new(ErrorKind::Overflow,"AAC-LC sample clo
 struct Config{rate:u32,ch:u16,base:TimeBase}
 impl Config{
     fn new(rate:u32,ch:u16)->Option<Self>{
-        if !matches!(rate,44100|48000)||!matches!(ch,1|2){return None}
+        if !matches!(rate,32000|44100|48000|64000|88200|96000)||!matches!(ch,1|2){return None}
         Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?})
     }
-    fn asc(self)->[u8;2]{((2u16<<11)|((if self.rate==48000{3}else{4})<<7)|(self.ch<<3)).to_be_bytes()}
+    fn asc(self)->[u8;2]{((2u16<<11)|((match self.rate{96000=>0,88200=>1,64000=>2,48000=>3,44100=>4,32000=>5,_=>unreachable!()})<<7)|(self.ch<<3)).to_be_bytes()}
     fn layout(self)->ChannelLayout{if self.ch==1{ChannelLayout::Mono}else{ChannelLayout::Stereo}}
     fn probe(c:&OpenConfig)->Option<Self>{
         let s=c.stream();
@@ -191,7 +191,8 @@ mod tests{
     #[test]fn config_and_sample_clock(){
         assert_eq!(Config::new(44100,2).unwrap().asc(),[0x12,0x10]);
         assert_eq!(Config::new(48000,1).unwrap().asc(),[0x11,0x88]);
-        assert!(Config::new(96000,1).is_none());
+        for (i,rate) in [96000,88200,64000,48000,44100,32000].into_iter().enumerate(){let c=Config::new(rate,1).unwrap();assert_eq!(u16::from_be_bytes(c.asc()),(2<<11)|((i as u16)<<7)|(1<<3));assert!(c.backend().is_ok())}
+        assert!(Config::new(8000,1).is_none());
         assert!(Config::new(48000,3).is_none());
     }
     #[test]fn full_blocks_prime_and_drain(){
