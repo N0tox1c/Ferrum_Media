@@ -854,3 +854,16 @@ MP4 clip unchanged. Linux debug/release each 594/594 Rust tests,
 16,079/16,079 checks (6,258 groups + 9,821 separately counted rejects);
 independent review PASS in scoped checks. Full R03 OPEN.
 See [Wave53 report](docs/reports/R03_PREPARATION_53.md).
+
+### R03 mainstream and professional codec wave 54 (isolated)
+
+283 mapped FFmpeg codec directions / 380 registered native profiles
+(284 unique native directions including PSX E extension), 25 parser
+and 30 BSF. DFPWM1a and Y41P D/E, CLJR D (+5 directions), native
+YUV411P8, all 13 AAC-LC standard sample clocks E, fully dyadic HEVC
+Main GOP8 D, VVC mp4toannexb BSF (+1). No dependency or patch changes.
+Core/R02 regression 238+63 tests, WAV43 and MP4 5+8 each passed.
+Linux debug/release each 601/601 R03 Rust tests, 16,765/16,765 checks
+(6,401 groups + 10,364 separately counted rejects); independent audit
+PASS in scoped checks. Full R03 OPEN.
+See [Wave54 report](docs/reports/R03_PREPARATION_54.md).

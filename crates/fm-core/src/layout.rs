@@ -19,8 +19,8 @@ const HIGH10:Lane=lane(2,10,6,Endian::Little,Number::Unsigned);
 pub enum Components { Gray, Y, Cb, Cr, Alpha, CbCr, CrCb, Rgb, Bgr, Rgba, Bgra }
 impl Components { pub const fn lanes(self)->usize {match self {Self::Rgb|Self::Bgr=>3,Self::Rgba|Self::Bgra=>4,Self::CbCr|Self::CrCb=>2,_=>1}} }
 #[derive(Clone,Copy,Debug,Eq,PartialEq)]
-pub enum Grid { Full, HalfX, HalfXY }
-impl Grid { fn dimensions(self,w:usize,h:usize)->(usize,usize){match self {Self::Full=>(w,h),Self::HalfX=>(w.div_ceil(2),h),Self::HalfXY=>(w.div_ceil(2),h.div_ceil(2))}} }
+pub enum Grid { Full, HalfX, HalfXY, QuarterX }
+impl Grid { fn dimensions(self,w:usize,h:usize)->(usize,usize){match self {Self::Full=>(w,h),Self::HalfX=>(w.div_ceil(2),h),Self::HalfXY=>(w.div_ceil(2),h.div_ceil(2)),Self::QuarterX=>(w.div_ceil(4),h)}} }
 #[derive(Clone,Copy,Debug,Eq,PartialEq)]
 pub struct PlaneDesc { components:Components, grid:Grid, lane:Lane }
 const fn plane(components:Components,grid:Grid,lane:Lane)->PlaneDesc{PlaneDesc{components,grid,lane}}
@@ -48,6 +48,7 @@ const BGR:&[PlaneDesc]=&[plane(C::Bgr,G::Full,U8)];
 const RGBA:&[PlaneDesc]=&[plane(C::Rgba,G::Full,U8)];
 const BGRA:&[PlaneDesc]=&[plane(C::Bgra,G::Full,U8)];
 const fn yuv(g:Grid,l:Lane)->[PlaneDesc;3]{[plane(C::Y,G::Full,l),plane(C::Cb,g,l),plane(C::Cr,g,l)]}
+const Y411:[PlaneDesc;3]=yuv(G::QuarterX,U8);
 const Y420:[PlaneDesc;3]=yuv(G::HalfXY,U8);const Y422:[PlaneDesc;3]=yuv(G::HalfX,U8);const Y444:[PlaneDesc;3]=yuv(G::Full,U8);
 const Y420_10:[PlaneDesc;3]=yuv(G::HalfXY,LOW10);const Y420_16:[PlaneDesc;3]=yuv(G::HalfXY,U16);
 const NV12:&[PlaneDesc]=&[plane(C::Y,G::Full,U8),plane(C::CbCr,G::HalfXY,U8)];
@@ -115,10 +116,11 @@ pub enum PixelId {
     P016Be,
     Gray10Le,
     Gray12Le,
+    Yuv411p8,
 }
 impl PixelId {
     pub const MAX_PLANES:usize=4;
-    pub const ALL:[Self;38]=[
+    pub const ALL:[Self;39]=[
         Self::Gray8,
         Self::Gray16Le,
         Self::Rgb24,
@@ -157,6 +159,7 @@ impl PixelId {
         Self::P016Be,
         Self::Gray10Le,
         Self::Gray12Le,
+        Self::Yuv411p8,
     ];
     pub const fn planes(self)->&'static [PlaneDesc]{match self {
         Self::Gray8 => GREY8,
@@ -170,6 +173,7 @@ impl PixelId {
         Self::Yuv420p8 => &Y420,
         Self::Yuv422p8 => &Y422,
         Self::Yuv444p8 => &Y444,
+        Self::Yuv411p8 => &Y411,
         Self::Nv12 => NV12,
         Self::Nv21 => NV21,
         Self::Yuv420p10Le => &Y420_10,
@@ -253,7 +257,7 @@ mod tests{
     }
     #[test] fn extended_layouts_match_independent_odd_size_table(){
         use PixelId::*;use Endian::{Big,Little,SingleByte};
-        let tbl=[(Gray10Le,Little,10,30),(Gray12Le,Little,12,30),(Gray16Be,Big,16,30),(Rgb48Le,Little,16,90),(Rgb48Be,Big,16,90),(Rgba64Le,Little,16,120),(Rgba64Be,Big,16,120),(Yuv420p10Be,Big,10,54),(Yuv420p12Le,Little,12,54),(Yuv420p12Be,Big,12,54),(Yuv420p16Be,Big,16,54),(Yuv422p10Le,Little,10,70),(Yuv422p10Be,Big,10,70),(Yuv444p12Le,Little,12,90),(Yuv444p12Be,Big,12,90),(Yuv444p16Le,Little,16,90),(Yuv444p16Be,Big,16,90),(Yuva420p8,SingleByte,8,42),(Yuva420p10Le,Little,10,84),(Yuva420p10Be,Big,10,84),(Yuva444p16Le,Little,16,120),(Yuva444p16Be,Big,16,120),(P016Le,Little,16,54),(P016Be,Big,16,54)];
+        let tbl=[(Yuv411p8,SingleByte,8,25),(Gray10Le,Little,10,30),(Gray12Le,Little,12,30),(Gray16Be,Big,16,30),(Rgb48Le,Little,16,90),(Rgb48Be,Big,16,90),(Rgba64Le,Little,16,120),(Rgba64Be,Big,16,120),(Yuv420p10Be,Big,10,54),(Yuv420p12Le,Little,12,54),(Yuv420p12Be,Big,12,54),(Yuv420p16Be,Big,16,54),(Yuv422p10Le,Little,10,70),(Yuv422p10Be,Big,10,70),(Yuv444p12Le,Little,12,90),(Yuv444p12Be,Big,12,90),(Yuv444p16Le,Little,16,90),(Yuv444p16Be,Big,16,90),(Yuva420p8,SingleByte,8,42),(Yuva420p10Le,Little,10,84),(Yuva420p10Be,Big,10,84),(Yuva444p16Le,Little,16,120),(Yuva444p16Be,Big,16,120),(P016Le,Little,16,54),(P016Be,Big,16,54)];
         assert_eq!(PixelId::ALL.len(),14+tbl.len());
         for (i,(f,end,bits,size)) in tbl.iter().copied().enumerate(){
             assert!(PixelId::ALL.contains(&f));assert!(tbl[..i].iter().all(|row|row.0!=f));assert_eq!(f.tight_bytes(3,5).unwrap(),size);

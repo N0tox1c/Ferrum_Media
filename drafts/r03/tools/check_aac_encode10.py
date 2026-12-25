@@ -11,7 +11,7 @@ def run(args,data=None):
     return p.stdout
 def packetize(data,rate,ch,origin,n):
     need(len(data)>=6 and data[:4]==b'\0\0\0\x02','bad ASC extent')
-    asc=data[4:6];index={96000:0,88200:1,64000:2,48000:3,44100:4,32000:5}[rate];need(int.from_bytes(asc,'big')==(2<<11)|(index<<7)|(ch<<3),'wrong ASC')
+    asc=data[4:6];index={96000:0,88200:1,64000:2,48000:3,44100:4,32000:5,24000:6,22050:7,16000:8,12000:9,11025:10,8000:11,7350:12}[rate];need(int.from_bytes(asc,'big')==(2<<11)|(index<<7)|(ch<<3),'wrong ASC')
     pos=6;rows=[];adts=bytearray()
     while pos<len(data):
         need(pos+16<=len(data),'truncated record')
@@ -64,7 +64,7 @@ def main():
         need(quality['snr_db']>=22 and quality['peak_abs']<=0.12,'AAC source reconstruction quality below threshold')
         need(cross['snr_db']>=75 and cross['peak_abs']<=0.001,'AAC native vs FFmpeg crossread differs')
     rejected=[]
-    for label,rate,ch,data in [('partial',48000,1,bytes(4*1023)),('nonfinite',48000,1,struct.pack('<f',float('nan'))+bytes(4092)),('out_of_range',48000,1,struct.pack('<f',1.125)+bytes(4092)),('bad_rate',8000,1,bytes(4096))]:
+    for label,rate,ch,data in [('partial',48000,1,bytes(4*1023)),('nonfinite',48000,1,struct.pack('<f',float('nan'))+bytes(4092)),('out_of_range',48000,1,struct.pack('<f',1.125)+bytes(4092)),('bad_rate',8001,1,bytes(4096))]:
         p=subprocess.run([str(fm),'aac-sequence-encode',str(rate),str(ch),'0'],input=data,capture_output=True,timeout=90)
         need(p.returncode!=0 and not p.stdout,f'{label} incorrectly emitted output');rejected.append(label)
     print(json.dumps({'passed':len(cases),'binaries':pins,'cases':cases,'rejected':rejected},indent=2))

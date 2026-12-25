@@ -1,0 +1,100 @@
+{
+  "profile": "qtrle-full-intra-rgb24-argb32",
+  "result": "PASS",
+  "binaries": {
+    "candidate": "a9ff6d61b515821a7589c025eb3006ae3d9f1f4a631d9844ac81c0484f6e8a1e",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "passed": 8,
+  "cases": [
+    {
+      "name": "qtrle:rgb24:1x1:mixed",
+      "result": "PASS",
+      "pixels": 1,
+      "pixel_bytes": 3,
+      "pixels_sha256": "39e054b356b5107ac0e3621f1aa482160020ea034e1e99970e2583a20cad27b2",
+      "native_bytes": 13,
+      "reference_bytes": 13,
+      "native_packet_sha256": "845bfca709a2d7d0a693c06e4e434d95f9a583f13899d2b16430bd1b7ebb7d01",
+      "reference_packet_sha256": "845bfca709a2d7d0a693c06e4e434d95f9a583f13899d2b16430bd1b7ebb7d01"
+    },
+    {
+      "name": "qtrle:rgb24:9x5:mixed",
+      "result": "PASS",
+      "pixels": 45,
+      "pixel_bytes": 135,
+      "pixels_sha256": "78255e61db74386c5936ce230e1fddbd9dc63d79c106f8638b461283a114469e",
+      "native_bytes": 125,
+      "reference_bytes": 125,
+      "native_packet_sha256": "c6d74ae9f732d56de36d2f6e9ca5a129b64eae740a66dffdc67a73d221de198f",
+      "reference_packet_sha256": "c6d74ae9f732d56de36d2f6e9ca5a129b64eae740a66dffdc67a73d221de198f"
+    },
+    {
+      "name": "qtrle:rgb24:257x3:runs",
+      "result": "PASS",
+      "pixels": 771,
+      "pixel_bytes": 2313,
+      "pixels_sha256": "7acdbe7774540c4596d48fb6babcfde49934dfa0a4356f1591e39a0d008c1a02",
+      "native_bytes": 49,
+      "reference_bytes": 49,
+      "native_packet_sha256": "d6df33f415e9602236fa35cfabc91296098987661c891e2927597251000aa8d0",
+      "reference_packet_sha256": "d6df33f415e9602236fa35cfabc91296098987661c891e2927597251000aa8d0"
+    },
+    {
+      "name": "qtrle:rgb24:259x2:literals",
+      "result": "PASS",
+      "pixels": 518,
+      "pixel_bytes": 1554,
+      "pixels_sha256": "f738bf867b483915bf3363e596a37f9075b43845ed54b626e6afd8a6a6b9e444",
+      "native_bytes": 1571,
+      "reference_bytes": 1571,
+      "native_packet_sha256": "14bcf52db1391583cec082acab52a632416a6795868d67d2207a6d6d318c0f94",
+      "reference_packet_sha256": "16efd7c81a13516ddf388292b5dc07a369ee45fd669ffbaa5bd0846dc2820bd9"
+    },
+    {
+      "name": "qtrle:rgba:1x1:mixed",
+      "result": "PASS",
+      "pixels": 1,
+      "pixel_bytes": 4,
+      "pixels_sha256": "4603174cda7102d1ed522904e833d58b33ba406f376ea40981cf7c5b5c9bf2f1",
+      "native_bytes": 14,
+      "reference_bytes": 14,
+      "native_packet_sha256": "30967a109fe12c510e298b4f8be1c90d05ef9e61b0ddd3586466834f9010a282",
+      "reference_packet_sha256": "30967a109fe12c510e298b4f8be1c90d05ef9e61b0ddd3586466834f9010a282"
+    },
+    {
+      "name": "qtrle:rgba:9x5:mixed",
+      "result": "PASS",
+      "pixels": 45,
+      "pixel_bytes": 180,
+      "pixels_sha256": "7be2f02117bec7027a7fc22f19d0e20aac1390d5e6b6a56b0a25b99d84a5e47a",
+      "native_bytes": 158,
+      "reference_bytes": 158,
+      "native_packet_sha256": "7098846dad329fea2b19dc97b60a70b6da5fc6275c7255a096603c90f2640500",
+      "reference_packet_sha256": "7098846dad329fea2b19dc97b60a70b6da5fc6275c7255a096603c90f2640500"
+    },
+    {
+      "name": "qtrle:rgba:257x3:runs",
+      "result": "PASS",
+      "pixels": 771,
+      "pixel_bytes": 3084,
+      "pixels_sha256": "3d335d8b1619420bf3699dc48a0abc10b2e49eb5e205ee1d0ce140e1ee846d56",
+      "native_bytes": 58,
+      "reference_bytes": 58,
+      "native_packet_sha256": "923b403dfa607b1c1f48603ef315972b1004eed97ce16d7e5d8c60a36cc33162",
+      "reference_packet_sha256": "923b403dfa607b1c1f48603ef315972b1004eed97ce16d7e5d8c60a36cc33162"
+    },
+    {
+      "name": "qtrle:rgba:259x2:literals",
+      "result": "PASS",
+      "pixels": 518,
+      "pixel_bytes": 2072,
+      "pixels_sha256": "f7e755c16a4b0a8017466e0c29eec57a445b4ffd282ec633703419ca1802b58f",
+      "native_bytes": 2089,
+      "reference_bytes": 2089,
+      "native_packet_sha256": "5fca03a9af1e17877e1676d2f7fc44a033b8d99308cdb6a31d046c7732d8237a",
+      "reference_packet_sha256": "7d9573d14dfbe40316f521554ad1a1f8b9dc1811da8a81580b6ca563db6e6b12"
+    }
+  ]
+}

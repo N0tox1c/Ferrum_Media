@@ -115,7 +115,7 @@ fn pixel(name:&str)->Result<fm_core::layout::PixelId>{
     use fm_core::layout::PixelId::*;
     Ok(match name{
         "gray"=>Gray8,"gray10le"=>Gray10Le,"gray12le"=>Gray12Le,"gray16le"=>Gray16Le,"gray16be"=>Gray16Be,"rgb24"=>Rgb24,"bgr24"=>Bgr24,
-        "rgba"=>Rgba8,"bgra"=>Bgra8,"yuv420p"=>Yuv420p8,"yuv422p"=>Yuv422p8,"yuv444p"=>Yuv444p8,
+        "rgba"=>Rgba8,"bgra"=>Bgra8,"yuv420p"=>Yuv420p8,"yuv422p"=>Yuv422p8,"yuv444p"=>Yuv444p8,"yuv411p"=>Yuv411p8,
         "nv12"=>Nv12,"nv21"=>Nv21,"yuv420p10le"=>Yuv420p10Le,"yuv420p10be"=>Yuv420p10Be,
         "yuv420p12le"=>Yuv420p12Le,"yuv420p12be"=>Yuv420p12Be,"yuv420p16le"=>Yuv420p16Le,"yuv420p16be"=>Yuv420p16Be,
         "p010le"=>P010Le,"rgb48le"=>Rgb48Le,"rgb48be"=>Rgb48Be,"rgba64le"=>Rgba64Le,"rgba64be"=>Rgba64Be,
@@ -360,6 +360,9 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let mut f=fm_r03_draft::bsf::BsfCatalog::new()?.open_mpeg2_aspect("mpeg2_metadata",wide,budget,StreamId(0),Epoch(0))?;
         let result=f.transform(&source)?;f.finish()?;
         return Ok(result.payload().as_slice().to_vec());
+    }
+    if args==["vvc-mp4toannexb54"] {
+        return fm_r03_draft::vvc_mp4toannexb54::fixture(&read_bound(16*1024+256)?);
     }
     if args.len()==2&&args[0]=="vvc-aud53" {
         use fm_r03_draft::vvc_aud53::Mode;
@@ -668,6 +671,14 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad RoQ PTS"))?;
         return fm_r03_draft::roq_dpcm52::fixture(rate,channels,pts,&read_bound(fm_r03_draft::roq_dpcm52::MAX_FIXTURE_BYTES)?);
     }
+    if args.len()==5&&matches!(args[0].as_str(),"dfpwm-decode54"|"dfpwm-encode54"){
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad DFPWM rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad DFPWM channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad DFPWM PTS"))?;
+        let packet=args[4].parse::<usize>().map_err(|_|invalid("bad DFPWM packet size"))?;
+        let input=read_bound(fm_r03_draft::dfpwm54::MAX_FIXTURE_BYTES)?;
+        return if args[0]=="dfpwm-decode54"{fm_r03_draft::dfpwm54::decode_fixture(rate,channels,pts,packet,&input)}else{fm_r03_draft::dfpwm54::encode_fixture(rate,channels,pts,packet,&input)};
+    }
     if args.len()==5&&args[0]=="sdx2-decode51"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad SDX2 rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad SDX2 channels"))?;
@@ -796,6 +807,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
         let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
         return fm_r03_draft::h261_ip_encode34::fixture_encode(w,h,n,&read_bound(16*1024*1024)?);
+    }
+    if args.len()==4&&args[0]=="hevc-pyramid8-dyadic-decode"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        let input=read_bound(16*1024*1024)?;
+        return fm_r03_draft::hevc_b_pyramid54::fixture_decode(w,h,n,&input);
     }
     if args.len()==4&&matches!(args[0].as_str(),"hevc-pyramid8-single-mid-decode"|"hevc-main10-pyramid8-single-mid-decode"){
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
