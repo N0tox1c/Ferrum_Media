@@ -55,5 +55,5 @@ coded=b''.join(struct.pack('>I',sum(q[4*i+k]<<(12+5*k) for k in range(4))|(u[i]<
 raw=bytes([(x<<3)|(x>>2) for x in q]+[x<<2 for x in u+v])
 assert run(common+['-i','pipe:','-frames:v','1','-pix_fmt','yuv411p','-f','rawvideo','pipe:'],avi(w,h,'cljr',coded))==raw==run(cmd('decode','cljr',w,h),coded)
 cases.append(dict(codec='cljr',w=w,h=h,pattern='all codes',packet_sha=sha(coded),raw_sha=sha(raw)))
-run(cmd('encode','cljr',4,1),bytes(6),False);reject.append(['cljr','no encoder claim'])
+run(cmd('encode','cljr',3,1),bytes(5),False);reject.append(['cljr','unaligned encoder geometry'])
 print(json.dumps(dict(profile='Y41P D/E bottom-up exact and CLJR D only quantized 4:1:1, canonical native YUV411P8',candidate=a.candidate_sha,ffmpeg=a.ffmpeg_sha,ffprobe=a.ffprobe_sha,positive=len(cases),reject_count=len(reject),cases=cases,rejected=reject),indent=2))

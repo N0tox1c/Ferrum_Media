@@ -867,3 +867,15 @@ Linux debug/release each 601/601 R03 Rust tests, 16,765/16,765 checks
 (6,401 groups + 10,364 separately counted rejects); independent audit
 PASS in scoped checks. Full R03 OPEN.
 See [Wave54 report](docs/reports/R03_PREPARATION_54.md).
+
+### R03 mainstream and professional codec wave 55 (isolated)
+
+286 mapped FFmpeg codec directions / 384 registered native profiles
+(287 unique native directions including PSX E extension), 25 parser
+and 31 BSF. SMPTE 302M D/E and CLJR E (+3 directions), DTS Core D/E
+24/32kHz, AVC High CABAC GOP8 I/P encode, fixed affine setts BSF (+1).
+No dependency/core/patch changes, prior MP4 clip unchanged. Linux debug/
+release each 611/611 R03 Rust tests, 17,037/17,037 checks (6,505 groups
++10,532 separately counted rejects); independent audit PASS in scoped
+checks. Full R03 OPEN.
+See [Wave55 report](docs/reports/R03_PREPARATION_55.md).

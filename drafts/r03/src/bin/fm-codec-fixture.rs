@@ -361,6 +361,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let result=f.transform(&source)?;f.finish()?;
         return Ok(result.payload().as_slice().to_vec());
     }
+    if args.len()==5&&args[0]=="setts55" {
+        let scale=args[1].parse::<i64>().map_err(|_|invalid("bad setts scale"))?;
+        let offset=args[2].parse::<i64>().map_err(|_|invalid("bad setts offset"))?;
+        let num=args[3].parse::<u32>().map_err(|_|invalid("bad setts clock num"))?;
+        let den=args[4].parse::<u32>().map_err(|_|invalid("bad setts clock den"))?;
+        return fm_r03_draft::setts55::fixture(scale,offset,num,den,&read_bound(16<<20)?);
+    }
     if args==["vvc-mp4toannexb54"] {
         return fm_r03_draft::vvc_mp4toannexb54::fixture(&read_bound(16*1024+256)?);
     }
@@ -640,6 +647,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         return Ok(out);
     }
 
+    if args.len()==4&&args[0]=="h264-high-encode55"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad H264 width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad H264 height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad H264 count"))?;
+        let input=read_bound(16*1024*1024)?;
+        return fm_r03_draft::h264_high_encode55::fixture_encode(w,h,n,&input);
+    }
     if args.len()==4&&args[0]=="h264-sequence-encode"{
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad H264 width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad H264 height"))?;
@@ -670,6 +684,19 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad RoQ channels"))?;
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad RoQ PTS"))?;
         return fm_r03_draft::roq_dpcm52::fixture(rate,channels,pts,&read_bound(fm_r03_draft::roq_dpcm52::MAX_FIXTURE_BYTES)?);
+    }
+    if args.len()==4&&args[0]=="s302m-decode55"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad S302M rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad S302M channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad S302M PTS"))?;
+        return fm_r03_draft::s302m55::decode_fixture(rate,channels,pts,&read_bound(fm_r03_draft::s302m55::MAX_FIXTURE_BYTES)?);
+    }
+    if args.len()==5&&args[0]=="s302m-encode55"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad S302M rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad S302M channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad S302M PTS"))?;
+        let packet=args[4].parse::<usize>().map_err(|_|invalid("bad S302M packet frames"))?;
+        return fm_r03_draft::s302m55::encode_fixture(rate,channels,pts,packet,&read_bound(fm_r03_draft::s302m55::MAX_FIXTURE_BYTES)?);
     }
     if args.len()==5&&matches!(args[0].as_str(),"dfpwm-decode54"|"dfpwm-encode54"){
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad DFPWM rate"))?;

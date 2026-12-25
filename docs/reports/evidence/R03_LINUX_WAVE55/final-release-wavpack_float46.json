@@ -1,0 +1,2266 @@
+{
+  "profile": "WavPack native FLOAT_DATA mono/stereo with strict foreign low anchor CRC gate",
+  "cases": [
+    {
+      "rate": 44100,
+      "layout": "mono",
+      "pattern": "ordinary",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "c117c23d5e5ce65711ccf9a9a12cbf64a95403f7075fbda9000cde815cf4fe9e"
+    },
+    {
+      "rate": 44100,
+      "layout": "mono",
+      "pattern": "random",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "2c83f045f81dd55ecf02d9773e38712c201d2a5cf388c332ad58402a89e6b0ac"
+    },
+    {
+      "rate": 44100,
+      "layout": "mono",
+      "pattern": "normalbits",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "465c7484496de6d01976367dbf8a56c4483c80280635d55445df9bbaf4bbe7af"
+    },
+    {
+      "rate": 44100,
+      "layout": "mono",
+      "pattern": "signedzero",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "24c6a27ff17a54990f81ccf7bc1ea32b047b37b2e12ccb92e3184e18a969dd52"
+    },
+    {
+      "rate": 44100,
+      "layout": "mono",
+      "pattern": "subnormal",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "ffc3c07229ca00a77a0acdaa6504019526d6eeb933810f6824a3184271c7a052"
+    },
+    {
+      "rate": 44100,
+      "layout": "mono",
+      "pattern": "special",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "4d8fa38bf70aef7220a14ece006fde2bf69d10e56b4b693b71aff11a63922a54"
+    },
+    {
+      "rate": 44100,
+      "layout": "mono",
+      "pattern": "finitewide",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "4629d6126bc543692d23f35e82f228739d36c6c866c864cc5879688d37d9e58e"
+    },
+    {
+      "rate": 44100,
+      "layout": "mono",
+      "pattern": "silence",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "553790a9f639826cc16757e10106c858047b647b485ec4f33276f82d22b267be"
+    },
+    {
+      "rate": 44100,
+      "layout": "mono",
+      "pattern": "low1",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "011746d98ee0665889630a6cc492f8f880fb63b891d26289f3a86177e09720c6"
+    },
+    {
+      "rate": 44100,
+      "layout": "mono",
+      "pattern": "low2",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "d55e8317db8f7e57f4c340dda04b53429f611fca769663c67aa4d6ab38d3515a"
+    },
+    {
+      "rate": 44100,
+      "layout": "mono",
+      "pattern": "low24",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "2c284326dae8496f47f6898d638c011cbb5ca43f793c1d6d9b0cabbd192dd12f"
+    },
+    {
+      "rate": 44100,
+      "layout": "stereo",
+      "pattern": "ordinary",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "1d6b705a649c86eabbfa652c85719c852e6160f580e135b80c938cf3371938f9"
+    },
+    {
+      "rate": 44100,
+      "layout": "stereo",
+      "pattern": "random",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "f8321f81573cf08c0f5510b38c2245be2dcd49807aad10e4a7d3e36edefbc8ee"
+    },
+    {
+      "rate": 44100,
+      "layout": "stereo",
+      "pattern": "normalbits",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "8bb1dbce6f17592ef41456cc78a9f217c44a56f2d5dc704498df3736ac403573"
+    },
+    {
+      "rate": 44100,
+      "layout": "stereo",
+      "pattern": "signedzero",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "b29bb20af5b46864ebb2b1eebf83ff9b06cf46cac6aa13894158d78cdfdc094b"
+    },
+    {
+      "rate": 44100,
+      "layout": "stereo",
+      "pattern": "subnormal",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "c6010f9aa59c4c94c479b86e6c1205bf6312af07db976517ad15f009b29378a6"
+    },
+    {
+      "rate": 44100,
+      "layout": "stereo",
+      "pattern": "special",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "f84aef70881159fd97af571523b1ca51bb539868457e42e9a91ab57644bb6ed6"
+    },
+    {
+      "rate": 44100,
+      "layout": "stereo",
+      "pattern": "finitewide",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "b0dcb00135ca04b1b58e01d0a56098d702112efbd4034fe9352603eb667fd013"
+    },
+    {
+      "rate": 44100,
+      "layout": "stereo",
+      "pattern": "silence",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "b4c45f5266cbc663ad416af064011ef46ab0dd52c43f5eb9b75bb49767b08fb8"
+    },
+    {
+      "rate": 44100,
+      "layout": "stereo",
+      "pattern": "low1",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "36e5bab9a715dbfdb03e37bce13b98b97a3f90639a29ff62c68937bcc0b64d2e"
+    },
+    {
+      "rate": 44100,
+      "layout": "stereo",
+      "pattern": "low2",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "20956521e920d90a6945ad0665dd7fb31ebc0d5a72e82d2b87ed3396a220c00b"
+    },
+    {
+      "rate": 44100,
+      "layout": "stereo",
+      "pattern": "low24",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "b711118ce3e849c12249d9cf639f7fe61d77f813a6adeecd77f53c397b79ff1a"
+    },
+    {
+      "rate": 48000,
+      "layout": "mono",
+      "pattern": "ordinary",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "17b8a4176fe98de64dd3653d03d9860b690fe38908b7ad99281fc3463b040fbd"
+    },
+    {
+      "rate": 48000,
+      "layout": "mono",
+      "pattern": "random",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "9deee889cdb2802db66c4b528311b113db13737615f8b71f8920835f66e13ed4"
+    },
+    {
+      "rate": 48000,
+      "layout": "mono",
+      "pattern": "normalbits",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "972ba80ab5defe0894e82b345ae244e8f98a4ec2a6dba65411200924459c5108"
+    },
+    {
+      "rate": 48000,
+      "layout": "mono",
+      "pattern": "signedzero",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "cd2aba97d41cd31e9182a6c110327d3f1f8ea3596e1bc47aee5c062cc9e9653a"
+    },
+    {
+      "rate": 48000,
+      "layout": "mono",
+      "pattern": "subnormal",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "59fb2f8fe5805f2db5731a7189af810f693da5d06451bf8bb1b2f265d549d4ee"
+    },
+    {
+      "rate": 48000,
+      "layout": "mono",
+      "pattern": "special",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "4d8fa38bf70aef7220a14ece006fde2bf69d10e56b4b693b71aff11a63922a54"
+    },
+    {
+      "rate": 48000,
+      "layout": "mono",
+      "pattern": "finitewide",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "93fef3d2a75a1d7f16f15a6cf9fd9a16073182fbc13a5661fd5d7e5a4f7e1b1e"
+    },
+    {
+      "rate": 48000,
+      "layout": "mono",
+      "pattern": "silence",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "553790a9f639826cc16757e10106c858047b647b485ec4f33276f82d22b267be"
+    },
+    {
+      "rate": 48000,
+      "layout": "mono",
+      "pattern": "low1",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "9bd5705ab9e0bcfd05c774915ce187156fffa635eaedf4741f7751d36cea1efe"
+    },
+    {
+      "rate": 48000,
+      "layout": "mono",
+      "pattern": "low2",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "c6867cbfe8aca81cfb3043d0779d9989de740f44a59e93910ddb78857a645200"
+    },
+    {
+      "rate": 48000,
+      "layout": "mono",
+      "pattern": "low24",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "662be180dcced16fa76c1293cb006305d77dc0995a40b2b8afd4cded3aa724e2"
+    },
+    {
+      "rate": 48000,
+      "layout": "stereo",
+      "pattern": "ordinary",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "309a5202820ca23a9211ad2996c65319b7db44faea072920e13f40d3ec1337ae"
+    },
+    {
+      "rate": 48000,
+      "layout": "stereo",
+      "pattern": "random",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "98556b863f26487124ba8d9e15cec7941aae17618172da41e77cf4ba389febb4"
+    },
+    {
+      "rate": 48000,
+      "layout": "stereo",
+      "pattern": "normalbits",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "e4f1f2f1885dd6568bf4a3bfa96112fe38b1168f6a007e2af735f60e3ac992ed"
+    },
+    {
+      "rate": 48000,
+      "layout": "stereo",
+      "pattern": "signedzero",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "4c9cb55102970b7de31b0b612a7f9413f30aaed896433c5423002a348baf259f"
+    },
+    {
+      "rate": 48000,
+      "layout": "stereo",
+      "pattern": "subnormal",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "3c4660240696150a9abf1f529b19a2428cf88b1123b86e22f4d93f98e72a427a"
+    },
+    {
+      "rate": 48000,
+      "layout": "stereo",
+      "pattern": "special",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "f84aef70881159fd97af571523b1ca51bb539868457e42e9a91ab57644bb6ed6"
+    },
+    {
+      "rate": 48000,
+      "layout": "stereo",
+      "pattern": "finitewide",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "5096db7e06c93d051710a36b8f1becc51e0dc38072d3fb6da69d79b856796f1f"
+    },
+    {
+      "rate": 48000,
+      "layout": "stereo",
+      "pattern": "silence",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "b4c45f5266cbc663ad416af064011ef46ab0dd52c43f5eb9b75bb49767b08fb8"
+    },
+    {
+      "rate": 48000,
+      "layout": "stereo",
+      "pattern": "low1",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "d1b94b525553166a05fac9687643e20b659a3c2962cf3f5da53065aba6674852"
+    },
+    {
+      "rate": 48000,
+      "layout": "stereo",
+      "pattern": "low2",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "3dacf0f80cfd9d9b2224aba06a18c1b5ae112d8ee42d88a1ef2f081e1a94e40a"
+    },
+    {
+      "rate": 48000,
+      "layout": "stereo",
+      "pattern": "low24",
+      "frames": 993,
+      "foreign_decode": true,
+      "sha": "981d2958cb2f7aafe07bc4854990f3b8577a03a7e1b2932979c461cef5827002"
+    }
+  ],
+  "rejected": [
+    [
+      44100,
+      1,
+      "ordinary",
+      "index_overflow"
+    ],
+    [
+      44100,
+      1,
+      "ordinary",
+      "bad_total"
+    ],
+    [
+      44100,
+      1,
+      "ordinary",
+      "truncated"
+    ],
+    [
+      44100,
+      1,
+      "ordinary",
+      "extra_block"
+    ],
+    [
+      44100,
+      1,
+      "ordinary",
+      "main_crc"
+    ],
+    [
+      44100,
+      1,
+      "ordinary",
+      "float_and_int32_flags"
+    ],
+    [
+      44100,
+      1,
+      "ordinary",
+      "extension_crc"
+    ],
+    [
+      44100,
+      1,
+      "random",
+      "index_overflow"
+    ],
+    [
+      44100,
+      1,
+      "random",
+      "bad_total"
+    ],
+    [
+      44100,
+      1,
+      "random",
+      "truncated"
+    ],
+    [
+      44100,
+      1,
+      "random",
+      "extra_block"
+    ],
+    [
+      44100,
+      1,
+      "random",
+      "main_crc"
+    ],
+    [
+      44100,
+      1,
+      "random",
+      "float_and_int32_flags"
+    ],
+    [
+      44100,
+      1,
+      "random",
+      "extension_crc"
+    ],
+    [
+      44100,
+      1,
+      "normalbits",
+      "index_overflow"
+    ],
+    [
+      44100,
+      1,
+      "normalbits",
+      "bad_total"
+    ],
+    [
+      44100,
+      1,
+      "normalbits",
+      "truncated"
+    ],
+    [
+      44100,
+      1,
+      "normalbits",
+      "extra_block"
+    ],
+    [
+      44100,
+      1,
+      "normalbits",
+      "main_crc"
+    ],
+    [
+      44100,
+      1,
+      "normalbits",
+      "float_and_int32_flags"
+    ],
+    [
+      44100,
+      1,
+      "normalbits",
+      "extension_crc"
+    ],
+    [
+      44100,
+      1,
+      "signedzero",
+      "index_overflow"
+    ],
+    [
+      44100,
+      1,
+      "signedzero",
+      "bad_total"
+    ],
+    [
+      44100,
+      1,
+      "signedzero",
+      "truncated"
+    ],
+    [
+      44100,
+      1,
+      "signedzero",
+      "extra_block"
+    ],
+    [
+      44100,
+      1,
+      "signedzero",
+      "main_crc"
+    ],
+    [
+      44100,
+      1,
+      "signedzero",
+      "float_and_int32_flags"
+    ],
+    [
+      44100,
+      1,
+      "signedzero",
+      "extension_crc"
+    ],
+    [
+      44100,
+      1,
+      "subnormal",
+      "index_overflow"
+    ],
+    [
+      44100,
+      1,
+      "subnormal",
+      "bad_total"
+    ],
+    [
+      44100,
+      1,
+      "subnormal",
+      "truncated"
+    ],
+    [
+      44100,
+      1,
+      "subnormal",
+      "extra_block"
+    ],
+    [
+      44100,
+      1,
+      "subnormal",
+      "main_crc"
+    ],
+    [
+      44100,
+      1,
+      "subnormal",
+      "float_and_int32_flags"
+    ],
+    [
+      44100,
+      1,
+      "subnormal",
+      "extension_crc"
+    ],
+    [
+      44100,
+      1,
+      "special",
+      "index_overflow"
+    ],
+    [
+      44100,
+      1,
+      "special",
+      "bad_total"
+    ],
+    [
+      44100,
+      1,
+      "special",
+      "truncated"
+    ],
+    [
+      44100,
+      1,
+      "special",
+      "extra_block"
+    ],
+    [
+      44100,
+      1,
+      "special",
+      "main_crc"
+    ],
+    [
+      44100,
+      1,
+      "special",
+      "float_and_int32_flags"
+    ],
+    [
+      44100,
+      1,
+      "special",
+      "extension_crc"
+    ],
+    [
+      44100,
+      1,
+      "finitewide",
+      "index_overflow"
+    ],
+    [
+      44100,
+      1,
+      "finitewide",
+      "bad_total"
+    ],
+    [
+      44100,
+      1,
+      "finitewide",
+      "truncated"
+    ],
+    [
+      44100,
+      1,
+      "finitewide",
+      "extra_block"
+    ],
+    [
+      44100,
+      1,
+      "finitewide",
+      "main_crc"
+    ],
+    [
+      44100,
+      1,
+      "finitewide",
+      "float_and_int32_flags"
+    ],
+    [
+      44100,
+      1,
+      "finitewide",
+      "extension_crc"
+    ],
+    [
+      44100,
+      1,
+      "silence",
+      "index_overflow"
+    ],
+    [
+      44100,
+      1,
+      "silence",
+      "bad_total"
+    ],
+    [
+      44100,
+      1,
+      "silence",
+      "truncated"
+    ],
+    [
+      44100,
+      1,
+      "silence",
+      "extra_block"
+    ],
+    [
+      44100,
+      1,
+      "silence",
+      "main_crc"
+    ],
+    [
+      44100,
+      1,
+      "silence",
+      "float_and_int32_flags"
+    ],
+    [
+      44100,
+      1,
+      "low1",
+      "index_overflow"
+    ],
+    [
+      44100,
+      1,
+      "low1",
+      "bad_total"
+    ],
+    [
+      44100,
+      1,
+      "low1",
+      "truncated"
+    ],
+    [
+      44100,
+      1,
+      "low1",
+      "extra_block"
+    ],
+    [
+      44100,
+      1,
+      "low1",
+      "main_crc"
+    ],
+    [
+      44100,
+      1,
+      "low1",
+      "float_and_int32_flags"
+    ],
+    [
+      44100,
+      1,
+      "low1",
+      "extension_crc"
+    ],
+    [
+      44100,
+      1,
+      "low2",
+      "index_overflow"
+    ],
+    [
+      44100,
+      1,
+      "low2",
+      "bad_total"
+    ],
+    [
+      44100,
+      1,
+      "low2",
+      "truncated"
+    ],
+    [
+      44100,
+      1,
+      "low2",
+      "extra_block"
+    ],
+    [
+      44100,
+      1,
+      "low2",
+      "main_crc"
+    ],
+    [
+      44100,
+      1,
+      "low2",
+      "float_and_int32_flags"
+    ],
+    [
+      44100,
+      1,
+      "low2",
+      "extension_crc"
+    ],
+    [
+      44100,
+      1,
+      "low24",
+      "index_overflow"
+    ],
+    [
+      44100,
+      1,
+      "low24",
+      "bad_total"
+    ],
+    [
+      44100,
+      1,
+      "low24",
+      "truncated"
+    ],
+    [
+      44100,
+      1,
+      "low24",
+      "extra_block"
+    ],
+    [
+      44100,
+      1,
+      "low24",
+      "main_crc"
+    ],
+    [
+      44100,
+      1,
+      "low24",
+      "float_and_int32_flags"
+    ],
+    [
+      44100,
+      1,
+      "low24",
+      "extension_crc"
+    ],
+    [
+      44100,
+      1,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      1,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      1,
+      "partial_pcm"
+    ],
+    [
+      44100,
+      1,
+      "wrong_depth"
+    ],
+    [
+      44100,
+      2,
+      "ordinary",
+      "index_overflow"
+    ],
+    [
+      44100,
+      2,
+      "ordinary",
+      "bad_total"
+    ],
+    [
+      44100,
+      2,
+      "ordinary",
+      "truncated"
+    ],
+    [
+      44100,
+      2,
+      "ordinary",
+      "extra_block"
+    ],
+    [
+      44100,
+      2,
+      "ordinary",
+      "main_crc"
+    ],
+    [
+      44100,
+      2,
+      "ordinary",
+      "float_and_int32_flags"
+    ],
+    [
+      44100,
+      2,
+      "ordinary",
+      "extension_crc"
+    ],
+    [
+      44100,
+      2,
+      "random",
+      "index_overflow"
+    ],
+    [
+      44100,
+      2,
+      "random",
+      "bad_total"
+    ],
+    [
+      44100,
+      2,
+      "random",
+      "truncated"
+    ],
+    [
+      44100,
+      2,
+      "random",
+      "extra_block"
+    ],
+    [
+      44100,
+      2,
+      "random",
+      "main_crc"
+    ],
+    [
+      44100,
+      2,
+      "random",
+      "float_and_int32_flags"
+    ],
+    [
+      44100,
+      2,
+      "random",
+      "extension_crc"
+    ],
+    [
+      44100,
+      2,
+      "normalbits",
+      "index_overflow"
+    ],
+    [
+      44100,
+      2,
+      "normalbits",
+      "bad_total"
+    ],
+    [
+      44100,
+      2,
+      "normalbits",
+      "truncated"
+    ],
+    [
+      44100,
+      2,
+      "normalbits",
+      "extra_block"
+    ],
+    [
+      44100,
+      2,
+      "normalbits",
+      "main_crc"
+    ],
+    [
+      44100,
+      2,
+      "normalbits",
+      "float_and_int32_flags"
+    ],
+    [
+      44100,
+      2,
+      "normalbits",
+      "extension_crc"
+    ],
+    [
+      44100,
+      2,
+      "signedzero",
+      "index_overflow"
+    ],
+    [
+      44100,
+      2,
+      "signedzero",
+      "bad_total"
+    ],
+    [
+      44100,
+      2,
+      "signedzero",
+      "truncated"
+    ],
+    [
+      44100,
+      2,
+      "signedzero",
+      "extra_block"
+    ],
+    [
+      44100,
+      2,
+      "signedzero",
+      "main_crc"
+    ],
+    [
+      44100,
+      2,
+      "signedzero",
+      "float_and_int32_flags"
+    ],
+    [
+      44100,
+      2,
+      "signedzero",
+      "extension_crc"
+    ],
+    [
+      44100,
+      2,
+      "subnormal",
+      "index_overflow"
+    ],
+    [
+      44100,
+      2,
+      "subnormal",
+      "bad_total"
+    ],
+    [
+      44100,
+      2,
+      "subnormal",
+      "truncated"
+    ],
+    [
+      44100,
+      2,
+      "subnormal",
+      "extra_block"
+    ],
+    [
+      44100,
+      2,
+      "subnormal",
+      "main_crc"
+    ],
+    [
+      44100,
+      2,
+      "subnormal",
+      "float_and_int32_flags"
+    ],
+    [
+      44100,
+      2,
+      "subnormal",
+      "extension_crc"
+    ],
+    [
+      44100,
+      2,
+      "special",
+      "index_overflow"
+    ],
+    [
+      44100,
+      2,
+      "special",
+      "bad_total"
+    ],
+    [
+      44100,
+      2,
+      "special",
+      "truncated"
+    ],
+    [
+      44100,
+      2,
+      "special",
+      "extra_block"
+    ],
+    [
+      44100,
+      2,
+      "special",
+      "main_crc"
+    ],
+    [
+      44100,
+      2,
+      "special",
+      "float_and_int32_flags"
+    ],
+    [
+      44100,
+      2,
+      "special",
+      "extension_crc"
+    ],
+    [
+      44100,
+      2,
+      "finitewide",
+      "index_overflow"
+    ],
+    [
+      44100,
+      2,
+      "finitewide",
+      "bad_total"
+    ],
+    [
+      44100,
+      2,
+      "finitewide",
+      "truncated"
+    ],
+    [
+      44100,
+      2,
+      "finitewide",
+      "extra_block"
+    ],
+    [
+      44100,
+      2,
+      "finitewide",
+      "main_crc"
+    ],
+    [
+      44100,
+      2,
+      "finitewide",
+      "float_and_int32_flags"
+    ],
+    [
+      44100,
+      2,
+      "finitewide",
+      "extension_crc"
+    ],
+    [
+      44100,
+      2,
+      "silence",
+      "index_overflow"
+    ],
+    [
+      44100,
+      2,
+      "silence",
+      "bad_total"
+    ],
+    [
+      44100,
+      2,
+      "silence",
+      "truncated"
+    ],
+    [
+      44100,
+      2,
+      "silence",
+      "extra_block"
+    ],
+    [
+      44100,
+      2,
+      "silence",
+      "main_crc"
+    ],
+    [
+      44100,
+      2,
+      "silence",
+      "float_and_int32_flags"
+    ],
+    [
+      44100,
+      2,
+      "low1",
+      "index_overflow"
+    ],
+    [
+      44100,
+      2,
+      "low1",
+      "bad_total"
+    ],
+    [
+      44100,
+      2,
+      "low1",
+      "truncated"
+    ],
+    [
+      44100,
+      2,
+      "low1",
+      "extra_block"
+    ],
+    [
+      44100,
+      2,
+      "low1",
+      "main_crc"
+    ],
+    [
+      44100,
+      2,
+      "low1",
+      "float_and_int32_flags"
+    ],
+    [
+      44100,
+      2,
+      "low1",
+      "extension_crc"
+    ],
+    [
+      44100,
+      2,
+      "low2",
+      "index_overflow"
+    ],
+    [
+      44100,
+      2,
+      "low2",
+      "bad_total"
+    ],
+    [
+      44100,
+      2,
+      "low2",
+      "truncated"
+    ],
+    [
+      44100,
+      2,
+      "low2",
+      "extra_block"
+    ],
+    [
+      44100,
+      2,
+      "low2",
+      "main_crc"
+    ],
+    [
+      44100,
+      2,
+      "low2",
+      "float_and_int32_flags"
+    ],
+    [
+      44100,
+      2,
+      "low2",
+      "extension_crc"
+    ],
+    [
+      44100,
+      2,
+      "low24",
+      "index_overflow"
+    ],
+    [
+      44100,
+      2,
+      "low24",
+      "bad_total"
+    ],
+    [
+      44100,
+      2,
+      "low24",
+      "truncated"
+    ],
+    [
+      44100,
+      2,
+      "low24",
+      "extra_block"
+    ],
+    [
+      44100,
+      2,
+      "low24",
+      "main_crc"
+    ],
+    [
+      44100,
+      2,
+      "low24",
+      "float_and_int32_flags"
+    ],
+    [
+      44100,
+      2,
+      "low24",
+      "extension_crc"
+    ],
+    [
+      44100,
+      2,
+      "unsupported_rate"
+    ],
+    [
+      44100,
+      2,
+      "unsupported_channels"
+    ],
+    [
+      44100,
+      2,
+      "partial_pcm"
+    ],
+    [
+      44100,
+      2,
+      "wrong_depth"
+    ],
+    [
+      48000,
+      1,
+      "ordinary",
+      "index_overflow"
+    ],
+    [
+      48000,
+      1,
+      "ordinary",
+      "bad_total"
+    ],
+    [
+      48000,
+      1,
+      "ordinary",
+      "truncated"
+    ],
+    [
+      48000,
+      1,
+      "ordinary",
+      "extra_block"
+    ],
+    [
+      48000,
+      1,
+      "ordinary",
+      "main_crc"
+    ],
+    [
+      48000,
+      1,
+      "ordinary",
+      "float_and_int32_flags"
+    ],
+    [
+      48000,
+      1,
+      "ordinary",
+      "extension_crc"
+    ],
+    [
+      48000,
+      1,
+      "random",
+      "index_overflow"
+    ],
+    [
+      48000,
+      1,
+      "random",
+      "bad_total"
+    ],
+    [
+      48000,
+      1,
+      "random",
+      "truncated"
+    ],
+    [
+      48000,
+      1,
+      "random",
+      "extra_block"
+    ],
+    [
+      48000,
+      1,
+      "random",
+      "main_crc"
+    ],
+    [
+      48000,
+      1,
+      "random",
+      "float_and_int32_flags"
+    ],
+    [
+      48000,
+      1,
+      "random",
+      "extension_crc"
+    ],
+    [
+      48000,
+      1,
+      "normalbits",
+      "index_overflow"
+    ],
+    [
+      48000,
+      1,
+      "normalbits",
+      "bad_total"
+    ],
+    [
+      48000,
+      1,
+      "normalbits",
+      "truncated"
+    ],
+    [
+      48000,
+      1,
+      "normalbits",
+      "extra_block"
+    ],
+    [
+      48000,
+      1,
+      "normalbits",
+      "main_crc"
+    ],
+    [
+      48000,
+      1,
+      "normalbits",
+      "float_and_int32_flags"
+    ],
+    [
+      48000,
+      1,
+      "normalbits",
+      "extension_crc"
+    ],
+    [
+      48000,
+      1,
+      "signedzero",
+      "index_overflow"
+    ],
+    [
+      48000,
+      1,
+      "signedzero",
+      "bad_total"
+    ],
+    [
+      48000,
+      1,
+      "signedzero",
+      "truncated"
+    ],
+    [
+      48000,
+      1,
+      "signedzero",
+      "extra_block"
+    ],
+    [
+      48000,
+      1,
+      "signedzero",
+      "main_crc"
+    ],
+    [
+      48000,
+      1,
+      "signedzero",
+      "float_and_int32_flags"
+    ],
+    [
+      48000,
+      1,
+      "signedzero",
+      "extension_crc"
+    ],
+    [
+      48000,
+      1,
+      "subnormal",
+      "index_overflow"
+    ],
+    [
+      48000,
+      1,
+      "subnormal",
+      "bad_total"
+    ],
+    [
+      48000,
+      1,
+      "subnormal",
+      "truncated"
+    ],
+    [
+      48000,
+      1,
+      "subnormal",
+      "extra_block"
+    ],
+    [
+      48000,
+      1,
+      "subnormal",
+      "main_crc"
+    ],
+    [
+      48000,
+      1,
+      "subnormal",
+      "float_and_int32_flags"
+    ],
+    [
+      48000,
+      1,
+      "subnormal",
+      "extension_crc"
+    ],
+    [
+      48000,
+      1,
+      "special",
+      "index_overflow"
+    ],
+    [
+      48000,
+      1,
+      "special",
+      "bad_total"
+    ],
+    [
+      48000,
+      1,
+      "special",
+      "truncated"
+    ],
+    [
+      48000,
+      1,
+      "special",
+      "extra_block"
+    ],
+    [
+      48000,
+      1,
+      "special",
+      "main_crc"
+    ],
+    [
+      48000,
+      1,
+      "special",
+      "float_and_int32_flags"
+    ],
+    [
+      48000,
+      1,
+      "special",
+      "extension_crc"
+    ],
+    [
+      48000,
+      1,
+      "finitewide",
+      "index_overflow"
+    ],
+    [
+      48000,
+      1,
+      "finitewide",
+      "bad_total"
+    ],
+    [
+      48000,
+      1,
+      "finitewide",
+      "truncated"
+    ],
+    [
+      48000,
+      1,
+      "finitewide",
+      "extra_block"
+    ],
+    [
+      48000,
+      1,
+      "finitewide",
+      "main_crc"
+    ],
+    [
+      48000,
+      1,
+      "finitewide",
+      "float_and_int32_flags"
+    ],
+    [
+      48000,
+      1,
+      "finitewide",
+      "extension_crc"
+    ],
+    [
+      48000,
+      1,
+      "silence",
+      "index_overflow"
+    ],
+    [
+      48000,
+      1,
+      "silence",
+      "bad_total"
+    ],
+    [
+      48000,
+      1,
+      "silence",
+      "truncated"
+    ],
+    [
+      48000,
+      1,
+      "silence",
+      "extra_block"
+    ],
+    [
+      48000,
+      1,
+      "silence",
+      "main_crc"
+    ],
+    [
+      48000,
+      1,
+      "silence",
+      "float_and_int32_flags"
+    ],
+    [
+      48000,
+      1,
+      "low1",
+      "index_overflow"
+    ],
+    [
+      48000,
+      1,
+      "low1",
+      "bad_total"
+    ],
+    [
+      48000,
+      1,
+      "low1",
+      "truncated"
+    ],
+    [
+      48000,
+      1,
+      "low1",
+      "extra_block"
+    ],
+    [
+      48000,
+      1,
+      "low1",
+      "main_crc"
+    ],
+    [
+      48000,
+      1,
+      "low1",
+      "float_and_int32_flags"
+    ],
+    [
+      48000,
+      1,
+      "low1",
+      "extension_crc"
+    ],
+    [
+      48000,
+      1,
+      "low2",
+      "index_overflow"
+    ],
+    [
+      48000,
+      1,
+      "low2",
+      "bad_total"
+    ],
+    [
+      48000,
+      1,
+      "low2",
+      "truncated"
+    ],
+    [
+      48000,
+      1,
+      "low2",
+      "extra_block"
+    ],
+    [
+      48000,
+      1,
+      "low2",
+      "main_crc"
+    ],
+    [
+      48000,
+      1,
+      "low2",
+      "float_and_int32_flags"
+    ],
+    [
+      48000,
+      1,
+      "low2",
+      "extension_crc"
+    ],
+    [
+      48000,
+      1,
+      "low24",
+      "index_overflow"
+    ],
+    [
+      48000,
+      1,
+      "low24",
+      "bad_total"
+    ],
+    [
+      48000,
+      1,
+      "low24",
+      "truncated"
+    ],
+    [
+      48000,
+      1,
+      "low24",
+      "extra_block"
+    ],
+    [
+      48000,
+      1,
+      "low24",
+      "main_crc"
+    ],
+    [
+      48000,
+      1,
+      "low24",
+      "float_and_int32_flags"
+    ],
+    [
+      48000,
+      1,
+      "low24",
+      "extension_crc"
+    ],
+    [
+      48000,
+      1,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      1,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      1,
+      "partial_pcm"
+    ],
+    [
+      48000,
+      1,
+      "wrong_depth"
+    ],
+    [
+      48000,
+      2,
+      "ordinary",
+      "index_overflow"
+    ],
+    [
+      48000,
+      2,
+      "ordinary",
+      "bad_total"
+    ],
+    [
+      48000,
+      2,
+      "ordinary",
+      "truncated"
+    ],
+    [
+      48000,
+      2,
+      "ordinary",
+      "extra_block"
+    ],
+    [
+      48000,
+      2,
+      "ordinary",
+      "main_crc"
+    ],
+    [
+      48000,
+      2,
+      "ordinary",
+      "float_and_int32_flags"
+    ],
+    [
+      48000,
+      2,
+      "ordinary",
+      "extension_crc"
+    ],
+    [
+      48000,
+      2,
+      "random",
+      "index_overflow"
+    ],
+    [
+      48000,
+      2,
+      "random",
+      "bad_total"
+    ],
+    [
+      48000,
+      2,
+      "random",
+      "truncated"
+    ],
+    [
+      48000,
+      2,
+      "random",
+      "extra_block"
+    ],
+    [
+      48000,
+      2,
+      "random",
+      "main_crc"
+    ],
+    [
+      48000,
+      2,
+      "random",
+      "float_and_int32_flags"
+    ],
+    [
+      48000,
+      2,
+      "random",
+      "extension_crc"
+    ],
+    [
+      48000,
+      2,
+      "normalbits",
+      "index_overflow"
+    ],
+    [
+      48000,
+      2,
+      "normalbits",
+      "bad_total"
+    ],
+    [
+      48000,
+      2,
+      "normalbits",
+      "truncated"
+    ],
+    [
+      48000,
+      2,
+      "normalbits",
+      "extra_block"
+    ],
+    [
+      48000,
+      2,
+      "normalbits",
+      "main_crc"
+    ],
+    [
+      48000,
+      2,
+      "normalbits",
+      "float_and_int32_flags"
+    ],
+    [
+      48000,
+      2,
+      "normalbits",
+      "extension_crc"
+    ],
+    [
+      48000,
+      2,
+      "signedzero",
+      "index_overflow"
+    ],
+    [
+      48000,
+      2,
+      "signedzero",
+      "bad_total"
+    ],
+    [
+      48000,
+      2,
+      "signedzero",
+      "truncated"
+    ],
+    [
+      48000,
+      2,
+      "signedzero",
+      "extra_block"
+    ],
+    [
+      48000,
+      2,
+      "signedzero",
+      "main_crc"
+    ],
+    [
+      48000,
+      2,
+      "signedzero",
+      "float_and_int32_flags"
+    ],
+    [
+      48000,
+      2,
+      "signedzero",
+      "extension_crc"
+    ],
+    [
+      48000,
+      2,
+      "subnormal",
+      "index_overflow"
+    ],
+    [
+      48000,
+      2,
+      "subnormal",
+      "bad_total"
+    ],
+    [
+      48000,
+      2,
+      "subnormal",
+      "truncated"
+    ],
+    [
+      48000,
+      2,
+      "subnormal",
+      "extra_block"
+    ],
+    [
+      48000,
+      2,
+      "subnormal",
+      "main_crc"
+    ],
+    [
+      48000,
+      2,
+      "subnormal",
+      "float_and_int32_flags"
+    ],
+    [
+      48000,
+      2,
+      "subnormal",
+      "extension_crc"
+    ],
+    [
+      48000,
+      2,
+      "special",
+      "index_overflow"
+    ],
+    [
+      48000,
+      2,
+      "special",
+      "bad_total"
+    ],
+    [
+      48000,
+      2,
+      "special",
+      "truncated"
+    ],
+    [
+      48000,
+      2,
+      "special",
+      "extra_block"
+    ],
+    [
+      48000,
+      2,
+      "special",
+      "main_crc"
+    ],
+    [
+      48000,
+      2,
+      "special",
+      "float_and_int32_flags"
+    ],
+    [
+      48000,
+      2,
+      "special",
+      "extension_crc"
+    ],
+    [
+      48000,
+      2,
+      "finitewide",
+      "index_overflow"
+    ],
+    [
+      48000,
+      2,
+      "finitewide",
+      "bad_total"
+    ],
+    [
+      48000,
+      2,
+      "finitewide",
+      "truncated"
+    ],
+    [
+      48000,
+      2,
+      "finitewide",
+      "extra_block"
+    ],
+    [
+      48000,
+      2,
+      "finitewide",
+      "main_crc"
+    ],
+    [
+      48000,
+      2,
+      "finitewide",
+      "float_and_int32_flags"
+    ],
+    [
+      48000,
+      2,
+      "finitewide",
+      "extension_crc"
+    ],
+    [
+      48000,
+      2,
+      "silence",
+      "index_overflow"
+    ],
+    [
+      48000,
+      2,
+      "silence",
+      "bad_total"
+    ],
+    [
+      48000,
+      2,
+      "silence",
+      "truncated"
+    ],
+    [
+      48000,
+      2,
+      "silence",
+      "extra_block"
+    ],
+    [
+      48000,
+      2,
+      "silence",
+      "main_crc"
+    ],
+    [
+      48000,
+      2,
+      "silence",
+      "float_and_int32_flags"
+    ],
+    [
+      48000,
+      2,
+      "low1",
+      "index_overflow"
+    ],
+    [
+      48000,
+      2,
+      "low1",
+      "bad_total"
+    ],
+    [
+      48000,
+      2,
+      "low1",
+      "truncated"
+    ],
+    [
+      48000,
+      2,
+      "low1",
+      "extra_block"
+    ],
+    [
+      48000,
+      2,
+      "low1",
+      "main_crc"
+    ],
+    [
+      48000,
+      2,
+      "low1",
+      "float_and_int32_flags"
+    ],
+    [
+      48000,
+      2,
+      "low1",
+      "extension_crc"
+    ],
+    [
+      48000,
+      2,
+      "low2",
+      "index_overflow"
+    ],
+    [
+      48000,
+      2,
+      "low2",
+      "bad_total"
+    ],
+    [
+      48000,
+      2,
+      "low2",
+      "truncated"
+    ],
+    [
+      48000,
+      2,
+      "low2",
+      "extra_block"
+    ],
+    [
+      48000,
+      2,
+      "low2",
+      "main_crc"
+    ],
+    [
+      48000,
+      2,
+      "low2",
+      "float_and_int32_flags"
+    ],
+    [
+      48000,
+      2,
+      "low2",
+      "extension_crc"
+    ],
+    [
+      48000,
+      2,
+      "low24",
+      "index_overflow"
+    ],
+    [
+      48000,
+      2,
+      "low24",
+      "bad_total"
+    ],
+    [
+      48000,
+      2,
+      "low24",
+      "truncated"
+    ],
+    [
+      48000,
+      2,
+      "low24",
+      "extra_block"
+    ],
+    [
+      48000,
+      2,
+      "low24",
+      "main_crc"
+    ],
+    [
+      48000,
+      2,
+      "low24",
+      "float_and_int32_flags"
+    ],
+    [
+      48000,
+      2,
+      "low24",
+      "extension_crc"
+    ],
+    [
+      48000,
+      2,
+      "unsupported_rate"
+    ],
+    [
+      48000,
+      2,
+      "unsupported_channels"
+    ],
+    [
+      48000,
+      2,
+      "partial_pcm"
+    ],
+    [
+      48000,
+      2,
+      "wrong_depth"
+    ]
+  ],
+  "candidate": "630927e625448c2176cae58de62833793ebebe57a2a4bdf6b0f55319b40a89ff",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+}

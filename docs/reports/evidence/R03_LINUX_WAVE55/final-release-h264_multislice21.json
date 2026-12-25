@@ -1,0 +1,72 @@
+{
+  "profile": "h264-main-high-cabac-multislice-I-P",
+  "binary_sha256": {
+    "candidate": "630927e625448c2176cae58de62833793ebebe57a2a4bdf6b0f55319b40a89ff",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+    "producer": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+  },
+  "positive_cases": [
+    {
+      "producer": "x264",
+      "profile": "main",
+      "width": 32,
+      "height": 32,
+      "frames": 12,
+      "slices_per_picture": 2,
+      "bitstream_sha": "92373b9c924cb2312abe8a9dd04072db247eb6d0c087b3553d8aeec7b22ec801",
+      "planes_sha": "2766eb2118971158db4a8789dee8802e31a85c9d5169907b187404a804c42a37"
+    },
+    {
+      "producer": "x264",
+      "profile": "main",
+      "width": 94,
+      "height": 66,
+      "frames": 18,
+      "slices_per_picture": 3,
+      "bitstream_sha": "5aa0558b5b37b419e2a89029e407dc109569b28cd226e6282ca14855a1cee4d4",
+      "planes_sha": "7d3b221cf3defc36a612280997c61a1cbd79a3b78993a120bb663bd159237ad8"
+    },
+    {
+      "producer": "x264",
+      "profile": "main",
+      "width": 318,
+      "height": 234,
+      "frames": 24,
+      "slices_per_picture": 4,
+      "bitstream_sha": "8f95ad88282f5b51fa600584916a5109ea72b74397299988a1aa01f79e028f2d",
+      "planes_sha": "af90d20288414b86c9a5fe972e0c822ebe33eaf51efa72a1328ab6cf8f5f102d"
+    },
+    {
+      "producer": "x264",
+      "profile": "high",
+      "width": 32,
+      "height": 32,
+      "frames": 12,
+      "slices_per_picture": 2,
+      "bitstream_sha": "b3826fa82a9f5b60102f6934cc3dbd2be5f4e12d05efaf55b2889738be8f08bf",
+      "planes_sha": "2766eb2118971158db4a8789dee8802e31a85c9d5169907b187404a804c42a37"
+    },
+    {
+      "producer": "x264",
+      "profile": "high",
+      "width": 94,
+      "height": 66,
+      "frames": 18,
+      "slices_per_picture": 3,
+      "bitstream_sha": "f48e05ecbb56d1970002b9ff906ee6ba8b0fcbf7883e4c36411140fc6a29d5d2",
+      "planes_sha": "644d2e077f3870426e235ec8d4cb3698425dfcf841b41b9e3a9d212bf29b5adc"
+    },
+    {
+      "producer": "x264",
+      "profile": "high",
+      "width": 318,
+      "height": 234,
+      "frames": 24,
+      "slices_per_picture": 4,
+      "bitstream_sha": "499710e7c247225117177caf94ad5c8e48068676a7dde662a4bc3695b10ccf97",
+      "planes_sha": "c1c75830a70e16b6d9b839d65d6ed2f43daeb43c68aa3e83a7c0adea0f396811"
+    }
+  ],
+  "negative_cases": 46
+}

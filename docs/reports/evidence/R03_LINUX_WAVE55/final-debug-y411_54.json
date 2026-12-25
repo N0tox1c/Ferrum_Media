@@ -1,0 +1,1143 @@
+{
+  "profile": "Y41P D/E bottom-up exact and CLJR D only quantized 4:1:1, canonical native YUV411P8",
+  "candidate": "128cfe9171a4ba58f1d90b936ad7d659b3c814c555aadd24fed56d78d8e6b378",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "positive": 43,
+  "reject_count": 114,
+  "cases": [
+    {
+      "codec": "y41p",
+      "w": 8,
+      "h": 1,
+      "pattern": "gradient",
+      "packet_sha": "92dc83772c51af29c9514ebdb559f8f9695ec694c84fd5fd80eea84125d0fa3b",
+      "raw_sha": "a6da9ed92991bc11368463c115929ae5666ca346263751b377e762cd6e860e16"
+    },
+    {
+      "codec": "y41p",
+      "w": 8,
+      "h": 1,
+      "pattern": "noise",
+      "packet_sha": "5189fa884b7c511a6e535e4cecab39b2a3331d01419c67e178e4fa804148c46d",
+      "raw_sha": "695436b874cf2f8b782ec773832622f18fe42e63030e0d7ab992a96658974c83"
+    },
+    {
+      "codec": "y41p",
+      "w": 8,
+      "h": 1,
+      "pattern": "ends",
+      "packet_sha": "b64cbfd13cfc3c750eaf738457c05ef6ec3970cfdd21e5d05e7bc9f016372097",
+      "raw_sha": "4012f78fa0f22e7aaa7c9f5fdc1a36ea1f7d37039e0d46281a2b351797f2b0cb"
+    },
+    {
+      "codec": "y41p",
+      "w": 8,
+      "h": 7,
+      "pattern": "gradient",
+      "packet_sha": "52ab9a5d5912ad6fa721c1a69e7b2a3a5f80b6aa2f1092e97736061e0637d4d1",
+      "raw_sha": "cde132b8894afdc88b48b293a114bbdc2b69f4e536023e96ddf5e234ab83448d"
+    },
+    {
+      "codec": "y41p",
+      "w": 8,
+      "h": 7,
+      "pattern": "noise",
+      "packet_sha": "d4abc5c7af1648380f3d097097efcb4e52afb9a106c941fd8585ad128919cba9",
+      "raw_sha": "9016447a8cf69e8b8d677e879a6b172ae5e7fd31fbc4f41bfcb41d91222186dd"
+    },
+    {
+      "codec": "y41p",
+      "w": 8,
+      "h": 7,
+      "pattern": "ends",
+      "packet_sha": "1a5f2f117cabd2a8eda49450a45d2209a5af2de31ae1647e827c8bb98523d208",
+      "raw_sha": "68033afb1d9fcb18be7c22034f8430810d51748cde67c18a7863c72fe748565c"
+    },
+    {
+      "codec": "y41p",
+      "w": 16,
+      "h": 2,
+      "pattern": "gradient",
+      "packet_sha": "a9dfa687a55d1ce2dff2538abdcad8e053e421be70f1075f81a4a329365b44c2",
+      "raw_sha": "bc21e88c6092fe7a286f429585a9bf24ad3d00e98229ec0b2421e334e9eeb80f"
+    },
+    {
+      "codec": "y41p",
+      "w": 16,
+      "h": 2,
+      "pattern": "noise",
+      "packet_sha": "430a63d2a25d9ee9d0dfb64555a436bef9aa59ecf6c072fab8dfb5b5e164c0d6",
+      "raw_sha": "ebb053f638941825c25a3ef9ebfa70a11c0764648d5b230f8ae1841ded2745bb"
+    },
+    {
+      "codec": "y41p",
+      "w": 16,
+      "h": 2,
+      "pattern": "ends",
+      "packet_sha": "10caf72b8fd067006db2c37f3748e83e2ce0f791783ab99f43186c4978c8b4e7",
+      "raw_sha": "145d1195117cb1b444f72021ac42ade8cdecd411ecb3e381844c956e150f0a5e"
+    },
+    {
+      "codec": "y41p",
+      "w": 24,
+      "h": 3,
+      "pattern": "gradient",
+      "packet_sha": "55f328de1a9160cdcb1e31c76c60eefbcba2db272ecc6a180fad25a9439aa711",
+      "raw_sha": "848f3758ceb2407831e538eeeabb57e3f6804e2d8db115dffbf944359686c6e3"
+    },
+    {
+      "codec": "y41p",
+      "w": 24,
+      "h": 3,
+      "pattern": "noise",
+      "packet_sha": "1dfb6743ea77d4949eb07419adc7051ad589d2abc77aaf081bea8690e7f6cdaf",
+      "raw_sha": "f43d5571e1315c44ca7f116302f5225748fa420da087103e368a2584046aca03"
+    },
+    {
+      "codec": "y41p",
+      "w": 24,
+      "h": 3,
+      "pattern": "ends",
+      "packet_sha": "715be535be1cfa3c002bc520da15528de5bad90c8d71684e6bd1544aac0b386a",
+      "raw_sha": "ac7344ebf21ea0501257ab815690d64697c33e25e586837f98383e644a2a103f"
+    },
+    {
+      "codec": "y41p",
+      "w": 64,
+      "h": 3,
+      "pattern": "gradient",
+      "packet_sha": "a4c460e66a6b53292eb17d3a42e500147335ace1ba5f157aaf36cb7cd1793e03",
+      "raw_sha": "8910fa70b67dd61f3dfbccc4cca269b821d165e68daee1a69778dbc441a4b513"
+    },
+    {
+      "codec": "y41p",
+      "w": 64,
+      "h": 3,
+      "pattern": "noise",
+      "packet_sha": "d3f43ea898b7173c651c383b4982d3a377a478ba8402d7660758dc2c80d9b699",
+      "raw_sha": "58e69007d37e1f7439347dcf17803ac6793725346723397bcf70b746a86c7463"
+    },
+    {
+      "codec": "y41p",
+      "w": 64,
+      "h": 3,
+      "pattern": "ends",
+      "packet_sha": "0b967ea96bc4d2b097d1bf5cf5a7d9dce7ea7498d939fae1cf5fff3f7841dff5",
+      "raw_sha": "544901c56d3c5dcc0ec0d3beed9d60c44a09d44748e45d98ad37b40e92a0c692"
+    },
+    {
+      "codec": "y41p",
+      "w": 320,
+      "h": 240,
+      "pattern": "gradient",
+      "packet_sha": "bca13893ce1b07c43974e89928ea09415fa654f453c6d18e03192eac051bb04d",
+      "raw_sha": "5c44797458701957d116bf2ca4f516fd493249295fd6ee1e4e6a39408684e486"
+    },
+    {
+      "codec": "y41p",
+      "w": 320,
+      "h": 240,
+      "pattern": "noise",
+      "packet_sha": "8949b3e32718be4c7418771fa43c1bf882e27c9d106441183af3e3282d576355",
+      "raw_sha": "b8590e9ebb746794d1d568b7e1ab181f1c4f46bd661d20c9978ddbc8c0885ed9"
+    },
+    {
+      "codec": "y41p",
+      "w": 320,
+      "h": 240,
+      "pattern": "ends",
+      "packet_sha": "24c2a09d37db82747ad7d72c9246e6d63563d9de6c5d9395efdf7993d094502d",
+      "raw_sha": "5b14c7f7eb4d62c0c9abe07712dcadc61442a53ceee387147c7e7417df4de93b"
+    },
+    {
+      "codec": "y41p",
+      "w": 1920,
+      "h": 3,
+      "pattern": "gradient",
+      "packet_sha": "162dfa80335056138d7a491a291c28a920a54830fc391639b3fccf5be4a48903",
+      "raw_sha": "683edf9f7396bdd073a6c6ac1ce06b99a2911ff48bf22a2f635f7167b9938238"
+    },
+    {
+      "codec": "y41p",
+      "w": 1920,
+      "h": 3,
+      "pattern": "noise",
+      "packet_sha": "c446c7083e53d4459b8650521dd4e8bac9b6aee40e1cc284c826f5a2852e31c0",
+      "raw_sha": "bdd4a2d871ca30cdf88f42052d80a0ee17903ab556059bd08f29806b14f692d7"
+    },
+    {
+      "codec": "y41p",
+      "w": 1920,
+      "h": 3,
+      "pattern": "ends",
+      "packet_sha": "bb89d7b52f7cb7211ef9accd90a7ba2e86e9834c6ef287ca4372574173d5f749",
+      "raw_sha": "284fad8d4c743647d61c80091aa830d70a60a41298a4f377f6b549939facbeb9"
+    },
+    {
+      "codec": "cljr",
+      "w": 8,
+      "h": 1,
+      "pattern": "gradient",
+      "packet_sha": "4f011adb88925c6a00293bd50029485b56bf6692d149e6ed52fa416d6218499e",
+      "raw_sha": "dfa569a2ebb69313f683b5dc5f4d240538e5eaf175ad4e1f52edf46e521be2c7"
+    },
+    {
+      "codec": "cljr",
+      "w": 8,
+      "h": 1,
+      "pattern": "noise",
+      "packet_sha": "83bba1121facdc26d139b799460b5f1ac0264faac6385ff2891b18bd343a5cad",
+      "raw_sha": "85a424ab8b82f536bed716fc3be4be1b5cdd8b2afa87026d617dae9d1e0eb79e"
+    },
+    {
+      "codec": "cljr",
+      "w": 8,
+      "h": 1,
+      "pattern": "ends",
+      "packet_sha": "2af5d164e54bcd2c1a51e10be5a37bd8973801f6bd0ff0a44bc0a6cfe05c6cfb",
+      "raw_sha": "eb64432d8e5196dd7040fdf08426e79d6adf313ea4918717fa9553e77de1ed5a"
+    },
+    {
+      "codec": "cljr",
+      "w": 8,
+      "h": 7,
+      "pattern": "gradient",
+      "packet_sha": "2459ae539e122554c3a61a1762164f8db6a6baa58883c5de55d1a2b3ad060444",
+      "raw_sha": "e5708a62a2e494b1dd99f3b87e04fde99fd633f14f18c0fb1051e0e7d71c4e2f"
+    },
+    {
+      "codec": "cljr",
+      "w": 8,
+      "h": 7,
+      "pattern": "noise",
+      "packet_sha": "863644265ab6385da1c11aab91f5eddf3e70c2cdcb3e1696d48731fcc8e2d2f8",
+      "raw_sha": "6f07a274c27d74da4844c5accee76ef5ab1a59c8b0c364dfdaa215d60e7f492f"
+    },
+    {
+      "codec": "cljr",
+      "w": 8,
+      "h": 7,
+      "pattern": "ends",
+      "packet_sha": "3b3d85d1a3d74589a7f83930960a9136dcaae672434c4e27323b904e5bfff2c0",
+      "raw_sha": "38a2fc92f2d7da5a39ea6b80cc9f351ea3d90f3f2c8bd093560b72af7d34dcbc"
+    },
+    {
+      "codec": "cljr",
+      "w": 16,
+      "h": 2,
+      "pattern": "gradient",
+      "packet_sha": "9b15ae42448471d56334cc5a88f3d531816f250e5e0c2705c418ad7c79ef0fe9",
+      "raw_sha": "6e5a754511dd3a4a4ad70075c2c1976c1675b2ab988078d29fd8f5ba36df190a"
+    },
+    {
+      "codec": "cljr",
+      "w": 16,
+      "h": 2,
+      "pattern": "noise",
+      "packet_sha": "1ad148b3af885d6ffeea6e7705244161a0afd0f949232a9ee6d8d17745b747b9",
+      "raw_sha": "3c240b194430c3520395323f113644b40e1ad8bd2ffe910702f4192a900b2d35"
+    },
+    {
+      "codec": "cljr",
+      "w": 16,
+      "h": 2,
+      "pattern": "ends",
+      "packet_sha": "dba716049b2599604dcd23ad74fdbce93be6fdd380e2dff776e8f51274981914",
+      "raw_sha": "6c812363b187b936f5f94471f7deea4f1718c1639f4a9cf2a2ac91ef57c40e1f"
+    },
+    {
+      "codec": "cljr",
+      "w": 24,
+      "h": 3,
+      "pattern": "gradient",
+      "packet_sha": "89396dafed318243ee5f03e52e98837727ae29e6156ce9ff8e3bca2a34a122e6",
+      "raw_sha": "929573578e0621bfb3cdbc398fb29c72d70f18b98cce7ecbd17da625be5bbe01"
+    },
+    {
+      "codec": "cljr",
+      "w": 24,
+      "h": 3,
+      "pattern": "noise",
+      "packet_sha": "57de960c406578947c6edb6528bab676831c13fe9ec0421c5c84316786f01801",
+      "raw_sha": "d24a7b747ba5b14d73e139ef08ba5fe815beac565d65293d7772dd418d573b64"
+    },
+    {
+      "codec": "cljr",
+      "w": 24,
+      "h": 3,
+      "pattern": "ends",
+      "packet_sha": "5b8058d03d5d7885c72da15c097fda8425f104ea7327ba133ea09b6887995427",
+      "raw_sha": "815ceb77b081a23addc99ad7a6e9eceae9f39046a99b08fe94c812537b87e64f"
+    },
+    {
+      "codec": "cljr",
+      "w": 64,
+      "h": 3,
+      "pattern": "gradient",
+      "packet_sha": "b67061b81c1bccd34611bb233b2e0c2fcad27839509c50576f5f5405ed593ab3",
+      "raw_sha": "95d97006350dece52e6fd86804846959708b971de949d8bfbbd539ead00c1435"
+    },
+    {
+      "codec": "cljr",
+      "w": 64,
+      "h": 3,
+      "pattern": "noise",
+      "packet_sha": "7e67903ce81bc24163cb17494d10e854f8e6d5bb192e022d9d9703bc22c6ab47",
+      "raw_sha": "db21b54bf4e4e5e7a702a4215da4c369346939a6809592a59bed772f7d88ef13"
+    },
+    {
+      "codec": "cljr",
+      "w": 64,
+      "h": 3,
+      "pattern": "ends",
+      "packet_sha": "5d1399b2ac9ae241ce26bd916d5664bc30e9efbb146678a1bb4b191cfdbec09a",
+      "raw_sha": "72536f24bc26859209a552c82c698e573a422e8c16ea65e34c65a84a6af1aa5b"
+    },
+    {
+      "codec": "cljr",
+      "w": 320,
+      "h": 240,
+      "pattern": "gradient",
+      "packet_sha": "3729a7ea0b4296f7d05cb4a56aecdde6c7739456cb23552ab491a1a8caf359a4",
+      "raw_sha": "27f88d3f1f5f786706913b6cb520e3dcc9e85ef6285ea3b0b580ab333dddb70e"
+    },
+    {
+      "codec": "cljr",
+      "w": 320,
+      "h": 240,
+      "pattern": "noise",
+      "packet_sha": "ead91a510777fb3d029c35bd09eda28811f45204044c0affef257130290337b3",
+      "raw_sha": "a3432932d119e40273ac25fabf8d32a54a6852bc51e67673808daf2c23dd05b1"
+    },
+    {
+      "codec": "cljr",
+      "w": 320,
+      "h": 240,
+      "pattern": "ends",
+      "packet_sha": "be2c693521350d4b24bcd7360f9ead6fac576be22441ba37320e008a3b18301c",
+      "raw_sha": "37afc3893c77aab75e7a579c00fb36838c18b8bff7bed4eb966544da6b7efeca"
+    },
+    {
+      "codec": "cljr",
+      "w": 1920,
+      "h": 3,
+      "pattern": "gradient",
+      "packet_sha": "bcad96942d98864437a63ad75f50e9c8a539c34435f609949cbd40cdfd94af12",
+      "raw_sha": "9d873dba519b581e727cb1decc52d9e21e95e5ff157b9d73a27088145ef52c5c"
+    },
+    {
+      "codec": "cljr",
+      "w": 1920,
+      "h": 3,
+      "pattern": "noise",
+      "packet_sha": "5212647240515c3a1b9314b714f9f1f895bf38bb6e40d3ee7bc3413304278e4a",
+      "raw_sha": "beb69364f2196def2e5337ef4b99ec67d2780739252fa86e5f49a00ae84eb6ad"
+    },
+    {
+      "codec": "cljr",
+      "w": 1920,
+      "h": 3,
+      "pattern": "ends",
+      "packet_sha": "66cd2464233d070c615e535be7b95eb0b1062fb314dd8108c3a57defd847b89c",
+      "raw_sha": "78eb850e5cc40380eba14802971fe5ea4237a2956f98ae0a7b0e76cc3d3f09b4"
+    },
+    {
+      "codec": "cljr",
+      "w": 256,
+      "h": 1,
+      "pattern": "all codes",
+      "packet_sha": "dae40080a7a5b6bc7f7e7574f01784a4b6e99c4f2915e00e38e3027191d980f1",
+      "raw_sha": "a4f73a32f0f6ee385af51683051a25a91b20f0bbe67a235518ef9f013bd8eaa7"
+    }
+  ],
+  "rejected": [
+    [
+      "y41p",
+      8,
+      1,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "y41p",
+      8,
+      1,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "y41p",
+      8,
+      1,
+      "gradient",
+      "source truncated"
+    ],
+    [
+      "y41p",
+      8,
+      1,
+      "noise",
+      "truncated"
+    ],
+    [
+      "y41p",
+      8,
+      1,
+      "noise",
+      "trailing"
+    ],
+    [
+      "y41p",
+      8,
+      1,
+      "noise",
+      "source truncated"
+    ],
+    [
+      "y41p",
+      8,
+      1,
+      "ends",
+      "truncated"
+    ],
+    [
+      "y41p",
+      8,
+      1,
+      "ends",
+      "trailing"
+    ],
+    [
+      "y41p",
+      8,
+      1,
+      "ends",
+      "source truncated"
+    ],
+    [
+      "y41p",
+      8,
+      7,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "y41p",
+      8,
+      7,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "y41p",
+      8,
+      7,
+      "gradient",
+      "source truncated"
+    ],
+    [
+      "y41p",
+      8,
+      7,
+      "noise",
+      "truncated"
+    ],
+    [
+      "y41p",
+      8,
+      7,
+      "noise",
+      "trailing"
+    ],
+    [
+      "y41p",
+      8,
+      7,
+      "noise",
+      "source truncated"
+    ],
+    [
+      "y41p",
+      8,
+      7,
+      "ends",
+      "truncated"
+    ],
+    [
+      "y41p",
+      8,
+      7,
+      "ends",
+      "trailing"
+    ],
+    [
+      "y41p",
+      8,
+      7,
+      "ends",
+      "source truncated"
+    ],
+    [
+      "y41p",
+      16,
+      2,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "y41p",
+      16,
+      2,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "y41p",
+      16,
+      2,
+      "gradient",
+      "source truncated"
+    ],
+    [
+      "y41p",
+      16,
+      2,
+      "noise",
+      "truncated"
+    ],
+    [
+      "y41p",
+      16,
+      2,
+      "noise",
+      "trailing"
+    ],
+    [
+      "y41p",
+      16,
+      2,
+      "noise",
+      "source truncated"
+    ],
+    [
+      "y41p",
+      16,
+      2,
+      "ends",
+      "truncated"
+    ],
+    [
+      "y41p",
+      16,
+      2,
+      "ends",
+      "trailing"
+    ],
+    [
+      "y41p",
+      16,
+      2,
+      "ends",
+      "source truncated"
+    ],
+    [
+      "y41p",
+      24,
+      3,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "y41p",
+      24,
+      3,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "y41p",
+      24,
+      3,
+      "gradient",
+      "source truncated"
+    ],
+    [
+      "y41p",
+      24,
+      3,
+      "noise",
+      "truncated"
+    ],
+    [
+      "y41p",
+      24,
+      3,
+      "noise",
+      "trailing"
+    ],
+    [
+      "y41p",
+      24,
+      3,
+      "noise",
+      "source truncated"
+    ],
+    [
+      "y41p",
+      24,
+      3,
+      "ends",
+      "truncated"
+    ],
+    [
+      "y41p",
+      24,
+      3,
+      "ends",
+      "trailing"
+    ],
+    [
+      "y41p",
+      24,
+      3,
+      "ends",
+      "source truncated"
+    ],
+    [
+      "y41p",
+      64,
+      3,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "y41p",
+      64,
+      3,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "y41p",
+      64,
+      3,
+      "gradient",
+      "source truncated"
+    ],
+    [
+      "y41p",
+      64,
+      3,
+      "noise",
+      "truncated"
+    ],
+    [
+      "y41p",
+      64,
+      3,
+      "noise",
+      "trailing"
+    ],
+    [
+      "y41p",
+      64,
+      3,
+      "noise",
+      "source truncated"
+    ],
+    [
+      "y41p",
+      64,
+      3,
+      "ends",
+      "truncated"
+    ],
+    [
+      "y41p",
+      64,
+      3,
+      "ends",
+      "trailing"
+    ],
+    [
+      "y41p",
+      64,
+      3,
+      "ends",
+      "source truncated"
+    ],
+    [
+      "y41p",
+      320,
+      240,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "y41p",
+      320,
+      240,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "y41p",
+      320,
+      240,
+      "gradient",
+      "source truncated"
+    ],
+    [
+      "y41p",
+      320,
+      240,
+      "noise",
+      "truncated"
+    ],
+    [
+      "y41p",
+      320,
+      240,
+      "noise",
+      "trailing"
+    ],
+    [
+      "y41p",
+      320,
+      240,
+      "noise",
+      "source truncated"
+    ],
+    [
+      "y41p",
+      320,
+      240,
+      "ends",
+      "truncated"
+    ],
+    [
+      "y41p",
+      320,
+      240,
+      "ends",
+      "trailing"
+    ],
+    [
+      "y41p",
+      320,
+      240,
+      "ends",
+      "source truncated"
+    ],
+    [
+      "y41p",
+      1920,
+      3,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "y41p",
+      1920,
+      3,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "y41p",
+      1920,
+      3,
+      "gradient",
+      "source truncated"
+    ],
+    [
+      "y41p",
+      1920,
+      3,
+      "noise",
+      "truncated"
+    ],
+    [
+      "y41p",
+      1920,
+      3,
+      "noise",
+      "trailing"
+    ],
+    [
+      "y41p",
+      1920,
+      3,
+      "noise",
+      "source truncated"
+    ],
+    [
+      "y41p",
+      1920,
+      3,
+      "ends",
+      "truncated"
+    ],
+    [
+      "y41p",
+      1920,
+      3,
+      "ends",
+      "trailing"
+    ],
+    [
+      "y41p",
+      1920,
+      3,
+      "ends",
+      "source truncated"
+    ],
+    [
+      "y41p",
+      1,
+      4,
+      "yuv411p"
+    ],
+    [
+      "y41p",
+      0,
+      1,
+      "yuv411p"
+    ],
+    [
+      "y41p",
+      4097,
+      1,
+      "yuv411p"
+    ],
+    [
+      "y41p",
+      8,
+      1,
+      "yuv444p"
+    ],
+    [
+      "cljr",
+      8,
+      1,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "cljr",
+      8,
+      1,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "cljr",
+      8,
+      1,
+      "noise",
+      "truncated"
+    ],
+    [
+      "cljr",
+      8,
+      1,
+      "noise",
+      "trailing"
+    ],
+    [
+      "cljr",
+      8,
+      1,
+      "ends",
+      "truncated"
+    ],
+    [
+      "cljr",
+      8,
+      1,
+      "ends",
+      "trailing"
+    ],
+    [
+      "cljr",
+      8,
+      7,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "cljr",
+      8,
+      7,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "cljr",
+      8,
+      7,
+      "noise",
+      "truncated"
+    ],
+    [
+      "cljr",
+      8,
+      7,
+      "noise",
+      "trailing"
+    ],
+    [
+      "cljr",
+      8,
+      7,
+      "ends",
+      "truncated"
+    ],
+    [
+      "cljr",
+      8,
+      7,
+      "ends",
+      "trailing"
+    ],
+    [
+      "cljr",
+      16,
+      2,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "cljr",
+      16,
+      2,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "cljr",
+      16,
+      2,
+      "noise",
+      "truncated"
+    ],
+    [
+      "cljr",
+      16,
+      2,
+      "noise",
+      "trailing"
+    ],
+    [
+      "cljr",
+      16,
+      2,
+      "ends",
+      "truncated"
+    ],
+    [
+      "cljr",
+      16,
+      2,
+      "ends",
+      "trailing"
+    ],
+    [
+      "cljr",
+      24,
+      3,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "cljr",
+      24,
+      3,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "cljr",
+      24,
+      3,
+      "noise",
+      "truncated"
+    ],
+    [
+      "cljr",
+      24,
+      3,
+      "noise",
+      "trailing"
+    ],
+    [
+      "cljr",
+      24,
+      3,
+      "ends",
+      "truncated"
+    ],
+    [
+      "cljr",
+      24,
+      3,
+      "ends",
+      "trailing"
+    ],
+    [
+      "cljr",
+      64,
+      3,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "cljr",
+      64,
+      3,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "cljr",
+      64,
+      3,
+      "noise",
+      "truncated"
+    ],
+    [
+      "cljr",
+      64,
+      3,
+      "noise",
+      "trailing"
+    ],
+    [
+      "cljr",
+      64,
+      3,
+      "ends",
+      "truncated"
+    ],
+    [
+      "cljr",
+      64,
+      3,
+      "ends",
+      "trailing"
+    ],
+    [
+      "cljr",
+      320,
+      240,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "cljr",
+      320,
+      240,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "cljr",
+      320,
+      240,
+      "noise",
+      "truncated"
+    ],
+    [
+      "cljr",
+      320,
+      240,
+      "noise",
+      "trailing"
+    ],
+    [
+      "cljr",
+      320,
+      240,
+      "ends",
+      "truncated"
+    ],
+    [
+      "cljr",
+      320,
+      240,
+      "ends",
+      "trailing"
+    ],
+    [
+      "cljr",
+      1920,
+      3,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "cljr",
+      1920,
+      3,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "cljr",
+      1920,
+      3,
+      "noise",
+      "truncated"
+    ],
+    [
+      "cljr",
+      1920,
+      3,
+      "noise",
+      "trailing"
+    ],
+    [
+      "cljr",
+      1920,
+      3,
+      "ends",
+      "truncated"
+    ],
+    [
+      "cljr",
+      1920,
+      3,
+      "ends",
+      "trailing"
+    ],
+    [
+      "cljr",
+      1,
+      4,
+      "yuv411p"
+    ],
+    [
+      "cljr",
+      0,
+      1,
+      "yuv411p"
+    ],
+    [
+      "cljr",
+      4097,
+      1,
+      "yuv411p"
+    ],
+    [
+      "cljr",
+      8,
+      1,
+      "yuv444p"
+    ],
+    [
+      "cljr",
+      "unaligned encoder geometry"
+    ]
+  ]
+}

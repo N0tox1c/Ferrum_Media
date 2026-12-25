@@ -1,0 +1,262 @@
+{
+  "verdict": "PASS_BOUNDED_LINUX_SCOPE",
+  "release_r03": "OPEN",
+  "tests": 611,
+  "checkers": 61,
+  "counts": {
+    "pgs_merge48": [
+      3,
+      10
+    ],
+    "vvc_aud53": [
+      27,
+      90
+    ],
+    "hevc_multiref35": [
+      6,
+      48
+    ],
+    "pcm_planar15": [
+      20,
+      0
+    ],
+    "roq_dpcm52": [
+      40,
+      25
+    ],
+    "utvideo49": [
+      36,
+      36
+    ],
+    "hevc_pyramid_encode51": [
+      4,
+      8
+    ],
+    "dvdsub_parser41": [
+      24,
+      7
+    ],
+    "cunning46": [
+      60,
+      48
+    ],
+    "hevc_encode27": [
+      5,
+      4
+    ],
+    "dts_rates55": [
+      20,
+      28
+    ],
+    "wavpack_float_surround47": [
+      132,
+      1896
+    ],
+    "alac24_17": [
+      6,
+      0
+    ],
+    "hevc_b32": [
+      3,
+      21
+    ],
+    "pgs_decode49": [
+      3,
+      12
+    ],
+    "alac_wide50": [
+      32,
+      38
+    ],
+    "dvbsub_parser42": [
+      18,
+      10
+    ],
+    "s302m55": [
+      36,
+      23
+    ],
+    "pgs_color50": [
+      4,
+      10
+    ],
+    "xas44": [
+      108,
+      60
+    ],
+    "dts28": [
+      6,
+      5
+    ],
+    "zork50": [
+      60,
+      48
+    ],
+    "cljr_encode55": [
+      29,
+      60
+    ],
+    "alac32_24": [
+      28,
+      7
+    ],
+    "aac_lowrates54": [
+      42,
+      5
+    ],
+    "ffvhuff10_45": [
+      20,
+      22
+    ],
+    "mp3_encode10": [
+      6,
+      6
+    ],
+    "mszh51": [
+      19,
+      53
+    ],
+    "wavpack_surround36": [
+      8,
+      40
+    ],
+    "pcm_rechunk28": [
+      96,
+      6
+    ],
+    "h264_high_encode55": [
+      4,
+      6
+    ],
+    "h264_cabac13": [
+      6,
+      0
+    ],
+    "dts_parser25": [
+      45,
+      8
+    ],
+    "dat445": [
+      48,
+      54
+    ],
+    "ape_hires51": [
+      124,
+      16
+    ],
+    "aac_rates52": [
+      16,
+      5
+    ],
+    "hevc_b_pyramid54": [
+      4,
+      40
+    ],
+    "hevc_pyramid_encode50": [
+      4,
+      8
+    ],
+    "packed_more53": [
+      48,
+      200
+    ],
+    "hevc_b_pyramid52": [
+      6,
+      48
+    ],
+    "ea_r48": [
+      144,
+      504
+    ],
+    "utvideo_multi50": [
+      135,
+      65
+    ],
+    "realtext52": [
+      14,
+      17
+    ],
+    "setts55": [
+      15,
+      51
+    ],
+    "h264_encode09": [
+      7,
+      4
+    ],
+    "aud_bsf26": [
+      33,
+      0
+    ],
+    "hevc_b_pyramid53": [
+      8,
+      64
+    ],
+    "vvc_mp4toannexb54": [
+      24,
+      288
+    ],
+    "y411_54": [
+      43,
+      114
+    ],
+    "vvc_parser30": [
+      9,
+      5
+    ],
+    "h264_cabac_sequence14": [
+      6,
+      18
+    ],
+    "sami51": [
+      7,
+      17
+    ],
+    "dfpwm54": [
+      30,
+      96
+    ],
+    "packed_rgb52": [
+      60,
+      264
+    ],
+    "h264_decode09": [
+      4,
+      0
+    ],
+    "aac_encode10": [
+      5,
+      4
+    ],
+    "roq_encode53": [
+      80,
+      14
+    ],
+    "mp3_32k53": [
+      6,
+      6
+    ],
+    "dts_encode29": [
+      8,
+      6
+    ],
+    "sdx2_51": [
+      60,
+      48
+    ],
+    "ea49": [
+      48,
+      144
+    ]
+  },
+  "positive": 1952,
+  "reject": 4740,
+  "registered": 384,
+  "unique_native": 287,
+  "parsers": 25,
+  "bsfs": 31,
+  "manifest_sha256": "83a24f135f5d1bae187f02443ee237399cdf01fe22f37335359c0812a964363a",
+  "manifest_paths": 7828,
+  "catalogs_parent_equal": 3,
+  "candidate": "3af48c0dda757dc6dcc2c77caf6a8e49bc106c9c32d6e282d6753f1c057a2001"
+}

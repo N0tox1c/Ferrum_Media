@@ -38,6 +38,9 @@ impl BsfCatalog {
         b.register(Capability::new("native.vvc_mp4toannexb".into(),"vvc_mp4toannexb".into(),vec![],
             MediaKind::Video,Operation::BitstreamFilter,Provider::NativeRust,
             env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?)?;
+        b.register(Capability::new("native.setts".into(),"setts".into(),vec![],
+            MediaKind::Video,Operation::BitstreamFilter,Provider::NativeRust,
+            env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?)?;
         Ok(Self{registry:b.freeze()})
     }
     pub fn open_vvc_aud(&self,name:&str,mode:crate::vvc_aud53::Mode,budget:fm_core::MemoryBudget,stream:StreamId,epoch:Epoch)->Result<crate::vvc_aud53::Filter>{
@@ -49,6 +52,11 @@ impl BsfCatalog {
         let d=self.registry.select(name,MediaKind::Video,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
         if d.id()!="native.vvc_mp4toannexb"{return Err(MediaError::new(ErrorKind::Unsupported,"wrong VVC Annex B profile"));}
         crate::vvc_mp4toannexb54::Filter::new(vvcc,budget,stream,epoch)
+    }
+    pub fn open_setts(&self,name:&str,scale:i64,offset:i64,clock:fm_core::TimeBase,stream:StreamId,epoch:Epoch)->Result<crate::setts55::Filter>{
+        let d=self.registry.select(name,MediaKind::Video,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
+        if d.id()!="native.setts"{return Err(MediaError::new(ErrorKind::Unsupported,"wrong setts profile"));}
+        crate::setts55::Filter::new(scale,offset,clock,stream,epoch)
     }
     pub fn descriptors(&self)->&[Capability]{self.registry.list()}
     pub fn open_opus_gain(&self,name:&str,head:&[u8],gain:i16,budget:fm_core::MemoryBudget,stream:StreamId,epoch:Epoch)->Result<crate::metadata_bsf29::OpusGain>{
@@ -279,7 +287,8 @@ mod tests{
     fn registered_exact_selection_configuration_epoch_and_zero_copy(){
         let c=BsfCatalog::new().unwrap();
         assert!(c.descriptors().iter().any(|d|d.id()=="native.extract_extradata"));
-        assert_eq!(c.descriptors().len(),30);
+        assert_eq!(c.descriptors().len(),31);
+        assert!(c.descriptors().iter().any(|d|d.id()=="native.setts"));
         assert!(c.descriptors().iter().any(|d|d.id()=="native.vvc_mp4toannexb"));
         assert!(c.descriptors().iter().any(|d|d.id()=="native.vvc_metadata"));
         assert!(c.descriptors().iter().any(|d|d.id()=="native.pcm_rechunk"));

@@ -1,4 +1,4 @@
-//! DTS Core encoder: native pinned oxideav-dts, 48 kHz mono/stereo,
+//! DTS Core encoder: native pinned oxideav-dts, 24/32/48 kHz mono/stereo,
 //! 768 kbit/s raw BE. Exactly 512 input samples/frame; vendor has 1280
 //! samples of analysis lookahead, no extra coded samples for whole frames.
 //! Frame queues and per-epoch ingress bounded; no hidden partial padding.
@@ -24,9 +24,9 @@ fn no(s:&'static str)->MediaError{MediaError::new(ErrorKind::Unsupported,s)}
 fn cap(s:&'static str)->MediaError{MediaError::new(ErrorKind::ResourceLimit,s)}
 fn state(s:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidState,s)}
 #[derive(Clone,Copy)]
-struct Profile{ch:u16,base:TimeBase}
+struct Profile{rate:u32,ch:u16,base:TimeBase}
 impl Profile {
- fn new(rate:u32,ch:u16)->Option<Self>{if rate!=48000||!matches!(ch,1|2){return None}Some(Self{ch,base:TimeBase::new(1,rate).ok()?})}
+ fn new(rate:u32,ch:u16)->Option<Self>{if !matches!(rate,24000|32000|48000)||!matches!(ch,1|2){return None}Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?})}
  fn probe(cfg:&OpenConfig)->Option<Self>{
   let s=cfg.stream();
   if s.kind()!=MediaKind::Audio||s.codec_name()!="dts"||cfg.direction()!=Direction::Encode||cfg.threads()!=1||cfg.options().is_some()||s.codec_tag().is_some()||s.extradata().is_some()||!s.metadata().is_empty()||!s.side_data().is_empty(){return None}
@@ -34,12 +34,14 @@ impl Profile {
   if a.sample_id!=Some(SampleId::S32Le)||a.packing!=Some(SamplePacking::Interleaved)||params.coding!=Default::default()||s.time_base()!=Some(p.base){return None}
   Some(p)
  }
+ fn packet_bytes(self)->usize{48000*PACKET_BYTES/self.rate as usize}
+ fn sfreq(self)->u8{match self.rate{24000=>12,32000=>3,48000=>13,_=>unreachable!()}}
  fn layout(self)->ChannelLayout{if self.ch==1{ChannelLayout::Mono}else{ChannelLayout::Stereo}}
  fn backend(self)->Result<dts::CoreEncoder>{
-  let c=dts::EncoderConfig::new(48000,usize::from(self.ch)).map_err(|_|no("DTS encoder config"))?
+  let c=dts::EncoderConfig::new(self.rate,usize::from(self.ch)).map_err(|_|no("DTS encoder config"))?
    .with_filter(dts::FilterBankSelection::NonPerfectReconstruction).with_adpcm(false);
   let e=dts::CoreEncoder::new(c).map_err(|_|no("DTS Core encoder setup"))?;
-  if e.frame_bytes()!=PACKET_BYTES{return Err(state("DTS configured packet extent"))}
+  if e.frame_bytes()!=self.packet_bytes(){return Err(state("DTS configured packet extent"))}
   Ok(e)
  }
 }
@@ -50,15 +52,15 @@ struct Session{
 impl Session {
  fn new(p:Profile,budget:MemoryBudget)->Result<Self>{Ok(Self{p,budget,e:p.backend()?,out:VecDeque::new(),origin:None,sent:0,produced:0,drain:false,flushed:false})}
  fn check_budget(&self,n:usize)->Result<()> {
-  if n>LOOK_FRAMES||n*PACKET_BYTES>self.budget.limit().saturating_sub(self.budget.used()){return Err(cap("DTS encode packet quota"))}Ok(())
+  if n>LOOK_FRAMES||n*self.p.packet_bytes()>self.budget.limit().saturating_sub(self.budget.used()){return Err(cap("DTS encode packet quota"))}Ok(())
  }
  fn make_packets(&self,v:Vec<Vec<u8>>,expect:usize,origin:(StreamId,Epoch,i64))->Result<VecDeque<Packet>> {
   if v.len()!=expect||expect>LOOK_FRAMES{return Err(state("DTS backend output count"))}
   let mut out=VecDeque::with_capacity(expect);
   for (i,b) in v.into_iter().enumerate(){
-   if b.len()!=PACKET_BYTES{return Err(bad("DTS encode packet extent"))}
+   if b.len()!=self.p.packet_bytes(){return Err(bad("DTS encode packet extent"))}
    let h=dts::parse_frame_header(&b).map_err(|_|bad("DTS encoded frame header"))?;
-   if h.sync_word_encoding!=dts::SyncWordEncoding::RawBigEndian||h.frame_type!=dts::FrameType::Normal||h.sample_count_per_block!=32||h.blocks_per_frame!=15||h.frame_size_bytes!=PACKET_BYTES as u16||h.amode!=if self.p.ch==1{0}else{2}||h.sfreq_index!=13||h.rate_index!=15||h.crc_present||h.downmix||h.dynamic_range||h.time_stamp||h.aux_data||h.hdcd||h.ext_descr!=0||h.ext_coding||h.aspf||h.lfe!=dts::LfeMode::None||!h.predictor_history||h.multirate_inter||h.version!=7||h.copy_history!=0||h.source_pcm_resolution_index!=0||h.front_sum||h.surround_sum||h.dialog_normalization!=0{return Err(state("DTS emitted unexpected Core profile"))}
+   if h.sync_word_encoding!=dts::SyncWordEncoding::RawBigEndian||h.frame_type!=dts::FrameType::Normal||h.sample_count_per_block!=32||h.blocks_per_frame!=15||h.frame_size_bytes!=self.p.packet_bytes() as u16||h.amode!=if self.p.ch==1{0}else{2}||h.sfreq_index!=self.p.sfreq()||h.rate_index!=15||h.crc_present||h.downmix||h.dynamic_range||h.time_stamp||h.aux_data||h.hdcd||h.ext_descr!=0||h.ext_coding||h.aspf||h.lfe!=dts::LfeMode::None||!h.predictor_history||h.multirate_inter||h.version!=7||h.copy_history!=0||h.source_pcm_resolution_index!=0||h.front_sum||h.surround_sum||h.dialog_normalization!=0{return Err(state("DTS emitted unexpected Core profile"))}
    let pts=origin.2.checked_add(((self.produced+i)*SAMPLES)as i64).ok_or_else(||bad("DTS packet PTS overflow"))?;
    let t=Timestamp::new(pts,self.p.base);
    out.push_back(Packet::new(origin.0,origin.1,SharedBytes::copy_from_slice(&self.budget,&b)?,
@@ -71,7 +73,7 @@ impl CodecBackend<Frame,Packet> for Session{
   if self.drain{return Err(state("DTS encoder draining"))}if !self.out.is_empty(){return Ok(SubmitStatus::NeedOutput)}
   if self.sent>=MAX_FRAMES{return Err(cap("DTS encode frame cap"))}
   let Frame::Audio(a)=f else{return Err(no("DTS host audio required"))};let d=a.desc();
-  if d.rate!=48000||d.samples_per_channel!=SAMPLES||a.format()!=SampleId::S32Le||d.packing!=PcmLayout::Interleaved||d.channels.positions()!=self.p.layout().positions()||a.bytes().len()!=SAMPLES*4*usize::from(self.p.ch)||!f.annotations().metadata().is_empty()||!f.annotations().side_data().is_empty(){return Err(no("DTS PCM geometry/annotations"))}
+  if d.rate!=self.p.rate||d.samples_per_channel!=SAMPLES||a.format()!=SampleId::S32Le||d.packing!=PcmLayout::Interleaved||d.channels.positions()!=self.p.layout().positions()||a.bytes().len()!=SAMPLES*4*usize::from(self.p.ch)||!f.annotations().metadata().is_empty()||!f.annotations().side_data().is_empty(){return Err(no("DTS PCM geometry/annotations"))}
   let pts=f.pts().ok_or_else(||bad("DTS PTS required"))?;
   let origin=self.origin.unwrap_or((f.stream(),f.epoch(),pts.ticks()));
   if pts.base()!=self.p.base||f.duration()!=Some(Timestamp::new(SAMPLES as i64,self.p.base))||(origin.0,origin.1)!=(f.stream(),f.epoch())||origin.2.checked_add((self.sent*SAMPLES)as i64)!=Some(pts.ticks())||pts.ticks().checked_add(SAMPLES as i64).is_none(){return Err(bad("DTS sample clock or identity continuity requires reset"))}
@@ -107,7 +109,7 @@ pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{
  b.register(Capability::new(ID.into(),"dts".into(),vec![],MediaKind::Audio,Operation::Encode,Provider::NativeRust,"0.0.2".into(),0,Availability::DeclaredAvailable)?,Factory::Encode(Box::new(Native(budget.clone()))))?;Ok(())
 }
 fn frame(p:Profile,b:&MemoryBudget,t:i64,bytes:&[u8])->Result<Frame>{
- Ok(Frame::Audio(AudioFrame::with_typed_annotations(StreamId(0),Epoch(0),Some(Timestamp::new(t,p.base)),AudioDesc{rate:48000,channels:p.layout(),samples_per_channel:SAMPLES,packing:PcmLayout::Interleaved},SampleId::S32Le,SharedBytes::copy_from_slice(b,bytes)?,FrameAnnotations::new(Some(Timestamp::new(SAMPLES as i64,p.base)),Default::default())?)?))
+ Ok(Frame::Audio(AudioFrame::with_typed_annotations(StreamId(0),Epoch(0),Some(Timestamp::new(t,p.base)),AudioDesc{rate:p.rate,channels:p.layout(),samples_per_channel:SAMPLES,packing:PcmLayout::Interleaved},SampleId::S32Le,SharedBytes::copy_from_slice(b,bytes)?,FrameAnnotations::new(Some(Timestamp::new(SAMPLES as i64,p.base)),Default::default())?)?))
 }
 pub fn fixture(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{
  let p=Profile::new(rate,channels).ok_or_else(||no("DTS encode profile"))?;
@@ -122,7 +124,7 @@ pub fn fixture(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{
  let mut raw=Vec::new();let mut emitted=0usize;
  let mut append=|pkt:Packet|->Result<()>{
   let t=Timestamp::new(pts.checked_add((emitted*SAMPLES)as i64).ok_or_else(||bad("DTS fixture clock"))?,p.base);
-  if pkt.pts()!=Some(t)||pkt.dts()!=Some(t)||pkt.duration()!=Some(Timestamp::new(SAMPLES as i64,p.base))||pkt.stream()!=StreamId(0)||pkt.epoch()!=Epoch(0)||pkt.payload().len()!=PACKET_BYTES{return Err(state("DTS packet clock/identity/extent"))}
+  if pkt.pts()!=Some(t)||pkt.dts()!=Some(t)||pkt.duration()!=Some(Timestamp::new(SAMPLES as i64,p.base))||pkt.stream()!=StreamId(0)||pkt.epoch()!=Epoch(0)||pkt.payload().len()!=p.packet_bytes(){return Err(state("DTS packet clock/identity/extent"))}
   raw.extend_from_slice(pkt.payload().as_slice());emitted+=1;Ok(())
  };
  for (i,x) in input.chunks_exact(block).enumerate(){

@@ -1,0 +1,208 @@
+{
+  "profile": "FFV1 v3 range-default single-slice CRC keyframe YUV420p8 D",
+  "hashes": {
+    "candidate": "128cfe9171a4ba58f1d90b936ad7d659b3c814c555aadd24fed56d78d8e6b378",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "cases": [
+    {
+      "w": 16,
+      "h": 16,
+      "samples": 384,
+      "config_sha": "9275e825fd710379b5926399b6ad9eb2ed2db4b8dbe464da6ce5b347b006bd90",
+      "packet_sha": "6bf496f4be013c78a58b5d083518ac6cf09926e695dd6511694534fefd3682a4",
+      "pcm_sha": "8545bd95ddbf8a03e286ce203c0655837c31b6475afacf6ad958a1392a9628fc"
+    },
+    {
+      "w": 33,
+      "h": 29,
+      "samples": 1467,
+      "config_sha": "9275e825fd710379b5926399b6ad9eb2ed2db4b8dbe464da6ce5b347b006bd90",
+      "packet_sha": "304a2091b183dfc93f0676976d82f13d32ff9d038fba84ea398fae6400cc0337",
+      "pcm_sha": "9bc2b7933bf10d8516054c359792f8ff6f8eff1b45f540dab5614ce9a1e7fd11"
+    },
+    {
+      "w": 64,
+      "h": 48,
+      "samples": 4608,
+      "config_sha": "9275e825fd710379b5926399b6ad9eb2ed2db4b8dbe464da6ce5b347b006bd90",
+      "packet_sha": "654fbb289b1366f5e54c32dee77edbab3ba95778e4abbe05673b25d70c1fa3c7",
+      "pcm_sha": "8305a0a319092115c7bbc6ddf51208709cd9e12d4d89a3067a9ced7b110b2b40"
+    },
+    {
+      "w": 129,
+      "h": 97,
+      "samples": 18883,
+      "config_sha": "9275e825fd710379b5926399b6ad9eb2ed2db4b8dbe464da6ce5b347b006bd90",
+      "packet_sha": "c033de8f4a4089c4d5fb99e4db0835fbb769ee13df9e6a73b998c49a41bce180",
+      "pcm_sha": "88b4c1954352f2ac7e2860af3c464a4604fd326cbe0bcb0776e487348c9a63dc"
+    },
+    {
+      "w": 256,
+      "h": 144,
+      "samples": 55296,
+      "config_sha": "9275e825fd710379b5926399b6ad9eb2ed2db4b8dbe464da6ce5b347b006bd90",
+      "packet_sha": "4b0e6763a464d18d4415f7deb7745da0a0526698583bf75ef04815656f7cdbd2",
+      "pcm_sha": "65ae62e7a45fa6508cd68c79c94df0e01a16d2fdc0a8b842809c6b04be101d8d"
+    }
+  ],
+  "rejected": [
+    [
+      16,
+      16,
+      "config-crc"
+    ],
+    [
+      16,
+      16,
+      "packet-crc"
+    ],
+    [
+      16,
+      16,
+      "truncate"
+    ],
+    [
+      16,
+      16,
+      "trailing-packet"
+    ],
+    [
+      16,
+      16,
+      "slice-status"
+    ],
+    [
+      16,
+      16,
+      "config-padding"
+    ],
+    [
+      33,
+      29,
+      "config-crc"
+    ],
+    [
+      33,
+      29,
+      "packet-crc"
+    ],
+    [
+      33,
+      29,
+      "truncate"
+    ],
+    [
+      33,
+      29,
+      "trailing-packet"
+    ],
+    [
+      33,
+      29,
+      "slice-status"
+    ],
+    [
+      33,
+      29,
+      "config-padding"
+    ],
+    [
+      64,
+      48,
+      "config-crc"
+    ],
+    [
+      64,
+      48,
+      "packet-crc"
+    ],
+    [
+      64,
+      48,
+      "truncate"
+    ],
+    [
+      64,
+      48,
+      "trailing-packet"
+    ],
+    [
+      64,
+      48,
+      "slice-status"
+    ],
+    [
+      64,
+      48,
+      "config-padding"
+    ],
+    [
+      129,
+      97,
+      "config-crc"
+    ],
+    [
+      129,
+      97,
+      "packet-crc"
+    ],
+    [
+      129,
+      97,
+      "truncate"
+    ],
+    [
+      129,
+      97,
+      "trailing-packet"
+    ],
+    [
+      129,
+      97,
+      "slice-status"
+    ],
+    [
+      129,
+      97,
+      "config-padding"
+    ],
+    [
+      256,
+      144,
+      "config-crc"
+    ],
+    [
+      256,
+      144,
+      "packet-crc"
+    ],
+    [
+      256,
+      144,
+      "truncate"
+    ],
+    [
+      256,
+      144,
+      "trailing-packet"
+    ],
+    [
+      256,
+      144,
+      "slice-status"
+    ],
+    [
+      256,
+      144,
+      "config-padding"
+    ],
+    "crc-disabled",
+    "multiple-slices",
+    "custom-coder",
+    "nonkey",
+    "oversized shape"
+  ],
+  "samples": 80638
+}
