@@ -337,7 +337,7 @@ fn inspect(shape:VideoShape, expected_profile:u32, bytes:&[u8], prev:Option<Para
                 let frame=b.read(params.fb)?;
                 if kind==Kind::Idr&&b.ue()?>65535{return Err(bad("AVC B IDR id"));}
                 let poc=b.read(params.pb)?;
-                if matches!(kind,Kind::B|Kind::RefB)&&b.read(1)?!=1&&!allow_temporal_direct{return Err(unsupported("AVC B spatial direct only"));}
+                if matches!(kind,Kind::B|Kind::RefB)&&b.read(1)?!=1&&(!allow_temporal_direct||(normal&&weighted_p&&kind==Kind::B)){return Err(unsupported("AVC B spatial direct only"));}
                 let mut l0_reordered=false;let mut mmco=None;let mut mmco_pair=false;let mut active_l0=0;
                 if kind!=Kind::Idr {
                     let override_refs=b.read(1)?!=0;
@@ -436,14 +436,14 @@ impl Timing {
     }
 }
 fn label(profile:u16,gap:u8, implicit:bool, weighted_p:bool, pyramid:bool, sliding:bool, normal:bool)->&'static str {
-    if normal {return match (profile,gap,implicit,weighted_p,pyramid,sliding){(77,2,false,false,true,false)=>"main-cabac-bpyramid-normal",(100,2,false,false,true,false)=>"high-cabac-bpyramid-normal",_=>"invalid"}}
+    if normal {return match (profile,gap,implicit,weighted_p,pyramid,sliding){(77,2,false,false,true,false)=>"main-cabac-bpyramid-normal",(100,2,false,false,true,false)=>"high-cabac-bpyramid-normal",(77,2,true,true,true,false)=>"main-cabac-bpyramid-normal-weighted-pb",(100,2,true,true,true,false)=>"high-cabac-bpyramid-normal-weighted-pb",_=>"invalid"}}
     if sliding {return match (profile,gap,implicit,weighted_p,pyramid){(77,2,true,false,true)=>"main-cabac-bpyramid-sliding-gop7",(100,2,true,false,true)=>"high-cabac-bpyramid-sliding-gop7",_=>"invalid"}}
     if pyramid {return match (profile,gap,implicit,weighted_p){(77,2,false,false)=>"main-cabac-bpyramid-strict",(100,2,false,false)=>"high-cabac-bpyramid-strict",_=>"invalid"}}
     if weighted_p {return match (profile,gap,implicit){(77,4,true)=>"main-cabac-b4-weighted-pb",(100,4,true)=>"high-cabac-b4-weighted-pb",_=>"invalid"}}
     if implicit {return match (profile,gap){(77,4)=>"main-cabac-b4-implicit",(100,4)=>"high-cabac-b4-implicit",_=>"invalid"}}
     match (profile,gap) {(77,2)=>"main-cabac-b2",(100,2)=>"high-cabac-b2",(77,4)=>"main-cabac-b4",(100,4)=>"high-cabac-b4",_=>"invalid"}
 }
-fn id(gap:u8, implicit:bool, weighted_p:bool, pyramid:bool, sliding:bool, normal:bool)->&'static str {if normal {"rusty_h264.h264.b-pyramid-normal-dpb4.decode"} else if sliding {"rusty_h264.h264.b-pyramid-sliding-gop7.decode"} else if pyramid {"rusty_h264.h264.b-pyramid-strict.decode"} else if weighted_p {"rusty_h264.h264.b4-weighted-pb.decode"} else if implicit {"rusty_h264.h264.b4-implicit-weight.decode"} else if gap==4 {"rusty_h264.h264.b4-reorder.decode"} else {"rusty_h264.h264.b2-reorder.decode"}}
+fn id(gap:u8, implicit:bool, weighted_p:bool, pyramid:bool, sliding:bool, normal:bool)->&'static str {if normal {if implicit&&weighted_p {"rusty_h264.h264.b-pyramid-normal-dpb4-weighted-pb.decode"}else{"rusty_h264.h264.b-pyramid-normal-dpb4.decode"}} else if sliding {"rusty_h264.h264.b-pyramid-sliding-gop7.decode"} else if pyramid {"rusty_h264.h264.b-pyramid-strict.decode"} else if weighted_p {"rusty_h264.h264.b4-weighted-pb.decode"} else if implicit {"rusty_h264.h264.b4-implicit-weight.decode"} else if gap==4 {"rusty_h264.h264.b4-reorder.decode"} else {"rusty_h264.h264.b2-reorder.decode"}}
 struct FactoryImpl(MemoryBudget,u8,bool,bool,bool,bool,bool);
 struct Session {
     shape:VideoShape, profile:u32, implicit:bool, weighted_p:bool, budget:MemoryBudget, decoder:rusty_h264::Decoder,
@@ -476,7 +476,7 @@ impl CodecBackend<Packet,Frame> for Session {
         let coded=VideoShape{width:self.shape.width.next_multiple_of(16),height:self.shape.height.next_multiple_of(16),..self.shape};
         let need=2*input.len().min(MAX_PACKET)+(if self.clock.normal{32}else if self.clock.pyramid{24}else{16})*coded.bytes()?+65536;
         if need>self.budget.limit().saturating_sub(self.budget.used()){return Err(limit("AVC B scratch/output budget"));}
-        let pic=inspect(self.shape,self.profile,input,self.params,self.clock.max_gap==4,self.implicit,self.weighted_p,self.clock.pyramid,self.clock.sliding,self.clock.normal)?;
+        let pic=inspect(self.shape,self.profile,input,self.params,(self.clock.max_gap==4||(self.clock.normal&&self.implicit&&self.weighted_p)),self.implicit,self.weighted_p,self.clock.pyramid,self.clock.sliding,self.clock.normal)?;
         if p.flags().key!=(pic.kind==Kind::Idr){return Err(bad("AVC B key flag"));}
         let (timing,emit,poc)=self.clock.admit(pic,pts.ticks(),dts.ticks())?;
         self.failed=true;
@@ -511,7 +511,7 @@ impl CodecBackend<Packet,Frame> for Session {
     fn discard(&mut self,_:Epoch)->Result<()>{let gap=self.clock.max_gap;let implicit=self.implicit;let weighted_p=self.weighted_p;let pyramid=self.clock.pyramid;let sliding=self.clock.sliding;let normal=self.clock.normal;*self=Session::new(self.shape,self.profile,self.budget.clone());self.clock.max_gap=gap;self.implicit=implicit;self.weighted_p=weighted_p;self.clock.pyramid=pyramid;self.clock.sliding=sliding;self.clock.normal=normal;Ok(())}
 }
 pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{
-    for (gap,implicit,weighted_p,pyramid,sliding,normal) in [(2,false,false,false,false,false),(4,false,false,false,false,false),(4,true,false,false,false,false),(4,true,true,false,false,false),(2,false,false,true,false,false),(2,true,false,true,true,false),(2,false,false,true,false,true)] { b.register(Capability::new(id(gap,implicit,weighted_p,pyramid,sliding,normal).into(),"h264".into(),vec![],MediaKind::Video,Operation::Decode,Provider::NativeRust,"0.17.4".into(),1,Availability::DeclaredAvailable)?,Factory::Decode(Box::new(FactoryImpl(budget.clone(),gap,implicit,weighted_p,pyramid,sliding,normal))))?; }
+    for (gap,implicit,weighted_p,pyramid,sliding,normal) in [(2,false,false,false,false,false),(4,false,false,false,false,false),(4,true,false,false,false,false),(4,true,true,false,false,false),(2,false,false,true,false,false),(2,true,false,true,true,false),(2,false,false,true,false,true),(2,true,true,true,false,true)] { b.register(Capability::new(id(gap,implicit,weighted_p,pyramid,sliding,normal).into(),"h264".into(),vec![],MediaKind::Video,Operation::Decode,Provider::NativeRust,"0.17.4".into(),1,Availability::DeclaredAvailable)?,Factory::Decode(Box::new(FactoryImpl(budget.clone(),gap,implicit,weighted_p,pyramid,sliding,normal))))?; }
     Ok(())
 }
 fn fixture_config(shape:VideoShape,profile:u16,gap:u8, implicit:bool, weighted_p:bool, pyramid:bool, sliding:bool, normal:bool)->Result<OpenConfig>{
@@ -534,7 +534,7 @@ pub fn fixture_decode_normal(w:u32,h:u32,profile:u16,count:usize,mut input:&[u8]
     use fm_core::codec::{Decoder as _,PushOutcome};
     use fm_core::provider::Instance;
     let shape=VideoShape{width:w,height:h,format:PixelId::Yuv420p8};
-    if (normal&&(!pyramid||sliding||gap!=2||implicit||weighted_p))||(sliding&&(!pyramid||gap!=2||!implicit||weighted_p||count%7!=0))||(!sliding&&((pyramid&&(gap!=2||implicit||weighted_p))||(weighted_p&&!implicit)||(implicit&&gap!=4)))||!matches!(gap,2|4)||!matches!(profile,77|100)||!self::profile(shape)||!(1..=MAX_FRAMES).contains(&count){return Err(unsupported("AVC B fixture profile/shape/count"));}
+    if (normal&&(!pyramid||sliding||gap!=2||implicit!=weighted_p))||(sliding&&(!pyramid||gap!=2||!implicit||weighted_p||count%7!=0))||(!normal&&!sliding&&((pyramid&&(gap!=2||implicit||weighted_p))||(weighted_p&&!implicit)||(implicit&&gap!=4)))||!matches!(gap,2|4)||!matches!(profile,77|100)||!self::profile(shape)||!(1..=MAX_FRAMES).contains(&count){return Err(unsupported("AVC B fixture profile/shape/count"));}
     let budget=MemoryBudget::new(16*1024*1024);
     let cat=crate::catalog(&budget)?;
     let c=fixture_config(shape,profile,gap,implicit,weighted_p,pyramid,sliding,normal)?;
@@ -576,6 +576,18 @@ pub fn fixture_decode_normal(w:u32,h:u32,profile:u16,count:usize,mut input:&[u8]
 mod tests{
     use super::*;
     fn pic(kind:Kind,frame:u32,poc:u32)->Picture { Picture{kind,frame,poc,l0_reordered:false,mmco:None,mmco_pair:false,active_l0:1,params:Params{sps:0,pps:0,fb:4,pb:4,qp:26,filter:true,profile_id:77}} }
+    #[test]
+    fn weighted_normal_pyramid_is_separate_provider_and_reset_contract(){
+        let shape=VideoShape{width:32,height:32,format:PixelId::Yuv420p8};
+        let cfg=fixture_config(shape,100,2,true,true,true,false,true).unwrap();
+        let budget=MemoryBudget::new(8<<20);
+        assert!(shape_for(&cfg,2,false,false,true,false,true).is_none());
+        let cat=crate::catalog(&budget).unwrap();
+        assert_eq!(cat.select(&cfg).unwrap().capability().id(),id(2,true,true,true,false,true));
+        let mut d=Session::new(shape,100,budget);
+        d.clock.pyramid=true;d.clock.normal=true;d.implicit=true;d.weighted_p=true;
+        d.discard(Epoch(1)).unwrap();assert!(d.clock.normal&&d.clock.pyramid&&d.implicit&&d.weighted_p);
+    }
     #[test]
     fn normal_pyramid_requires_paired_short_term_mmco(){
         let t=Timing{pyramid:true,normal:true,..Default::default()};

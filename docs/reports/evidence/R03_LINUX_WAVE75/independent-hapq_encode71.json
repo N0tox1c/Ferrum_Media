@@ -1,0 +1,610 @@
+{
+  "profile": "HapY/HapM scaled YCoCg BC3 and HapA BC4 grayscale explicit named native encoders, uncompressed short sections; FFmpeg9.1 foreign decoder cross-read",
+  "positive": 60,
+  "reject_count": 127,
+  "cases": [
+    {
+      "w": 8,
+      "h": 8,
+      "profile": "hap-q",
+      "pattern": "solid",
+      "color_psnr": 100.0,
+      "alpha_psnr": 100.0,
+      "wire": "304e6bd9faa49433a940f3358cb8f1906f045a3406947a60c94df48129f3bbb4",
+      "decoded": "eec68212ac4794baa76cf2d4520d0401aeb7156ee1ee28dabbc0bf0fdec54cb7"
+    },
+    {
+      "w": 8,
+      "h": 8,
+      "profile": "hap-q",
+      "pattern": "ramp",
+      "color_psnr": 47.70045728642708,
+      "alpha_psnr": 100.0,
+      "wire": "43e60283d7494f6a50b753937ec4c72ba30614e52da690251c16002c48c58cc7",
+      "decoded": "814903f6117d1a9b5f1d7bd6c5abadf7672a5760675327f9a0fc332d36eaca1d"
+    },
+    {
+      "w": 8,
+      "h": 8,
+      "profile": "hap-q",
+      "pattern": "blocks",
+      "color_psnr": 47.08991763232731,
+      "alpha_psnr": 100.0,
+      "wire": "5dffe531e3393122964eab9e944fb228c86e307519d2b632e89131a9cd6d0b43",
+      "decoded": "34f90aec9dad23e0123e04cd9c6d692b0388d0bdf8d4077bd876c0c964839c31"
+    },
+    {
+      "w": 8,
+      "h": 8,
+      "profile": "hap-q",
+      "pattern": "saturated",
+      "color_psnr": 50.471635669012784,
+      "alpha_psnr": 100.0,
+      "wire": "0d26e7bed0a16a4a7947e2e2912bdcbce35ae151a087a17de8fafd3c8538d25e",
+      "decoded": "f94e10e793e8de471a33a4ad854b2b748e21c9ab833723a2b60f0f54b858fbe5"
+    },
+    {
+      "w": 8,
+      "h": 8,
+      "profile": "hap-q",
+      "pattern": "noise",
+      "color_psnr": 16.296488734368488,
+      "alpha_psnr": 100.0,
+      "wire": "8a99d8e7df9dbb2c9008560440b1afcba3b4ab1c5b5fe24e7e1140e78bd5d7c8",
+      "decoded": "8abe0a966d716f9ad2ce65608438a06e73611a5d38313eb127d7482fd6dc3277"
+    },
+    {
+      "w": 8,
+      "h": 8,
+      "profile": "hap-q-alpha",
+      "pattern": "solid",
+      "color_psnr": 100.0,
+      "alpha_psnr": 100.0,
+      "wire": "a8b3cfd01f78dbadf03282881e6fb9621e91284671976f6e1827058cf049ef43",
+      "decoded": "e10433fcc4c954df3e5398cca2add0163c91691f8685a7cef522698b4d57da54"
+    },
+    {
+      "w": 8,
+      "h": 8,
+      "profile": "hap-q-alpha",
+      "pattern": "ramp",
+      "color_psnr": 47.70045728642708,
+      "alpha_psnr": 46.79741082233179,
+      "wire": "faf55395bd93a99eadd964738bfc87d3894f849fcad277ea078206e8e4614dcb",
+      "decoded": "6e74276602460e1ed36d3608b7076b4af9c660eec0a5766d1762612f2e98ec96"
+    },
+    {
+      "w": 8,
+      "h": 8,
+      "profile": "hap-q-alpha",
+      "pattern": "blocks",
+      "color_psnr": 47.08991763232731,
+      "alpha_psnr": 100.0,
+      "wire": "b33bf5a95fd2d39024834799ebff8d2f6691139e343e8ddee4e8eaf75435ed94",
+      "decoded": "a419f1665b9925884affdc47c15fefa71b3baed079be317c552ba4a7b10e32bc"
+    },
+    {
+      "w": 8,
+      "h": 8,
+      "profile": "hap-q-alpha",
+      "pattern": "saturated",
+      "color_psnr": 50.471635669012784,
+      "alpha_psnr": 100.0,
+      "wire": "c019d56ea879795c69d21cb778c5818f187ecebe05bc2703af420cc12613384d",
+      "decoded": "585952b050c29c30d27b8376360893709f5ccd15867e2f67aa2e4d6d1ecd37e5"
+    },
+    {
+      "w": 8,
+      "h": 8,
+      "profile": "hap-q-alpha",
+      "pattern": "noise",
+      "color_psnr": 16.221667828616834,
+      "alpha_psnr": 30.090261595174084,
+      "wire": "7441979b266dcf7338682a1db6525988229c8c56c8d81f8919001eef898355b3",
+      "decoded": "750ec642fcc450d3934319157011aa8c1b3f451086f7b3409e5ff2811978bda9"
+    },
+    {
+      "w": 8,
+      "h": 8,
+      "profile": "hap-alpha-only",
+      "pattern": "solid",
+      "color_psnr": 100.0,
+      "alpha_psnr": 100.0,
+      "wire": "4865f3dcb2ac1e170cc5d390971fb21fe97aafdd6740096e3575d4959fb7cfa0",
+      "decoded": "c9dc5f3556eaacaf9db28cfef2688e5d84ede9b14eaadbbad409e84a98362470"
+    },
+    {
+      "w": 8,
+      "h": 8,
+      "profile": "hap-alpha-only",
+      "pattern": "ramp",
+      "color_psnr": 46.79741082233179,
+      "alpha_psnr": 100.0,
+      "wire": "b16acb79ab98862911680c5d4e864d1791024b22e561df077d889898c95eb552",
+      "decoded": "3ad7e30ef58ccedfa5f5852521648440d7b755b91ed6060a0345d9979f689310"
+    },
+    {
+      "w": 8,
+      "h": 8,
+      "profile": "hap-alpha-only",
+      "pattern": "blocks",
+      "color_psnr": 100.0,
+      "alpha_psnr": 100.0,
+      "wire": "c91ce3258d3c20dca95bc3d346377298d1b383e7a6314f996a8ba4627df32624",
+      "decoded": "3281c54ad8ad2f9305c8847637abbbf68ebfb479202e4399ca09f3ca3bc745da"
+    },
+    {
+      "w": 8,
+      "h": 8,
+      "profile": "hap-alpha-only",
+      "pattern": "saturated",
+      "color_psnr": 100.0,
+      "alpha_psnr": 100.0,
+      "wire": "c91ce3258d3c20dca95bc3d346377298d1b383e7a6314f996a8ba4627df32624",
+      "decoded": "3281c54ad8ad2f9305c8847637abbbf68ebfb479202e4399ca09f3ca3bc745da"
+    },
+    {
+      "w": 8,
+      "h": 8,
+      "profile": "hap-alpha-only",
+      "pattern": "noise",
+      "color_psnr": 29.0846623492147,
+      "alpha_psnr": 100.0,
+      "wire": "01a482f0b84d0947ff78e94c1046ef1c7316c49c276d91abbed6f1c699427168",
+      "decoded": "ec3dc2066a895e5db56bd329966eaa06f651fb54f59abfe36d1a143c996f4f1a"
+    },
+    {
+      "w": 13,
+      "h": 11,
+      "profile": "hap-q",
+      "pattern": "solid",
+      "color_psnr": 100.0,
+      "alpha_psnr": 100.0,
+      "wire": "ac22962fd131446ca7549462e53f4bfd3a4dc609c35aa10536fc7534f409dca1",
+      "decoded": "830fc346f3fdf58389053ed2185b9d7b24888a01fbd8718b7275b114612f4c6b"
+    },
+    {
+      "w": 13,
+      "h": 11,
+      "profile": "hap-q",
+      "pattern": "ramp",
+      "color_psnr": 47.856214529827845,
+      "alpha_psnr": 100.0,
+      "wire": "e3cab1f5ee520125ae5320f71e10561aef706807b1722e99f048a89b9fb15cb9",
+      "decoded": "8e651740ddb8e4b8f16062365f5552e85e8c504d513fadfbd361c86f89a396c8"
+    },
+    {
+      "w": 13,
+      "h": 11,
+      "profile": "hap-q",
+      "pattern": "blocks",
+      "color_psnr": 46.346333723839344,
+      "alpha_psnr": 100.0,
+      "wire": "dc19c2ed43c12c2483463cbcb118eea36567582517795fce6a13038590e31d3c",
+      "decoded": "7c99e1fb59bc5e2bf3b5406aa7616902072f58b047c43ea565c12742474c6e36"
+    },
+    {
+      "w": 13,
+      "h": 11,
+      "profile": "hap-q",
+      "pattern": "saturated",
+      "color_psnr": 52.10009206145085,
+      "alpha_psnr": 100.0,
+      "wire": "2eb0deaabfe176d5b7e3b7b694ec30e0c979eec19e2ac7f6173f18416bee364a",
+      "decoded": "f6fb09fbf89301c0dce4b6576349015e9eaae1a38472a8371ec8bcbcd829ee92"
+    },
+    {
+      "w": 13,
+      "h": 11,
+      "profile": "hap-q",
+      "pattern": "noise",
+      "color_psnr": 17.16368812124265,
+      "alpha_psnr": 100.0,
+      "wire": "b8910103f7bd74370fdfdd5666094fef51ff39358c67e347c5d8f5ba776bfef5",
+      "decoded": "e4a5b13b10764bc03a67045f1d31969f62a860aa2a364a4d0ced9e7258de7ae8"
+    },
+    {
+      "w": 13,
+      "h": 11,
+      "profile": "hap-q-alpha",
+      "pattern": "solid",
+      "color_psnr": 100.0,
+      "alpha_psnr": 100.0,
+      "wire": "ebac560b936ae2eb6dfd232210e5dc2406d26782811428d4add72cf2d3048c8e",
+      "decoded": "5c55be31712addc988b108da41ff37b927e36de569fc3264978acb49ea548024"
+    },
+    {
+      "w": 13,
+      "h": 11,
+      "profile": "hap-q-alpha",
+      "pattern": "ramp",
+      "color_psnr": 47.856214529827845,
+      "alpha_psnr": 47.752917999785105,
+      "wire": "63abf7a8dc0084aaf62bdaefb6d8f30a0a39caf87da2f6c2177994ada95ca370",
+      "decoded": "d57d4f960471448f8e0cb4ae82c58a7973f4832b7d85c7e41eb7e93f6d1ef0e0"
+    },
+    {
+      "w": 13,
+      "h": 11,
+      "profile": "hap-q-alpha",
+      "pattern": "blocks",
+      "color_psnr": 46.346333723839344,
+      "alpha_psnr": 100.0,
+      "wire": "82ff8d5637050d04068fdd47557eb090e1bd7748e76a872d9694cf6c2363a5fe",
+      "decoded": "570f73b1d82527e9682776787d55a0ad7eb5baea16e46ff9a9ba044aac31fbac"
+    },
+    {
+      "w": 13,
+      "h": 11,
+      "profile": "hap-q-alpha",
+      "pattern": "saturated",
+      "color_psnr": 52.10009206145085,
+      "alpha_psnr": 100.0,
+      "wire": "72b9c7ea23ae1871477c39cc07e8a7557056dc428310542a1ff299bb4098b5ab",
+      "decoded": "8c1fd943c895ae16d82f59f635b19c0b8e60c933111931985d199d1ad03ca0b5"
+    },
+    {
+      "w": 13,
+      "h": 11,
+      "profile": "hap-q-alpha",
+      "pattern": "noise",
+      "color_psnr": 16.884385949008713,
+      "alpha_psnr": 30.086597253419768,
+      "wire": "5235d0663c593ede24310c3795d55677c7bc06d8d13c161c2c99ee9b4aa94cea",
+      "decoded": "c27351927d4cb813f818b1f0e45475303bb99cdde8f9690a60d7b51dbe976aaf"
+    },
+    {
+      "w": 13,
+      "h": 11,
+      "profile": "hap-alpha-only",
+      "pattern": "solid",
+      "color_psnr": 100.0,
+      "alpha_psnr": 100.0,
+      "wire": "a97b8382f8c83ae407f617be797bea36854769e63458eaaede27986065e7a72a",
+      "decoded": "cea946a19618cf5e001d0f3ac8b794617e799fb156b046238a0e0a4dff815df0"
+    },
+    {
+      "w": 13,
+      "h": 11,
+      "profile": "hap-alpha-only",
+      "pattern": "ramp",
+      "color_psnr": 47.752917999785105,
+      "alpha_psnr": 100.0,
+      "wire": "476384a3bd4db4ce20191bd08b8fa1a275565fe96a79647c9de2022e2f2faeb1",
+      "decoded": "22d81acc44ea5ef04184c4bbe18375447025615bfc2385b787db481a26bb5f82"
+    },
+    {
+      "w": 13,
+      "h": 11,
+      "profile": "hap-alpha-only",
+      "pattern": "blocks",
+      "color_psnr": 100.0,
+      "alpha_psnr": 100.0,
+      "wire": "8b2333c158dc2d36eac1c5cb5215bafb7df5180227e99b76aa07c32bc050f876",
+      "decoded": "07acdfff6ef24447a67412a7547c15a162830f3432d33a42b84f41b787ab49d4"
+    },
+    {
+      "w": 13,
+      "h": 11,
+      "profile": "hap-alpha-only",
+      "pattern": "saturated",
+      "color_psnr": 100.0,
+      "alpha_psnr": 100.0,
+      "wire": "8b2333c158dc2d36eac1c5cb5215bafb7df5180227e99b76aa07c32bc050f876",
+      "decoded": "07acdfff6ef24447a67412a7547c15a162830f3432d33a42b84f41b787ab49d4"
+    },
+    {
+      "w": 13,
+      "h": 11,
+      "profile": "hap-alpha-only",
+      "pattern": "noise",
+      "color_psnr": 30.455353071246787,
+      "alpha_psnr": 100.0,
+      "wire": "2dda68d6ca5a05a2165509cbb6bec4669aa15c19e752fc63bda2522a4a8de91f",
+      "decoded": "384a70d23a460fa8d4bfae010a500a42443a375b0d5928e9866a124b16d7225c"
+    },
+    {
+      "w": 64,
+      "h": 32,
+      "profile": "hap-q",
+      "pattern": "solid",
+      "color_psnr": 100.0,
+      "alpha_psnr": 100.0,
+      "wire": "bae2e0ac8c51586cedbf5f6261ce011031c80a00db510cfebebb69eb9433ce50",
+      "decoded": "f874becc012d99637e11dbb88c9db2bf4c76ac130340418908f48cc05b6fe839"
+    },
+    {
+      "w": 64,
+      "h": 32,
+      "profile": "hap-q",
+      "pattern": "ramp",
+      "color_psnr": 43.197938961844486,
+      "alpha_psnr": 100.0,
+      "wire": "c76fe49d93500e7aeb16842814326077f21e2f061681a1c53f36ab8c5c957728",
+      "decoded": "da0ae886613c5c157d61767e450bd628eed6b065d45ddac1dc2baabd2a83a45e"
+    },
+    {
+      "w": 64,
+      "h": 32,
+      "profile": "hap-q",
+      "pattern": "blocks",
+      "color_psnr": 44.78268091988541,
+      "alpha_psnr": 100.0,
+      "wire": "641ccb9ef20f8d10b7ab633e7594724ce8fa19debb6efe2bd48bcb6379620623",
+      "decoded": "e84a4ead7dea4dbe93c5644354845e8957a762d96006b6440e71014c531578a6"
+    },
+    {
+      "w": 64,
+      "h": 32,
+      "profile": "hap-q",
+      "pattern": "saturated",
+      "color_psnr": 52.834682329286046,
+      "alpha_psnr": 100.0,
+      "wire": "82f57b87afff344315358e11c78ae8770d67df62087cc18615ca8bf9cc970011",
+      "decoded": "ec3e330692f9b78f03885d77774a9459b772ab23c0106efa372a913600271c1f"
+    },
+    {
+      "w": 64,
+      "h": 32,
+      "profile": "hap-q",
+      "pattern": "noise",
+      "color_psnr": 16.29579470359403,
+      "alpha_psnr": 100.0,
+      "wire": "8c68336ff86879e181383385db0aa850f0d893242ee9508b6262e9f86f1a5cd7",
+      "decoded": "3877b2b999e465aef04a55090fb2205dfb356d5221aa6571ec1938a8da1f8f8a"
+    },
+    {
+      "w": 64,
+      "h": 32,
+      "profile": "hap-q-alpha",
+      "pattern": "solid",
+      "color_psnr": 100.0,
+      "alpha_psnr": 100.0,
+      "wire": "a1f050f45b54fd68f8f206ba7527e203d0ee1023448c6340069d43e9c679060b",
+      "decoded": "f87b6ac2f16b0d55428ac69b219d4637515e19b2b01488d35207277b9090bdcb"
+    },
+    {
+      "w": 64,
+      "h": 32,
+      "profile": "hap-q-alpha",
+      "pattern": "ramp",
+      "color_psnr": 43.197938961844486,
+      "alpha_psnr": 39.04616286479723,
+      "wire": "67e818e6dae907308cb55259a6f26c39c497b3cb3e7d1c2c06a1b8ad3a954418",
+      "decoded": "cba49316fc4180d0d1f0d6289285716c1c86874a4cc9f87e69b3d930ab284fc8"
+    },
+    {
+      "w": 64,
+      "h": 32,
+      "profile": "hap-q-alpha",
+      "pattern": "blocks",
+      "color_psnr": 44.78268091988541,
+      "alpha_psnr": 100.0,
+      "wire": "c781cdb50404d9d98206ca79accb26ef51a2f479b09bbc33039d1ea27642082d",
+      "decoded": "2a267d3f6d6fdad5638cbb01d4020bc37c68114a7dc055a5a86519820b8f4ee1"
+    },
+    {
+      "w": 64,
+      "h": 32,
+      "profile": "hap-q-alpha",
+      "pattern": "saturated",
+      "color_psnr": 52.834682329286046,
+      "alpha_psnr": 100.0,
+      "wire": "37b68232199549f55acfe20c1c7c748abe5612f24024c048f9d25e95f08da6de",
+      "decoded": "d73cf18cc6ba5711b5ef5f7b3a28ef30cd4616707721cc88db2ef0d16d5981cd"
+    },
+    {
+      "w": 64,
+      "h": 32,
+      "profile": "hap-q-alpha",
+      "pattern": "noise",
+      "color_psnr": 16.283648605340588,
+      "alpha_psnr": 29.368980526997618,
+      "wire": "07cd1422f09bc27d0cb5160d1fe8983e3aa88931b65008c73d8115d2e3d5d184",
+      "decoded": "546974883f08fe1756a4ad6e8e44ab385d47d812ee4cbe427dea54f1daad2051"
+    },
+    {
+      "w": 64,
+      "h": 32,
+      "profile": "hap-alpha-only",
+      "pattern": "solid",
+      "color_psnr": 100.0,
+      "alpha_psnr": 100.0,
+      "wire": "a5bb25cca3e28e6a619a032b56260a4d96618c67740bb7578cddd48382949288",
+      "decoded": "2472589feaec52a4e1b73ecebb4e5e4149ead5b3acb3f0c42aa9c6bc64458e02"
+    },
+    {
+      "w": 64,
+      "h": 32,
+      "profile": "hap-alpha-only",
+      "pattern": "ramp",
+      "color_psnr": 39.04616286479723,
+      "alpha_psnr": 100.0,
+      "wire": "d7e0a621a0512aafdfcb0da63d2b9b579c5e0d0599503819b11259a8aa1c50d4",
+      "decoded": "2b71b2fe6e7503d064f334bf0eb208f81ca7436d0913417848804b93867dc726"
+    },
+    {
+      "w": 64,
+      "h": 32,
+      "profile": "hap-alpha-only",
+      "pattern": "blocks",
+      "color_psnr": 100.0,
+      "alpha_psnr": 100.0,
+      "wire": "9679ea97fbc64ddc08c7cba59b519b734e6231eea64c32db81c75f91bfc48f16",
+      "decoded": "5b7cb4a6400c39da5e589eb81381a8c27880a2cbef5d55b27e4deb94bd5acf7b"
+    },
+    {
+      "w": 64,
+      "h": 32,
+      "profile": "hap-alpha-only",
+      "pattern": "saturated",
+      "color_psnr": 100.0,
+      "alpha_psnr": 100.0,
+      "wire": "9679ea97fbc64ddc08c7cba59b519b734e6231eea64c32db81c75f91bfc48f16",
+      "decoded": "5b7cb4a6400c39da5e589eb81381a8c27880a2cbef5d55b27e4deb94bd5acf7b"
+    },
+    {
+      "w": 64,
+      "h": 32,
+      "profile": "hap-alpha-only",
+      "pattern": "noise",
+      "color_psnr": 29.43450498807433,
+      "alpha_psnr": 100.0,
+      "wire": "08f009610c18502c91d47fe2b5171f9fe3ecce491887f3e4411b821ff4abfa56",
+      "decoded": "98bfce90437085ef73a644b564587ba460bb98c1051bb8429a7ae4f9dde2a7bd"
+    },
+    {
+      "w": 128,
+      "h": 96,
+      "profile": "hap-q",
+      "pattern": "solid",
+      "color_psnr": 100.0,
+      "alpha_psnr": 100.0,
+      "wire": "a0edb870de110c175253816db7baee9e31d2f8e987296d3664ce4d4ed26ff39e",
+      "decoded": "19e81471e996661abf91ee23996f5f9b4a7a96c6943aec8d7ed6ce3b77f9568b"
+    },
+    {
+      "w": 128,
+      "h": 96,
+      "profile": "hap-q",
+      "pattern": "ramp",
+      "color_psnr": 42.45572677565278,
+      "alpha_psnr": 100.0,
+      "wire": "f7cd24745ab262c3b4116ceaef454a5e6af01dac56567da63f780620b2c604ce",
+      "decoded": "b025fc49844572b42ce2f519238f5b958f188e5bd06aa8a4b433dfe772e6e19d"
+    },
+    {
+      "w": 128,
+      "h": 96,
+      "profile": "hap-q",
+      "pattern": "blocks",
+      "color_psnr": 44.724649981605616,
+      "alpha_psnr": 100.0,
+      "wire": "049b53eb2a818fd5437298ab0e30956a5e446f1f397b80ee34ab451157beb8df",
+      "decoded": "6d2c8c06bcf921c1c3148143bca6100844d5e15abcf2bb7e06c0ca432c134309"
+    },
+    {
+      "w": 128,
+      "h": 96,
+      "profile": "hap-q",
+      "pattern": "saturated",
+      "color_psnr": 52.90201615587573,
+      "alpha_psnr": 100.0,
+      "wire": "457dab7616782b10223658a824a616afe716ebc4ccf74d49fbc0678c5d4af04a",
+      "decoded": "9e15a4a4377fd78ea99ffe19d0e6be99b173db88f04919b400156d64e8610331"
+    },
+    {
+      "w": 128,
+      "h": 96,
+      "profile": "hap-q",
+      "pattern": "noise",
+      "color_psnr": 16.338095499655097,
+      "alpha_psnr": 100.0,
+      "wire": "c65372e69059b48a2fface46fef54b47d27938c60e31845626e647c3bd8199ad",
+      "decoded": "76d9f52099395fc11d6af87b4b3f3e56bcce403c7f5de36ca7eb090ba0a34280"
+    },
+    {
+      "w": 128,
+      "h": 96,
+      "profile": "hap-q-alpha",
+      "pattern": "solid",
+      "color_psnr": 100.0,
+      "alpha_psnr": 100.0,
+      "wire": "41a2a682109f037d6f797016c8c17bba495b65ab1e93df1ca4093db5bfbf9705",
+      "decoded": "283a60c1a34d9b73f40a302aacba0c6b08011c28800392d37fea8b64a1beca8a"
+    },
+    {
+      "w": 128,
+      "h": 96,
+      "profile": "hap-q-alpha",
+      "pattern": "ramp",
+      "color_psnr": 42.45572677565278,
+      "alpha_psnr": 39.04616286479723,
+      "wire": "dec37f15f37fbbcdec688de9dfa8b421796f7bdbeef512ae6b1abe9de9e8945d",
+      "decoded": "08a7f892639bc2c3d1b4092ec81e84e421c9e28939b49ab0a379830817f95de2"
+    },
+    {
+      "w": 128,
+      "h": 96,
+      "profile": "hap-q-alpha",
+      "pattern": "blocks",
+      "color_psnr": 44.724649981605616,
+      "alpha_psnr": 100.0,
+      "wire": "93b75ab0ea646004bedf5343d6ab38fe64e61d58aa31f17682818b3485b654d5",
+      "decoded": "831043e351b25ce1ea414098382ae70d1c96bd50eedca590c12e0552564ea667"
+    },
+    {
+      "w": 128,
+      "h": 96,
+      "profile": "hap-q-alpha",
+      "pattern": "saturated",
+      "color_psnr": 52.90201615587573,
+      "alpha_psnr": 100.0,
+      "wire": "201246265010f16609e61e4d1ebd61b17168d3fbb793f9e5450e5f4ba0a6aad9",
+      "decoded": "2bf5255e316ab6b0c16517b3a294ddca302bdd396e6e48ce7683e4d412e48a98"
+    },
+    {
+      "w": 128,
+      "h": 96,
+      "profile": "hap-q-alpha",
+      "pattern": "noise",
+      "color_psnr": 16.34231782939494,
+      "alpha_psnr": 29.29720254016507,
+      "wire": "969d2ee3bcba153f19eac0edd7654ae7b493a816abee7e32e0f880c036fab9ed",
+      "decoded": "bfd6200cf0717d65c73fde0a29fd2f2e12d57a2c703ce6ad10a3af6140f32039"
+    },
+    {
+      "w": 128,
+      "h": 96,
+      "profile": "hap-alpha-only",
+      "pattern": "solid",
+      "color_psnr": 100.0,
+      "alpha_psnr": 100.0,
+      "wire": "dd9667cfe1f2c1d32290c71ba696aa3b6d8a13f2c51ab33682b0b20e8f676a3c",
+      "decoded": "0bc74a9f9bcbba831ada9689c50d792c3ad18b20b113d4edb7d655631de85cd9"
+    },
+    {
+      "w": 128,
+      "h": 96,
+      "profile": "hap-alpha-only",
+      "pattern": "ramp",
+      "color_psnr": 39.04616286479723,
+      "alpha_psnr": 100.0,
+      "wire": "cb83fd1553af16ea9d3443983e99ef90f5c3eac7d568c2dde3c5f03b8c202c14",
+      "decoded": "a8643e455211bf77cd8e070796060c97e0cc5fca28f35c90a4d4f8eb25f5ed44"
+    },
+    {
+      "w": 128,
+      "h": 96,
+      "profile": "hap-alpha-only",
+      "pattern": "blocks",
+      "color_psnr": 100.0,
+      "alpha_psnr": 100.0,
+      "wire": "fd6ba6b4110081d8b9f762de1cc254dbe7a8f34dcebf49b2ae5c577f3d2ebe5d",
+      "decoded": "ab39e2636a43f0ddf314fd70cfc93a707024b8cfd1dea6951b8eda1559136aee"
+    },
+    {
+      "w": 128,
+      "h": 96,
+      "profile": "hap-alpha-only",
+      "pattern": "saturated",
+      "color_psnr": 100.0,
+      "alpha_psnr": 100.0,
+      "wire": "fd6ba6b4110081d8b9f762de1cc254dbe7a8f34dcebf49b2ae5c577f3d2ebe5d",
+      "decoded": "ab39e2636a43f0ddf314fd70cfc93a707024b8cfd1dea6951b8eda1559136aee"
+    },
+    {
+      "w": 128,
+      "h": 96,
+      "profile": "hap-alpha-only",
+      "pattern": "noise",
+      "color_psnr": 29.365870076757172,
+      "alpha_psnr": 100.0,
+      "wire": "4c06b7a50861426200b828c2bbc72b8370eee0012e9138c911ae95ff560344bb",
+      "decoded": "4147d7e338f091b96bb165fbee19ed8320ee8ab122a70a89541d836fbadd3685"
+    }
+  ],
+  "candidate": "ebd200507d37814262c5a0e06c9d1eca87bc040f1478e80cdb726b7746a0f6b9",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+}

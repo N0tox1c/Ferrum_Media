@@ -1,0 +1,57 @@
+{
+  "status": "PASS_BOUNDED",
+  "candidate_sha256": "448da78f83afc1ce74642da1e49b5f39683cc03f41d30d3e24beac95d1dc5def",
+  "reference_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "reference_version": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "passed": 6,
+  "cases": [
+    {
+      "size": [
+        6,
+        1
+      ],
+      "bytes": 24,
+      "raster_sha256": "cf62a81ded500bc5e8696b6074db5119a6222f4de0a0dbaefe5e81cf1e5fc7b6"
+    },
+    {
+      "size": [
+        12,
+        2
+      ],
+      "bytes": 96,
+      "raster_sha256": "a729023f7ecccfa0022d461c25c0c133e5e3364d1ec377586418438667ba98ea"
+    },
+    {
+      "size": [
+        48,
+        4
+      ],
+      "bytes": 768,
+      "raster_sha256": "641ddf85f24ccf716b2d69830c16d5cdc5e28df0fc44ebbb74c7b89d799be185"
+    },
+    {
+      "size": [
+        60,
+        11
+      ],
+      "bytes": 2640,
+      "raster_sha256": "57b39c70f9f77693508ec846e3a84c4a60367353d26b31f94ee22fa1d15ad7ab"
+    },
+    {
+      "size": [
+        1920,
+        3
+      ],
+      "bytes": 23040,
+      "raster_sha256": "3dc75c51d39efe1740c531ae032996e95c3750492c0967b86bbaf3b2d2a0c69a"
+    },
+    {
+      "size": [
+        4092,
+        1
+      ],
+      "bytes": 16368,
+      "raster_sha256": "d2390d43564c132285813cab6ad0c84d701e3582f577440c0b30bc986108825b"
+    }
+  ]
+}

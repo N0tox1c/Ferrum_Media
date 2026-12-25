@@ -1,0 +1,1720 @@
+{
+  "profile": "SBPro mono 2/2.6/4-bit, single literal anchor independent of subsequent zero-start predictor, persistent bounded state, no container",
+  "candidate": "448da78f83afc1ce74642da1e49b5f39683cc03f41d30d3e24beac95d1dc5def",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "rate": 8000,
+      "mode": 2,
+      "pattern": "anchor-low",
+      "reference_packets": 1,
+      "reference_packet_size": 128,
+      "native_partitions": 3,
+      "scalar_samples": 1,
+      "wire_sha": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "pcm_sha": "81c2a21c99c2e261ad6d91443ffb383b57c321d7e33f09cb64c8b946bb14939b"
+    },
+    {
+      "rate": 8000,
+      "mode": 2,
+      "pattern": "anchor-high",
+      "reference_packets": 1,
+      "reference_packet_size": 128,
+      "native_partitions": 3,
+      "scalar_samples": 17,
+      "wire_sha": "141c5125a44b514dea1fddad0687dfe1135835ac35f3503e65b908a4b1486fb0",
+      "pcm_sha": "7eda9a680c8cd64075926d74665a516b00ebc5ef7ea39a01461020f8e5d4ee1f"
+    },
+    {
+      "rate": 8000,
+      "mode": 2,
+      "pattern": "byte-sweep",
+      "reference_packets": 3,
+      "reference_packet_size": 128,
+      "native_partitions": 3,
+      "scalar_samples": 1025,
+      "wire_sha": "7e5094410f4e6a51706190fd9763c69ba501ed0283d38c83862ad6ecfc812b55",
+      "pcm_sha": "1d54ae5443a53c185c618a0e9473f152422937d903da6d272cba3bb63b4e5b61"
+    },
+    {
+      "rate": 8000,
+      "mode": 2,
+      "pattern": "noise",
+      "reference_packets": 67,
+      "reference_packet_size": 128,
+      "native_partitions": 3,
+      "scalar_samples": 33793,
+      "wire_sha": "e621fab7793c3b4ec7f44d5f1ba2f5eb71a396b8fe8be4f43dc4c723cab5e3f2",
+      "pcm_sha": "3b91985b32bab2655c5b06d67ed55ddc7206a8f2a34944f465e80aafb5c1485c"
+    },
+    {
+      "rate": 8000,
+      "mode": 2,
+      "pattern": "saturate-recover",
+      "reference_packets": 69,
+      "reference_packet_size": 128,
+      "native_partitions": 3,
+      "scalar_samples": 34817,
+      "wire_sha": "8f822401a9c8412de8a5fcaad3a47f3347107b77dbd94f627fa5e9e0daa3e292",
+      "pcm_sha": "17c2cc48e15df7a1c7cafeeec4ce8f73353d75394ad6bef80de90a24a23ec949"
+    },
+    {
+      "rate": 8000,
+      "mode": 3,
+      "pattern": "anchor-low",
+      "reference_packets": 1,
+      "reference_packet_size": 256,
+      "native_partitions": 3,
+      "scalar_samples": 1,
+      "wire_sha": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "pcm_sha": "81c2a21c99c2e261ad6d91443ffb383b57c321d7e33f09cb64c8b946bb14939b"
+    },
+    {
+      "rate": 8000,
+      "mode": 3,
+      "pattern": "anchor-high",
+      "reference_packets": 1,
+      "reference_packet_size": 256,
+      "native_partitions": 3,
+      "scalar_samples": 13,
+      "wire_sha": "141c5125a44b514dea1fddad0687dfe1135835ac35f3503e65b908a4b1486fb0",
+      "pcm_sha": "374bec3c7fd91884cb87b68ea8bfd65755ad9458c9c594b5e17f7877a4b6547b"
+    },
+    {
+      "rate": 8000,
+      "mode": 3,
+      "pattern": "byte-sweep",
+      "reference_packets": 2,
+      "reference_packet_size": 256,
+      "native_partitions": 3,
+      "scalar_samples": 769,
+      "wire_sha": "7e5094410f4e6a51706190fd9763c69ba501ed0283d38c83862ad6ecfc812b55",
+      "pcm_sha": "efbdc33754565c962f801b8de17627ddcdd19cdaf47eb49b40dc66ada2385446"
+    },
+    {
+      "rate": 8000,
+      "mode": 3,
+      "pattern": "noise",
+      "reference_packets": 34,
+      "reference_packet_size": 256,
+      "native_partitions": 3,
+      "scalar_samples": 25345,
+      "wire_sha": "afbe528042d16d944cddfc1963616fdce01aeb8dfc793e1d6e2ba5092d243534",
+      "pcm_sha": "96d8019e7f5fc653478cec493319354933265e3741141856cf62c09e9918754b"
+    },
+    {
+      "rate": 8000,
+      "mode": 3,
+      "pattern": "saturate-recover",
+      "reference_packets": 35,
+      "reference_packet_size": 256,
+      "native_partitions": 3,
+      "scalar_samples": 26113,
+      "wire_sha": "5dd9ddd8c8c0676f65e8518f1b001bfebf2d7d487e2bfb78002586b3603df1c8",
+      "pcm_sha": "e8b777fdda557e31c233755eb63338e37d94ef42fa20f5c1cfc554c9625636e7"
+    },
+    {
+      "rate": 8000,
+      "mode": 4,
+      "pattern": "anchor-low",
+      "reference_packets": 1,
+      "reference_packet_size": 256,
+      "native_partitions": 3,
+      "scalar_samples": 1,
+      "wire_sha": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "pcm_sha": "81c2a21c99c2e261ad6d91443ffb383b57c321d7e33f09cb64c8b946bb14939b"
+    },
+    {
+      "rate": 8000,
+      "mode": 4,
+      "pattern": "anchor-high",
+      "reference_packets": 1,
+      "reference_packet_size": 256,
+      "native_partitions": 3,
+      "scalar_samples": 9,
+      "wire_sha": "141c5125a44b514dea1fddad0687dfe1135835ac35f3503e65b908a4b1486fb0",
+      "pcm_sha": "13e40244c4f180fa0cfd1473ba21d4d96aa8940298b4f34177b1ea0fde5cf403"
+    },
+    {
+      "rate": 8000,
+      "mode": 4,
+      "pattern": "byte-sweep",
+      "reference_packets": 2,
+      "reference_packet_size": 256,
+      "native_partitions": 3,
+      "scalar_samples": 513,
+      "wire_sha": "7e5094410f4e6a51706190fd9763c69ba501ed0283d38c83862ad6ecfc812b55",
+      "pcm_sha": "6e58e73036ae4b4814f4344069e67405b3ee50200d8b3c61ea7ca9ccde7749af"
+    },
+    {
+      "rate": 8000,
+      "mode": 4,
+      "pattern": "noise",
+      "reference_packets": 34,
+      "reference_packet_size": 256,
+      "native_partitions": 3,
+      "scalar_samples": 16897,
+      "wire_sha": "1f555a058528e93de47faa91d8b04312b7a40b3450e18db58fab264297242a73",
+      "pcm_sha": "4a8ae761c0b95e06143280b799b1e5c039bf5991a22a17590252f2d3a8fe09e4"
+    },
+    {
+      "rate": 8000,
+      "mode": 4,
+      "pattern": "saturate-recover",
+      "reference_packets": 35,
+      "reference_packet_size": 256,
+      "native_partitions": 3,
+      "scalar_samples": 17409,
+      "wire_sha": "314536ba31b2122acd1bd46a42fef5e3d84fee57320cbcdb9a596f2cf01dfdea",
+      "pcm_sha": "20e0f37672cd72f277c66c1beb1519c837ac7d3a8b7a865568727461e8cb375c"
+    },
+    {
+      "rate": 16000,
+      "mode": 2,
+      "pattern": "anchor-low",
+      "reference_packets": 1,
+      "reference_packet_size": 256,
+      "native_partitions": 3,
+      "scalar_samples": 1,
+      "wire_sha": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "pcm_sha": "81c2a21c99c2e261ad6d91443ffb383b57c321d7e33f09cb64c8b946bb14939b"
+    },
+    {
+      "rate": 16000,
+      "mode": 2,
+      "pattern": "anchor-high",
+      "reference_packets": 1,
+      "reference_packet_size": 256,
+      "native_partitions": 3,
+      "scalar_samples": 17,
+      "wire_sha": "141c5125a44b514dea1fddad0687dfe1135835ac35f3503e65b908a4b1486fb0",
+      "pcm_sha": "7eda9a680c8cd64075926d74665a516b00ebc5ef7ea39a01461020f8e5d4ee1f"
+    },
+    {
+      "rate": 16000,
+      "mode": 2,
+      "pattern": "byte-sweep",
+      "reference_packets": 2,
+      "reference_packet_size": 256,
+      "native_partitions": 3,
+      "scalar_samples": 1025,
+      "wire_sha": "7e5094410f4e6a51706190fd9763c69ba501ed0283d38c83862ad6ecfc812b55",
+      "pcm_sha": "1d54ae5443a53c185c618a0e9473f152422937d903da6d272cba3bb63b4e5b61"
+    },
+    {
+      "rate": 16000,
+      "mode": 2,
+      "pattern": "noise",
+      "reference_packets": 34,
+      "reference_packet_size": 256,
+      "native_partitions": 3,
+      "scalar_samples": 33793,
+      "wire_sha": "0b04244953d7070b0cbda2625a55b87c0f2800b00a87b8d4f02e735a23bd3ed5",
+      "pcm_sha": "40eed8ba2411af88003ccbdae25d76af684cc56bada0f70b212d4cbdfca35d24"
+    },
+    {
+      "rate": 16000,
+      "mode": 2,
+      "pattern": "saturate-recover",
+      "reference_packets": 35,
+      "reference_packet_size": 256,
+      "native_partitions": 3,
+      "scalar_samples": 34817,
+      "wire_sha": "8f822401a9c8412de8a5fcaad3a47f3347107b77dbd94f627fa5e9e0daa3e292",
+      "pcm_sha": "17c2cc48e15df7a1c7cafeeec4ce8f73353d75394ad6bef80de90a24a23ec949"
+    },
+    {
+      "rate": 16000,
+      "mode": 3,
+      "pattern": "anchor-low",
+      "reference_packets": 1,
+      "reference_packet_size": 512,
+      "native_partitions": 3,
+      "scalar_samples": 1,
+      "wire_sha": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "pcm_sha": "81c2a21c99c2e261ad6d91443ffb383b57c321d7e33f09cb64c8b946bb14939b"
+    },
+    {
+      "rate": 16000,
+      "mode": 3,
+      "pattern": "anchor-high",
+      "reference_packets": 1,
+      "reference_packet_size": 512,
+      "native_partitions": 3,
+      "scalar_samples": 13,
+      "wire_sha": "141c5125a44b514dea1fddad0687dfe1135835ac35f3503e65b908a4b1486fb0",
+      "pcm_sha": "374bec3c7fd91884cb87b68ea8bfd65755ad9458c9c594b5e17f7877a4b6547b"
+    },
+    {
+      "rate": 16000,
+      "mode": 3,
+      "pattern": "byte-sweep",
+      "reference_packets": 1,
+      "reference_packet_size": 512,
+      "native_partitions": 3,
+      "scalar_samples": 769,
+      "wire_sha": "7e5094410f4e6a51706190fd9763c69ba501ed0283d38c83862ad6ecfc812b55",
+      "pcm_sha": "efbdc33754565c962f801b8de17627ddcdd19cdaf47eb49b40dc66ada2385446"
+    },
+    {
+      "rate": 16000,
+      "mode": 3,
+      "pattern": "noise",
+      "reference_packets": 17,
+      "reference_packet_size": 512,
+      "native_partitions": 3,
+      "scalar_samples": 25345,
+      "wire_sha": "be76369b3c7b35795ce5c7d1d0da7d9a500229b9c4103d019e3977701c329d5b",
+      "pcm_sha": "64148c58024ed4c44ff7080cfdd4a26fd7ae8c1ee5f4a6665a5276a868319119"
+    },
+    {
+      "rate": 16000,
+      "mode": 3,
+      "pattern": "saturate-recover",
+      "reference_packets": 18,
+      "reference_packet_size": 512,
+      "native_partitions": 3,
+      "scalar_samples": 26113,
+      "wire_sha": "5dd9ddd8c8c0676f65e8518f1b001bfebf2d7d487e2bfb78002586b3603df1c8",
+      "pcm_sha": "e8b777fdda557e31c233755eb63338e37d94ef42fa20f5c1cfc554c9625636e7"
+    },
+    {
+      "rate": 16000,
+      "mode": 4,
+      "pattern": "anchor-low",
+      "reference_packets": 1,
+      "reference_packet_size": 512,
+      "native_partitions": 3,
+      "scalar_samples": 1,
+      "wire_sha": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "pcm_sha": "81c2a21c99c2e261ad6d91443ffb383b57c321d7e33f09cb64c8b946bb14939b"
+    },
+    {
+      "rate": 16000,
+      "mode": 4,
+      "pattern": "anchor-high",
+      "reference_packets": 1,
+      "reference_packet_size": 512,
+      "native_partitions": 3,
+      "scalar_samples": 9,
+      "wire_sha": "141c5125a44b514dea1fddad0687dfe1135835ac35f3503e65b908a4b1486fb0",
+      "pcm_sha": "13e40244c4f180fa0cfd1473ba21d4d96aa8940298b4f34177b1ea0fde5cf403"
+    },
+    {
+      "rate": 16000,
+      "mode": 4,
+      "pattern": "byte-sweep",
+      "reference_packets": 1,
+      "reference_packet_size": 512,
+      "native_partitions": 3,
+      "scalar_samples": 513,
+      "wire_sha": "7e5094410f4e6a51706190fd9763c69ba501ed0283d38c83862ad6ecfc812b55",
+      "pcm_sha": "6e58e73036ae4b4814f4344069e67405b3ee50200d8b3c61ea7ca9ccde7749af"
+    },
+    {
+      "rate": 16000,
+      "mode": 4,
+      "pattern": "noise",
+      "reference_packets": 17,
+      "reference_packet_size": 512,
+      "native_partitions": 3,
+      "scalar_samples": 16897,
+      "wire_sha": "ee7645eb594ba0c23d3736df19359f87e681c18e2fee9adb41dc28c81aeaf65f",
+      "pcm_sha": "75b0ea916ae82b06b649ac8a739647663889b622952d805a0dab1034e8f281ae"
+    },
+    {
+      "rate": 16000,
+      "mode": 4,
+      "pattern": "saturate-recover",
+      "reference_packets": 18,
+      "reference_packet_size": 512,
+      "native_partitions": 3,
+      "scalar_samples": 17409,
+      "wire_sha": "314536ba31b2122acd1bd46a42fef5e3d84fee57320cbcdb9a596f2cf01dfdea",
+      "pcm_sha": "20e0f37672cd72f277c66c1beb1519c837ac7d3a8b7a865568727461e8cb375c"
+    },
+    {
+      "rate": 22050,
+      "mode": 2,
+      "pattern": "anchor-low",
+      "reference_packets": 1,
+      "reference_packet_size": 512,
+      "native_partitions": 3,
+      "scalar_samples": 1,
+      "wire_sha": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "pcm_sha": "81c2a21c99c2e261ad6d91443ffb383b57c321d7e33f09cb64c8b946bb14939b"
+    },
+    {
+      "rate": 22050,
+      "mode": 2,
+      "pattern": "anchor-high",
+      "reference_packets": 1,
+      "reference_packet_size": 512,
+      "native_partitions": 3,
+      "scalar_samples": 17,
+      "wire_sha": "141c5125a44b514dea1fddad0687dfe1135835ac35f3503e65b908a4b1486fb0",
+      "pcm_sha": "7eda9a680c8cd64075926d74665a516b00ebc5ef7ea39a01461020f8e5d4ee1f"
+    },
+    {
+      "rate": 22050,
+      "mode": 2,
+      "pattern": "byte-sweep",
+      "reference_packets": 1,
+      "reference_packet_size": 512,
+      "native_partitions": 3,
+      "scalar_samples": 1025,
+      "wire_sha": "7e5094410f4e6a51706190fd9763c69ba501ed0283d38c83862ad6ecfc812b55",
+      "pcm_sha": "1d54ae5443a53c185c618a0e9473f152422937d903da6d272cba3bb63b4e5b61"
+    },
+    {
+      "rate": 22050,
+      "mode": 2,
+      "pattern": "noise",
+      "reference_packets": 17,
+      "reference_packet_size": 512,
+      "native_partitions": 3,
+      "scalar_samples": 33793,
+      "wire_sha": "ff315fc026f3a036dac9c9ff569006fe082eaade26d16586d42da8fc54c79e15",
+      "pcm_sha": "9c9a51c7ece8262b93c74ad9b46f6e87c9f6a8fbb8db15d42c32c12005806770"
+    },
+    {
+      "rate": 22050,
+      "mode": 2,
+      "pattern": "saturate-recover",
+      "reference_packets": 18,
+      "reference_packet_size": 512,
+      "native_partitions": 3,
+      "scalar_samples": 34817,
+      "wire_sha": "8f822401a9c8412de8a5fcaad3a47f3347107b77dbd94f627fa5e9e0daa3e292",
+      "pcm_sha": "17c2cc48e15df7a1c7cafeeec4ce8f73353d75394ad6bef80de90a24a23ec949"
+    },
+    {
+      "rate": 22050,
+      "mode": 3,
+      "pattern": "anchor-low",
+      "reference_packets": 1,
+      "reference_packet_size": 512,
+      "native_partitions": 3,
+      "scalar_samples": 1,
+      "wire_sha": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "pcm_sha": "81c2a21c99c2e261ad6d91443ffb383b57c321d7e33f09cb64c8b946bb14939b"
+    },
+    {
+      "rate": 22050,
+      "mode": 3,
+      "pattern": "anchor-high",
+      "reference_packets": 1,
+      "reference_packet_size": 512,
+      "native_partitions": 3,
+      "scalar_samples": 13,
+      "wire_sha": "141c5125a44b514dea1fddad0687dfe1135835ac35f3503e65b908a4b1486fb0",
+      "pcm_sha": "374bec3c7fd91884cb87b68ea8bfd65755ad9458c9c594b5e17f7877a4b6547b"
+    },
+    {
+      "rate": 22050,
+      "mode": 3,
+      "pattern": "byte-sweep",
+      "reference_packets": 1,
+      "reference_packet_size": 512,
+      "native_partitions": 3,
+      "scalar_samples": 769,
+      "wire_sha": "7e5094410f4e6a51706190fd9763c69ba501ed0283d38c83862ad6ecfc812b55",
+      "pcm_sha": "efbdc33754565c962f801b8de17627ddcdd19cdaf47eb49b40dc66ada2385446"
+    },
+    {
+      "rate": 22050,
+      "mode": 3,
+      "pattern": "noise",
+      "reference_packets": 17,
+      "reference_packet_size": 512,
+      "native_partitions": 3,
+      "scalar_samples": 25345,
+      "wire_sha": "b43660590d08a9de53cd6841eec15a6b14c96062c7271d436ad352ff524b2e6a",
+      "pcm_sha": "65f612fd49682718d93123a2a68b8240e92c8072d4417d4b28466f981f346696"
+    },
+    {
+      "rate": 22050,
+      "mode": 3,
+      "pattern": "saturate-recover",
+      "reference_packets": 18,
+      "reference_packet_size": 512,
+      "native_partitions": 3,
+      "scalar_samples": 26113,
+      "wire_sha": "5dd9ddd8c8c0676f65e8518f1b001bfebf2d7d487e2bfb78002586b3603df1c8",
+      "pcm_sha": "e8b777fdda557e31c233755eb63338e37d94ef42fa20f5c1cfc554c9625636e7"
+    },
+    {
+      "rate": 22050,
+      "mode": 4,
+      "pattern": "anchor-low",
+      "reference_packets": 1,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 1,
+      "wire_sha": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "pcm_sha": "81c2a21c99c2e261ad6d91443ffb383b57c321d7e33f09cb64c8b946bb14939b"
+    },
+    {
+      "rate": 22050,
+      "mode": 4,
+      "pattern": "anchor-high",
+      "reference_packets": 1,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 9,
+      "wire_sha": "141c5125a44b514dea1fddad0687dfe1135835ac35f3503e65b908a4b1486fb0",
+      "pcm_sha": "13e40244c4f180fa0cfd1473ba21d4d96aa8940298b4f34177b1ea0fde5cf403"
+    },
+    {
+      "rate": 22050,
+      "mode": 4,
+      "pattern": "byte-sweep",
+      "reference_packets": 1,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 513,
+      "wire_sha": "7e5094410f4e6a51706190fd9763c69ba501ed0283d38c83862ad6ecfc812b55",
+      "pcm_sha": "6e58e73036ae4b4814f4344069e67405b3ee50200d8b3c61ea7ca9ccde7749af"
+    },
+    {
+      "rate": 22050,
+      "mode": 4,
+      "pattern": "noise",
+      "reference_packets": 9,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 16897,
+      "wire_sha": "04ae886e2769b92aabc0645e926c8cde8d7e33d3f00bf615efabc14e9cfd80e2",
+      "pcm_sha": "25accf5c0ca193b25804b5b1265193a993c514b13c4f853e4be9c3e19bd65bc3"
+    },
+    {
+      "rate": 22050,
+      "mode": 4,
+      "pattern": "saturate-recover",
+      "reference_packets": 9,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 17409,
+      "wire_sha": "314536ba31b2122acd1bd46a42fef5e3d84fee57320cbcdb9a596f2cf01dfdea",
+      "pcm_sha": "20e0f37672cd72f277c66c1beb1519c837ac7d3a8b7a865568727461e8cb375c"
+    },
+    {
+      "rate": 32000,
+      "mode": 2,
+      "pattern": "anchor-low",
+      "reference_packets": 1,
+      "reference_packet_size": 512,
+      "native_partitions": 3,
+      "scalar_samples": 1,
+      "wire_sha": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "pcm_sha": "81c2a21c99c2e261ad6d91443ffb383b57c321d7e33f09cb64c8b946bb14939b"
+    },
+    {
+      "rate": 32000,
+      "mode": 2,
+      "pattern": "anchor-high",
+      "reference_packets": 1,
+      "reference_packet_size": 512,
+      "native_partitions": 3,
+      "scalar_samples": 17,
+      "wire_sha": "141c5125a44b514dea1fddad0687dfe1135835ac35f3503e65b908a4b1486fb0",
+      "pcm_sha": "7eda9a680c8cd64075926d74665a516b00ebc5ef7ea39a01461020f8e5d4ee1f"
+    },
+    {
+      "rate": 32000,
+      "mode": 2,
+      "pattern": "byte-sweep",
+      "reference_packets": 1,
+      "reference_packet_size": 512,
+      "native_partitions": 3,
+      "scalar_samples": 1025,
+      "wire_sha": "7e5094410f4e6a51706190fd9763c69ba501ed0283d38c83862ad6ecfc812b55",
+      "pcm_sha": "1d54ae5443a53c185c618a0e9473f152422937d903da6d272cba3bb63b4e5b61"
+    },
+    {
+      "rate": 32000,
+      "mode": 2,
+      "pattern": "noise",
+      "reference_packets": 17,
+      "reference_packet_size": 512,
+      "native_partitions": 3,
+      "scalar_samples": 33793,
+      "wire_sha": "32150bf44382c5834437ab8648bd7c546034c2dba973ecc3bc2336e36f331972",
+      "pcm_sha": "eb6e361caaa069c99684938da881701c6e71a42339bb1e8db750f84ca10251a5"
+    },
+    {
+      "rate": 32000,
+      "mode": 2,
+      "pattern": "saturate-recover",
+      "reference_packets": 18,
+      "reference_packet_size": 512,
+      "native_partitions": 3,
+      "scalar_samples": 34817,
+      "wire_sha": "8f822401a9c8412de8a5fcaad3a47f3347107b77dbd94f627fa5e9e0daa3e292",
+      "pcm_sha": "17c2cc48e15df7a1c7cafeeec4ce8f73353d75394ad6bef80de90a24a23ec949"
+    },
+    {
+      "rate": 32000,
+      "mode": 3,
+      "pattern": "anchor-low",
+      "reference_packets": 1,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 1,
+      "wire_sha": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "pcm_sha": "81c2a21c99c2e261ad6d91443ffb383b57c321d7e33f09cb64c8b946bb14939b"
+    },
+    {
+      "rate": 32000,
+      "mode": 3,
+      "pattern": "anchor-high",
+      "reference_packets": 1,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 13,
+      "wire_sha": "141c5125a44b514dea1fddad0687dfe1135835ac35f3503e65b908a4b1486fb0",
+      "pcm_sha": "374bec3c7fd91884cb87b68ea8bfd65755ad9458c9c594b5e17f7877a4b6547b"
+    },
+    {
+      "rate": 32000,
+      "mode": 3,
+      "pattern": "byte-sweep",
+      "reference_packets": 1,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 769,
+      "wire_sha": "7e5094410f4e6a51706190fd9763c69ba501ed0283d38c83862ad6ecfc812b55",
+      "pcm_sha": "efbdc33754565c962f801b8de17627ddcdd19cdaf47eb49b40dc66ada2385446"
+    },
+    {
+      "rate": 32000,
+      "mode": 3,
+      "pattern": "noise",
+      "reference_packets": 9,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 25345,
+      "wire_sha": "0ea47a00e288d2d226df326d59b0f73212b7aae4abad74cd3dc51bfb835f10b7",
+      "pcm_sha": "ce473bf3c601d52b77c572fc8a09d40d2dc1f534af4b011e791dcdb549c68286"
+    },
+    {
+      "rate": 32000,
+      "mode": 3,
+      "pattern": "saturate-recover",
+      "reference_packets": 9,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 26113,
+      "wire_sha": "5dd9ddd8c8c0676f65e8518f1b001bfebf2d7d487e2bfb78002586b3603df1c8",
+      "pcm_sha": "e8b777fdda557e31c233755eb63338e37d94ef42fa20f5c1cfc554c9625636e7"
+    },
+    {
+      "rate": 32000,
+      "mode": 4,
+      "pattern": "anchor-low",
+      "reference_packets": 1,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 1,
+      "wire_sha": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "pcm_sha": "81c2a21c99c2e261ad6d91443ffb383b57c321d7e33f09cb64c8b946bb14939b"
+    },
+    {
+      "rate": 32000,
+      "mode": 4,
+      "pattern": "anchor-high",
+      "reference_packets": 1,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 9,
+      "wire_sha": "141c5125a44b514dea1fddad0687dfe1135835ac35f3503e65b908a4b1486fb0",
+      "pcm_sha": "13e40244c4f180fa0cfd1473ba21d4d96aa8940298b4f34177b1ea0fde5cf403"
+    },
+    {
+      "rate": 32000,
+      "mode": 4,
+      "pattern": "byte-sweep",
+      "reference_packets": 1,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 513,
+      "wire_sha": "7e5094410f4e6a51706190fd9763c69ba501ed0283d38c83862ad6ecfc812b55",
+      "pcm_sha": "6e58e73036ae4b4814f4344069e67405b3ee50200d8b3c61ea7ca9ccde7749af"
+    },
+    {
+      "rate": 32000,
+      "mode": 4,
+      "pattern": "noise",
+      "reference_packets": 9,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 16897,
+      "wire_sha": "3edd7cf48cc3226c48ea7940234b11717b242978fea57b6fd41c2c43da6e245e",
+      "pcm_sha": "58ebc32404216c0a8d308d24525f1ed638ea61de05e2636ae0d77c1f1a753a8d"
+    },
+    {
+      "rate": 32000,
+      "mode": 4,
+      "pattern": "saturate-recover",
+      "reference_packets": 9,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 17409,
+      "wire_sha": "314536ba31b2122acd1bd46a42fef5e3d84fee57320cbcdb9a596f2cf01dfdea",
+      "pcm_sha": "20e0f37672cd72f277c66c1beb1519c837ac7d3a8b7a865568727461e8cb375c"
+    },
+    {
+      "rate": 44100,
+      "mode": 2,
+      "pattern": "anchor-low",
+      "reference_packets": 1,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 1,
+      "wire_sha": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "pcm_sha": "81c2a21c99c2e261ad6d91443ffb383b57c321d7e33f09cb64c8b946bb14939b"
+    },
+    {
+      "rate": 44100,
+      "mode": 2,
+      "pattern": "anchor-high",
+      "reference_packets": 1,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 17,
+      "wire_sha": "141c5125a44b514dea1fddad0687dfe1135835ac35f3503e65b908a4b1486fb0",
+      "pcm_sha": "7eda9a680c8cd64075926d74665a516b00ebc5ef7ea39a01461020f8e5d4ee1f"
+    },
+    {
+      "rate": 44100,
+      "mode": 2,
+      "pattern": "byte-sweep",
+      "reference_packets": 1,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 1025,
+      "wire_sha": "7e5094410f4e6a51706190fd9763c69ba501ed0283d38c83862ad6ecfc812b55",
+      "pcm_sha": "1d54ae5443a53c185c618a0e9473f152422937d903da6d272cba3bb63b4e5b61"
+    },
+    {
+      "rate": 44100,
+      "mode": 2,
+      "pattern": "noise",
+      "reference_packets": 9,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 33793,
+      "wire_sha": "31342580cbb10d87b233bc6d0f6f933d5ef56adca6f7232e42cb74831502d2ee",
+      "pcm_sha": "412d7311472ed5d1c28731d91caf3d056abed2829b2b918e24c52fecf25cc022"
+    },
+    {
+      "rate": 44100,
+      "mode": 2,
+      "pattern": "saturate-recover",
+      "reference_packets": 9,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 34817,
+      "wire_sha": "8f822401a9c8412de8a5fcaad3a47f3347107b77dbd94f627fa5e9e0daa3e292",
+      "pcm_sha": "17c2cc48e15df7a1c7cafeeec4ce8f73353d75394ad6bef80de90a24a23ec949"
+    },
+    {
+      "rate": 44100,
+      "mode": 3,
+      "pattern": "anchor-low",
+      "reference_packets": 1,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 1,
+      "wire_sha": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "pcm_sha": "81c2a21c99c2e261ad6d91443ffb383b57c321d7e33f09cb64c8b946bb14939b"
+    },
+    {
+      "rate": 44100,
+      "mode": 3,
+      "pattern": "anchor-high",
+      "reference_packets": 1,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 13,
+      "wire_sha": "141c5125a44b514dea1fddad0687dfe1135835ac35f3503e65b908a4b1486fb0",
+      "pcm_sha": "374bec3c7fd91884cb87b68ea8bfd65755ad9458c9c594b5e17f7877a4b6547b"
+    },
+    {
+      "rate": 44100,
+      "mode": 3,
+      "pattern": "byte-sweep",
+      "reference_packets": 1,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 769,
+      "wire_sha": "7e5094410f4e6a51706190fd9763c69ba501ed0283d38c83862ad6ecfc812b55",
+      "pcm_sha": "efbdc33754565c962f801b8de17627ddcdd19cdaf47eb49b40dc66ada2385446"
+    },
+    {
+      "rate": 44100,
+      "mode": 3,
+      "pattern": "noise",
+      "reference_packets": 9,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 25345,
+      "wire_sha": "b33e0d2afc6df32ccf9d08b0f22da09b2dbbc787a8c72cd155435c6a1249c400",
+      "pcm_sha": "95bcb04abf0c31ab4d55e40ef664416c39de850cf3910ca890520c38a27d2c99"
+    },
+    {
+      "rate": 44100,
+      "mode": 3,
+      "pattern": "saturate-recover",
+      "reference_packets": 9,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 26113,
+      "wire_sha": "5dd9ddd8c8c0676f65e8518f1b001bfebf2d7d487e2bfb78002586b3603df1c8",
+      "pcm_sha": "e8b777fdda557e31c233755eb63338e37d94ef42fa20f5c1cfc554c9625636e7"
+    },
+    {
+      "rate": 44100,
+      "mode": 4,
+      "pattern": "anchor-low",
+      "reference_packets": 1,
+      "reference_packet_size": 2048,
+      "native_partitions": 3,
+      "scalar_samples": 1,
+      "wire_sha": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "pcm_sha": "81c2a21c99c2e261ad6d91443ffb383b57c321d7e33f09cb64c8b946bb14939b"
+    },
+    {
+      "rate": 44100,
+      "mode": 4,
+      "pattern": "anchor-high",
+      "reference_packets": 1,
+      "reference_packet_size": 2048,
+      "native_partitions": 3,
+      "scalar_samples": 9,
+      "wire_sha": "141c5125a44b514dea1fddad0687dfe1135835ac35f3503e65b908a4b1486fb0",
+      "pcm_sha": "13e40244c4f180fa0cfd1473ba21d4d96aa8940298b4f34177b1ea0fde5cf403"
+    },
+    {
+      "rate": 44100,
+      "mode": 4,
+      "pattern": "byte-sweep",
+      "reference_packets": 1,
+      "reference_packet_size": 2048,
+      "native_partitions": 3,
+      "scalar_samples": 513,
+      "wire_sha": "7e5094410f4e6a51706190fd9763c69ba501ed0283d38c83862ad6ecfc812b55",
+      "pcm_sha": "6e58e73036ae4b4814f4344069e67405b3ee50200d8b3c61ea7ca9ccde7749af"
+    },
+    {
+      "rate": 44100,
+      "mode": 4,
+      "pattern": "noise",
+      "reference_packets": 5,
+      "reference_packet_size": 2048,
+      "native_partitions": 3,
+      "scalar_samples": 16897,
+      "wire_sha": "5738093cdac1285de2ae84918e818c22f7218a1fb8a621be8d4bb12587af9e02",
+      "pcm_sha": "f93e670efb5266ff2b734466ce44652cf1d13a684633c9e75f407c9c6311b7ff"
+    },
+    {
+      "rate": 44100,
+      "mode": 4,
+      "pattern": "saturate-recover",
+      "reference_packets": 5,
+      "reference_packet_size": 2048,
+      "native_partitions": 3,
+      "scalar_samples": 17409,
+      "wire_sha": "314536ba31b2122acd1bd46a42fef5e3d84fee57320cbcdb9a596f2cf01dfdea",
+      "pcm_sha": "20e0f37672cd72f277c66c1beb1519c837ac7d3a8b7a865568727461e8cb375c"
+    },
+    {
+      "rate": 48000,
+      "mode": 2,
+      "pattern": "anchor-low",
+      "reference_packets": 1,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 1,
+      "wire_sha": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "pcm_sha": "81c2a21c99c2e261ad6d91443ffb383b57c321d7e33f09cb64c8b946bb14939b"
+    },
+    {
+      "rate": 48000,
+      "mode": 2,
+      "pattern": "anchor-high",
+      "reference_packets": 1,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 17,
+      "wire_sha": "141c5125a44b514dea1fddad0687dfe1135835ac35f3503e65b908a4b1486fb0",
+      "pcm_sha": "7eda9a680c8cd64075926d74665a516b00ebc5ef7ea39a01461020f8e5d4ee1f"
+    },
+    {
+      "rate": 48000,
+      "mode": 2,
+      "pattern": "byte-sweep",
+      "reference_packets": 1,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 1025,
+      "wire_sha": "7e5094410f4e6a51706190fd9763c69ba501ed0283d38c83862ad6ecfc812b55",
+      "pcm_sha": "1d54ae5443a53c185c618a0e9473f152422937d903da6d272cba3bb63b4e5b61"
+    },
+    {
+      "rate": 48000,
+      "mode": 2,
+      "pattern": "noise",
+      "reference_packets": 9,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 33793,
+      "wire_sha": "459f3b0d1a9ff45e8ad3336508a5ab2017a45f90ca0bf21108b39b7a67bcfc53",
+      "pcm_sha": "b7649d2a784f2662b96a234b4a286d2d228a7bd95c8e61ab47714406408194d8"
+    },
+    {
+      "rate": 48000,
+      "mode": 2,
+      "pattern": "saturate-recover",
+      "reference_packets": 9,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 34817,
+      "wire_sha": "8f822401a9c8412de8a5fcaad3a47f3347107b77dbd94f627fa5e9e0daa3e292",
+      "pcm_sha": "17c2cc48e15df7a1c7cafeeec4ce8f73353d75394ad6bef80de90a24a23ec949"
+    },
+    {
+      "rate": 48000,
+      "mode": 3,
+      "pattern": "anchor-low",
+      "reference_packets": 1,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 1,
+      "wire_sha": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "pcm_sha": "81c2a21c99c2e261ad6d91443ffb383b57c321d7e33f09cb64c8b946bb14939b"
+    },
+    {
+      "rate": 48000,
+      "mode": 3,
+      "pattern": "anchor-high",
+      "reference_packets": 1,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 13,
+      "wire_sha": "141c5125a44b514dea1fddad0687dfe1135835ac35f3503e65b908a4b1486fb0",
+      "pcm_sha": "374bec3c7fd91884cb87b68ea8bfd65755ad9458c9c594b5e17f7877a4b6547b"
+    },
+    {
+      "rate": 48000,
+      "mode": 3,
+      "pattern": "byte-sweep",
+      "reference_packets": 1,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 769,
+      "wire_sha": "7e5094410f4e6a51706190fd9763c69ba501ed0283d38c83862ad6ecfc812b55",
+      "pcm_sha": "efbdc33754565c962f801b8de17627ddcdd19cdaf47eb49b40dc66ada2385446"
+    },
+    {
+      "rate": 48000,
+      "mode": 3,
+      "pattern": "noise",
+      "reference_packets": 9,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 25345,
+      "wire_sha": "8c62d0dc7a3a94dd71b7d31f1db70c39d221d4b0064daf5f2077f17780b31481",
+      "pcm_sha": "53025a430e8da2bce4fdf20c0c1a7e3729fc110fef2a81016193cbbdd60c3c14"
+    },
+    {
+      "rate": 48000,
+      "mode": 3,
+      "pattern": "saturate-recover",
+      "reference_packets": 9,
+      "reference_packet_size": 1024,
+      "native_partitions": 3,
+      "scalar_samples": 26113,
+      "wire_sha": "5dd9ddd8c8c0676f65e8518f1b001bfebf2d7d487e2bfb78002586b3603df1c8",
+      "pcm_sha": "e8b777fdda557e31c233755eb63338e37d94ef42fa20f5c1cfc554c9625636e7"
+    },
+    {
+      "rate": 48000,
+      "mode": 4,
+      "pattern": "anchor-low",
+      "reference_packets": 1,
+      "reference_packet_size": 2048,
+      "native_partitions": 3,
+      "scalar_samples": 1,
+      "wire_sha": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "pcm_sha": "81c2a21c99c2e261ad6d91443ffb383b57c321d7e33f09cb64c8b946bb14939b"
+    },
+    {
+      "rate": 48000,
+      "mode": 4,
+      "pattern": "anchor-high",
+      "reference_packets": 1,
+      "reference_packet_size": 2048,
+      "native_partitions": 3,
+      "scalar_samples": 9,
+      "wire_sha": "141c5125a44b514dea1fddad0687dfe1135835ac35f3503e65b908a4b1486fb0",
+      "pcm_sha": "13e40244c4f180fa0cfd1473ba21d4d96aa8940298b4f34177b1ea0fde5cf403"
+    },
+    {
+      "rate": 48000,
+      "mode": 4,
+      "pattern": "byte-sweep",
+      "reference_packets": 1,
+      "reference_packet_size": 2048,
+      "native_partitions": 3,
+      "scalar_samples": 513,
+      "wire_sha": "7e5094410f4e6a51706190fd9763c69ba501ed0283d38c83862ad6ecfc812b55",
+      "pcm_sha": "6e58e73036ae4b4814f4344069e67405b3ee50200d8b3c61ea7ca9ccde7749af"
+    },
+    {
+      "rate": 48000,
+      "mode": 4,
+      "pattern": "noise",
+      "reference_packets": 5,
+      "reference_packet_size": 2048,
+      "native_partitions": 3,
+      "scalar_samples": 16897,
+      "wire_sha": "ba34c485bb7b2dd6f85aa70651a1db24a956ce95e0541253b9adcb50441d61da",
+      "pcm_sha": "4305a09a7a42a52fb0c66ea438d866622b9920b1c4467d276d592faa38414cf9"
+    },
+    {
+      "rate": 48000,
+      "mode": 4,
+      "pattern": "saturate-recover",
+      "reference_packets": 5,
+      "reference_packet_size": 2048,
+      "native_partitions": 3,
+      "scalar_samples": 17409,
+      "wire_sha": "314536ba31b2122acd1bd46a42fef5e3d84fee57320cbcdb9a596f2cf01dfdea",
+      "pcm_sha": "20e0f37672cd72f277c66c1beb1519c837ac7d3a8b7a865568727461e8cb375c"
+    }
+  ],
+  "rejected": [
+    [
+      8000,
+      2,
+      "wrong-channels"
+    ],
+    [
+      8000,
+      2,
+      "unsupported-rate"
+    ],
+    [
+      8000,
+      2,
+      "clock-overflow"
+    ],
+    [
+      8000,
+      2,
+      "packet-zero"
+    ],
+    [
+      8000,
+      2,
+      "packet-oversized"
+    ],
+    [
+      8000,
+      2,
+      "fixture-oversized"
+    ],
+    [
+      8000,
+      2,
+      "empty"
+    ],
+    [
+      8000,
+      2,
+      "wrong-mode"
+    ],
+    [
+      8000,
+      3,
+      "wrong-channels"
+    ],
+    [
+      8000,
+      3,
+      "unsupported-rate"
+    ],
+    [
+      8000,
+      3,
+      "clock-overflow"
+    ],
+    [
+      8000,
+      3,
+      "packet-zero"
+    ],
+    [
+      8000,
+      3,
+      "packet-oversized"
+    ],
+    [
+      8000,
+      3,
+      "fixture-oversized"
+    ],
+    [
+      8000,
+      3,
+      "empty"
+    ],
+    [
+      8000,
+      3,
+      "wrong-mode"
+    ],
+    [
+      8000,
+      4,
+      "wrong-channels"
+    ],
+    [
+      8000,
+      4,
+      "unsupported-rate"
+    ],
+    [
+      8000,
+      4,
+      "clock-overflow"
+    ],
+    [
+      8000,
+      4,
+      "packet-zero"
+    ],
+    [
+      8000,
+      4,
+      "packet-oversized"
+    ],
+    [
+      8000,
+      4,
+      "fixture-oversized"
+    ],
+    [
+      8000,
+      4,
+      "empty"
+    ],
+    [
+      8000,
+      4,
+      "wrong-mode"
+    ],
+    [
+      16000,
+      2,
+      "wrong-channels"
+    ],
+    [
+      16000,
+      2,
+      "unsupported-rate"
+    ],
+    [
+      16000,
+      2,
+      "clock-overflow"
+    ],
+    [
+      16000,
+      2,
+      "packet-zero"
+    ],
+    [
+      16000,
+      2,
+      "packet-oversized"
+    ],
+    [
+      16000,
+      2,
+      "fixture-oversized"
+    ],
+    [
+      16000,
+      2,
+      "empty"
+    ],
+    [
+      16000,
+      2,
+      "wrong-mode"
+    ],
+    [
+      16000,
+      3,
+      "wrong-channels"
+    ],
+    [
+      16000,
+      3,
+      "unsupported-rate"
+    ],
+    [
+      16000,
+      3,
+      "clock-overflow"
+    ],
+    [
+      16000,
+      3,
+      "packet-zero"
+    ],
+    [
+      16000,
+      3,
+      "packet-oversized"
+    ],
+    [
+      16000,
+      3,
+      "fixture-oversized"
+    ],
+    [
+      16000,
+      3,
+      "empty"
+    ],
+    [
+      16000,
+      3,
+      "wrong-mode"
+    ],
+    [
+      16000,
+      4,
+      "wrong-channels"
+    ],
+    [
+      16000,
+      4,
+      "unsupported-rate"
+    ],
+    [
+      16000,
+      4,
+      "clock-overflow"
+    ],
+    [
+      16000,
+      4,
+      "packet-zero"
+    ],
+    [
+      16000,
+      4,
+      "packet-oversized"
+    ],
+    [
+      16000,
+      4,
+      "fixture-oversized"
+    ],
+    [
+      16000,
+      4,
+      "empty"
+    ],
+    [
+      16000,
+      4,
+      "wrong-mode"
+    ],
+    [
+      22050,
+      2,
+      "wrong-channels"
+    ],
+    [
+      22050,
+      2,
+      "unsupported-rate"
+    ],
+    [
+      22050,
+      2,
+      "clock-overflow"
+    ],
+    [
+      22050,
+      2,
+      "packet-zero"
+    ],
+    [
+      22050,
+      2,
+      "packet-oversized"
+    ],
+    [
+      22050,
+      2,
+      "fixture-oversized"
+    ],
+    [
+      22050,
+      2,
+      "empty"
+    ],
+    [
+      22050,
+      2,
+      "wrong-mode"
+    ],
+    [
+      22050,
+      3,
+      "wrong-channels"
+    ],
+    [
+      22050,
+      3,
+      "unsupported-rate"
+    ],
+    [
+      22050,
+      3,
+      "clock-overflow"
+    ],
+    [
+      22050,
+      3,
+      "packet-zero"
+    ],
+    [
+      22050,
+      3,
+      "packet-oversized"
+    ],
+    [
+      22050,
+      3,
+      "fixture-oversized"
+    ],
+    [
+      22050,
+      3,
+      "empty"
+    ],
+    [
+      22050,
+      3,
+      "wrong-mode"
+    ],
+    [
+      22050,
+      4,
+      "wrong-channels"
+    ],
+    [
+      22050,
+      4,
+      "unsupported-rate"
+    ],
+    [
+      22050,
+      4,
+      "clock-overflow"
+    ],
+    [
+      22050,
+      4,
+      "packet-zero"
+    ],
+    [
+      22050,
+      4,
+      "packet-oversized"
+    ],
+    [
+      22050,
+      4,
+      "fixture-oversized"
+    ],
+    [
+      22050,
+      4,
+      "empty"
+    ],
+    [
+      22050,
+      4,
+      "wrong-mode"
+    ],
+    [
+      32000,
+      2,
+      "wrong-channels"
+    ],
+    [
+      32000,
+      2,
+      "unsupported-rate"
+    ],
+    [
+      32000,
+      2,
+      "clock-overflow"
+    ],
+    [
+      32000,
+      2,
+      "packet-zero"
+    ],
+    [
+      32000,
+      2,
+      "packet-oversized"
+    ],
+    [
+      32000,
+      2,
+      "fixture-oversized"
+    ],
+    [
+      32000,
+      2,
+      "empty"
+    ],
+    [
+      32000,
+      2,
+      "wrong-mode"
+    ],
+    [
+      32000,
+      3,
+      "wrong-channels"
+    ],
+    [
+      32000,
+      3,
+      "unsupported-rate"
+    ],
+    [
+      32000,
+      3,
+      "clock-overflow"
+    ],
+    [
+      32000,
+      3,
+      "packet-zero"
+    ],
+    [
+      32000,
+      3,
+      "packet-oversized"
+    ],
+    [
+      32000,
+      3,
+      "fixture-oversized"
+    ],
+    [
+      32000,
+      3,
+      "empty"
+    ],
+    [
+      32000,
+      3,
+      "wrong-mode"
+    ],
+    [
+      32000,
+      4,
+      "wrong-channels"
+    ],
+    [
+      32000,
+      4,
+      "unsupported-rate"
+    ],
+    [
+      32000,
+      4,
+      "clock-overflow"
+    ],
+    [
+      32000,
+      4,
+      "packet-zero"
+    ],
+    [
+      32000,
+      4,
+      "packet-oversized"
+    ],
+    [
+      32000,
+      4,
+      "fixture-oversized"
+    ],
+    [
+      32000,
+      4,
+      "empty"
+    ],
+    [
+      32000,
+      4,
+      "wrong-mode"
+    ],
+    [
+      44100,
+      2,
+      "wrong-channels"
+    ],
+    [
+      44100,
+      2,
+      "unsupported-rate"
+    ],
+    [
+      44100,
+      2,
+      "clock-overflow"
+    ],
+    [
+      44100,
+      2,
+      "packet-zero"
+    ],
+    [
+      44100,
+      2,
+      "packet-oversized"
+    ],
+    [
+      44100,
+      2,
+      "fixture-oversized"
+    ],
+    [
+      44100,
+      2,
+      "empty"
+    ],
+    [
+      44100,
+      2,
+      "wrong-mode"
+    ],
+    [
+      44100,
+      3,
+      "wrong-channels"
+    ],
+    [
+      44100,
+      3,
+      "unsupported-rate"
+    ],
+    [
+      44100,
+      3,
+      "clock-overflow"
+    ],
+    [
+      44100,
+      3,
+      "packet-zero"
+    ],
+    [
+      44100,
+      3,
+      "packet-oversized"
+    ],
+    [
+      44100,
+      3,
+      "fixture-oversized"
+    ],
+    [
+      44100,
+      3,
+      "empty"
+    ],
+    [
+      44100,
+      3,
+      "wrong-mode"
+    ],
+    [
+      44100,
+      4,
+      "wrong-channels"
+    ],
+    [
+      44100,
+      4,
+      "unsupported-rate"
+    ],
+    [
+      44100,
+      4,
+      "clock-overflow"
+    ],
+    [
+      44100,
+      4,
+      "packet-zero"
+    ],
+    [
+      44100,
+      4,
+      "packet-oversized"
+    ],
+    [
+      44100,
+      4,
+      "fixture-oversized"
+    ],
+    [
+      44100,
+      4,
+      "empty"
+    ],
+    [
+      44100,
+      4,
+      "wrong-mode"
+    ],
+    [
+      48000,
+      2,
+      "wrong-channels"
+    ],
+    [
+      48000,
+      2,
+      "unsupported-rate"
+    ],
+    [
+      48000,
+      2,
+      "clock-overflow"
+    ],
+    [
+      48000,
+      2,
+      "packet-zero"
+    ],
+    [
+      48000,
+      2,
+      "packet-oversized"
+    ],
+    [
+      48000,
+      2,
+      "fixture-oversized"
+    ],
+    [
+      48000,
+      2,
+      "empty"
+    ],
+    [
+      48000,
+      2,
+      "wrong-mode"
+    ],
+    [
+      48000,
+      3,
+      "wrong-channels"
+    ],
+    [
+      48000,
+      3,
+      "unsupported-rate"
+    ],
+    [
+      48000,
+      3,
+      "clock-overflow"
+    ],
+    [
+      48000,
+      3,
+      "packet-zero"
+    ],
+    [
+      48000,
+      3,
+      "packet-oversized"
+    ],
+    [
+      48000,
+      3,
+      "fixture-oversized"
+    ],
+    [
+      48000,
+      3,
+      "empty"
+    ],
+    [
+      48000,
+      3,
+      "wrong-mode"
+    ],
+    [
+      48000,
+      4,
+      "wrong-channels"
+    ],
+    [
+      48000,
+      4,
+      "unsupported-rate"
+    ],
+    [
+      48000,
+      4,
+      "clock-overflow"
+    ],
+    [
+      48000,
+      4,
+      "packet-zero"
+    ],
+    [
+      48000,
+      4,
+      "packet-oversized"
+    ],
+    [
+      48000,
+      4,
+      "fixture-oversized"
+    ],
+    [
+      48000,
+      4,
+      "empty"
+    ],
+    [
+      48000,
+      4,
+      "wrong-mode"
+    ]
+  ]
+}

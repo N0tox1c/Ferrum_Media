@@ -1,0 +1,256 @@
+{
+  "profile": "PSX ADPCM encode extension; FFmpeg decoder cross-read, no FFmpeg encoder or VAG container claim",
+  "candidate": "448da78f83afc1ce74642da1e49b5f39683cc03f41d30d3e24beac95d1dc5def",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "rate": 8000,
+      "pattern": "noise",
+      "blocks": 61,
+      "samples": 1708,
+      "peak": 4075,
+      "rms": 1310.7862305328688,
+      "wire_sha": "2ccd38fe842189ba30ed57d0673bf1d0f77a753d161292e7aefad72a75366c59",
+      "pcm_sha": "7d66a03b316f709df32323dd1e39336021933f4ff5b70ef7902491e1e234469e"
+    },
+    {
+      "rate": 8000,
+      "pattern": "zero",
+      "blocks": 61,
+      "samples": 1708,
+      "peak": 0,
+      "rms": 0.0,
+      "wire_sha": "116d7399ce18e417bb9d1586091987731f6b78e79edbea12349960da3b9269b2",
+      "pcm_sha": "8e47c99fbde897f78bbe1edb7c415d80f087a7af32863f5747db70a439f1a253"
+    },
+    {
+      "rate": 8000,
+      "pattern": "edges",
+      "blocks": 61,
+      "samples": 1708,
+      "peak": 4095,
+      "rms": 1341.512088811066,
+      "wire_sha": "5dabd18dd5d2e440e43a2a0ce17b4dd21461455647b1e51548d072455aea9502",
+      "pcm_sha": "549cf2bc02d9d107aa5019fe11200497c198ff136219208d3156fb1690f1b346"
+    },
+    {
+      "rate": 8000,
+      "pattern": "impulses",
+      "blocks": 61,
+      "samples": 1708,
+      "peak": 4095,
+      "rms": 485.4176839267936,
+      "wire_sha": "c2b52927db3d6e6732166f817a6688027500666317d216e0eb66fc0602bbc013",
+      "pcm_sha": "1ba458bac44566ffc861bccfae1e1dde0bfa7a7ec1807cda8e58995a55052945"
+    },
+    {
+      "rate": 8000,
+      "pattern": "ramp",
+      "blocks": 61,
+      "samples": 1708,
+      "peak": 4080,
+      "rms": 354.11697001744005,
+      "wire_sha": "ed4a727ee4061790951c19ff840dc18319fa130c91301b28067a87bcf85663e0",
+      "pcm_sha": "418c0507d879d21c7e67009fad2b280b74e891dbdd6ff99c59412b2be37a1732"
+    },
+    {
+      "rate": 8000,
+      "pattern": "steps",
+      "blocks": 61,
+      "samples": 1708,
+      "peak": 1769,
+      "rms": 256.44933670236304,
+      "wire_sha": "22731222dbfc05251f2d357bc4a3143dec7b88450035c4a17ab6a125ae132419",
+      "pcm_sha": "ebfe5fdd2e8eb29ead30fa975d165c7dbdf5366127ace377f9a231aa7be211a8"
+    },
+    {
+      "rate": 22050,
+      "pattern": "noise",
+      "blocks": 61,
+      "samples": 1708,
+      "peak": 3954,
+      "rms": 1275.6676674032622,
+      "wire_sha": "965dc7be7f0d88ee23c6681c2e3918630ca5aa4fc9a62850adbc788a4622ea09",
+      "pcm_sha": "014bb7462f6b8228530f6e151d55f3dad89dd1d47b8ac1039bb3a3bde5266d54"
+    },
+    {
+      "rate": 22050,
+      "pattern": "zero",
+      "blocks": 61,
+      "samples": 1708,
+      "peak": 0,
+      "rms": 0.0,
+      "wire_sha": "116d7399ce18e417bb9d1586091987731f6b78e79edbea12349960da3b9269b2",
+      "pcm_sha": "8e47c99fbde897f78bbe1edb7c415d80f087a7af32863f5747db70a439f1a253"
+    },
+    {
+      "rate": 22050,
+      "pattern": "edges",
+      "blocks": 61,
+      "samples": 1708,
+      "peak": 4095,
+      "rms": 1341.512088811066,
+      "wire_sha": "5dabd18dd5d2e440e43a2a0ce17b4dd21461455647b1e51548d072455aea9502",
+      "pcm_sha": "549cf2bc02d9d107aa5019fe11200497c198ff136219208d3156fb1690f1b346"
+    },
+    {
+      "rate": 22050,
+      "pattern": "impulses",
+      "blocks": 61,
+      "samples": 1708,
+      "peak": 4095,
+      "rms": 485.4176839267936,
+      "wire_sha": "c2b52927db3d6e6732166f817a6688027500666317d216e0eb66fc0602bbc013",
+      "pcm_sha": "1ba458bac44566ffc861bccfae1e1dde0bfa7a7ec1807cda8e58995a55052945"
+    },
+    {
+      "rate": 22050,
+      "pattern": "ramp",
+      "blocks": 61,
+      "samples": 1708,
+      "peak": 4080,
+      "rms": 354.11697001744005,
+      "wire_sha": "ed4a727ee4061790951c19ff840dc18319fa130c91301b28067a87bcf85663e0",
+      "pcm_sha": "418c0507d879d21c7e67009fad2b280b74e891dbdd6ff99c59412b2be37a1732"
+    },
+    {
+      "rate": 22050,
+      "pattern": "steps",
+      "blocks": 61,
+      "samples": 1708,
+      "peak": 1769,
+      "rms": 256.44933670236304,
+      "wire_sha": "22731222dbfc05251f2d357bc4a3143dec7b88450035c4a17ab6a125ae132419",
+      "pcm_sha": "ebfe5fdd2e8eb29ead30fa975d165c7dbdf5366127ace377f9a231aa7be211a8"
+    },
+    {
+      "rate": 44100,
+      "pattern": "noise",
+      "blocks": 61,
+      "samples": 1708,
+      "peak": 4081,
+      "rms": 1277.737568024063,
+      "wire_sha": "ec8aa456273a88eb3f591f3ea57d9078a2d67214559372307001e7154fcf9a77",
+      "pcm_sha": "f3879789a3ae6675886ceb0a6feacb6fe56b168b748034e61388da605ee440e1"
+    },
+    {
+      "rate": 44100,
+      "pattern": "zero",
+      "blocks": 61,
+      "samples": 1708,
+      "peak": 0,
+      "rms": 0.0,
+      "wire_sha": "116d7399ce18e417bb9d1586091987731f6b78e79edbea12349960da3b9269b2",
+      "pcm_sha": "8e47c99fbde897f78bbe1edb7c415d80f087a7af32863f5747db70a439f1a253"
+    },
+    {
+      "rate": 44100,
+      "pattern": "edges",
+      "blocks": 61,
+      "samples": 1708,
+      "peak": 4095,
+      "rms": 1341.512088811066,
+      "wire_sha": "5dabd18dd5d2e440e43a2a0ce17b4dd21461455647b1e51548d072455aea9502",
+      "pcm_sha": "549cf2bc02d9d107aa5019fe11200497c198ff136219208d3156fb1690f1b346"
+    },
+    {
+      "rate": 44100,
+      "pattern": "impulses",
+      "blocks": 61,
+      "samples": 1708,
+      "peak": 4095,
+      "rms": 485.4176839267936,
+      "wire_sha": "c2b52927db3d6e6732166f817a6688027500666317d216e0eb66fc0602bbc013",
+      "pcm_sha": "1ba458bac44566ffc861bccfae1e1dde0bfa7a7ec1807cda8e58995a55052945"
+    },
+    {
+      "rate": 44100,
+      "pattern": "ramp",
+      "blocks": 61,
+      "samples": 1708,
+      "peak": 4080,
+      "rms": 354.11697001744005,
+      "wire_sha": "ed4a727ee4061790951c19ff840dc18319fa130c91301b28067a87bcf85663e0",
+      "pcm_sha": "418c0507d879d21c7e67009fad2b280b74e891dbdd6ff99c59412b2be37a1732"
+    },
+    {
+      "rate": 44100,
+      "pattern": "steps",
+      "blocks": 61,
+      "samples": 1708,
+      "peak": 1769,
+      "rms": 256.44933670236304,
+      "wire_sha": "22731222dbfc05251f2d357bc4a3143dec7b88450035c4a17ab6a125ae132419",
+      "pcm_sha": "ebfe5fdd2e8eb29ead30fa975d165c7dbdf5366127ace377f9a231aa7be211a8"
+    },
+    {
+      "rate": 48000,
+      "pattern": "noise",
+      "blocks": 61,
+      "samples": 1708,
+      "peak": 4062,
+      "rms": 1267.47821487221,
+      "wire_sha": "53f259075012249de4eaa8d6650661c0ac74beadd5d7f86602f6382a852e4c51",
+      "pcm_sha": "5cbcc8f139d605cb5752a6f945eafabad7fde5f625346f2a390a328b3fd2f45f"
+    },
+    {
+      "rate": 48000,
+      "pattern": "zero",
+      "blocks": 61,
+      "samples": 1708,
+      "peak": 0,
+      "rms": 0.0,
+      "wire_sha": "116d7399ce18e417bb9d1586091987731f6b78e79edbea12349960da3b9269b2",
+      "pcm_sha": "8e47c99fbde897f78bbe1edb7c415d80f087a7af32863f5747db70a439f1a253"
+    },
+    {
+      "rate": 48000,
+      "pattern": "edges",
+      "blocks": 61,
+      "samples": 1708,
+      "peak": 4095,
+      "rms": 1341.512088811066,
+      "wire_sha": "5dabd18dd5d2e440e43a2a0ce17b4dd21461455647b1e51548d072455aea9502",
+      "pcm_sha": "549cf2bc02d9d107aa5019fe11200497c198ff136219208d3156fb1690f1b346"
+    },
+    {
+      "rate": 48000,
+      "pattern": "impulses",
+      "blocks": 61,
+      "samples": 1708,
+      "peak": 4095,
+      "rms": 485.4176839267936,
+      "wire_sha": "c2b52927db3d6e6732166f817a6688027500666317d216e0eb66fc0602bbc013",
+      "pcm_sha": "1ba458bac44566ffc861bccfae1e1dde0bfa7a7ec1807cda8e58995a55052945"
+    },
+    {
+      "rate": 48000,
+      "pattern": "ramp",
+      "blocks": 61,
+      "samples": 1708,
+      "peak": 4080,
+      "rms": 354.11697001744005,
+      "wire_sha": "ed4a727ee4061790951c19ff840dc18319fa130c91301b28067a87bcf85663e0",
+      "pcm_sha": "418c0507d879d21c7e67009fad2b280b74e891dbdd6ff99c59412b2be37a1732"
+    },
+    {
+      "rate": 48000,
+      "pattern": "steps",
+      "blocks": 61,
+      "samples": 1708,
+      "peak": 1769,
+      "rms": 256.44933670236304,
+      "wire_sha": "22731222dbfc05251f2d357bc4a3143dec7b88450035c4a17ab6a125ae132419",
+      "pcm_sha": "ebfe5fdd2e8eb29ead30fa975d165c7dbdf5366127ace377f9a231aa7be211a8"
+    }
+  ],
+  "rejected": [
+    "rate",
+    "stereo",
+    "partial",
+    "late_partial",
+    "empty",
+    "pts_overflow"
+  ]
+}

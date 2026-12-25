@@ -1,0 +1,255 @@
+{
+  "profile": "Autodesk AASC 24bit BGR complete raw/byte-RLE intra independent frame; bottom-up, no delta holes, palette, AAS4 or 16bit",
+  "positive": 35,
+  "reject_count": 210,
+  "cases": [
+    {
+      "w": 1,
+      "h": 1,
+      "mode": "raw",
+      "packet": "ba003e0166b86c212edd3074ec15af4d516d8d9c1a5701a9b3940d8daccf5e14",
+      "raw": "4142af58141dd924bd1683319db3e4919ab88fc1bf683ae7b3bd17dda42f901f"
+    },
+    {
+      "w": 1,
+      "h": 1,
+      "mode": "repeat",
+      "packet": "e3437464d8cc31aa0992ed0f3e7153003d1d1db40efb5e68b57036cb7f5b8185",
+      "raw": "4c5f91d8424f9529acf7118d133a93d2a6cab19141c35c3064837e6dd57b99a3"
+    },
+    {
+      "w": 1,
+      "h": 1,
+      "mode": "literal",
+      "packet": "571dd78342d7f76bbca3e9fad5a81a8de0f9b22f62870d7468b03d5acb95110a",
+      "raw": "4142af58141dd924bd1683319db3e4919ab88fc1bf683ae7b3bd17dda42f901f"
+    },
+    {
+      "w": 1,
+      "h": 1,
+      "mode": "mixed",
+      "packet": "e6b45dc3579728d67fd9baac7611876d6cad436c1dcce1d704dfc1da707fa132",
+      "raw": "0aad7da77d2ed59c396c99a74e49f3a4524dcdbcb5163251b1433d640247aeb4"
+    },
+    {
+      "w": 1,
+      "h": 1,
+      "mode": "mixed-eop",
+      "packet": "d0e51ac0be4d4a0ba14d5f5b828c7233490533575742f32e08e31a9b390ef922",
+      "raw": "0aad7da77d2ed59c396c99a74e49f3a4524dcdbcb5163251b1433d640247aeb4"
+    },
+    {
+      "w": 3,
+      "h": 5,
+      "mode": "raw",
+      "packet": "72d991f789c640a8d060d091e9d826cf537d441f57890fcb9e4d3626938f1d9c",
+      "raw": "948ba9b18b666056cb7dbfc322c08515f5bd5622ba0d0d793ca17fa46d9aba12"
+    },
+    {
+      "w": 3,
+      "h": 5,
+      "mode": "repeat",
+      "packet": "97c770d91205bf690e98aa3061fdc1ecb07ca8164649d390bf09d41c7694522e",
+      "raw": "bfd68053d8effd18f82697813109dffc5493c89e3f3b9125c6e3a80ae213db12"
+    },
+    {
+      "w": 3,
+      "h": 5,
+      "mode": "literal",
+      "packet": "2d64badcf07e2fc823c73461cc0b95733de38edf789b53dc498685decc4935b1",
+      "raw": "12b9f57d3aac5ebbc540ecf7f989d0bc338392dc843ff7d47920730972d878aa"
+    },
+    {
+      "w": 3,
+      "h": 5,
+      "mode": "mixed",
+      "packet": "964e36972e55b32395c55edc3b97a4040538cb20546f21ba69985b1456422b05",
+      "raw": "67839b94de7de009e813f0019c17a28115f4369df4e3995e2086dd722a3d0c65"
+    },
+    {
+      "w": 3,
+      "h": 5,
+      "mode": "mixed-eop",
+      "packet": "d3cf423c383522e5e96e691b33aa1f06a41dcec29d469389b88d1f1dde4e2f67",
+      "raw": "67839b94de7de009e813f0019c17a28115f4369df4e3995e2086dd722a3d0c65"
+    },
+    {
+      "w": 8,
+      "h": 8,
+      "mode": "raw",
+      "packet": "e99c709eded2179d106f914e7237aa6cfaaa51e93250f580b4bdaa8564e550ef",
+      "raw": "6125e822c9b319bed3cfcb4d28b18f61404eaa5508f5ae2b52ee4fc87d3d6e81"
+    },
+    {
+      "w": 8,
+      "h": 8,
+      "mode": "repeat",
+      "packet": "9680af1f6900e3104dd6f5ed1af4c19fee63f274a82ac7ae5e4314d8ec35b7ad",
+      "raw": "ad043adbc52dc5353461a39a666ca6f257fb232e9fab2d6c487bb59adb1a6e72"
+    },
+    {
+      "w": 8,
+      "h": 8,
+      "mode": "literal",
+      "packet": "0e5e20f6ac64a4d3c01f71e56f9719fc75f676bf58edcc6643d47a182abd0f78",
+      "raw": "2f26b893ef8f1e284028d50a6b2ac40969a7a3fbb78a92d3466a7143fe444f6f"
+    },
+    {
+      "w": 8,
+      "h": 8,
+      "mode": "mixed",
+      "packet": "d64ffd7639268c2e54afbe34c9c37b2c7740358c19d5f6f8a8a9deb33c809ba6",
+      "raw": "235755adc246cca8c501da8aee56691276d0a6c6bce12a3e6962242293754133"
+    },
+    {
+      "w": 8,
+      "h": 8,
+      "mode": "mixed-eop",
+      "packet": "a8b2a983cab64189188edae6e1c7c66b052eac5f32453c5440b2540866d2f8dc",
+      "raw": "235755adc246cca8c501da8aee56691276d0a6c6bce12a3e6962242293754133"
+    },
+    {
+      "w": 85,
+      "h": 3,
+      "mode": "raw",
+      "packet": "821b38ece975d9df10098480fe43b2a5e4426a7492be301752b4c5c0370b7b1c",
+      "raw": "797a18586838293dbef8c0d9b9d59a6accb28a27a5bd3c8a17abd66fd107b375"
+    },
+    {
+      "w": 85,
+      "h": 3,
+      "mode": "repeat",
+      "packet": "2e1a0417cdda2e01d265f16e8bc395e9856832138e52f2df8a040eb2dd55a5d3",
+      "raw": "efb9ba866d526eee2fb6239040d8dc016b29f19ee3e8499a14b6ca25d35c9dfc"
+    },
+    {
+      "w": 85,
+      "h": 3,
+      "mode": "literal",
+      "packet": "93a5d87d2f92d6b8461f31ab4619b75d31288ecc7706e4dbd53abc36515f096f",
+      "raw": "e2e4357ce12545088c46bab5c6367e98c6fe06e3cc436dc1928efe7953381d8e"
+    },
+    {
+      "w": 85,
+      "h": 3,
+      "mode": "mixed",
+      "packet": "65f5f50723ab8a65620ee82cad34b27ab4669a6c1db3257309ca8af82422a4a9",
+      "raw": "9403169c61cc68bfa105800a96f2d58bb0e88f12baad31e5b62bb0dc7a396aae"
+    },
+    {
+      "w": 85,
+      "h": 3,
+      "mode": "mixed-eop",
+      "packet": "805a6464329c8975a961fbad8fb957ce0133d68d92764d5378956470e9e7ccdc",
+      "raw": "9403169c61cc68bfa105800a96f2d58bb0e88f12baad31e5b62bb0dc7a396aae"
+    },
+    {
+      "w": 86,
+      "h": 4,
+      "mode": "raw",
+      "packet": "d1fcfd58ed5db8893fe61aac5e31e0aa97fe59e61bcf72c58c97571ae48161f6",
+      "raw": "e51c10db21630a3925056aa7ce81c5203919168321c6fc7411930fb1dbab0292"
+    },
+    {
+      "w": 86,
+      "h": 4,
+      "mode": "repeat",
+      "packet": "9e451bc1696cc09b0c9dde4fb745fa61a12690dccb3bd14787e04d7c48081695",
+      "raw": "4999bc71ee29c2107eb707935ef7570bd3dc95d7595672723bac68d16be9ae25"
+    },
+    {
+      "w": 86,
+      "h": 4,
+      "mode": "literal",
+      "packet": "23f1dd2aad3e6d685f30d5e39554077758fa417c1154d0036d284954801bd5f4",
+      "raw": "bc4932e8d14aae772734d8d1e52548a1ca489ce39664b788466cc140b165b4a3"
+    },
+    {
+      "w": 86,
+      "h": 4,
+      "mode": "mixed",
+      "packet": "a3e5d3d9cff1d1e057fd80884f75d9ab07a76e8ab2217b72fdfcacbfcbce2b48",
+      "raw": "14fd6565ca385bb82b45c016d88541b4d0d5fa00a2d340a1f2cb04fe2c0229a0"
+    },
+    {
+      "w": 86,
+      "h": 4,
+      "mode": "mixed-eop",
+      "packet": "a747b89ff2954607bd9d5743f45d5675e05c7aab6acdc0f7368e43d06772469d",
+      "raw": "14fd6565ca385bb82b45c016d88541b4d0d5fa00a2d340a1f2cb04fe2c0229a0"
+    },
+    {
+      "w": 257,
+      "h": 13,
+      "mode": "raw",
+      "packet": "d5e551a07fc262d38f0228f23964b7cb877954aa071ebe727ef661a716e1e23e",
+      "raw": "05a64703f0da3ccd5b46b76da92018df0e16465390b5aef6d244e7c8011f68cf"
+    },
+    {
+      "w": 257,
+      "h": 13,
+      "mode": "repeat",
+      "packet": "a6ac01934bd1a0c0d96410ecf061c83a86eb48075d869330de189a08c375f055",
+      "raw": "e709555d55d10f60eeb880238f18fec1066288056a7414eccbe3d53006ba88c8"
+    },
+    {
+      "w": 257,
+      "h": 13,
+      "mode": "literal",
+      "packet": "0d388020c279c9f1973542074df91a0f6ac034a25c1440d02336cdb6c62a3e6f",
+      "raw": "8be3d049e1fcbd40cee02e93a4a32c41676423614c36683fd6bec4e60efedf1a"
+    },
+    {
+      "w": 257,
+      "h": 13,
+      "mode": "mixed",
+      "packet": "07d7de6512c762bf79e2ada54625243bbbe86d5c9bfed10b5491f0a8ee7b5474",
+      "raw": "6281267c2b3ae19433d19fbe62e1a1605d7466476f758d827afd8c2474bb2d5e"
+    },
+    {
+      "w": 257,
+      "h": 13,
+      "mode": "mixed-eop",
+      "packet": "84c847caac93d923935b1518919b739192f6aa10c8cb85c28fb2e1171fbfbe9d",
+      "raw": "6281267c2b3ae19433d19fbe62e1a1605d7466476f758d827afd8c2474bb2d5e"
+    },
+    {
+      "w": 640,
+      "h": 360,
+      "mode": "raw",
+      "packet": "a3740a8c502bf37d716b56dda91d04bb77f3bf1a8ddd712b70c7ef8066be856c",
+      "raw": "46410f545ac49841cf30b3e822912431f0a06f59d1e36d5a2966fa59ddd7d3be"
+    },
+    {
+      "w": 640,
+      "h": 360,
+      "mode": "repeat",
+      "packet": "e0798679f083feb6d78efe4f5b849da590bad473a284563d723202713cbaefeb",
+      "raw": "0ec79a2b7ccc5d490dfd6ea9599d97fe1c2275b7232c024bb8a00e0d299c9f1d"
+    },
+    {
+      "w": 640,
+      "h": 360,
+      "mode": "literal",
+      "packet": "9a1879f6eae4804a6c8d8714225fe772f5340034d7caea827532380086289382",
+      "raw": "ced6348b915f5c5db3e6d067fa50e3f71ef803d2fe57d642a32cc94413dd84e8"
+    },
+    {
+      "w": 640,
+      "h": 360,
+      "mode": "mixed",
+      "packet": "1649b768f62e05a627b78b1ec014c46c82d84948765c6e4b87b03564446fdc74",
+      "raw": "4da575860da1c5a14ad27e86410c892db60c6dce88f1d543b4c8b5f8ef722f71"
+    },
+    {
+      "w": 640,
+      "h": 360,
+      "mode": "mixed-eop",
+      "packet": "e7ccf995299a10dd20b9f11a2e2d38da07a863272feaac184ee1869b8b7070bb",
+      "raw": "4da575860da1c5a14ad27e86410c892db60c6dce88f1d543b4c8b5f8ef722f71"
+    }
+  ],
+  "candidate": "f793c4ea52ae0acc156e84ca3e1e594f043bf4d818b15f8950a58a9bcd969f7c",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+}

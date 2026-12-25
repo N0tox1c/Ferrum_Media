@@ -1,0 +1,132 @@
+{
+  "profile": "hevc-main10-nonref-b-single-reorder",
+  "binary_sha256": {
+    "candidate": "f793c4ea52ae0acc156e84ca3e1e594f043bf4d818b15f8950a58a9bcd969f7c",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+    "producer": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+  },
+  "positive_cases": [
+    {
+      "profile": "main10",
+      "width": 64,
+      "height": 48,
+      "frames": 9,
+      "b_frames": 4,
+      "keyint": 32,
+      "decode_order_pts": [
+        -3,
+        -1,
+        -2,
+        1,
+        0,
+        3,
+        2,
+        5,
+        4
+      ],
+      "output_pts": [
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "bitstream_sha": "ce39d629f30041b3e01f38d70b1a6f881a317d80829ab9474b9e1d74e2a1522b",
+      "planes_sha": "a04d9c8e13725ae09c20c28de60df9418a2009163b676cbb42a689577d9aa0c9"
+    },
+    {
+      "profile": "main10",
+      "width": 96,
+      "height": 64,
+      "frames": 13,
+      "b_frames": 6,
+      "keyint": 32,
+      "decode_order_pts": [
+        -3,
+        -1,
+        -2,
+        1,
+        0,
+        3,
+        2,
+        5,
+        4,
+        7,
+        6,
+        9,
+        8
+      ],
+      "output_pts": [
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "bitstream_sha": "4f5ea600c694bd92f9cfd6f9617714ef893a56119e3450ba8208d13eda66b319",
+      "planes_sha": "6fd39bba2859bad620d7e511fe9b60de95bc49cc72fbeddd71884196afff74fe"
+    },
+    {
+      "profile": "main10",
+      "width": 128,
+      "height": 96,
+      "frames": 17,
+      "b_frames": 8,
+      "keyint": 32,
+      "decode_order_pts": [
+        -3,
+        -1,
+        -2,
+        1,
+        0,
+        3,
+        2,
+        5,
+        4,
+        7,
+        6,
+        9,
+        8,
+        11,
+        10,
+        13,
+        12
+      ],
+      "output_pts": [
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "bitstream_sha": "fad17d11ee2b10a526f0f9e99c4e8a3b1298e0d5fec864814a1b69716c1c7c81",
+      "planes_sha": "11411d48cd7a568e8e8e5215f3c4ab7ee7963ba57de8cbedbf9307d6db7681a1"
+    }
+  ],
+  "negative_cases": 27
+}

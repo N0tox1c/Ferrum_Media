@@ -1117,3 +1117,15 @@ Linux debug/release each 727/727 Rust tests, 30,184/30,184 checks
 (11,598 grouped +18,586 expected rejects). Independent audit PASS,
 exact Dolby patch replay. Full R03 OPEN.
 See [Wave74 report](docs/reports/R03_PREPARATION_74.md).
+
+### R03 mainstream and professional codec wave 75 (isolated)
+
+320 mapped FFmpeg codec directions / 455 native registered profiles
+(324 distinct directions including PSX, CSCD, VBLE and QOA native-only E),
+41 parser and 41 BSF. MOFLEX/AGM ADPCM and truecolor FLIC/FLC D (+3
+mapped directions), x264 normal DPB4 reference pyramid weighted P/B D,
+AC3/EAC3 named 2.1/3.1/4.1 LFE D, dovi_split BSF (+1).
+Core/prior MP4 clip unchanged. Linux debug/release each 734/734 Rust
+tests, 31,536/31,536 checks (11,917 grouped +19,619 expected rejects).
+Independent audit PASS. Full R03 OPEN.
+See [Wave75 report](docs/reports/R03_PREPARATION_75.md).

@@ -177,7 +177,8 @@ fn run_video_profile(action:&str,codec:&str,name:&str,w:u32,h:u32,indexed_bmp:bo
     }
 }
 fn run_audio_sequence(codec:&str,rate:u32,channels:u16)->Result<Vec<u8>> {
-    let pns=codec=="aac-pns";let codec=if pns{"aac"}else{codec};
+    let pns=codec=="aac-pns";let dolby_alt=matches!(codec,"ac3-lfe"|"eac3-lfe");let codec=if pns{"aac"}else if dolby_alt{codec.strip_suffix("-lfe").unwrap()}else{codec};
+    if dolby_alt&&!matches!(channels,3|4|5){return Err(unsupported("Dolby alternate LFE fixture shape"));}
     if pns&&!matches!(channels,3|4|5|6|8){return Err(unsupported("AAC PNS fixture surround"));}
     if !matches!(codec,"mp1"|"mp2"|"mp3"|"aac"|"vorbis"|"opus"|"ac3"|"eac3"){return Err(unsupported("unsupported sequence decoder"));}
     if !(matches!(codec,"ac3"|"eac3")&&matches!(rate,32000|44100|48000)&&matches!(channels,3|4|5|6))&&!(codec=="aac"&&matches!(channels,3|4|5|6|8)){layout(channels)?;}
@@ -197,7 +198,7 @@ fn run_audio_sequence(codec:&str,rate:u32,channels:u16)->Result<Vec<u8>> {
     let s=StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Audio,codec,StreamOptions{
         time_base:Some(base),extradata:if config.is_empty(){None}else{Some(SharedBytes::copy_from_slice(&budget,config)?)},
         params:Some(CodecParams{media:MediaParams::Audio(AudioParams{sample_rate_hz:Some(rate),
-            channels:Some(channels),sample_id:Some(SampleId::F32Le),packing:Some(SamplePacking::Interleaved)}),coding:if matches!(codec,"ac3"|"eac3")&&matches!(channels,3|4|5|6){fm_core::params::CodingHints{profile:Some(fm_core::params::ProfileId::Named(match channels{3=>"3.0",4=>"quad-side",5=>"5.0-side",_=>"5.1-side"}.into())),..Default::default()}}else if codec=="aac"&&matches!(channels,3|4|5|6|8){fm_core::params::CodingHints{profile:Some(fm_core::params::ProfileId::Named({let n=match channels{3=>"3.0-no-pns",4=>"4.0-no-pns",5=>"5.0-back-no-pns",6=>"5.1-back-no-pns",_=>"7.1-no-pns"};if pns{n.replace("no-pns","pns")}else{n.into()}})),..Default::default()}}else{Default::default()}}),..Default::default()})?;
+            channels:Some(channels),sample_id:Some(SampleId::F32Le),packing:Some(SamplePacking::Interleaved)}),coding:if matches!(codec,"ac3"|"eac3")&&matches!(channels,3|4|5|6){fm_core::params::CodingHints{profile:Some(fm_core::params::ProfileId::Named(if dolby_alt{match channels{3=>"2.1",4=>"3.1",5=>"4.1",_=>unreachable!()}.into()}else{match channels{3=>"3.0",4=>"quad-side",5=>"5.0-side",_=>"5.1-side"}.into()})),..Default::default()}}else if codec=="aac"&&matches!(channels,3|4|5|6|8){fm_core::params::CodingHints{profile:Some(fm_core::params::ProfileId::Named({let n=match channels{3=>"3.0-no-pns",4=>"4.0-no-pns",5=>"5.0-back-no-pns",6=>"5.1-back-no-pns",_=>"7.1-no-pns"};if pns{n.replace("no-pns","pns")}else{n.into()}})),..Default::default()}}else{Default::default()}}),..Default::default()})?;
     let cfg=OpenConfig::new(s,Direction::Decode,BackendPolicy::Exact(Provider::NativeRust),1)?;
     let cat=catalog(&budget)?;
     let Instance::Decode(mut dec)=cat.select(&cfg)?.open()?.instance else{return Err(state("missing sequence decoder"));};
@@ -342,13 +343,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let input=read_bound(fm_r03_draft::wavpack26::MAX_CODED)?;
         return fm_r03_draft::wavpack26::fixture(&args[0],rate,channels,pts,&input);
     }
-    if args.len()==5&&matches!(args[0].as_str(),"h264-b2-decode60"|"h264-b4-decode67"|"h264-b4-implicit68"|"h264-b4-weighted-pb69"|"h264-bpyramid-strict70"|"h264-bpyramid-sliding73"|"h264-bpyramid-normal74") {
+    if args.len()==5&&matches!(args[0].as_str(),"h264-b2-decode60"|"h264-b4-decode67"|"h264-b4-implicit68"|"h264-b4-weighted-pb69"|"h264-bpyramid-strict70"|"h264-bpyramid-sliding73"|"h264-bpyramid-normal74"|"h264-bpyramid-weighted75") {
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad B-picture width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad B-picture height"))?;
         let profile=args[3].parse::<u16>().map_err(|_|invalid("bad AVC profile"))?;
         let count=args[4].parse::<usize>().map_err(|_|invalid("bad B-picture count"))?;
         let input=read_bound(16*1024*1024)?;
-        return fm_r03_draft::h264_b2_decode60::fixture_decode_normal(w,h,profile,count,&input,if matches!(args[0].as_str(),"h264-b2-decode60"|"h264-bpyramid-strict70"|"h264-bpyramid-sliding73"|"h264-bpyramid-normal74"){2}else{4},matches!(args[0].as_str(),"h264-b4-implicit68"|"h264-b4-weighted-pb69"|"h264-bpyramid-sliding73"),args[0]=="h264-b4-weighted-pb69",matches!(args[0].as_str(),"h264-bpyramid-strict70"|"h264-bpyramid-sliding73"|"h264-bpyramid-normal74"),args[0]=="h264-bpyramid-sliding73",args[0]=="h264-bpyramid-normal74");
+        return fm_r03_draft::h264_b2_decode60::fixture_decode_normal(w,h,profile,count,&input,if matches!(args[0].as_str(),"h264-b2-decode60"|"h264-bpyramid-strict70"|"h264-bpyramid-sliding73"|"h264-bpyramid-normal74"|"h264-bpyramid-weighted75"){2}else{4},matches!(args[0].as_str(),"h264-b4-implicit68"|"h264-b4-weighted-pb69"|"h264-bpyramid-sliding73"|"h264-bpyramid-weighted75"),matches!(args[0].as_str(),"h264-b4-weighted-pb69"|"h264-bpyramid-weighted75"),matches!(args[0].as_str(),"h264-bpyramid-strict70"|"h264-bpyramid-sliding73"|"h264-bpyramid-normal74"|"h264-bpyramid-weighted75"),args[0]=="h264-bpyramid-sliding73",matches!(args[0].as_str(),"h264-bpyramid-normal74"|"h264-bpyramid-weighted75"));
     }
 
     if args.len()==5&&args[0]=="h264-b-decode" {
@@ -393,6 +394,11 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let mut f=fm_r03_draft::bsf::BsfCatalog::new()?.open_mpeg2_aspect("mpeg2_metadata",wide,budget,StreamId(0),Epoch(0))?;
         let result=f.transform(&source)?;f.finish()?;
         return Ok(result.payload().as_slice().to_vec());
+    }
+    if args.len()==2&&args[0]=="dovi-split75"{
+        use fm_r03_draft::dovi_split75::Mode;
+        let mode=match args[1].as_str(){"bl"=>Mode::Bl,"bl_rpu"=>Mode::BlRpu,"el"=>Mode::El,"el_rpu"=>Mode::ElRpu,_=>return Err(invalid("bad dovi split mode"))};
+        return fm_r03_draft::dovi_split75::fixture(mode,&read_bound(16<<20)?);
     }
     if args.len()==1&&args[0]=="skip-samples73"{
         return fm_r03_draft::side_data73::fixture(&read_bound(16<<20)?);
@@ -931,6 +937,18 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad XMD channels"))?;
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad XMD PTS"))?;
         return fm_r03_draft::adpcm_xmd74::fixture(rate,channels,pts,&read_bound(fm_r03_draft::adpcm_xmd74::MAX_FIXTURE_BYTES)?);
+    }
+    if args.len()==4&&args[0]=="agm-decode75"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad AGM rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad AGM channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad AGM PTS"))?;
+        return fm_r03_draft::adpcm_agm75::fixture(rate,channels,pts,&read_bound(fm_r03_draft::adpcm_agm75::MAX_FIXTURE_BYTES)?);
+    }
+    if args.len()==4&&args[0]=="moflex-decode75"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad MOFLEX rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad MOFLEX channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad MOFLEX PTS"))?;
+        return fm_r03_draft::adpcm_ima_moflex75::fixture(rate,channels,pts,&read_bound(fm_r03_draft::adpcm_ima_moflex75::MAX_FIXTURE_BYTES)?);
     }
     if args.len()==4&&args[0]=="radp-decode74"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad RADP rate"))?;
@@ -1809,6 +1827,14 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let mut extra=[0u8;8];
         for(i,x)in hex.chunks_exact(2).enumerate(){extra[i]=u8::from_str_radix(std::str::from_utf8(x).map_err(|_|invalid("MSZH hex"))?,16).map_err(|_|invalid("MSZH hex"))?}
         return run_video_extra("video-decode","mszh",&args[1],w,h,false,Some(&extra));
+    }
+    if args.len()==4 && args[0]=="flic-decode75" {
+        let w=args[1].parse().map_err(|_|invalid("bad FLIC width"))?;
+        let h=args[2].parse().map_err(|_|invalid("bad FLIC height"))?;
+        let hex=args[3].as_bytes();if hex.len()!=256{return Err(invalid("FLIC header hex"))}
+        let mut extra=[0u8;128];
+        for(i,x)in hex.chunks_exact(2).enumerate(){extra[i]=u8::from_str_radix(std::str::from_utf8(x).map_err(|_|invalid("FLIC header hex"))?,16).map_err(|_|invalid("FLIC header hex"))?}
+        return run_video_extra("video-decode","flic","bgr24",w,h,false,Some(&extra));
     }
     if args.len()==5 && args[0]=="hap-profile-encode71"{
         let w=args[3].parse().map_err(|_|invalid("bad Hap width"))?;

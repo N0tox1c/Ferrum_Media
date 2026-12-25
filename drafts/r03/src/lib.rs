@@ -50,6 +50,8 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     qoa68::register(&mut b,budget)?;
     ws_snd1_71::register(&mut b,budget)?;
     adpcm_xmd74::register(&mut b,budget)?;
+    adpcm_agm75::register(&mut b,budget)?;
+    adpcm_ima_moflex75::register(&mut b,budget)?;
     adpcm_ima_rad74::register(&mut b,budget)?;
     xan_dpcm70::register(&mut b,budget)?;
     gremlin_66::register(&mut b,budget)?;
@@ -267,6 +269,8 @@ pub mod sol_61;
 pub mod qoa68;
 pub mod ws_snd1_71;
 pub mod adpcm_xmd74;
+pub mod adpcm_agm75;
+pub mod adpcm_ima_moflex75;
 pub mod adpcm_ima_rad74;
 pub mod xan_dpcm70;
 pub mod gremlin_66;
@@ -538,3 +542,7 @@ pub mod aasc74;
 
 pub mod g729_parser74;
 pub mod ffv1_parser74;
+
+pub mod flic75;
+
+pub mod dovi_split75;
