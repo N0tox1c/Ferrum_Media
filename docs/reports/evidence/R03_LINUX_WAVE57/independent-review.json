@@ -1,0 +1,191 @@
+{
+  "verdict": "PASS_BOUNDED_LINUX_SCOPE",
+  "release_r03": "OPEN",
+  "tests": 625,
+  "checkers": 37,
+  "counts": {
+    "aac_lowrates54": [
+      42,
+      5
+    ],
+    "cbd2_57": [
+      60,
+      48
+    ],
+    "cljr_encode55": [
+      29,
+      60
+    ],
+    "dfpwm54": [
+      30,
+      96
+    ],
+    "dts28": [
+      6,
+      5
+    ],
+    "dts_encode29": [
+      8,
+      6
+    ],
+    "dts_parser25": [
+      45,
+      8
+    ],
+    "dts_quad57": [
+      5,
+      7
+    ],
+    "dts_rates55": [
+      20,
+      28
+    ],
+    "dts_surround56": [
+      10,
+      14
+    ],
+    "eac3_core57": [
+      12,
+      72
+    ],
+    "eac3_parser13": [
+      6,
+      3
+    ],
+    "h264_b26": [
+      4,
+      28
+    ],
+    "h264_b_encode56": [
+      4,
+      8
+    ],
+    "h264_cabac13": [
+      6,
+      0
+    ],
+    "h264_cabac_parser18": [
+      4,
+      5
+    ],
+    "h264_decode09": [
+      4,
+      0
+    ],
+    "h264_encode09": [
+      7,
+      4
+    ],
+    "h264_high_encode55": [
+      4,
+      6
+    ],
+    "h264_main_b2_encode57": [
+      4,
+      8
+    ],
+    "h264_multiref22": [
+      4,
+      12
+    ],
+    "h264_parser12": [
+      5,
+      4
+    ],
+    "h264_sequence11": [
+      4,
+      6
+    ],
+    "h264_sequence_decode12": [
+      6,
+      24
+    ],
+    "hevc_b_pyramid54": [
+      4,
+      40
+    ],
+    "legacy_video56": [
+      54,
+      243
+    ],
+    "mjpeg_parser35": [
+      36,
+      9
+    ],
+    "qtrle_temporal57": [
+      8,
+      56
+    ],
+    "s302m55": [
+      36,
+      23
+    ],
+    "s302m_hires56": [
+      72,
+      49
+    ],
+    "setts55": [
+      15,
+      51
+    ],
+    "trim56": [
+      36,
+      48
+    ],
+    "v210x23": [
+      6,
+      0
+    ],
+    "vvc_mp4toannexb54": [
+      24,
+      288
+    ],
+    "wave08_qtrle": [
+      8,
+      0
+    ],
+    "wavpack_float_low48": [
+      400,
+      320
+    ],
+    "y411_54": [
+      43,
+      114
+    ]
+  },
+  "positive": 1071,
+  "reject": 1698,
+  "new_checkers": {
+    "cbd2_57": [
+      60,
+      48
+    ],
+    "dts_quad57": [
+      5,
+      7
+    ],
+    "eac3_core57": [
+      12,
+      72
+    ],
+    "h264_main_b2_encode57": [
+      4,
+      8
+    ],
+    "qtrle_temporal57": [
+      8,
+      56
+    ]
+  },
+  "new_positive": 89,
+  "new_reject": 191,
+  "registered": 391,
+  "unique_native": 290,
+  "parsers": 25,
+  "bsfs": 33,
+  "manifest_sha256": "4f82cd825698b8d8a7387e421c1515c798f4adb0d9eb6fadf88187960547320e",
+  "manifest_paths": 7846,
+  "catalogs_parent_equal": 3,
+  "candidate": "99ade19ce888deff4165b96178f4218d468f815973699678762efa85f4f0a930",
+  "qtrle_temporal_scope": "Public module and CLI fixture; not a new registered provider/profile"
+}

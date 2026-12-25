@@ -41,6 +41,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     s302m_hires56::register(&mut b,budget)?;
     s302m55::register(&mut b,budget)?;
     dfpwm54::register(&mut b,budget)?;
+    cbd2_57::register(&mut b,budget)?;
     sdx2_51::register(&mut b,budget)?;
     adpcm_zork50::register(&mut b,budget)?;
     adpcm_amv18::register(&mut b,budget)?;
@@ -94,6 +95,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     h264_encode09::register(&mut b,budget)?;
     h264_sequence11::register(&mut b,budget)?;
     h264_high_encode55::register(&mut b,budget)?;
+    h264_main_b2_encode57::register(&mut b,budget)?;
     h264_b_encode56::register(&mut b,budget)?;
     h264_decode09::register(&mut b,budget)?;
     h264_sequence_decode12::register(&mut b,budget)?;
@@ -188,6 +190,7 @@ pub mod vp9_superframe11;
 pub mod h264_sequence11;
 pub mod h264_high_encode55;
 pub mod h264_b_encode56;
+pub mod h264_main_b2_encode57;
 pub mod opus_encode11;
 pub mod vp8_decode11;
 pub mod av1_decode11;
@@ -225,6 +228,7 @@ pub mod roq_dpcm52;
 pub mod s302m_hires56;
 pub mod s302m55;
 pub mod dfpwm54;
+pub mod cbd2_57;
 pub mod sdx2_51;
 pub mod adpcm_zork50;
 pub mod pbm15;
@@ -260,6 +264,7 @@ pub mod mszh51;
 pub mod packed_rgb52;
 pub mod packed_more53;
 pub mod y411_54;
+pub mod qtrle_temporal57;
 pub mod cljr_encode55;
 pub mod legacy_video56;
 pub mod v210x23;
@@ -427,3 +432,5 @@ pub mod zmbv_temporal47;
 pub mod pgs_merge48;
 
 pub mod pgs_decode49;
+
+pub mod eac3_core57;

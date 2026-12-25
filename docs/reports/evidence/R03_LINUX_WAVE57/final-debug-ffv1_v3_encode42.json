@@ -1,0 +1,231 @@
+{
+  "profile": "FFV1 v3 single-slice range-default keyframe encoder YUV420p8 CRC, exact canonical extradata negotiated",
+  "hashes": {
+    "candidate": "e342f42bdadc5e95e26e4595fa245e3c2641e027fe783dbf56e2ab0e6d088a4c",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "config_sha": "d1b800a1f9d904cb2ac4f8eaef9cd3bca394e92184ea6d2aa54633ac1b1aff04",
+  "cases": [
+    {
+      "w": 16,
+      "h": 16,
+      "pattern": "mixed",
+      "samples": 384,
+      "packet_bytes": 367,
+      "raw_sha": "8545bd95ddbf8a03e286ce203c0655837c31b6475afacf6ad958a1392a9628fc",
+      "packet_sha": "5f61e77ea67bf05363a94d5027b39ad23375f1d3248c1d7fc4ef8e1556eab05c"
+    },
+    {
+      "w": 16,
+      "h": 16,
+      "pattern": "flat",
+      "samples": 384,
+      "packet_bytes": 15,
+      "raw_sha": "a1a4f5721c1c4610af7f71078f3a68c330536d679803b0e0507ee8dc10c5dfca",
+      "packet_sha": "470554bad4fee578dbe44a807ee66b5d6ceb2d668cff5ce1b674f59edeb68dd6"
+    },
+    {
+      "w": 33,
+      "h": 29,
+      "pattern": "mixed",
+      "samples": 1467,
+      "packet_bytes": 1370,
+      "raw_sha": "9bc2b7933bf10d8516054c359792f8ff6f8eff1b45f540dab5614ce9a1e7fd11",
+      "packet_sha": "7d648d5bee601aa1f465e83325adfbaf1189f48b3265b680d74ea398b6c2d09c"
+    },
+    {
+      "w": 33,
+      "h": 29,
+      "pattern": "flat",
+      "samples": 1467,
+      "packet_bytes": 21,
+      "raw_sha": "7ccb512649c705c5ca3f14f1cffb43845627122e688a60a86e4ac67f677cff42",
+      "packet_sha": "3fe243460397947d1b0b12e649b8cc7804af5feac02811cf361aed86c46ebb75"
+    },
+    {
+      "w": 64,
+      "h": 48,
+      "pattern": "mixed",
+      "samples": 4608,
+      "packet_bytes": 3711,
+      "raw_sha": "8305a0a319092115c7bbc6ddf51208709cd9e12d4d89a3067a9ced7b110b2b40",
+      "packet_sha": "f1770651deba04567e515c3aaf548fb2efdca56b044377fbba8c9be8909eabfa"
+    },
+    {
+      "w": 64,
+      "h": 48,
+      "pattern": "flat",
+      "samples": 4608,
+      "packet_bytes": 40,
+      "raw_sha": "606f558e014930f9c1669f03c71c28945c4631568e39cd308c6c7f4077c7bfb9",
+      "packet_sha": "af3d0d49c09da73d54e7ccae0fd6ebd52f94a6179d260f111a0aebc2525a1e64"
+    },
+    {
+      "w": 129,
+      "h": 97,
+      "pattern": "mixed",
+      "samples": 18883,
+      "packet_bytes": 14587,
+      "raw_sha": "88b4c1954352f2ac7e2860af3c464a4604fd326cbe0bcb0776e487348c9a63dc",
+      "packet_sha": "10e2e583834ea404d4a0a2af944b7d8150e8419a1bbafc57f7f75e9fcd1e93b1"
+    },
+    {
+      "w": 129,
+      "h": 97,
+      "pattern": "flat",
+      "samples": 18883,
+      "packet_bytes": 122,
+      "raw_sha": "0b9f793c053a2276933c8539843dd23800668075ebaca7718a09aa1a5f8e359f",
+      "packet_sha": "ccff59bfff4dc71f8f34da32eb81a1ae6e06ee5c71c3230b12828eef75387a78"
+    },
+    {
+      "w": 256,
+      "h": 144,
+      "pattern": "mixed",
+      "samples": 55296,
+      "packet_bytes": 37192,
+      "raw_sha": "65ae62e7a45fa6508cd68c79c94df0e01a16d2fdc0a8b842809c6b04be101d8d",
+      "packet_sha": "6998f1a2a9ac97c7569266ebe04e1334677e5a9e9d985f1934c63b6cbb59fd65"
+    },
+    {
+      "w": 256,
+      "h": 144,
+      "pattern": "flat",
+      "samples": 55296,
+      "packet_bytes": 333,
+      "raw_sha": "35295da1d5eca0b6db3168c0a64a2d61ed3ae8ca283dd4aa6116aa04703dcb60",
+      "packet_sha": "9213290cde937459f0fcc79e1560bc311b865147b7bbb47c192fba89a97153f5"
+    }
+  ],
+  "rejected": [
+    [
+      16,
+      16,
+      "config-crc"
+    ],
+    [
+      16,
+      16,
+      "config-empty"
+    ],
+    [
+      16,
+      16,
+      "config-trailing"
+    ],
+    [
+      16,
+      16,
+      "short-raw"
+    ],
+    [
+      16,
+      16,
+      "extra-raw"
+    ],
+    [
+      33,
+      29,
+      "config-crc"
+    ],
+    [
+      33,
+      29,
+      "config-empty"
+    ],
+    [
+      33,
+      29,
+      "config-trailing"
+    ],
+    [
+      33,
+      29,
+      "short-raw"
+    ],
+    [
+      33,
+      29,
+      "extra-raw"
+    ],
+    [
+      64,
+      48,
+      "config-crc"
+    ],
+    [
+      64,
+      48,
+      "config-empty"
+    ],
+    [
+      64,
+      48,
+      "config-trailing"
+    ],
+    [
+      64,
+      48,
+      "short-raw"
+    ],
+    [
+      64,
+      48,
+      "extra-raw"
+    ],
+    [
+      129,
+      97,
+      "config-crc"
+    ],
+    [
+      129,
+      97,
+      "config-empty"
+    ],
+    [
+      129,
+      97,
+      "config-trailing"
+    ],
+    [
+      129,
+      97,
+      "short-raw"
+    ],
+    [
+      129,
+      97,
+      "extra-raw"
+    ],
+    [
+      256,
+      144,
+      "config-crc"
+    ],
+    [
+      256,
+      144,
+      "config-empty"
+    ],
+    [
+      256,
+      144,
+      "config-trailing"
+    ],
+    [
+      256,
+      144,
+      "short-raw"
+    ],
+    [
+      256,
+      144,
+      "extra-raw"
+    ],
+    "configuration-fixture-unexpected-input",
+    "geometry-cap"
+  ],
+  "samples": 161276
+}

@@ -1,0 +1,475 @@
+{
+  "profile": "Opus aligned family0 framing codes0..3, no decode or trim",
+  "candidate": "9c354c68b5a5d3e8015b7ac034b4214de7e4aa659965a59e12938965ce5d49f4",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "fixture_generator": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983",
+  "cases": [
+    {
+      "label": "CELT_2.5",
+      "ch": 1,
+      "samples": 120,
+      "packets": 3,
+      "counts": [
+        1,
+        1,
+        1
+      ],
+      "toc_codes": [
+        0
+      ],
+      "toc_configs": [
+        28
+      ],
+      "record_sha256": "e95d1e686161e9df84e7ed7ed8bf3c9e29998ea604403b5e2690ed8c4542fac5"
+    },
+    {
+      "label": "CELT_5",
+      "ch": 1,
+      "samples": 240,
+      "packets": 3,
+      "counts": [
+        1,
+        1,
+        1
+      ],
+      "toc_codes": [
+        0
+      ],
+      "toc_configs": [
+        29
+      ],
+      "record_sha256": "46e0e29fdf532b48c81b4acb9de60bab03c932a0027dc08953ad4e7c4e9a7d77"
+    },
+    {
+      "label": "CELT_10",
+      "ch": 1,
+      "samples": 480,
+      "packets": 3,
+      "counts": [
+        1,
+        1,
+        1
+      ],
+      "toc_codes": [
+        0
+      ],
+      "toc_configs": [
+        30
+      ],
+      "record_sha256": "2f1e67a8df1366841aaff9b1e3d867a5c84e33c5efe4609776cc965e5d877d2c"
+    },
+    {
+      "label": "CELT_20",
+      "ch": 1,
+      "samples": 960,
+      "packets": 3,
+      "counts": [
+        1,
+        1,
+        1
+      ],
+      "toc_codes": [
+        0
+      ],
+      "toc_configs": [
+        31
+      ],
+      "record_sha256": "fb253b1f5d73378b10f0c73baba9b2795cded5b3ff4121963b5764d08fa2eea1"
+    },
+    {
+      "label": "CELT_40",
+      "ch": 1,
+      "samples": 1920,
+      "packets": 3,
+      "counts": [
+        2,
+        2,
+        2
+      ],
+      "toc_codes": [
+        3
+      ],
+      "toc_configs": [
+        31
+      ],
+      "record_sha256": "fff190dac12fc5a00d4daee47c52c96678bc0c4ae458afa3e9176960812da64d"
+    },
+    {
+      "label": "CELT_60",
+      "ch": 1,
+      "samples": 2880,
+      "packets": 3,
+      "counts": [
+        3,
+        3,
+        3
+      ],
+      "toc_codes": [
+        3
+      ],
+      "toc_configs": [
+        31
+      ],
+      "record_sha256": "000230397fd765b75d34b3c29eaf2824fa4076cedf8290702427edfc3c97a3ef"
+    },
+    {
+      "label": "SILK_NB",
+      "ch": 1,
+      "samples": 960,
+      "packets": 3,
+      "counts": [
+        1,
+        1,
+        1
+      ],
+      "toc_codes": [
+        0,
+        3
+      ],
+      "toc_configs": [
+        1
+      ],
+      "record_sha256": "a00bcd8dcb4af6eb9b73fc28964498ca4dfe2e803715b8836bbb38f166f41747"
+    },
+    {
+      "label": "SILK_WB",
+      "ch": 1,
+      "samples": 960,
+      "packets": 3,
+      "counts": [
+        1,
+        1,
+        1
+      ],
+      "toc_codes": [
+        3
+      ],
+      "toc_configs": [
+        9
+      ],
+      "record_sha256": "ad517444d08bfbba6b6d3690242bb010edd48ac4e9e614e8ed7d7976d48a2478"
+    },
+    {
+      "label": "hybrid",
+      "ch": 1,
+      "samples": 960,
+      "packets": 3,
+      "counts": [
+        1,
+        1,
+        1
+      ],
+      "toc_codes": [
+        0
+      ],
+      "toc_configs": [
+        13
+      ],
+      "record_sha256": "6732c1a4f9caa2a301c08293eeb56d8aa7e99445ffd2cd8176b0973ce75b2e7f"
+    },
+    {
+      "label": "CBR2",
+      "ch": 1,
+      "samples": 1920,
+      "packets": 1,
+      "counts": [
+        2
+      ],
+      "toc_codes": [
+        1
+      ],
+      "toc_configs": [
+        31
+      ],
+      "record_sha256": "b8a1a9ff16b8fa64b5f0be0566206e7366672485b4c212b5c249b9ed2d42ea69"
+    },
+    {
+      "label": "VBR2",
+      "ch": 1,
+      "samples": 1920,
+      "packets": 1,
+      "counts": [
+        2
+      ],
+      "toc_codes": [
+        2
+      ],
+      "toc_configs": [
+        31
+      ],
+      "record_sha256": "d0130d1134dbbe84acd28e89427d7635487465c2b9e99f6d3d29fb37d2e967cc"
+    },
+    {
+      "label": "CBR3",
+      "ch": 1,
+      "samples": 2880,
+      "packets": 1,
+      "counts": [
+        3
+      ],
+      "toc_codes": [
+        3
+      ],
+      "toc_configs": [
+        31
+      ],
+      "record_sha256": "6f18516cd3e4866c9ebd1cec52b273f3a212ba7ea43b3fbebdc6e6a081634682"
+    },
+    {
+      "label": "VBR3_padding255",
+      "ch": 1,
+      "samples": 2880,
+      "packets": 1,
+      "counts": [
+        3
+      ],
+      "toc_codes": [
+        3
+      ],
+      "toc_configs": [
+        31
+      ],
+      "record_sha256": "4b3af4f9619b780deeaba553abebab4103cdf39f3b0f1668b1c1844cf910370a"
+    },
+    {
+      "label": "CELT_2.5",
+      "ch": 2,
+      "samples": 120,
+      "packets": 3,
+      "counts": [
+        1,
+        1,
+        1
+      ],
+      "toc_codes": [
+        0
+      ],
+      "toc_configs": [
+        28
+      ],
+      "record_sha256": "ae2be11da22d867e06b37c3e678000632d424a7e650884395d959c415b12ad86"
+    },
+    {
+      "label": "CELT_5",
+      "ch": 2,
+      "samples": 240,
+      "packets": 3,
+      "counts": [
+        1,
+        1,
+        1
+      ],
+      "toc_codes": [
+        0
+      ],
+      "toc_configs": [
+        29
+      ],
+      "record_sha256": "290ed8c3717db6eb2e69c11fd1f553d430b315375b4efb6a7c46790fc7431e18"
+    },
+    {
+      "label": "CELT_10",
+      "ch": 2,
+      "samples": 480,
+      "packets": 3,
+      "counts": [
+        1,
+        1,
+        1
+      ],
+      "toc_codes": [
+        0
+      ],
+      "toc_configs": [
+        30
+      ],
+      "record_sha256": "5541e9d92e396df5d42fb7931fa6f97685cf8b47e548e3395325a28e089f21f1"
+    },
+    {
+      "label": "CELT_20",
+      "ch": 2,
+      "samples": 960,
+      "packets": 3,
+      "counts": [
+        1,
+        1,
+        1
+      ],
+      "toc_codes": [
+        0
+      ],
+      "toc_configs": [
+        31
+      ],
+      "record_sha256": "8c36cfc8fd10747e68b6944bec531f6bc95ba3217aec914186a3805481ae9776"
+    },
+    {
+      "label": "CELT_40",
+      "ch": 2,
+      "samples": 1920,
+      "packets": 3,
+      "counts": [
+        2,
+        2,
+        2
+      ],
+      "toc_codes": [
+        3
+      ],
+      "toc_configs": [
+        31
+      ],
+      "record_sha256": "ff37d3421f0468e8366b015b92685cbcbb7b11b412449177b0b905f667d6c948"
+    },
+    {
+      "label": "CELT_60",
+      "ch": 2,
+      "samples": 2880,
+      "packets": 3,
+      "counts": [
+        3,
+        3,
+        3
+      ],
+      "toc_codes": [
+        3
+      ],
+      "toc_configs": [
+        31
+      ],
+      "record_sha256": "bfa5e8cbfb5fe74b2e7f524c058970d00a84cb7261652a5607195433537a067f"
+    },
+    {
+      "label": "SILK_NB",
+      "ch": 2,
+      "samples": 960,
+      "packets": 3,
+      "counts": [
+        1,
+        1,
+        1
+      ],
+      "toc_codes": [
+        0,
+        3
+      ],
+      "toc_configs": [
+        1
+      ],
+      "record_sha256": "f54630fed57765c98f4d8f585dc0d380a64262cc74d5f34cf1c4525dd8f31f2a"
+    },
+    {
+      "label": "SILK_WB",
+      "ch": 2,
+      "samples": 960,
+      "packets": 3,
+      "counts": [
+        1,
+        1,
+        1
+      ],
+      "toc_codes": [
+        0,
+        3
+      ],
+      "toc_configs": [
+        9
+      ],
+      "record_sha256": "f61d06cab1e34aea4f8f1bfd62b8b5ca7997846cfb70ab06fc435fbdeb1852d0"
+    },
+    {
+      "label": "hybrid",
+      "ch": 2,
+      "samples": 960,
+      "packets": 3,
+      "counts": [
+        1,
+        1,
+        1
+      ],
+      "toc_codes": [
+        0
+      ],
+      "toc_configs": [
+        27
+      ],
+      "record_sha256": "1817f90fdc9f257457a17b160b0c7cd99a314803559079708b0cbda9a162195e"
+    },
+    {
+      "label": "CBR2",
+      "ch": 2,
+      "samples": 1920,
+      "packets": 1,
+      "counts": [
+        2
+      ],
+      "toc_codes": [
+        1
+      ],
+      "toc_configs": [
+        31
+      ],
+      "record_sha256": "289488b0182d0fa36e4907631d1877a642e3f3c74173f5e6103c592e88b44fd7"
+    },
+    {
+      "label": "VBR2",
+      "ch": 2,
+      "samples": 1920,
+      "packets": 1,
+      "counts": [
+        2
+      ],
+      "toc_codes": [
+        2
+      ],
+      "toc_configs": [
+        31
+      ],
+      "record_sha256": "2e926b63eb984f64995d9cea9e080128abdafe56e690b0c352ece5e76aab7970"
+    },
+    {
+      "label": "CBR3",
+      "ch": 2,
+      "samples": 2880,
+      "packets": 1,
+      "counts": [
+        3
+      ],
+      "toc_codes": [
+        3
+      ],
+      "toc_configs": [
+        31
+      ],
+      "record_sha256": "82bf3736484b49e096b4365d61bc3f947979cd83365daf96ac1c1cffae16b883"
+    },
+    {
+      "label": "VBR3_padding255",
+      "ch": 2,
+      "samples": 2880,
+      "packets": 1,
+      "counts": [
+        3
+      ],
+      "toc_codes": [
+        3
+      ],
+      "toc_configs": [
+        31
+      ],
+      "record_sha256": "4da0a7d8c1798b6f796c4102877315b3daebf99972869077ee1fb6528bb23802"
+    }
+  ],
+  "rejected": [
+    "empty",
+    "dtx",
+    "odd_cbr",
+    "short_vbr_size",
+    "vbr_overrun",
+    "zero_count",
+    "overlong_duration",
+    "padding_overrun",
+    "oversized_frame"
+  ]
+}

@@ -226,6 +226,12 @@ fn run_audio_sequence(codec:&str,rate:u32,channels:u16)->Result<Vec<u8>> {
     Ok(output)
 }
 fn run(args:&[String])->Result<Vec<u8>> {
+    if args.len()==4 && args[0]=="qtrle-temporal-decode57" {
+        use fm_core::layout::PixelId;
+        let format=match args[1].as_str(){"rgb24"=>PixelId::Rgb24,"rgba"=>PixelId::Rgba8,_=>return Err(invalid("qtrle temporal pixel format"))};
+        let shape=fm_r03_draft::video::VideoShape{width:args[2].parse().map_err(|_|invalid("width"))?,height:args[3].parse().map_err(|_|invalid("height"))?,format};
+        return fm_r03_draft::qtrle_temporal57::sequence(shape,&read_bound(64*1024*1024)?);
+    }
     if args==["parser-catalog"]||args==["bsf-catalog"] {
         use std::fmt::Write;
         let mut out=String::new();
@@ -360,6 +366,12 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let mut f=fm_r03_draft::bsf::BsfCatalog::new()?.open_mpeg2_aspect("mpeg2_metadata",wide,budget,StreamId(0),Epoch(0))?;
         let result=f.transform(&source)?;f.finish()?;
         return Ok(result.payload().as_slice().to_vec());
+    }
+    if args.len()==1&&args[0]=="eac3-core57" {
+        let input=read_bound(8192)?;let budget=MemoryBudget::new(16384);
+        let source=Packet::new(StreamId(0),Epoch(0),SharedBytes::copy_from_slice(&budget,&input)?,Default::default(),Default::default())?;
+        let mut f=fm_r03_draft::bsf::BsfCatalog::new()?.open_eac3_core("eac3_core",budget,StreamId(0),Epoch(0))?;
+        let q=f.transform(&source)?;f.finish()?;return Ok(q.payload().as_slice().to_vec());
     }
     if args.len()==6&&args[0]=="trim56" {
         use fm_r03_draft::trim56::Mode;
@@ -656,6 +668,20 @@ fn run(args:&[String])->Result<Vec<u8>> {
         return Ok(out);
     }
 
+    if args.len()==4&&args[0]=="h264-main-b2-reconstruct57"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad H264 width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad H264 height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad H264 count"))?;
+        let input=read_bound(16*1024*1024)?;
+        return fm_r03_draft::h264_main_b2_encode57::fixture_reconstruct(w,h,n,&input);
+    }
+    if args.len()==4&&args[0]=="h264-main-b2-encode57"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad H264 width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad H264 height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad H264 count"))?;
+        let input=read_bound(16*1024*1024)?;
+        return fm_r03_draft::h264_main_b2_encode57::fixture(w,h,n,&input);
+    }
     if args.len()==4&&args[0]=="h264-b-reconstruct56"{
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad H264 width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad H264 height"))?;
@@ -743,6 +769,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let packet=args[4].parse::<usize>().map_err(|_|invalid("bad DFPWM packet size"))?;
         let input=read_bound(fm_r03_draft::dfpwm54::MAX_FIXTURE_BYTES)?;
         return if args[0]=="dfpwm-decode54"{fm_r03_draft::dfpwm54::decode_fixture(rate,channels,pts,packet,&input)}else{fm_r03_draft::dfpwm54::encode_fixture(rate,channels,pts,packet,&input)};
+    }
+    if args.len()==5&&args[0]=="cbd2-decode57"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad CBD2 rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad CBD2 channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad CBD2 PTS"))?;
+        let packet=args[4].parse::<usize>().map_err(|_|invalid("bad CBD2 packet size"))?;
+        return fm_r03_draft::cbd2_57::fixture(rate,channels,pts,packet,&read_bound(fm_r03_draft::cbd2_57::MAX_FIXTURE_BYTES)?);
     }
     if args.len()==5&&args[0]=="sdx2-decode51"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad SDX2 rate"))?;

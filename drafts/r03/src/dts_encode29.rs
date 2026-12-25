@@ -1,5 +1,5 @@
 //! DTS Core encoder: native pinned oxideav-dts, 24/32/48 kHz mono/stereo,
-//! plus 48 kHz quad(side)/32 kHz 5.0(side) explicitly named 1536 kbit/s profiles;
+//! plus 32/48 kHz quad(side)/32 kHz 5.0(side) explicitly named 1536 kbit/s profiles;
 //! 768 kbit/s raw BE. Exactly 512 input samples/frame; vendor has 1280
 //! samples of analysis lookahead, no extra coded samples for whole frames.
 //! Frame queues and per-epoch ingress bounded; no hidden partial padding.
@@ -27,7 +27,7 @@ fn state(s:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidState,s)}
 #[derive(Clone,Copy)]
 struct Profile{rate:u32,ch:u16,base:TimeBase}
 impl Profile {
- fn new(rate:u32,ch:u16)->Option<Self>{if !(matches!(rate,24000|32000|48000)&&matches!(ch,1|2)||rate==48000&&ch==4||rate==32000&&ch==5){return None}Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?})}
+ fn new(rate:u32,ch:u16)->Option<Self>{if !(matches!(rate,24000|32000|48000)&&matches!(ch,1|2)||matches!(rate,32000|48000)&&ch==4||rate==32000&&ch==5){return None}Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?})}
  fn probe(cfg:&OpenConfig)->Option<Self>{
   let s=cfg.stream();
   if s.kind()!=MediaKind::Audio||s.codec_name()!="dts"||cfg.direction()!=Direction::Encode||cfg.threads()!=1||cfg.options().is_some()||s.codec_tag().is_some()||s.extradata().is_some()||!s.metadata().is_empty()||!s.side_data().is_empty(){return None}
@@ -158,6 +158,11 @@ mod tests{
   let f=Frame::Audio(AudioFrame::with_typed_annotations(StreamId(0),Epoch(0),Some(Timestamp::new(0,p.base)),AudioDesc{rate:32000,channels:wrong,samples_per_channel:SAMPLES,packing:PcmLayout::Interleaved},SampleId::S32Le,SharedBytes::copy_from_slice(&b,&x).unwrap(),FrameAnnotations::new(Some(Timestamp::new(SAMPLES as i64,p.base)),Default::default()).unwrap()).unwrap());
   assert!(s.submit(&f).is_err());assert_eq!(s.sent,0);
   assert!(matches!(s.submit(&frame(p,&b,0,&x).unwrap()).unwrap(),SubmitStatus::Accepted));
+ }
+ #[test]fn quad32_contract(){
+  use fm_core::frame::Speaker::*;
+  let p=Profile::new(32000,4).unwrap();assert_eq!(p.layout().positions(),&[FrontLeft,FrontRight,SideLeft,SideRight]);assert_eq!(p.packet_bytes(),3072);
+  assert!(Profile::new(24000,4).is_none());
  }
  #[test]fn pressure_lookahead_clock_reset(){
   let p=Profile::new(48000,1).unwrap();let b=MemoryBudget::new(1<<20);let mut s=Session::new(p,b.clone()).unwrap();

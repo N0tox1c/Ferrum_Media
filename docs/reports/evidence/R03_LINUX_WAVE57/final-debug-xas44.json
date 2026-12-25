@@ -1,0 +1,1438 @@
+{
+  "profile": "EA XAS canonical mono/stereo independently anchored 76-byte channel blocks, 4 filters \u00d716 shifts, no container",
+  "candidate": "e342f42bdadc5e95e26e4595fa245e3c2641e027fe783dbf56e2ab0e6d088a4c",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "rate": 8000,
+      "channels": 1,
+      "pattern": "noise",
+      "groups_per_packet": 1,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "5516763638d1c039a998f8e76544300e34029e8190b98dc5b4f67ccd276a4135",
+      "pcm_sha": "c90a62d789e6bd1f5f41dddc59afedaa605d33cc3391f75c77ad37b1c8db41f3"
+    },
+    {
+      "rate": 8000,
+      "channels": 1,
+      "pattern": "noise",
+      "groups_per_packet": 7,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "5516763638d1c039a998f8e76544300e34029e8190b98dc5b4f67ccd276a4135",
+      "pcm_sha": "c90a62d789e6bd1f5f41dddc59afedaa605d33cc3391f75c77ad37b1c8db41f3"
+    },
+    {
+      "rate": 8000,
+      "channels": 1,
+      "pattern": "noise",
+      "groups_per_packet": 16,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "5516763638d1c039a998f8e76544300e34029e8190b98dc5b4f67ccd276a4135",
+      "pcm_sha": "c90a62d789e6bd1f5f41dddc59afedaa605d33cc3391f75c77ad37b1c8db41f3"
+    },
+    {
+      "rate": 8000,
+      "channels": 1,
+      "pattern": "edges",
+      "groups_per_packet": 1,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "21feb6f101d46ac03d311df78515b9258435f78993a1104fcfd749a402a073ca",
+      "pcm_sha": "6fb9c725b97cc1bcf32d7fce8e103f292fa0bce68abad155ca6e060aecc5635a"
+    },
+    {
+      "rate": 8000,
+      "channels": 1,
+      "pattern": "edges",
+      "groups_per_packet": 7,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "21feb6f101d46ac03d311df78515b9258435f78993a1104fcfd749a402a073ca",
+      "pcm_sha": "6fb9c725b97cc1bcf32d7fce8e103f292fa0bce68abad155ca6e060aecc5635a"
+    },
+    {
+      "rate": 8000,
+      "channels": 1,
+      "pattern": "edges",
+      "groups_per_packet": 16,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "21feb6f101d46ac03d311df78515b9258435f78993a1104fcfd749a402a073ca",
+      "pcm_sha": "6fb9c725b97cc1bcf32d7fce8e103f292fa0bce68abad155ca6e060aecc5635a"
+    },
+    {
+      "rate": 8000,
+      "channels": 1,
+      "pattern": "impulse",
+      "groups_per_packet": 1,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "86ffa7a2a21e7d6f401e85b5d14cec20b9664b27af9f715229afaf72bd103226",
+      "pcm_sha": "382cac1b5fd04905c7af8ff90cf130a53914d0c36a60cd540dca2412a6f63135"
+    },
+    {
+      "rate": 8000,
+      "channels": 1,
+      "pattern": "impulse",
+      "groups_per_packet": 7,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "86ffa7a2a21e7d6f401e85b5d14cec20b9664b27af9f715229afaf72bd103226",
+      "pcm_sha": "382cac1b5fd04905c7af8ff90cf130a53914d0c36a60cd540dca2412a6f63135"
+    },
+    {
+      "rate": 8000,
+      "channels": 1,
+      "pattern": "impulse",
+      "groups_per_packet": 16,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "86ffa7a2a21e7d6f401e85b5d14cec20b9664b27af9f715229afaf72bd103226",
+      "pcm_sha": "382cac1b5fd04905c7af8ff90cf130a53914d0c36a60cd540dca2412a6f63135"
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "pattern": "noise",
+      "groups_per_packet": 1,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "3115b2f1a5caa26f3daa85706260b05672327f546bfa12e8be713cf4914b1785",
+      "pcm_sha": "21fa574d8ede8d446ae9e1a8bb729738883708c022740740a19c169d308c07fa"
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "pattern": "noise",
+      "groups_per_packet": 7,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "3115b2f1a5caa26f3daa85706260b05672327f546bfa12e8be713cf4914b1785",
+      "pcm_sha": "21fa574d8ede8d446ae9e1a8bb729738883708c022740740a19c169d308c07fa"
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "pattern": "noise",
+      "groups_per_packet": 16,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "3115b2f1a5caa26f3daa85706260b05672327f546bfa12e8be713cf4914b1785",
+      "pcm_sha": "21fa574d8ede8d446ae9e1a8bb729738883708c022740740a19c169d308c07fa"
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "pattern": "edges",
+      "groups_per_packet": 1,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "cae44c51918a2c2e99c695d30baefa69a964ccbab1308fc6c2810ebb4077e025",
+      "pcm_sha": "2277adb04760430fad33d32f5e80adbb71b74fb439c0875c4bfafdc5eaa54f83"
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "pattern": "edges",
+      "groups_per_packet": 7,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "cae44c51918a2c2e99c695d30baefa69a964ccbab1308fc6c2810ebb4077e025",
+      "pcm_sha": "2277adb04760430fad33d32f5e80adbb71b74fb439c0875c4bfafdc5eaa54f83"
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "pattern": "edges",
+      "groups_per_packet": 16,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "cae44c51918a2c2e99c695d30baefa69a964ccbab1308fc6c2810ebb4077e025",
+      "pcm_sha": "2277adb04760430fad33d32f5e80adbb71b74fb439c0875c4bfafdc5eaa54f83"
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "pattern": "impulse",
+      "groups_per_packet": 1,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "7992b1d9bc793e1c42dfe836e39d1663afd320eb6bbbab6e46ac292d6d4a12fc",
+      "pcm_sha": "b23ec0c339ef9ccc66fab468906b1ce5d6dfc446fabfdd6c31a01941804fefdc"
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "pattern": "impulse",
+      "groups_per_packet": 7,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "7992b1d9bc793e1c42dfe836e39d1663afd320eb6bbbab6e46ac292d6d4a12fc",
+      "pcm_sha": "b23ec0c339ef9ccc66fab468906b1ce5d6dfc446fabfdd6c31a01941804fefdc"
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "pattern": "impulse",
+      "groups_per_packet": 16,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "7992b1d9bc793e1c42dfe836e39d1663afd320eb6bbbab6e46ac292d6d4a12fc",
+      "pcm_sha": "b23ec0c339ef9ccc66fab468906b1ce5d6dfc446fabfdd6c31a01941804fefdc"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "pattern": "noise",
+      "groups_per_packet": 1,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "56571a0e249a14314ca862031f410316bfbfae0ee769dd691b6dd0787f416a65",
+      "pcm_sha": "72c216f21450e27362a393c9b10babeedecb77f0cf10804ba00ba163798e378f"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "pattern": "noise",
+      "groups_per_packet": 7,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "56571a0e249a14314ca862031f410316bfbfae0ee769dd691b6dd0787f416a65",
+      "pcm_sha": "72c216f21450e27362a393c9b10babeedecb77f0cf10804ba00ba163798e378f"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "pattern": "noise",
+      "groups_per_packet": 16,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "56571a0e249a14314ca862031f410316bfbfae0ee769dd691b6dd0787f416a65",
+      "pcm_sha": "72c216f21450e27362a393c9b10babeedecb77f0cf10804ba00ba163798e378f"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "pattern": "edges",
+      "groups_per_packet": 1,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "21feb6f101d46ac03d311df78515b9258435f78993a1104fcfd749a402a073ca",
+      "pcm_sha": "6fb9c725b97cc1bcf32d7fce8e103f292fa0bce68abad155ca6e060aecc5635a"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "pattern": "edges",
+      "groups_per_packet": 7,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "21feb6f101d46ac03d311df78515b9258435f78993a1104fcfd749a402a073ca",
+      "pcm_sha": "6fb9c725b97cc1bcf32d7fce8e103f292fa0bce68abad155ca6e060aecc5635a"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "pattern": "edges",
+      "groups_per_packet": 16,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "21feb6f101d46ac03d311df78515b9258435f78993a1104fcfd749a402a073ca",
+      "pcm_sha": "6fb9c725b97cc1bcf32d7fce8e103f292fa0bce68abad155ca6e060aecc5635a"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "pattern": "impulse",
+      "groups_per_packet": 1,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "86ffa7a2a21e7d6f401e85b5d14cec20b9664b27af9f715229afaf72bd103226",
+      "pcm_sha": "382cac1b5fd04905c7af8ff90cf130a53914d0c36a60cd540dca2412a6f63135"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "pattern": "impulse",
+      "groups_per_packet": 7,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "86ffa7a2a21e7d6f401e85b5d14cec20b9664b27af9f715229afaf72bd103226",
+      "pcm_sha": "382cac1b5fd04905c7af8ff90cf130a53914d0c36a60cd540dca2412a6f63135"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "pattern": "impulse",
+      "groups_per_packet": 16,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "86ffa7a2a21e7d6f401e85b5d14cec20b9664b27af9f715229afaf72bd103226",
+      "pcm_sha": "382cac1b5fd04905c7af8ff90cf130a53914d0c36a60cd540dca2412a6f63135"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "pattern": "noise",
+      "groups_per_packet": 1,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "0bafab72bde2538801bc398f645cba94e89ab7b69d139a12adef8cc0d5ffe841",
+      "pcm_sha": "f23c0796217921a0bde883f515ae54e952b4d1f7929f90335012b1421ba1b773"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "pattern": "noise",
+      "groups_per_packet": 7,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "0bafab72bde2538801bc398f645cba94e89ab7b69d139a12adef8cc0d5ffe841",
+      "pcm_sha": "f23c0796217921a0bde883f515ae54e952b4d1f7929f90335012b1421ba1b773"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "pattern": "noise",
+      "groups_per_packet": 16,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "0bafab72bde2538801bc398f645cba94e89ab7b69d139a12adef8cc0d5ffe841",
+      "pcm_sha": "f23c0796217921a0bde883f515ae54e952b4d1f7929f90335012b1421ba1b773"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "pattern": "edges",
+      "groups_per_packet": 1,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "cae44c51918a2c2e99c695d30baefa69a964ccbab1308fc6c2810ebb4077e025",
+      "pcm_sha": "2277adb04760430fad33d32f5e80adbb71b74fb439c0875c4bfafdc5eaa54f83"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "pattern": "edges",
+      "groups_per_packet": 7,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "cae44c51918a2c2e99c695d30baefa69a964ccbab1308fc6c2810ebb4077e025",
+      "pcm_sha": "2277adb04760430fad33d32f5e80adbb71b74fb439c0875c4bfafdc5eaa54f83"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "pattern": "edges",
+      "groups_per_packet": 16,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "cae44c51918a2c2e99c695d30baefa69a964ccbab1308fc6c2810ebb4077e025",
+      "pcm_sha": "2277adb04760430fad33d32f5e80adbb71b74fb439c0875c4bfafdc5eaa54f83"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "pattern": "impulse",
+      "groups_per_packet": 1,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "7992b1d9bc793e1c42dfe836e39d1663afd320eb6bbbab6e46ac292d6d4a12fc",
+      "pcm_sha": "b23ec0c339ef9ccc66fab468906b1ce5d6dfc446fabfdd6c31a01941804fefdc"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "pattern": "impulse",
+      "groups_per_packet": 7,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "7992b1d9bc793e1c42dfe836e39d1663afd320eb6bbbab6e46ac292d6d4a12fc",
+      "pcm_sha": "b23ec0c339ef9ccc66fab468906b1ce5d6dfc446fabfdd6c31a01941804fefdc"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "pattern": "impulse",
+      "groups_per_packet": 16,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "7992b1d9bc793e1c42dfe836e39d1663afd320eb6bbbab6e46ac292d6d4a12fc",
+      "pcm_sha": "b23ec0c339ef9ccc66fab468906b1ce5d6dfc446fabfdd6c31a01941804fefdc"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "noise",
+      "groups_per_packet": 1,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "ccad9c8c2a1aa30d37143d141f91345240dff2c78fd65feaa2c6cdd29177b777",
+      "pcm_sha": "f5f9e973c6941e4ef5ea38d165c41b8e03ed7b5fefbe793d66b60dcdd58673c6"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "noise",
+      "groups_per_packet": 7,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "ccad9c8c2a1aa30d37143d141f91345240dff2c78fd65feaa2c6cdd29177b777",
+      "pcm_sha": "f5f9e973c6941e4ef5ea38d165c41b8e03ed7b5fefbe793d66b60dcdd58673c6"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "noise",
+      "groups_per_packet": 16,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "ccad9c8c2a1aa30d37143d141f91345240dff2c78fd65feaa2c6cdd29177b777",
+      "pcm_sha": "f5f9e973c6941e4ef5ea38d165c41b8e03ed7b5fefbe793d66b60dcdd58673c6"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "edges",
+      "groups_per_packet": 1,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "21feb6f101d46ac03d311df78515b9258435f78993a1104fcfd749a402a073ca",
+      "pcm_sha": "6fb9c725b97cc1bcf32d7fce8e103f292fa0bce68abad155ca6e060aecc5635a"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "edges",
+      "groups_per_packet": 7,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "21feb6f101d46ac03d311df78515b9258435f78993a1104fcfd749a402a073ca",
+      "pcm_sha": "6fb9c725b97cc1bcf32d7fce8e103f292fa0bce68abad155ca6e060aecc5635a"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "edges",
+      "groups_per_packet": 16,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "21feb6f101d46ac03d311df78515b9258435f78993a1104fcfd749a402a073ca",
+      "pcm_sha": "6fb9c725b97cc1bcf32d7fce8e103f292fa0bce68abad155ca6e060aecc5635a"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "impulse",
+      "groups_per_packet": 1,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "86ffa7a2a21e7d6f401e85b5d14cec20b9664b27af9f715229afaf72bd103226",
+      "pcm_sha": "382cac1b5fd04905c7af8ff90cf130a53914d0c36a60cd540dca2412a6f63135"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "impulse",
+      "groups_per_packet": 7,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "86ffa7a2a21e7d6f401e85b5d14cec20b9664b27af9f715229afaf72bd103226",
+      "pcm_sha": "382cac1b5fd04905c7af8ff90cf130a53914d0c36a60cd540dca2412a6f63135"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "pattern": "impulse",
+      "groups_per_packet": 16,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "86ffa7a2a21e7d6f401e85b5d14cec20b9664b27af9f715229afaf72bd103226",
+      "pcm_sha": "382cac1b5fd04905c7af8ff90cf130a53914d0c36a60cd540dca2412a6f63135"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "noise",
+      "groups_per_packet": 1,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "ab6dd64beb10eeaa829c1ca5a1c405d7a890a03c69712f73a102fe336b6ea26c",
+      "pcm_sha": "028ca1e26e669205d4dc20d2b473a4dd69a98571523aaede001b9d9e9caf68f2"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "noise",
+      "groups_per_packet": 7,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "ab6dd64beb10eeaa829c1ca5a1c405d7a890a03c69712f73a102fe336b6ea26c",
+      "pcm_sha": "028ca1e26e669205d4dc20d2b473a4dd69a98571523aaede001b9d9e9caf68f2"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "noise",
+      "groups_per_packet": 16,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "ab6dd64beb10eeaa829c1ca5a1c405d7a890a03c69712f73a102fe336b6ea26c",
+      "pcm_sha": "028ca1e26e669205d4dc20d2b473a4dd69a98571523aaede001b9d9e9caf68f2"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "edges",
+      "groups_per_packet": 1,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "cae44c51918a2c2e99c695d30baefa69a964ccbab1308fc6c2810ebb4077e025",
+      "pcm_sha": "2277adb04760430fad33d32f5e80adbb71b74fb439c0875c4bfafdc5eaa54f83"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "edges",
+      "groups_per_packet": 7,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "cae44c51918a2c2e99c695d30baefa69a964ccbab1308fc6c2810ebb4077e025",
+      "pcm_sha": "2277adb04760430fad33d32f5e80adbb71b74fb439c0875c4bfafdc5eaa54f83"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "edges",
+      "groups_per_packet": 16,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "cae44c51918a2c2e99c695d30baefa69a964ccbab1308fc6c2810ebb4077e025",
+      "pcm_sha": "2277adb04760430fad33d32f5e80adbb71b74fb439c0875c4bfafdc5eaa54f83"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "impulse",
+      "groups_per_packet": 1,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "7992b1d9bc793e1c42dfe836e39d1663afd320eb6bbbab6e46ac292d6d4a12fc",
+      "pcm_sha": "b23ec0c339ef9ccc66fab468906b1ce5d6dfc446fabfdd6c31a01941804fefdc"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "impulse",
+      "groups_per_packet": 7,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "7992b1d9bc793e1c42dfe836e39d1663afd320eb6bbbab6e46ac292d6d4a12fc",
+      "pcm_sha": "b23ec0c339ef9ccc66fab468906b1ce5d6dfc446fabfdd6c31a01941804fefdc"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "impulse",
+      "groups_per_packet": 16,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "7992b1d9bc793e1c42dfe836e39d1663afd320eb6bbbab6e46ac292d6d4a12fc",
+      "pcm_sha": "b23ec0c339ef9ccc66fab468906b1ce5d6dfc446fabfdd6c31a01941804fefdc"
+    },
+    {
+      "rate": 32000,
+      "channels": 1,
+      "pattern": "noise",
+      "groups_per_packet": 1,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "8725f04c787e7fbfaf8be2b854a1dee04a63a96546727699d82d6cb48800fe9c",
+      "pcm_sha": "fd9ef46c4afe190eb4eab49222c67076b00f8619b2972dfc009100a3285e5639"
+    },
+    {
+      "rate": 32000,
+      "channels": 1,
+      "pattern": "noise",
+      "groups_per_packet": 7,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "8725f04c787e7fbfaf8be2b854a1dee04a63a96546727699d82d6cb48800fe9c",
+      "pcm_sha": "fd9ef46c4afe190eb4eab49222c67076b00f8619b2972dfc009100a3285e5639"
+    },
+    {
+      "rate": 32000,
+      "channels": 1,
+      "pattern": "noise",
+      "groups_per_packet": 16,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "8725f04c787e7fbfaf8be2b854a1dee04a63a96546727699d82d6cb48800fe9c",
+      "pcm_sha": "fd9ef46c4afe190eb4eab49222c67076b00f8619b2972dfc009100a3285e5639"
+    },
+    {
+      "rate": 32000,
+      "channels": 1,
+      "pattern": "edges",
+      "groups_per_packet": 1,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "21feb6f101d46ac03d311df78515b9258435f78993a1104fcfd749a402a073ca",
+      "pcm_sha": "6fb9c725b97cc1bcf32d7fce8e103f292fa0bce68abad155ca6e060aecc5635a"
+    },
+    {
+      "rate": 32000,
+      "channels": 1,
+      "pattern": "edges",
+      "groups_per_packet": 7,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "21feb6f101d46ac03d311df78515b9258435f78993a1104fcfd749a402a073ca",
+      "pcm_sha": "6fb9c725b97cc1bcf32d7fce8e103f292fa0bce68abad155ca6e060aecc5635a"
+    },
+    {
+      "rate": 32000,
+      "channels": 1,
+      "pattern": "edges",
+      "groups_per_packet": 16,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "21feb6f101d46ac03d311df78515b9258435f78993a1104fcfd749a402a073ca",
+      "pcm_sha": "6fb9c725b97cc1bcf32d7fce8e103f292fa0bce68abad155ca6e060aecc5635a"
+    },
+    {
+      "rate": 32000,
+      "channels": 1,
+      "pattern": "impulse",
+      "groups_per_packet": 1,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "86ffa7a2a21e7d6f401e85b5d14cec20b9664b27af9f715229afaf72bd103226",
+      "pcm_sha": "382cac1b5fd04905c7af8ff90cf130a53914d0c36a60cd540dca2412a6f63135"
+    },
+    {
+      "rate": 32000,
+      "channels": 1,
+      "pattern": "impulse",
+      "groups_per_packet": 7,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "86ffa7a2a21e7d6f401e85b5d14cec20b9664b27af9f715229afaf72bd103226",
+      "pcm_sha": "382cac1b5fd04905c7af8ff90cf130a53914d0c36a60cd540dca2412a6f63135"
+    },
+    {
+      "rate": 32000,
+      "channels": 1,
+      "pattern": "impulse",
+      "groups_per_packet": 16,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "86ffa7a2a21e7d6f401e85b5d14cec20b9664b27af9f715229afaf72bd103226",
+      "pcm_sha": "382cac1b5fd04905c7af8ff90cf130a53914d0c36a60cd540dca2412a6f63135"
+    },
+    {
+      "rate": 32000,
+      "channels": 2,
+      "pattern": "noise",
+      "groups_per_packet": 1,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "a6e0d8a0e623c58f27d98dd2aa1ba60f6eedc5db55a4338c7a176be496336dd4",
+      "pcm_sha": "a096856ebffc6a4ecb591d57c68f5914c42683b0bf4bcdb1c4b6597cbb9f2214"
+    },
+    {
+      "rate": 32000,
+      "channels": 2,
+      "pattern": "noise",
+      "groups_per_packet": 7,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "a6e0d8a0e623c58f27d98dd2aa1ba60f6eedc5db55a4338c7a176be496336dd4",
+      "pcm_sha": "a096856ebffc6a4ecb591d57c68f5914c42683b0bf4bcdb1c4b6597cbb9f2214"
+    },
+    {
+      "rate": 32000,
+      "channels": 2,
+      "pattern": "noise",
+      "groups_per_packet": 16,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "a6e0d8a0e623c58f27d98dd2aa1ba60f6eedc5db55a4338c7a176be496336dd4",
+      "pcm_sha": "a096856ebffc6a4ecb591d57c68f5914c42683b0bf4bcdb1c4b6597cbb9f2214"
+    },
+    {
+      "rate": 32000,
+      "channels": 2,
+      "pattern": "edges",
+      "groups_per_packet": 1,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "cae44c51918a2c2e99c695d30baefa69a964ccbab1308fc6c2810ebb4077e025",
+      "pcm_sha": "2277adb04760430fad33d32f5e80adbb71b74fb439c0875c4bfafdc5eaa54f83"
+    },
+    {
+      "rate": 32000,
+      "channels": 2,
+      "pattern": "edges",
+      "groups_per_packet": 7,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "cae44c51918a2c2e99c695d30baefa69a964ccbab1308fc6c2810ebb4077e025",
+      "pcm_sha": "2277adb04760430fad33d32f5e80adbb71b74fb439c0875c4bfafdc5eaa54f83"
+    },
+    {
+      "rate": 32000,
+      "channels": 2,
+      "pattern": "edges",
+      "groups_per_packet": 16,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "cae44c51918a2c2e99c695d30baefa69a964ccbab1308fc6c2810ebb4077e025",
+      "pcm_sha": "2277adb04760430fad33d32f5e80adbb71b74fb439c0875c4bfafdc5eaa54f83"
+    },
+    {
+      "rate": 32000,
+      "channels": 2,
+      "pattern": "impulse",
+      "groups_per_packet": 1,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "7992b1d9bc793e1c42dfe836e39d1663afd320eb6bbbab6e46ac292d6d4a12fc",
+      "pcm_sha": "b23ec0c339ef9ccc66fab468906b1ce5d6dfc446fabfdd6c31a01941804fefdc"
+    },
+    {
+      "rate": 32000,
+      "channels": 2,
+      "pattern": "impulse",
+      "groups_per_packet": 7,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "7992b1d9bc793e1c42dfe836e39d1663afd320eb6bbbab6e46ac292d6d4a12fc",
+      "pcm_sha": "b23ec0c339ef9ccc66fab468906b1ce5d6dfc446fabfdd6c31a01941804fefdc"
+    },
+    {
+      "rate": 32000,
+      "channels": 2,
+      "pattern": "impulse",
+      "groups_per_packet": 16,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "7992b1d9bc793e1c42dfe836e39d1663afd320eb6bbbab6e46ac292d6d4a12fc",
+      "pcm_sha": "b23ec0c339ef9ccc66fab468906b1ce5d6dfc446fabfdd6c31a01941804fefdc"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "noise",
+      "groups_per_packet": 1,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "fa853e13c43aa505672ec90214309397cdacb7cfb017662a17ce41f9f9b62c6d",
+      "pcm_sha": "93df21fd7cb53af24ef33cf811062aa79d97618b981e15181f5a1033dfe153c1"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "noise",
+      "groups_per_packet": 7,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "fa853e13c43aa505672ec90214309397cdacb7cfb017662a17ce41f9f9b62c6d",
+      "pcm_sha": "93df21fd7cb53af24ef33cf811062aa79d97618b981e15181f5a1033dfe153c1"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "noise",
+      "groups_per_packet": 16,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "fa853e13c43aa505672ec90214309397cdacb7cfb017662a17ce41f9f9b62c6d",
+      "pcm_sha": "93df21fd7cb53af24ef33cf811062aa79d97618b981e15181f5a1033dfe153c1"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "edges",
+      "groups_per_packet": 1,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "21feb6f101d46ac03d311df78515b9258435f78993a1104fcfd749a402a073ca",
+      "pcm_sha": "6fb9c725b97cc1bcf32d7fce8e103f292fa0bce68abad155ca6e060aecc5635a"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "edges",
+      "groups_per_packet": 7,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "21feb6f101d46ac03d311df78515b9258435f78993a1104fcfd749a402a073ca",
+      "pcm_sha": "6fb9c725b97cc1bcf32d7fce8e103f292fa0bce68abad155ca6e060aecc5635a"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "edges",
+      "groups_per_packet": 16,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "21feb6f101d46ac03d311df78515b9258435f78993a1104fcfd749a402a073ca",
+      "pcm_sha": "6fb9c725b97cc1bcf32d7fce8e103f292fa0bce68abad155ca6e060aecc5635a"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "impulse",
+      "groups_per_packet": 1,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "86ffa7a2a21e7d6f401e85b5d14cec20b9664b27af9f715229afaf72bd103226",
+      "pcm_sha": "382cac1b5fd04905c7af8ff90cf130a53914d0c36a60cd540dca2412a6f63135"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "impulse",
+      "groups_per_packet": 7,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "86ffa7a2a21e7d6f401e85b5d14cec20b9664b27af9f715229afaf72bd103226",
+      "pcm_sha": "382cac1b5fd04905c7af8ff90cf130a53914d0c36a60cd540dca2412a6f63135"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "pattern": "impulse",
+      "groups_per_packet": 16,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "86ffa7a2a21e7d6f401e85b5d14cec20b9664b27af9f715229afaf72bd103226",
+      "pcm_sha": "382cac1b5fd04905c7af8ff90cf130a53914d0c36a60cd540dca2412a6f63135"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "noise",
+      "groups_per_packet": 1,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "ce9813bc15caf294513226bed5be0869c2f57aeb364ee71935b70a8b6dd7941a",
+      "pcm_sha": "ea874e38016123a131c774bc99366a8f6824f83bae128e447a75f3ac1b654dcf"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "noise",
+      "groups_per_packet": 7,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "ce9813bc15caf294513226bed5be0869c2f57aeb364ee71935b70a8b6dd7941a",
+      "pcm_sha": "ea874e38016123a131c774bc99366a8f6824f83bae128e447a75f3ac1b654dcf"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "noise",
+      "groups_per_packet": 16,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "ce9813bc15caf294513226bed5be0869c2f57aeb364ee71935b70a8b6dd7941a",
+      "pcm_sha": "ea874e38016123a131c774bc99366a8f6824f83bae128e447a75f3ac1b654dcf"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "edges",
+      "groups_per_packet": 1,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "cae44c51918a2c2e99c695d30baefa69a964ccbab1308fc6c2810ebb4077e025",
+      "pcm_sha": "2277adb04760430fad33d32f5e80adbb71b74fb439c0875c4bfafdc5eaa54f83"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "edges",
+      "groups_per_packet": 7,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "cae44c51918a2c2e99c695d30baefa69a964ccbab1308fc6c2810ebb4077e025",
+      "pcm_sha": "2277adb04760430fad33d32f5e80adbb71b74fb439c0875c4bfafdc5eaa54f83"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "edges",
+      "groups_per_packet": 16,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "cae44c51918a2c2e99c695d30baefa69a964ccbab1308fc6c2810ebb4077e025",
+      "pcm_sha": "2277adb04760430fad33d32f5e80adbb71b74fb439c0875c4bfafdc5eaa54f83"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "impulse",
+      "groups_per_packet": 1,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "7992b1d9bc793e1c42dfe836e39d1663afd320eb6bbbab6e46ac292d6d4a12fc",
+      "pcm_sha": "b23ec0c339ef9ccc66fab468906b1ce5d6dfc446fabfdd6c31a01941804fefdc"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "impulse",
+      "groups_per_packet": 7,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "7992b1d9bc793e1c42dfe836e39d1663afd320eb6bbbab6e46ac292d6d4a12fc",
+      "pcm_sha": "b23ec0c339ef9ccc66fab468906b1ce5d6dfc446fabfdd6c31a01941804fefdc"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "impulse",
+      "groups_per_packet": 16,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "7992b1d9bc793e1c42dfe836e39d1663afd320eb6bbbab6e46ac292d6d4a12fc",
+      "pcm_sha": "b23ec0c339ef9ccc66fab468906b1ce5d6dfc446fabfdd6c31a01941804fefdc"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "noise",
+      "groups_per_packet": 1,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "447ed37ca09f98092b7dc986f9d8d1038925cca6822fe7f2554df607660693c0",
+      "pcm_sha": "6487f3bd82b6bb1abd0071f7180c754a45ea1a0d6a926c57d1aa76ed7efd5da3"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "noise",
+      "groups_per_packet": 7,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "447ed37ca09f98092b7dc986f9d8d1038925cca6822fe7f2554df607660693c0",
+      "pcm_sha": "6487f3bd82b6bb1abd0071f7180c754a45ea1a0d6a926c57d1aa76ed7efd5da3"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "noise",
+      "groups_per_packet": 16,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "447ed37ca09f98092b7dc986f9d8d1038925cca6822fe7f2554df607660693c0",
+      "pcm_sha": "6487f3bd82b6bb1abd0071f7180c754a45ea1a0d6a926c57d1aa76ed7efd5da3"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "edges",
+      "groups_per_packet": 1,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "21feb6f101d46ac03d311df78515b9258435f78993a1104fcfd749a402a073ca",
+      "pcm_sha": "6fb9c725b97cc1bcf32d7fce8e103f292fa0bce68abad155ca6e060aecc5635a"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "edges",
+      "groups_per_packet": 7,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "21feb6f101d46ac03d311df78515b9258435f78993a1104fcfd749a402a073ca",
+      "pcm_sha": "6fb9c725b97cc1bcf32d7fce8e103f292fa0bce68abad155ca6e060aecc5635a"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "edges",
+      "groups_per_packet": 16,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "21feb6f101d46ac03d311df78515b9258435f78993a1104fcfd749a402a073ca",
+      "pcm_sha": "6fb9c725b97cc1bcf32d7fce8e103f292fa0bce68abad155ca6e060aecc5635a"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "impulse",
+      "groups_per_packet": 1,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "86ffa7a2a21e7d6f401e85b5d14cec20b9664b27af9f715229afaf72bd103226",
+      "pcm_sha": "382cac1b5fd04905c7af8ff90cf130a53914d0c36a60cd540dca2412a6f63135"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "impulse",
+      "groups_per_packet": 7,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "86ffa7a2a21e7d6f401e85b5d14cec20b9664b27af9f715229afaf72bd103226",
+      "pcm_sha": "382cac1b5fd04905c7af8ff90cf130a53914d0c36a60cd540dca2412a6f63135"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "pattern": "impulse",
+      "groups_per_packet": 16,
+      "channel_blocks": 16,
+      "frames": 2048,
+      "scalar_samples": 2048,
+      "wire_sha": "86ffa7a2a21e7d6f401e85b5d14cec20b9664b27af9f715229afaf72bd103226",
+      "pcm_sha": "382cac1b5fd04905c7af8ff90cf130a53914d0c36a60cd540dca2412a6f63135"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "noise",
+      "groups_per_packet": 1,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "2cb39d46aaa9134eca65797cc5c3994fc0edf95aa92dc9b0c9291aa707989568",
+      "pcm_sha": "5536d789ff7ce62c1f70cd5b37d1ea7477d85cffffb06684aeaaea3fbaae697b"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "noise",
+      "groups_per_packet": 7,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "2cb39d46aaa9134eca65797cc5c3994fc0edf95aa92dc9b0c9291aa707989568",
+      "pcm_sha": "5536d789ff7ce62c1f70cd5b37d1ea7477d85cffffb06684aeaaea3fbaae697b"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "noise",
+      "groups_per_packet": 16,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "2cb39d46aaa9134eca65797cc5c3994fc0edf95aa92dc9b0c9291aa707989568",
+      "pcm_sha": "5536d789ff7ce62c1f70cd5b37d1ea7477d85cffffb06684aeaaea3fbaae697b"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "edges",
+      "groups_per_packet": 1,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "cae44c51918a2c2e99c695d30baefa69a964ccbab1308fc6c2810ebb4077e025",
+      "pcm_sha": "2277adb04760430fad33d32f5e80adbb71b74fb439c0875c4bfafdc5eaa54f83"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "edges",
+      "groups_per_packet": 7,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "cae44c51918a2c2e99c695d30baefa69a964ccbab1308fc6c2810ebb4077e025",
+      "pcm_sha": "2277adb04760430fad33d32f5e80adbb71b74fb439c0875c4bfafdc5eaa54f83"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "edges",
+      "groups_per_packet": 16,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "cae44c51918a2c2e99c695d30baefa69a964ccbab1308fc6c2810ebb4077e025",
+      "pcm_sha": "2277adb04760430fad33d32f5e80adbb71b74fb439c0875c4bfafdc5eaa54f83"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "impulse",
+      "groups_per_packet": 1,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "7992b1d9bc793e1c42dfe836e39d1663afd320eb6bbbab6e46ac292d6d4a12fc",
+      "pcm_sha": "b23ec0c339ef9ccc66fab468906b1ce5d6dfc446fabfdd6c31a01941804fefdc"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "impulse",
+      "groups_per_packet": 7,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "7992b1d9bc793e1c42dfe836e39d1663afd320eb6bbbab6e46ac292d6d4a12fc",
+      "pcm_sha": "b23ec0c339ef9ccc66fab468906b1ce5d6dfc446fabfdd6c31a01941804fefdc"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "pattern": "impulse",
+      "groups_per_packet": 16,
+      "channel_blocks": 32,
+      "frames": 2048,
+      "scalar_samples": 4096,
+      "wire_sha": "7992b1d9bc793e1c42dfe836e39d1663afd320eb6bbbab6e46ac292d6d4a12fc",
+      "pcm_sha": "b23ec0c339ef9ccc66fab468906b1ce5d6dfc446fabfdd6c31a01941804fefdc"
+    }
+  ],
+  "rejected": [
+    [
+      8000,
+      "partial-block"
+    ],
+    [
+      8000,
+      "partial-stereo"
+    ],
+    [
+      8000,
+      "wrong-channels"
+    ],
+    [
+      8000,
+      "unsupported-rate"
+    ],
+    [
+      8000,
+      "clock-overflow"
+    ],
+    [
+      8000,
+      "unknown-predictor"
+    ],
+    [
+      8000,
+      "group-zero"
+    ],
+    [
+      8000,
+      "group-oversized"
+    ],
+    [
+      8000,
+      "fixture-oversized"
+    ],
+    [
+      8000,
+      "empty"
+    ],
+    [
+      16000,
+      "partial-block"
+    ],
+    [
+      16000,
+      "partial-stereo"
+    ],
+    [
+      16000,
+      "wrong-channels"
+    ],
+    [
+      16000,
+      "unsupported-rate"
+    ],
+    [
+      16000,
+      "clock-overflow"
+    ],
+    [
+      16000,
+      "unknown-predictor"
+    ],
+    [
+      16000,
+      "group-zero"
+    ],
+    [
+      16000,
+      "group-oversized"
+    ],
+    [
+      16000,
+      "fixture-oversized"
+    ],
+    [
+      16000,
+      "empty"
+    ],
+    [
+      22050,
+      "partial-block"
+    ],
+    [
+      22050,
+      "partial-stereo"
+    ],
+    [
+      22050,
+      "wrong-channels"
+    ],
+    [
+      22050,
+      "unsupported-rate"
+    ],
+    [
+      22050,
+      "clock-overflow"
+    ],
+    [
+      22050,
+      "unknown-predictor"
+    ],
+    [
+      22050,
+      "group-zero"
+    ],
+    [
+      22050,
+      "group-oversized"
+    ],
+    [
+      22050,
+      "fixture-oversized"
+    ],
+    [
+      22050,
+      "empty"
+    ],
+    [
+      32000,
+      "partial-block"
+    ],
+    [
+      32000,
+      "partial-stereo"
+    ],
+    [
+      32000,
+      "wrong-channels"
+    ],
+    [
+      32000,
+      "unsupported-rate"
+    ],
+    [
+      32000,
+      "clock-overflow"
+    ],
+    [
+      32000,
+      "unknown-predictor"
+    ],
+    [
+      32000,
+      "group-zero"
+    ],
+    [
+      32000,
+      "group-oversized"
+    ],
+    [
+      32000,
+      "fixture-oversized"
+    ],
+    [
+      32000,
+      "empty"
+    ],
+    [
+      44100,
+      "partial-block"
+    ],
+    [
+      44100,
+      "partial-stereo"
+    ],
+    [
+      44100,
+      "wrong-channels"
+    ],
+    [
+      44100,
+      "unsupported-rate"
+    ],
+    [
+      44100,
+      "clock-overflow"
+    ],
+    [
+      44100,
+      "unknown-predictor"
+    ],
+    [
+      44100,
+      "group-zero"
+    ],
+    [
+      44100,
+      "group-oversized"
+    ],
+    [
+      44100,
+      "fixture-oversized"
+    ],
+    [
+      44100,
+      "empty"
+    ],
+    [
+      48000,
+      "partial-block"
+    ],
+    [
+      48000,
+      "partial-stereo"
+    ],
+    [
+      48000,
+      "wrong-channels"
+    ],
+    [
+      48000,
+      "unsupported-rate"
+    ],
+    [
+      48000,
+      "clock-overflow"
+    ],
+    [
+      48000,
+      "unknown-predictor"
+    ],
+    [
+      48000,
+      "group-zero"
+    ],
+    [
+      48000,
+      "group-oversized"
+    ],
+    [
+      48000,
+      "fixture-oversized"
+    ],
+    [
+      48000,
+      "empty"
+    ]
+  ]
+}
