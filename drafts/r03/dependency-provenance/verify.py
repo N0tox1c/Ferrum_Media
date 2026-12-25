@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 import tomllib
 from verify_wave68_aac_patch import verify_wave68_aac
+from verify_wave74_dolby_patch import replay_verify_wave74
 from verify_wave71_aacenc_patch import verify_wave71_aacenc
 
 base = Path(__file__).resolve().parent
@@ -139,7 +140,8 @@ def verify():
     row = next(r for r in packages if (r["name"],r["version"]) == ("oxideav-ac3","0.0.11"))
     must(not row["locked_registry"] and (row["registry_archive_sha256"], row["vendor_manifest_sha256"]) == (dolby["archive_sha256"],dolby["vendor_manifest_sha256"]), "Wave64 Dolby pristine admission")
     vendor = root/"vendor"/"oxideav-ac3-0.0.11"
-    patched = root/"patches"/"oxideav-ac3"
+    dolby_previous=replay_verify_wave74(root,base,packages)
+    patched = Path(dolby_previous.name)
     changed = dolby["changed_files"]
     must([f["path"] for f in changed] == ["src/encoder.rs","src/eac3/encoder.rs"], "Wave64 Dolby changed paths")
     old_diff = base/"wave60-oxideav-ac3.strict.diff"
@@ -170,13 +172,14 @@ def verify():
         path=f["path"]
         must(h(vendor/path)==f["pristine_sha256"] and h(patched/path)==f["sha256"], "Wave64 Dolby changed file receipt")
         exact_diffs.extend(difflib.unified_diff((vendor/path).read_text().splitlines(keepends=True),(patched/path).read_text().splitlines(keepends=True),fromfile="a/"+path,tofile="b/"+path))
-    diff_path=root/"patches"/"oxideav-ac3.strict.diff"
+    diff_path=base/"wave64-oxideav-ac3.strict.diff"
     must(diff_path.read_bytes()=="".join(exact_diffs).encode() and h(diff_path)==dolby["strict_diff_sha256"], "Wave64 Dolby exact pristine diff")
     vendor_src={f.relative_to(vendor).as_posix() for f in (vendor/"src").rglob("*") if f.is_file()}
     patch_src={f.relative_to(patched).as_posix() for f in (patched/"src").rglob("*") if f.is_file()}
     must(vendor_src == patch_src,"Wave64 Dolby pristine source inventory")
     for path in patch_src - {f["path"] for f in changed}:
         must(h(vendor/path)==h(patched/path),"Wave64 unexpected Dolby source change "+path)
+    dolby_previous.cleanup()
     verify_wave68_aac(root, base, packages, dolby["lock_sha256"], wave65["lock_sha256"])
     verify_wave71_aacenc(root, base, packages)
     patch_map = {p["name"]: p for p in wave21["local_patch_admissions"] + wave21["local_patch_updates"]}

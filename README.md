@@ -1104,3 +1104,16 @@ and skip-samples side_data BSFs (+2). Core/prior MP4 clip unchanged.
 Linux debug/release each 719/719 Rust tests, 29,439/29,439 checks
 (11,248 grouped +18,191 expected rejects). Independent audit PASS.
 Full R03 OPEN. See [Wave73 report](docs/reports/R03_PREPARATION_73.md).
+
+### R03 mainstream and professional codec wave 74 (isolated)
+
+317 mapped FFmpeg codec directions / 451 native registered profiles
+(321 distinct directions including PSX, CSCD, VBLE and QOA native-only E),
+41 parser and 40 BSF. RADP/XMD ADPCM and Autodesk AASC D (+3
+mapped directions), x264 normal DPB4 reference B-pyramid D, EAC3
+5.1(side) 32kHz 672kbit/s E with actual LFE quality improvement,
+G729 and FFV1 v3 parsers (+2). Core/prior MP4 clip unchanged.
+Linux debug/release each 727/727 Rust tests, 30,184/30,184 checks
+(11,598 grouped +18,586 expected rejects). Independent audit PASS,
+exact Dolby patch replay. Full R03 OPEN.
+See [Wave74 report](docs/reports/R03_PREPARATION_74.md).

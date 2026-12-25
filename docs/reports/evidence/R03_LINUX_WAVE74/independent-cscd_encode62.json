@@ -1,0 +1,142 @@
+{
+  "profile": "CSCD LZO1X BGR24 temporal native-only E, fixed GOP8",
+  "positive": 12,
+  "reject_count": 39,
+  "cases": [
+    {
+      "width": 1,
+      "height": 1,
+      "pattern": "noise",
+      "frames": 10,
+      "keyframes": 2,
+      "packet_sha": "7bd76afe0cf467265382bc4a579f71d4db6e41dba93f8195d05aed5e173090e2",
+      "raw_sha": "e04c7c3a840de0637883fdfdd052e2eebc1ded0e9eca5069cebbb3fe9c5aa94b",
+      "coded_bytes": 150,
+      "raw_bytes": 30
+    },
+    {
+      "width": 1,
+      "height": 1,
+      "pattern": "screen",
+      "frames": 10,
+      "keyframes": 2,
+      "packet_sha": "218be8b0d992da0155d7e310803f0382152949ada3577954d73a6bf6ddf95aca",
+      "raw_sha": "16c25cfce0a81eb39c0882dc67fb1035de9928f5ae71056e543455d98c31b4fa",
+      "coded_bytes": 150,
+      "raw_bytes": 30
+    },
+    {
+      "width": 5,
+      "height": 3,
+      "pattern": "noise",
+      "frames": 10,
+      "keyframes": 2,
+      "packet_sha": "ed772a4f21b377037f50162f2506b5cc8d55b2bd5ea6ff37dc8c2608681354fe",
+      "raw_sha": "c9c08eea27bcfbac8ae7981f13976999cdbc40cab35da4b337e321ac2b8e46cc",
+      "coded_bytes": 407,
+      "raw_bytes": 450
+    },
+    {
+      "width": 5,
+      "height": 3,
+      "pattern": "screen",
+      "frames": 10,
+      "keyframes": 2,
+      "packet_sha": "ccd8da14426983a00dab4d8f099d5492bf7b58fd9775281685858157b03a4e2d",
+      "raw_sha": "2e02e87bb0055bdfeb4f9656448cfe330ac5b01f5e0157468b80bbed95dec15f",
+      "coded_bytes": 229,
+      "raw_bytes": 450
+    },
+    {
+      "width": 16,
+      "height": 16,
+      "pattern": "noise",
+      "frames": 10,
+      "keyframes": 2,
+      "packet_sha": "d529ada812bf19f866fd05a131e981e8baae20cd8f61b730ddfaeb36fa96ef72",
+      "raw_sha": "ad1628fbbf5f9e8b0f42eea2983de0a1dcc7635877a7c34ba4c6776b7bcca4ef",
+      "coded_bytes": 3324,
+      "raw_bytes": 7680
+    },
+    {
+      "width": 16,
+      "height": 16,
+      "pattern": "screen",
+      "frames": 10,
+      "keyframes": 2,
+      "packet_sha": "bfa4b5608813796562b3efcb4dbfb06cda481c205dfcf1c739af50b1236d113c",
+      "raw_sha": "f3cfaf5834aad3e8482c20b36e0da7659a0d7d2b8ae47f0b928d743ead5fbdb5",
+      "coded_bytes": 284,
+      "raw_bytes": 7680
+    },
+    {
+      "width": 31,
+      "height": 19,
+      "pattern": "noise",
+      "frames": 10,
+      "keyframes": 2,
+      "packet_sha": "7dfa64a6d2c5dbd4fec0d95674dea9d6d3a37b253ba7ec16c4cc421c74b520b1",
+      "raw_sha": "7c59550790fcc3c79fec3b740901093389bf98d078e9236fd9a67e6d0c59d3d8",
+      "coded_bytes": 7605,
+      "raw_bytes": 17670
+    },
+    {
+      "width": 31,
+      "height": 19,
+      "pattern": "screen",
+      "frames": 10,
+      "keyframes": 2,
+      "packet_sha": "8e32166d9c018ea9c1678005dae745e0128e08e077627a064f0533b4f54d94df",
+      "raw_sha": "577b1174e88867364931f46729b4d5a85310267813d18d6b28e7f10c40e3b1af",
+      "coded_bytes": 353,
+      "raw_bytes": 17670
+    },
+    {
+      "width": 160,
+      "height": 120,
+      "pattern": "noise",
+      "frames": 10,
+      "keyframes": 2,
+      "packet_sha": "2845e2a9ba1c2bc0d6fbab9393b9676b8cd9b06ed372a108632d568b55d4a6a7",
+      "raw_sha": "57f73f7909696d04f67ab86d578e6400951d66a735bce3dea50bf58262bd64a2",
+      "coded_bytes": 232884,
+      "raw_bytes": 576000
+    },
+    {
+      "width": 160,
+      "height": 120,
+      "pattern": "screen",
+      "frames": 10,
+      "keyframes": 2,
+      "packet_sha": "78e5d57e209f3f56352769657c11535cc8795e0eaa2a9e4589b9355d467dabae",
+      "raw_sha": "8a680959e7330191e147efb544cd8928d041426b17d972d90f9afd942aa5badc",
+      "coded_bytes": 2515,
+      "raw_bytes": 576000
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "pattern": "noise",
+      "frames": 10,
+      "keyframes": 2,
+      "packet_sha": "0fe86c698979c8b529a6e621baf7b1e1abf789d549edd04dd3cacdb789088445",
+      "raw_sha": "4684887ef53d4ed59a7113a9170c9271d76eab0306b35ed9db839280e27b6877",
+      "coded_bytes": 25127388,
+      "raw_bytes": 62208000
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "pattern": "screen",
+      "frames": 10,
+      "keyframes": 2,
+      "packet_sha": "ece170ee76bb12df6ef665c27c75d02476ced249e9906d731b4d33590d5d327e",
+      "raw_sha": "6d84f66cafa9aa1b0a6ae2246c09784a7a3cc25ff15e598ef8cd62cf84635064",
+      "coded_bytes": 244219,
+      "raw_bytes": 62208000
+    }
+  ],
+  "candidate": "ea89c91a6fb19838c89be6ef3c3764ca4ed4e6a42fa8e35f7ad3d95f270e2edf",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+}

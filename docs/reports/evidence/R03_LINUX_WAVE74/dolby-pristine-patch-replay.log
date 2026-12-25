@@ -1,0 +1,11 @@
+Wave60 711ea1b30b7637ff4f49d071878e3740d4c38cf599f3e2dbadacf2c51874cf79
+patching file src/encoder.rs
+PASS {'src/encoder.rs': '8f8e5ceba2e35616273b093245d9f63aa20ce92c6f799d8597d118d647dc0759', 'src/eac3/encoder.rs': '1d3efb3fdfeeb960b48836ec98abe0f86a41c44cb168578cba406abefa294ed4'}
+Wave64 6c494da9f7d3bf1c98f9c38fafa640c67e51e4293357b5e85be85d370afc3452
+patching file src/encoder.rs
+patching file src/eac3/encoder.rs
+PASS {'src/encoder.rs': 'ea3c05ac780722c17dde56d8f6ade3f165449c1c049e19712924438a0870f84c', 'src/eac3/encoder.rs': '83f647100b0848c5864dabbae850615239b92b756b2caac4edf352a685c03505'}
+Wave74 1ab105a1c789274488a1fe0f5c4a6202059d632829b0e62a17d0a36325a8ce98
+patching file src/encoder.rs
+patching file src/eac3/encoder.rs
+PASS {'src/encoder.rs': 'ea3c05ac780722c17dde56d8f6ade3f165449c1c049e19712924438a0870f84c', 'src/eac3/encoder.rs': '2e8857b1a9a30197dd880842fa8cf8d7a51efbab1779b4717658fc3f8679819a'}

@@ -1,0 +1,90 @@
+{
+  "profile": "H264 Annex-B Main/High CABAC single IDR; yuv420p8; aligned/right-bottom crop",
+  "passed": 6,
+  "binaries": {
+    "candidate": "ea89c91a6fb19838c89be6ef3c3764ca4ed4e6a42fa8e35f7ad3d95f270e2edf",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "fixture_generator_sha256": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983",
+  "cases": [
+    {
+      "profile": "main",
+      "shape": [
+        64,
+        48
+      ],
+      "qp": 20,
+      "preset": "medium",
+      "samples": 4608,
+      "packet_sha256": "c32cbf81954e5216443c7674090bbc4e4fc97ebe782021ff117fb344f5d828d4",
+      "raw_sha256": "1a2ca14b9b1036a08ce5482bada708c93cfc75832e8a149d5ba5c2fa41521275",
+      "result": "PASS"
+    },
+    {
+      "profile": "main",
+      "shape": [
+        62,
+        46
+      ],
+      "qp": 24,
+      "preset": "medium",
+      "samples": 4278,
+      "packet_sha256": "ab41ae1431a966a4c645cc1aa75652af37fe085464bd8767c0fc4f5d8a14e347",
+      "raw_sha256": "86492082b8a19d279032d792256ca628704bd24f54b42c700141f13fc14a12a9",
+      "result": "PASS"
+    },
+    {
+      "profile": "main",
+      "shape": [
+        128,
+        96
+      ],
+      "qp": 31,
+      "preset": "medium",
+      "samples": 18432,
+      "packet_sha256": "124aac989aca189209c85b5a14483ecc4958c9f55984d870f565ff43f935add1",
+      "raw_sha256": "4b6016e961532c1bc9db812c78bc0d72bb800a06262860c43ca37a5ec17984e7",
+      "result": "PASS"
+    },
+    {
+      "profile": "high",
+      "shape": [
+        64,
+        48
+      ],
+      "qp": 20,
+      "preset": "medium",
+      "samples": 4608,
+      "packet_sha256": "7fae7ed714c023a91402e87a44b6a7cfc158c6b92a48279b5df8a561b1c7534d",
+      "raw_sha256": "1a2ca14b9b1036a08ce5482bada708c93cfc75832e8a149d5ba5c2fa41521275",
+      "result": "PASS"
+    },
+    {
+      "profile": "high",
+      "shape": [
+        62,
+        46
+      ],
+      "qp": 24,
+      "preset": "medium",
+      "samples": 4278,
+      "packet_sha256": "1af2df3ffa7dfbf9639b39078112595743746b32c50f4f8925cb1c12f0fc4017",
+      "raw_sha256": "86492082b8a19d279032d792256ca628704bd24f54b42c700141f13fc14a12a9",
+      "result": "PASS"
+    },
+    {
+      "profile": "high",
+      "shape": [
+        128,
+        96
+      ],
+      "qp": 31,
+      "preset": "medium",
+      "samples": 18432,
+      "packet_sha256": "234ca1a185b9fc193d0ca90776fcd17a423a6942760ebb0a6b4de7d4e83fdea0",
+      "raw_sha256": "4b6016e961532c1bc9db812c78bc0d72bb800a06262860c43ca37a5ec17984e7",
+      "result": "PASS"
+    }
+  ]
+}

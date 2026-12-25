@@ -321,7 +321,7 @@ impl ParserCatalog {
         use fm_core::registry::{Availability,Capability,MediaKind,Operation,Provider,RegistryBuilder};
         let mut b=RegistryBuilder::new();
         for (name,media,aliases) in [
-            ("aac",MediaKind::Audio,vec!["adts"]),("aac_latm",MediaKind::Audio,vec!["loas"]),("adx",MediaKind::Audio,vec![]),("g723_1",MediaKind::Audio,vec![]),("amr",MediaKind::Audio,vec!["amr_nb","amr_wb"]),("ac3",MediaKind::Audio,vec!["eac3"]),
+            ("aac",MediaKind::Audio,vec!["adts"]),("aac_latm",MediaKind::Audio,vec!["loas"]),("adx",MediaKind::Audio,vec![]),("ffv1",MediaKind::Video,vec![]),("g729",MediaKind::Audio,vec![]),("g723_1",MediaKind::Audio,vec![]),("amr",MediaKind::Audio,vec!["amr_nb","amr_wb"]),("ac3",MediaKind::Audio,vec!["eac3"]),
             ("mpegaudio",MediaKind::Audio,vec!["mp1","mp2","mp3"]),
             ("mpegvideo",MediaKind::Video,vec!["mpeg2video"]),
             ("h264",MediaKind::Video,vec![]),("hevc",MediaKind::Video,vec![]),
@@ -344,6 +344,14 @@ impl ParserCatalog {
     pub fn open_adx(&self,name:&str,s:StreamId,e:Epoch,anchor:Option<i64>,b:MemoryBudget)->Result<crate::adx_parser70::Parser>{
         self.check(name,fm_core::registry::MediaKind::Audio,"adx")?;
         Ok(crate::adx_parser70::Parser::new(s,e,anchor,b))
+    }
+    pub fn open_g729(&self,name:&str,s:StreamId,e:Epoch,rate:u32,anchor:Option<i64>,b:MemoryBudget)->Result<crate::g729_parser74::Parser>{
+        self.check(name,fm_core::registry::MediaKind::Audio,"g729")?;
+        crate::g729_parser74::Parser::new(s,e,rate,anchor,b)
+    }
+    pub fn open_ffv1_74(&self,name:&str,cfg:crate::ffv1_parser74::Config,s:StreamId,e:Epoch)->Result<crate::ffv1_parser74::Parser>{
+        self.check(name,fm_core::registry::MediaKind::Video,"ffv1")?;
+        crate::ffv1_parser74::Parser::new(cfg,s,e)
     }
     pub fn open_g723(&self,name:&str,s:StreamId,e:Epoch,anchor:Option<i64>,b:MemoryBudget)->Result<crate::g723_parser70::Parser>{
         self.check(name,fm_core::registry::MediaKind::Audio,"g723_1")?;
@@ -497,7 +505,9 @@ mod registry_tests{
     use super::*;
     #[test]fn parser_catalog_is_typed_and_separate(){
         let c=ParserCatalog::new().unwrap();
-        assert_eq!(c.descriptors().len(),39);
+        assert_eq!(c.descriptors().len(),41);
+        assert!(c.descriptors().iter().any(|d|d.id()=="native.parser.ffv1"));
+        assert!(c.descriptors().iter().any(|d|d.id()=="native.parser.g729"));
         assert!(c.descriptors().iter().any(|d|d.id()=="native.parser.dpx"));
         assert!(c.descriptors().iter().any(|d|d.id()=="native.parser.xwd"));
         assert!(c.descriptors().iter().any(|d|d.id()=="native.parser.qoi"));

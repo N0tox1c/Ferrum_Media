@@ -1,7 +1,7 @@
 //! Bounded ATSC A/52 elementary syncframe profile. Full-rate 32/44.1/48 kHz mono/stereo decode; 32/44.1/48 kHz encode,
 //! plus named 32/44.1/48 kHz 3.0/quad(side)/5.0(side)/5.1(side) decode (E-AC-3 44.1kHz 5.1 excluded); no downmix, dependent streams, metadata conversion or automatic resync.
 //! Decode returns interleaved F32 converted from the backend's S16 precision.
-//! AC-3 encodes mono only; E-AC-3 encodes mono/stereo with AHT. Both use
+//! AC-3 encodes mono only; E-AC-3 encodes mono/stereo and named 672kbit/s 5.1(side) 32kHz with prefiltered LFE and AHT. The mono/stereo profiles use
 //! 384 kbit/s, S16LE, 1536-frame submits,
 //! 256 samples of encoder delay with explicitly signalled drain padding.
 //! A valid skip annotation propagates unchanged; the decoder emits coded PCM,
@@ -37,13 +37,15 @@ impl Config {
  if o.direction()!=dir||o.threads()!=1||o.options().is_some()||s.kind()!=MediaKind::Audio||s.codec_name()!=id||s.codec_tag().is_some()||
  s.extradata().is_some()||!s.metadata().is_empty()||!s.side_data().is_empty(){return None}
  let p=s.params()?;let MediaParams::Audio(a)=&p.media else{return None};let c=Self::new(id,a.sample_rate_hz?,a.channels?)?;
- if dir==Direction::Encode&&(!matches!(c.ch,1|2)||id=="ac3"&&c.ch!=1){return None}
+ if dir==Direction::Encode&&!c.can_encode(){return None}
  let wanted=if dir==Direction::Decode{SampleId::F32Le}else{SampleId::S16Le};
  if p.coding!=c.coding()||s.time_base()!=Some(c.base)||a.sample_id!=Some(wanted)||a.packing!=Some(SamplePacking::Interleaved){return None}Some(c)}
+ fn can_encode(self)->bool{match self.id{"ac3"=>self.ch==1,"eac3"=>matches!(self.ch,1|2)||self.ch==6&&self.rate==32000,_=>false}}
+ fn bitrate(self)->u32{if self.ch==6{672000}else{384000}}
  fn params(self)->ox::CodecParameters{let mut p=ox::CodecParameters::audio(ox::CodecId::new(self.id));p.channels=Some(self.ch);p.sample_rate=Some(self.rate);p.sample_format=Some(ox::SampleFormat::S16);p.bit_rate=Some(384000);p}
  fn decoder(self)->Result<Box<dyn ox::Decoder>>{oxideav_ac3::decoder::make_decoder(&self.params()).map_err(|_|no("Dolby decoder setup"))}
- fn backend(self)->Result<Box<dyn ox::Encoder>>{if self.ch>2{return Err(no("Dolby surround encoder unavailable"))}if self.id=="ac3"{if self.ch!=1{return Err(no("AC-3 encoder supports mono only"))}return oxideav_ac3::encoder::make_encoder(&self.params()).map_err(|_|no("AC-3 encoder setup"))}
- oxideav_ac3::eac3::encoder::make_encoder_with_aht(&self.params()).map_err(|_|no("E-AC-3 AHT encoder setup"))}
+ fn backend(self)->Result<Box<dyn ox::Encoder>>{if !self.can_encode(){return Err(no("Dolby surround encoder unavailable"))}if self.id=="ac3"{return oxideav_ac3::encoder::make_encoder(&self.params()).map_err(|_|no("AC-3 encoder setup"))}
+ let mut p=self.params();p.bit_rate=Some(self.bitrate().into());oxideav_ac3::eac3::encoder::make_encoder_with_aht(&p).map_err(|_|no("E-AC-3 AHT encoder setup"))}
  fn validate(self,b:&[u8])->Result<()>{
  if !(7..=4096).contains(&b.len())||b[..2]!=[0x0b,0x77]{return Err(bad("Dolby syncframe extent or signature"))}
  let ch=if self.id=="ac3"{let h=crate::ac3_parser::Ac3Header::parse(b)?;
@@ -108,7 +110,7 @@ impl Session{
             PacketHeader{pts:Some(t),dts:Some(t),duration:Some(Timestamp::new(BLOCK as i64,self.c.base)),flags:PacketFlags::default(),..Default::default()},annotations)
     }
     fn preflight(&self)->Result<()> {
-        let max_coded = ((384_000usize*1536/(self.c.rate as usize*8))+1)&!1;
+        let max_coded = ((self.c.bitrate() as usize*1536/(self.c.rate as usize*8))+1)&!1;
         if max_coded+18>self.budget.limit().saturating_sub(self.budget.used()){return Err(limit("Dolby coded payload budget"))}Ok(())
     }
 }
@@ -135,7 +137,14 @@ impl CodecBackend<Frame,Packet> for Session{
         let blocks=self.coded_blocks.checked_add(1).ok_or_else(overflow)?;
         self.preflight()?;
         self.failed=true;
-        let owned=encode_block(self.e.as_mut(),a.bytes())?;let data=&owned;
+        // Backend takes [L,C,R,Ls,Rs,LFE]; API [L,R,C,LFE,Ls,Rs].
+        let reordered;
+        let pcm=if c.ch==6{
+            let mut out=Vec::with_capacity(a.bytes().len());
+            for lane in a.bytes().chunks_exact(12){for j in [0,2,1,4,5,3]{out.extend_from_slice(&lane[2*j..2*j+2]);}}
+            reordered=out;reordered.as_slice()
+        }else{a.bytes()};
+        let owned=encode_block(self.e.as_mut(),pcm)?;let data=&owned;
         if self.origin.is_none(){self.origin=Some((frame.stream(),frame.epoch(),pts.ticks()))}
         self.out=Some(self.packet(data,coded_pts,false)?);self.coded_blocks=blocks;self.next_input=Some(next);self.failed=false;
         Ok(SubmitStatus::Accepted)
@@ -178,6 +187,14 @@ pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{
 /// Header u32 BE count of config bytes (zero), then records:
 /// i64 BE PTS, u32 BE duration, u32 BE leading, u32 BE trailing, u32 BE extent, data.
 pub fn fixture_encode(id:&str,rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{
+    if channels>2{return Err(no("Dolby mono/stereo fixture shape"))}
+    fixture_profile(id,rate,channels,pts,input)
+}
+pub fn fixture_surround(id:&str,rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{
+    if id!="eac3"||channels!=6{return Err(no("Dolby surround fixture shape"))}
+    fixture_profile(id,rate,channels,pts,input)
+}
+fn fixture_profile(id:&str,rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{
     use fm_core::codec::{Encoder,PushOutcome};
     use fm_core::provider::{BackendPolicy,Instance};
     use fm_core::stream::StreamOptions;
@@ -189,7 +206,7 @@ pub fn fixture_encode(id:&str,rate:u32,channels:u16,pts:i64,input:&[u8])->Result
     let s=fm_core::StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Audio,id,StreamOptions{
         time_base:Some(c.base),
         params:Some(CodecParams{media:MediaParams::Audio(AudioParams{sample_rate_hz:Some(rate),channels:Some(channels),
-            sample_id:Some(SampleId::S16Le),packing:Some(SamplePacking::Interleaved)}),coding:Default::default()}),..Default::default()})?;
+            sample_id:Some(SampleId::S16Le),packing:Some(SamplePacking::Interleaved)}),coding:c.coding()}),..Default::default()})?;
     let cfg=OpenConfig::new(s,Direction::Encode,BackendPolicy::Exact(Provider::NativeRust),1)?;
     let registry=crate::catalog(&budget)?;
     let Instance::Encode(mut enc)=registry.select(&cfg)?.open()?.instance else{return Err(state("Dolby fixture missing encoder"))};
@@ -233,7 +250,7 @@ mod tests{
  }
  #[test]fn limited_profiles(){for (id,r,ch) in [("ac3",24000,1),("eac3",48000,7),("other",48000,2)]{assert!(Config::new(id,r,ch).is_none())}
  for id in ["ac3","eac3"]{let c=Config::new(id,48000,1).unwrap();for data in [&[][..],&[0x0b,0x77][..],&[0;7][..],&[0;4097][..]]{assert!(c.validate(data).is_err())}}}
- #[test]fn surround_config_is_explicit_and_decode_only(){
+ #[test]fn surround_config_is_explicit(){
  use fm_core::frame::Speaker::*;
  for id in ["ac3","eac3"] {
     let c=Config::new(id,48000,6).unwrap();assert_eq!(c.geometry(),(7,true));
@@ -241,7 +258,7 @@ mod tests{
     let cfg=|coding,dir|OpenConfig::new(fm_core::StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Audio,id,fm_core::stream::StreamOptions{time_base:Some(c.base),params:Some(CodecParams{media:MediaParams::Audio(AudioParams{sample_rate_hz:Some(c.rate),channels:Some(c.ch),sample_id:Some(if dir==Direction::Decode{SampleId::F32Le}else{SampleId::S16Le}),packing:Some(SamplePacking::Interleaved)}),coding}),..Default::default()}).unwrap(),dir,fm_core::provider::BackendPolicy::Exact(Provider::NativeRust),1).unwrap();
     assert!(Config::probe(&cfg(Default::default(),Direction::Decode),id,Direction::Decode).is_none());
     assert!(Config::probe(&cfg(c.coding(),Direction::Decode),id,Direction::Decode).is_some());
-    assert!(Config::probe(&cfg(c.coding(),Direction::Encode),id,Direction::Encode).is_none());
+    assert_eq!(Config::probe(&cfg(c.coding(),Direction::Encode),id,Direction::Encode).is_some(),false);
     assert_eq!(Config::new(id,44100,6).is_some(),id=="ac3");assert!(Config::new(id,24000,6).is_none());
  }
  }

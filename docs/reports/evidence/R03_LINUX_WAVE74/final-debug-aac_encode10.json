@@ -1,0 +1,121 @@
+{
+  "passed": 5,
+  "binaries": {
+    "candidate": "cd71919aa856b724bf935f624bc89c34a6ff8e6eec7cf22be26fa772512a1d26",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "cases": [
+    {
+      "signal": "tone",
+      "rate": 48000,
+      "channels": 1,
+      "input_blocks": 8,
+      "coded_blocks": 9,
+      "coded_bytes": 2651,
+      "quality": {
+        "scalars": 8192,
+        "snr_db": 71.8036505428571,
+        "peak_abs": 0.0015275031328201294
+      },
+      "crossread": {
+        "scalars": 9216,
+        "snr_db": 128.57055143018326,
+        "peak_abs": 4.172325134277344e-07
+      },
+      "asc": "1188",
+      "packet_sequence_sha256": "7b8f0186438f501d0df19beb5f28b1d3c65d6b958eb9040911924a6a534dc2b3",
+      "reference_sha256": "80dfae7b9cb5dc4cff316e4a24822a5dcfb476ddace9be47c89e6547a7b3723a"
+    },
+    {
+      "signal": "tone",
+      "rate": 44100,
+      "channels": 2,
+      "input_blocks": 8,
+      "coded_blocks": 9,
+      "coded_bytes": 5395,
+      "quality": {
+        "scalars": 16384,
+        "snr_db": 71.17748234403354,
+        "peak_abs": 0.0013930201530456543
+      },
+      "crossread": {
+        "scalars": 18432,
+        "snr_db": 129.17892565109645,
+        "peak_abs": 4.172325134277344e-07
+      },
+      "asc": "1210",
+      "packet_sequence_sha256": "7f0b7a58fcf71da61da4b35633568f4cd14fef29e50e9436da9a2d6ee6aed715",
+      "reference_sha256": "af877def8dd1b5d5e18d6d079a000bb507214dcb132a195dbb84ad65f5c4894a"
+    },
+    {
+      "signal": "gated",
+      "rate": 48000,
+      "channels": 2,
+      "input_blocks": 8,
+      "coded_blocks": 9,
+      "coded_bytes": 11893,
+      "quality": {
+        "scalars": 16384,
+        "snr_db": 55.29446674838984,
+        "peak_abs": 0.005577266216278076
+      },
+      "crossread": {
+        "scalars": 18432,
+        "snr_db": 129.62736620976733,
+        "peak_abs": 3.5762786865234375e-07
+      },
+      "asc": "1190",
+      "packet_sequence_sha256": "26919134e6f5ad2c58a5201376e483c28ecca8d14792f62aec8cee16dcbdb6fd",
+      "reference_sha256": "cf3d2fddcaea1b894c085aa0c666bf5acb06287bd8b28c542d0ef77baa81d8d7"
+    },
+    {
+      "signal": "noise",
+      "rate": 44100,
+      "channels": 1,
+      "input_blocks": 8,
+      "coded_blocks": 9,
+      "coded_bytes": 5914,
+      "quality": {
+        "scalars": 8192,
+        "snr_db": 28.028951194373995,
+        "peak_abs": 0.03104013780830428
+      },
+      "crossread": {
+        "scalars": 9216,
+        "snr_db": 133.56645497388888,
+        "peak_abs": 1.7881393432617188e-07
+      },
+      "asc": "1208",
+      "packet_sequence_sha256": "34cdaebbd4cad021d89916a5fe7ac699af8fd65c6e840aa2254a3bf0111db621",
+      "reference_sha256": "e07969c33e7ca4a6d6d0f6796138ae6b1fdefa8308e87f6d222f7d7ed0b7ddbf"
+    },
+    {
+      "signal": "noise",
+      "rate": 48000,
+      "channels": 2,
+      "input_blocks": 8,
+      "coded_blocks": 9,
+      "coded_bytes": 11096,
+      "quality": {
+        "scalars": 16384,
+        "snr_db": 25.72306691201829,
+        "peak_abs": 0.04515847563743591
+      },
+      "crossread": {
+        "scalars": 18432,
+        "snr_db": 134.0487013463215,
+        "peak_abs": 1.7881393432617188e-07
+      },
+      "asc": "1190",
+      "packet_sequence_sha256": "11686602eb28f782ee39e61a08c9aae72b222235da8a17081a0618ecc384b221",
+      "reference_sha256": "68d4eebda2dd38c62287ebd7bca5b4882656e139e6fe94f4b6e624980fe5d843"
+    }
+  ],
+  "rejected": [
+    "partial",
+    "nonfinite",
+    "out_of_range",
+    "bad_rate"
+  ]
+}

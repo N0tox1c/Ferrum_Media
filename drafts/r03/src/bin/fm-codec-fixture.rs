@@ -342,13 +342,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let input=read_bound(fm_r03_draft::wavpack26::MAX_CODED)?;
         return fm_r03_draft::wavpack26::fixture(&args[0],rate,channels,pts,&input);
     }
-    if args.len()==5&&matches!(args[0].as_str(),"h264-b2-decode60"|"h264-b4-decode67"|"h264-b4-implicit68"|"h264-b4-weighted-pb69"|"h264-bpyramid-strict70"|"h264-bpyramid-sliding73") {
+    if args.len()==5&&matches!(args[0].as_str(),"h264-b2-decode60"|"h264-b4-decode67"|"h264-b4-implicit68"|"h264-b4-weighted-pb69"|"h264-bpyramid-strict70"|"h264-bpyramid-sliding73"|"h264-bpyramid-normal74") {
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad B-picture width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad B-picture height"))?;
         let profile=args[3].parse::<u16>().map_err(|_|invalid("bad AVC profile"))?;
         let count=args[4].parse::<usize>().map_err(|_|invalid("bad B-picture count"))?;
         let input=read_bound(16*1024*1024)?;
-        return fm_r03_draft::h264_b2_decode60::fixture_decode_pyramid(w,h,profile,count,&input,if matches!(args[0].as_str(),"h264-b2-decode60"|"h264-bpyramid-strict70"|"h264-bpyramid-sliding73"){2}else{4},matches!(args[0].as_str(),"h264-b4-implicit68"|"h264-b4-weighted-pb69"|"h264-bpyramid-sliding73"),args[0]=="h264-b4-weighted-pb69",matches!(args[0].as_str(),"h264-bpyramid-strict70"|"h264-bpyramid-sliding73"),args[0]=="h264-bpyramid-sliding73");
+        return fm_r03_draft::h264_b2_decode60::fixture_decode_normal(w,h,profile,count,&input,if matches!(args[0].as_str(),"h264-b2-decode60"|"h264-bpyramid-strict70"|"h264-bpyramid-sliding73"|"h264-bpyramid-normal74"){2}else{4},matches!(args[0].as_str(),"h264-b4-implicit68"|"h264-b4-weighted-pb69"|"h264-bpyramid-sliding73"),args[0]=="h264-b4-weighted-pb69",matches!(args[0].as_str(),"h264-bpyramid-strict70"|"h264-bpyramid-sliding73"|"h264-bpyramid-normal74"),args[0]=="h264-bpyramid-sliding73",args[0]=="h264-bpyramid-normal74");
     }
 
     if args.len()==5&&args[0]=="h264-b-decode" {
@@ -709,12 +709,12 @@ fn run(args:&[String])->Result<Vec<u8>> {
           else if args[0]=="vp9-sequence-decode-44412"{fm_r03_draft::vp9_sequence12::fixture_decode_chroma(w,h,n,&input,fm_core::layout::PixelId::Yuv444p12Le)}
           else{fm_r03_draft::vp9_sequence12::fixture_decode(w,h,n,&input)};
     }
-    if args.len()==5&&args[0]=="dolby-encode"{
+    if args.len()==5&&matches!(args[0].as_str(),"dolby-encode"|"dolby-surround-encode"){
         let rate=args[2].parse::<u32>().map_err(|_|invalid("bad rate"))?;
         let channels=args[3].parse::<u16>().map_err(|_|invalid("bad channels"))?;
         let pts=args[4].parse::<i64>().map_err(|_|invalid("bad PTS"))?;
         let input=read_bound(16*1024*1024)?;
-        return fm_r03_draft::dolby12::fixture_encode(&args[1],rate,channels,pts,&input);
+        return if args[0]=="dolby-surround-encode"{fm_r03_draft::dolby12::fixture_surround(&args[1],rate,channels,pts,&input)}else{fm_r03_draft::dolby12::fixture_encode(&args[1],rate,channels,pts,&input)};
     }
     if (args.len()==1||args.len()==2)&&args[0]=="h264-parse"{
         use fm_r03_draft::h264_parser12::AccessUnit;
@@ -925,6 +925,18 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad SND1 channels"))?;
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad SND1 PTS"))?;
         return fm_r03_draft::ws_snd1_71::fixture(rate,channels,pts,&read_bound(fm_r03_draft::ws_snd1_71::MAX_FIXTURE_BYTES)?);
+    }
+    if args.len()==4&&args[0]=="xmd-decode74"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad XMD rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad XMD channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad XMD PTS"))?;
+        return fm_r03_draft::adpcm_xmd74::fixture(rate,channels,pts,&read_bound(fm_r03_draft::adpcm_xmd74::MAX_FIXTURE_BYTES)?);
+    }
+    if args.len()==4&&args[0]=="radp-decode74"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad RADP rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad RADP channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad RADP PTS"))?;
+        return fm_r03_draft::adpcm_ima_rad74::fixture(rate,channels,pts,&read_bound(fm_r03_draft::adpcm_ima_rad74::MAX_FIXTURE_BYTES)?);
     }
     if args.len()==4&&args[0]=="xan-dpcm-decode70"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad Xan rate"))?;
@@ -1376,6 +1388,15 @@ fn run(args:&[String])->Result<Vec<u8>> {
     if args.len()==2&&args[0]=="adx-parse70"{
         let chunk=args[1].parse().map_err(|_|invalid("bad ADX parser chunk"))?;
         return fm_r03_draft::adx_parser70::fixture(chunk,&read_bound(16<<20)?);
+    }
+    if args.len()==3&&args[0]=="g729-parse74"{
+        let rate=args[1].parse().map_err(|_|invalid("bad G.729 bitrate"))?;
+        let chunk=args[2].parse().map_err(|_|invalid("bad G.729 parser chunk"))?;
+        return fm_r03_draft::g729_parser74::fixture(rate,chunk,&read_bound(16<<20)?);
+    }
+    if args.len()==3&&args[0]=="ffv1-parse74"{
+        let cfg=fm_r03_draft::ffv1_parser74::Config{slices:args[1].parse().map_err(|_|invalid("bad FFV1 slice count"))?,ec:match args[2].as_str(){"0"=>false,"1"=>true,_=>return Err(invalid("bad FFV1 EC"))}};
+        return fm_r03_draft::ffv1_parser74::fixture(cfg,&read_bound(16<<20)?);
     }
     if args.len()==2&&args[0]=="g723-parse70"{
         let chunk=args[1].parse().map_err(|_|invalid("bad G.723.1 parser chunk"))?;

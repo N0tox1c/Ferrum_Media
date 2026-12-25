@@ -1,0 +1,61 @@
+--- a/src/encoder.rs
++++ b/src/encoder.rs
+@@ -612,9 +612,21 @@
+     Ok(out)
+ }
+ 
++/// 384 kb/s, 44.1 kHz, six-block syncframes: 835 + 45/49 16-bit words.
++/// The phase is measured from the first audio frame, not input PTS.
++pub(crate) fn cbr_44100_384_frame_bytes(frame_index: u64) -> usize {
++    let i = frame_index % 49;
++    1670 + 2 * ((((i + 1) * 45) / 49 - (i * 45) / 49) as usize)
++}
++
+ impl Ac3Encoder {
+     fn emit_syncframe(&mut self) -> Result<()> {
+         let n_per = SAMPLES_PER_FRAME as usize;
++        // Select the real Table 5.18 word count before bit allocation and CRC.
++        if self.fscod == 1 && (self.frmsizecod & !1) == 28 {
++            self.frame_bytes = cbr_44100_384_frame_bytes((self.pts as u64) / n_per as u64);
++            self.frmsizecod = 28 + u8::from(self.frame_bytes == 1672);
++        }
+         let total_chans = self.channels + usize::from(self.lfeon);
+         let lfe_idx = self.channels; // index into pending_samples / delay_line for LFE
+                                      // Run the 6-block MDCT pipeline per channel and stash coefficient
+@@ -1152,6 +1164,17 @@
+         // fits inside the 192 kbps budget for 2/0 stereo and recovers a
+         // large SNR margin on non-steady-state signals.
+         let exp_strategies: [u8; BLOCKS_PER_FRAME] = [1, 0, 0, 1, 0, 0];
++        // A transmitted exponent bounds every coefficient in the blocks
++        // sharing it, not just the first block's coefficient. Otherwise a
++        // rotating line spectrum clips at +/-1 on reused exponents.
++        // Entries past each channel's coded bandwidth remain unused.
++        for channel in &mut exps {
++            for group in channel.chunks_exact_mut(3) {
++                for bin in 0..N_COEFFS {
++                    group[0][bin] = group[0][bin].min(group[1][bin]).min(group[2][bin]);
++                }
++            }
++        }
+         // Pre-process the D15 exponents: clamp absexp to 4-bit range and
+         // clamp each forward delta to ±2. The output is a legal D15
+         // sequence the decoder will replay verbatim.
+--- a/src/eac3/encoder.rs
++++ b/src/eac3/encoder.rs
+@@ -1582,10 +1582,15 @@
+         let mut payload = Vec::<u8>::with_capacity(self.layout_total_frame_bytes());
+         // Snapshot the layout once so we don't borrow self while
+         // calling emit_substream.
+-        let substreams: Vec<SubstreamLayout> = match &self.layout {
++        let mut substreams: Vec<SubstreamLayout> = match &self.layout {
+             Layout::Indep(s) => vec![s.clone()],
+             Layout::Pair { indep, dep } => vec![indep.clone(), dep.clone()],
+         };
++        // The independent six-block 384 kb/s profile also needs fractional
++        // 16-bit word cadence at 44.1 kHz. Set its bit budget and frmsiz together.
++        if self.fscod == 1 && n_per == 1536 && substreams.len() == 1 && substreams[0].kbps == 384 {
++            substreams[0].frame_bytes = crate::encoder::cbr_44100_384_frame_bytes(self.frames_emitted);
++        }
+         for (sub_idx, sub) in substreams.iter().enumerate() {
+             let bytes = self.emit_substream(sub_idx, sub, &frame_pcm)?;
+             payload.extend_from_slice(&bytes);
