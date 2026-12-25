@@ -256,6 +256,21 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let input=read_bound(fm_r03_draft::dts28::MAX_CODED)?;
         return fm_r03_draft::dts28::fixture(rate,channels,pts,&input);
     }
+    if args.len()==6&&args[0]=="ape-profile49-decode"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad APE rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad APE channels"))?;
+        let bits=args[3].parse::<u16>().map_err(|_|invalid("bad APE width"))?;
+        let level=args[4].parse::<u16>().map_err(|_|invalid("bad APE compression level"))?;
+        let pts=args[5].parse::<i64>().map_err(|_|invalid("bad APE PTS"))?;
+        return fm_r03_draft::ape27::fixture_profile(rate,channels,bits,level,pts,&read_bound(fm_r03_draft::ape27::MAX_CODED)?);
+    }
+    if args.len()==5&&args[0]=="ape-fixture49-file"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad APE rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad APE channels"))?;
+        let bits=args[3].parse::<u16>().map_err(|_|invalid("bad APE width"))?;
+        let level=args[4].parse::<u16>().map_err(|_|invalid("bad APE compression level"))?;
+        return fm_r03_draft::ape27::fixture_file(rate,channels,bits,level,&read_bound(6*fm_r03_draft::ape27::MAX_FRAMES)?);
+    }
     if args.len()==4&&args[0]=="ape-decode"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad APE rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad APE channels"))?;
@@ -619,6 +634,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let pts=args[3].parse().map_err(|_|invalid("bad PTS"))?;
         return fm_r03_draft::psx_encode35::fixture(rate,channels,pts,&read_bound(114688)?);
     }
+    if args.len()==5&&args[0]=="ea-decode49"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad EA rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad EA channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad EA PTS"))?;
+        let packet=args[4].parse::<usize>().map_err(|_|invalid("bad EA packet size"))?;
+        return fm_r03_draft::adpcm_ea49::fixture(rate,channels,pts,packet,&read_bound(fm_r03_draft::adpcm_ea49::MAX_FIXTURE_BYTES)?);
+    }
     if args.len()==6&&args[0]=="ea-r-decode48"{
         let mode=args[1].parse::<u8>().map_err(|_|invalid("bad EA R mode"))?;
         let rate=args[2].parse::<u32>().map_err(|_|invalid("bad EA R rate"))?;
@@ -978,6 +1000,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let input=read_bound(if encode{fm_r03_draft::prores444_48::MAX_RAW}else{fm_r03_draft::prores444_48::MAX_PACKET})?;
         return fm_r03_draft::prores444_48::fixture(encode,w,h,&input);
     }
+    if args.len()==3&&matches!(args[0].as_str(),"prores-alpha-encode49"|"prores-alpha-decode49"){
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad ProRes width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad ProRes height"))?;
+        let encode=args[0]=="prores-alpha-encode49";
+        let input=read_bound(if encode{fm_r03_draft::prores_alpha49::MAX_RAW}else{fm_r03_draft::prores_alpha49::MAX_PACKET})?;
+        return fm_r03_draft::prores_alpha49::fixture(encode,w,h,&input);
+    }
     if args.len()==5&&args[0]=="flac-parse"{
         let rate=args[1].parse().map_err(|_|invalid("bad FLAC rate"))?;
         let channels=args[2].parse().map_err(|_|invalid("bad FLAC channels"))?;
@@ -1235,6 +1264,12 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
         return fm_r03_draft::smc42::fixture(args[0]=="smc-encode42",w,h,&read_bound(1024+256*256*3)?)
     }
+    if args.len()==4 && matches!(args[0].as_str(),"utvideo-decode49"|"utvideo-encode49"){
+        let format=match args[1].as_str(){"420"=>fm_core::layout::PixelId::Yuv420p8,"422"=>fm_core::layout::PixelId::Yuv422p8,"444"=>fm_core::layout::PixelId::Yuv444p8,_=>return Err(invalid("bad UtVideo format"))};
+        let w=args[2].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[3].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        return fm_r03_draft::utvideo49::fixture(args[0]=="utvideo-encode49",format,w,h,&read_bound(20+784+12*512*288)?)
+    }
     if args.len()==4 && matches!(args[0].as_str(),"ffvhuff-decode48"|"ffvhuff-encode48"){
         let format=match args[1].as_str(){"420"=>fm_core::layout::PixelId::Yuv420p10Le,"422"=>fm_core::layout::PixelId::Yuv422p10Le,"444"=>fm_core::layout::PixelId::Yuv444p8,_=>return Err(invalid("bad FFVHuff planar format"))};
         let w=args[2].parse::<u32>().map_err(|_|invalid("bad video width"))?;
@@ -1331,6 +1366,11 @@ fn run(args:&[String])->Result<Vec<u8>> {
                 return Ok(packet.payload().as_slice().to_vec())
             }
         }
+    }
+    if args.len()==3 && args[0]=="pgs-decode49" {
+        let pts=args[1].parse::<i64>().map_err(|_|invalid("bad PGS PTS"))?;
+        let duration=args[2].parse::<i64>().map_err(|_|invalid("bad PGS duration"))?;
+        return fm_r03_draft::pgs_decode49::fixture(pts,duration,&read_bound(512<<10)?);
     }
     if args.len()==4 && matches!(args[0].as_str(),"subtitle-encode"|"subtitle-decode") {
         let pts=args[2].parse::<i64>().map_err(|_|invalid("bad subtitle PTS"))?;

@@ -1,0 +1,131 @@
+{
+  "status": "PASS_BOUNDED",
+  "candidate_sha256": "3fe22cb881578a97a1fec9885b8e0caf3a64f6b25ae06d49a2448b22e34ef9b4",
+  "reference_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "reference_ffprobe_sha256": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "reference_version": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "passed": 15,
+  "cases": [
+    {
+      "filter": "chomp",
+      "case": 0,
+      "input_bytes": 1,
+      "output_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "filter": "chomp",
+      "case": 1,
+      "input_bytes": 256,
+      "output_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "filter": "chomp",
+      "case": 2,
+      "input_bytes": 1,
+      "output_bytes": 1,
+      "sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a"
+    },
+    {
+      "filter": "chomp",
+      "case": 3,
+      "input_bytes": 6,
+      "output_bytes": 4,
+      "sha256": "b3b19812dd51ef044f7e0016ff19a634d1812d051595aa55426dc6e91b310e93"
+    },
+    {
+      "filter": "chomp",
+      "case": 4,
+      "input_bytes": 256,
+      "output_bytes": 256,
+      "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880"
+    },
+    {
+      "filter": "chomp",
+      "case": 5,
+      "input_bytes": 456,
+      "output_bytes": 256,
+      "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880"
+    },
+    {
+      "filter": "chomp",
+      "case": 6,
+      "input_bytes": 1024,
+      "output_bytes": 1019,
+      "sha256": "3b835c86267d0a1972da2eb59e86394df138b69bd695e73c57ca120e404f6eab"
+    },
+    {
+      "filter": "remove_extra",
+      "size": 32,
+      "frequency": "all",
+      "prefixed": 4,
+      "packets": 7,
+      "output_bytes": 847,
+      "sha256": "f9eb59066dfbe34af88d5de21fa6af4df7ac9d660690080c5da8c7c6297edc49"
+    },
+    {
+      "filter": "remove_extra",
+      "size": 32,
+      "frequency": "keyframe",
+      "prefixed": 4,
+      "packets": 7,
+      "output_bytes": 847,
+      "sha256": "f9eb59066dfbe34af88d5de21fa6af4df7ac9d660690080c5da8c7c6297edc49"
+    },
+    {
+      "filter": "remove_extra",
+      "size": 32,
+      "frequency": "all",
+      "prefixed": 0,
+      "packets": 7,
+      "output_bytes": 847,
+      "sha256": "f9eb59066dfbe34af88d5de21fa6af4df7ac9d660690080c5da8c7c6297edc49"
+    },
+    {
+      "filter": "remove_extra",
+      "size": 32,
+      "frequency": "keyframe",
+      "prefixed": 0,
+      "packets": 7,
+      "output_bytes": 847,
+      "sha256": "f9eb59066dfbe34af88d5de21fa6af4df7ac9d660690080c5da8c7c6297edc49"
+    },
+    {
+      "filter": "remove_extra",
+      "size": 48,
+      "frequency": "all",
+      "prefixed": 3,
+      "packets": 7,
+      "output_bytes": 2149,
+      "sha256": "be37bc6ba4fb1c0729c21d15033ca41f7d685b5827e3ed3c73cb6901fdf878ae"
+    },
+    {
+      "filter": "remove_extra",
+      "size": 48,
+      "frequency": "keyframe",
+      "prefixed": 3,
+      "packets": 7,
+      "output_bytes": 2149,
+      "sha256": "be37bc6ba4fb1c0729c21d15033ca41f7d685b5827e3ed3c73cb6901fdf878ae"
+    },
+    {
+      "filter": "remove_extra",
+      "size": 48,
+      "frequency": "all",
+      "prefixed": 0,
+      "packets": 7,
+      "output_bytes": 2149,
+      "sha256": "be37bc6ba4fb1c0729c21d15033ca41f7d685b5827e3ed3c73cb6901fdf878ae"
+    },
+    {
+      "filter": "remove_extra",
+      "size": 48,
+      "frequency": "keyframe",
+      "prefixed": 0,
+      "packets": 7,
+      "output_bytes": 2149,
+      "sha256": "be37bc6ba4fb1c0729c21d15033ca41f7d685b5827e3ed3c73cb6901fdf878ae"
+    }
+  ]
+}

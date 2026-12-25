@@ -1,0 +1,154 @@
+{
+  "tests": 568,
+  "checkers": 35,
+  "counts": {
+    "pgs_merge48": [
+      3,
+      10
+    ],
+    "ffv1_v3_grid2_rgb24_47": [
+      10,
+      68
+    ],
+    "prores_alpha49": [
+      6,
+      12
+    ],
+    "wavpack26": [
+      150,
+      8
+    ],
+    "utvideo49": [
+      36,
+      36
+    ],
+    "dvdsub_parser41": [
+      24,
+      7
+    ],
+    "cunning46": [
+      60,
+      48
+    ],
+    "alac24_17": [
+      6,
+      0
+    ],
+    "pgs_decode49": [
+      3,
+      12
+    ],
+    "dvbsub_parser42": [
+      18,
+      10
+    ],
+    "xas44": [
+      108,
+      60
+    ],
+    "ffvhuff10_45": [
+      20,
+      22
+    ],
+    "ape_profiles49": [
+      300,
+      540
+    ],
+    "prores31": [
+      6,
+      11
+    ],
+    "dat445": [
+      48,
+      54
+    ],
+    "huffyuv43": [
+      16,
+      9
+    ],
+    "flac32_19": [
+      8,
+      0
+    ],
+    "flac24_17": [
+      8,
+      0
+    ],
+    "ffvhuff_pred48": [
+      30,
+      32
+    ],
+    "prores444_48": [
+      6,
+      11
+    ],
+    "zmbv46": [
+      12,
+      8
+    ],
+    "ea_r48": [
+      144,
+      504
+    ],
+    "older_sub44": [
+      21,
+      35
+    ],
+    "ffv1_v3_grid2_rgba_47": [
+      10,
+      68
+    ],
+    "wavpack_float46": [
+      44,
+      320
+    ],
+    "legacy_sub43": [
+      21,
+      33
+    ],
+    "ape27": [
+      6,
+      4
+    ],
+    "sbpro47": [
+      90,
+      144
+    ],
+    "ffvhuff44": [
+      30,
+      30
+    ],
+    "packet_bsf25": [
+      15,
+      0
+    ],
+    "adpcm_ea42": [
+      192,
+      96
+    ],
+    "wavpack_float_low48": [
+      400,
+      320
+    ],
+    "prores_bsf32": [
+      33,
+      6
+    ],
+    "ffv1_11": [
+      10,
+      0
+    ],
+    "ea49": [
+      48,
+      144
+    ]
+  },
+  "positive": 1942,
+  "reject": 2662,
+  "registered": 351,
+  "unique_native": 265,
+  "parsers": 25,
+  "bsfs": 28,
+  "manifest_sha256": "4f77586130bd9847b8dc231ff247156149334f1d7a5e84387924de2625a8c1db",
+  "candidate": "ce4b111a75d8e251710784dd67b0461295247a0a0f59372f68b8532ec8876e06"
+}

@@ -1,0 +1,99 @@
+{
+  "profile": "AV1 Main bounded low-delay 25-fps sequence encoder",
+  "passed": 8,
+  "binaries": {
+    "candidate": "3fe22cb881578a97a1fec9885b8e0caf3a64f6b25ae06d49a2448b22e34ef9b4",
+    "ffmpeg": "6b3bba63212e6ae3632a617609e80ecb31cea45e617e2f94cf6a50d496f1a662",
+    "ffprobe": "4da69380320160561dc58818162fade986acf1ba6b73a6d91a12e7be37bf4678"
+  },
+  "cases": [
+    {
+      "result": "PASS",
+      "shape": [
+        16,
+        16
+      ],
+      "frames": 32,
+      "key_frames": 4,
+      "inter_frames": 28,
+      "sequence_headers": 4,
+      "sample_values": 12288,
+      "peak": 5,
+      "rms": 0.9324080467397308,
+      "coded_bytes": 1507,
+      "source_sha256": "5f4bd1df11ac5143dbe39b1d668c5bdc5db6e7ebcd8099d9619da2a719da7743",
+      "coded_sha256": "3084296336b64eeef7d59b5aa4805d47a0a9afb1e1ae6717642b61be34171a4d",
+      "decoded_sha256": "4711751358ac4fb2ce45c18c6229c730ca8170257a8e4f048a91bc9b977fb3ab"
+    },
+    {
+      "result": "PASS",
+      "shape": [
+        34,
+        18
+      ],
+      "frames": 6,
+      "key_frames": 1,
+      "inter_frames": 5,
+      "sequence_headers": 1,
+      "sample_values": 5508,
+      "peak": 9,
+      "rms": 0.8942850911513778,
+      "coded_bytes": 468,
+      "source_sha256": "75ad6d82b15db9c7c57e716af19e9d8631a2838aadeb438dc381d29fb5711755",
+      "coded_sha256": "252dad877c4197b58adc8204bfde865408d13a80618926dd0440ed1c16f84518",
+      "decoded_sha256": "41fc57ac2ea2faacf8a26cd6215488a7ace72db0d856bff604b1f7af7c026d1c"
+    },
+    {
+      "result": "PASS",
+      "shape": [
+        96,
+        64
+      ],
+      "frames": 12,
+      "key_frames": 2,
+      "inter_frames": 10,
+      "sequence_headers": 2,
+      "sample_values": 110592,
+      "peak": 16,
+      "rms": 1.4881682769773892,
+      "coded_bytes": 22119,
+      "source_sha256": "9a10929790177ead1c266db52b6d834c54108e65fd35ba84bd4aca1df0f55002",
+      "coded_sha256": "624123a876f3f7dc322a38f95b22be73eff801e8466bfa14ddf38a94fdbd87df",
+      "decoded_sha256": "ce30c138cddbaff4da8324a88e7694b58d214f4a931bbfff70166922e1d75545"
+    },
+    {
+      "result": "PASS",
+      "shape": [
+        320,
+        240
+      ],
+      "frames": 4,
+      "key_frames": 1,
+      "inter_frames": 3,
+      "sequence_headers": 1,
+      "sample_values": 460800,
+      "peak": 15,
+      "rms": 1.4237674372164077,
+      "coded_bytes": 89715,
+      "source_sha256": "77b08d999f252b55623adb3146dded44ecea01fa49d76709e3d7690a64e3d8ac",
+      "coded_sha256": "21a76f702aebf4ce342da5e973d2da9a200276b36ddb4312dbb7b3b0bfad237a",
+      "decoded_sha256": "c7add62bb87c039802f7d4b0b521905ed15e4cadfe0b6398b4e0d445f4415f8b"
+    },
+    {
+      "result": "PASS",
+      "reject": "odd"
+    },
+    {
+      "result": "PASS",
+      "reject": "frame-cap"
+    },
+    {
+      "result": "PASS",
+      "reject": "extent"
+    },
+    {
+      "result": "PASS",
+      "reject": "geometry-cap"
+    }
+  ]
+}

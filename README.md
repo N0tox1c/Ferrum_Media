@@ -791,3 +791,16 @@ debug/release each 560/560 Rust tests, 13,144/13,144 checks
 (5,111 grouped + 8,033 rejections); independent review PASS in scoped
 checks. Full R03 OPEN.
 See [Wave48 report](docs/reports/R03_PREPARATION_48.md).
+
+### R03 mainstream and professional codec wave 49 (isolated)
+
+264 mapped FFmpeg codec directions / 351 registered native profiles
+(265 distinct native directions including PSX E extension), 25 parser
+and 28 BSF registrations. Added UtVideo single-slice YUV8 D/E, classic
+EA ADPCM D, PGS grayscale bitmap D (+4 directions), APE3990 all five
+compression modes and 8/16/24-bit D, and ProRes 4444 alpha16 D/E.
+No dependency lock or patch change, MP4 clip draft preserved. Linux
+debug/release each 568/568 Rust tests, 14,281/14,281 checks
+(5,504 grouped + 8,777 rejections); independent review PASS in scoped
+checks. Full R03 OPEN.
+See [Wave49 report](docs/reports/R03_PREPARATION_49.md).

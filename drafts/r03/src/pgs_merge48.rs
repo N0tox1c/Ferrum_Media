@@ -44,6 +44,15 @@ fn inspect(b:&[u8],stage:Stage,prior:Option<Layout>)->Result<(Stage,Option<Layou
   _=>Err(bad())
  }
 }
+/// Validate the same complete segment-list profile without staging copies.
+pub(crate) fn validate_display_set(mut b:&[u8])->Result<()> {
+ if b.is_empty()||b.len()>CAP{return Err(bad())}
+ let mut stage=Stage::Start;let mut layout=None;
+ loop{let h=b.get(..3).ok_or_else(bad)?;let n=usize::from(u16be(&h[1..3]))+3;let seg=b.get(..n).ok_or_else(bad)?;
+  (stage,layout)=inspect(seg,stage,layout)?;b=&b[n..];
+  if stage==Stage::Start{return if b.is_empty(){Ok(())}else{Err(bad())}}
+ }
+}
 pub struct Merge{budget:MemoryBudget,stream:StreamId,epoch:Epoch,closed:bool,parts:Vec<Packet>,bytes:usize,stage:Stage,layout:Option<Layout>}
 impl Merge{
  pub fn new(budget:MemoryBudget,stream:StreamId,epoch:Epoch)->Self{Self{budget,stream,epoch,closed:false,parts:vec![],bytes:0,stage:Stage::Start,layout:None}}

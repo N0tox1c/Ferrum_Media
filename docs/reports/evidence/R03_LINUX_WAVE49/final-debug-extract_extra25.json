@@ -1,0 +1,100 @@
+{
+  "profile": "avc-hevc-single-slice-annexb-extract-extradata",
+  "binary_sha256": {
+    "candidate": "1856fa6328a090c6e122ae6b91243c3c28f2a0edb814dffee0d5022506c849ac",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+    "producer": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+  },
+  "positive_cases": [
+    {
+      "codec": "h264",
+      "aud": 0,
+      "mode": "keep",
+      "packets": 7,
+      "configuration_packets": 3,
+      "payload_bytes": 5900,
+      "configuration_bytes": 114,
+      "bitstream_sha": "a9d1a5ec18bfb4c38399a9c191469e4ac08e9dff69c05f82495f730c21e65687",
+      "framehash_sha": "8e54b9bfe354db66cea08d4c57df5346e8f6f4617c8467c4b904927de6db3747"
+    },
+    {
+      "codec": "h264",
+      "aud": 0,
+      "mode": "remove",
+      "packets": 7,
+      "configuration_packets": 3,
+      "payload_bytes": 5792,
+      "configuration_bytes": 114,
+      "bitstream_sha": "a9d1a5ec18bfb4c38399a9c191469e4ac08e9dff69c05f82495f730c21e65687",
+      "framehash_sha": "4d1e4f325d64553d97aa3eaf4b704346bb8a4721733dc141602506a89d07af00"
+    },
+    {
+      "codec": "h264",
+      "aud": 1,
+      "mode": "keep",
+      "packets": 7,
+      "configuration_packets": 3,
+      "payload_bytes": 5938,
+      "configuration_bytes": 114,
+      "bitstream_sha": "f72deeb1de499a6860be849317d0a38dc1171d1a4970204926b4a0454118c232",
+      "framehash_sha": "2936789ef2b34627cba5d05bebd7843d8f07be1eeca86627a668fb880997772b"
+    },
+    {
+      "codec": "h264",
+      "aud": 1,
+      "mode": "remove",
+      "packets": 7,
+      "configuration_packets": 3,
+      "payload_bytes": 5830,
+      "configuration_bytes": 114,
+      "bitstream_sha": "f72deeb1de499a6860be849317d0a38dc1171d1a4970204926b4a0454118c232",
+      "framehash_sha": "66fc2ba01effe8d49e4d40b5e8bcb035170593bdbdf4f9f8ec7ad7ed779063f1"
+    },
+    {
+      "codec": "hevc",
+      "aud": 0,
+      "mode": "keep",
+      "packets": 7,
+      "configuration_packets": 3,
+      "payload_bytes": 11216,
+      "configuration_bytes": 255,
+      "bitstream_sha": "867d287c1f3a2d28f84de4f7c39bae3ad571cc4b21fae2f88b6354afbf830183",
+      "framehash_sha": "9d5ca6027fd82cdead5a3457ad8c243c0c6a93fa9bfedde780998c5da432a908"
+    },
+    {
+      "codec": "hevc",
+      "aud": 0,
+      "mode": "remove",
+      "packets": 7,
+      "configuration_packets": 3,
+      "payload_bytes": 10970,
+      "configuration_bytes": 255,
+      "bitstream_sha": "867d287c1f3a2d28f84de4f7c39bae3ad571cc4b21fae2f88b6354afbf830183",
+      "framehash_sha": "bc3761db21b2814463a5b55c4c8145d02fd7fc314f53c7dbe325f6067b0999e3"
+    },
+    {
+      "codec": "hevc",
+      "aud": 1,
+      "mode": "keep",
+      "packets": 7,
+      "configuration_packets": 3,
+      "payload_bytes": 11252,
+      "configuration_bytes": 255,
+      "bitstream_sha": "3fa9f567242f62074680f4ac483153af606b0f9c070ba97747d601eff2476f5d",
+      "framehash_sha": "eedddcf46e2fe4ed4f16f1adf485f4a6c103b9874af3308a368126f823741228"
+    },
+    {
+      "codec": "hevc",
+      "aud": 1,
+      "mode": "remove",
+      "packets": 7,
+      "configuration_packets": 3,
+      "payload_bytes": 11006,
+      "configuration_bytes": 255,
+      "bitstream_sha": "3fa9f567242f62074680f4ac483153af606b0f9c070ba97747d601eff2476f5d",
+      "framehash_sha": "3da78ef87440d537a9eef2b14803408e0e0afe8f7c91fc77e3f950367e420fb5"
+    }
+  ],
+  "negative_cases": 16
+}
