@@ -130,12 +130,9 @@ impl AacEncoder {
     /// two long-window scalefactor bands for the supported sample clocks.
     /// The caller changes the generated SCE header to the LFE element ID.
     pub fn new_lfe(sample_rate: u32) -> Result<Self, AacError> {
-        if !matches!(sample_rate, 32_000 | 44_100 | 48_000) {
-            return Err(AacError::UnsupportedSampleRate(sample_rate));
-        }
         let mut e = Self::new(sample_rate, 1, 64_000)?;
         let bins = (2 * 120 * FRAME + sample_rate as usize / 2) / sample_rate as usize;
-        e.lfe_bins = Some(bins);
+        e.lfe_bins = Some(bins.min(e.frame.offsets[2]));
         e.frame.offsets = &e.frame.offsets[..3];
         Ok(e)
     }

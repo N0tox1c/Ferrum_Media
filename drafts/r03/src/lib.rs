@@ -47,6 +47,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     wady_60::register(&mut b,budget)?;
     sol_61::register(&mut b,budget)?;
     qoa68::register(&mut b,budget)?;
+    ws_snd1_71::register(&mut b,budget)?;
     xan_dpcm70::register(&mut b,budget)?;
     gremlin_66::register(&mut b,budget)?;
     derf_58::register(&mut b,budget)?;
@@ -110,6 +111,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     h264_sequence11::register(&mut b,budget)?;
     h264_high_encode55::register(&mut b,budget)?;
     h264_main_b2_gop59::register(&mut b,budget)?;
+    h264_main_bpyramid71::register(&mut b,budget)?;
     h264_high_b2_gop58::register(&mut b,budget)?;
     h264_main_b2_encode57::register(&mut b,budget)?;
     h264_b_encode56::register(&mut b,budget)?;
@@ -215,6 +217,7 @@ pub mod h264_b_encode56;
 pub mod h264_main_b2_encode57;
 pub mod h264_high_b2_gop58;
 pub mod h264_main_b2_gop59;
+pub mod h264_main_bpyramid71;
 pub mod opus_encode11;
 pub mod vp8_decode11;
 pub mod av1_decode11;
@@ -258,6 +261,7 @@ pub mod dfpwm54;
 pub mod wady_60;
 pub mod sol_61;
 pub mod qoa68;
+pub mod ws_snd1_71;
 pub mod xan_dpcm70;
 pub mod gremlin_66;
 pub mod derf_58;
@@ -511,3 +515,5 @@ pub mod bmp_parser69;
 pub mod g723_parser70;
 
 pub mod adx_parser70;
+
+pub mod image_parser71;

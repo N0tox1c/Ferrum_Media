@@ -1,6 +1,6 @@
 //! Fixed AAC-LC encoding profile: 7.35–96 kHz (13 standard AAC-LC sample clocks) mono/stereo F32LE,
-//! and explicitly named 3.0/4.0/5.0-back 32/44.1/48 kHz surround; opt-in 5.1-back/7.1 LFE <=120 Hz.
-//! Exact 1024-sample submissions; 256 kbit/s/channel target, long windows.
+//! and explicitly named 3.0/4.0/5.0-back all 13 indexed sample clocks surround; opt-in 5.1-back/7.1 LFE <=120 Hz.
+//! Exact 1024-sample submissions; 256 kbit/s/channel target (additional high rates up to 480kbit/s/channel), long windows.
 //! Packet clock starts 1024 samples before first input PTS (one priming
 //! frame, explicitly marked SkipSamplesV1); drain adds one trailing overlap packet. The caller must
 //! account for priming in a container; no hidden trim or partial-frame padding.
@@ -28,7 +28,7 @@ fn overflow()->MediaError{MediaError::new(ErrorKind::Overflow,"AAC-LC sample clo
 struct Config{rate:u32,ch:u16,base:TimeBase}
 impl Config{
     fn new(rate:u32,ch:u16)->Option<Self>{
-        if !matches!(rate,7350|8000|11025|12000|16000|22050|24000|32000|44100|48000|64000|88200|96000)||!matches!(ch,1|2|3|4|5|6|8)||ch>2&&!matches!(rate,32000|44100|48000){return None}
+        if !matches!(rate,7350|8000|11025|12000|16000|22050|24000|32000|44100|48000|64000|88200|96000)||!matches!(ch,1|2|3|4|5|6|8){return None}
         Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?})
     }
     fn asc(self)->[u8;2]{((2u16<<11)|((match self.rate{96000=>0,88200=>1,64000=>2,48000=>3,44100=>4,32000=>5,24000=>6,22050=>7,16000=>8,12000=>9,11025=>10,8000=>11,7350=>12,_=>unreachable!()})<<7)|((if self.ch==8{12}else{self.ch})<<3)).to_be_bytes()}
@@ -102,7 +102,7 @@ impl Surround {
         let mut elements=Vec::new();for (lanes,tag) in layouts{
             let ch=lanes.len() as u16;
             let lfe=c.ch>=6&&lanes==[3];
-            let e=if lfe{AacEncoder::new_lfe(c.rate)}else{AacEncoder::new(c.rate,ch,256000*u32::from(ch))}.map_err(|_|no("AAC surround element setup"))?;
+            let e=if lfe{AacEncoder::new_lfe(c.rate)}else{AacEncoder::new(c.rate,ch,(if c.rate>48000{(c.rate*6).min(480000)}else{256000})*u32::from(ch))}.map_err(|_|no("AAC surround element setup"))?;
             elements.push(Element{e,lanes,tag,lfe});
         }Ok(Self{ch:c.ch as usize,elements})}
     fn emit(&mut self,input:Option<&[f32]>)->Result<Vec<EncodedPacket>>{
@@ -222,11 +222,15 @@ pub fn fixture_encode(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>
     fixture_profile(rate,channels,pts,input)
 }
 pub fn fixture_surround(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{
-    if !matches!(channels,3|4|5){return Err(no("AAC surround fixture shape"))}
+    if !matches!(channels,3|4|5)||!matches!(rate,32000|44100|48000){return Err(no("AAC surround fixture shape"))}
     fixture_profile(rate,channels,pts,input)
 }
 pub fn fixture_lfe(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{
-    if !matches!(channels,6|8){return Err(no("AAC LFE fixture shape"))}
+    if !matches!(channels,6|8)||!matches!(rate,32000|44100|48000){return Err(no("AAC LFE fixture shape"))}
+    fixture_profile(rate,channels,pts,input)
+}
+pub fn fixture_indexed(rate:u32,channels:u16,pts:i64,input:&[u8],lfe:bool)->Result<Vec<u8>>{
+    if if lfe{!matches!(channels,6|8)}else{!matches!(channels,3|4|5)}{return Err(no("AAC indexed surround profile shape"))}
     fixture_profile(rate,channels,pts,input)
 }
 fn fixture_profile(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{
@@ -301,7 +305,7 @@ mod tests{
         assert!(Config::new(48000,6).unwrap().backend().is_ok());
         assert_eq!(Config::new(48000,8).unwrap().asc(),[0x11,0xe0]);
         assert!(Config::new(48000,7).is_none());
-        assert!(Config::new(16000,3).is_none());
+        assert!(Config::new(16000,3).unwrap().backend().is_ok());
     }
     #[test]fn full_blocks_prime_and_drain(){
         let mut data=vec![0u8;BLOCK*4*2];for (i,x) in data.chunks_exact_mut(4).enumerate(){x.copy_from_slice(&(0.4f32*((i as f32)*0.07).sin()).to_le_bytes())}

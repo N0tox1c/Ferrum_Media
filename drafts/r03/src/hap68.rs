@@ -114,11 +114,12 @@ fn color_fit(block:&[[u8;4];16],a:u16,b:u16)->(u32,[u8;8]){
  }
  wire[4..].copy_from_slice(&indices.to_le_bytes());(err,wire)
 }
-fn color_encode(block:&[[u8;4];16])->[u8;8]{
+fn color_encode(block:&[[u8;4];16],fixed_blue:Option<u16>)->[u8;8]{
+ let pack=|v:[u8;4]|{let c=pack565(v);if let Some(b)=fixed_blue{(c&!31)|b}else{c}};
  let mut candidates=Vec::with_capacity(18);
- for pixel in block{let c=pack565(*pixel);if !candidates.contains(&c){candidates.push(c)}}
+ for pixel in block{let c=pack(*pixel);if !candidates.contains(&c){candidates.push(c)}}
  let mut low=[255;4];let mut high=[0;4];for p in block{for c in 0..3{low[c]=low[c].min(p[c]);high[c]=high[c].max(p[c]);}}
- for c in [pack565(low),pack565(high)]{if !candidates.contains(&c){candidates.push(c)}}
+ for c in [pack(low),pack(high)]{if !candidates.contains(&c){candidates.push(c)}}
  let mut best=color_fit(block,candidates[0],candidates[0]);
  for (i,&a) in candidates.iter().enumerate(){for &b in &candidates[..=i]{let q=color_fit(block,a,b);if q.0<best.0{best=q}}}
  // Refine using a least-squares fit for the current palette assignments.
@@ -133,14 +134,14 @@ fn color_encode(block:&[[u8;4];16])->[u8;8]{
   let round=|n:i32|((n+det/2)/det).clamp(0,255)as u8;
   let(mut a,mut b)=([0,0,0,255],[0,0,0,255]);
   for c in 0..3{a[c]=round(bb*ar[c]-ab*br[c]);b[c]=round(aa*br[c]-ab*ar[c]);}
-  let q=color_fit(block,pack565(a),pack565(b));if q.0>=best.0{break}best=q;
+  let q=color_fit(block,pack(a),pack(b));if q.0>=best.0{break}best=q;
  }
  // Refine endpoint channels individually around the best observed pair.
  for _ in 0..2{
   let original=best;
   for i in [0,2]{let a=u16::from_le_bytes([best.1[i],best.1[i+1]]);
    let other=2-i;let b=u16::from_le_bytes([best.1[other],best.1[other+1]]);
-   for (shift,mask) in [(0,31u16),(5,63),(11,31)]{let v=(a>>shift)&mask;for n in [v.saturating_sub(1),(v+1).min(mask)]{let c=(a&!(mask<<shift))|(n<<shift);let q=color_fit(block,c,b);if q.0<best.0{best=q}}}
+   for (shift,mask) in [(0,31u16),(5,63),(11,31)]{if shift==0&&fixed_blue.is_some(){continue}let v=(a>>shift)&mask;for n in [v.saturating_sub(1),(v+1).min(mask)]{let c=(a&!(mask<<shift))|(n<<shift);let q=color_fit(block,c,b);if q.0<best.0{best=q}}}
   }
   if best.0==original.0{break}
  }
@@ -168,7 +169,7 @@ pub fn encode(s:VideoShape,raw:&[u8])->Result<Vec<u8>>{
  for by in 0..bh{for bx in 0..bw{
   let mut block=[[0,0,0,255];16];
   for(i,p)in block.iter_mut().enumerate(){let y=(by*4+i/4).min(h-1);let x=(bx*4+i%4).min(w-1);let at=(y*w+x)*lanes;p[..lanes].copy_from_slice(&raw[at..at+lanes]);}
-  if bc3{out.extend_from_slice(&alpha_encode(&block));}out.extend_from_slice(&color_encode(&block));
+  if bc3{out.extend_from_slice(&alpha_encode(&block));}out.extend_from_slice(&color_encode(&block,None));
  }}
  Ok(out)
 }
@@ -180,4 +181,64 @@ pub fn encode(s:VideoShape,raw:&[u8])->Result<Vec<u8>>{
  for(i,p)in decoded.chunks_exact(4).enumerate(){assert_eq!(p,[255,0,0,if lanes==4&&i%2==1{0}else{255}]);}
  assert!(encode(s,&raw[..raw.len()-1]).is_err());
  }
+}
+
+/// Explicit profile names keep the pre-existing Hap1/Hap5 defaults intact.
+#[derive(Clone,Copy,Debug,Eq,PartialEq)]
+pub enum HapProfile{Q,QAlpha,AlphaOnly}
+impl HapProfile{
+ pub fn parse(name:&str)->Option<Self>{Some(match name{"hap-q"=>Self::Q,"hap-q-alpha"=>Self::QAlpha,"hap-alpha-only"=>Self::AlphaOnly,_=>return None})}
+ pub fn supports(self,s:VideoShape)->bool{
+  s.width<=1280&&s.height<=720&&s.bytes().is_ok()&&s.format==match self{Self::Q=>PixelId::Rgb24,Self::QAlpha=>PixelId::Rgba8,Self::AlphaOnly=>PixelId::Gray8}
+ }
+}
+fn rgb_to_ycocg(p:[u8;4])->(i32,i32,i32){
+ let (r,g,b)=(i32::from(p[0]),i32::from(p[1]),i32::from(p[2]));
+ let y=(r+2*g+b+2)/4;let co=(r-b)/2;let cg=g-y;
+ (y,co,cg)
+}
+fn q_block(block:&[[u8;4];16])->[u8;16]{
+ let mut max_chroma=0;
+ let transformed=block.map(rgb_to_ycocg);
+ for (_,co,cg) in transformed{max_chroma=max_chroma.max(co.abs()).max(cg.abs())}
+ let scale=if max_chroma<=31{4}else if max_chroma<=63{2}else{1};
+ let blue=(scale-1)as u8*8;
+ let mut packed=[[0;4];16];
+ for(i,(y,co,cg))in transformed.into_iter().enumerate(){packed[i]=[(128+co*scale).clamp(0,255)as u8,(128+cg*scale).clamp(0,255)as u8,blue,y as u8];}
+ let b=pack565([0,0,blue,0])&31;
+ let mut out=[0;16];
+ out[..8].copy_from_slice(&alpha_encode(&packed));
+ out[8..].copy_from_slice(&color_encode(&packed,Some(b)));
+ out
+}
+fn write_header(out:&mut Vec<u8>,n:usize,t:u8)->Result<()>{
+ if n==0||n>=1<<24{return Err(limit())}
+ out.extend_from_slice(&(n as u32).to_le_bytes()[..3]);out.push(t);Ok(())
+}
+pub fn encode_profile(s:VideoShape,raw:&[u8],profile:HapProfile)->Result<Vec<u8>>{
+ if !profile.supports(s)||raw.len()!=s.bytes()?{return Err(bad())}
+ let lanes=match profile{HapProfile::Q=>3,HapProfile::QAlpha=>4,HapProfile::AlphaOnly=>1};
+ let(w,h)=(s.width as usize,s.height as usize);let bw=w.div_ceil(4);let bh=h.div_ceil(4);let blocks=bw*bh;
+ let mut out=Vec::new();let separate=profile==HapProfile::QAlpha;let alpha_only=profile==HapProfile::AlphaOnly;
+ let n=blocks*if alpha_only{8}else{16};let tail=if separate{4+blocks*8}else{0};
+ out.try_reserve_exact(4+n+tail+if separate{4}else{0}).map_err(|_|limit())?;
+ if separate{write_header(&mut out,4+n+tail,13)?;}
+ write_header(&mut out,n,if alpha_only{0xa1}else{0xaf})?;
+ let mut alpha=Vec::new();if separate{alpha.try_reserve_exact(blocks*8).map_err(|_|limit())?}
+ for by in 0..bh{for bx in 0..bw{
+  let mut block=[[0,0,0,255];16];
+  for(i,p)in block.iter_mut().enumerate(){let y=(by*4+i/4).min(h-1);let x=(bx*4+i%4).min(w-1);let at=(y*w+x)*lanes;
+   if alpha_only{p[3]=raw[at]}else{p[..lanes].copy_from_slice(&raw[at..at+lanes]);}}
+  if alpha_only{out.extend_from_slice(&alpha_encode(&block));}else{out.extend_from_slice(&q_block(&block));if separate{alpha.extend_from_slice(&alpha_encode(&block));}}
+ }}
+ if separate{write_header(&mut out,alpha.len(),0xa1)?;out.extend_from_slice(&alpha);}
+ Ok(out)
+}
+#[test]fn named_q_profiles_and_alpha(){
+ let s=VideoShape{width:3,height:5,format:PixelId::Rgba8};let b=[128,128,128,17].repeat(15);
+ let q=encode_profile(s,&b,HapProfile::QAlpha).unwrap();let decoded=decode(s,&q).unwrap();
+ assert!(decoded.chunks_exact(4).all(|p|p[3]==17&&p[0].abs_diff(128)<=2&&p[1].abs_diff(128)<=2&&p[2].abs_diff(128)<=2));
+ assert!(encode_profile(s,&b,HapProfile::Q).is_err());
+ let g=VideoShape{format:PixelId::Gray8,..s};let raw=[91;15];let q=encode_profile(g,&raw,HapProfile::AlphaOnly).unwrap();
+ assert_eq!(decode(s,&q).unwrap(),[91,91,91,255].repeat(15));
 }

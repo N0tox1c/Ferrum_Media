@@ -130,6 +130,9 @@ fn run_video(action:&str,codec:&str,name:&str,w:u32,h:u32,indexed_bmp:bool)->Res
     run_video_extra(action,codec,name,w,h,indexed_bmp,None)
 }
 fn run_video_extra(action:&str,codec:&str,name:&str,w:u32,h:u32,indexed_bmp:bool,extra:Option<&[u8]>)->Result<Vec<u8>>{
+    run_video_profile(action,codec,name,w,h,indexed_bmp,extra,None)
+}
+fn run_video_profile(action:&str,codec:&str,name:&str,w:u32,h:u32,indexed_bmp:bool,extra:Option<&[u8]>,profile:Option<&str>)->Result<Vec<u8>>{
     use fm_core::params::{VideoParams,CodedSize,CodingHints,ProfileId};
     use fm_r03_draft::video::{self,VideoShape};
     let format=pixel(name)?;
@@ -141,7 +144,7 @@ fn run_video_extra(action:&str,codec:&str,name:&str,w:u32,h:u32,indexed_bmp:bool
     let budget=MemoryBudget::new(64*1024*1024);
     let stream=StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Video,codec,StreamOptions{
         extradata:extra.map(|x|SharedBytes::copy_from_slice(&budget,x)).transpose()?,time_base:Some(clock),params:Some(CodecParams{media:MediaParams::Video(VideoParams{
-            coded:Some(CodedSize{width:w,height:h}),pixel_id:Some(format),nominal_fps:None}),coding:if indexed_bmp{CodingHints{profile:Some(ProfileId::Named("adaptive-lossless".into())),..Default::default()}}else if codec=="msvideo1"{CodingHints{profile:Some(ProfileId::Named("rgb555-intra".into())),..Default::default()}}else{Default::default()}}),..Default::default()})?;
+            coded:Some(CodedSize{width:w,height:h}),pixel_id:Some(format),nominal_fps:None}),coding:if let Some(profile)=profile{CodingHints{profile:Some(ProfileId::Named(profile.into())),..Default::default()}}else if indexed_bmp{CodingHints{profile:Some(ProfileId::Named("adaptive-lossless".into())),..Default::default()}}else if codec=="msvideo1"{CodingHints{profile:Some(ProfileId::Named("rgb555-intra".into())),..Default::default()}}else{Default::default()}}),..Default::default()})?;
     let direction=if action=="video-decode"{Direction::Decode}else{Direction::Encode};
     let cfg=OpenConfig::new(stream,direction,BackendPolicy::Exact(Provider::NativeRust),1)?;
     let registry=catalog(&budget)?;
@@ -727,6 +730,21 @@ fn run(args:&[String])->Result<Vec<u8>> {
         return Ok(out);
     }
 
+    if args.len()==4&&args[0]=="h264-main-bpyramid-reconstruct71"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad H264 width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad H264 height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad H264 count"))?;
+        let input=read_bound(16*1024*1024)?;
+        return fm_r03_draft::h264_main_bpyramid71::fixture_reconstruct(w,h,n,&input);
+    }
+    if args.len()==4&&args[0]=="h264-main-bpyramid-encode71"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad H264 width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad H264 height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad H264 count"))?;
+        let input=read_bound(16*1024*1024)?;
+        return fm_r03_draft::h264_main_bpyramid71::fixture(w,h,n,&input);
+    }
+
     if args.len()==4&&args[0]=="h264-main-b2-gop-reconstruct59"{
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad H264 width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad H264 height"))?;
@@ -894,6 +912,12 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let pts=args[4].parse::<i64>().map_err(|_|invalid("bad SOL PTS"))?;
         let packet=args[5].parse::<usize>().map_err(|_|invalid("bad SOL packet size"))?;
         return fm_r03_draft::sol_61::fixture(rate,channels,tag,pts,packet,&read_bound(fm_r03_draft::sol_61::MAX_FIXTURE_BYTES)?);
+    }
+    if args.len()==4&&args[0]=="ws-snd1-decode71"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad SND1 rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad SND1 channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad SND1 PTS"))?;
+        return fm_r03_draft::ws_snd1_71::fixture(rate,channels,pts,&read_bound(fm_r03_draft::ws_snd1_71::MAX_FIXTURE_BYTES)?);
     }
     if args.len()==4&&args[0]=="xan-dpcm-decode70"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad Xan rate"))?;
@@ -1356,6 +1380,11 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad GIF parser chunk"))?;
         return fm_r03_draft::gif_parser66::fixture(chunk,&read_bound(16*1024*1024)?);
     }
+    if args.len()==3&&args[0]=="image-parse71"{
+        let kind=match args[1].as_str(){"qoi"=>fm_r03_draft::image_parser71::Kind::Qoi,"pnm"=>fm_r03_draft::image_parser71::Kind::Pnm,_=>return Err(invalid("bad image parser kind"))};
+        let chunk=args[2].parse().map_err(|_|invalid("bad image parser chunk"))?;
+        return fm_r03_draft::image_parser71::fixture(kind,chunk,&read_bound(32<<20)?);
+    }
     if args.len()==2&&args[0]=="bmp-parse69"{
         let chunk=args[1].parse().map_err(|_|invalid("bad BMP parser chunk"))?;
         return fm_r03_draft::bmp_parser69::fixture(chunk,&read_bound(32<<20)?);
@@ -1486,12 +1515,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         return Ok(out);
     }
 
-    if args.len()==4 && matches!(args[0].as_str(),"aac-sequence-encode"|"aac-surround-sequence-encode"|"aac-lfe-sequence-encode"|"mp3-sequence-encode"){
+    if args.len()==4 && matches!(args[0].as_str(),"aac-sequence-encode"|"aac-surround-sequence-encode"|"aac-lfe-sequence-encode"|"aac-surround-indexed-encode"|"aac-lfe-indexed-encode"|"mp3-sequence-encode"){
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad channels"))?;
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad PTS"))?;
         let input=read_bound(16*1024*1024)?;
         return if args[0]=="aac-sequence-encode"{fm_r03_draft::aac_encode10::fixture_encode(rate,channels,pts,&input)}
+            else if matches!(args[0].as_str(),"aac-surround-indexed-encode"|"aac-lfe-indexed-encode"){fm_r03_draft::aac_encode10::fixture_indexed(rate,channels,pts,&input,args[0]=="aac-lfe-indexed-encode")}
             else if args[0]=="aac-lfe-sequence-encode"{fm_r03_draft::aac_encode10::fixture_lfe(rate,channels,pts,&input)}
             else if args[0]=="aac-surround-sequence-encode"{fm_r03_draft::aac_encode10::fixture_surround(rate,channels,pts,&input)}
             else{fm_r03_draft::mp3_encode10::fixture_encode(rate,channels,pts,&input)};
@@ -1739,6 +1769,11 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let mut extra=[0u8;8];
         for(i,x)in hex.chunks_exact(2).enumerate(){extra[i]=u8::from_str_radix(std::str::from_utf8(x).map_err(|_|invalid("MSZH hex"))?,16).map_err(|_|invalid("MSZH hex"))?}
         return run_video_extra("video-decode","mszh",&args[1],w,h,false,Some(&extra));
+    }
+    if args.len()==5 && args[0]=="hap-profile-encode71"{
+        let w=args[3].parse().map_err(|_|invalid("bad Hap width"))?;
+        let h=args[4].parse().map_err(|_|invalid("bad Hap height"))?;
+        return run_video_profile("video-encode","hap",&args[2],w,h,false,None,Some(&args[1]));
     }
     if args.len()==5 && matches!(args[0].as_str(),"video-decode"|"video-encode"){
         let w=args[3].parse::<u32>().map_err(|_|invalid("bad video width"))?;

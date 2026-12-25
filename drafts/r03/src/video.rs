@@ -79,6 +79,8 @@ impl ImageCodec{
         if self.indexed_bmp {
             if self.name!="bmp" || direction!=Direction::Encode || p.coding.level.is_some() ||
                 p.coding.bitrate_bps.is_some() || !matches!(&p.coding.profile,Some(ProfileId::Named(name)) if name=="adaptive-lossless") {return None;}
+        } else if self.name=="hap" && direction==Direction::Encode {
+            if p.coding.level.is_some()||p.coding.bitrate_bps.is_some()||!matches!(&p.coding.profile,None|Some(ProfileId::Named(_))){return None;}
         } else if self.name=="msvideo1" {if p.coding.level.is_some()||p.coding.bitrate_bps.is_some()||!matches!(&p.coding.profile,Some(ProfileId::Named(name)) if name=="rgb555-intra"){return None;}} else if p.coding!=Default::default(){return None;}
         let MediaParams::Video(v)=&p.media else{return None;};
         let sz=v.coded?;let format=v.pixel_id?;
@@ -94,7 +96,7 @@ impl ImageCodec{
             "avui"=>crate::avui24::supported(VideoShape{width:sz.width,height:sz.height,format}),
             "dirac"=>if direction==Direction::Decode{crate::vc2_hq65::supported(VideoShape{width:sz.width,height:sz.height,format})}else{s.time_base()==TimeBase::new(1,25).ok()&&(v.nominal_fps.is_none()||v.nominal_fps==fm_core::params::FrameRate::new(25,1).ok())&&crate::vc2_hq_encode66::supported(VideoShape{width:sz.width,height:sz.height,format})},
             "vble"=>crate::vble64::supported(VideoShape{width:sz.width,height:sz.height,format}),
-            "hap"=>if direction==Direction::Decode{crate::hap68::supported(VideoShape{width:sz.width,height:sz.height,format})}else{crate::hap68::supported_encode(VideoShape{width:sz.width,height:sz.height,format})},
+            "hap"=>if direction==Direction::Decode{crate::hap68::supported(VideoShape{width:sz.width,height:sz.height,format})}else{let shape=VideoShape{width:sz.width,height:sz.height,format};match &p.coding.profile{None=>crate::hap68::supported_encode(shape),Some(ProfileId::Named(name))=>crate::hap68::HapProfile::parse(name).is_some_and(|p|p.supports(shape)),_=>false}},
             "cscd"=>direction==Direction::Decode&&crate::cscd60::supported(VideoShape{width:sz.width,height:sz.height,format}),
             "fraps"|"cyuv"=>direction==Direction::Decode&&crate::legacy_video56::supported(self.name,VideoShape{width:sz.width,height:sz.height,format}),
             "y41p"=>crate::y411_54::supported(self.name,VideoShape{width:sz.width,height:sz.height,format}),
@@ -189,6 +191,7 @@ impl EncodeFactory for ImageFactory{
     fn open(&self,cfg:&OpenConfig)->Result<Box<EncodeBackend>>{
         let shape=self.codec.shape(cfg,Direction::Encode).ok_or_else(||unsupported("unsupported image encode shape"))?;
         let c=self.codec;let budget=self.budget.clone();let clock=cfg.stream().time_base();
+        let hap_profile=if c.name=="hap"{cfg.stream().params().and_then(|p|match &p.coding.profile{Some(ProfileId::Named(n))=>crate::hap68::HapProfile::parse(n),_=>None})}else{None};
         Ok(Box::new(Slot{pending:None,ended:false,map:move|frame:&Frame|{
             let Frame::Video(video)=frame else{return Err(unsupported("image encoder requires CPU video"));};
             if video.presentation().is_some()||video.desc().color!=image_color(c.name,shape.format)||!frame.annotations().metadata().is_empty()||!frame.annotations().side_data().is_empty(){return Err(unsupported("image encoder cannot preserve presentation/color/metadata")); }
@@ -197,7 +200,7 @@ impl EncodeFactory for ImageFactory{
                 return Err(unsupported("independent one-picture sequence requires 25fps duration"));
             }
             let raw=copy_tight(video,shape)?;
-            let out=c.encode(shape,&raw)?;
+            let out=if let Some(profile)=hap_profile{crate::hap68::encode_profile(shape,&raw,profile)?}else{c.encode(shape,&raw)?};
             Packet::new(frame.stream(),frame.epoch(),SharedBytes::copy_from_slice(&budget,&out)?,
                 PacketHeader{pts:frame.pts(),duration:frame.duration(),flags:PacketFlags{key:true,..Default::default()},..Default::default()},Default::default())
         }}))

@@ -1,0 +1,77 @@
+{
+  "scope": "VP9 index framing and visibility timing, no entropy or full BSF parity",
+  "passed": 6,
+  "binaries": {
+    "candidate": "84d87db8f53a664948c20361405766f20abd5d75061c953ec48702cf081465e7",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "fixture_generator_sha256": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983",
+  "cases": [
+    {
+      "name": "ordinary-key-passthrough",
+      "result": "PASS",
+      "input_packets": 8,
+      "output_packets": 8,
+      "hidden": 0,
+      "bytes": 3486,
+      "fixture_sha256": "d667ac48706c5f9754a0f5c32a2a581806428375dc746531cc74c4df2be8074c",
+      "payload_sequence_sha256": "803312df20306a6e3555a5d43b369341f680c9d0826522d825e16fae13e5efa2"
+    },
+    {
+      "name": "indexed-1-width1",
+      "result": "PASS",
+      "input_packets": 1,
+      "output_packets": 1,
+      "hidden": 0,
+      "bytes": 30,
+      "fixture_sha256": "cd05f2d7475015c6fb75dec652a7f4082e6118584a919ac44affd3942df8bc69",
+      "payload_sequence_sha256": "e7e478c80d11954864681be8f2bcc616d43ba06ebd1d9886ea5f804d856a87ff"
+    },
+    {
+      "name": "indexed-2-width2",
+      "result": "PASS",
+      "input_packets": 1,
+      "output_packets": 2,
+      "hidden": 0,
+      "bytes": 835,
+      "fixture_sha256": "77afbfc5bfa248ffba5913af209fc5c05624b730866c1d31457bacb871137697",
+      "payload_sequence_sha256": "f2918a6e22cefb2e0dbb0a4637e0e0daf3aaf5b39ea83f0613b96ec30a7e0407"
+    },
+    {
+      "name": "indexed-4-width3",
+      "result": "PASS",
+      "input_packets": 1,
+      "output_packets": 4,
+      "hidden": 0,
+      "bytes": 1708,
+      "fixture_sha256": "47947bcf6b497c67b72ad4634fa88dd8bf8335556d493c3036e20906ee5d30f1",
+      "payload_sequence_sha256": "4477c20df8893d712ea7d3a53bfda4e41edb24875daf4ea7f0eadbdec6a8f0da"
+    },
+    {
+      "name": "indexed-8-width4",
+      "result": "PASS",
+      "input_packets": 1,
+      "output_packets": 8,
+      "hidden": 0,
+      "bytes": 3486,
+      "fixture_sha256": "9de8bac1fd6b2266aa4a6442e6933b855c8f963678218c3fd60f11103ce4acc1",
+      "payload_sequence_sha256": "803312df20306a6e3555a5d43b369341f680c9d0826522d825e16fae13e5efa2"
+    },
+    {
+      "name": "real-two-pass-altref",
+      "result": "PASS",
+      "input_packets": 40,
+      "output_packets": 49,
+      "hidden": 9,
+      "bytes": 9155,
+      "fixture_sha256": "57922dfc28cbccacc1bb60f608b025112bbe21499bc274b10ab1907dc857f1ed",
+      "payload_sequence_sha256": "8c6c3baa075eff2b3e9f81e33e029bbe3d9d3de1e208b400e0a961bdcdb9a6e9"
+    }
+  ],
+  "rejected": [
+    "zero-length",
+    "out-of-range",
+    "unaccounted-tail"
+  ]
+}
