@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - '.github/workflows/mp4-windows-smoke.yml'
+      - '.gitattributes'
       - 'drafts/r02/tools/run_windows_mp4_smoke.py'
       - 'drafts/r02/fixtures/windows-mp4-smoke/**'
 
@@ -83,6 +84,8 @@ jobs:
           $candidate = Join-Path $env:CARGO_TARGET_DIR 'x86_64-pc-windows-msvc/release/rffmpeg.exe'
           if (-not (Test-Path -LiteralPath $candidate -PathType Leaf)) { throw 'Candidate executable not found' }
           $smoke = Join-Path $env:MP4_ARTIFACTS 'smoke'
+          $fixtureManifest = Get-FileHash -LiteralPath 'fixtures/windows-mp4-smoke/manifest.json' -Algorithm SHA256
+          if ($fixtureManifest.Hash.ToLowerInvariant() -ne '44d314e8d4790b4efcde74f2e8a6b8b6b8092d59d3ef14d3aa785b35089757f3') { throw 'Fixture manifest checkout bytes differ from exact pin' }
           $env:TEMP = $env:RUNNER_TEMP
           $env:TMP = $env:RUNNER_TEMP
           python tools/run_windows_mp4_smoke.py --candidate $candidate --artifact-dir $smoke --source-sha $env:GITHUB_SHA 2>&1 | Tee-Object -FilePath (Join-Path $env:MP4_ARTIFACTS 'logs/smoke.log')

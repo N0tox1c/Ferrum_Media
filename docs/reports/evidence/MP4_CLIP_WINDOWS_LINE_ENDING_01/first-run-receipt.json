@@ -1,0 +1,18 @@
+{
+  "source_sha": "ef2981552c1a705fa16fa0365c5392c598b3ba502780b62ada2c8222a76215ab",
+  "run_id": 51826634574,
+  "job_id": 160225634518,
+  "artifact_id": 17864726397,
+  "artifact_sha256": "34991c75a78f8287962777ac31ca128ab1ebc1d73d0d48d483a8edac22697132",
+  "windows_smoke": "PASS",
+  "windows_tests_debug": 62,
+  "windows_tests_release": 62,
+  "windows_smoke_positive": 5,
+  "windows_smoke_negative": 14,
+  "candidate_sha256": "cfcaf73f39b2729a57bbe7fcb07548c0acd26872a84b5c1a32158fd261e07d41",
+  "manifest_expected_sha256": "44d314e8d4790b4efcde74f2e8a6b8b6b8092d59d3ef14d3aa785b35089757f3",
+  "manifest_reported_sha256": "ee36794c589bfb87331a53bb356925c2483ef8796d14ad6a9943acb669d183af",
+  "qualification": "REJECTED_EXACT_MANIFEST_HASH",
+  "diagnosis": "Exact SHA256 of repository LF manifest converted to CRLF by Windows Git checkout; confirmed by deterministic conversion. No qualification claim for first attempt. Fix checkout policy and rerun, not normalize verification.",
+  "platform_test_count_note": "One Unix-only test excluded by target cfg; both Windows runs actually report 62 passed, 0 failed."
+}

@@ -1,0 +1,4 @@
+# Byte-addressed synthetic MP4 fixture manifest and transfer text.
+# Preserve the exact pinned fixture text on every target, incl. Windows.
+drafts/r02/fixtures/windows-mp4-smoke/manifest.json text eol=lf
+drafts/r02/fixtures/windows-mp4-smoke/*.mp4.b64 text eol=lf

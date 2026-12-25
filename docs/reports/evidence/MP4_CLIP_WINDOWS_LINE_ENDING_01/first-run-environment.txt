@@ -1,0 +1,14 @@
+source_sha=ef2981552c1a705fa16fa0365c5392c598b3ba502780b62ada2c8222a76215ab
+runner_os=Windows
+runner_arch=X64
+image_os=win25-vs2026
+image_version=20261213.340.1
+rustc 1.85.1 (4eb161250 2025-03-15)
+binary: rustc
+commit-hash: 4eb161250e340c8f48f66e2b929ef4a5bed7c181
+commit-date: 2025-03-15
+host: x86_64-pc-windows-msvc
+release: 1.85.1
+LLVM version: 19.1.7
+cargo 1.85.1 (d73d2caf9 2024-12-31)
+Python 3.12.10

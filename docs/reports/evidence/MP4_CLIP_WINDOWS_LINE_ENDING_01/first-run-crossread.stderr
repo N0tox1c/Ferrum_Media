@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/1d9c1485472d/ferrum-win83/drafts/r02/tools/check_windows_mp4_artifact.py", line 280, in <module>
+    main()
+  File "/workspace/scratch/1d9c1485472d/ferrum-win83/drafts/r02/tools/check_windows_mp4_artifact.py", line 221, in main
+    assert manifest_sha==checked_sha(report["manifest_sha256"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
