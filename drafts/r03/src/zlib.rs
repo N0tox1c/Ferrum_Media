@@ -234,6 +234,28 @@ pub fn inflate_sync(input:&[u8],expected:usize)->Result<Vec<u8>> {
     }
     Err(limit("zlib sync block count limit"))
 }
+/// A continuation following an exact Z_SYNC_FLUSH boundary, with the
+/// caller-supplied prior window tail (at most advertised window). There is
+/// no zlib member header/trailer in a continuation. The bound is maximum
+/// *new* bytes; a packet-specific parser checks exact resulting syntax.
+pub(crate) fn inflate_sync_segment(input:&[u8],max_new:usize,window:usize,history:&[u8])->Result<Vec<u8>>{
+    if max_new>MAX_PLAIN||input.len()>crate::MAX_CODED_VIDEO_BYTES||!(256..=32768).contains(&window)||!window.is_power_of_two()||history.len()>window{return Err(limit("zlib sync continuation bounds"))}
+    if input.len()<5{return Err(bad("truncated zlib sync continuation"))}
+    let cap=history.len().checked_add(max_new).ok_or_else(||limit("zlib continuation overflow"))?;
+    let mut bits=Bits{data:input,pos:0};let mut out=Vec::new();out.try_reserve_exact(cap).map_err(|_|limit("zlib continuation allocation"))?;out.extend_from_slice(history);
+    let mut fixed_trees=None;
+    for _ in 0..MAX_BLOCKS{
+        if bits.get(1)?!=0{return Err(bad("zlib continuation final block"))}
+        let empty=match bits.get(2)?{
+            0=>{bits.align();let h=bits.bytes(4)?;let n=u16::from_le_bytes([h[0],h[1]]);if n!=!u16::from_le_bytes([h[2],h[3]]){return Err(bad("zlib continuation stored complement"))}let n=usize::from(n);if n>cap-out.len(){return Err(bad("zlib continuation output limit"))}out.extend_from_slice(bits.bytes(n)?);n==0},
+            1=>{if fixed_trees.is_none(){fixed_trees=Some(fixed()?)}if let Some((l,d))=&fixed_trees{coded(&mut bits,&mut out,cap,window,l,d)?;}false},
+            2=>{let(l,d)=dynamic(&mut bits)?;coded(&mut bits,&mut out,cap,window,&l,&d)?;false},
+            _=>return Err(bad("reserved zlib continuation block"))
+        };
+        if bits.left()==0{if !empty{return Err(bad("zlib continuation missing exact empty flush"))}return Ok(out.split_off(history.len()))}
+    }
+    Err(limit("zlib continuation block count limit"))
+}
 struct Put<'a>{out:&'a mut Vec<u8>,acc:u32,bits:u8,cap:usize}
 impl Put<'_>{
     // On overflow abandon this non-final attempt; caller reuses the allocation

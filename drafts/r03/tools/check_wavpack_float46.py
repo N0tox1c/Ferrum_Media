@@ -50,7 +50,7 @@ def main():
                     if ext is not None:bad.append(('extension_crc',coded[:ext]+bytes([coded[ext]^1])+coded[ext+1:]))
                     for label,b in bad:
                         proc=subprocess.run([fm,'wavpackf32-decode',str(rate),str(ch),'0'],input=b,capture_output=True,timeout=60);assert proc.returncode and not proc.stdout,(rate,ch,pattern,label);rejected.append([rate,ch,pattern,label])
-                bad=[('unsupported_rate','wavpackf32-decode',32000,ch,coded),('unsupported_channels','wavpackf32-encode',rate,3,bytes(12)),('partial_pcm','wavpackf32-encode',rate,ch,raw[:-1]),('wrong_depth','wavpack32-decode',rate,ch,coded)]
+                bad=[('unsupported_rate','wavpackf32-decode',32000,ch,coded),('unsupported_channels','wavpackf32-encode',rate,9,bytes(36)),('partial_pcm','wavpackf32-encode',rate,ch,raw[:-1]),('wrong_depth','wavpack32-decode',rate,ch,coded)]
                 for label,act,r,c,b in bad:
                     proc=subprocess.run([fm,act,str(r),str(c),'0'],input=b,capture_output=True,timeout=60);assert proc.returncode and not proc.stdout,(rate,ch,label);rejected.append([rate,ch,label])
     print(json.dumps(dict(profile='WavPack native FLOAT_DATA mono/stereo with strict foreign low anchor CRC gate',cases=cases,rejected=rejected,candidate=o.candidate_sha,ffmpeg=o.ffmpeg_sha,ffprobe=o.ffprobe_sha),indent=2))

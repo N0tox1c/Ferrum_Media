@@ -5,7 +5,7 @@
 //! Block CRC failure is rejected (not silently muted). Encoder uses Fast
 //! decorrelation and unknown total sample count, with a contiguous epoch index.
 //! Full-range S32 uses int32 reduction and a zero-weight, zero-adaptation term.
-//! F32 mono/stereo uses FLOAT_DATA lossless metadata and preserves IEEE bits.
+//! F32 mono/stereo and canonical surround uses FLOAT_DATA lossless metadata and preserves IEEE bits.
 use fm_core::{Epoch, ErrorKind, Frame, MediaError, MemoryBudget, Packet, Result, SharedBytes, StreamDesc, StreamId, TimeBase, Timestamp};
 use fm_core::codec::{PullOutcome,SubmitStatus,PushOutcome,Decoder,Encoder};
 use fm_core::frame::{AudioDesc,AudioFrame,ChannelLayout,FrameAnnotations,PcmLayout};
@@ -20,6 +20,7 @@ use oxideav_wavpack as wp;
 
 #[path="wavpack_surround36.rs"] mod surround;
 #[path="wavpack_float46.rs"] mod float;
+#[path="wavpack_float_surround47.rs"] mod float_surround;
 pub const MAX_CODED:usize=2*1024*1024;
 pub const MAX_FRAMES:usize=32768;
 fn bad(s:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidData,s)}
@@ -56,7 +57,7 @@ impl Profile{
         let params=s.params()?;let MediaParams::Audio(a)=&params.media else{return None};
         let mut profile=Self::new(a.sample_rate_hz?,a.channels?)?;
         profile.sample=a.sample_id?;
-        if !matches!(profile.sample,SampleId::S16Le|SampleId::S24Le|SampleId::S32Le|SampleId::F32Le)|| (profile.sample!=SampleId::S16Le&&!matches!(profile.rate,44100|48000))||(profile.sample==SampleId::F32Le&&profile.ch>2)||a.packing!=Some(SamplePacking::Interleaved)
+        if !matches!(profile.sample,SampleId::S16Le|SampleId::S24Le|SampleId::S32Le|SampleId::F32Le)|| (profile.sample!=SampleId::S16Le&&!matches!(profile.rate,44100|48000))||a.packing!=Some(SamplePacking::Interleaved)
             ||params.coding!=Default::default()||s.time_base()!=Some(profile.base){return None}
         Some(profile)
     }
@@ -93,7 +94,7 @@ impl Profile{
         let input=p.payload().as_slice();if self.ch>2{surround::check(self,input,n)?}else{self.admit(input,n)?; }
         let samples=n*usize::from(self.ch);let bytes=samples*self.width();
         if bytes>budget.limit().saturating_sub(budget.used()){return Err(cap("WavPack decoded output quota"))}
-        let (pcm,crc)=if self.ch>2{let (d,ok)=backend(||wp::decode_multichannel_stream_muted_bounded(input,samples as u64))?;(d.samples,ok&&d.channels==self.ch as usize)}else if self.sample==SampleId::F32Le{float::decode(input)?}else{backend(||{
+        let (pcm,crc)=if self.ch>2&&self.sample==SampleId::F32Le{float_surround::decode(self,input,n)?}else if self.ch>2{let (d,ok)=backend(||wp::decode_multichannel_stream_muted_bounded(input,samples as u64))?;(d.samples,ok&&d.channels==self.ch as usize)}else if self.sample==SampleId::F32Le{float::decode(input)?}else{backend(||{
             let (block,tail)=wp::parse_block(input)?;
             debug_assert!(tail.is_empty());
             block.decode_samples_muted()
@@ -132,7 +133,7 @@ impl CodecBackend<Frame,Packet> for EncodeSlot{
         let mut pcm=Vec::new();pcm.try_reserve_exact(samples).map_err(|_|cap("WavPack encoder scratch allocation"))?;
         for v in a.bytes().chunks_exact(self.profile.width()){let mut bytes=[if v[v.len()-1]&0x80!=0{255}else{0};4];bytes[..v.len()].copy_from_slice(v);pcm.push(i32::from_le_bytes(bytes));}
         let coded=backend(||{
-            let b=if self.profile.ch>2{surround::encode(&pcm,self.profile.ch,self.index,self.profile.width() as u8)?}
+            let b=if self.profile.ch>2{surround::encode(&pcm,self.profile.ch,self.index,self.profile.width() as u8,self.profile.sample==SampleId::F32Le)?}
                 else if self.profile.sample==SampleId::F32Le{float::encode(&pcm,self.profile.ch,self.index)?}
                 else if self.profile.sample==SampleId::S32Le{encode_int32_identity(&pcm,self.profile.ch,self.index)?}
                 else if self.profile.ch==1{wp::encode_block_mono_auto(&pcm,wp::DecorrProfile::Fast,self.profile.width() as u8,self.index,wp::TOTAL_SAMPLES_UNKNOWN)?}
@@ -222,11 +223,11 @@ mod tests{
         }
     }
     #[test]fn float_ieee_payloads_and_profile_rejections(){
-        for ch in [1,2]{for normal in [0x3f123456u32,0x01000001u32]{
+        for ch in 1..=8{for normal in [0x3f123456u32,0x01000001u32]{
             let raw:Vec<u8>=[0,0x80000000,normal,0xbf123456,0x00000001,0x807fffff,0x7f800000,0x7fc12345,0x7f800001].into_iter().map(|v|if normal==0x01000001&&v==0xbf123456{0x81000001}else{v}).cycle().take(128*usize::from(ch)).flat_map(u32::to_le_bytes).collect();
             let q=fixture("wavpackf32-encode",48000,ch,-17,&raw).unwrap();assert_eq!(fixture("wavpackf32-decode",48000,ch,-17,&q).unwrap(),raw);
             assert!(fixture("wavpack32-decode",48000,ch,-17,&q).is_err());assert!(fixture("wavpackf32-decode",32000,ch,-17,&q).is_err());let mut corrupted=q.clone();corrupted[28]^=1;assert!(fixture("wavpackf32-decode",48000,ch,-17,&corrupted).is_err());
-        }}assert!(fixture("wavpackf32-encode",48000,3,-17,&[0;12]).is_err());
+        }}assert!(fixture("wavpackf32-encode",48000,9,-17,&[0;36]).is_err());
     }
     #[test]fn canonical_six_one_and_seven_one_layout_roundtrip_s16(){
         use fm_core::frame::Speaker::*;

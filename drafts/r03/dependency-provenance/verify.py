@@ -44,15 +44,18 @@ def verify():
     must(ffv145["prior_strict_diff_sha256"] == ffv144["strict_diff_sha256"], "FFV1 Wave45 predecessor diff")
     ffv146 = json.loads((base / "wave46-ffv1-patch.json").read_text())
     must(ffv146["prior_strict_diff_sha256"] == ffv145["strict_diff_sha256"], "FFV1 Wave46 predecessor diff")
-    must(h(root/"patches/codec_ffv1.strict.diff") == ffv146["strict_diff_sha256"], "FFV1 Wave46 replay diff")
-    must(ffv1["archive_sha256"] == ffv143["archive_sha256"] == ffv144["archive_sha256"] == ffv145["archive_sha256"] == ffv146["archive_sha256"] == next(r["registry_archive_sha256"] for r in packages if r["name"]=="codec_ffv1" and r["version"]=="0.1.0"), "FFV1 Wave46 pristine provenance")
-    for f in ffv146["changed_files"]:
-        old45 = next(x for x in ffv145["changed_files"] if x["path"] == f["path"])
-        old = next(x for x in ffv144["changed_files"] if x["path"] == f["path"])
-        old43 = next(x for x in ffv143["changed_files"] if x["path"] == f["path"])
-        orig = next(x for x in ffv1["changed_files"] if x["path"] == f["path"])
-        must(orig["sha256"] == old43["prior_sha256"] and old43["sha256"] == old["prior_sha256"] and old["sha256"] == old45["prior_sha256"] and old45["sha256"] == f["prior_sha256"] and orig["pristine_sha256"] == old43["pristine_sha256"] == old["pristine_sha256"] == old45["pristine_sha256"] == f["pristine_sha256"], "FFV1 Wave46 predecessor file receipt")
-        must(h(root/"patches/codec_ffv1"/f["path"]) == f["sha256"] and h(root/"vendor/codec_ffv1-0.1.0"/f["path"]) == f["pristine_sha256"], "FFV1 Wave46 file receipt")
+    ffv147 = json.loads((base / "wave47-ffv1-patch.json").read_text())
+    must(ffv147["prior_strict_diff_sha256"] == ffv146["strict_diff_sha256"], "FFV1 Wave47 predecessor diff")
+    must(h(root/"patches/codec_ffv1.strict.diff") == ffv147["strict_diff_sha256"], "FFV1 Wave47 replay diff")
+    receipts=[ffv1,ffv143,ffv144,ffv145,ffv146,ffv147]
+    must(all(r["archive_sha256"]==receipts[0]["archive_sha256"] for r in receipts) and receipts[0]["archive_sha256"] == next(r["registry_archive_sha256"] for r in packages if r["name"]=="codec_ffv1" and r["version"]=="0.1.0"), "FFV1 Wave47 pristine provenance")
+    for previous,current in zip(receipts,receipts[1:]):
+        must(previous["strict_diff_sha256"] == current["prior_strict_diff_sha256"], "FFV1 predecessor diff chain")
+        for f in current["changed_files"]:
+            old=next(x for x in previous["changed_files"] if x["path"]==f["path"])
+            must(old["sha256"] == f["prior_sha256"] and old["pristine_sha256"] == f["pristine_sha256"], "FFV1 predecessor file receipt")
+    for f in ffv147["changed_files"]:
+        must(h(root/"patches/codec_ffv1"/f["path"]) == f["sha256"] and h(root/"vendor/codec_ffv1-0.1.0"/f["path"]) == f["pristine_sha256"], "FFV1 Wave47 file receipt")
     wave08 = json.loads((base / "wave08-vendor.json").read_text())
     wave09 = json.loads((base / "wave09-vendor.json").read_text())
     wave10 = json.loads((base / "wave10-vendor.json").read_text())

@@ -1,0 +1,36 @@
+patching file src/decoder.rs
+patching file src/params.rs
+patching file src/quant.rs
+patching file src/slice.rs
+
+{
+  "exact_replayed_files": 34,
+  "changed_files": [
+    "src/decoder.rs",
+    "src/params.rs",
+    "src/quant.rs",
+    "src/slice.rs"
+  ],
+  "receipt": {
+    "name": "codec_ffv1",
+    "version": "0.1.0",
+    "archive_sha256": "1b4c79f6d82b0846479d7c652fbf8839266ad2a416f919a6a462ca7227921583",
+    "prior_strict_diff_sha256": "7b2ec60841c6cdc4b213d6565f00faf63c118d98242a0e36e9e39de517a47002",
+    "strict_diff_sha256": "3c53505d06acda96aee191164babfdbca20525b219e1f13e55ec139203b469c4",
+    "changed_files": [
+      {
+        "path": "src/decoder.rs",
+        "prior_sha256": "f272113ea98f61c8a3d0acd7d311b8edc672bcafb6bf9dc401918023a72c287c",
+        "sha256": "3423b3a9476c6866fb15929282e21db20f2ef4439cda9688c3b80a497f46f4a2",
+        "pristine_sha256": "cc121cb2c27af8421cbdc2204a31d5f0abc88bbc4964cc283102c16362f08d92"
+      }
+    ],
+    "reason": "Add strictly negotiated FFV1 v3 2x2 raster reversible RGB8/RGBA8 profile wrappers. Private negotiated colorspace and alpha parameters preserve prior YUV wrappers; same complete aligned tile coverage, CRC/status and bounds.",
+    "pristine_replay_changed_files": [
+      "src/decoder.rs",
+      "src/params.rs",
+      "src/quant.rs",
+      "src/slice.rs"
+    ]
+  }
+}

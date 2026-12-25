@@ -1,0 +1,72 @@
+{
+  "profile": "h264-main-high-cabac-weighted-I-P",
+  "binary_sha256": {
+    "candidate": "c46ef14c9ac517f6587000985e8ce1d300555d9898f55b36e9e306adb08f6a41",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+    "producer": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+  },
+  "positive_cases": [
+    {
+      "producer": "x264",
+      "profile": "main",
+      "width": 32,
+      "height": 32,
+      "frames": 12,
+      "explicit_luma_weight_flags": 10,
+      "bitstream_sha": "0c3773c70ec6e4f1b1aabb0b072b2577800f82e2d13cdc2258f4e2f59492571c",
+      "planes_sha": "478eb656d598a68ed1bc7ad350a352529817b6f2bc4ad93f6fe76ada0d592aea"
+    },
+    {
+      "producer": "x264",
+      "profile": "main",
+      "width": 94,
+      "height": 66,
+      "frames": 18,
+      "explicit_luma_weight_flags": 15,
+      "bitstream_sha": "245c20321760600b16d3ea1a46ff238c7957884a6184ed4cc35555eaf8e358a6",
+      "planes_sha": "15e80934d48195f8c79de665b5ed0ba9e69eec9383db5450a956b62c4d48b585"
+    },
+    {
+      "producer": "x264",
+      "profile": "main",
+      "width": 318,
+      "height": 234,
+      "frames": 24,
+      "explicit_luma_weight_flags": 21,
+      "bitstream_sha": "f486c3cfb0f5c75e97dac4f88b1c41df42bdf50551ffbe6f117b47170b5ef5dd",
+      "planes_sha": "110396b6a7193e636fef1e333d3da7ece8bc9c35202e6a2096efd0f9df92a851"
+    },
+    {
+      "producer": "x264",
+      "profile": "high",
+      "width": 32,
+      "height": 32,
+      "frames": 12,
+      "explicit_luma_weight_flags": 10,
+      "bitstream_sha": "7d78f5a9f29174be6de87860db214f316779de37e6475403f18a5902b8e15b76",
+      "planes_sha": "478eb656d598a68ed1bc7ad350a352529817b6f2bc4ad93f6fe76ada0d592aea"
+    },
+    {
+      "producer": "x264",
+      "profile": "high",
+      "width": 94,
+      "height": 66,
+      "frames": 18,
+      "explicit_luma_weight_flags": 15,
+      "bitstream_sha": "42f9d0b4d8d8b319a0a96d95ee35d6d16fce01c30cd162d70bcc7137dd871785",
+      "planes_sha": "5ec76dfbb2bf5e54f0deb8b35c4c46f2460b5db34a4025734d004e09daef5aa3"
+    },
+    {
+      "producer": "x264",
+      "profile": "high",
+      "width": 318,
+      "height": 234,
+      "frames": 24,
+      "explicit_luma_weight_flags": 21,
+      "bitstream_sha": "e66aabdb00fb47fbabe03703cde9082b744e5b35785252ceb15f1091d9076452",
+      "planes_sha": "9554e76f4286e427136e37788917e36e554fe96313a4f839f0a3647580d3f98b"
+    }
+  ],
+  "negative_cases": 24
+}

@@ -38,30 +38,36 @@ impl Decoder {
     /// CRC precedes parsing; arithmetic parsing budgets remain fixed by the
     /// quant-table and context caps in Parameters::read.
     pub fn from_configuration_record_v3_420p8(bytes: &[u8]) -> Result<Self> {
-        Self::from_configuration_record_v3_yuv(bytes,8,1,1,1)
+        Self::from_configuration_record_v3_profile(bytes,8,1,1,1,0,false)
     }
     pub fn from_configuration_record_v3_422p10(bytes: &[u8]) -> Result<Self> {
-        Self::from_configuration_record_v3_yuv(bytes,10,1,0,1)
+        Self::from_configuration_record_v3_profile(bytes,10,1,0,1,0,false)
     }
     pub fn from_configuration_record_v3_420p10(bytes: &[u8]) -> Result<Self> {
-        Self::from_configuration_record_v3_yuv(bytes,10,1,1,1)
+        Self::from_configuration_record_v3_profile(bytes,10,1,1,1,0,false)
     }
     pub fn from_configuration_record_v3_444p16(bytes: &[u8]) -> Result<Self> {
-        Self::from_configuration_record_v3_yuv(bytes,16,0,0,1)
+        Self::from_configuration_record_v3_profile(bytes,16,0,0,1,0,false)
     }
     pub fn from_configuration_record_v3_420p8_grid2(bytes: &[u8]) -> Result<Self> {
-        Self::from_configuration_record_v3_yuv(bytes,8,1,1,2)
+        Self::from_configuration_record_v3_profile(bytes,8,1,1,2,0,false)
     }
     pub fn from_configuration_record_v3_420p10_grid2(bytes: &[u8]) -> Result<Self> {
-        Self::from_configuration_record_v3_yuv(bytes,10,1,1,2)
+        Self::from_configuration_record_v3_profile(bytes,10,1,1,2,0,false)
     }
     pub fn from_configuration_record_v3_422p10_grid2(bytes: &[u8]) -> Result<Self> {
-        Self::from_configuration_record_v3_yuv(bytes,10,1,0,2)
+        Self::from_configuration_record_v3_profile(bytes,10,1,0,2,0,false)
     }
     pub fn from_configuration_record_v3_444p16_grid2(bytes: &[u8]) -> Result<Self> {
-        Self::from_configuration_record_v3_yuv(bytes,16,0,0,2)
+        Self::from_configuration_record_v3_profile(bytes,16,0,0,2,0,false)
     }
-    fn from_configuration_record_v3_yuv(bytes: &[u8],depth:u32,horizontal:u32,vertical:u32,grid:u32) -> Result<Self> {
+    pub fn from_configuration_record_v3_rgb8_grid2(bytes: &[u8]) -> Result<Self> {
+        Self::from_configuration_record_v3_profile(bytes,8,0,0,2,1,false)
+    }
+    pub fn from_configuration_record_v3_rgba8_grid2(bytes: &[u8]) -> Result<Self> {
+        Self::from_configuration_record_v3_profile(bytes,8,0,0,2,1,true)
+    }
+    fn from_configuration_record_v3_profile(bytes: &[u8],depth:u32,horizontal:u32,vertical:u32,grid:u32,colorspace:u32,alpha:bool) -> Result<Self> {
         if !(4..=1024).contains(&bytes.len()) || !crate::crc::verify(bytes, 0) {
             return Err(Error::InvalidBitstream("Ferrum FFV1 v3 configuration extent or CRC"));
         }
@@ -74,10 +80,10 @@ impl Decoder {
         }
         params.validate()?;
         if params.version != 3 || params.micro_version != 4 ||
-            params.coder_type != 1 || params.colorspace_type != 0 ||
+            params.coder_type != 1 || params.colorspace_type != colorspace ||
             params.bits_per_raw_sample != depth || !params.chroma_planes ||
             params.log2_h_chroma_subsample != horizontal || params.log2_v_chroma_subsample != vertical ||
-            params.extra_plane || params.num_h_slices != grid || params.num_v_slices != grid ||
+            params.extra_plane != alpha || params.num_h_slices != grid || params.num_v_slices != grid ||
             params.ec != 1 || params.initial_states.iter().any(|s|s.is_some()) {
             return Err(Error::Unsupported("Ferrum FFV1 v3 negotiated slice-grid range-default negotiated YUV CRC only"));
         }
@@ -86,33 +92,39 @@ impl Decoder {
     }
 
     pub fn decode_configured_v3_420p8_keyframe(&mut self, data:&[u8], width:u32, height:u32) -> Result<Frame>{
-        self.decode_configured_v3_yuv_keyframe(data,width,height,8,1,1,1)
+        self.decode_configured_v3_profile_keyframe(data,width,height,8,1,1,1,0,false)
     }
     pub fn decode_configured_v3_422p10_keyframe(&mut self, data:&[u8], width:u32, height:u32) -> Result<Frame>{
-        self.decode_configured_v3_yuv_keyframe(data,width,height,10,1,0,1)
+        self.decode_configured_v3_profile_keyframe(data,width,height,10,1,0,1,0,false)
     }
     pub fn decode_configured_v3_420p10_keyframe(&mut self, data:&[u8], width:u32, height:u32) -> Result<Frame>{
-        self.decode_configured_v3_yuv_keyframe(data,width,height,10,1,1,1)
+        self.decode_configured_v3_profile_keyframe(data,width,height,10,1,1,1,0,false)
     }
     pub fn decode_configured_v3_444p16_keyframe(&mut self, data:&[u8], width:u32, height:u32) -> Result<Frame>{
-        self.decode_configured_v3_yuv_keyframe(data,width,height,16,0,0,1)
+        self.decode_configured_v3_profile_keyframe(data,width,height,16,0,0,1,0,false)
     }
     pub fn decode_configured_v3_420p8_grid2_keyframe(&mut self, data:&[u8], width:u32, height:u32) -> Result<Frame>{
-        self.decode_configured_v3_yuv_keyframe(data,width,height,8,1,1,2)
+        self.decode_configured_v3_profile_keyframe(data,width,height,8,1,1,2,0,false)
     }
     pub fn decode_configured_v3_420p10_grid2_keyframe(&mut self, data:&[u8], width:u32, height:u32) -> Result<Frame>{
-        self.decode_configured_v3_yuv_keyframe(data,width,height,10,1,1,2)
+        self.decode_configured_v3_profile_keyframe(data,width,height,10,1,1,2,0,false)
     }
     pub fn decode_configured_v3_422p10_grid2_keyframe(&mut self, data:&[u8], width:u32, height:u32) -> Result<Frame>{
-        self.decode_configured_v3_yuv_keyframe(data,width,height,10,1,0,2)
+        self.decode_configured_v3_profile_keyframe(data,width,height,10,1,0,2,0,false)
     }
     pub fn decode_configured_v3_444p16_grid2_keyframe(&mut self, data:&[u8], width:u32, height:u32) -> Result<Frame>{
-        self.decode_configured_v3_yuv_keyframe(data,width,height,16,0,0,2)
+        self.decode_configured_v3_profile_keyframe(data,width,height,16,0,0,2,0,false)
     }
-    fn decode_configured_v3_yuv_keyframe(&mut self, data:&[u8], width:u32, height:u32, depth:u32,horizontal:u32,vertical:u32,grid:u32) -> Result<Frame>{
+    pub fn decode_configured_v3_rgb8_grid2_keyframe(&mut self, data:&[u8], width:u32, height:u32) -> Result<Frame>{
+        self.decode_configured_v3_profile_keyframe(data,width,height,8,0,0,2,1,false)
+    }
+    pub fn decode_configured_v3_rgba8_grid2_keyframe(&mut self, data:&[u8], width:u32, height:u32) -> Result<Frame>{
+        self.decode_configured_v3_profile_keyframe(data,width,height,8,0,0,2,1,true)
+    }
+    fn decode_configured_v3_profile_keyframe(&mut self, data:&[u8], width:u32, height:u32, depth:u32,horizontal:u32,vertical:u32,grid:u32,colorspace:u32,alpha:bool) -> Result<Frame>{
         geometry::check_dimensions(width,height)?;
         if (grid==2 && (width%4!=0 || height%4!=0)) || u64::from(width)*u64::from(height)>1_048_576 || !(9..=4*1024*1024).contains(&data.len()) ||
-            !self.config_record_present || !self.params.as_ref().is_some_and(|p|p.version==3&&p.micro_version==4&&p.coder_type==1&&p.colorspace_type==0&&p.bits_per_raw_sample==depth&&p.chroma_planes&&p.log2_h_chroma_subsample==horizontal&&p.log2_v_chroma_subsample==vertical&&!p.extra_plane&&p.num_h_slices==grid&&p.num_v_slices==grid&&p.ec==1&&p.initial_states.iter().all(|s|s.is_none())){
+            !self.config_record_present || !self.params.as_ref().is_some_and(|p|p.version==3&&p.micro_version==4&&p.coder_type==1&&p.colorspace_type==colorspace&&p.bits_per_raw_sample==depth&&p.chroma_planes&&p.log2_h_chroma_subsample==horizontal&&p.log2_v_chroma_subsample==vertical&&p.extra_plane==alpha&&p.num_h_slices==grid&&p.num_v_slices==grid&&p.ec==1&&p.initial_states.iter().all(|s|s.is_none())){
             return Err(Error::Unsupported("Ferrum FFV1 v3 keyframe profile or packet extent"));
         }
         self.decode_configured(data,width,height,true)

@@ -619,6 +619,14 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let pts=args[3].parse().map_err(|_|invalid("bad PTS"))?;
         return fm_r03_draft::psx_encode35::fixture(rate,channels,pts,&read_bound(114688)?);
     }
+    if args.len()==6&&args[0]=="sbpro-decode47"{
+        let mode=args[1].parse::<u8>().map_err(|_|invalid("bad SBPro mode"))?;
+        let rate=args[2].parse::<u32>().map_err(|_|invalid("bad SBPro rate"))?;
+        let channels=args[3].parse::<u16>().map_err(|_|invalid("bad SBPro channels"))?;
+        let pts=args[4].parse::<i64>().map_err(|_|invalid("bad SBPro PTS"))?;
+        let packet=args[5].parse::<usize>().map_err(|_|invalid("bad SBPro packet size"))?;
+        return fm_r03_draft::adpcm_sbpro47::fixture(mode,rate,channels,pts,packet,&read_bound(fm_r03_draft::adpcm_sbpro47::MAX_FIXTURE_BYTES)?);
+    }
     if args.len()==5&&args[0]=="cunning-decode46"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad CUNNING rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad CUNNING channels"))?;
@@ -776,6 +784,17 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
         return fm_r03_draft::ffv1_configured42210_43::fixture(w,h,&read_bound(4*1024*1024+1028)?);
     }
+    if args.len()==2&&args[0]=="ffv1-v3-grid2-config47"{
+        if read_bound(1)?!=[0]{return Err(invalid("unexpected FFV1 configuration fixture input"))}
+        return fm_r03_draft::ffv1_grid2_rgb47::encoding_configuration(fm_r03_draft::ffv1_grid2_rgb47::fixture_format(&args[1])?);
+    }
+    if args.len()==4&&matches!(args[0].as_str(),"ffv1-v3-grid2-encode47"|"ffv1-v3-grid2-decode47"){
+        let fmt=fm_r03_draft::ffv1_grid2_rgb47::fixture_format(&args[1])?;
+        let w=args[2].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[3].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let input=read_bound(4*1024*1024+1028)?;
+        return if args[0]=="ffv1-v3-grid2-encode47"{fm_r03_draft::ffv1_grid2_rgb47::fixture_encode(fmt,w,h,&input)}else{fm_r03_draft::ffv1_grid2_rgb47::fixture(fmt,w,h,&input)};
+    }
     if args.len()==2&&args[0]=="ffv1-v3-grid2-config46"{
         if read_bound(1)?!=[0]{return Err(invalid("unexpected FFV1 configuration fixture input"))}
         return fm_r03_draft::ffv1_grid2_high46::encoding_configuration(fm_r03_draft::ffv1_grid2_high46::fixture_format(&args[1])?);
@@ -910,6 +929,7 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad MJPEG parser chunk"))?;
         return fm_r03_draft::mjpeg_parser35::fixture_parser(chunk,&read_bound(16*1024*1024)?);
     }
+    if args==["imxdump47"]{return fm_r03_draft::imxdump47::fixture(&read_bound(16*1024*1024)?);}
     if args==["mjpegadump37"]{return fm_r03_draft::mjpegadump37::fixture(&read_bound(16*1024*1024)?);}
     if args==["mjpeg2jpeg35"]{
         return fm_r03_draft::mjpeg2jpeg35::fixture(&read_bound(16*1024*1024)?);
@@ -1210,6 +1230,12 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let w=args[2].parse::<u32>().map_err(|_|invalid("bad video width"))?;
         let h=args[3].parse::<u32>().map_err(|_|invalid("bad video height"))?;
         return fm_r03_draft::ffvhuff44::fixture(args[0]=="ffvhuff-encode44",format,w,h,&read_bound(1544+4+6*512*288)?)
+    }
+    if args.len()==4 && matches!(args[0].as_str(),"zmbv-temporal-decode47"|"zmbv-temporal-encode47"){
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad video count"))?;
+        return fm_r03_draft::zmbv_temporal47::fixture(args[0]=="zmbv-temporal-encode47",w,h,n,&read_bound(16*1024*1024)?)
     }
     if args.len()==3 && matches!(args[0].as_str(),"huffyuv-decode43"|"huffyuv-encode43"){
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;

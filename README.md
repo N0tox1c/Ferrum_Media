@@ -765,3 +765,16 @@ change; FFV1 patch independently replayed and supplemental signed FFmpeg
 548/548 Rust tests, 9,250/9,250 checks (4,278 grouped + 4,972 rejections);
 independent review PASS in scoped checks. Full R03 OPEN.
 See [Wave46 report](docs/reports/R03_PREPARATION_46.md).
+
+### R03 mainstream and professional codec wave 47 (isolated)
+
+257 mapped FFmpeg codec directions / 338 registered native profiles
+(258 distinct native directions including PSX E extension), 25 parser
+and 27 BSF registrations. Added three SBPro ADPCM D directions, real
+temporal ZMBV D/E, FFV1 v3 2x2 RGB24/RGBA8 raster D/E, bounded canonical
+surround WavPack F32LE D/E, and IMX KLV header BSF. No dependency lock
+change; FFV1 patch independently replayed. MP4 clip draft preserved.
+Linux debug/release each 552/552 Rust tests, 11,718/11,718 checks
+(4,528 grouped + 7,190 rejections); independent review PASS in scoped
+checks. Full R03 OPEN.
+See [Wave47 report](docs/reports/R03_PREPARATION_47.md).
