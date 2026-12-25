@@ -226,6 +226,10 @@ fn run_audio_sequence(codec:&str,rate:u32,channels:u16)->Result<Vec<u8>> {
     Ok(output)
 }
 fn run(args:&[String])->Result<Vec<u8>> {
+    if args.len()==3 && args[0]=="cscd-temporal-encode62"{
+        let s=fm_r03_draft::video::VideoShape{width:args[1].parse().map_err(|_|invalid("CSCD width"))?,height:args[2].parse().map_err(|_|invalid("CSCD height"))?,format:fm_core::layout::PixelId::Bgr24};
+        return fm_r03_draft::cscd_encode62::fixture(s,&read_bound(64*1024*1024)?);
+    }
     if args.len()==3 && args[0]=="cscd-temporal-decode61"{
         return fm_r03_draft::cscd_temporal61::fixture(args[1].parse().map_err(|_|invalid("CSCD width"))?,args[2].parse().map_err(|_|invalid("CSCD height"))?,&read_bound(64*1024*1024)?);
     }
@@ -788,6 +792,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad RoQ PTS"))?;
         return fm_r03_draft::roq_dpcm52::fixture(rate,channels,pts,&read_bound(fm_r03_draft::roq_dpcm52::MAX_FIXTURE_BYTES)?);
     }
+    if args.len()==5&&matches!(args[0].as_str(),"bluray-pcm-decode62"|"bluray-pcm-encode62"){
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad LPCM rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad LPCM channels"))?;
+        let bits=args[3].parse::<u8>().map_err(|_|invalid("bad LPCM bits"))?;
+        let pts=args[4].parse::<i64>().map_err(|_|invalid("bad LPCM PTS"))?;
+        return fm_r03_draft::bluray_pcm62::fixture(rate,channels,bits,pts,&read_bound(fm_r03_draft::bluray_pcm62::MAX_FIXTURE_BYTES)?,args[0]=="bluray-pcm-encode62");
+    }
     if args.len()==5&&args[0]=="s302m-hires-decode56"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad S302M rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad S302M channels"))?;
@@ -1198,6 +1209,20 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
         return fm_r03_draft::hevc_b32::fixture_decode(w,h,n,&read_bound(16*1024*1024)?);
     }
+    if args.len()==4&&args[0]=="vp8-altref-reconstruct62"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        return fm_r03_draft::vp8_altref_encode62::fixture_reconstruct(w,h,n,&read_bound(16*1024*1024)?);
+    }
+
+    if args.len()==4&&args[0]=="vp8-altref-encode62"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        return fm_r03_draft::vp8_altref_encode62::fixture(w,h,n,&read_bound(16*1024*1024)?);
+    }
+
     if args.len()==4&&args[0]=="vp9-altref-encode61"{
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
@@ -1216,6 +1241,10 @@ fn run(args:&[String])->Result<Vec<u8>> {
     if args==["av1-frame-merge45"]{return fm_r03_draft::av1_merge45::fixture(&read_bound(16*1024*1024)?);}
     if args==["vp9-superframe-merge"]{
         return fm_r03_draft::vp9_merge30::fixture(&read_bound(16*1024*1024)?);
+    }
+    if args.len()==2&&args[0]=="webp-parse62"{
+        let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad WebP parser chunk"))?;
+        return fm_r03_draft::webp_parser62::fixture(chunk,&read_bound(16*1024*1024)?);
     }
     if args.len()==2&&args[0]=="dnxhd-parse61"{
         let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad DNxHD parser chunk"))?;

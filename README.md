@@ -953,3 +953,16 @@ changes; prior MP4 clip unchanged. Linux debug/release each 648/648
 R03 Rust tests, 19,575/19,575 checks (7,398 groups +12,177 separately
 counted rejects); independent audit PASS in scoped checks. Full R03 OPEN.
 See [Wave61 report](docs/reports/R03_PREPARATION_61.md).
+
+### R03 mainstream and professional codec wave 62 (isolated)
+
+296 mapped FFmpeg codec directions / 407 registered native profiles
+(298 unique native directions including PSX and CSCD E extensions),
+29 parser and 34 BSF. Blu-ray LPCM 16/24-bit D/E (+2 mapped directions),
+DTS Core 5.1(side) LFE Mode2 D, registered native-only temporal CSCD
+LZO1X E, VP8 ALTREF temporal E, WebP structural parser (+1).
+No dependency/core/patch changes; prior MP4 clip unchanged. Linux
+debug/release each 653/653 R03 Rust tests, 19,979/19,979 checks
+(7,545 groups +12,434 separately counted rejects); independent audit
+PASS in scoped checks. Full R03 OPEN.
+See [Wave62 report](docs/reports/R03_PREPARATION_62.md).

@@ -1,0 +1,64 @@
+{
+  "profile": "HEVC Main independent intra frames",
+  "passed": 4,
+  "binaries": {
+    "candidate": "2b3da1370632e42fd8c7a350cffab3e7f9635f9aedfb2f1075625d359f63ec5c",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "fixture_generator_sha256": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983",
+  "cases": [
+    {
+      "shape": [
+        32,
+        32
+      ],
+      "qp": 20,
+      "preset": "ultrafast",
+      "samples": 1536,
+      "ambient_controls_invariant": true,
+      "packet_sha256": "258b61824149dc1830cb3e28737eba3932b9329c773c88fa9a75f66705b2d50a",
+      "raw_sha256": "5fe94846df233530ff0e5f9cf32e7172602a21766aafbad48bc2e46fc9410341",
+      "result": "PASS"
+    },
+    {
+      "shape": [
+        64,
+        64
+      ],
+      "qp": 28,
+      "preset": "veryfast",
+      "samples": 6144,
+      "ambient_controls_invariant": true,
+      "packet_sha256": "99c77bee5179eda3bb16d63db1a8a3c17c1169925090cc1edc1c0f0ca8d053c6",
+      "raw_sha256": "034c12137a9bc00182d658a74119faa44f820d62b64f3a6232846eef7f35d10a",
+      "result": "PASS"
+    },
+    {
+      "shape": [
+        80,
+        48
+      ],
+      "qp": 20,
+      "preset": "medium",
+      "samples": 5760,
+      "ambient_controls_invariant": true,
+      "packet_sha256": "9485733675642a7824fe848b8eed213d951204c1a5ab9666b3e125d7ec392031",
+      "raw_sha256": "585c4068f9faa155e40e648d78e0be0903482fc1bcf9643b3e8cc64516f79671",
+      "result": "PASS"
+    },
+    {
+      "shape": [
+        128,
+        96
+      ],
+      "qp": 35,
+      "preset": "fast",
+      "samples": 18432,
+      "ambient_controls_invariant": true,
+      "packet_sha256": "7a856541f724e7f0bd74cf8ccffa98a7a34b0582dd60918045b25907b03e1a95",
+      "raw_sha256": "647895316edc333802e67474830fa91bf2377912c1cd8e0d015eb38d31a53e60",
+      "result": "PASS"
+    }
+  ]
+}

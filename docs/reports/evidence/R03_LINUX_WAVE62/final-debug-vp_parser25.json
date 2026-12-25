@@ -1,0 +1,92 @@
+{
+  "scope": "VP8/VP9 externally packet-delimited visible-frame prefix classification; no byte-stream framing, splitting or timing synthesis",
+  "passed": 6,
+  "binaries": {
+    "candidate": "4e8f2322fb29116beb86ff3aabbdbbaf76df3c790d0503060aeb572dab6d5da7",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+    "fixture_generator": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+  },
+  "cases": [
+    {
+      "codec": "vp8",
+      "shape": [
+        16,
+        16
+      ],
+      "packets": 5,
+      "keyframes": 2,
+      "payload_bytes": 831,
+      "ivf_sha256": "56a9228ff6c598ec5c0a47fb03bde845e59497c88003f5525f8171db4bb95ca3",
+      "decoded_sha256": "79201003b8756ad3aed57207e57d69407df20df8b073166ab68e2b6d19d7dabe"
+    },
+    {
+      "codec": "vp8",
+      "shape": [
+        64,
+        48
+      ],
+      "packets": 9,
+      "keyframes": 3,
+      "payload_bytes": 4769,
+      "ivf_sha256": "337e368a0e8cb700391977535315b5912a55c66331f4a021004f8b26bcb779a1",
+      "decoded_sha256": "f6bc93daf229e11d57db59247507ce22ef0b51bfca7d0e8e6525b880176defe9"
+    },
+    {
+      "codec": "vp8",
+      "shape": [
+        94,
+        66
+      ],
+      "packets": 13,
+      "keyframes": 3,
+      "payload_bytes": 10762,
+      "ivf_sha256": "38f501e8e8f9749495fd86788a896752b971a0f34310462d8469bfc9b711d025",
+      "decoded_sha256": "09d3f79e62f485ad1fb88db676f1569e29ed05102bbfb3d70721fe3b32607c19"
+    },
+    {
+      "codec": "vp9",
+      "shape": [
+        16,
+        16
+      ],
+      "packets": 5,
+      "keyframes": 2,
+      "payload_bytes": 575,
+      "ivf_sha256": "707683e23f958ad4f55f157a1b2e5c5c45f04535aee0952da591fe830d7ce2b0",
+      "decoded_sha256": "483038526468041fa21bce2fa5285e75392efa7f2c8b85481f7cb8a7831b7579"
+    },
+    {
+      "codec": "vp9",
+      "shape": [
+        64,
+        48
+      ],
+      "packets": 9,
+      "keyframes": 3,
+      "payload_bytes": 3570,
+      "ivf_sha256": "b1bed1f8734951d08f6092b6e308ebca87473c53a76b5dd620af043b63c1dd4a",
+      "decoded_sha256": "2f0d6a982604723ca06ff3c30028c283ae914716956d58260723c32254f78412"
+    },
+    {
+      "codec": "vp9",
+      "shape": [
+        94,
+        66
+      ],
+      "packets": 13,
+      "keyframes": 3,
+      "payload_bytes": 8679,
+      "ivf_sha256": "2f856a904e3cc18a9781ec2e2ef25510bf745b0c27b47af0ea5dcbd4c309eabc",
+      "decoded_sha256": "2d59e127b66edfdcfca431b06c55cd9101d1f82bddaf9e0282e0285b615cd7cf"
+    }
+  ],
+  "rejected": [
+    "vp8 caller extent truncation",
+    "vp8 hidden picture",
+    "vp8 truncated prefix",
+    "vp9 caller extent truncation",
+    "vp9 hidden picture",
+    "vp9 truncated prefix"
+  ]
+}
