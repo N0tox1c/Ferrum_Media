@@ -339,13 +339,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let input=read_bound(fm_r03_draft::wavpack26::MAX_CODED)?;
         return fm_r03_draft::wavpack26::fixture(&args[0],rate,channels,pts,&input);
     }
-    if args.len()==5&&matches!(args[0].as_str(),"h264-b2-decode60"|"h264-b4-decode67"|"h264-b4-implicit68") {
+    if args.len()==5&&matches!(args[0].as_str(),"h264-b2-decode60"|"h264-b4-decode67"|"h264-b4-implicit68"|"h264-b4-weighted-pb69") {
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad B-picture width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad B-picture height"))?;
         let profile=args[3].parse::<u16>().map_err(|_|invalid("bad AVC profile"))?;
         let count=args[4].parse::<usize>().map_err(|_|invalid("bad B-picture count"))?;
         let input=read_bound(16*1024*1024)?;
-        return fm_r03_draft::h264_b2_decode60::fixture_decode_weight(w,h,profile,count,&input,if args[0]=="h264-b2-decode60"{2}else{4},args[0]=="h264-b4-implicit68");
+        return fm_r03_draft::h264_b2_decode60::fixture_decode_weighted_pb(w,h,profile,count,&input,if args[0]=="h264-b2-decode60"{2}else{4},matches!(args[0].as_str(),"h264-b4-implicit68"|"h264-b4-weighted-pb69"),args[0]=="h264-b4-weighted-pb69");
     }
 
     if args.len()==5&&args[0]=="h264-b-decode" {
@@ -895,6 +895,12 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let packet=args[5].parse::<usize>().map_err(|_|invalid("bad SOL packet size"))?;
         return fm_r03_draft::sol_61::fixture(rate,channels,tag,pts,packet,&read_bound(fm_r03_draft::sol_61::MAX_FIXTURE_BYTES)?);
     }
+    if args.len()==4&&args[0]=="qoa-encode69"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad QOA encode rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad QOA encode channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad QOA encode PTS"))?;
+        return fm_r03_draft::qoa68::encode_fixture(rate,channels,pts,&read_bound(fm_r03_draft::qoa68::MAX_PCM_BYTES)?);
+    }
     if args.len()==4&&args[0]=="qoa-decode68"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad QOA rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad QOA channels"))?;
@@ -1336,6 +1342,10 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad GIF parser chunk"))?;
         return fm_r03_draft::gif_parser66::fixture(chunk,&read_bound(16*1024*1024)?);
     }
+    if args.len()==2&&args[0]=="bmp-parse69"{
+        let chunk=args[1].parse().map_err(|_|invalid("bad BMP parser chunk"))?;
+        return fm_r03_draft::bmp_parser69::fixture(chunk,&read_bound(32<<20)?);
+    }
     if args.len()==2&&args[0]=="webp-parse62"{
         let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad WebP parser chunk"))?;
         return fm_r03_draft::webp_parser62::fixture(chunk,&read_bound(16*1024*1024)?);
@@ -1462,12 +1472,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         return Ok(out);
     }
 
-    if args.len()==4 && matches!(args[0].as_str(),"aac-sequence-encode"|"mp3-sequence-encode"){
+    if args.len()==4 && matches!(args[0].as_str(),"aac-sequence-encode"|"aac-surround-sequence-encode"|"mp3-sequence-encode"){
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad channels"))?;
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad PTS"))?;
         let input=read_bound(16*1024*1024)?;
         return if args[0]=="aac-sequence-encode"{fm_r03_draft::aac_encode10::fixture_encode(rate,channels,pts,&input)}
+            else if args[0]=="aac-surround-sequence-encode"{fm_r03_draft::aac_encode10::fixture_surround(rate,channels,pts,&input)}
             else{fm_r03_draft::mp3_encode10::fixture_encode(rate,channels,pts,&input)};
     }
     if args.len()==4&&matches!(args[0].as_str(),"av1-sequence-encode"|"av1-sequence-encode-high"|"av1-sequence-encode-444"|"av1-sequence-encode-gray"|"av1-sequence-encode-gray10"|"av1-sequence-encode-gray12"|"av1-sequence-encode-42210"|"av1-sequence-encode-42012"|"av1-sequence-encode-44412") {

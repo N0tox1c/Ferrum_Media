@@ -1045,3 +1045,15 @@ MP4 clip unchanged. Linux debug/release each 685/685 Rust tests,
 24,307/24,307 checks (8,794 groups +15,513 separately counted rejects);
 independent audit PASS, exact AAC patch replay. Full R03 OPEN.
 See [Wave68 report](docs/reports/R03_PREPARATION_68.md).
+
+### R03 mainstream and professional codec wave 69 (isolated)
+
+307 mapped FFmpeg codec directions / 436 native registered profiles
+(311 unique directions including PSX, CSCD, VBLE and QOA native-only E),
+33 parser and 38 BSF. Hap1/Hap5 native E (+1 mapped direction), QOA
+native-only E, AAC-LC no-PNS 3.0/4.0/5.0-back E, AVC B4 explicit
+weighted P + implicit weighted B D, BMP parser (+1). No dependency/
+patch/core changes; prior MP4 clip unchanged. Linux debug/release
+each 692/692 Rust tests, 25,041/25,041 checks (9,254 groups +15,787
+separately counted rejects); independent audit PASS. Full R03 OPEN.
+See [Wave69 report](docs/reports/R03_PREPARATION_69.md).

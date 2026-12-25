@@ -1,0 +1,430 @@
+{
+  "verdict": "PASS_BOUNDED_LINUX_SCOPE",
+  "release_r03": "OPEN",
+  "tests": 692,
+  "checkers": 99,
+  "counts": {
+    "h264_main_b2_encode57": [
+      4,
+      8
+    ],
+    "pcm_lxf67": [
+      30,
+      6
+    ],
+    "wave03": [
+      12,
+      0
+    ],
+    "vble64": [
+      24,
+      125
+    ],
+    "aac_wave07_only": [
+      3,
+      0
+    ],
+    "aac_lowrates54": [
+      42,
+      5
+    ],
+    "qtrle_encode59": [
+      8,
+      27
+    ],
+    "vc2_hq_encode66": [
+      24,
+      61
+    ],
+    "wady_60": [
+      24,
+      16
+    ],
+    "amr_parser63": [
+      48,
+      60
+    ],
+    "png_index19": [
+      8,
+      4
+    ],
+    "aac_encode10": [
+      5,
+      4
+    ],
+    "h264_sequence_decode12": [
+      6,
+      24
+    ],
+    "bmp_parser69": [
+      312,
+      57
+    ],
+    "h264_b4_weighted_pb69": [
+      8,
+      88
+    ],
+    "dv_marker68": [
+      96,
+      20
+    ],
+    "aac_surround67": [
+      150,
+      502
+    ],
+    "cscd60": [
+      20,
+      104
+    ],
+    "hevc_rext_layout66": [
+      30,
+      29
+    ],
+    "vp9_sequence12": [
+      9,
+      4
+    ],
+    "interplay_dpcm59": [
+      12,
+      13
+    ],
+    "h264_main_b2_gop59": [
+      5,
+      25
+    ],
+    "h264_high_encode55": [
+      4,
+      6
+    ],
+    "aac_latm60": [
+      144,
+      78
+    ],
+    "hevc_rext64": [
+      10,
+      13
+    ],
+    "cscd_temporal61": [
+      12,
+      96
+    ],
+    "dts_quad57": [
+      5,
+      7
+    ],
+    "dnxhd_parser61": [
+      50,
+      26
+    ],
+    "h264_b2_decode60": [
+      8,
+      72
+    ],
+    "h264_encode09": [
+      7,
+      4
+    ],
+    "dts_parser25": [
+      45,
+      8
+    ],
+    "dts28": [
+      6,
+      5
+    ],
+    "fraps_huff63": [
+      60,
+      364
+    ],
+    "gremlin_66": [
+      12,
+      20
+    ],
+    "webp09": [
+      10,
+      0
+    ],
+    "vp8_sequence27": [
+      4,
+      4
+    ],
+    "png_parser59": [
+      144,
+      54
+    ],
+    "h264_b4_decode67": [
+      8,
+      80
+    ],
+    "vp8_altref_encode62": [
+      7,
+      14
+    ],
+    "h264_cabac13": [
+      6,
+      0
+    ],
+    "dvd_pcm63": [
+      40,
+      116
+    ],
+    "vp8_altref_decode63": [
+      7,
+      63
+    ],
+    "qtrle_temporal57": [
+      8,
+      56
+    ],
+    "y411_54": [
+      43,
+      114
+    ],
+    "dca_core58": [
+      24,
+      78
+    ],
+    "aac_rates52": [
+      16,
+      5
+    ],
+    "aac_pns68": [
+      32,
+      105
+    ],
+    "hapqa67": [
+      72,
+      38
+    ],
+    "qtrle_catalog58": [
+      8,
+      56
+    ],
+    "mp3_32k53": [
+      6,
+      6
+    ],
+    "mp3_44100_63": [
+      8,
+      6
+    ],
+    "dts_lfe62": [
+      8,
+      12
+    ],
+    "vp9_temporal_decode32": [
+      3,
+      9
+    ],
+    "h264_high_b2_gop58": [
+      4,
+      14
+    ],
+    "qoa_encode69": [
+      72,
+      7
+    ],
+    "aac_surround66": [
+      36,
+      96
+    ],
+    "bluray_surround65": [
+      132,
+      420
+    ],
+    "aac_surround65": [
+      9,
+      27
+    ],
+    "webp_lossy13": [
+      6,
+      18
+    ],
+    "dolby_cadence64": [
+      12,
+      48
+    ],
+    "vc2_hq65": [
+      40,
+      241
+    ],
+    "h264_b26": [
+      4,
+      28
+    ],
+    "qoa68": [
+      56,
+      13
+    ],
+    "h264_decode09": [
+      4,
+      0
+    ],
+    "aac_surround_encode69": [
+      36,
+      54
+    ],
+    "cc436m65": [
+      32,
+      26
+    ],
+    "hap68": [
+      32,
+      160
+    ],
+    "eac3_core57": [
+      12,
+      72
+    ],
+    "dolby_encode_rates59": [
+      24,
+      96
+    ],
+    "wave08_qtrle": [
+      8,
+      0
+    ],
+    "hap_encode69": [
+      32,
+      68
+    ],
+    "h264_sequence11": [
+      4,
+      6
+    ],
+    "dts_encode29": [
+      8,
+      6
+    ],
+    "dolby_surround60": [
+      16,
+      80
+    ],
+    "cscd_encode62": [
+      12,
+      39
+    ],
+    "eac3_parser13": [
+      6,
+      3
+    ],
+    "bluray_pcm62": [
+      48,
+      150
+    ],
+    "dolby_surround_rates61": [
+      28,
+      140
+    ],
+    "pcm_sga67": [
+      32,
+      6
+    ],
+    "mp3_encode10": [
+      6,
+      6
+    ],
+    "legacy_video56": [
+      54,
+      243
+    ],
+    "dolby12": [
+      16,
+      2
+    ],
+    "dirac_parser64": [
+      60,
+      48
+    ],
+    "cljr_encode55": [
+      29,
+      60
+    ],
+    "h264_b4_implicit68": [
+      8,
+      80
+    ],
+    "dts_rates55": [
+      20,
+      28
+    ],
+    "h264_b_encode56": [
+      4,
+      8
+    ],
+    "dvd20_pcm64": [
+      20,
+      60
+    ],
+    "cbd2_57": [
+      60,
+      48
+    ],
+    "vc2_12bit67": [
+      42,
+      180
+    ],
+    "vp9_altref_encode61": [
+      7,
+      7
+    ],
+    "dolby_rates58": [
+      16,
+      80
+    ],
+    "webp_parser62": [
+      72,
+      42
+    ],
+    "derf_58": [
+      12,
+      8
+    ],
+    "gif_parser66": [
+      72,
+      48
+    ],
+    "sol_61": [
+      62,
+      22
+    ],
+    "vp8_sequence13": [
+      5,
+      15
+    ],
+    "dts_surround56": [
+      10,
+      14
+    ],
+    "hevc_rext_decode65": [
+      15,
+      18
+    ]
+  },
+  "new_positive": 460,
+  "new_reject": 274,
+  "registered": 436,
+  "unique_native": 311,
+  "parsers": 33,
+  "bsfs": 38,
+  "manifest_sha256": "f50cd4e2ba1014d4a05bc7bad1759078b263ea1a9bbd57e36678b1ed479da1f9",
+  "manifest_paths": 8092,
+  "catalogs_parent_equal": 3,
+  "candidate": "d190481ac843d4aa471ae8198aacfc6589d0994495e774cbea54fded7fcdbbf8",
+  "provenance": "125 locked registry,11 pristine; prior AAC Wave68 strict patch exact, lock unchanged, 236 exclusions",
+  "reviewer_reported_prior_counts": [
+    2532,
+    5258
+  ],
+  "reviewer_reported_total": [
+    2992,
+    5532
+  ],
+  "counting_note": "Uses prior independent per-checker group/reject convention for unchanged legacy checkers, including named rejects and reject loops not separately serialized. All 99 current exit receipts zero; five new counts measured in current receipts.",
+  "scope_notes": [
+    "QOA E native-only, no upstream registration; exact independent crossread and min source SNR10.10668 on extreme stress pattern",
+    "Hap1/Hap5 E exact FFmpeg reconstruction, min RGB PSNR13.18236 dB on stress noise and alpha29.2972 dB",
+    "AAC surround E 3.0/4.0/5.0-back 32/44.1/48kHz, 144 lanes min source SNR25.5956 dB /max peak0.0174205 and crossread min127.5608dB /max2.68221e-7",
+    "BMP structural framing; AVC weighted P+B distinct provider; previous 94 checks PASS"
+  ]
+}

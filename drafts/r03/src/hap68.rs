@@ -47,3 +47,94 @@ pub fn decode(s:VideoShape,wire:&[u8])->Result<Vec<u8>>{
  Ok(out)
 }
 #[test]fn snappy_and_color_bounds(){assert_eq!(decompress(&[8,0,42,13,1],8).unwrap(),[42;8]);assert!(decompress(&[8,0,42,13,2],8).is_err());let s=VideoShape{width:4,height:4,format:PixelId::Rgba8};let b=[8,0,0,0xab,0,0xf8,0,0,0,0,0,0];assert_eq!(decode(s,&b).unwrap(),[255,0,0,255].repeat(16));}
+
+// Native encoder for opaque BC1 RGB24 and BC3 RGBA8. Fixed single
+// uncompressed short section; partial edge blocks use replicated pixels.
+pub fn supported_encode(s:VideoShape)->bool{
+ matches!(s.format,PixelId::Rgb24|PixelId::Rgba8)&&s.width<=1280&&s.height<=720&&s.bytes().is_ok()
+}
+fn pack565(p:[u8;4])->u16{
+ (((u16::from(p[0])*31+127)/255)<<11)|(((u16::from(p[1])*63+127)/255)<<5)|((u16::from(p[2])*31+127)/255)
+}
+fn distance(a:[u8;4],b:[u8;4])->u32{
+ (0..3).map(|i|{let v=i32::from(a[i])-i32::from(b[i]);(v*v)as u32}).sum()
+}
+fn color_fit(block:&[[u8;4];16],a:u16,b:u16)->(u32,[u8;8]){
+ let(a,b)=if a>=b{(a,b)}else{(b,a)};
+ let mut wire=[0;8];wire[..2].copy_from_slice(&a.to_le_bytes());wire[2..4].copy_from_slice(&b.to_le_bytes());
+ let p=palette(&wire,true);
+ let mut err=0;let mut indices=0u32;
+ for (i,pixel) in block.iter().enumerate(){
+  let (e,j)=(0..4).map(|j|(distance(*pixel,p[j]),j)).min().unwrap();
+  // Equal endpoints permit index zero, preserving opacity even in BC1.
+  err+=e;indices|=(if a==b{0}else{j as u32})<<(2*i);
+ }
+ wire[4..].copy_from_slice(&indices.to_le_bytes());(err,wire)
+}
+fn color_encode(block:&[[u8;4];16])->[u8;8]{
+ let mut candidates=Vec::with_capacity(18);
+ for pixel in block{let c=pack565(*pixel);if !candidates.contains(&c){candidates.push(c)}}
+ let mut low=[255;4];let mut high=[0;4];for p in block{for c in 0..3{low[c]=low[c].min(p[c]);high[c]=high[c].max(p[c]);}}
+ for c in [pack565(low),pack565(high)]{if !candidates.contains(&c){candidates.push(c)}}
+ let mut best=color_fit(block,candidates[0],candidates[0]);
+ for (i,&a) in candidates.iter().enumerate(){for &b in &candidates[..=i]{let q=color_fit(block,a,b);if q.0<best.0{best=q}}}
+ // Refine using a least-squares fit for the current palette assignments.
+ // The palette coefficients are scaled by three, keeping the solve
+ // deterministic and entirely in small signed integer arithmetic.
+ for _ in 0..3{
+  let indices=u32::from_le_bytes(best.1[4..].try_into().unwrap());
+  let(mut aa,mut ab,mut bb)=(0i32,0i32,0i32);let(mut ar,mut br)=([0i32;3],[0i32;3]);
+  for(i,p)in block.iter().enumerate(){let(a,b)=[(3,0),(0,3),(2,1),(1,2)][((indices>>(i*2))&3)as usize];
+   aa+=a*a;ab+=a*b;bb+=b*b;for c in 0..3{ar[c]+=3*a*i32::from(p[c]);br[c]+=3*b*i32::from(p[c]);}}
+  let det=aa*bb-ab*ab;if det==0{break}
+  let round=|n:i32|((n+det/2)/det).clamp(0,255)as u8;
+  let(mut a,mut b)=([0,0,0,255],[0,0,0,255]);
+  for c in 0..3{a[c]=round(bb*ar[c]-ab*br[c]);b[c]=round(aa*br[c]-ab*ar[c]);}
+  let q=color_fit(block,pack565(a),pack565(b));if q.0>=best.0{break}best=q;
+ }
+ // Refine endpoint channels individually around the best observed pair.
+ for _ in 0..2{
+  let original=best;
+  for i in [0,2]{let a=u16::from_le_bytes([best.1[i],best.1[i+1]]);
+   let other=2-i;let b=u16::from_le_bytes([best.1[other],best.1[other+1]]);
+   for (shift,mask) in [(0,31u16),(5,63),(11,31)]{let v=(a>>shift)&mask;for n in [v.saturating_sub(1),(v+1).min(mask)]{let c=(a&!(mask<<shift))|(n<<shift);let q=color_fit(block,c,b);if q.0<best.0{best=q}}}
+  }
+  if best.0==original.0{break}
+ }
+ best.1
+}
+fn alpha_fit(block:&[[u8;4];16],a:u8,z:u8)->(u32,[u8;8]){
+ let mut b=[0;8];b[0]=a;b[1]=z;let p=alpha(&b);let mut err=0;let mut codes=0u64;
+ for(i,v)in block.iter().enumerate(){let(e,j)=(0..8).map(|j|{let d=i32::from(v[3])-i32::from(p[j]);((d*d)as u32,j)}).min().unwrap();err+=e;codes|=(j as u64)<<(3*i)}
+ b[2..].copy_from_slice(&codes.to_le_bytes()[..6]);(err,b)
+}
+fn alpha_encode(block:&[[u8;4];16])->[u8;8]{
+ let mut a=0;let mut z=255;let mut upper=0;let mut lower=255;
+ for p in block{a=a.max(p[3]);z=z.min(p[3]);if p[3]<255{upper=upper.max(p[3]);}if p[3]>0{lower=lower.min(p[3]);}}
+ let mut best=alpha_fit(block,a,z);
+ for (a,z) in [(z,a),(lower.min(upper),upper.max(lower))]{let q=alpha_fit(block,a,z);if q.0<best.0{best=q}}
+ best.1
+}
+pub fn encode(s:VideoShape,raw:&[u8])->Result<Vec<u8>>{
+ if !supported_encode(s)||raw.len()!=s.bytes()?{return Err(bad())}
+ let bc3=s.format==PixelId::Rgba8;let lanes=if bc3{4}else{3};let stride=if bc3{16}else{8};
+ let(w,h)=(s.width as usize,s.height as usize);let bw=w.div_ceil(4);let bh=h.div_ceil(4);let n=bw*bh*stride;
+ if n>=1<<24{return Err(limit())}
+ let mut out=Vec::new();out.try_reserve_exact(n+4).map_err(|_|limit())?;
+ out.extend_from_slice(&(n as u32).to_le_bytes()[..3]);out.push(if bc3{0xae}else{0xab});
+ for by in 0..bh{for bx in 0..bw{
+  let mut block=[[0,0,0,255];16];
+  for(i,p)in block.iter_mut().enumerate(){let y=(by*4+i/4).min(h-1);let x=(bx*4+i%4).min(w-1);let at=(y*w+x)*lanes;p[..lanes].copy_from_slice(&raw[at..at+lanes]);}
+  if bc3{out.extend_from_slice(&alpha_encode(&block));}out.extend_from_slice(&color_encode(&block));
+ }}
+ Ok(out)
+}
+#[test]fn encode_rgb_and_alpha(){
+ for format in [PixelId::Rgb24,PixelId::Rgba8]{
+ let s=VideoShape{width:3,height:5,format};let lanes=if format==PixelId::Rgb24{3}else{4};
+ let mut raw=Vec::new();for i in 0..15{raw.extend_from_slice(&[255,0,0]);if lanes==4{raw.push(if i%2==0{255}else{0})}}
+ let wire=encode(s,&raw).unwrap();let decoded=decode(VideoShape{format:PixelId::Rgba8,..s},&wire).unwrap();
+ for(i,p)in decoded.chunks_exact(4).enumerate(){assert_eq!(p,[255,0,0,if lanes==4&&i%2==1{0}else{255}]);}
+ assert!(encode(s,&raw[..raw.len()-1]).is_err());
+ }
+}

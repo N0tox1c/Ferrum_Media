@@ -1,0 +1,142 @@
+{
+  "status": "PASS_BOUNDED",
+  "candidate_sha256": "d12a04ca40c3b878e4a4fe901102d3efdac344e8d02907c708c7fba5aa51a0ae",
+  "reference_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "fixture_generator_sha256": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983",
+  "reference_version": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "passed": 12,
+  "cases": [
+    {
+      "codec": "h264",
+      "size": [
+        64,
+        64
+      ],
+      "input_has_sei": true,
+      "removed_bytes": 698,
+      "output_bytes": 824,
+      "sha256": "929b1d34d0707397c78959980db0489d4eb1660ef1bd182f72fdaac73242edf7"
+    },
+    {
+      "codec": "h264",
+      "size": [
+        64,
+        64
+      ],
+      "input_has_sei": false,
+      "removed_bytes": 0,
+      "output_bytes": 824,
+      "sha256": "929b1d34d0707397c78959980db0489d4eb1660ef1bd182f72fdaac73242edf7"
+    },
+    {
+      "codec": "h264",
+      "size": [
+        96,
+        64
+      ],
+      "input_has_sei": true,
+      "removed_bytes": 698,
+      "output_bytes": 1006,
+      "sha256": "b927915a20827bf44602bd7fe2df4917f43b368941a1c4c64cc6ca651dec7189"
+    },
+    {
+      "codec": "h264",
+      "size": [
+        96,
+        64
+      ],
+      "input_has_sei": false,
+      "removed_bytes": 0,
+      "output_bytes": 1006,
+      "sha256": "b927915a20827bf44602bd7fe2df4917f43b368941a1c4c64cc6ca651dec7189"
+    },
+    {
+      "codec": "h264",
+      "size": [
+        128,
+        96
+      ],
+      "input_has_sei": true,
+      "removed_bytes": 698,
+      "output_bytes": 1437,
+      "sha256": "775682a43e95a865f82ff119914ed8509f3330741660af707b1a12d960a64747"
+    },
+    {
+      "codec": "h264",
+      "size": [
+        128,
+        96
+      ],
+      "input_has_sei": false,
+      "removed_bytes": 0,
+      "output_bytes": 1437,
+      "sha256": "775682a43e95a865f82ff119914ed8509f3330741660af707b1a12d960a64747"
+    },
+    {
+      "codec": "hevc",
+      "size": [
+        64,
+        64
+      ],
+      "input_has_sei": true,
+      "removed_bytes": 2329,
+      "output_bytes": 937,
+      "sha256": "c032ea523643141401d0338bdfa4e7708d60b453eb6ca112863337d2bc3ee2ee"
+    },
+    {
+      "codec": "hevc",
+      "size": [
+        64,
+        64
+      ],
+      "input_has_sei": false,
+      "removed_bytes": 0,
+      "output_bytes": 937,
+      "sha256": "c032ea523643141401d0338bdfa4e7708d60b453eb6ca112863337d2bc3ee2ee"
+    },
+    {
+      "codec": "hevc",
+      "size": [
+        96,
+        64
+      ],
+      "input_has_sei": true,
+      "removed_bytes": 2329,
+      "output_bytes": 1060,
+      "sha256": "56ac674c13a48e277c60c774bbcbe07f9155950b030028eef7640d927648c60d"
+    },
+    {
+      "codec": "hevc",
+      "size": [
+        96,
+        64
+      ],
+      "input_has_sei": false,
+      "removed_bytes": 0,
+      "output_bytes": 1060,
+      "sha256": "56ac674c13a48e277c60c774bbcbe07f9155950b030028eef7640d927648c60d"
+    },
+    {
+      "codec": "hevc",
+      "size": [
+        128,
+        96
+      ],
+      "input_has_sei": true,
+      "removed_bytes": 2330,
+      "output_bytes": 1547,
+      "sha256": "71c9161edf6a240ed800fba4e76a448bca3c3fa7810d928cfb2447058609764b"
+    },
+    {
+      "codec": "hevc",
+      "size": [
+        128,
+        96
+      ],
+      "input_has_sei": false,
+      "removed_bytes": 0,
+      "output_bytes": 1547,
+      "sha256": "71c9161edf6a240ed800fba4e76a448bca3c3fa7810d928cfb2447058609764b"
+    }
+  ]
+}

@@ -503,3 +503,5 @@ pub mod hapqa67;
 pub mod hap68;
 
 pub mod dv_marker68;
+
+pub mod bmp_parser69;
