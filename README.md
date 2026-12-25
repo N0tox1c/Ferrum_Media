@@ -993,3 +993,16 @@ Linux debug/release each 663/663 Rust tests, 21,171/21,171 checks
 (7,834 groups +13,337 separately counted rejects); independent audit
 PASS, exact prior/current Dolby patch replay and unchanged lock.
 Full R03 OPEN. See [Wave64 report](docs/reports/R03_PREPARATION_64.md).
+
+### R03 mainstream and professional codec wave 65 (isolated)
+
+300 mapped FFmpeg codec directions / 419 native registered profiles
+(303 unique directions including PSX, CSCD and VBLE native-only E),
+31 parser and 36 BSF. VC-2 HQ Dirac actual D (+1 mapped direction;
+one MIT crate exact admission), Blu-ray LPCM surround D/E, AAC-LC
+surround D (48kHz no-PNS, same-version audited patch), HEVC RExt
+42012/42210/44412 foreign IDR D, EIA608 <-> SMPTE436M BSF (+2).
+Core/prior MP4 clip unchanged. Linux debug/release each 666/666
+Rust tests, 22,131/22,131 checks (8,062 groups +14,069 separately
+counted rejects); independent audit PASS, exact archive/lock/patch
+chain verified. Full R03 OPEN. See [Wave65 report](docs/reports/R03_PREPARATION_65.md).

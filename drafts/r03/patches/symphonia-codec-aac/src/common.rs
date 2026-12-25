@@ -179,15 +179,15 @@ pub fn map_channels(channels: u32) -> Option<Channels> {
             Channels::FRONT_CENTRE
                 | Channels::FRONT_LEFT
                 | Channels::FRONT_RIGHT
-                | Channels::SIDE_LEFT
-                | Channels::SIDE_RIGHT,
+                | Channels::REAR_LEFT
+                | Channels::REAR_RIGHT,
         ),
         6 => Some(
             Channels::FRONT_CENTRE
                 | Channels::FRONT_LEFT
                 | Channels::FRONT_RIGHT
-                | Channels::SIDE_LEFT
-                | Channels::SIDE_RIGHT
+                | Channels::REAR_LEFT
+                | Channels::REAR_RIGHT
                 | Channels::LFE1,
         ),
         7 => None,

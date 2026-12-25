@@ -1,0 +1,5 @@
+patching file src/aac/mod.rs
+patching file src/aac/cpe.rs
+patching file src/aac/mod.rs
+patching file src/common.rs
+PASS: predecessor/current strict diffs zero-fuzz from same pristine source, prior exact HEAD and current patch src inventory; exactly src/aac/cpe.rs, src/aac/mod.rs, src/common.rs changed. Existing metadata incl separately supplied prior LICENSE exact to HEAD; AAC prior lock SHA verified and null lock delta.

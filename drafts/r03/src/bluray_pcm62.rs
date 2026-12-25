@@ -1,10 +1,10 @@
-//! Native bounded Blu-ray LPCM 16/24-bit packed mono/stereo audio access units.
+//! Native bounded Blu-ray LPCM 16/24-bit packed canonical mono/stereo/surround audio access units.
 use fm_core::{Epoch, ErrorKind, Frame, MediaError, MemoryBudget, Packet, Result, SharedBytes, StreamDesc, StreamId, TimeBase, Timestamp};
 use fm_core::codec::{Decoder,Encoder,PullOutcome,SubmitStatus,PushOutcome};
-use fm_core::frame::{AudioDesc,AudioFrame,ChannelLayout,FrameAnnotations,PcmLayout};
+use fm_core::frame::{AudioDesc,AudioFrame,ChannelLayout,Speaker,FrameAnnotations,PcmLayout};
 use fm_core::layout::{SampleId,SamplePacking};
 use fm_core::packet::{PacketHeader,PacketFlags};
-use fm_core::params::{AudioParams,CodecParams,MediaParams};
+use fm_core::params::{AudioParams,CodecParams,MediaParams,CodingHints,ProfileId};
 use fm_core::provider::{CatalogBuilder,EncodeFactory,DecodeFactory,Direction,Factory,OpenConfig,Support,BackendPolicy,Instance};
 use fm_core::registry::{Availability,Capability,MediaKind,Operation,Provider};
 use fm_core::session::{CodecBackend,EncodeBackend,DecodeBackend};
@@ -20,34 +20,60 @@ fn state(s:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidState,s)}
 struct Spec{rate:u32,ch:u16,bytes:usize}
 impl Spec{
  fn new(rate:u32,ch:u16,bits:u8)->Option<Self>{
-  (matches!(rate,48000|96000|192000)&&matches!(ch,1|2)&&matches!(bits,16|24)).then_some(Self{rate,ch,bytes:usize::from(bits/8)})
+  (matches!(rate,48000|96000|192000)&&(1..=8).contains(&ch)&&matches!(bits,16|24)&&!(ch==8&&bits==24)).then_some(Self{rate,ch,bytes:usize::from(bits/8)})
  }
  fn sample(self)->SampleId{if self.bytes==2{SampleId::S16Le}else{SampleId::S24Le}}
- fn layout(self)->ChannelLayout{if self.ch==1{ChannelLayout::Mono}else{ChannelLayout::Stereo}}
+ fn layout(self)->ChannelLayout{
+  use Speaker::*;
+  let positions:&[Speaker]=match self.ch{
+   1=>&[FrontCenter],2=>&[FrontLeft,FrontRight],
+   3=>&[FrontLeft,FrontRight,FrontCenter],
+   4=>&[FrontLeft,FrontRight,FrontCenter,BackCenter],
+   5=>&[FrontLeft,FrontRight,FrontCenter,SideLeft,SideRight],
+   6=>&[FrontLeft,FrontRight,FrontCenter,LowFrequency,SideLeft,SideRight],
+   7=>&[FrontLeft,FrontRight,FrontCenter,BackLeft,BackRight,SideLeft,SideRight],
+   8=>&[FrontLeft,FrontRight,FrontCenter,LowFrequency,BackLeft,BackRight,SideLeft,SideRight],
+   _=>unreachable!()};
+  ChannelLayout::ordered(positions).expect("canonical Blu-ray LPCM layout")
+ }
+ fn coding(self)->CodingHints{
+  let name=match self.ch{1|2=>return CodingHints::default(),3=>"3.0",4=>"4.0",5=>"5.0-side",6=>"5.1-side",7=>"7.0",8=>"7.1",_=>unreachable!()};
+  CodingHints{profile:Some(ProfileId::Named(name.into())),..Default::default()}
+ }
+ fn slots(self)->usize{(usize::from(self.ch)+1)&!1}
+ fn map(self)->&'static [usize]{
+  // Wire index -> canonical PCM lane. LFE trails other channels on 5.1/7.1;
+  // the side/back order on seven and eight channels is explicit.
+  match self.ch{1=>&[0],2=>&[0,1],3=>&[0,1,2],4=>&[0,1,2,3],5=>&[0,1,2,3,4],
+   6=>&[0,1,2,4,5,3],7=>&[0,1,2,5,3,4,6],8=>&[0,1,2,6,4,5,7,3],_=>unreachable!()}
+ }
  fn clock(self)->TimeBase{TimeBase::new(1,self.rate).expect("checked LPCM rate")}
  fn frames(self)->usize{self.bytes*120}
  fn pcm_len(self)->usize{self.frames()*usize::from(self.ch)*self.bytes}
- fn wire_len(self)->usize{self.frames()*2*self.bytes+4}
+ fn wire_len(self)->usize{self.frames()*self.slots()*self.bytes+4}
  fn header(self)->[u8;4]{
   let size=((self.wire_len()-4) as u16).to_be_bytes();
   let rate=match self.rate{48000=>1,96000=>4,192000=>5,_=>unreachable!()};
-  let assign=if self.ch==1{1}else{3};
+  let assign=match self.ch{1=>1,2=>3,3=>4,4=>6,5=>8,6=>9,7=>10,8=>11,_=>unreachable!()};
   [size[0],size[1],assign<<4|rate,if self.bytes==2{0x40}else{0xc0}]
  }
  fn decode(self,b:&[u8])->Result<Vec<u8>>{
   if b.len()!=self.wire_len()||b[..4]!=self.header(){return Err(bad("Blu-ray LPCM exact header/full block required"))}
   let mut raw=Vec::with_capacity(self.pcm_len());
-  for frame in b[4..].chunks_exact(self.bytes*2){
-   for lane in frame[..usize::from(self.ch)*self.bytes].chunks_exact(self.bytes){raw.extend(lane.iter().rev());}
-   if self.ch==1&&frame[self.bytes..].iter().any(|&v|v!=0){return Err(no("Blu-ray LPCM mono padding lane must be zero"))}
+  for frame in b[4..].chunks_exact(self.bytes*self.slots()){
+   for canonical in 0..usize::from(self.ch){
+    let wire=self.map().iter().position(|&x|x==canonical).expect("complete canonical map");
+    raw.extend(frame[wire*self.bytes..(wire+1)*self.bytes].iter().rev());
+   }
+   if frame[usize::from(self.ch)*self.bytes..].iter().any(|&v|v!=0){return Err(no("Blu-ray LPCM padding lane must be zero"))}
   }Ok(raw)
  }
  fn encode(self,b:&[u8])->Result<Vec<u8>>{
   if b.len()!=self.pcm_len(){return Err(bad("Blu-ray LPCM exact full PCM block required"))}
   let mut wire=Vec::with_capacity(self.wire_len());wire.extend(self.header());
   for frame in b.chunks_exact(usize::from(self.ch)*self.bytes){
-   for lane in frame.chunks_exact(self.bytes){wire.extend(lane.iter().rev());}
-   if self.ch==1{wire.resize(wire.len()+self.bytes,0);}
+   for &lane in self.map(){wire.extend(frame[lane*self.bytes..(lane+1)*self.bytes].iter().rev());}
+   if self.ch%2==1{wire.resize(wire.len()+self.bytes,0);}
   }Ok(wire)
  }
 }
@@ -58,7 +84,7 @@ fn profile(c:&OpenConfig,dir:Direction)->Option<Spec>{
  let p=s.params()?;let MediaParams::Audio(a)=&p.media else{return None};
  let bits=match a.sample_id?{SampleId::S16Le=>16,SampleId::S24Le=>24,_=>return None};
  let spec=Spec::new(a.sample_rate_hz?,a.channels?,bits)?;
- (p.coding==Default::default()&&s.time_base()==Some(spec.clock())&&a.packing==Some(SamplePacking::Interleaved)).then_some(spec)
+ (p.coding==spec.coding()&&s.time_base()==Some(spec.clock())&&a.packing==Some(SamplePacking::Interleaved)).then_some(spec)
 }
 type Next=Option<(StreamId,Epoch,i64)>;
 fn timing(spec:Spec,stream:StreamId,epoch:Epoch,pts:Option<Timestamp>,duration:Option<Timestamp>,next:Next)->Result<(Timestamp,Next)>{
@@ -123,7 +149,7 @@ pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{
 }
 fn config(s:Spec,direction:Direction)->Result<OpenConfig>{
  OpenConfig::new(StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Audio,"pcm_bluray",StreamOptions{time_base:Some(s.clock()),params:Some(CodecParams{
- media:MediaParams::Audio(AudioParams{sample_rate_hz:Some(s.rate),channels:Some(s.ch),sample_id:Some(s.sample()),packing:Some(SamplePacking::Interleaved)}),coding:Default::default()}),..Default::default()})?,direction,BackendPolicy::Exact(Provider::NativeRust),1)
+ media:MediaParams::Audio(AudioParams{sample_rate_hz:Some(s.rate),channels:Some(s.ch),sample_id:Some(s.sample()),packing:Some(SamplePacking::Interleaved)}),coding:s.coding()}),..Default::default()})?,direction,BackendPolicy::Exact(Provider::NativeRust),1)
 }
 fn packet(b:&MemoryBudget,s:Spec,t:i64,bytes:&[u8])->Result<Packet>{
  let pts=Some(Timestamp::new(t,s.clock()));
@@ -133,7 +159,7 @@ fn frame(b:&MemoryBudget,s:Spec,t:i64,bytes:&[u8])->Result<Frame>{
  Ok(Frame::Audio(AudioFrame::with_typed_annotations(StreamId(0),Epoch(0),Some(Timestamp::new(t,s.clock())),AudioDesc{rate:s.rate,channels:s.layout(),samples_per_channel:s.frames(),packing:PcmLayout::Interleaved},s.sample(),SharedBytes::copy_from_slice(b,bytes)?,FrameAnnotations::new(Some(Timestamp::new(s.frames() as i64,s.clock())),Default::default())?)?))
 }
 pub fn fixture(rate:u32,ch:u16,bits:u8,pts:i64,input:&[u8],encode:bool)->Result<Vec<u8>>{
- let s=Spec::new(rate,ch,bits).ok_or_else(||no("Blu-ray LPCM 16/24-bit mono/stereo supported rates only"))?;
+ let s=Spec::new(rate,ch,bits).ok_or_else(||no("Blu-ray LPCM 16/24-bit canonical layout supported rates only (7.1/24 excluded)"))?;
  let len=if encode{s.pcm_len()}else{s.wire_len()};
  if input.is_empty()||input.len()>MAX_FIXTURE_BYTES||input.len()%len!=0{return Err(bad("Blu-ray LPCM exact whole blocks required"))}
  let budget=MemoryBudget::new(64*1024);let cfg=config(s,if encode{Direction::Encode}else{Direction::Decode})?;
@@ -172,6 +198,19 @@ mod tests{
  assert_eq!(s.decode(&w).unwrap(),b);assert!(s.decode(&w[..w.len()-1]).is_err());let mut w=w;w[3]|=1;assert!(s.decode(&w).is_err());
  if ch==1{let mut w=s.encode(&b).unwrap();w[4+s.bytes]=1;assert!(s.decode(&w).is_err());}
  }}}
+ }
+ #[test]fn canonical_surround_map_and_layout(){
+ use Speaker::*;
+ for r in [48000,96000,192000]{for ch in 3..=8{for bits in [16,24]{
+ if ch==8&&bits==24{assert!(Spec::new(r,ch,bits).is_none());continue;}
+ let s=Spec::new(r,ch,bits).unwrap();let b=(0..s.pcm_len()).map(|x|x as u8).collect::<Vec<_>>();let w=s.encode(&b).unwrap();
+ assert_eq!(s.decode(&w).unwrap(),b);assert_eq!(s.layout().channels(),ch as usize);assert!(profile(&config(s,Direction::Encode).unwrap(),Direction::Encode).is_some());
+ if ch%2==1{let mut w=w;w[4+usize::from(ch)*s.bytes]=1;assert!(s.decode(&w).is_err());}
+ }}}
+ let s=Spec::new(48000,6,16).unwrap();let mut b=vec![0;s.pcm_len()];
+ for i in 0..6{b[2*i]=i as u8+1;}
+ let w=s.encode(&b).unwrap();assert_eq!(&w[..16],&[0x0b,0x40,0x91,0x40,0,1,0,2,0,3,0,5,0,6,0,4]);
+ assert_eq!(s.layout().positions(),&[FrontLeft,FrontRight,FrontCenter,LowFrequency,SideLeft,SideRight]);
  }
  #[test]fn pressure_quota_and_reset(){
  let s=Spec::new(48000,1,16).unwrap();let b=MemoryBudget::new(4096);

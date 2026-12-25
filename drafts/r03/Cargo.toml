@@ -9,6 +9,7 @@ rust-version = "1.85.1"
 publish = false
 
 [dependencies]
+oxideav-dirac = { version = "=0.0.9", default-features = false }
 oxideav-cinepak = { version = "=0.0.3", default-features = false }
 oxideav-gsm = { version = "=0.0.10", default-features = false }
 oxideav-h261 = { version = "=0.0.7", default-features = false }

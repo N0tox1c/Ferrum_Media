@@ -175,7 +175,7 @@ fn run_video_extra(action:&str,codec:&str,name:&str,w:u32,h:u32,indexed_bmp:bool
 }
 fn run_audio_sequence(codec:&str,rate:u32,channels:u16)->Result<Vec<u8>> {
     if !matches!(codec,"mp1"|"mp2"|"mp3"|"aac"|"vorbis"|"opus"|"ac3"|"eac3"){return Err(unsupported("unsupported sequence decoder"));}
-    if !(matches!(codec,"ac3"|"eac3")&&matches!(rate,32000|44100|48000)&&matches!(channels,5|6)){layout(channels)?;}
+    if !(matches!(codec,"ac3"|"eac3")&&matches!(rate,32000|44100|48000)&&matches!(channels,5|6))&&!(codec=="aac"&&rate==48000&&matches!(channels,3|5|6)){layout(channels)?;}
     let bytes=read_bound(16*1024*1024)?;
     fn field<'a>(bytes:&'a [u8],p:&mut usize,n:usize)->Result<&'a[u8]>{
         let end=p.checked_add(n).ok_or_else(||invalid("sequence extent overflow"))?;
@@ -192,7 +192,7 @@ fn run_audio_sequence(codec:&str,rate:u32,channels:u16)->Result<Vec<u8>> {
     let s=StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Audio,codec,StreamOptions{
         time_base:Some(base),extradata:if config.is_empty(){None}else{Some(SharedBytes::copy_from_slice(&budget,config)?)},
         params:Some(CodecParams{media:MediaParams::Audio(AudioParams{sample_rate_hz:Some(rate),
-            channels:Some(channels),sample_id:Some(SampleId::F32Le),packing:Some(SamplePacking::Interleaved)}),coding:if matches!(codec,"ac3"|"eac3")&&matches!(channels,5|6){fm_core::params::CodingHints{profile:Some(fm_core::params::ProfileId::Named(if channels==5{"5.0-side".into()}else{"5.1-side".into()})),..Default::default()}}else{Default::default()}}),..Default::default()})?;
+            channels:Some(channels),sample_id:Some(SampleId::F32Le),packing:Some(SamplePacking::Interleaved)}),coding:if matches!(codec,"ac3"|"eac3")&&matches!(channels,5|6){fm_core::params::CodingHints{profile:Some(fm_core::params::ProfileId::Named(if channels==5{"5.0-side".into()}else{"5.1-side".into()})),..Default::default()}}else if codec=="aac"&&matches!(channels,3|5|6){fm_core::params::CodingHints{profile:Some(fm_core::params::ProfileId::Named(match channels{3=>"3.0-no-pns",5=>"5.0-back-no-pns",_=>"5.1-back-no-pns"}.into())),..Default::default()}}else{Default::default()}}),..Default::default()})?;
     let cfg=OpenConfig::new(s,Direction::Decode,BackendPolicy::Exact(Provider::NativeRust),1)?;
     let cat=catalog(&budget)?;
     let Instance::Decode(mut dec)=cat.select(&cfg)?.open()?.instance else{return Err(state("missing sequence decoder"));};
@@ -388,6 +388,18 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let mut f=fm_r03_draft::bsf::BsfCatalog::new()?.open_mpeg2_aspect("mpeg2_metadata",wide,budget,StreamId(0),Epoch(0))?;
         let result=f.transform(&source)?;f.finish()?;
         return Ok(result.payload().as_slice().to_vec());
+    }
+    if args.len()==1&&args[0]=="cc436m-decode65" {
+        return fm_r03_draft::cc436m65::fixture(fm_r03_draft::cc436m65::Mode::Decode,&read_bound(16<<20)?);
+    }
+    if args.len()==5&&args[0]=="cc436m-encode65" {
+        let c=fm_r03_draft::cc436m65::Config{
+            line:args[1].parse::<u16>().map_err(|_|invalid("bad SMPTE line"))?,
+            wrapping:args[2].parse::<u8>().map_err(|_|invalid("bad SMPTE wrapping"))?,
+            rate_code:args[3].parse::<u8>().map_err(|_|invalid("bad CDP rate code"))?,
+            initial_sequence:args[4].parse::<u16>().map_err(|_|invalid("bad CDP sequence"))?
+        };
+        return fm_r03_draft::cc436m65::fixture(fm_r03_draft::cc436m65::Mode::Encode(c),&read_bound(16<<20)?);
     }
     if args.len()==1&&args[0]=="dca-core58" {
         let input=read_bound(81920)?;let budget=MemoryBudget::new(98304);
@@ -1228,6 +1240,12 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let h=args[3].parse::<u32>().map_err(|_|invalid("bad video height"))?;
         return fm_r03_draft::hevc_rext64::fixture(&args[1],w,h,&read_bound(16*1024*1024)?);
     }
+    if args.len()==4&&args[0]=="hevc-rext-decode65"{
+        let w=args[2].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[3].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        return fm_r03_draft::hevc_rext_decode65::fixture(&args[1],w,h,&read_bound(16*1024*1024)?);
+    }
+
     if args.len()==4&&args[0]=="hevc-rext-reconstruct64"{
         let w=args[2].parse::<u32>().map_err(|_|invalid("bad video width"))?;
         let h=args[3].parse::<u32>().map_err(|_|invalid("bad video height"))?;

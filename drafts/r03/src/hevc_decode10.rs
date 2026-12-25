@@ -17,7 +17,7 @@ fn bad(s:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidData,s)}
 fn unsupported(s:&'static str)->MediaError{MediaError::new(ErrorKind::Unsupported,s)}
 fn profile(s:VideoShape)->bool{matches!(s.format,PixelId::Yuv420p8|PixelId::Yuv420p10Le)&&(16..=640).contains(&s.width)&&(16..=480).contains(&s.height)&&s.width%2==0&&s.height%2==0}
 
-fn user_sei(rbsp:&[u8])->Result<()>{
+pub(crate) fn user_sei(rbsp:&[u8])->Result<()>{
     let mut at=0;let mut msgs=0;
     while let Some(&v)=rbsp.get(at){
         at+=1;

@@ -1,0 +1,101 @@
+{
+  "profile": "AV1 High 8-bit YUV444 encode/decode hierarchical GOP8 fixed 25fps, hidden refs/show-existing per bounded temporal unit",
+  "hashes": {
+    "candidate": "e165f6b4721ee194d1c48d6edf52aaff4a29c93b29311618c7a748ad119b01c0",
+    "ffmpeg": "6b3bba63212e6ae3632a617609e80ecb31cea45e617e2f94cf6a50d496f1a662",
+    "ffprobe": "4da69380320160561dc58818162fade986acf1ba6b73a6d91a12e7be37bf4678"
+  },
+  "cases": [
+    {
+      "w": 32,
+      "h": 32,
+      "n": 1,
+      "keys": 1,
+      "hidden": 0,
+      "show_existing": 0,
+      "closed_restarts": 0,
+      "plane_bytes": 3072,
+      "peak": 6,
+      "rms": 1.4649774244563178,
+      "decoded_sha": "14dcf1133f937501f3cd351ba0d1e510391603f7cf57356ca319c787bc159cc2",
+      "ivf_sha": "97602014edf6e243fd80f75d49a27cfb2f5a530e0540215209cc97f45f3832ca"
+    },
+    {
+      "w": 64,
+      "h": 48,
+      "n": 9,
+      "keys": 2,
+      "hidden": 3,
+      "show_existing": 3,
+      "closed_restarts": 1,
+      "plane_bytes": 82944,
+      "peak": 15,
+      "rms": 2.373133708735569,
+      "decoded_sha": "2548b408fc197baaff2e18512d51137b9bc6ab23dc96482a2a567686d8a1bd23",
+      "ivf_sha": "505fee96eb4a56cf00415afa37b8e0cd9a44da0da8c871cec03ebe5e70282c7d"
+    },
+    {
+      "w": 96,
+      "h": 64,
+      "n": 17,
+      "keys": 3,
+      "hidden": 6,
+      "show_existing": 6,
+      "closed_restarts": 2,
+      "plane_bytes": 313344,
+      "peak": 15,
+      "rms": 2.4219016839137213,
+      "decoded_sha": "1a5ddb6a9cf5b4b23a353216e081feb2e0a8b8f6f269629504dff8366569a108",
+      "ivf_sha": "6f60381d65e81084b96cc6d80c7670ed202300de58f3fc70b4c4029c2b5133f5"
+    },
+    {
+      "w": 160,
+      "h": 128,
+      "n": 12,
+      "keys": 2,
+      "hidden": 4,
+      "show_existing": 4,
+      "closed_restarts": 1,
+      "plane_bytes": 737280,
+      "peak": 22,
+      "rms": 2.456314827212087,
+      "decoded_sha": "18c3b4a08b4ff4a10743fca13dd28f743448232ca57c225608cbcefa0759ef43",
+      "ivf_sha": "9e0e1b5335b45d638dcda483af590f621aeeeb3991731f0fd8d418cd9433d06d"
+    },
+    {
+      "w": 32,
+      "h": 32,
+      "n": 32,
+      "keys": 4,
+      "hidden": 12,
+      "show_existing": 12,
+      "closed_restarts": 3,
+      "plane_bytes": 98304,
+      "peak": 14,
+      "rms": 2.4656122926901105,
+      "decoded_sha": "76313d378420aef621f7b9e7a052fdf534eea69d7328ffd9986783a15efd00db",
+      "ivf_sha": "5168503f609d41380d58bc5a9c7ab514445022dea3441934bb3a1a4c207735e2"
+    }
+  ],
+  "rejected": [
+    "wrong-depth/chroma",
+    "truncated",
+    "wrong-depth/chroma",
+    "truncated",
+    "wrong-depth/chroma",
+    "truncated",
+    "wrong-depth/chroma",
+    "truncated",
+    "wrong-depth/chroma",
+    "truncated",
+    "short",
+    "odd",
+    "excess",
+    "zero",
+    "geometry"
+  ],
+  "frames": 71,
+  "hidden": 25,
+  "show_existing": 25,
+  "plane_bytes": 1234944
+}

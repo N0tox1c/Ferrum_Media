@@ -1,0 +1,29 @@
+{
+  "cksum": "d5501c3432c5c6af532287e3c7cab27415afcd428dd4866fac588b2a6c254fb9",
+  "deps": [
+    {
+      "default_features": true,
+      "features": [],
+      "kind": "dev",
+      "name": "criterion",
+      "optional": false,
+      "req": "^0.5",
+      "target": null
+    },
+    {
+      "default_features": true,
+      "features": [],
+      "kind": "normal",
+      "name": "oxideav-core",
+      "optional": false,
+      "req": "^0.1",
+      "target": null
+    }
+  ],
+  "features": {},
+  "name": "oxideav-dirac",
+  "pubtime": "2026-07-03T11:46:20Z",
+  "rust_version": "1.80",
+  "vers": "0.0.9",
+  "yanked": false
+}

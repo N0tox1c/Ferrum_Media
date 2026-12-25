@@ -1,0 +1,34 @@
+{
+  "added_lock_block": "[[package]]\nname = \"oxideav-dirac\"\nversion = \"0.0.9\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\nchecksum = \"d5501c3432c5c6af532287e3c7cab27415afcd428dd4866fac588b2a6c254fb9\"\ndependencies = [\n \"oxideav-core\",\n]\n\n",
+  "added_root_dependency_line": " \"oxideav-dirac\",\n",
+  "lock_sha256": "87e2be3ddcef371a6021423396cd5d9d651749b11c96a71fea7473086681cd92",
+  "new_registry_packages": [
+    {
+      "archive_sha256": "d5501c3432c5c6af532287e3c7cab27415afcd428dd4866fac588b2a6c254fb9",
+      "build_scripts": [],
+      "canonical_cargo_vendor_manifest_sha256": null,
+      "features_linux": [],
+      "intentional_omissions": [
+        "tests/fixtures/tiny_1f.drc"
+      ],
+      "links_metadata": null,
+      "linux_resolved": true,
+      "package": "oxideav-dirac-0.0.9",
+      "proc_macro": false,
+      "published_members_verified": 61,
+      "shipped_registry_extras": 0,
+      "shipped_vendor_manifest_sha256": "463f0131bcad094f670ea245589a5d91775c80ce3db2499d90c50159165081cb"
+    }
+  ],
+  "omissions": [
+    {
+      "bytes": 131191,
+      "package": "oxideav-dirac-0.0.9",
+      "path": "tests/fixtures/tiny_1f.drc",
+      "reason": "Upstream binary test fixture lacks independent source-media provenance; not a runtime dependency.",
+      "sha256": "760aad6e0a33ee3bccec282744e2e58ab526771681011cc5d7283fd1ac189f98"
+    }
+  ],
+  "prior_lock_sha256": "4abec0ba398f06106817a901409988a8e84b81c0be2a6f6fd177634cae953c31",
+  "profile": "Linux x86_64 Rust 1.85.1 offline; Wave65 VC-2 HQ intra decoder"
+}

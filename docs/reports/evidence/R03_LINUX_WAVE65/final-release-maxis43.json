@@ -1,0 +1,970 @@
+{
+  "profile": "EA MAXIS XA canonical mono/stereo 4 filters \u00d716 shifts, high nibble first byte groups; no container",
+  "candidate": "062edbc6edf8541d60717d6371a8ffbe347a4dbc1eb3c588907f83c0a0c31440",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "rate": 8000,
+      "channels": 1,
+      "mode": "minimal",
+      "reference_packets": 1,
+      "frames": 2,
+      "scalar_samples": 2,
+      "wire_sha": "ff54d22d48ff0584114da5eef96c8f1cc157e6c16b17cb1827b6a47bee8744f8",
+      "pcm_sha": "ad95131bc0b799c0b1af477fb14fcf26a6a9f76079e48bf090acb7e8367bfd0e"
+    },
+    {
+      "rate": 8000,
+      "channels": 1,
+      "mode": "mixed-tail",
+      "reference_packets": 3,
+      "frames": 16892,
+      "scalar_samples": 16892,
+      "wire_sha": "0be2395a1c68d7dd5feebcce800bcf6899af6b862736592b04afcf1ed30781db",
+      "pcm_sha": "fba23b8ff64df3bca16366a6092d0a88b222dd41743061dbe23f17310bd7f80e"
+    },
+    {
+      "rate": 8000,
+      "channels": 1,
+      "mode": 0,
+      "reference_packets": 16,
+      "frames": 131040,
+      "scalar_samples": 131040,
+      "wire_sha": "77dcb67e6b4d00e7f24b8a3c5b6ba68b764869244e40dfeb8a7b99d6b8cf9aa9",
+      "pcm_sha": "c74e00f8e8e2ea604c0b27847da5646ea207e32fa6b791c0ae8c5e14e695ba39"
+    },
+    {
+      "rate": 8000,
+      "channels": 1,
+      "mode": 1,
+      "reference_packets": 16,
+      "frames": 131040,
+      "scalar_samples": 131040,
+      "wire_sha": "559b9da6952043957bd4d898f9935339b656f68ab290cd416cc6d31df8f372a2",
+      "pcm_sha": "f59230fbd493ace6fe1a7cb3a1933562a4e7079e2e3247e1e85e60d4ccf1d2b2"
+    },
+    {
+      "rate": 8000,
+      "channels": 1,
+      "mode": 2,
+      "reference_packets": 16,
+      "frames": 131040,
+      "scalar_samples": 131040,
+      "wire_sha": "6278ed2056e0c27cf40a7ece79c40b705bf54223471b264ad8f0669bc5d74eae",
+      "pcm_sha": "60a03f02004b75d8abe2a54322679d2ab01146e8e60c0287f91e47471f2a1030"
+    },
+    {
+      "rate": 8000,
+      "channels": 1,
+      "mode": 3,
+      "reference_packets": 16,
+      "frames": 131040,
+      "scalar_samples": 131040,
+      "wire_sha": "13f6cf7b24537fa816e945ed0bc442b872f08a561dc564f6a6e1a3da02cd4466",
+      "pcm_sha": "dc909403804755461f4febefa272d62ca640d85052fcad13d3b74dfe7d7832e4"
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "mode": "minimal",
+      "reference_packets": 1,
+      "frames": 2,
+      "scalar_samples": 4,
+      "wire_sha": "12df1cc67ebca30ffcbb9b928088a6148f4abe5729d41df0bef6d8ef3bc18ba2",
+      "pcm_sha": "56dd9766d746c1717b57308396bdaf36e361f50bfcc5d55451850586cd6934a3"
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "mode": "mixed-tail",
+      "reference_packets": 3,
+      "frames": 8700,
+      "scalar_samples": 17400,
+      "wire_sha": "6f608c28b5477f79701f5c4917fd64c8b854a6efb48de59257632ceb578fe54a",
+      "pcm_sha": "ba061fdc0bdd8b9b469b7d1b64d8e9bd0f1e773755242e340c164525374b8493"
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "mode": 0,
+      "reference_packets": 16,
+      "frames": 65504,
+      "scalar_samples": 131008,
+      "wire_sha": "65efe06726fe698789ab79c17f40c186f1e46f55b5131da9cc85a75531113c23",
+      "pcm_sha": "62ee80a22bee43c289e364d977c0b8c8a9b39dbd2a6e115c45e3de21bec33a22"
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "mode": 1,
+      "reference_packets": 16,
+      "frames": 65504,
+      "scalar_samples": 131008,
+      "wire_sha": "0304c0a54cb2bac9a66d50e6566f246f47a0199a6bc9c4921615b6312a054590",
+      "pcm_sha": "d8e97ad75e67207404c5988ab8d09c6c6ea7c85bd1701825a31ca44338df9730"
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "mode": 2,
+      "reference_packets": 16,
+      "frames": 65504,
+      "scalar_samples": 131008,
+      "wire_sha": "3a207aefef9d490f24aaa29805371f592448e32950bb75139ffd774f15e0c5cf",
+      "pcm_sha": "8bf4c4022ec71fbc2e35878fa6ca8c3dabfebd9bb259fe9ad4382f0ea67ce78b"
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "mode": 3,
+      "reference_packets": 16,
+      "frames": 65504,
+      "scalar_samples": 131008,
+      "wire_sha": "157d2d19d53a4d54be691a2ef4b95c3214dc7cedbfdf3b681cd476000a96516b",
+      "pcm_sha": "dec2bf4065414e973771ab4596a45eb5964f1684781733fa6576276d68f0dffe"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "mode": "minimal",
+      "reference_packets": 1,
+      "frames": 2,
+      "scalar_samples": 2,
+      "wire_sha": "399711de6c104fa882fd9641120b0128f7a24b1fbe7b80e00acb3801064875a3",
+      "pcm_sha": "daefad240cf92ba164d8f4621b74ff280ea70d0fdf4b09777c5f5d96ea95477a"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "mode": "mixed-tail",
+      "reference_packets": 3,
+      "frames": 16892,
+      "scalar_samples": 16892,
+      "wire_sha": "6623c3b8318305b7df211ac6a00ef4f62b8f0477694626f794fcbb3e0d4de852",
+      "pcm_sha": "04ef0f50050aac245af8846b3b2fa2e0296f8ae20bc2ec94a39200675873b78a"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "mode": 0,
+      "reference_packets": 16,
+      "frames": 131040,
+      "scalar_samples": 131040,
+      "wire_sha": "56b3d65f7f7cfe27038fb7e73ffc879f4eb1116175c03868bf95a0ff25d1951e",
+      "pcm_sha": "8c5d1393ea99a435c3550b3f860d25d4cf7cbd4b61c275e0e0eddb4541e869e6"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "mode": 1,
+      "reference_packets": 16,
+      "frames": 131040,
+      "scalar_samples": 131040,
+      "wire_sha": "3cf0a62146f569f114ac47e89e7ecded1924b1bb1a5edab58607096ef34a313b",
+      "pcm_sha": "fcc155c2c6bb006c78c2c840f5e48e694e84b2cdfe2a5fb2034b07560cb40f0a"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "mode": 2,
+      "reference_packets": 16,
+      "frames": 131040,
+      "scalar_samples": 131040,
+      "wire_sha": "a39e7d8181684b5baee8f72620f5688af7d0e925dc748746898fea572ed90327",
+      "pcm_sha": "062ba177ca3cd0f003e857c87e1499493fdbf0e30c7c4e371e048c78f12b2e97"
+    },
+    {
+      "rate": 16000,
+      "channels": 1,
+      "mode": 3,
+      "reference_packets": 16,
+      "frames": 131040,
+      "scalar_samples": 131040,
+      "wire_sha": "a0d5aa30c3911c9c6f87e4a68af1e19da01b9fb10150d569e422cfa54642b991",
+      "pcm_sha": "d8f6bcf1ba12075f212ac1bfddd67fe078f729ebc65e6e2f4848a97f32d275f2"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "mode": "minimal",
+      "reference_packets": 1,
+      "frames": 2,
+      "scalar_samples": 4,
+      "wire_sha": "83d115c6ea04ad7e64e08ac65219683964bf2fbfae4d55db88b4b7e3a755c32d",
+      "pcm_sha": "eec93c67b089f985a84a373112e8e77d76b20d503b7d7ddcce420b7a0e51bd97"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "mode": "mixed-tail",
+      "reference_packets": 3,
+      "frames": 8700,
+      "scalar_samples": 17400,
+      "wire_sha": "e241a7e4cf5158b665ff50ce4a4547a0af0c13b41893386c2ae037e0dc08e620",
+      "pcm_sha": "1c1f1d521962e2fa49e71158c022d238e40d9b5df2c873598e5ced295c540c0f"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "mode": 0,
+      "reference_packets": 16,
+      "frames": 65504,
+      "scalar_samples": 131008,
+      "wire_sha": "fac4a395ddacd2d174bb4fc1fbe6b49e225bd1fcf124c78d6cfe525790eff7ed",
+      "pcm_sha": "d28d7c1ef0904b76de974d830711ebe753620298d0b63e415e44de648460f919"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "mode": 1,
+      "reference_packets": 16,
+      "frames": 65504,
+      "scalar_samples": 131008,
+      "wire_sha": "d12a1ac13ce57f8dd207b1dc376dfad21d9bd861bb34c7ac8ca677c0f8c46420",
+      "pcm_sha": "ee7d789a521dee1c5314854bf67fbd68e261b2ad75c6c3b70f9a50307bf761c1"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "mode": 2,
+      "reference_packets": 16,
+      "frames": 65504,
+      "scalar_samples": 131008,
+      "wire_sha": "db0dd3bba2bcb04c3dea63122440bd0bd0b57ffaba06de812294abeb0236bd98",
+      "pcm_sha": "afdb809f1078295c7ec5fd2a1d4dfd47878b9ac104018d06fa6754bbf471b429"
+    },
+    {
+      "rate": 16000,
+      "channels": 2,
+      "mode": 3,
+      "reference_packets": 16,
+      "frames": 65504,
+      "scalar_samples": 131008,
+      "wire_sha": "0f43d42926f59e8b0510aaeed26bcc66feec560751fbae10e7b05b087b0abdc8",
+      "pcm_sha": "fc4f7080babd59f54b377cb52c1688592ef0d8827ef1b26e8a8607f8a14691b3"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "mode": "minimal",
+      "reference_packets": 1,
+      "frames": 2,
+      "scalar_samples": 2,
+      "wire_sha": "fc08dcf84d5f6b3c0f2333d2a46166fff925004057650df8aca86cea7801218b",
+      "pcm_sha": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "mode": "mixed-tail",
+      "reference_packets": 3,
+      "frames": 16892,
+      "scalar_samples": 16892,
+      "wire_sha": "e7d7eeb6e1cb9160396635bb58d0ff1920df1e4508a0e97568d637a533f2e74b",
+      "pcm_sha": "9faafaf56c8e620b3d7b809a5407ccc2d6b70d09af2159e9fc361b1b89ef0898"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "mode": 0,
+      "reference_packets": 16,
+      "frames": 131040,
+      "scalar_samples": 131040,
+      "wire_sha": "acf8b27dc734aa65e5d4dc7ec75ee6e6fd7c71c9246cd5772ad900619f11d85f",
+      "pcm_sha": "b6f0e8a468aacacfb0923daab3752f65bd4c3648a2ea34dcd9d31ee9eb663a1b"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "mode": 1,
+      "reference_packets": 16,
+      "frames": 131040,
+      "scalar_samples": 131040,
+      "wire_sha": "09103b8193d2eff0d7a0f8656be6bff87431979fa5f5419a3149e0e8b6ba6814",
+      "pcm_sha": "d5c500348c8e3be44fe057dc7b3aa765c6ac554fff90d952657a35aef71c30a7"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "mode": 2,
+      "reference_packets": 16,
+      "frames": 131040,
+      "scalar_samples": 131040,
+      "wire_sha": "76bb08d2d93d14894fa181bf0add20880dac8f6b4b074860dac31da1ea0605e5",
+      "pcm_sha": "3b5aaab36d66ac605064c198c0c8338cb09c7ba7fd957f6f3ff4a56425088e86"
+    },
+    {
+      "rate": 22050,
+      "channels": 1,
+      "mode": 3,
+      "reference_packets": 16,
+      "frames": 131040,
+      "scalar_samples": 131040,
+      "wire_sha": "e40ed7d87ebdd1a76b5ed0fe778e6d217f81d2458001a27aaa918ab6e11e5b55",
+      "pcm_sha": "cd509c7822e64c6974c42b1eab5652de2c58efff2d2b2a0d81190b7f2b7df701"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "mode": "minimal",
+      "reference_packets": 1,
+      "frames": 2,
+      "scalar_samples": 4,
+      "wire_sha": "157604875bcb09ca2cc50540861359fc192e72efdf1cef9230bf3a7bf98b71e5",
+      "pcm_sha": "4e0e8c8876eee38d735b1d50e0dc315dedd60c3c4c4241bd74e620f9b1bd025e"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "mode": "mixed-tail",
+      "reference_packets": 3,
+      "frames": 8700,
+      "scalar_samples": 17400,
+      "wire_sha": "67af280871fb5563d67ea372dfb2289cef24416ae4867448f52b7edcfe57dd15",
+      "pcm_sha": "00c2c414bcb620769c44d573349d2ffb939a85def1797dfc9035f8038f230b0b"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "mode": 0,
+      "reference_packets": 16,
+      "frames": 65504,
+      "scalar_samples": 131008,
+      "wire_sha": "d05b7d5a8342a8340562d07faf223c565f6df0986a11c4bcefde80698a877933",
+      "pcm_sha": "5b7e6e0a011e04ce99c9d7f84ba39ebe20e0bd70b42b9a15122955d9e8b29a5d"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "mode": 1,
+      "reference_packets": 16,
+      "frames": 65504,
+      "scalar_samples": 131008,
+      "wire_sha": "ed4f5d34ec2836d0f2c7f8ce4ab79d1897622ebba3b39316bb1b5fc7195a3c2f",
+      "pcm_sha": "729719958abced10c515bf1ff5d69043ede989337948e775722ef5bccd716732"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "mode": 2,
+      "reference_packets": 16,
+      "frames": 65504,
+      "scalar_samples": 131008,
+      "wire_sha": "9730f8dff04f6e8aef5a32b32bbbb523a0124aa4492e3e6679dcc0ab8e7ea5ad",
+      "pcm_sha": "5026379cb45d9562564c11110a5a94669f6f5044a5d57d0bd1e6ab2e5b88cf1c"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "mode": 3,
+      "reference_packets": 16,
+      "frames": 65504,
+      "scalar_samples": 131008,
+      "wire_sha": "ba2a0c7f676693e734317b36f9e12ddb3644ad7401e770b3dc00a217e8e475b0",
+      "pcm_sha": "0ea90cbff236b2ac0e72d3f3a6cdd8c298fbbd1159fd9a1baf38bd8b7c5afb06"
+    },
+    {
+      "rate": 32000,
+      "channels": 1,
+      "mode": "minimal",
+      "reference_packets": 1,
+      "frames": 2,
+      "scalar_samples": 2,
+      "wire_sha": "4f1d84a28ccd6eeec2c2504d51dadbf5f11b9985f6d868fe034eb9dd50687278",
+      "pcm_sha": "ad95131bc0b799c0b1af477fb14fcf26a6a9f76079e48bf090acb7e8367bfd0e"
+    },
+    {
+      "rate": 32000,
+      "channels": 1,
+      "mode": "mixed-tail",
+      "reference_packets": 3,
+      "frames": 16892,
+      "scalar_samples": 16892,
+      "wire_sha": "3fd1408a2b4932b8b115d315fbdd3b25e1ec397025e9e3201199ddca596b8155",
+      "pcm_sha": "72f2a7ef1663ffae74b19b7894052f8bd9a76699f5e5c7fa438021416d86675f"
+    },
+    {
+      "rate": 32000,
+      "channels": 1,
+      "mode": 0,
+      "reference_packets": 16,
+      "frames": 131040,
+      "scalar_samples": 131040,
+      "wire_sha": "a234376432f5b32e8de63aa5912131e1b31ad3d69adb506f2d1fe6c3e96f4e4c",
+      "pcm_sha": "9656863189ee07975314c2cd2b9e1c5f1f68a813bf0287c3b4b573cdce9e64cf"
+    },
+    {
+      "rate": 32000,
+      "channels": 1,
+      "mode": 1,
+      "reference_packets": 16,
+      "frames": 131040,
+      "scalar_samples": 131040,
+      "wire_sha": "cd89cf37a152809e6a1450c04acc9080bee1ac60b39cf29342f7874bd9bc798e",
+      "pcm_sha": "b3036cbae2c6a1b6ccb1978849db5fa649279fc9851be3985f670c3320683e44"
+    },
+    {
+      "rate": 32000,
+      "channels": 1,
+      "mode": 2,
+      "reference_packets": 16,
+      "frames": 131040,
+      "scalar_samples": 131040,
+      "wire_sha": "4427fd2c3c828cff8bcd1942a9ff7dfa1630c99f6f8cdb17d6628d09ba3e2f39",
+      "pcm_sha": "2da0304903dfddb9689a9b273221808b5dc798f8bced17459529fcd3452e8865"
+    },
+    {
+      "rate": 32000,
+      "channels": 1,
+      "mode": 3,
+      "reference_packets": 16,
+      "frames": 131040,
+      "scalar_samples": 131040,
+      "wire_sha": "2d45dee9c97af8eb7c57fc7f26a5a2a0b2f39c86bc06548423f313e06dfc6e82",
+      "pcm_sha": "a7970a54d606cafe3608237d2c4edc37f2322923975f4e5d4e6b76137a3d22bd"
+    },
+    {
+      "rate": 32000,
+      "channels": 2,
+      "mode": "minimal",
+      "reference_packets": 1,
+      "frames": 2,
+      "scalar_samples": 4,
+      "wire_sha": "051e73f2f54aa2433890c1a378625c3a8e197b63043badba94e0cb0c742cabbf",
+      "pcm_sha": "31f5a5d8e83a29b1554c6773d503ea100bbf741c0391ef70e40cc9b55a5b0cb8"
+    },
+    {
+      "rate": 32000,
+      "channels": 2,
+      "mode": "mixed-tail",
+      "reference_packets": 3,
+      "frames": 8700,
+      "scalar_samples": 17400,
+      "wire_sha": "eba1b415330291c47a65922201037d952a61621925b7a3493658b10417de8b00",
+      "pcm_sha": "b6cc76c2981040b3c69bd62c80659dd1084624285a61e54c49efb527a46b611c"
+    },
+    {
+      "rate": 32000,
+      "channels": 2,
+      "mode": 0,
+      "reference_packets": 16,
+      "frames": 65504,
+      "scalar_samples": 131008,
+      "wire_sha": "30296fa999f8dbc85c5470dfb3052e6bb00d9791a8dc0705619d04259bcdf374",
+      "pcm_sha": "1c61790a90101e9bf28efe970da07abddd3e4716ec7125dc5518351225e07a0a"
+    },
+    {
+      "rate": 32000,
+      "channels": 2,
+      "mode": 1,
+      "reference_packets": 16,
+      "frames": 65504,
+      "scalar_samples": 131008,
+      "wire_sha": "4a2358072607358c329da23d94da801010eb6d9cdf99d076db5ca2b66cf5dedd",
+      "pcm_sha": "46ba4c6596dd250cfbb92ca6e33a337a1e5a236cb326bcd75878370757ee5b12"
+    },
+    {
+      "rate": 32000,
+      "channels": 2,
+      "mode": 2,
+      "reference_packets": 16,
+      "frames": 65504,
+      "scalar_samples": 131008,
+      "wire_sha": "dfa8e58f4fb3fcdecbf2da720b40bdef68b251aa61e29d93141545f8aea1e6ce",
+      "pcm_sha": "ec2243d9e30db50a36711b703c3ba2595375957b714e0ff0a4774381696334fc"
+    },
+    {
+      "rate": 32000,
+      "channels": 2,
+      "mode": 3,
+      "reference_packets": 16,
+      "frames": 65504,
+      "scalar_samples": 131008,
+      "wire_sha": "d900c793d4cee7a76b8cd534df4085ad9815d8b806b146810f0267c2ff0f7627",
+      "pcm_sha": "01d084cc6c22db23ea82a8b3d219c67d828f162c35f6e2cf7e6ba163b322af3e"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "mode": "minimal",
+      "reference_packets": 1,
+      "frames": 2,
+      "scalar_samples": 2,
+      "wire_sha": "27e0ca7ec6228eef33aadabcd2966523719742007bc7aa8ecfff262208e9bd11",
+      "pcm_sha": "ad95131bc0b799c0b1af477fb14fcf26a6a9f76079e48bf090acb7e8367bfd0e"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "mode": "mixed-tail",
+      "reference_packets": 3,
+      "frames": 16892,
+      "scalar_samples": 16892,
+      "wire_sha": "a9098dd8ad9a24b34cc67d8c9c7fd466f7dec797e35ed23d7d327963848408b1",
+      "pcm_sha": "5aa57237ceb95047f8d90956c632847b10b8eb5eb28ea9f597c086f47c8c3728"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "mode": 0,
+      "reference_packets": 16,
+      "frames": 131040,
+      "scalar_samples": 131040,
+      "wire_sha": "413c175a6ebad643b4d21cf5b501f1a4226f2f4264ff88f030527284a74f6697",
+      "pcm_sha": "ca8cb0321a53d785ef9f8636fc82ff0eb79164d264b7926ab2b6d520f4ecf1ff"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "mode": 1,
+      "reference_packets": 16,
+      "frames": 131040,
+      "scalar_samples": 131040,
+      "wire_sha": "eda7c4895996613049c6071e4eddf3d584ffe38b9dc4ffd45da3219cdd6adc47",
+      "pcm_sha": "ea157756ddd3838fcaff3f6e035797ff46cd74428a05cee5973ae53c8b1d3b5e"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "mode": 2,
+      "reference_packets": 16,
+      "frames": 131040,
+      "scalar_samples": 131040,
+      "wire_sha": "3e1df529609969a54527754c394c282180796648ffa63d40e38c530fdaac0b3c",
+      "pcm_sha": "bb83183b25c5da2b8ffeb2a023cc19d04d919938f1ac8015badff73f7366b18c"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "mode": 3,
+      "reference_packets": 16,
+      "frames": 131040,
+      "scalar_samples": 131040,
+      "wire_sha": "0736b6ee0c929e5a55c6df4e33d76c490d0063970e0e74ac10afe9d503d9225e",
+      "pcm_sha": "45ea0509f607b28e2cf310029884145683458532aef25bb7a963ae7a72bce968"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "mode": "minimal",
+      "reference_packets": 1,
+      "frames": 2,
+      "scalar_samples": 4,
+      "wire_sha": "6ab6f66c066e376f6b650a1ffbf5c2433720d0eec4ec2b1fccaf758070f9a8f2",
+      "pcm_sha": "fb8509bfd7e55b501a00becffddd8ce6258d9aa95577ac5e9d9de6ae6e9125e0"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "mode": "mixed-tail",
+      "reference_packets": 3,
+      "frames": 8700,
+      "scalar_samples": 17400,
+      "wire_sha": "4f72fb3536b5dd174ea90ab6460b351d516bf76ec681a637204dc6444448ba3e",
+      "pcm_sha": "95a6b3e466962f37f92fc59837c4e38e5f54b4daab5e001e63039f778ec2476e"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "mode": 0,
+      "reference_packets": 16,
+      "frames": 65504,
+      "scalar_samples": 131008,
+      "wire_sha": "764c23e4cb68257de5f47b4603ba3058372cd83be7db18bd627a81f9f6f8fcc3",
+      "pcm_sha": "68cb02b3f2d2ad1056608c9d5a9130b6f62c8c626d16292ead805ba918d8f3b1"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "mode": 1,
+      "reference_packets": 16,
+      "frames": 65504,
+      "scalar_samples": 131008,
+      "wire_sha": "b0c90990c8c747cfa26ab77cdb05d0d888a6a738ca70542d0b63d3d30baad424",
+      "pcm_sha": "3bff166debd3d93662a42ebf33fc6eeb42c63db322b85f675613c86ecc8fee73"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "mode": 2,
+      "reference_packets": 16,
+      "frames": 65504,
+      "scalar_samples": 131008,
+      "wire_sha": "e31475e6566560d50590dd25c1af3b1b6dbb0ec713a8274f97d50ee6d7f8f391",
+      "pcm_sha": "f335498da5d887098f9adb31a9ee4673bd1b2653e9051ab496882a7bffcc5e0c"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "mode": 3,
+      "reference_packets": 16,
+      "frames": 65504,
+      "scalar_samples": 131008,
+      "wire_sha": "ce8970775e60bb7f2c81f67eed51f138547b2594e8d81a735bcb446dd9af12fa",
+      "pcm_sha": "cc2eb4898c1da83a5e6fc0faccbdcbf9b259774fba69f5e80052b109167eaddf"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "mode": "minimal",
+      "reference_packets": 1,
+      "frames": 2,
+      "scalar_samples": 2,
+      "wire_sha": "0a36438a0a0790905f68f987b2849b5da2b47f31515c8dfed1eb89c1c8778230",
+      "pcm_sha": "b7d1b3a1104cc86b1cea310793cf777002db0517281d135a02de079b0ea87c23"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "mode": "mixed-tail",
+      "reference_packets": 3,
+      "frames": 16892,
+      "scalar_samples": 16892,
+      "wire_sha": "8f8b8ba94ac78ee166aba8af534e096cf23ac15b6c8e62de73d0cbfe88857ef8",
+      "pcm_sha": "187358a1e9e2d9e2c2d77340727d3884b351e91da9a67e40ec88b783909b8cad"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "mode": 0,
+      "reference_packets": 16,
+      "frames": 131040,
+      "scalar_samples": 131040,
+      "wire_sha": "67649c67181cbe719807529cd47987298ceab77ebb2f36d1f991f17d48c07c82",
+      "pcm_sha": "6412afa3f5687d3d8e5ac6c9418416a447ab0172a3242bb579a80954041b462c"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "mode": 1,
+      "reference_packets": 16,
+      "frames": 131040,
+      "scalar_samples": 131040,
+      "wire_sha": "92a9e1cdfb3e0af0e209fe6f45ff8eae2c9fe14ce19791f20120676281220dfe",
+      "pcm_sha": "d6f5fcf4f6091a2a3290b23865a4cda080d0afe1cf632043f81c35be046d08ed"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "mode": 2,
+      "reference_packets": 16,
+      "frames": 131040,
+      "scalar_samples": 131040,
+      "wire_sha": "738db45927ceef31787cc9c5b814c57c82d38d9c52b58093deeec868b95843fd",
+      "pcm_sha": "fb24b57539f31a123913f34aa735e746f486bb03a02a04ea547201ee36e48c63"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "mode": 3,
+      "reference_packets": 16,
+      "frames": 131040,
+      "scalar_samples": 131040,
+      "wire_sha": "2dc744341199b2ad3b4c9fe4d44f1cb06019cf7322f41135f8a07ec1265c4585",
+      "pcm_sha": "ea449a5fe5d30d6a32f67a782881c3089276451f60cf6718a99f06ca6773d33b"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "mode": "minimal",
+      "reference_packets": 1,
+      "frames": 2,
+      "scalar_samples": 4,
+      "wire_sha": "28d9ef71eb8bb9c0b9504f237e5eb3ce17d714fd81093b7b4e97bb587583d799",
+      "pcm_sha": "ff3df855459df41f99db55fa08ad811519251ce215c0f6934d139aa6d09a6632"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "mode": "mixed-tail",
+      "reference_packets": 3,
+      "frames": 8700,
+      "scalar_samples": 17400,
+      "wire_sha": "3d068c8fc78d33e0c83d25e60bd09923d89f1def85f32bf7ed0e43686a05f624",
+      "pcm_sha": "d35a6349187a2f0c5ddbfb069aa2b07ec03d1218eb890ab130e543ed36bbeb03"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "mode": 0,
+      "reference_packets": 16,
+      "frames": 65504,
+      "scalar_samples": 131008,
+      "wire_sha": "6a9171b2981e8c27aa622b0ccf89fa1513d400f6be14b32950ee3e05f1154c37",
+      "pcm_sha": "929d28aae4b37efa7caee3b462dcb85490337f476f357a139954b93fe9ac5ec9"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "mode": 1,
+      "reference_packets": 16,
+      "frames": 65504,
+      "scalar_samples": 131008,
+      "wire_sha": "5cf4d4727272b41e89dfd6381cebc6c4081d8e5578a22b8abd07a4af2fadd340",
+      "pcm_sha": "488cffc83976c799372f243f19789b21514e51937ac9fa56f49adaf9162970b1"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "mode": 2,
+      "reference_packets": 16,
+      "frames": 65504,
+      "scalar_samples": 131008,
+      "wire_sha": "e2341f6666cde606bf8682206b6ed5399913da4bd48224dfd840f5b4cf261abd",
+      "pcm_sha": "be74af39061e401b7dc9d34f7cf3a476c642f00c045a6db317226a75a7b68aa5"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "mode": 3,
+      "reference_packets": 16,
+      "frames": 65504,
+      "scalar_samples": 131008,
+      "wire_sha": "a15f9068f0a30e5e43af8438aa070a123f5e11c3117b5b8dba8af1dde170b678",
+      "pcm_sha": "b834bb82e9af9eded4260fd67b24ed621a18f8b00c822fad4f9b59db88315e3c"
+    }
+  ],
+  "rejected": [
+    [
+      8000,
+      "partial-stereo"
+    ],
+    [
+      8000,
+      "header-only"
+    ],
+    [
+      8000,
+      "wrong-channels"
+    ],
+    [
+      8000,
+      "unsupported-rate"
+    ],
+    [
+      8000,
+      "clock-overflow"
+    ],
+    [
+      8000,
+      "unknown-predictor"
+    ],
+    [
+      8000,
+      "packet-zero"
+    ],
+    [
+      8000,
+      "packet-oversized"
+    ],
+    [
+      8000,
+      "fixture-oversized"
+    ],
+    [
+      8000,
+      "empty"
+    ],
+    [
+      16000,
+      "partial-stereo"
+    ],
+    [
+      16000,
+      "header-only"
+    ],
+    [
+      16000,
+      "wrong-channels"
+    ],
+    [
+      16000,
+      "unsupported-rate"
+    ],
+    [
+      16000,
+      "clock-overflow"
+    ],
+    [
+      16000,
+      "unknown-predictor"
+    ],
+    [
+      16000,
+      "packet-zero"
+    ],
+    [
+      16000,
+      "packet-oversized"
+    ],
+    [
+      16000,
+      "fixture-oversized"
+    ],
+    [
+      16000,
+      "empty"
+    ],
+    [
+      22050,
+      "partial-stereo"
+    ],
+    [
+      22050,
+      "header-only"
+    ],
+    [
+      22050,
+      "wrong-channels"
+    ],
+    [
+      22050,
+      "unsupported-rate"
+    ],
+    [
+      22050,
+      "clock-overflow"
+    ],
+    [
+      22050,
+      "unknown-predictor"
+    ],
+    [
+      22050,
+      "packet-zero"
+    ],
+    [
+      22050,
+      "packet-oversized"
+    ],
+    [
+      22050,
+      "fixture-oversized"
+    ],
+    [
+      22050,
+      "empty"
+    ],
+    [
+      32000,
+      "partial-stereo"
+    ],
+    [
+      32000,
+      "header-only"
+    ],
+    [
+      32000,
+      "wrong-channels"
+    ],
+    [
+      32000,
+      "unsupported-rate"
+    ],
+    [
+      32000,
+      "clock-overflow"
+    ],
+    [
+      32000,
+      "unknown-predictor"
+    ],
+    [
+      32000,
+      "packet-zero"
+    ],
+    [
+      32000,
+      "packet-oversized"
+    ],
+    [
+      32000,
+      "fixture-oversized"
+    ],
+    [
+      32000,
+      "empty"
+    ],
+    [
+      44100,
+      "partial-stereo"
+    ],
+    [
+      44100,
+      "header-only"
+    ],
+    [
+      44100,
+      "wrong-channels"
+    ],
+    [
+      44100,
+      "unsupported-rate"
+    ],
+    [
+      44100,
+      "clock-overflow"
+    ],
+    [
+      44100,
+      "unknown-predictor"
+    ],
+    [
+      44100,
+      "packet-zero"
+    ],
+    [
+      44100,
+      "packet-oversized"
+    ],
+    [
+      44100,
+      "fixture-oversized"
+    ],
+    [
+      44100,
+      "empty"
+    ],
+    [
+      48000,
+      "partial-stereo"
+    ],
+    [
+      48000,
+      "header-only"
+    ],
+    [
+      48000,
+      "wrong-channels"
+    ],
+    [
+      48000,
+      "unsupported-rate"
+    ],
+    [
+      48000,
+      "clock-overflow"
+    ],
+    [
+      48000,
+      "unknown-predictor"
+    ],
+    [
+      48000,
+      "packet-zero"
+    ],
+    [
+      48000,
+      "packet-oversized"
+    ],
+    [
+      48000,
+      "fixture-oversized"
+    ],
+    [
+      48000,
+      "empty"
+    ]
+  ]
+}

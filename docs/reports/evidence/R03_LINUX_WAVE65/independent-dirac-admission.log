@@ -1,0 +1,2 @@
+PASS: official archiveSHA and sparse index receipt agree; 61 regular archive members, 60 exact UTF-8 vendor bytes, one excluded binary hash/size verified; vendor tree and checksum receipt exact; sole normal dependency oxideav-core; no build/links; Cargo.lock exactly reversible one block and one root edge.
+PASS: exact official sparse index NDJSON row 0.0.9 matches admitted receipt.

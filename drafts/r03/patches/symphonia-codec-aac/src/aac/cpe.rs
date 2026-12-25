@@ -149,6 +149,11 @@ impl ChannelPair {
         Ok(())
     }
 
+    pub fn uses_noise(&self) -> bool {
+        let noisy = |ics: &ics::Ics| (0..ics.info.window_groups).any(|g| (0..ics.info.max_sfb).any(|sfb| ics.is_noise(g,sfb)));
+        noisy(&self.ics0) || (self.is_pair && noisy(&self.ics1))
+    }
+
     pub fn synth_audio(
         &mut self,
         dsp: &mut dsp::Dsp,

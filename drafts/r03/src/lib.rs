@@ -120,6 +120,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     dolby12::register(&mut b,budget)?;
     opus09::register(&mut b,budget)?;
     opus_encode11::register(&mut b,budget)?;
+    hevc_rext_decode65::register(&mut b,budget)?;
     hevc_rext64::register(&mut b,budget)?;
     hevc_decode10::register(&mut b,budget)?;
     hevc_sequence13::register(&mut b,budget)?;
@@ -297,6 +298,7 @@ pub mod cscd_temporal61;
 pub mod cscd_encode62;
 pub mod fraps_huff63;
 pub mod vble64;
+pub mod vc2_hq65;
 pub mod cljr_encode55;
 pub mod legacy_video56;
 pub mod v210x23;
@@ -353,6 +355,7 @@ pub mod theora28;
 
 pub mod hevc_main10_encode29;
 pub mod hevc_rext64;
+pub mod hevc_rext_decode65;
 pub mod theora_sequence29;
 pub mod metadata_bsf29;
 pub mod dts_encode29;
@@ -485,3 +488,5 @@ pub mod webp_parser62;
 pub mod amr_parser63;
 
 pub mod dirac_parser64;
+
+pub mod cc436m65;

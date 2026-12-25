@@ -2278,6 +2278,32 @@
       "LICENSE"
     ],
     "locked_registry": true,
+    "name": "oxideav-dirac",
+    "proc_macro": false,
+    "registry_archive_sha256": "d5501c3432c5c6af532287e3c7cab27415afcd428dd4866fac588b2a6c254fb9",
+    "registry_url": "https://crates.io/crates/oxideav-dirac/0.0.9",
+    "repository": "https://github.com/OxideAV/oxideav-dirac",
+    "source_markers": {
+      "asm": [],
+      "explicit_abi": [],
+      "native_link": [],
+      "native_source": [],
+      "unsafe": [
+        "tests/fragment_assembler_fuzz_oracle.rs"
+      ]
+    },
+    "vendor_manifest_sha256": "463f0131bcad094f670ea245589a5d91775c80ce3db2499d90c50159165081cb",
+    "verified_vendor_files": 60,
+    "version": "0.0.9"
+  },
+  {
+    "build_scripts": [],
+    "features": [],
+    "license": "MIT",
+    "license_files": [
+      "LICENSE"
+    ],
+    "locked_registry": true,
     "name": "oxideav-dts",
     "proc_macro": false,
     "registry_archive_sha256": "9762858ba5165eedaed243808cebbefca285c619bd1a2c337d0f7f02204a2918",

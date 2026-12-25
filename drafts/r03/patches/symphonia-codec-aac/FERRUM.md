@@ -8,3 +8,13 @@ payloads, including in-band SBR, rather than silently discarding them.
 EXT_FILL is intentionally skipped. Not all compliant LC files are admitted;
 the decoder does not implement gapless trimming, SBR, PS, or DRC. This scope
 check is not a general security audit or a codec-conformance certification.
+
+Wave65 extends the existing strict LC terminator checks to named 48kHz
+configurations 3 (3.0), 5 (5.0 back), and 6 (5.1 back): explicit element
+sequence SCE0 followed by front CPE0, optional rear CPE1 and terminal LFE0.
+Map wire center/left/right/rear/LFE order to canonical PCM order. Reject
+multichannel PNS, unexpected tags, layouts, and previous unsupported tools.
+Exactly three upstream source files changed; prior mono/stereo guards and
+PCM layout unchanged. The immutable earlier diff is stored alongside the
+Wave65 receipt; no new dependencies or registry lock change attributable
+to this patch.

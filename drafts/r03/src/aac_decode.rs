@@ -25,10 +25,21 @@ impl Config {
         let asc:[u8;2]=bytes.try_into().ok()?;
         let bits=u16::from_be_bytes(asc);
         let channels=(bits>>3)&15;
-        if bits>>11!=2 || bits&7!=0 || !(1..=2).contains(&channels){return None}
+        if bits>>11!=2 || bits&7!=0 || !matches!(channels,1|2|3|5|6){return None}
         let rate=*[96000,88200,64000,48000,44100,32000,24000,22050,16000,12000,11025,8000,7350].get(((bits>>7)&15) as usize)?;
+        if channels>2&&rate!=48000{return None}
         Some(Self{asc,rate,channels})
     }
+    fn coding(self)->fm_core::params::CodingHints{
+        use fm_core::params::ProfileId;
+        let name=match self.channels{3=>"3.0-no-pns",5=>"5.0-back-no-pns",6=>"5.1-back-no-pns",_=>return Default::default()};
+        fm_core::params::CodingHints{profile:Some(ProfileId::Named(name.into())),..Default::default()}
+    }
+    fn layout(self)->ChannelLayout{use fm_core::frame::Speaker::*;match self.channels{
+        1=>ChannelLayout::Mono,2=>ChannelLayout::Stereo,
+        3=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter]).unwrap(),
+        5=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,BackLeft,BackRight]).unwrap(),
+        6=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,LowFrequency,BackLeft,BackRight]).unwrap(),_=>unreachable!()}}
     fn probe(cfg:&OpenConfig)->Option<Self>{
         let s=cfg.stream();
         if cfg.direction()!=Direction::Decode || cfg.threads()!=1 || cfg.options().is_some() ||
@@ -36,7 +47,7 @@ impl Config {
            !s.metadata().is_empty() || !s.side_data().is_empty(){return None}
         let c=Self::parse(s.extradata()?.as_slice())?;
         let p=s.params()?;let MediaParams::Audio(a)=&p.media else{return None};
-        if p.coding!=Default::default() || a.sample_rate_hz!=Some(c.rate) || a.channels!=Some(c.channels) ||
+        if p.coding!=c.coding() || a.sample_rate_hz!=Some(c.rate) || a.channels!=Some(c.channels) ||
            a.sample_id.is_some_and(|s|s!=SampleId::F32Le) || a.packing.is_some_and(|s|s!=SamplePacking::Interleaved) ||
            s.time_base()!=Some(TimeBase::new(1,c.rate).ok()?){return None}Some(c)
     }
@@ -46,7 +57,7 @@ impl Config {
         AacDecoder::try_new(&p,&DecoderOptions::default()).map_err(|_|unsupported("AAC-LC decoder rejected configuration"))
     }
 }
-struct Session { c:Config, decoder:AacDecoder, out:Option<Frame>, end:bool, next:Option<i64>, budget:MemoryBudget }
+struct Session { c:Config, decoder:AacDecoder, out:Option<Frame>, end:bool, failed:bool, next:Option<i64>, budget:MemoryBudget }
 impl Session {
     fn decode(&mut self,p:&Packet)->Result<Frame>{
         let c=self.c;let base=TimeBase::new(1,c.rate)?;
@@ -66,6 +77,7 @@ impl Session {
             return Err(MediaError::new(ErrorKind::ResourceLimit,"AAC-LC PCM budget"))
         }
         let input=SymPacket::new_from_slice(0,0,N as u64,bytes);
+        if c.channels>2{self.failed=true;}
         let decoded=self.decoder.decode(&input).map_err(|_|bad("AAC-LC invalid or unsupported coded access unit"))?;
         let AudioBufferRef::F32(pcm)=decoded else{return Err(unsupported("AAC-LC backend format"))};
         if pcm.frames()!=N||pcm.spec().rate!=c.rate||pcm.spec().channels.count()!=ch{return Err(bad("AAC-LC backend format mismatch"))}
@@ -74,14 +86,14 @@ impl Session {
             let sample=pcm.chan(lane)[i];
             if !sample.is_finite(){return Err(bad("non-finite AAC-LC sample"))}buf.extend_from_slice(&sample.to_le_bytes());
         }}
-        let desc=AudioDesc{rate:c.rate,channels:if ch==1{ChannelLayout::Mono}else{ChannelLayout::Stereo},samples_per_channel:N,packing:PcmLayout::Interleaved};
-        Ok(Frame::Audio(AudioFrame::with_typed_annotations(p.stream(),p.epoch(),p.pts(),desc,SampleId::F32Le,
-            SharedBytes::copy_from_slice(&self.budget,&buf)?,FrameAnnotations::new(Some(d),Default::default())?)?))
+        let desc=AudioDesc{rate:c.rate,channels:c.layout(),samples_per_channel:N,packing:PcmLayout::Interleaved};
+        let frame=Frame::Audio(AudioFrame::with_typed_annotations(p.stream(),p.epoch(),p.pts(),desc,SampleId::F32Le,
+            SharedBytes::copy_from_slice(&self.budget,&buf)?,FrameAnnotations::new(Some(d),Default::default())?)?);self.failed=false;Ok(frame)
     }
 }
 impl CodecBackend<Packet,Frame> for Session{
     fn submit(&mut self,p:&Packet)->Result<SubmitStatus>{
-        if self.end{return Err(MediaError::new(ErrorKind::InvalidState,"AAC-LC decoder drained"))}
+        if self.end||self.failed{return Err(MediaError::new(ErrorKind::InvalidState,"AAC-LC decoder drained or failed; reset required"))}
         if self.out.is_some(){return Ok(SubmitStatus::NeedOutput)}
         let pts=p.pts().map(|t|t.ticks());
         if self.next.zip(pts).is_some_and(|(expected,actual)|expected!=actual){
@@ -93,16 +105,16 @@ impl CodecBackend<Packet,Frame> for Session{
             MediaError::new(ErrorKind::Overflow,"AAC-LC sample clock overflow"))).transpose()?;
         self.out=Some(self.decode(p)?);self.next=next;Ok(SubmitStatus::Accepted)
     }
-    fn receive(&mut self)->Result<PullOutcome<Frame>>{Ok(match self.out.take(){Some(f)=>PullOutcome::Item(f),None if self.end=>PullOutcome::Eof,None=>PullOutcome::NeedInput})}
-    fn finish(&mut self)->Result<()>{self.end=true;Ok(())}
-    fn discard(&mut self,_:Epoch)->Result<()>{self.decoder=self.c.decoder()?;self.out=None;self.next=None;self.end=false;Ok(())}
+    fn receive(&mut self)->Result<PullOutcome<Frame>>{if self.failed{return Err(bad("AAC-LC failed; reset required"))}Ok(match self.out.take(){Some(f)=>PullOutcome::Item(f),None if self.end=>PullOutcome::Eof,None=>PullOutcome::NeedInput})}
+    fn finish(&mut self)->Result<()>{if self.failed{return Err(bad("AAC-LC failed; reset required"))}self.end=true;Ok(())}
+    fn discard(&mut self,_:Epoch)->Result<()>{self.decoder=self.c.decoder()?;self.out=None;self.next=None;self.end=false;self.failed=false;Ok(())}
 }
 struct Native(MemoryBudget);
 impl DecodeFactory for Native{
     fn probe(&self,c:&OpenConfig)->Result<Support>{Ok(if Config::probe(c).is_some(){Support::Supported}else{Support::Unsupported})}
     fn open(&self,c:&OpenConfig)->Result<Box<DecodeBackend>>{
         let c=Config::probe(c).ok_or_else(||unsupported("unsupported AAC-LC configuration"))?;
-        Ok(Box::new(Session{decoder:c.decoder()?,c,out:None,end:false,next:None,budget:self.0.clone()}))
+        Ok(Box::new(Session{decoder:c.decoder()?,c,out:None,end:false,failed:false,next:None,budget:self.0.clone()}))
     }
 }
 pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{
@@ -122,7 +134,7 @@ mod tests{
 
     fn session()->Session{
         let c=Config::parse(&[0x12,0x10]).unwrap();
-        Session{decoder:c.decoder().unwrap(),c,out:None,end:false,next:None,budget:MemoryBudget::new(65536)}
+        Session{decoder:c.decoder().unwrap(),c,out:None,end:false,failed:false,next:None,budget:MemoryBudget::new(65536)}
     }
     fn pkt(bytes:&[u8],i:usize)->Packet{
         use fm_core::{StreamId,packet::PacketHeader};
@@ -141,7 +153,7 @@ mod tests{
     /// 64 kb/s, ADTS headers removed. PCM checkpoints are reference F32LE.
     #[test]fn mono_lc_three_stateful_reference_frames(){
         let c=Config::parse(&[0x11,0x88]).unwrap();
-        let mut session=Session{decoder:c.decoder().unwrap(),c,out:None,end:false,next:None,budget:MemoryBudget::new(65536)};
+        let mut session=Session{decoder:c.decoder().unwrap(),c,out:None,end:false,failed:false,next:None,budget:MemoryBudget::new(65536)};
         let base=TimeBase::new(1,48000).unwrap();let d=Timestamp::new(N as i64, base);
         let rows:&[(&str,[u32;7])]=&[
             ("de02004c61766336332e32342e3130300002b8a933d222974dfcb5d6a751ae3725ae2d12e46d222033e3863dd36e4b767f5e9bf4dfc2f91b09ab9ab99d9d9da4676c26c26060606060606060606060606440c0c6c181819122446cd830303224488d9b366d122452ca6cdcb2cb2cb2cb2cb2cb2cb2cb2cb2cb2cb2cb2cb2cb2cb2cb2cb2cb2cb2cb2cb2cb0856b51001082a10856b5210010856b5210010856b52102a1c", [0x37a00f0b, 0x37f013d6, 0x38cbfcef, 0x39c5a068, 0x39ea2168, 0x3c4f03ab, 0xbccbcb08]),

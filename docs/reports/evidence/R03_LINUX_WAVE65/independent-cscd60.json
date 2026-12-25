@@ -1,0 +1,150 @@
+{
+  "profile": "CSCD LZO1X BGR24 intra",
+  "positive": 20,
+  "reject_count": 104,
+  "cases": [
+    {
+      "width": 1,
+      "height": 1,
+      "pattern": "literal",
+      "packet_sha": "a66fa2dce0ab52882d69f3552269a647a3be00f30a7470df5ea06c446941706a",
+      "raw_sha": "d8b788e97ff902e14a2fc955c6855a0d7287bf53f1c31d2686be631ce522346d"
+    },
+    {
+      "width": 5,
+      "height": 3,
+      "pattern": "literal",
+      "packet_sha": "1047f68aeb19d79d1bc98868eecf8fd3e89ee4403f8fa44f80acab8ea2f88e50",
+      "raw_sha": "d65ca51929cb283fc8da6a9b0358daa841c2055cbc119be81c839bf5ae61567b"
+    },
+    {
+      "width": 5,
+      "height": 3,
+      "pattern": "overlap-m3",
+      "packet_sha": "2f011c980feb4eeb7e7072cde02a2e0ecfd7dbb5cd84a977f22d97e0044ef194",
+      "raw_sha": "0e02173652aeb87cb92b9d64376efe86cf8df8ff8a9fff78db5830c195ab55cf"
+    },
+    {
+      "width": 5,
+      "height": 3,
+      "pattern": "m2-short-state-m3",
+      "packet_sha": "5a102b9c97e9daf3559b38c6bb7bf8bc2b1099fcb2dcf9e8c46f13fee7ea53aa",
+      "raw_sha": "dcbb1889e22d86df898b9c4c0738327c49ad2d34670bde61cb99fbcd8bfde217"
+    },
+    {
+      "width": 16,
+      "height": 16,
+      "pattern": "literal",
+      "packet_sha": "2b9ba9c9eb0df53fa7866b66471f15cb1b9e6c71e160d65472bba5b2c3c17ae3",
+      "raw_sha": "a57c619e1be88f5284c50ca17da67177c952ec0f6f0e536342fb194871737b90"
+    },
+    {
+      "width": 16,
+      "height": 16,
+      "pattern": "overlap-m3",
+      "packet_sha": "757e04edeae3036fa58df0d6608d7e59a11fd0ade7143a7d4bf7a5e15b4215b9",
+      "raw_sha": "31512ea826e73942007efc98660c72bc8f9c0fb26ccef80e51c0aa57472cb5d9"
+    },
+    {
+      "width": 16,
+      "height": 16,
+      "pattern": "m2-short-state-m3",
+      "packet_sha": "e7757375b1eb5daf9c5601dd30f8148d26b2d0e8ef711140aa248a84f62eadf0",
+      "raw_sha": "9be48583fd0279541dec735945d41e18fc61e0ae35ff34d8b668e88fe86a80a0"
+    },
+    {
+      "width": 31,
+      "height": 19,
+      "pattern": "literal",
+      "packet_sha": "68458f65166b6dbd9f6616ed748700bd9f4abd36ea6d72ccfa3fd31f77d264b6",
+      "raw_sha": "dcbbee2b2eee0166cc863ae83c3422ed4e62d9672fdfe2832e6548c53ddfc6c1"
+    },
+    {
+      "width": 31,
+      "height": 19,
+      "pattern": "overlap-m3",
+      "packet_sha": "e4d640cc28b0e2543b18365a8987b5f17b26317e19350fc61951c596caea73f5",
+      "raw_sha": "7c8eee95cdf5994420eab405766cbe3510f206f615c104a4a832397840d9f842"
+    },
+    {
+      "width": 31,
+      "height": 19,
+      "pattern": "m2-short-state-m3",
+      "packet_sha": "8ced351df91d2d52cf71720281d040cc1a6309e86d638c2a36c9335c4d5c77b2",
+      "raw_sha": "65eaff0cd26a2ab968b8a64f5a620362a403d0f89e8a66c6f9c0737ff354c357"
+    },
+    {
+      "width": 160,
+      "height": 120,
+      "pattern": "literal",
+      "packet_sha": "0f0d8cd1e178e9474687363e3ada186c9c02ed014efea5d386ba8ea3ee4a0657",
+      "raw_sha": "0a6edad8d4ca76d6cbffe5d7dd71a6f8ca7eb9828676eb5bebbf95ae501db681"
+    },
+    {
+      "width": 160,
+      "height": 120,
+      "pattern": "overlap-m3",
+      "packet_sha": "308a651f90fc9d45986ed2145d7a29ade3dd6f59a4581a4881b70fc37d55e591",
+      "raw_sha": "73f92acaf199fe5c712303a28cfa8891fac01b10d954245e8176586cae086c65"
+    },
+    {
+      "width": 160,
+      "height": 120,
+      "pattern": "m2-short-state-m3",
+      "packet_sha": "eb8d871ba4fcfca942aa54fc7ac3894dadf96a3961bb5349c8f6ac0011f69790",
+      "raw_sha": "baa94cf96f01a380d874feb0e25aa004c815f278de619b22a3b3df691d2aeef7"
+    },
+    {
+      "width": 160,
+      "height": 120,
+      "pattern": "first-post-literal-far",
+      "packet_sha": "bfd1384bd0dbcfa5bdfdd6d53b84be897bab1d7abc9f5abf9d46b39bc2bc444b",
+      "raw_sha": "0199a6f9627d0a90fe91425ae22a6ff21d18de6ea76aaac141c4a00c9fcd2045"
+    },
+    {
+      "width": 160,
+      "height": 120,
+      "pattern": "m4-far",
+      "packet_sha": "10677caa990ae1c0bc351b622e7ec2537af27c61c2824c24e5a0dee50362e20b",
+      "raw_sha": "1f0a6693e26bf13925c678db04ec180ed51fadde3b9b582cf57dfe5405fd07a9"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "pattern": "literal",
+      "packet_sha": "036952fe6f1b6e04ac6db60a4b7e3a0654942fb4a825bf82fadcbc376e9c57c0",
+      "raw_sha": "c2e614c97ea43cc5dd1bf57aaf197cd5564e5080283a290320326ebd3de2b10c"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "pattern": "overlap-m3",
+      "packet_sha": "b7fbb9c401fdd44b3fe045a714a395f1e9528d78f3ad929cf82071eb3771eccd",
+      "raw_sha": "079432c09720c2226561ecf0fdd20c75ebe198ef1cd60909b29aff2f78e8bb69"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "pattern": "m2-short-state-m3",
+      "packet_sha": "b103075addfb8473ea041475bc9b57bc08471ff6a863df4399f87ffef6291412",
+      "raw_sha": "add91e81677c32ee028d512d4bc60eb8a271f3e3c684f3f451336eca0ee4e318"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "pattern": "first-post-literal-far",
+      "packet_sha": "97392594ce9c43298408147379a0bf67f9ff9e8ddca0bcf2b0b5e31e68512844",
+      "raw_sha": "7de3178c8910388ee009d34ef956db46b7e4ea7e633ae26538dc9aee3d434f86"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "pattern": "m4-far",
+      "packet_sha": "3d0421f44f22a9296650e97cd37850054173045cad3c80d0d275010a2575bb83",
+      "raw_sha": "e72db41ba2dad76435f15186716bd56b98dff11ffa64b74aa3fdee6e4ddf3765"
+    }
+  ],
+  "candidate": "f621b35e0de0b1ec41ad8c4681ad83a1865eed535b2eda6e7d95cfd569f9d4f3",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+}

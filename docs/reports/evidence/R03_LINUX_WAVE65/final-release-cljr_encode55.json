@@ -1,0 +1,656 @@
+{
+  "profile": "CLJR native deterministic nearest reconstruction no dither encoder, YUV411P8, not FFmpeg dither bitstream parity",
+  "candidate": "062edbc6edf8541d60717d6371a8ffbe347a4dbc1eb3c588907f83c0a0c31440",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "positive": 29,
+  "reject_count": 60,
+  "cases": [
+    {
+      "w": 4,
+      "h": 1,
+      "pattern": "gradient",
+      "samples": 6,
+      "native_sse": 16,
+      "ffmpeg_sse": 24,
+      "packet_sha": "dba67067525dd2511f88101225454044b8bb2be2ccaf6294dbf20824d4fa0b9e",
+      "reference_packet_sha": "8f59a317909b40dc5ab70ad2a11afcd592f2b1a8e045760e55ba49240e103377"
+    },
+    {
+      "w": 4,
+      "h": 1,
+      "pattern": "noise",
+      "samples": 6,
+      "native_sse": 27,
+      "ffmpeg_sse": 27,
+      "packet_sha": "c707b18b08062719a8ef0cd7354db9bb2ef2ac69a5dd64c000bcc0f41d17ea4b",
+      "reference_packet_sha": "c707b18b08062719a8ef0cd7354db9bb2ef2ac69a5dd64c000bcc0f41d17ea4b"
+    },
+    {
+      "w": 4,
+      "h": 1,
+      "pattern": "ends",
+      "samples": 6,
+      "native_sse": 3,
+      "ffmpeg_sse": 3,
+      "packet_sha": "e2c50eb3fb2eaf472d2c7ef6e3451a633cf7beb5d4d8c04c6ee3a9117f169f36",
+      "reference_packet_sha": "e2c50eb3fb2eaf472d2c7ef6e3451a633cf7beb5d4d8c04c6ee3a9117f169f36"
+    },
+    {
+      "w": 4,
+      "h": 1,
+      "pattern": "all-codes",
+      "samples": 6,
+      "native_sse": 15,
+      "ffmpeg_sse": 47,
+      "packet_sha": "03e3c2420f5066a5fa6e36735ed8cc4f6a251046263e1a6024f009deeee3b952",
+      "reference_packet_sha": "8b8f35d5e17eba9299698ffd1fb4e8b33e59eedbd351e0c0d354dfad0e20e57b"
+    },
+    {
+      "w": 8,
+      "h": 7,
+      "pattern": "gradient",
+      "samples": 84,
+      "native_sse": 356,
+      "ffmpeg_sse": 644,
+      "packet_sha": "93faaead30043d1a7ca86f7193800c0668f72b50de0227417de1ba220196799a",
+      "reference_packet_sha": "4780f13d6dfadf546f7562ef8821d1902df9efe48c5436258211c24ace602a93"
+    },
+    {
+      "w": 8,
+      "h": 7,
+      "pattern": "noise",
+      "samples": 84,
+      "native_sse": 379,
+      "ffmpeg_sse": 876,
+      "packet_sha": "27230c5dbaeed01952e69569d948c86903eb01eb58c8182167ecbab8b810ac05",
+      "reference_packet_sha": "b5d9ba872432251d9130a0f2597f295a09dfe77e8a42ecff48b186faf16039fa"
+    },
+    {
+      "w": 8,
+      "h": 7,
+      "pattern": "ends",
+      "samples": 84,
+      "native_sse": 126,
+      "ffmpeg_sse": 318,
+      "packet_sha": "3b3d85d1a3d74589a7f83930960a9136dcaae672434c4e27323b904e5bfff2c0",
+      "reference_packet_sha": "325e25a4bf22fe854985d3cd391fb64c7004df1c456fda6fafbda2946b4f31ad"
+    },
+    {
+      "w": 8,
+      "h": 7,
+      "pattern": "all-codes",
+      "samples": 84,
+      "native_sse": 365,
+      "ffmpeg_sse": 617,
+      "packet_sha": "427fbf6cc1e81b5d61d11397c2d23175b115c535cbd17662b634b12c4ef6e1fe",
+      "reference_packet_sha": "60046a334a055bdc28d3db645560d302fa685e9381ccc6f3882fd17edbeac686"
+    },
+    {
+      "w": 12,
+      "h": 2,
+      "pattern": "gradient",
+      "samples": 36,
+      "native_sse": 161,
+      "ffmpeg_sse": 209,
+      "packet_sha": "97ea2a2b4a36aeae73e2ff4e085c1beb2493fdc74a2dc22c7db84d9979bc36f2",
+      "reference_packet_sha": "278edd81aae62d14ed73505bf069ea527ad3d4e36f37610665086a2dbb4764f5"
+    },
+    {
+      "w": 12,
+      "h": 2,
+      "pattern": "noise",
+      "samples": 36,
+      "native_sse": 134,
+      "ffmpeg_sse": 401,
+      "packet_sha": "ff442a60f5f8f6ea2d53d8a97df0d993674506626e7ee5b17238da05178e16d5",
+      "reference_packet_sha": "339b306b4b7bbe7c7b8a4e8370e361b9ffef732c644d8c7edd0abced71d5faa6"
+    },
+    {
+      "w": 12,
+      "h": 2,
+      "pattern": "ends",
+      "samples": 36,
+      "native_sse": 54,
+      "ffmpeg_sse": 102,
+      "packet_sha": "dd24a6daf929403d795d136fc0d7e83d99cbf3a1746b521feba4283c661d3ab0",
+      "reference_packet_sha": "58922650e4565d2e4e1b9a87e9add5fe67b8c9fda2b5fd3e0c746d6d939e13fb"
+    },
+    {
+      "w": 12,
+      "h": 2,
+      "pattern": "all-codes",
+      "samples": 36,
+      "native_sse": 150,
+      "ffmpeg_sse": 302,
+      "packet_sha": "6c5d0306b48530ca468d78a6f615f13854065b30f1305e7c0071b01a423ee971",
+      "reference_packet_sha": "7bcd9c2d931a2ccea7e9a6697a80d7e64454887ff15415b04bde19ed7a8ce404"
+    },
+    {
+      "w": 64,
+      "h": 3,
+      "pattern": "gradient",
+      "samples": 288,
+      "native_sse": 1257,
+      "ffmpeg_sse": 2660,
+      "packet_sha": "b53ffb2d7ad3b2533d831efdff63e4c603d9fb87fa8b0fb7744b9dc9eacf02cc",
+      "reference_packet_sha": "48fd98782b97927b110caf641d0408116bec000ca8747f1c36a42f834c89426d"
+    },
+    {
+      "w": 64,
+      "h": 3,
+      "pattern": "noise",
+      "samples": 288,
+      "native_sse": 1302,
+      "ffmpeg_sse": 3165,
+      "packet_sha": "778e04270d01523fd7256130c4c773ce263543b01aa3b6617aedf6676063c622",
+      "reference_packet_sha": "c07a629f70104a98aac6ca97db498cba4244bee9daaeee757e97ad314a818968"
+    },
+    {
+      "w": 64,
+      "h": 3,
+      "pattern": "ends",
+      "samples": 288,
+      "native_sse": 432,
+      "ffmpeg_sse": 1136,
+      "packet_sha": "5d1399b2ac9ae241ce26bd916d5664bc30e9efbb146678a1bb4b191cfdbec09a",
+      "reference_packet_sha": "8ea32f2e600bc7006c833f1d44234d8c6ddf378b73902ea4c671c5b703037550"
+    },
+    {
+      "w": 64,
+      "h": 3,
+      "pattern": "all-codes",
+      "samples": 288,
+      "native_sse": 1249,
+      "ffmpeg_sse": 2556,
+      "packet_sha": "f6dc98af806644079d22c47703a80371f56f0fcc9b98cc09049ba1fbae7683cc",
+      "reference_packet_sha": "3d93f2e0e65e2cd855cf55ceac227d905b9f9221b6276ccfc00918b9b88023f2"
+    },
+    {
+      "w": 1024,
+      "h": 1,
+      "pattern": "gradient",
+      "samples": 1536,
+      "native_sse": 6688,
+      "ffmpeg_sse": 14868,
+      "packet_sha": "52f18355f141c32fb075194abea4d8f6fdfc5255f7bf5b8c5fc13af16fd08928",
+      "reference_packet_sha": "cd50edf32f5809bc348e3a953044e37c3751ac51534fe9a104057f7e5333fc24"
+    },
+    {
+      "w": 1024,
+      "h": 1,
+      "pattern": "noise",
+      "samples": 1536,
+      "native_sse": 6794,
+      "ffmpeg_sse": 14821,
+      "packet_sha": "732c98076658f17b82b852a08f3e83e0319908a23219a449f05f178ddbcedb35",
+      "reference_packet_sha": "55ebb9c5c6eb4ec33fcd3aa55ebde289b48fb52c1d24716510af718ea4f30bf8"
+    },
+    {
+      "w": 1024,
+      "h": 1,
+      "pattern": "ends",
+      "samples": 1536,
+      "native_sse": 2304,
+      "ffmpeg_sse": 4448,
+      "packet_sha": "ef9bdb65d0b359d18dfcbad89c6ab9866127ea70d326b69f637ebda940a14407",
+      "reference_packet_sha": "bf0b20e5c46bcef14ff0064ef2a27bb85c0d4839d40e9cdc88013601f0ee4ced"
+    },
+    {
+      "w": 1024,
+      "h": 1,
+      "pattern": "all-codes",
+      "samples": 1536,
+      "native_sse": 6688,
+      "ffmpeg_sse": 14557,
+      "packet_sha": "db51965b05399fd254f0328aa0ef63b919e671536ff29d9ce4d19cbbaa5232d3",
+      "reference_packet_sha": "eaa11b597eee3dd44e460254c9a70da7c4b8f25c38bb240d0513a3bd2943d96f"
+    },
+    {
+      "w": 1920,
+      "h": 3,
+      "pattern": "gradient",
+      "samples": 8640,
+      "native_sse": 37609,
+      "ffmpeg_sse": 85482,
+      "packet_sha": "182df8407241480ea94274ca46dcb061c3f20bbfd504008e4f599b5416a8d516",
+      "reference_packet_sha": "4e81f65b0e4fecbc4072636151b3aad9452734dc2a88dfc340f85f69233baf54"
+    },
+    {
+      "w": 1920,
+      "h": 3,
+      "pattern": "noise",
+      "samples": 8640,
+      "native_sse": 37502,
+      "ffmpeg_sse": 85534,
+      "packet_sha": "929201fb43defaf678a15abb3180ef75b563455044f59c7a4186cb5161065d1f",
+      "reference_packet_sha": "3ad9a364c3b0d3ffbe1f1ccc65d6f11c6be10f4575799063c337532fe3d0f348"
+    },
+    {
+      "w": 1920,
+      "h": 3,
+      "pattern": "ends",
+      "samples": 8640,
+      "native_sse": 12960,
+      "ffmpeg_sse": 28160,
+      "packet_sha": "66cd2464233d070c615e535be7b95eb0b1062fb314dd8108c3a57defd847b89c",
+      "reference_packet_sha": "85f43524ef88ac246fb35cf7daf8494ba7e51501c13a2a5e5219a01d1e3f5a34"
+    },
+    {
+      "w": 1920,
+      "h": 3,
+      "pattern": "all-codes",
+      "samples": 8640,
+      "native_sse": 37618,
+      "ffmpeg_sse": 83451,
+      "packet_sha": "bfdf13b45404f57f38c9b7fac19380e602e73e18458116c4012cce5f25319601",
+      "reference_packet_sha": "6cf35e43a887901f608a69a9e1efd4e67ea6b35ee2bbd67bb3d76cd58c7054e4"
+    },
+    {
+      "w": 320,
+      "h": 240,
+      "pattern": "gradient",
+      "samples": 115200,
+      "native_sse": 501600,
+      "ffmpeg_sse": 1141391,
+      "packet_sha": "84db97530486498491bdfe36167784079ba7364eab05496163bb507df5e6fbe7",
+      "reference_packet_sha": "179fe91b7ec317ef9c107da36d227c3147b997209904a83e6cb64875bc8557c4"
+    },
+    {
+      "w": 320,
+      "h": 240,
+      "pattern": "noise",
+      "samples": 115200,
+      "native_sse": 500441,
+      "ffmpeg_sse": 1135684,
+      "packet_sha": "7d3bc45f08d5924ab37f2933b9189e3644779b7ef32f925de167beab47e83df4",
+      "reference_packet_sha": "9cb5c2a40ba16187a8d3c301b575ad9b02158882a57ba52e7c0384d5dbe2974c"
+    },
+    {
+      "w": 320,
+      "h": 240,
+      "pattern": "ends",
+      "samples": 115200,
+      "native_sse": 172800,
+      "ffmpeg_sse": 365488,
+      "packet_sha": "be2c693521350d4b24bcd7360f9ead6fac576be22441ba37320e008a3b18301c",
+      "reference_packet_sha": "85e99cd212f0418b1f5670fd9455e5850bed6e79092239ca802dcb634d59b813"
+    },
+    {
+      "w": 320,
+      "h": 240,
+      "pattern": "all-codes",
+      "samples": 115200,
+      "native_sse": 501600,
+      "ffmpeg_sse": 1137158,
+      "packet_sha": "58c112e1f478cfe8543c94ac804adf827d9f89f349aad1ebf30174c831e7a476",
+      "reference_packet_sha": "db100340b904c780678345cf3ac0e59a2edc66b855c02ef57c16a1c6b0c55b55"
+    },
+    {
+      "w": 1024,
+      "h": 1,
+      "pattern": "all representable levels",
+      "samples": 1536,
+      "native_sse": 0,
+      "packet_sha": "a383f96d1ef96238e1e9435bb31e58399b1c5a896a940f5b829d5ea525c4fdb8"
+    }
+  ],
+  "rejected": [
+    [
+      4,
+      1,
+      "gradient",
+      "truncated"
+    ],
+    [
+      4,
+      1,
+      "gradient",
+      "trailing"
+    ],
+    [
+      4,
+      1,
+      "noise",
+      "truncated"
+    ],
+    [
+      4,
+      1,
+      "noise",
+      "trailing"
+    ],
+    [
+      4,
+      1,
+      "ends",
+      "truncated"
+    ],
+    [
+      4,
+      1,
+      "ends",
+      "trailing"
+    ],
+    [
+      4,
+      1,
+      "all-codes",
+      "truncated"
+    ],
+    [
+      4,
+      1,
+      "all-codes",
+      "trailing"
+    ],
+    [
+      8,
+      7,
+      "gradient",
+      "truncated"
+    ],
+    [
+      8,
+      7,
+      "gradient",
+      "trailing"
+    ],
+    [
+      8,
+      7,
+      "noise",
+      "truncated"
+    ],
+    [
+      8,
+      7,
+      "noise",
+      "trailing"
+    ],
+    [
+      8,
+      7,
+      "ends",
+      "truncated"
+    ],
+    [
+      8,
+      7,
+      "ends",
+      "trailing"
+    ],
+    [
+      8,
+      7,
+      "all-codes",
+      "truncated"
+    ],
+    [
+      8,
+      7,
+      "all-codes",
+      "trailing"
+    ],
+    [
+      12,
+      2,
+      "gradient",
+      "truncated"
+    ],
+    [
+      12,
+      2,
+      "gradient",
+      "trailing"
+    ],
+    [
+      12,
+      2,
+      "noise",
+      "truncated"
+    ],
+    [
+      12,
+      2,
+      "noise",
+      "trailing"
+    ],
+    [
+      12,
+      2,
+      "ends",
+      "truncated"
+    ],
+    [
+      12,
+      2,
+      "ends",
+      "trailing"
+    ],
+    [
+      12,
+      2,
+      "all-codes",
+      "truncated"
+    ],
+    [
+      12,
+      2,
+      "all-codes",
+      "trailing"
+    ],
+    [
+      64,
+      3,
+      "gradient",
+      "truncated"
+    ],
+    [
+      64,
+      3,
+      "gradient",
+      "trailing"
+    ],
+    [
+      64,
+      3,
+      "noise",
+      "truncated"
+    ],
+    [
+      64,
+      3,
+      "noise",
+      "trailing"
+    ],
+    [
+      64,
+      3,
+      "ends",
+      "truncated"
+    ],
+    [
+      64,
+      3,
+      "ends",
+      "trailing"
+    ],
+    [
+      64,
+      3,
+      "all-codes",
+      "truncated"
+    ],
+    [
+      64,
+      3,
+      "all-codes",
+      "trailing"
+    ],
+    [
+      1024,
+      1,
+      "gradient",
+      "truncated"
+    ],
+    [
+      1024,
+      1,
+      "gradient",
+      "trailing"
+    ],
+    [
+      1024,
+      1,
+      "noise",
+      "truncated"
+    ],
+    [
+      1024,
+      1,
+      "noise",
+      "trailing"
+    ],
+    [
+      1024,
+      1,
+      "ends",
+      "truncated"
+    ],
+    [
+      1024,
+      1,
+      "ends",
+      "trailing"
+    ],
+    [
+      1024,
+      1,
+      "all-codes",
+      "truncated"
+    ],
+    [
+      1024,
+      1,
+      "all-codes",
+      "trailing"
+    ],
+    [
+      1920,
+      3,
+      "gradient",
+      "truncated"
+    ],
+    [
+      1920,
+      3,
+      "gradient",
+      "trailing"
+    ],
+    [
+      1920,
+      3,
+      "noise",
+      "truncated"
+    ],
+    [
+      1920,
+      3,
+      "noise",
+      "trailing"
+    ],
+    [
+      1920,
+      3,
+      "ends",
+      "truncated"
+    ],
+    [
+      1920,
+      3,
+      "ends",
+      "trailing"
+    ],
+    [
+      1920,
+      3,
+      "all-codes",
+      "truncated"
+    ],
+    [
+      1920,
+      3,
+      "all-codes",
+      "trailing"
+    ],
+    [
+      320,
+      240,
+      "gradient",
+      "truncated"
+    ],
+    [
+      320,
+      240,
+      "gradient",
+      "trailing"
+    ],
+    [
+      320,
+      240,
+      "noise",
+      "truncated"
+    ],
+    [
+      320,
+      240,
+      "noise",
+      "trailing"
+    ],
+    [
+      320,
+      240,
+      "ends",
+      "truncated"
+    ],
+    [
+      320,
+      240,
+      "ends",
+      "trailing"
+    ],
+    [
+      320,
+      240,
+      "all-codes",
+      "truncated"
+    ],
+    [
+      320,
+      240,
+      "all-codes",
+      "trailing"
+    ],
+    [
+      1,
+      4,
+      "yuv411p"
+    ],
+    [
+      0,
+      1,
+      "yuv411p"
+    ],
+    [
+      4097,
+      1,
+      "yuv411p"
+    ],
+    [
+      8,
+      1,
+      "yuv444p"
+    ]
+  ]
+}

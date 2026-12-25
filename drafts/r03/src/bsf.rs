@@ -27,7 +27,7 @@ impl BsfCatalog {
         b.register(Capability::new("native.extract_extradata".into(),"extract_extradata".into(),vec![],
             MediaKind::Video,Operation::BitstreamFilter,Provider::NativeRust,
             env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?)?;
-        for (name,media) in [("dca_core",MediaKind::Audio),("eac3_core",MediaKind::Audio),("chomp",MediaKind::Data),("remove_extra",MediaKind::Video),("av1_metadata",MediaKind::Video),("h264_metadata",MediaKind::Video),("hevc_metadata",MediaKind::Video),("filter_units",MediaKind::Video),("mov2textsub",MediaKind::Subtitle),("text2movsub",MediaKind::Subtitle),("mpeg2_metadata",MediaKind::Video),("pcm_rechunk",MediaKind::Audio),("opus_metadata",MediaKind::Audio),("vp9_metadata",MediaKind::Video),("vp9_superframe",MediaKind::Video),("mpeg4_unpack_bframes",MediaKind::Video),("prores_metadata",MediaKind::Video),("jpegapp",MediaKind::Video),("mjpeg2jpeg",MediaKind::Video),("mjpegadump",MediaKind::Video),("av1_frame_merge",MediaKind::Video),("av1_frame_split",MediaKind::Video),("imxdump",MediaKind::Video),("pgs_frame_merge",MediaKind::Subtitle)] {
+        for (name,media) in [("eia608_to_smpte436m",MediaKind::Subtitle),("smpte436m_to_eia608",MediaKind::Data),("dca_core",MediaKind::Audio),("eac3_core",MediaKind::Audio),("chomp",MediaKind::Data),("remove_extra",MediaKind::Video),("av1_metadata",MediaKind::Video),("h264_metadata",MediaKind::Video),("hevc_metadata",MediaKind::Video),("filter_units",MediaKind::Video),("mov2textsub",MediaKind::Subtitle),("text2movsub",MediaKind::Subtitle),("mpeg2_metadata",MediaKind::Video),("pcm_rechunk",MediaKind::Audio),("opus_metadata",MediaKind::Audio),("vp9_metadata",MediaKind::Video),("vp9_superframe",MediaKind::Video),("mpeg4_unpack_bframes",MediaKind::Video),("prores_metadata",MediaKind::Video),("jpegapp",MediaKind::Video),("mjpeg2jpeg",MediaKind::Video),("mjpegadump",MediaKind::Video),("av1_frame_merge",MediaKind::Video),("av1_frame_split",MediaKind::Video),("imxdump",MediaKind::Video),("pgs_frame_merge",MediaKind::Subtitle)] {
             b.register(Capability::new(format!("native.{name}"),name.into(),vec![],
                 media,Operation::BitstreamFilter,Provider::NativeRust,
                 env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?)?;
@@ -60,6 +60,16 @@ impl BsfCatalog {
         let d=self.registry.select(name,MediaKind::Video,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
         if d.id()!="native.setts"{return Err(MediaError::new(ErrorKind::Unsupported,"wrong setts profile"));}
         crate::setts55::Filter::new(scale,offset,clock,stream,epoch)
+    }
+    pub fn open_cc436m_encode(&self,name:&str,c:crate::cc436m65::Config,budget:fm_core::MemoryBudget,stream:StreamId,epoch:Epoch)->Result<crate::cc436m65::Filter>{
+        let d=self.registry.select(name,MediaKind::Subtitle,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
+        if d.id()!="native.eia608_to_smpte436m"{return Err(MediaError::new(ErrorKind::Unsupported,"wrong EIA608 caption profile"));}
+        crate::cc436m65::Filter::new(crate::cc436m65::Mode::Encode(c),budget,stream,epoch)
+    }
+    pub fn open_cc436m_decode(&self,name:&str,budget:fm_core::MemoryBudget,stream:StreamId,epoch:Epoch)->Result<crate::cc436m65::Filter>{
+        let d=self.registry.select(name,MediaKind::Data,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
+        if d.id()!="native.smpte436m_to_eia608"{return Err(MediaError::new(ErrorKind::Unsupported,"wrong SMPTE436M caption profile"));}
+        crate::cc436m65::Filter::new(crate::cc436m65::Mode::Decode,budget,stream,epoch)
     }
     pub fn open_dca_core(&self,name:&str,budget:fm_core::MemoryBudget,stream:StreamId,epoch:Epoch)->Result<crate::dca_core58::Filter>{
         let d=self.registry.select(name,MediaKind::Audio,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
@@ -305,10 +315,12 @@ mod tests{
     fn registered_exact_selection_configuration_epoch_and_zero_copy(){
         let c=BsfCatalog::new().unwrap();
         assert!(c.descriptors().iter().any(|d|d.id()=="native.extract_extradata"));
-        assert_eq!(c.descriptors().len(),34);
+        assert_eq!(c.descriptors().len(),36);
         assert!(c.descriptors().iter().any(|d|d.id()=="native.trim"));
         assert!(c.descriptors().iter().any(|d|d.id()=="native.eac3_core"));
         assert!(c.descriptors().iter().any(|d|d.id()=="native.dca_core"));
+        assert!(c.descriptors().iter().any(|d|d.id()=="native.eia608_to_smpte436m"));
+        assert!(c.descriptors().iter().any(|d|d.id()=="native.smpte436m_to_eia608"));
         assert!(c.descriptors().iter().any(|d|d.id()=="native.setts"));
         assert!(c.descriptors().iter().any(|d|d.id()=="native.vvc_mp4toannexb"));
         assert!(c.descriptors().iter().any(|d|d.id()=="native.vvc_metadata"));

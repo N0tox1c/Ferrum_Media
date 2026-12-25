@@ -5,6 +5,7 @@ import difflib
 import re
 from pathlib import Path
 import tomllib
+from verify_wave65_aac_patch import verify_wave65_aac
 
 base = Path(__file__).resolve().parent
 root = base.parent
@@ -88,7 +89,19 @@ def verify():
     must(wave38["prior_lock_sha256"] == wave33["lock_sha256"], "wave38 previous lock digest differs")
     mp3 = json.loads((base / "wave63-mp3-patch.json").read_text())
     must(mp3["prior_lock_sha256"] == wave38["lock_sha256"], "Wave63 previous lock digest differs")
-    must(h(root / "Cargo.lock") == mp3["lock_sha256"], "Wave63 current lock digest differs")
+    wave65 = json.loads((base / "wave65-vendor.json").read_text())
+    current_lock = (root / "Cargo.lock").read_text()
+    must(sha256(current_lock.encode()).hexdigest() == wave65["lock_sha256"], "Wave65 current lock digest")
+    block = wave65["added_lock_block"]
+    edge = wave65["added_root_dependency_line"]
+    dirac_row = next(r for r in packages if (r["name"],r["version"]) == ("oxideav-dirac","0.0.9"))
+    must(dirac_row["locked_registry"] and tomllib.loads(block)["package"] == [{"name":"oxideav-dirac","version":"0.0.9","source":"registry+https://github.com/rust-lang/crates.io-index","checksum":dirac_row["registry_archive_sha256"],"dependencies":["oxideav-core"]}], "Wave65 exact new registry row")
+    must(edge == ' "oxideav-dirac",\n' and current_lock.count(block) == current_lock.count(edge) == 1, "Wave65 exact one new row and root edge")
+    wave64_lock = current_lock.replace(block, "", 1).replace(edge, "", 1)
+    must(sha256(wave64_lock.encode()).hexdigest() == wave65["prior_lock_sha256"] == mp3["lock_sha256"], "Wave65 prior lock exact reverse delta")
+    official = json.loads((base / "wave65-official-index.json").read_text())
+    must((official["name"],official["vers"],official["cksum"],official["yanked"]) == ("oxideav-dirac","0.0.9",dirac_row["registry_archive_sha256"],False), "Wave65 official index pin")
+    must(tomllib.loads((root / "Cargo.toml").read_text())["dependencies"]["oxideav-dirac"] == {"version":"=0.0.9","default-features":False}, "Wave65 exact root dependency pin")
     must((mp3["name"], mp3["version"], mp3["package_path"]) == ("rusty_mp3", "1.7.0", "patches/rusty_mp3"), "Wave63 package identity")
     row = next(r for r in packages if (r["name"], r["version"]) == (mp3["name"], mp3["version"]))
     must(not row["locked_registry"] and mp3["archive_sha256"] == row["registry_archive_sha256"] and mp3["vendor_manifest_sha256"] == row["vendor_manifest_sha256"], "Wave63 pristine provenance")
@@ -96,7 +109,7 @@ def verify():
     # source/checksum pair; the earlier lock digest binds every other byte.
     fields = mp3["removed_lock_fields"]
     must(fields == {"source":"registry+https://github.com/rust-lang/crates.io-index", "checksum":mp3["archive_sha256"]}, "Wave63 lock fields")
-    lock_text = (root / "Cargo.lock").read_text()
+    lock_text = wave64_lock
     local_row = 'name = "rusty_mp3"\nversion = "1.7.0"\n'
     reg_row = local_row + f'source = "{fields["source"]}"\nchecksum = "{fields["checksum"]}"\n'
     must(lock_text.count(local_row) == 1 and sha256(lock_text.replace(local_row, reg_row).encode()).hexdigest() == mp3["prior_lock_sha256"], "Wave63 exact registry-to-local lock delta")
@@ -120,7 +133,7 @@ def verify():
     for path in ("Cargo.toml", "Cargo.toml.orig", "LICENSE", "LICENSE-libm.txt", "README.md", "UNSAFE.md"):
         must(h(vendor/path) == h(patched/path), "Wave63 unexpected upstream metadata change " + path)
     dolby = json.loads((base / "wave64-dolby-patch.json").read_text())
-    must(dolby["prior_lock_sha256"] == mp3["lock_sha256"] == dolby["lock_sha256"] == h(root/"Cargo.lock"), "Wave64 unchanged dependency lock")
+    must(dolby["prior_lock_sha256"] == mp3["lock_sha256"] == dolby["lock_sha256"] == sha256(wave64_lock.encode()).hexdigest(), "Wave64 unchanged dependency lock")
     must((dolby["name"],dolby["version"]) == ("oxideav-ac3","0.0.11"), "Wave64 Dolby identity")
     row = next(r for r in packages if (r["name"],r["version"]) == ("oxideav-ac3","0.0.11"))
     must(not row["locked_registry"] and (row["registry_archive_sha256"], row["vendor_manifest_sha256"]) == (dolby["archive_sha256"],dolby["vendor_manifest_sha256"]), "Wave64 Dolby pristine admission")
@@ -163,6 +176,7 @@ def verify():
     must(vendor_src == patch_src,"Wave64 Dolby pristine source inventory")
     for path in patch_src - {f["path"] for f in changed}:
         must(h(vendor/path)==h(patched/path),"Wave64 unexpected Dolby source change "+path)
+    verify_wave65_aac(root, base, packages, dolby["lock_sha256"])
     patch_map = {p["name"]: p for p in wave21["local_patch_admissions"] + wave21["local_patch_updates"]}
     for patch in wave23["local_patch_updates"]:
         old = patch_map.get(patch["name"])
@@ -179,8 +193,8 @@ def verify():
             must(row["registry_archive_sha256"] == patch["archive_sha256"] and
                  row["vendor_manifest_sha256"] == patch["vendor_manifest_sha256"],
                  patch["name"] + " pristine provenance differs")
-    admission = {"new_registry_packages": wave08["new_registry_packages"] + wave09["new_registry_packages"] + wave10["new_registry_packages"] + wave11["new_registry_packages"] + wave12["new_registry_packages"] + wave13["new_registry_packages"] + wave14["new_registry_packages"] + wave26["new_registry_packages"] + wave27["new_registry_packages"] + wave28["new_registry_packages"] + wave29["new_registry_packages"] + wave31["new_registry_packages"] + wave32["new_registry_packages"] + wave33["new_registry_packages"] + wave38["new_registry_packages"],
-                 "omissions": wave08["omissions"] + wave09["omissions"] + wave10["omissions"] + wave11["omissions"] + wave12["omissions"] + wave13["omissions"] + wave14["omissions"] + wave26["omissions"] + wave27["omissions"] + wave28["omissions"] + wave29["omissions"] + wave31["omissions"] + wave32["omissions"] + wave33["omissions"] + wave38["omissions"]}
+    admission = {"new_registry_packages": wave08["new_registry_packages"] + wave09["new_registry_packages"] + wave10["new_registry_packages"] + wave11["new_registry_packages"] + wave12["new_registry_packages"] + wave13["new_registry_packages"] + wave14["new_registry_packages"] + wave26["new_registry_packages"] + wave27["new_registry_packages"] + wave28["new_registry_packages"] + wave29["new_registry_packages"] + wave31["new_registry_packages"] + wave32["new_registry_packages"] + wave33["new_registry_packages"] + wave38["new_registry_packages"] + wave65["new_registry_packages"],
+                 "omissions": wave08["omissions"] + wave09["omissions"] + wave10["omissions"] + wave11["omissions"] + wave12["omissions"] + wave13["omissions"] + wave14["omissions"] + wave26["omissions"] + wave27["omissions"] + wave28["omissions"] + wave29["omissions"] + wave31["omissions"] + wave32["omissions"] + wave33["omissions"] + wave38["omissions"] + wave65["omissions"]}
     rows = {r["name"] + "-" + r["version"]: r for r in packages}
     new = {r["package"]: r for r in admission["new_registry_packages"]}
     must(len(new) == len(admission["new_registry_packages"]), "duplicate wave08 package")

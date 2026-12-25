@@ -1,0 +1,122 @@
+{
+  "status": "PASS_BOUNDED",
+  "binaries": {
+    "candidate": "062edbc6edf8541d60717d6371a8ffbe347a4dbc1eb3c588907f83c0a0c31440",
+    "ffmpeg": "6b3bba63212e6ae3632a617609e80ecb31cea45e617e2f94cf6a50d496f1a662",
+    "ffprobe": "4da69380320160561dc58818162fade986acf1ba6b73a6d91a12e7be37bf4678"
+  },
+  "profile": "44412",
+  "passed": 8,
+  "cases": [
+    {
+      "profile": "44412",
+      "shape": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "inter_frames": 0,
+      "sample_values": 768,
+      "peak": 29,
+      "rms": 8.717947245003646,
+      "reference_sha256": "421c0245e2a6c5437e0f15174af44da3028aa3f7e719aa975df6803ee2f668e7"
+    },
+    {
+      "profile": "44412",
+      "shape": [
+        34,
+        18
+      ],
+      "frames": 1,
+      "inter_frames": 0,
+      "sample_values": 1836,
+      "peak": 21,
+      "rms": 6.962590670527451,
+      "reference_sha256": "e27ec671e5d384369201de18fce18975571d32306654bd24f09f791550719fa2"
+    },
+    {
+      "profile": "44412",
+      "shape": [
+        96,
+        64
+      ],
+      "frames": 1,
+      "inter_frames": 0,
+      "sample_values": 18432,
+      "peak": 224,
+      "rms": 19.757451235933186,
+      "reference_sha256": "55645e6207fbc793b954b5956990addaff4fb36158b5c2dac52f1f4062c7bb53"
+    },
+    {
+      "profile": "44412",
+      "shape": [
+        320,
+        240
+      ],
+      "frames": 1,
+      "inter_frames": 0,
+      "sample_values": 230400,
+      "peak": 239,
+      "rms": 21.808391446872005,
+      "reference_sha256": "afb6ed7e532b5c7aac746c1c588dd5dbf0504c06935d427cd205b4692f337d09"
+    },
+    {
+      "profile": "44412",
+      "shape": [
+        16,
+        16
+      ],
+      "frames": 2,
+      "inter_frames": 1,
+      "sample_values": 1536,
+      "peak": 29,
+      "rms": 8.955801483303063,
+      "reference_sha256": "6ddfb481a807d6158bddc5bac0ab9ec6eb5d464ea0c65e5a1cd103d3d90a19e9"
+    },
+    {
+      "profile": "44412",
+      "shape": [
+        34,
+        18
+      ],
+      "frames": 9,
+      "inter_frames": 7,
+      "sample_values": 16524,
+      "peak": 236,
+      "rms": 20.695962497873506,
+      "reference_sha256": "da9977bf55740b0ce71fbe443665d8b13e39e06693779edec947243507085da2"
+    },
+    {
+      "profile": "44412",
+      "shape": [
+        96,
+        64
+      ],
+      "frames": 12,
+      "inter_frames": 10,
+      "sample_values": 221184,
+      "peak": 788,
+      "rms": 25.35976917866444,
+      "reference_sha256": "8201c26b7a0fab2687815a8c7671523dbf9c46c7992a146179ede1de2e75638f"
+    },
+    {
+      "profile": "44412",
+      "shape": [
+        160,
+        96
+      ],
+      "frames": 4,
+      "inter_frames": 3,
+      "sample_values": 184320,
+      "peak": 566,
+      "rms": 25.91305376160317,
+      "reference_sha256": "c23b3d360fbb0129b07290fb59bbf5924b95e65ac095134c205aec58101210dd"
+    }
+  ],
+  "rejected": [
+    "truncated still",
+    "still lane out of range",
+    "truncated sequence",
+    "sequence lane out of range"
+  ]
+}

@@ -324,18 +324,28 @@ impl AacDecoder {
             match id {
                 0 => {
                     // ID_SCE
-                    validate!(self.m4ainfo.channels == 1 && cur_ch == 0);
-                    let _tag = bs.read_bits_leq32(4)?;
-                    self.set_pair(cur_pair, cur_ch, false)?;
+                    let tag = bs.read_bits_leq32(4)?;
+                    let channel = match (self.m4ainfo.channels, cur_pair, cur_ch) {
+                        (1, 0, 0) => 0,
+                        (3 | 5 | 6, 0, 0) if tag == 0 => 2,
+                        _ => return unsupported_error("aac: unexpected SCE layout"),
+                    };
+                    self.set_pair(cur_pair, channel, false)?;
                     self.pairs[cur_pair].decode_ga_sce(bs, self.m4ainfo.otype)?;
                     cur_pair += 1;
                     cur_ch += 1;
                 }
                 1 => {
                     // ID_CPE
-                    validate!(self.m4ainfo.channels == 2 && cur_ch == 0);
-                    let _tag = bs.read_bits_leq32(4)?;
-                    self.set_pair(cur_pair, cur_ch, true)?;
+                    let tag = bs.read_bits_leq32(4)?;
+                    let channel = match (self.m4ainfo.channels, cur_pair, cur_ch) {
+                        (2, 0, 0) => 0,
+                        (3 | 5 | 6, 1, 1) if tag == 0 => 0,
+                        (5, 2, 3) if tag == 1 => 3,
+                        (6, 2, 3) if tag == 1 => 4,
+                        _ => return unsupported_error("aac: unexpected CPE layout"),
+                    };
+                    self.set_pair(cur_pair, channel, true)?;
                     self.pairs[cur_pair].decode_ga_cpe(bs, self.m4ainfo.otype)?;
                     cur_pair += 1;
                     cur_ch += 2;
@@ -344,9 +354,15 @@ impl AacDecoder {
                     // ID_CCE
                     return unsupported_error("aac: coupling channel element");
                 }
-                3 | 4 => {
-                    return unsupported_error("aac: LFE or data stream element outside strict LC profile");
+                3 => {
+                    let tag = bs.read_bits_leq32(4)?;
+                    validate!(self.m4ainfo.channels == 6 && cur_pair == 3 && cur_ch == 5 && tag == 0);
+                    self.set_pair(cur_pair, 3, false)?;
+                    self.pairs[cur_pair].decode_ga_sce(bs, self.m4ainfo.otype)?;
+                    cur_pair += 1;
+                    cur_ch += 1;
                 }
+                4 => return unsupported_error("aac: data stream element outside strict LC profile"),
                 5 => {
                     // ID_PCE
                     return unsupported_error("aac: program config");
@@ -382,6 +398,7 @@ impl AacDecoder {
         }
         let rate_idx = GASubbandInfo::find_idx(self.m4ainfo.srate);
         for pair in 0..cur_pair {
+            if self.m4ainfo.channels > 2 && self.pairs[pair].uses_noise() {return unsupported_error("aac: PNS outside qualified surround profile");}
             self.pairs[pair].synth_audio(&mut self.dsp, &mut self.buf, rate_idx);
         }
         Ok(())
@@ -448,7 +465,7 @@ impl Decoder for AacDecoder {
 
         //print!("edata:"); for s in edata.iter() { print!(" {:02X}", *s);}println!("");
 
-        if (m4ainfo.otype != M4AType::Lc) || (m4ainfo.channels > 2) || (m4ainfo.samples != 1024) {
+        if (m4ainfo.otype != M4AType::Lc) || (!matches!(m4ainfo.channels, 1 | 2 | 3 | 5 | 6)) || (m4ainfo.samples != 1024) {
             return unsupported_error("aac: aac too complex");
         }
 

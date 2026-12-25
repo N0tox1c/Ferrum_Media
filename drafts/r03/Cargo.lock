@@ -256,6 +256,7 @@ dependencies = [
  "oxideav-ape",
  "oxideav-cinepak",
  "oxideav-core",
+ "oxideav-dirac",
  "oxideav-dts",
  "oxideav-gsm",
  "oxideav-h261",
@@ -526,6 +527,15 @@ dependencies = [
  "bytemuck",
  "serde_json",
  "thiserror 2.0.24",
+]
+
+[[package]]
+name = "oxideav-dirac"
+version = "0.0.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d5501c3432c5c6af532287e3c7cab27415afcd428dd4866fac588b2a6c254fb9"
+dependencies = [
+ "oxideav-core",
 ]
 
 [[package]]
