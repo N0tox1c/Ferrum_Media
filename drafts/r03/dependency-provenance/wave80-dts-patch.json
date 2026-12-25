@@ -1,0 +1,24 @@
+{
+  "archive_sha256": "9762858ba5165eedaed243808cebbefca285c619bd1a2c337d0f7f02204a2918",
+  "changed_files": [
+    {
+      "path": "src/encoder.rs",
+      "prior_sha256": "0ddb049c717e4a86d190101c03fe7e963f9a527f7662ad0d0506a4c1e018a25a",
+      "pristine_sha256": "104c83c16fb609274867381ebc73bf63d19702a27cbf17814f194d4f239ceac4",
+      "sha256": "91f0343a6655b9e845a020d069624be1575093ad049e1051422eaecb653ab7dc"
+    },
+    {
+      "path": "src/lfe_analysis.rs",
+      "prior_sha256": "345d9df5fc2fe3afea0ab92b6b25b6f87eb47a652487778fd2235e338fc38043",
+      "pristine_sha256": "d94f5c1c2da20bcd561c4a3e3bb4e3ae1b94715a297618e4f9fc59791d947e86",
+      "sha256": "345d9df5fc2fe3afea0ab92b6b25b6f87eb47a652487778fd2235e338fc38043"
+    }
+  ],
+  "lock_sha256": "a5cd47690697249c029aadbdb3a7b136e50133b5c22cd3d7be06d4f19d4a8667",
+  "name": "oxideav-dts",
+  "prior_lock_sha256": "a5cd47690697249c029aadbdb3a7b136e50133b5c22cd3d7be06d4f19d4a8667",
+  "prior_strict_diff_sha256": "05ae1839714f6f18f03882b18a8d603e691a1223bf26659654b4f21c7c0f579b",
+  "strict_diff_sha256": "a489aa8dd993b4c2a022923154fd619a35a462db4f9da3b88042b12a1ac517e8",
+  "vendor_manifest_sha256": "b3ea19fb4993c2d29ee1cfae7682d09d7103c18f30bae20ed4dd73bc08acf6ce",
+  "version": "0.0.2"
+}

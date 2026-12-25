@@ -1,0 +1,376 @@
+{
+  "profile": "FFV1 v3 single-slice range-default keyframe YUV422p10LE D/E CRC, exact canonical encode extradata negotiated",
+  "hashes": {
+    "candidate": "a8f47a24cee0ea60b853301cd2b4cf470c7bbb47757fce7edd965f9261d54585",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "config_sha": "c479299e82b62ee343a637c5581538c55299c13a9c3cc03c7a5c87c054802e23",
+  "cases": [
+    {
+      "w": 16,
+      "h": 16,
+      "pattern": "mixed",
+      "external_config_sha": "d8b8ff0367a8cdce284382a9fb85456a010eebcc9fb0d31100de9494f12e536f",
+      "external_packet_sha": "3d204e7f9f4475fa57437aff8265401eb0fa3d407840996fbaa5e68afa9d350d",
+      "samples": 1024,
+      "packet_bytes": 700,
+      "raw_sha": "e54b434dc6db9471b50bbd9510cd7d5c5ef64521ab29280652d0ce79211f0b4c",
+      "packet_sha": "9b4a90ea3937bbccafd3b06e5b323c9a69a690df561c65b84fdb7cb880dfe704"
+    },
+    {
+      "w": 16,
+      "h": 16,
+      "pattern": "flat",
+      "external_config_sha": "d8b8ff0367a8cdce284382a9fb85456a010eebcc9fb0d31100de9494f12e536f",
+      "external_packet_sha": "e4f68b5bdf0c764a4df6e7cbc9983d18176c9ca610cbcd30306050135d4721d0",
+      "samples": 1024,
+      "packet_bytes": 16,
+      "raw_sha": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "packet_sha": "0e42fb8c23905b6b6f41cb819a9955fb7ea8398705e5e1c26a0c30f9440b7d8c"
+    },
+    {
+      "w": 33,
+      "h": 29,
+      "pattern": "mixed",
+      "external_config_sha": "d8b8ff0367a8cdce284382a9fb85456a010eebcc9fb0d31100de9494f12e536f",
+      "external_packet_sha": "87ccf08fb5586e5315eb8f0ad6fb10894534e330b58c27d002c4a0d29ac6fc8c",
+      "samples": 3886,
+      "packet_bytes": 2134,
+      "raw_sha": "0af19d35068f2c8538d543545d48c7cb0b4e13f2beceadd3bfe2a464c3ef4be1",
+      "packet_sha": "ddf271151097e2ee2caed0ca653d093b66db829cabfa7896bfae50405cb40bb5"
+    },
+    {
+      "w": 33,
+      "h": 29,
+      "pattern": "flat",
+      "external_config_sha": "d8b8ff0367a8cdce284382a9fb85456a010eebcc9fb0d31100de9494f12e536f",
+      "external_packet_sha": "254ad651ec71142f7cd782551c45da6729739d981b3b385acdf2bc04ca92734a",
+      "samples": 3886,
+      "packet_bytes": 24,
+      "raw_sha": "743ca3180ae984dc6034905cd4e5bb95f6c78b3af240cd1e72f58dae1b915bb9",
+      "packet_sha": "29c785b34c7d0f059ecfee5d3b7db6a551932f8b0139486af7bf0a37a11752ba"
+    },
+    {
+      "w": 64,
+      "h": 48,
+      "pattern": "mixed",
+      "external_config_sha": "d8b8ff0367a8cdce284382a9fb85456a010eebcc9fb0d31100de9494f12e536f",
+      "external_packet_sha": "be953d882a8657b1d1b4b4fe17e1ba43cbcb4f4944c67d26617fdfcc6b6459da",
+      "samples": 12288,
+      "packet_bytes": 5279,
+      "raw_sha": "cd53ef7425e39a08e2baaa3aca2639af46c67cb7eb89dae6ae1b90990a96654d",
+      "packet_sha": "900497e3a863dce3703944f3e750d215c2a31142725c7df229625dbf8bd9b2fd"
+    },
+    {
+      "w": 64,
+      "h": 48,
+      "pattern": "flat",
+      "external_config_sha": "d8b8ff0367a8cdce284382a9fb85456a010eebcc9fb0d31100de9494f12e536f",
+      "external_packet_sha": "2660645293873a19f21fe29dd655c404ca38a73699da9645ab276110f5a51d78",
+      "samples": 12288,
+      "packet_bytes": 49,
+      "raw_sha": "f3cc103136423a57975750907ebc1d367e2985ac6338976d4d5a439f50323f4a",
+      "packet_sha": "879edebc044555a5642c194493adce19c48b4dae726d78752e2f86bec08f29b3"
+    },
+    {
+      "w": 129,
+      "h": 97,
+      "pattern": "mixed",
+      "external_config_sha": "d8b8ff0367a8cdce284382a9fb85456a010eebcc9fb0d31100de9494f12e536f",
+      "external_packet_sha": "da2446eca51c0caae630ea6fdeef8e78c08d707570a905b5fd4a56e67a5ea1e4",
+      "samples": 50246,
+      "packet_bytes": 21299,
+      "raw_sha": "ffb908c44e369e7dea7505e69753ab679dbaf5d3a719cc162fc259acae6325d0",
+      "packet_sha": "011c28eea7affdf34996d47746bb276a89f42ec14869320ea082cf0777c3f295"
+    },
+    {
+      "w": 129,
+      "h": 97,
+      "pattern": "flat",
+      "external_config_sha": "d8b8ff0367a8cdce284382a9fb85456a010eebcc9fb0d31100de9494f12e536f",
+      "external_packet_sha": "4db9e6a357cc6c965d99b5a5d9584cd4594559d615a9f33a0e439884866b5e94",
+      "samples": 50246,
+      "packet_bytes": 158,
+      "raw_sha": "4f1eab52f41236f897718372f5c0e7e411c065b3f1e4382f50a5a130dccd9667",
+      "packet_sha": "cd28b550001a666c1ca3dd1a8f099b83bda12d0c61a19019817323e25550148b"
+    },
+    {
+      "w": 256,
+      "h": 144,
+      "pattern": "mixed",
+      "external_config_sha": "d8b8ff0367a8cdce284382a9fb85456a010eebcc9fb0d31100de9494f12e536f",
+      "external_packet_sha": "60a30c27d729bcf7ba81f8e9868e42dd8d8496cd60db529e2824e4dc37aa0dde",
+      "samples": 147456,
+      "packet_bytes": 62863,
+      "raw_sha": "4b64875abd5a2ff4755e38662e7c55ae7f87927bf554deb084accffc0c4d64f7",
+      "packet_sha": "b08a458c9b7aaf6bd5b36cb22c7066257524eb57278045a37a3ca32d69501b52"
+    },
+    {
+      "w": 256,
+      "h": 144,
+      "pattern": "flat",
+      "external_config_sha": "d8b8ff0367a8cdce284382a9fb85456a010eebcc9fb0d31100de9494f12e536f",
+      "external_packet_sha": "8a0c2263cb2d75c998c3ee4bfc802714e672b76327935ae025e19da1b81eb366",
+      "samples": 147456,
+      "packet_bytes": 440,
+      "raw_sha": "8123c216413f82bbaa0339c27a43d9822c2a043e20662b27c97874429b996e9a",
+      "packet_sha": "5ed2e01f75222547c1fad95091af8901d7f73680d6c66ac5ce6f1ac43b0a19b2"
+    }
+  ],
+  "rejected": [
+    [
+      16,
+      16,
+      "config-crc"
+    ],
+    [
+      16,
+      16,
+      "config-empty"
+    ],
+    [
+      16,
+      16,
+      "config-trailing"
+    ],
+    [
+      16,
+      16,
+      "short-raw"
+    ],
+    [
+      16,
+      16,
+      "extra-raw"
+    ],
+    [
+      16,
+      16,
+      "high-sample"
+    ],
+    [
+      16,
+      16,
+      "packet-crc"
+    ],
+    [
+      16,
+      16,
+      "truncate"
+    ],
+    [
+      16,
+      16,
+      "invalid-status"
+    ],
+    [
+      16,
+      16,
+      "8bit profile mismatch"
+    ],
+    [
+      33,
+      29,
+      "config-crc"
+    ],
+    [
+      33,
+      29,
+      "config-empty"
+    ],
+    [
+      33,
+      29,
+      "config-trailing"
+    ],
+    [
+      33,
+      29,
+      "short-raw"
+    ],
+    [
+      33,
+      29,
+      "extra-raw"
+    ],
+    [
+      33,
+      29,
+      "high-sample"
+    ],
+    [
+      33,
+      29,
+      "packet-crc"
+    ],
+    [
+      33,
+      29,
+      "truncate"
+    ],
+    [
+      33,
+      29,
+      "invalid-status"
+    ],
+    [
+      33,
+      29,
+      "8bit profile mismatch"
+    ],
+    [
+      64,
+      48,
+      "config-crc"
+    ],
+    [
+      64,
+      48,
+      "config-empty"
+    ],
+    [
+      64,
+      48,
+      "config-trailing"
+    ],
+    [
+      64,
+      48,
+      "short-raw"
+    ],
+    [
+      64,
+      48,
+      "extra-raw"
+    ],
+    [
+      64,
+      48,
+      "high-sample"
+    ],
+    [
+      64,
+      48,
+      "packet-crc"
+    ],
+    [
+      64,
+      48,
+      "truncate"
+    ],
+    [
+      64,
+      48,
+      "invalid-status"
+    ],
+    [
+      64,
+      48,
+      "8bit profile mismatch"
+    ],
+    [
+      129,
+      97,
+      "config-crc"
+    ],
+    [
+      129,
+      97,
+      "config-empty"
+    ],
+    [
+      129,
+      97,
+      "config-trailing"
+    ],
+    [
+      129,
+      97,
+      "short-raw"
+    ],
+    [
+      129,
+      97,
+      "extra-raw"
+    ],
+    [
+      129,
+      97,
+      "high-sample"
+    ],
+    [
+      129,
+      97,
+      "packet-crc"
+    ],
+    [
+      129,
+      97,
+      "truncate"
+    ],
+    [
+      129,
+      97,
+      "invalid-status"
+    ],
+    [
+      129,
+      97,
+      "8bit profile mismatch"
+    ],
+    [
+      256,
+      144,
+      "config-crc"
+    ],
+    [
+      256,
+      144,
+      "config-empty"
+    ],
+    [
+      256,
+      144,
+      "config-trailing"
+    ],
+    [
+      256,
+      144,
+      "short-raw"
+    ],
+    [
+      256,
+      144,
+      "extra-raw"
+    ],
+    [
+      256,
+      144,
+      "high-sample"
+    ],
+    [
+      256,
+      144,
+      "packet-crc"
+    ],
+    [
+      256,
+      144,
+      "truncate"
+    ],
+    [
+      256,
+      144,
+      "invalid-status"
+    ],
+    [
+      256,
+      144,
+      "8bit profile mismatch"
+    ],
+    "configuration-fixture-unexpected-input",
+    "geometry-cap"
+  ],
+  "samples": 429800
+}

@@ -1,0 +1,52 @@
+{
+  "profile": "h264-cabac-two-short-term-references",
+  "binary_sha256": {
+    "candidate": "a8f47a24cee0ea60b853301cd2b4cf470c7bbb47757fce7edd965f9261d54585",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+    "producer": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+  },
+  "positive_cases": [
+    {
+      "profile": "main",
+      "width": 96,
+      "height": 64,
+      "frames": 18,
+      "idr_interval": 8,
+      "second_reference_pct": 75.5,
+      "bitstream_sha": "890634d52d122ffdca848a5137b1485fc242bcfbdc3d444aebdae7f97f8de832",
+      "planes_sha": "2821c3deb81d3ceb805c2d79f6173f01d407b30d46c5ee186675750ed226f4d3"
+    },
+    {
+      "profile": "main",
+      "width": 160,
+      "height": 96,
+      "frames": 32,
+      "idr_interval": 32,
+      "second_reference_pct": 92.8,
+      "bitstream_sha": "4776e8b0338c80f8fab7b0ad2e45b308c9b1367cc0095b6d8bdceca752509bbc",
+      "planes_sha": "1dfd66a45142222cc129461ef437a5dc1260411057b7134218c3aa2cc4d8732f"
+    },
+    {
+      "profile": "high",
+      "width": 96,
+      "height": 64,
+      "frames": 18,
+      "idr_interval": 8,
+      "second_reference_pct": 75.3,
+      "bitstream_sha": "184827208b98730b8c3f198e2097f9ea440126ae257a51ef1b8712ad070502da",
+      "planes_sha": "fde1d895b6b61b4b03960f754eca3eb1904b391c394ae009c409e9d89ec89bac"
+    },
+    {
+      "profile": "high",
+      "width": 160,
+      "height": 96,
+      "frames": 32,
+      "idr_interval": 32,
+      "second_reference_pct": 93.0,
+      "bitstream_sha": "438496a882d570da38a940d5174b15a2cbb00cfa343a321d7b71e64b727ace49",
+      "planes_sha": "b0dbc7fd325c7284f52852dde3b56b835e0b597abab60a9515e4496f81634960"
+    }
+  ],
+  "negative_cases": 12
+}

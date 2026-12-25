@@ -1,1 +1,2 @@
 Native pinned oxideav-dts 0.0.2 MIT. Offset-aware LFE decimation retains existing FIR history across frame boundaries. Exact pristine diff and provenance in dependency-provenance/wave79-dts-patch.json. No other upstream source changed.
+Wave80: actual reconstruction-error quantizer ladder and local scale search for 48kHz five-primary-channel NPR 1536kbit/s profiles; immutable Wave79 diff/receipt replay retained.

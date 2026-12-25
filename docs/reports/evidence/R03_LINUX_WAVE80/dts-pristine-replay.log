@@ -1,0 +1,9 @@
+Wave79 05ae1839714f6f18f03882b18a8d603e691a1223bf26659654b4f21c7c0f579b
+patching file src/encoder.rs
+patching file src/lfe_analysis.rs
+PASS full source tree Wave79
+Wave80 a489aa8dd993b4c2a022923154fd619a35a462db4f9da3b88042b12a1ac517e8
+patching file src/encoder.rs
+patching file src/lfe_analysis.rs
+PASS full source tree Wave80
+unchanged lock a5cd47690697249c029aadbdb3a7b136e50133b5c22cd3d7be06d4f19d4a8667

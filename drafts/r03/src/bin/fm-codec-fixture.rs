@@ -271,12 +271,12 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let input=read_bound(fm_r03_draft::vorbis_encode29::MAX_INPUT)?;
         return fm_r03_draft::vorbis_encode29::fixture_encode(rate,channels,pts,&input);
     }
-    if args.len()==4&&matches!(args[0].as_str(),"dts-core-encode"|"dts-core-surround-encode"|"dts-core-extension-encode"|"dts-core-lfe-encode"){
+    if args.len()==4&&matches!(args[0].as_str(),"dts-core-encode"|"dts-core-surround-encode"|"dts-core-extension-encode"|"dts-core-lfe-encode"|"dts-core-rd-encode"){
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad DTS rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad DTS channels"))?;
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad DTS PTS"))?;
         let input=read_bound(4*1024*1024)?;
-        return if args[0]=="dts-core-lfe-encode"{fm_r03_draft::dts_encode29::fixture_lfe79(rate,channels,pts,&input)}else if args[0]=="dts-core-extension-encode"{fm_r03_draft::dts_encode29::fixture_extension(rate,channels,pts,&input)}else if args[0]=="dts-core-surround-encode"{fm_r03_draft::dts_encode29::fixture_new(rate,channels,pts,&input)}else{fm_r03_draft::dts_encode29::fixture(rate,channels,pts,&input)};
+        return if args[0]=="dts-core-rd-encode"{fm_r03_draft::dts_encode29::fixture_rd80(rate,channels,pts,&input)}else if args[0]=="dts-core-lfe-encode"{fm_r03_draft::dts_encode29::fixture_lfe79(rate,channels,pts,&input)}else if args[0]=="dts-core-extension-encode"{fm_r03_draft::dts_encode29::fixture_extension(rate,channels,pts,&input)}else if args[0]=="dts-core-surround-encode"{fm_r03_draft::dts_encode29::fixture_new(rate,channels,pts,&input)}else{fm_r03_draft::dts_encode29::fixture(rate,channels,pts,&input)};
     }
     if args.len()==4&&args[0]=="dts-decode"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad DTS rate"))?;
@@ -395,6 +395,9 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let mut f=fm_r03_draft::bsf::BsfCatalog::new()?.open_mpeg2_aspect("mpeg2_metadata",wide,budget,StreamId(0),Epoch(0))?;
         let result=f.transform(&source)?;f.finish()?;
         return Ok(result.payload().as_slice().to_vec());
+    }
+    if args.len()==1&&args[0]=="truehd-core80"{
+        return fm_r03_draft::truehd_core80::fixture(&read_bound(16<<20)?);
     }
     if args.len()==1&&args[0]=="h264-pps76"{
         return fm_r03_draft::h264_pps76::fixture(&read_bound(16<<20)?);
@@ -961,6 +964,12 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad VMD PTS"))?;
         return fm_r03_draft::vmd_audio78::fixture(rate,channels,pts,&read_bound(fm_r03_draft::vmd_audio78::MAX_FIXTURE_BYTES)?);
     }
+    if args.len()==4&&args[0]=="mtaf-decode80"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad MTAF rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad MTAF channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad MTAF PTS"))?;
+        return fm_r03_draft::adpcm_mtaf80::fixture(rate,channels,pts,&read_bound(fm_r03_draft::adpcm_mtaf80::MAX_FIXTURE_BYTES)?);
+    }
     if args.len()==4&&args[0]=="bmv-audio-decode76"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad BMV rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad BMV channels"))?;
@@ -1441,10 +1450,11 @@ fn run(args:&[String])->Result<Vec<u8>> {
         return fm_r03_draft::vp8_altref_encode62::fixture(w,h,n,&read_bound(16*1024*1024)?);
     }
 
-    if args.len()==4&&matches!(args[0].as_str(),"vp9-altref-encode61"|"vp9-altref-group8-encode79"){
+    if args.len()==4&&matches!(args[0].as_str(),"vp9-altref-encode61"|"vp9-altref-group8-encode79"|"vp9-adaptive-altref-encode80"){
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
         let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        if args[0]=="vp9-adaptive-altref-encode80"{return fm_r03_draft::vp9_altref_encode61::fixture_adaptive(w,h,n,&read_bound(16*1024*1024)?);}
         return fm_r03_draft::vp9_altref_encode61::fixture_mode(w,h,n,&read_bound(16*1024*1024)?,args[0]=="vp9-altref-group8-encode79");
     }
 
@@ -1498,6 +1508,10 @@ fn run(args:&[String])->Result<Vec<u8>> {
     if args.len()==2&&args[0]=="vc1-parse78"{
         let chunk=args[1].parse().map_err(|_|invalid("bad VC-1 parser chunk"))?;
         return fm_r03_draft::vc1_parser78::fixture(chunk,&read_bound(16<<20)?);
+    }
+    if args.len()==2&&args[0]=="jpegxs-parse80"{
+        let chunk=args[1].parse().map_err(|_|invalid("bad JPEG XS parser chunk"))?;
+        return fm_r03_draft::jpegxs_parser80::fixture(chunk,&read_bound(32<<20)?);
     }
     if args.len()==3&&args[0]=="hdr-jxl-parse77"{
         let kind=match args[1].as_str(){"hdr"=>fm_r03_draft::hdr_jxl_parser77::Kind::Hdr,"jpegxl"=>fm_r03_draft::hdr_jxl_parser77::Kind::Jxl,_=>return Err(invalid("bad HDR/JXL parser kind"))};

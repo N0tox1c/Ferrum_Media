@@ -53,6 +53,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     adpcm_xmd74::register(&mut b,budget)?;
     dsicinaudio76::register(&mut b,budget)?;
     vmd_audio78::register(&mut b,budget)?;
+    adpcm_mtaf80::register(&mut b,budget)?;
     bmv_audio76::register(&mut b,budget)?;
     adpcm_agm75::register(&mut b,budget)?;
     adpcm_ima_moflex75::register(&mut b,budget)?;
@@ -277,6 +278,7 @@ pub mod ws_snd1_71;
 pub mod adpcm_xmd74;
 pub mod dsicinaudio76;
 pub mod vmd_audio78;
+pub mod adpcm_mtaf80;
 pub mod bmv_audio76;
 pub mod adpcm_agm75;
 pub mod adpcm_ima_moflex75;
@@ -572,3 +574,9 @@ pub mod vc1_parser78;
 pub mod avs_parser79;
 
 pub mod qdraw79;
+
+pub mod roqvideo80;
+
+pub mod truehd_core80;
+
+pub mod jpegxs_parser80;

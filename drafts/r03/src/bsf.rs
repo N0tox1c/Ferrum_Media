@@ -27,7 +27,7 @@ impl BsfCatalog {
         b.register(Capability::new("native.extract_extradata".into(),"extract_extradata".into(),vec![],
             MediaKind::Video,Operation::BitstreamFilter,Provider::NativeRust,
             env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?)?;
-        for (name,media) in [("h264_redundant_pps",MediaKind::Video),("dovi_split",MediaKind::Video),("side_data",MediaKind::Data),("noise",MediaKind::Data),("dv_error_marker",MediaKind::Video),("hapqa_extract",MediaKind::Video),("eia608_to_smpte436m",MediaKind::Subtitle),("smpte436m_to_eia608",MediaKind::Data),("dca_core",MediaKind::Audio),("eac3_core",MediaKind::Audio),("chomp",MediaKind::Data),("remove_extra",MediaKind::Video),("av1_metadata",MediaKind::Video),("h264_metadata",MediaKind::Video),("hevc_metadata",MediaKind::Video),("filter_units",MediaKind::Video),("mov2textsub",MediaKind::Subtitle),("text2movsub",MediaKind::Subtitle),("mpeg2_metadata",MediaKind::Video),("pcm_rechunk",MediaKind::Audio),("opus_metadata",MediaKind::Audio),("vp9_metadata",MediaKind::Video),("vp9_superframe",MediaKind::Video),("mpeg4_unpack_bframes",MediaKind::Video),("prores_metadata",MediaKind::Video),("jpegapp",MediaKind::Video),("mjpeg2jpeg",MediaKind::Video),("mjpegadump",MediaKind::Video),("av1_frame_merge",MediaKind::Video),("av1_frame_split",MediaKind::Video),("imxdump",MediaKind::Video),("pgs_frame_merge",MediaKind::Subtitle)] {
+        for (name,media) in [("truehd_core",MediaKind::Audio),("h264_redundant_pps",MediaKind::Video),("dovi_split",MediaKind::Video),("side_data",MediaKind::Data),("noise",MediaKind::Data),("dv_error_marker",MediaKind::Video),("hapqa_extract",MediaKind::Video),("eia608_to_smpte436m",MediaKind::Subtitle),("smpte436m_to_eia608",MediaKind::Data),("dca_core",MediaKind::Audio),("eac3_core",MediaKind::Audio),("chomp",MediaKind::Data),("remove_extra",MediaKind::Video),("av1_metadata",MediaKind::Video),("h264_metadata",MediaKind::Video),("hevc_metadata",MediaKind::Video),("filter_units",MediaKind::Video),("mov2textsub",MediaKind::Subtitle),("text2movsub",MediaKind::Subtitle),("mpeg2_metadata",MediaKind::Video),("pcm_rechunk",MediaKind::Audio),("opus_metadata",MediaKind::Audio),("vp9_metadata",MediaKind::Video),("vp9_superframe",MediaKind::Video),("mpeg4_unpack_bframes",MediaKind::Video),("prores_metadata",MediaKind::Video),("jpegapp",MediaKind::Video),("mjpeg2jpeg",MediaKind::Video),("mjpegadump",MediaKind::Video),("av1_frame_merge",MediaKind::Video),("av1_frame_split",MediaKind::Video),("imxdump",MediaKind::Video),("pgs_frame_merge",MediaKind::Subtitle)] {
             b.register(Capability::new(format!("native.{name}"),name.into(),vec![],
                 media,Operation::BitstreamFilter,Provider::NativeRust,
                 env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?)?;
@@ -60,6 +60,11 @@ impl BsfCatalog {
         let d=self.registry.select(name,MediaKind::Video,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
         if d.id()!="native.setts"{return Err(MediaError::new(ErrorKind::Unsupported,"wrong setts profile"));}
         crate::setts55::Filter::new(scale,offset,clock,stream,epoch)
+    }
+    pub fn open_truehd_core80(&self,name:&str,budget:fm_core::MemoryBudget,s:StreamId,e:Epoch)->Result<crate::truehd_core80::Filter>{
+        let d=self.registry.select(name,MediaKind::Audio,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
+        if d.id()!="native.truehd_core"{return Err(MediaError::new(ErrorKind::Unsupported,"wrong TrueHD core profile"))}
+        Ok(crate::truehd_core80::Filter::new(budget,s,e))
     }
     pub fn open_h264_pps76(&self,name:&str,budget:fm_core::MemoryBudget,s:StreamId,e:Epoch)->Result<crate::h264_pps76::Filter>{
         let d=self.registry.select(name,MediaKind::Video,Operation::BitstreamFilter,Some(Provider::NativeRust))?;
@@ -345,7 +350,8 @@ mod tests{
     fn registered_exact_selection_configuration_epoch_and_zero_copy(){
         let c=BsfCatalog::new().unwrap();
         assert!(c.descriptors().iter().any(|d|d.id()=="native.extract_extradata"));
-        assert_eq!(c.descriptors().len(),42);
+        assert_eq!(c.descriptors().len(),43);
+        assert!(c.descriptors().iter().any(|d|d.id()=="native.truehd_core"));
         assert!(c.descriptors().iter().any(|d|d.id()=="native.h264_redundant_pps"));
         assert!(c.descriptors().iter().any(|d|d.id()=="native.dovi_split"));
         assert!(c.descriptors().iter().any(|d|d.id()=="native.side_data"));

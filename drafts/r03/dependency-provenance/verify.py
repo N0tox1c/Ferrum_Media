@@ -8,7 +8,7 @@ import tomllib
 from verify_wave68_aac_patch import verify_wave68_aac
 from verify_wave74_dolby_patch import replay_verify_wave74
 from verify_wave71_aacenc_patch import verify_wave71_aacenc
-from verify_wave79_dts_patch import verify_wave79_dts
+from verify_wave80_dts_patch import verify_wave80_dts
 
 base = Path(__file__).resolve().parent
 root = base.parent
@@ -93,7 +93,7 @@ def verify():
     mp3 = json.loads((base / "wave63-mp3-patch.json").read_text())
     must(mp3["prior_lock_sha256"] == wave38["lock_sha256"], "Wave63 previous lock digest differs")
     wave65 = json.loads((base / "wave65-vendor.json").read_text())
-    current_lock = verify_wave79_dts(root,base,packages)
+    current_lock = verify_wave80_dts(root,base,packages)
     predecessor_lock_sha256 = sha256(current_lock.encode()).hexdigest()
     must(sha256(current_lock.encode()).hexdigest() == wave65["lock_sha256"], "Wave65 current lock digest")
     block = wave65["added_lock_block"]

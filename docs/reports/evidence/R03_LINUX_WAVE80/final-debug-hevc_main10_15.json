@@ -1,0 +1,146 @@
+{
+  "profile": "HEVC Main10 single IDR",
+  "passed": 4,
+  "binaries": {
+    "candidate": "a8f47a24cee0ea60b853301cd2b4cf470c7bbb47757fce7edd965f9261d54585",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "fixture_generator_sha256": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983",
+  "cases": [
+    {
+      "shape": [
+        32,
+        32
+      ],
+      "qp": 20,
+      "preset": "ultrafast",
+      "samples": 1536,
+      "packet_sha256": "bfa57137b69058abdba356d77975b7ef4f61f512878ef3d1e7d8be267272f709",
+      "raw_sha256": "2c066da57a7a50fd05620a7ee7b16731cef175fb76d87d5edc204f6294dc71ae",
+      "result": "PASS"
+    },
+    {
+      "shape": [
+        64,
+        64
+      ],
+      "qp": 28,
+      "preset": "veryfast",
+      "samples": 6144,
+      "packet_sha256": "1b0e56a72c9d72f02a0aa6affc788b167be1d5525fff7da3149c62dbebcd175e",
+      "raw_sha256": "155e00c2d52ffecabfe055eabb7ec265db2267a1c8b690a079c970b91c887bc7",
+      "result": "PASS"
+    },
+    {
+      "shape": [
+        80,
+        48
+      ],
+      "qp": 20,
+      "preset": "medium",
+      "samples": 5760,
+      "packet_sha256": "a7763cc58ef4994df35324b29634b6f2d7de695b4ba3bdf53d41e6b72b7886ee",
+      "raw_sha256": "0f2214b5760befdb60976c505623ff226c275ccef7a8a00a5b3f25eb9c1d2a2e",
+      "result": "PASS"
+    },
+    {
+      "shape": [
+        128,
+        96
+      ],
+      "qp": 35,
+      "preset": "fast",
+      "samples": 18432,
+      "packet_sha256": "8cdf2fb38930257f5e4f9ab47e8348a27586ca950b9e434fa446df5135444c05",
+      "raw_sha256": "cf6c28ef577d8bf59ee5cf2394b95e7a8e7a7e4135136b93c29cef1a3bbbf6c7",
+      "result": "PASS"
+    }
+  ],
+  "rejected": [
+    {
+      "shape": [
+        32,
+        32
+      ],
+      "case": "wrong-depth"
+    },
+    {
+      "shape": [
+        32,
+        32
+      ],
+      "case": "wrong-geometry"
+    },
+    {
+      "shape": [
+        32,
+        32
+      ],
+      "case": "missing-slice"
+    },
+    {
+      "shape": [
+        64,
+        64
+      ],
+      "case": "wrong-depth"
+    },
+    {
+      "shape": [
+        64,
+        64
+      ],
+      "case": "wrong-geometry"
+    },
+    {
+      "shape": [
+        64,
+        64
+      ],
+      "case": "missing-slice"
+    },
+    {
+      "shape": [
+        80,
+        48
+      ],
+      "case": "wrong-depth"
+    },
+    {
+      "shape": [
+        80,
+        48
+      ],
+      "case": "wrong-geometry"
+    },
+    {
+      "shape": [
+        80,
+        48
+      ],
+      "case": "missing-slice"
+    },
+    {
+      "shape": [
+        128,
+        96
+      ],
+      "case": "wrong-depth"
+    },
+    {
+      "shape": [
+        128,
+        96
+      ],
+      "case": "wrong-geometry"
+    },
+    {
+      "shape": [
+        128,
+        96
+      ],
+      "case": "missing-slice"
+    }
+  ]
+}

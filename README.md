@@ -1178,3 +1178,15 @@ Core/prior MP4 clip unchanged. Linux debug/release each 758/758 Rust
 tests, 35,855/35,855 checks (13,381 groups +22,474 rejects).
 Independent audit PASS, exact DTS patch and lock delta verified.
 Full R03 OPEN. See [Wave79 report](docs/reports/R03_PREPARATION_79.md).
+
+### R03 mainstream and professional codec wave 80 (isolated)
+
+332 mapped FFmpeg codec directions / 474 native registered profiles
+(336 distinct directions including PSX, CSCD, VBLE and QOA native-only E),
+47 parser and 43 BSF. MTAF D and native RoQ video D/E (+3 mapped
+directions), adaptive VP9 ALTREF GOP16 E with real temporal filtering,
+DTS48kHz5.0/5.1 E with RD quantizer scale search, TrueHD core BSF
+and JPEG XS parser. Core/prior MP4 clip unchanged. Linux debug/release
+each 764/764 Rust tests, 36,389/36,389 checks (13,713 groups+22,676
+rejects), independent audit PASS and cumulative DTS-patch replay exact.
+Full R03 OPEN. See [Wave80 report](docs/reports/R03_PREPARATION_80.md).

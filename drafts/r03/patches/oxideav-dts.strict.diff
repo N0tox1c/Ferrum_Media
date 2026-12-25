@@ -10,6 +10,93 @@
                  .iter()
                  .map(|&v| v * LFE_INPUT_GAIN)
                  .collect()
+@@ -984,6 +983,17 @@
+     Some((index, coeffs, peak))
+ }
+ 
++/// Select the minimum actual squared reconstruction error near the covering scale.
++fn rd_scale(abits:u8,step_table:StepSizeTable,table:&[u32],rows:&[[f64;NUM_SUBBAND]],n:usize,start:usize,end:usize,peak:f64)->(u8,f64){
++ let center=scale_index_in(abits,peak,step_table,table) as usize;
++ let step=step_table.step_size(abits).expect("valid ABITS");let q=f64::from(qmax(abits));
++ let mut best=(center as u8,f64::INFINITY);
++ for sc in center.saturating_sub(3)..=(center+2).min(table.len()-1){
++  let rs=step*f64::from(table[sc]);let err=rows[start..end].iter().map(|row|{let v=row[n];let recon=(v/rs).round().clamp(-q,q)*rs;(recon-v).powi(2)}).sum::<f64>();
++  if err<best.1{best=(sc as u8,err);}
++ }best
++}
++
+ /// Quantize every active band of one channel against its chosen
+ /// scale grid (`table` = the valid prefix of the §D.1 table its
+ /// `SHUFF` implies), honouring the per-half scale of transient bands.
+@@ -995,6 +1005,7 @@
+     history: &[[f64; NUM_ADPCM_COEFF]; NUM_SUBBAND],
+     step_table: StepSizeTable,
+     table: &[u32],
++    rd: bool,
+ ) {
+     for (n, band) in plan.iter_mut().enumerate() {
+         if band.abits == 0 {
+@@ -1043,11 +1054,11 @@
+             continue;
+         }
+         if band.tmode > 0 {
+-            band.scale_index[0] = scale_index_in(band.abits, peak[0][n], step_table, table);
+-            band.scale_index[1] = scale_index_in(band.abits, peak[1][n], step_table, table);
++            band.scale_index[0] = if rd {rd_scale(band.abits,step_table,table,rows,n,0,SAMPLES_PER_SUBSUBFRAME,peak[0][n]).0} else {scale_index_in(band.abits,peak[0][n],step_table,table)};
++            band.scale_index[1] = if rd {rd_scale(band.abits,step_table,table,rows,n,SAMPLES_PER_SUBSUBFRAME,SAMPLES_PER_BAND,peak[1][n]).0} else {scale_index_in(band.abits,peak[1][n],step_table,table)};
+         } else {
+             let p = peak[0][n].max(peak[1][n]);
+-            band.scale_index[0] = scale_index_in(band.abits, p, step_table, table);
++            band.scale_index[0] = if rd {rd_scale(band.abits,step_table,table,rows,n,0,SAMPLES_PER_BAND,p).0} else {scale_index_in(band.abits,p,step_table,table)};
+             band.scale_index[1] = band.scale_index[0];
+         }
+         for m in 0..SAMPLES_PER_BAND {
+@@ -1267,6 +1278,10 @@
+     history: &mut [[[f64; NUM_ADPCM_COEFF]; NUM_SUBBAND]],
+ ) -> Vec<u8> {
+     let channels = config.channels;
++    // Opt in only for the newly qualified high-rate five-primary-channel profiles.
++    let rd = config.sample_rate == 48000 && channels == 5 && config.rate_index == 24
++        && !config.adpcm && config.filter == FilterBankSelection::NonPerfectReconstruction
++        && !config.huffman_scales_allowed() && config.joint_intensity_start.is_none();
+     let step_table = StepSizeTable::for_rate(config.rate_index);
+     let hf_book = crate::HfVqCodebook::builtin();
+     let adpcm_book = crate::AdpcmVqCodebook::builtin();
+@@ -1369,11 +1384,15 @@
+             for a in 1..=MAX_ABITS {
+                 let q = if plan[ch][n].pvq.is_some() {
+                     noise_power(a, plan[ch][n].resid_peak * RESIDUAL_MARGIN, step_table)
++                } else if rd && plan[ch][n].tmode > 0 {
++                    (rd_scale(a,step_table,valid_rms(&RMS_7BIT),&rows[ch],n,0,SAMPLES_PER_SUBSUBFRAME,peak[ch][0][n]).1
++                     + rd_scale(a,step_table,valid_rms(&RMS_7BIT),&rows[ch],n,SAMPLES_PER_SUBSUBFRAME,SAMPLES_PER_BAND,peak[ch][1][n]).1)/SAMPLES_PER_BAND as f64
++                } else if rd {
++                    rd_scale(a,step_table,valid_rms(&RMS_7BIT),&rows[ch],n,0,SAMPLES_PER_BAND,band_peak[ch][n]).1/SAMPLES_PER_BAND as f64
+                 } else if plan[ch][n].tmode > 0 {
+-                    0.5 * (noise_power(a, peak[ch][0][n], step_table)
+-                        + noise_power(a, peak[ch][1][n], step_table))
++                    0.5 * (noise_power(a,peak[ch][0][n],step_table)+noise_power(a,peak[ch][1][n],step_table))
+                 } else {
+-                    noise_power(a, band_peak[ch][n], step_table)
++                    noise_power(a,band_peak[ch][n],step_table)
+                 };
+                 l[a as usize] = q.min(power[ch][n]);
+             }
+@@ -1453,6 +1472,7 @@
+                     &history[ch],
+                     step_table,
+                     table,
++                    rd,
+                 );
+                 for (n, band) in plan[ch].iter_mut().enumerate().take(n_subs).skip(n_vqsub) {
+                     let (vq, sc) = choose_hf_vq(&rows[ch], n, &hf_book, table);
+@@ -1494,6 +1514,7 @@
+                 &history[ch],
+                 step_table,
+                 chosen_table,
++                rd,
+             );
+             for (n, band) in plan[ch].iter_mut().enumerate().take(n_subs).skip(n_vqsub) {
+                 let (vq, sc) = choose_hf_vq(&rows[ch], n, &hf_book, chosen_table);
 --- a/src/lfe_analysis.rs
 +++ b/src/lfe_analysis.rs
 @@ -115,12 +115,16 @@

@@ -1,0 +1,99 @@
+{
+  "profile": "MPEG-2 ES progressive Main@Main packet framing only",
+  "passed": 4,
+  "binaries": {
+    "candidate": "a8f47a24cee0ea60b853301cd2b4cf470c7bbb47757fce7edd965f9261d54585",
+    "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+    "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+  },
+  "cases": [
+    {
+      "size": [
+        16,
+        16
+      ],
+      "rate": "24",
+      "gop": 1,
+      "b_frames": 0,
+      "frames": 1,
+      "stream_sha256": "b72800601d2c7c4eabf586640f45f67e30d4f093f5f961d662f22dd49f39427d",
+      "bytes": 355,
+      "chunks": [
+        1,
+        3,
+        4,
+        17,
+        127,
+        4096
+      ],
+      "byte_exact_packet_checks": 6,
+      "result": "PASS"
+    },
+    {
+      "size": [
+        64,
+        48
+      ],
+      "rate": "25",
+      "gop": 4,
+      "b_frames": 0,
+      "frames": 10,
+      "stream_sha256": "3db73de4ee2cfa58223df780b4e2a0ebebbce333321cca2094229f96744048ec",
+      "bytes": 7740,
+      "chunks": [
+        1,
+        3,
+        4,
+        17,
+        127,
+        4096
+      ],
+      "byte_exact_packet_checks": 60,
+      "result": "PASS"
+    },
+    {
+      "size": [
+        128,
+        96
+      ],
+      "rate": "30000/1001",
+      "gop": 6,
+      "b_frames": 2,
+      "frames": 15,
+      "stream_sha256": "8db8f64d9bee8bc0be26fb21fdb93fea612c71be827f7010dff301f1d795057a",
+      "bytes": 45147,
+      "chunks": [
+        1,
+        3,
+        4,
+        17,
+        127,
+        4096
+      ],
+      "byte_exact_packet_checks": 90,
+      "result": "PASS"
+    },
+    {
+      "size": [
+        80,
+        50
+      ],
+      "rate": "24000/1001",
+      "gop": 5,
+      "b_frames": 1,
+      "frames": 13,
+      "stream_sha256": "5ffb21c7c47757796546f14dddc121c3f7c42c3a271ddc96ac1b517bc3f137f4",
+      "bytes": 10745,
+      "chunks": [
+        1,
+        3,
+        4,
+        17,
+        127,
+        4096
+      ],
+      "byte_exact_packet_checks": 78,
+      "result": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+--- a/src/encoder.rs
++++ b/src/encoder.rs
+@@ -655,8 +655,7 @@
+         // (2) LFE decimation: 8 decimated samples for this frame.
+         let lfe_decimated: Option<Vec<f64>> = self.lfe.as_ref().map(|dec| {
+             let plane = &self.buf[channels];
+-            let span = &plane[start..];
+-            dec.decimate_count(span, ENCODER_FRAME_SAMPLES / 64)
++            dec.decimate_count_at(plane,start, ENCODER_FRAME_SAMPLES / 64)
+                 .iter()
+                 .map(|&v| v * LFE_INPUT_GAIN)
+                 .collect()
+--- a/src/lfe_analysis.rs
++++ b/src/lfe_analysis.rs
+@@ -115,12 +115,16 @@
+     /// stream), and `count` outputs are produced.
+     #[must_use]
+     pub fn decimate_count(&self, pcm: &[f64], count: usize) -> Vec<f64> {
++        self.decimate_count_at(pcm,0,count)
++    }
++
++    pub(crate) fn decimate_count_at(&self,pcm:&[f64],offset:usize,count:usize)->Vec<f64>{
+         let f = self.factor();
+         // Raw adjoint outputs for q in −LFE_EQ_HALF .. count+LFE_EQ_HALF,
+         // reading zeros outside `pcm`.
+         let raw: Vec<f64> = (-(LFE_EQ_HALF as isize)..(count + LFE_EQ_HALF) as isize)
+             .map(|q| {
+-                let start = q * f as isize;
++                let start = offset as isize + q * f as isize;
+                 let coeff = self.selection.coefficients();
+                 let mut acc = 0.0_f64;
+                 for (n, c) in coeff.iter().enumerate() {
