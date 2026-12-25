@@ -1,0 +1,27 @@
+{
+  "archive_sha256": "9762858ba5165eedaed243808cebbefca285c619bd1a2c337d0f7f02204a2918",
+  "changed_files": [
+    {
+      "path": "src/encoder.rs",
+      "pristine_sha256": "104c83c16fb609274867381ebc73bf63d19702a27cbf17814f194d4f239ceac4",
+      "sha256": "0ddb049c717e4a86d190101c03fe7e963f9a527f7662ad0d0506a4c1e018a25a"
+    },
+    {
+      "path": "src/lfe_analysis.rs",
+      "pristine_sha256": "d94f5c1c2da20bcd561c4a3e3bb4e3ae1b94715a297618e4f9fc59791d947e86",
+      "sha256": "345d9df5fc2fe3afea0ab92b6b25b6f87eb47a652487778fd2235e338fc38043"
+    }
+  ],
+  "experimental_archive_sha256": "ee4659c25e0d31a275ceffc98ce4a9ee37c214e3ca07536672b3239b7072eb87",
+  "lock_sha256": "a5cd47690697249c029aadbdb3a7b136e50133b5c22cd3d7be06d4f19d4a8667",
+  "name": "oxideav-dts",
+  "package_path": "patches/oxideav-dts",
+  "prior_lock_sha256": "87e2be3ddcef371a6021423396cd5d9d651749b11c96a71fea7473086681cd92",
+  "removed_lock_fields": {
+    "checksum": "9762858ba5165eedaed243808cebbefca285c619bd1a2c337d0f7f02204a2918",
+    "source": "registry+https://github.com/rust-lang/crates.io-index"
+  },
+  "strict_diff_sha256": "05ae1839714f6f18f03882b18a8d603e691a1223bf26659654b4f21c7c0f579b",
+  "vendor_manifest_sha256": "b3ea19fb4993c2d29ee1cfae7682d09d7103c18f30bae20ed4dd73bc08acf6ce",
+  "version": "0.0.2"
+}

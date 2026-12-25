@@ -1,0 +1,101 @@
+{
+  "result": "PASS",
+  "passed": 8,
+  "cases": [
+    {
+      "codec": "mpeg1video",
+      "case": "all-111-vlcs-both-signs",
+      "width": 256,
+      "height": 48,
+      "samples": 18432,
+      "max_abs_error": 1,
+      "coded_sha256": "68aae189d84b149de6249dab0c8f3538f8bd37df5d9258783e61a818691a874f",
+      "candidate_raw_sha256": "562b69b548c6a798f58ceb47241312e3b0ec3805b256166e3fbff6608bb5d7d6",
+      "reference_raw_sha256": "8ad9e74cddeb1b2e45b0ee4e1a3478b28ae1cbdfd8b247b6fc8f123b3a3885e8"
+    },
+    {
+      "codec": "mpeg1video",
+      "case": "noise-q2",
+      "width": 64,
+      "height": 32,
+      "samples": 3072,
+      "max_abs_error": 1,
+      "coded_sha256": "5882a4c46599a7eff56ec7cb72f56e8d307104199e38e496a1f9f78a6b8a3f6c",
+      "candidate_raw_sha256": "35bf37dcb0dc1737f73c19ba3f74b47d58d393d225efb644393a67a524ca0c2e",
+      "reference_raw_sha256": "ed863b4cb95a72243b6b7048d9f8aeed9535634484128420425c36f1ae620908"
+    },
+    {
+      "codec": "mpeg1video",
+      "case": "noise-q7",
+      "width": 128,
+      "height": 48,
+      "samples": 9216,
+      "max_abs_error": 1,
+      "coded_sha256": "4e88157fa63e577cfba7b2bc0772fa43a86235268af541f7446cfe6b8541da8b",
+      "candidate_raw_sha256": "0585c9c84c0ab24ec73137b52eaf7fd2e09ee3d450be3c1adfa6755d9fae9e7a",
+      "reference_raw_sha256": "912779dc8db14480e9c201c5a4e9f3bbc4a81a5e476de593dd0abe5d3d677bf3"
+    },
+    {
+      "codec": "mpeg1video",
+      "case": "texture-q4",
+      "width": 96,
+      "height": 80,
+      "samples": 11520,
+      "max_abs_error": 1,
+      "coded_sha256": "a94ae614da34c92acc6c5842f96ff58a1b849be93ac77cd4ac8e93aea002323a",
+      "candidate_raw_sha256": "56b8ae33c8753952c3e7764ab096ff05d5303bdc9daa9ac816aba75f3b06bb3c",
+      "reference_raw_sha256": "33f26fa896b182c972b37d57ea9da91003df7cebc8e0d298cfaf6ae427e974e4"
+    },
+    {
+      "codec": "mpeg2video",
+      "case": "all-111-vlcs-both-signs",
+      "width": 256,
+      "height": 48,
+      "samples": 18432,
+      "max_abs_error": 1,
+      "coded_sha256": "b600d21848ed898f5fe2cb0241c7693e960dd786dbf7597dca4cd9611c27193f",
+      "candidate_raw_sha256": "43f2b0f68dc2b92f5ca14f44b1fa5900997cbf5c3d4143d679f4561e7883871e",
+      "reference_raw_sha256": "62e83bdb32f13a76f3f249fd50d7fff7a4619d9708fb70742e9a93f5ab5dce3b"
+    },
+    {
+      "codec": "mpeg2video",
+      "case": "noise-q2",
+      "width": 64,
+      "height": 32,
+      "samples": 3072,
+      "max_abs_error": 1,
+      "coded_sha256": "4278dd7f0ecaf5c16202bbce98e0f12b85b225bbd06789b9ada47a82350f8200",
+      "candidate_raw_sha256": "6844c5ee49c55825e12452a643297cbf959370d8a027df4d9133cc264756a521",
+      "reference_raw_sha256": "c53f04642e329b521d8891ff5f57a9b5c641a5e05bece76122eba44736105ce9"
+    },
+    {
+      "codec": "mpeg2video",
+      "case": "noise-q7",
+      "width": 128,
+      "height": 48,
+      "samples": 9216,
+      "max_abs_error": 1,
+      "coded_sha256": "a37d197dc45863ed5020e52fbc18f6fe0d1fc7a9a3c0cd39fdf4386a4e01b65e",
+      "candidate_raw_sha256": "5649e81b7b05e30a413df1db64ac3362409975b1d5c4605d1a59b7e278f9bd79",
+      "reference_raw_sha256": "daa839bf03ddef959b2d82c0c24ce118eff3eefd4526dede6e43d2589bb0d766"
+    },
+    {
+      "codec": "mpeg2video",
+      "case": "texture-q4",
+      "width": 96,
+      "height": 80,
+      "samples": 11520,
+      "max_abs_error": 1,
+      "coded_sha256": "0ffbfc76d989fc6c7297af2b42c64ac0fb6bce48a23e6578a2f4aed88bd7860a",
+      "candidate_raw_sha256": "42d0bc603fff5b9ef98a30dd1c860cebf3d575d08b35840b808288bd0039fa90",
+      "reference_raw_sha256": "76b8a444e3bbc72e746a362c797658435398adcea0459b63a83920a400c99d77"
+    }
+  ],
+  "rejected": [
+    "mpeg1video:invalid-zero-prefix",
+    "mpeg2video:invalid-zero-prefix"
+  ],
+  "ffmpeg_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "fixture_generator_sha256": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983",
+  "candidate_sha256": "8b8a73476b8df7046e79f4ed5d872969d26edd7a40178b5f736a743da9171e59"
+}

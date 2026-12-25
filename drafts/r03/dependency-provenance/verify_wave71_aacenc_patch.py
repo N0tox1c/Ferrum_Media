@@ -3,12 +3,12 @@ from hashlib import sha256
 import difflib,json,re,shutil,tempfile
 from pathlib import Path
 from verify_wave70_aacenc_patch import verify_wave70_aacenc
-def verify_wave71_aacenc(root,base,packages):
+def verify_wave71_aacenc(root,base,packages,predecessor_lock_sha256):
  def must(ok,msg):
   if not ok: raise SystemExit(msg)
  def h(p):return sha256(p.read_bytes()).hexdigest()
  old=json.loads((base/'wave70-aacenc-patch.json').read_text());new=json.loads((base/'wave71-aacenc-patch.json').read_text())
- must(new['prior_lock_sha256']==h(root/'Cargo.lock') and new['lock_delta'] is None,'Wave71 AAC encoder unchanged lock')
+ must(new['prior_lock_sha256']==predecessor_lock_sha256 and new['lock_delta'] is None,'Wave71 AAC encoder unchanged lock')
  must(all(old[k]==new[k] for k in ('name','version','archive_sha256','vendor_manifest_sha256')),'Wave71 AAC encoder provenance')
  d0=base/'wave70-rust-motion-aacenc.strict.diff';d1=root/'patches'/'rust-motion-aacenc.strict.diff'
  must(h(d0)==old['strict_diff_sha256']==new['prior_strict_diff_sha256'],'Wave71 immutable prior receipt')
@@ -32,7 +32,7 @@ def verify_wave71_aacenc(root,base,packages):
  with tempfile.TemporaryDirectory() as td:
   prev=Path(td);shutil.copytree(v/'src',prev/'src');(prev/path).write_text(''.join(out))
   must(h(prev/path)==f['prior_sha256'],'Wave70 replayed source digest')
-  verify_wave70_aacenc(root,base,packages,prev,d0)
+  verify_wave70_aacenc(root,base,packages,predecessor_lock_sha256,prev,d0)
  current=(p/path).read_text().splitlines(keepends=True)
  exact=''.join(difflib.unified_diff(orig,current,fromfile='upstream/'+path,tofile='patched/'+path)).encode()
  must(h(v/path)==f['pristine_sha256'] and h(p/path)==f['sha256'] and exact==d1.read_bytes() and h(d1)==new['strict_diff_sha256'],'Wave71 exact current diff')

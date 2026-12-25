@@ -1166,3 +1166,15 @@ Advanced Profile parser. Linux debug/release each 751/751 Rust tests,
 audit PASS. Core 238, R02 63, WAV43 and MP4 5+8 regression PASS
 in both modes; independent debug same. Full R03 OPEN.
 See [Wave78 report](docs/reports/R03_PREPARATION_78.md).
+
+### R03 mainstream and professional codec wave 79 (isolated)
+
+329 mapped FFmpeg codec directions / 470 native registered profiles
+(333 distinct directions including PSX, CSCD, VBLE and QOA native-only E),
+46 parser and 42 BSF. DVD-Audio PCM and Apple QuickDraw D (+2 mapped
+directions), VP9 ALTREF group8 GOP16 E, DTS24kHz 5.1 E with corrected
+history-aware LFE decimation, AVS1/CAVS and AVS2 parsers.
+Core/prior MP4 clip unchanged. Linux debug/release each 758/758 Rust
+tests, 35,855/35,855 checks (13,381 groups +22,474 rejects).
+Independent audit PASS, exact DTS patch and lock delta verified.
+Full R03 OPEN. See [Wave79 report](docs/reports/R03_PREPARATION_79.md).

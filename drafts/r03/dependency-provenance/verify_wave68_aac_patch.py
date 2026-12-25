@@ -3,13 +3,13 @@ from hashlib import sha256
 import difflib,json,re,shutil,tempfile
 from pathlib import Path
 from verify_wave66_aac_patch import verify_wave66_aac
-def verify_wave68_aac(root,base,packages,wave64_lock_sha256,wave65_lock_sha256):
+def verify_wave68_aac(root,base,packages,wave64_lock_sha256,wave65_lock_sha256,predecessor_lock_sha256):
     def must(ok,msg):
         if not ok: raise SystemExit(msg)
     def h(p):return sha256(p.read_bytes()).hexdigest()
     a65=json.loads((base/'wave66-aac-patch.json').read_text())
     a66=json.loads((base/'wave68-aac-patch.json').read_text())
-    must(a66['prior_lock_sha256']==h(root/'Cargo.lock') and a66['lock_delta'] is None,'Wave68 AAC unchanged dependency edge')
+    must(a66['prior_lock_sha256']==predecessor_lock_sha256 and a66['lock_delta'] is None,'Wave68 AAC unchanged dependency edge')
     must(all(a65[k]==a66[k] for k in ('name','version','archive_sha256','vendor_manifest_sha256')),'Wave68 AAC previous package identity')
     old=base/'wave66-aac.strict.diff'
     must(h(old)==a65['strict_diff_sha256']==a66['prior_strict_diff_sha256'],'Wave68 AAC immutable predecessor diff')

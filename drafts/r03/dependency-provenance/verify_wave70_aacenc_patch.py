@@ -2,14 +2,14 @@
 from pathlib import Path
 from hashlib import sha256
 import difflib,json
-def verify_wave70_aacenc(root,base,packages,patched_override=None,diff_override=None):
+def verify_wave70_aacenc(root,base,packages,predecessor_lock_sha256,patched_override=None,diff_override=None):
  def must(ok,msg):
   if not ok: raise SystemExit(msg)
  def h(p):return sha256(p.read_bytes()).hexdigest()
  def sh(t):return sha256(t.encode()).hexdigest()
  r=json.loads((base/'wave70-aacenc-patch.json').read_text())
  v=root/'vendor'/'rust-motion-aacenc-1.3.0';p=patched_override or root/'patches'/'rust-motion-aacenc'
- must(r['name']=='rust-motion-aacenc' and r['version']=='1.3.0' and r['lock_delta'] is None and r['prior_lock_sha256']==h(root/'Cargo.lock'),'Wave70 AAC encoder unchanged lock')
+ must(r['name']=='rust-motion-aacenc' and r['version']=='1.3.0' and r['lock_delta'] is None and r['prior_lock_sha256']==predecessor_lock_sha256,'Wave70 AAC encoder unchanged lock')
  pkg=next(x for x in packages if x['name']==r['name'] and x['version']==r['version'])
  must(pkg['registry_archive_sha256']==r['archive_sha256'] and pkg['vendor_manifest_sha256']==r['vendor_manifest_sha256']==h(v/'.cargo-checksum.json'),'Wave70 AAC encoder origin')
  old=base/'wave10-rust-motion-aacenc.strict.diff';d=diff_override or root/'patches'/'rust-motion-aacenc.strict.diff'

@@ -1,0 +1,5 @@
+patch sha 05ae1839714f6f18f03882b18a8d603e691a1223bf26659654b4f21c7c0f579b
+patching file src/encoder.rs
+patching file src/lfe_analysis.rs
+full source tree exact
+exact reverse lock delta 87e2be3ddcef371a6021423396cd5d9d651749b11c96a71fea7473086681cd92 -> a5cd47690697249c029aadbdb3a7b136e50133b5c22cd3d7be06d4f19d4a8667

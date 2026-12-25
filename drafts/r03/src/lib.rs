@@ -43,6 +43,7 @@ pub fn catalog(budget:&MemoryBudget)->Result<Catalog>{
     s302m_hires56::register(&mut b,budget)?;
     s302m55::register(&mut b,budget)?;
     bluray_pcm62::register(&mut b,budget)?;
+    dvda_pcm79::register(&mut b,budget)?;
     dvd_pcm63::register(&mut b,budget)?;
     dfpwm54::register(&mut b,budget)?;
     wady_60::register(&mut b,budget)?;
@@ -266,6 +267,7 @@ pub mod roq_dpcm52;
 pub mod s302m_hires56;
 pub mod s302m55;
 pub mod bluray_pcm62;
+pub mod dvda_pcm79;
 pub mod dvd_pcm63;
 pub mod dfpwm54;
 pub mod wady_60;
@@ -566,3 +568,7 @@ pub mod hdr_jxl_parser77;
 pub mod vcr178;
 
 pub mod vc1_parser78;
+
+pub mod avs_parser79;
+
+pub mod qdraw79;

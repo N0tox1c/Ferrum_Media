@@ -1,0 +1,88 @@
+{
+  "profile": "IMA ALP mono/stereo grouped octets and persistent predictor; no ALP mux",
+  "candidate": "8b8a73476b8df7046e79f4ed5d872969d26edd7a40178b5f736a743da9171e59",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "channels": 1,
+      "pattern": "tone",
+      "frames": 512,
+      "ref_pcm_sha": "1da9a8da22db9e5f168ee0fc599c28bd2794ad0f670d2dc11291113fc892e868",
+      "native_pcm_sha": "4c4cf57198029b2292a1f3311a42118eb80307ead327e570285c238c0032a27c",
+      "all_codes_pcm_sha": "34acd83bbdb0cfdf1bcba012b93a92d7ec1f040300e7c9ceba3dfaee21f6b6ae",
+      "native_rmse": 513.6815058507801,
+      "reference_rmse": 532.3968338296867
+    },
+    {
+      "channels": 1,
+      "pattern": "ramp",
+      "frames": 512,
+      "ref_pcm_sha": "b2b82a03829b1dea133b70a0d75b1625843cc0e08d6631188e4b8d6feb2a8885",
+      "native_pcm_sha": "9ade1962044a73308888fa57d7a158d04451602b754f5f069650f810b6512e23",
+      "all_codes_pcm_sha": "34acd83bbdb0cfdf1bcba012b93a92d7ec1f040300e7c9ceba3dfaee21f6b6ae",
+      "native_rmse": 4373.227780788036,
+      "reference_rmse": 4332.206633848318
+    },
+    {
+      "channels": 1,
+      "pattern": "silence",
+      "frames": 512,
+      "ref_pcm_sha": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "native_pcm_sha": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "all_codes_pcm_sha": "34acd83bbdb0cfdf1bcba012b93a92d7ec1f040300e7c9ceba3dfaee21f6b6ae",
+      "native_rmse": 0.0,
+      "reference_rmse": 0.0
+    },
+    {
+      "channels": 1,
+      "pattern": "noise",
+      "frames": 512,
+      "ref_pcm_sha": "509f2afe1f2845b23d6649a84b378a8065bf459ae7e76aba39e6fc673ef1f0a7",
+      "native_pcm_sha": "cc6d83a9b7b1be56ac7109887a584501aeb8e3a7cea2d80a74f0352de168a935",
+      "all_codes_pcm_sha": "34acd83bbdb0cfdf1bcba012b93a92d7ec1f040300e7c9ceba3dfaee21f6b6ae",
+      "native_rmse": 2550.9089793823987,
+      "reference_rmse": 3938.796437117165
+    },
+    {
+      "channels": 2,
+      "pattern": "tone",
+      "frames": 512,
+      "ref_pcm_sha": "9263d35d4d6316cf9479273b3157e104f90271a6a4e3c2ec9a86ca3a59c1a8c4",
+      "native_pcm_sha": "100bafe18c553352d5339e72e9cc088bedd520a73bd11e8cbc5a1da13a49a074",
+      "all_codes_pcm_sha": "343b1dc1d578b223b6428e7b98081515274c05fba39cb33c52ec921d684fe80f",
+      "native_rmse": 632.1424423204097,
+      "reference_rmse": 656.2500848214231
+    },
+    {
+      "channels": 2,
+      "pattern": "ramp",
+      "frames": 512,
+      "ref_pcm_sha": "955963cba7abc51818a2ee502bb89267ab61b06693798275e28a2ccf2d0876da",
+      "native_pcm_sha": "9ea9cc43c19f09b591f7f2bdee8695735cb323ddb65ca2b69fc088a382fb1154",
+      "all_codes_pcm_sha": "343b1dc1d578b223b6428e7b98081515274c05fba39cb33c52ec921d684fe80f",
+      "native_rmse": 4339.3322452839375,
+      "reference_rmse": 4319.188671530041
+    },
+    {
+      "channels": 2,
+      "pattern": "silence",
+      "frames": 512,
+      "ref_pcm_sha": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+      "native_pcm_sha": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+      "all_codes_pcm_sha": "343b1dc1d578b223b6428e7b98081515274c05fba39cb33c52ec921d684fe80f",
+      "native_rmse": 0.0,
+      "reference_rmse": 0.0
+    },
+    {
+      "channels": 2,
+      "pattern": "noise",
+      "frames": 512,
+      "ref_pcm_sha": "cf48067e6542bd156ea8e25c4da26d81c9763811153f93bca4bf8f3e9a384a47",
+      "native_pcm_sha": "deba939549466998221ecc91770b45275ef993c95a40d4731b6fa8ad04fde9e6",
+      "all_codes_pcm_sha": "343b1dc1d578b223b6428e7b98081515274c05fba39cb33c52ec921d684fe80f",
+      "native_rmse": 2876.10635981508,
+      "reference_rmse": 4175.717225421244
+    }
+  ]
+}

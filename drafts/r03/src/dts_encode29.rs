@@ -1,5 +1,5 @@
 //! DTS Core encoder: native pinned oxideav-dts, 24/32/48 kHz mono/stereo,
-//! plus 24/32/48 kHz 3.0, 24/32/48 kHz quad(side), 24/32 kHz 5.0(side), 32 kHz 5.1(side) explicitly named 1536 kbit/s profiles;
+//! plus 24/32/48 kHz 3.0, 24/32/48 kHz quad(side), 24/32 kHz 5.0(side), 24/32 kHz 5.1(side) explicitly named 1536 kbit/s profiles;
 //! 768 kbit/s raw BE. Exactly 512 input samples/frame; vendor has 1280
 //! samples of analysis lookahead, no extra coded samples for whole frames.
 //! Frame queues and per-epoch ingress bounded; no hidden partial padding.
@@ -27,7 +27,7 @@ fn state(s:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidState,s)}
 #[derive(Clone,Copy)]
 struct Profile{rate:u32,ch:u16,base:TimeBase}
 impl Profile {
- fn new(rate:u32,ch:u16)->Option<Self>{if !(matches!(rate,24000|32000|48000)&&matches!(ch,1|2)||matches!(rate,24000|32000|48000)&&ch==3||matches!(rate,24000|32000|48000)&&ch==4||matches!(rate,24000|32000)&&ch==5||rate==32000&&ch==6){return None}Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?})}
+ fn new(rate:u32,ch:u16)->Option<Self>{if !(matches!(rate,24000|32000|48000)&&matches!(ch,1|2)||matches!(rate,24000|32000|48000)&&ch==3||matches!(rate,24000|32000|48000)&&ch==4||matches!(rate,24000|32000)&&ch==5||matches!(rate,24000|32000)&&ch==6){return None}Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?})}
  fn probe(cfg:&OpenConfig)->Option<Self>{
   let s=cfg.stream();
   if s.kind()!=MediaKind::Audio||s.codec_name()!="dts"||cfg.direction()!=Direction::Encode||cfg.threads()!=1||cfg.options().is_some()||s.codec_tag().is_some()||s.extradata().is_some()||!s.metadata().is_empty()||!s.side_data().is_empty(){return None}
@@ -131,6 +131,10 @@ pub fn fixture_extension(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<
  if !(rate==24000&&matches!(channels,4|5)){return Err(no("DTS extension encode profile"))}
  fixture_profile(rate,channels,pts,input)
 }
+pub fn fixture_lfe79(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{
+ if !(rate==24000&&channels==6){return Err(no("DTS LFE extension encode profile"))}
+ fixture_profile(rate,channels,pts,input)
+}
 fn fixture_profile(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{
  let p=Profile::new(rate,channels).ok_or_else(||no("DTS encode profile"))?;
  let block=4*SAMPLES*usize::from(channels);
@@ -175,6 +179,18 @@ mod tests{
   use fm_core::frame::Speaker::*;
   let p=Profile::new(32000,4).unwrap();assert_eq!(p.layout().positions(),&[FrontLeft,FrontRight,SideLeft,SideRight]);assert_eq!(p.packet_bytes(),3072);
   assert!(Profile::new(24000,4).is_some());
+ }
+ #[test]fn lfe_history_chunking_compaction_and_reset(){
+  // Thirty frames exceed the backend compact threshold. Independent,
+  // deterministic technical transients and a band-limited LFE lane.
+  for rate in [24000,32000]{
+   let p=Profile::new(rate,6).unwrap();let n=30*SAMPLES;let mut x=vec![vec![0.0;n];6];
+   for i in 0..n{for c in 0..5{if i%911==c*131{x[c][i]=0.1;}}x[5][i]=0.03*(2.0*std::f64::consts::PI*53.0*i as f64/rate as f64).sin();}
+   let mut whole=p.backend().unwrap();let planes:Vec<&[f64]>=x.iter().map(|a|a.as_slice()).collect();let mut expected=whole.push(&planes).unwrap();expected.extend(whole.flush());assert_eq!(expected.len(),30);
+   let mut chunked=p.backend().unwrap();let mut actual=vec![];for k in 0..30{let q:Vec<&[f64]>=x.iter().map(|a|&a[k*SAMPLES..(k+1)*SAMPLES]).collect();actual.extend(chunked.push(&q).unwrap());}actual.extend(chunked.flush());assert_eq!(expected,actual);
+   let budget=MemoryBudget::new(1<<20);let mut session=Session::new(p,budget).unwrap();assert!(!session.e.push(&planes).unwrap().is_empty());session.discard(Epoch(1)).unwrap();let mut reset=session.e;let mut same=reset.push(&planes).unwrap();same.extend(reset.flush());assert_eq!(expected,same);
+  }
+  assert!(Profile::new(48000,6).is_none());
  }
  #[test]fn pressure_lookahead_clock_reset(){
   let p=Profile::new(48000,1).unwrap();let b=MemoryBudget::new(1<<20);let mut s=Session::new(p,b.clone()).unwrap();

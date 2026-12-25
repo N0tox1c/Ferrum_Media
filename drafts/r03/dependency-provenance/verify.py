@@ -8,6 +8,7 @@ import tomllib
 from verify_wave68_aac_patch import verify_wave68_aac
 from verify_wave74_dolby_patch import replay_verify_wave74
 from verify_wave71_aacenc_patch import verify_wave71_aacenc
+from verify_wave79_dts_patch import verify_wave79_dts
 
 base = Path(__file__).resolve().parent
 root = base.parent
@@ -92,7 +93,8 @@ def verify():
     mp3 = json.loads((base / "wave63-mp3-patch.json").read_text())
     must(mp3["prior_lock_sha256"] == wave38["lock_sha256"], "Wave63 previous lock digest differs")
     wave65 = json.loads((base / "wave65-vendor.json").read_text())
-    current_lock = (root / "Cargo.lock").read_text()
+    current_lock = verify_wave79_dts(root,base,packages)
+    predecessor_lock_sha256 = sha256(current_lock.encode()).hexdigest()
     must(sha256(current_lock.encode()).hexdigest() == wave65["lock_sha256"], "Wave65 current lock digest")
     block = wave65["added_lock_block"]
     edge = wave65["added_root_dependency_line"]
@@ -140,7 +142,7 @@ def verify():
     row = next(r for r in packages if (r["name"],r["version"]) == ("oxideav-ac3","0.0.11"))
     must(not row["locked_registry"] and (row["registry_archive_sha256"], row["vendor_manifest_sha256"]) == (dolby["archive_sha256"],dolby["vendor_manifest_sha256"]), "Wave64 Dolby pristine admission")
     vendor = root/"vendor"/"oxideav-ac3-0.0.11"
-    dolby_previous=replay_verify_wave74(root,base,packages)
+    dolby_previous=replay_verify_wave74(root,base,packages,predecessor_lock_sha256)
     patched = Path(dolby_previous.name)
     changed = dolby["changed_files"]
     must([f["path"] for f in changed] == ["src/encoder.rs","src/eac3/encoder.rs"], "Wave64 Dolby changed paths")
@@ -180,8 +182,8 @@ def verify():
     for path in patch_src - {f["path"] for f in changed}:
         must(h(vendor/path)==h(patched/path),"Wave64 unexpected Dolby source change "+path)
     dolby_previous.cleanup()
-    verify_wave68_aac(root, base, packages, dolby["lock_sha256"], wave65["lock_sha256"])
-    verify_wave71_aacenc(root, base, packages)
+    verify_wave68_aac(root, base, packages, dolby["lock_sha256"], wave65["lock_sha256"], predecessor_lock_sha256)
+    verify_wave71_aacenc(root, base, packages, predecessor_lock_sha256)
     patch_map = {p["name"]: p for p in wave21["local_patch_admissions"] + wave21["local_patch_updates"]}
     for patch in wave23["local_patch_updates"]:
         old = patch_map.get(patch["name"])
@@ -222,7 +224,7 @@ def verify():
         for path in r["intentional_omissions"]:
             must(not (root / "vendor" / name / path).exists() and not (extra / path).exists(),
                  name + " excluded file present")
-    print(f"Verified {len(live)} locked registry packages, 11 pristine upstreams (AAC decode, WebP, Opus, HEVC, AAC encode, AV1 decode, FFV1, AC3, JPEG, AVC decode, MP3), registry extras, "
+    print(f"Verified {len(live)} locked registry packages, 12 pristine upstreams (AAC decode, WebP, Opus, HEVC, AAC encode, AV1 decode, FFV1, AC3, JPEG, AVC decode, MP3, DTS), registry extras, "
           f"local patch and {len(omitted)} declared non-product exclusions.")
 
 if __name__ == "__main__":

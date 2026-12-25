@@ -2,12 +2,12 @@
 import difflib,json,re,shutil,tempfile
 from hashlib import sha256
 from pathlib import Path
-def replay_verify_wave74(root,base,packages):
+def replay_verify_wave74(root,base,packages,predecessor_lock_sha256):
  def must(ok,msg):
   if not ok: raise SystemExit(msg)
  def h(p):return sha256(p.read_bytes()).hexdigest()
  old=json.loads((base/'wave64-dolby-patch.json').read_text());new=json.loads((base/'wave74-dolby-patch.json').read_text())
- must(new['prior_lock_sha256']==new['lock_sha256']==h(root/'Cargo.lock'),'Wave74 unchanged lock')
+ must(new['prior_lock_sha256']==new['lock_sha256']==predecessor_lock_sha256,'Wave74 unchanged lock')
  must(all(old[k]==new[k] for k in ('name','version','archive_sha256','vendor_manifest_sha256')),'Wave74 Dolby identity')
  d0=base/'wave64-oxideav-ac3.strict.diff';d1=root/'patches'/'oxideav-ac3.strict.diff'
  must(h(d0)==old['strict_diff_sha256']==new['prior_strict_diff_sha256'],'Wave74 immutable Wave64 receipt')

@@ -323,7 +323,7 @@ impl ParserCatalog {
         for (name,media,aliases) in [
             ("aac",MediaKind::Audio,vec!["adts"]),("aac_latm",MediaKind::Audio,vec!["loas"]),("adx",MediaKind::Audio,vec![]),("ffv1",MediaKind::Video,vec![]),("g729",MediaKind::Audio,vec![]),("g723_1",MediaKind::Audio,vec![]),("amr",MediaKind::Audio,vec!["amr_nb","amr_wb"]),("ac3",MediaKind::Audio,vec!["eac3"]),
             ("mpegaudio",MediaKind::Audio,vec!["mp1","mp2","mp3"]),
-            ("mpegvideo",MediaKind::Video,vec!["mpeg2video"]),("vc1",MediaKind::Video,vec![]),
+            ("mpegvideo",MediaKind::Video,vec!["mpeg2video"]),("vc1",MediaKind::Video,vec![]),("cavsvideo",MediaKind::Video,vec![]),("avs2",MediaKind::Video,vec![]),
             ("h264",MediaKind::Video,vec![]),("hevc",MediaKind::Video,vec![]),
             ("av1",MediaKind::Video,vec![]),("mpeg4video",MediaKind::Video,vec!["mpeg4"]),
             ("dca",MediaKind::Audio,vec!["dts"]),("h263",MediaKind::Video,vec![]),
@@ -447,6 +447,11 @@ impl ParserCatalog {
         self.check(name,fm_core::registry::MediaKind::Video,canonical)?;
         Ok(crate::hdr_jxl_parser77::Parser::new(kind,s,e,b))
     }
+    pub fn open_avs79(&self,name:&str,kind:crate::avs_parser79::Kind,s:StreamId,e:Epoch,b:MemoryBudget)->Result<crate::avs_parser79::Parser>{
+        let canonical=match kind{crate::avs_parser79::Kind::Cavs=>"cavsvideo",crate::avs_parser79::Kind::Avs2=>"avs2"};
+        self.check(name,fm_core::registry::MediaKind::Video,canonical)?;
+        Ok(crate::avs_parser79::Parser::new(kind,s,e,b))
+    }
     pub fn open_vc1_78(&self,name:&str,s:StreamId,e:Epoch,b:MemoryBudget)->Result<crate::vc1_parser78::Parser>{
         self.check(name,fm_core::registry::MediaKind::Video,"vc1")?;
         Ok(crate::vc1_parser78::Parser::new(s,e,b))
@@ -514,7 +519,9 @@ mod registry_tests{
     use super::*;
     #[test]fn parser_catalog_is_typed_and_separate(){
         let c=ParserCatalog::new().unwrap();
-        assert_eq!(c.descriptors().len(),44);
+        assert_eq!(c.descriptors().len(),46);
+        assert!(c.descriptors().iter().any(|d|d.id()=="native.parser.cavsvideo"));
+        assert!(c.descriptors().iter().any(|d|d.id()=="native.parser.avs2"));
         assert!(c.descriptors().iter().any(|d|d.id()=="native.parser.vc1"));
         assert!(c.descriptors().iter().any(|d|d.id()=="native.parser.hdr"));
         assert!(c.descriptors().iter().any(|d|d.id()=="native.parser.jpegxl"));

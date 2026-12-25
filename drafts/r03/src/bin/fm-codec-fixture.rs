@@ -271,12 +271,12 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let input=read_bound(fm_r03_draft::vorbis_encode29::MAX_INPUT)?;
         return fm_r03_draft::vorbis_encode29::fixture_encode(rate,channels,pts,&input);
     }
-    if args.len()==4&&matches!(args[0].as_str(),"dts-core-encode"|"dts-core-surround-encode"|"dts-core-extension-encode"){
+    if args.len()==4&&matches!(args[0].as_str(),"dts-core-encode"|"dts-core-surround-encode"|"dts-core-extension-encode"|"dts-core-lfe-encode"){
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad DTS rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad DTS channels"))?;
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad DTS PTS"))?;
         let input=read_bound(4*1024*1024)?;
-        return if args[0]=="dts-core-extension-encode"{fm_r03_draft::dts_encode29::fixture_extension(rate,channels,pts,&input)}else if args[0]=="dts-core-surround-encode"{fm_r03_draft::dts_encode29::fixture_new(rate,channels,pts,&input)}else{fm_r03_draft::dts_encode29::fixture(rate,channels,pts,&input)};
+        return if args[0]=="dts-core-lfe-encode"{fm_r03_draft::dts_encode29::fixture_lfe79(rate,channels,pts,&input)}else if args[0]=="dts-core-extension-encode"{fm_r03_draft::dts_encode29::fixture_extension(rate,channels,pts,&input)}else if args[0]=="dts-core-surround-encode"{fm_r03_draft::dts_encode29::fixture_new(rate,channels,pts,&input)}else{fm_r03_draft::dts_encode29::fixture(rate,channels,pts,&input)};
     }
     if args.len()==4&&args[0]=="dts-decode"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad DTS rate"))?;
@@ -864,6 +864,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad RoQ PTS"))?;
         return fm_r03_draft::roq_dpcm52::fixture(rate,channels,pts,&read_bound(fm_r03_draft::roq_dpcm52::MAX_FIXTURE_BYTES)?);
     }
+    if args.len()==5&&args[0]=="dvda-pcm-decode79"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad DVD-Audio rate"))?;
+        let channels=args[2].parse::<u16>().map_err(|_|invalid("bad DVD-Audio channels"))?;
+        let bits=args[3].parse::<u8>().map_err(|_|invalid("bad DVD-Audio bits"))?;
+        let pts=args[4].parse::<i64>().map_err(|_|invalid("bad DVD-Audio PTS"))?;
+        return fm_r03_draft::dvda_pcm79::fixture(rate,channels,bits,pts,&read_bound(fm_r03_draft::dvda_pcm79::MAX_FIXTURE_BYTES)?);
+    }
     if args.len()==6&&matches!(args[0].as_str(),"dvd-pcm-decode63"|"dvd-pcm-encode63"){
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad DVD LPCM rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad DVD LPCM channels"))?;
@@ -1434,11 +1441,11 @@ fn run(args:&[String])->Result<Vec<u8>> {
         return fm_r03_draft::vp8_altref_encode62::fixture(w,h,n,&read_bound(16*1024*1024)?);
     }
 
-    if args.len()==4&&args[0]=="vp9-altref-encode61"{
+    if args.len()==4&&matches!(args[0].as_str(),"vp9-altref-encode61"|"vp9-altref-group8-encode79"){
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
         let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
         let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
-        return fm_r03_draft::vp9_altref_encode61::fixture(w,h,n,&read_bound(16*1024*1024)?);
+        return fm_r03_draft::vp9_altref_encode61::fixture_mode(w,h,n,&read_bound(16*1024*1024)?,args[0]=="vp9-altref-group8-encode79");
     }
 
     if args.len()==4&&args[0]=="vp9-temporal-decode"{
@@ -1482,6 +1489,11 @@ fn run(args:&[String])->Result<Vec<u8>> {
     if args.len()==2&&args[0]=="gif-parse66"{
         let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad GIF parser chunk"))?;
         return fm_r03_draft::gif_parser66::fixture(chunk,&read_bound(16*1024*1024)?);
+    }
+    if args.len()==3&&args[0]=="avs-parse79"{
+        let kind=match args[1].as_str(){"cavsvideo"=>fm_r03_draft::avs_parser79::Kind::Cavs,"avs2"=>fm_r03_draft::avs_parser79::Kind::Avs2,_=>return Err(invalid("bad AVS parser kind"))};
+        let chunk=args[2].parse().map_err(|_|invalid("bad AVS parser chunk"))?;
+        return fm_r03_draft::avs_parser79::fixture(kind,chunk,&read_bound(16<<20)?);
     }
     if args.len()==2&&args[0]=="vc1-parse78"{
         let chunk=args[1].parse().map_err(|_|invalid("bad VC-1 parser chunk"))?;

@@ -541,8 +541,6 @@ dependencies = [
 [[package]]
 name = "oxideav-dts"
 version = "0.0.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9762858ba5165eedaed243808cebbefca285c619bd1a2c337d0f7f02204a2918"
 
 [[package]]
 name = "oxideav-gsm"
