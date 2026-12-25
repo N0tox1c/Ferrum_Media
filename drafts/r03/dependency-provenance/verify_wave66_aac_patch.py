@@ -3,7 +3,7 @@ from hashlib import sha256
 import difflib,json,re,shutil,tempfile
 from pathlib import Path
 from verify_wave65_aac_patch import verify_wave65_aac
-def verify_wave66_aac(root,base,packages,wave64_lock_sha256,wave65_lock_sha256):
+def verify_wave66_aac(root,base,packages,wave64_lock_sha256,wave65_lock_sha256,patched_override=None,diff_override=None):
     def must(ok,msg):
         if not ok: raise SystemExit(msg)
     def h(p):return sha256(p.read_bytes()).hexdigest()
@@ -13,7 +13,7 @@ def verify_wave66_aac(root,base,packages,wave64_lock_sha256,wave65_lock_sha256):
     must(all(a65[k]==a66[k] for k in ('name','version','archive_sha256','vendor_manifest_sha256')),'Wave66 AAC previous package identity')
     old=base/'wave65-aac.strict.diff'
     must(h(old)==a65['strict_diff_sha256']==a66['prior_strict_diff_sha256'],'Wave66 AAC immutable predecessor diff')
-    vendor=root/'vendor'/'symphonia-codec-aac-0.5.5';patched=root/'patches'/'symphonia-codec-aac'
+    vendor=root/'vendor'/'symphonia-codec-aac-0.5.5';patched=patched_override or root/'patches'/'symphonia-codec-aac'
     paths=['src/aac/cpe.rs','src/aac/mod.rs','src/common.rs']
     must([f['path'] for f in a66['changed_files']]==paths,'Wave66 AAC changed paths')
     # Replay every archived Wave65 file hunk exactly, no offset/fuzz, then use
@@ -49,7 +49,7 @@ def verify_wave66_aac(root,base,packages,wave64_lock_sha256,wave65_lock_sha256):
         must(path==prior['path'] and f['prior_sha256']==prior['sha256'] and f['pristine_sha256']==prior['pristine_sha256'],'Wave66 AAC predecessor source receipt')
         must(h(vendor/path)==f['pristine_sha256'] and h(patched/path)==f['sha256'],'Wave66 AAC current source receipt')
         exact.extend(difflib.unified_diff((vendor/path).read_text().splitlines(keepends=True),(patched/path).read_text().splitlines(keepends=True),fromfile="a/"+path,tofile="b/"+path))
-    d=root/'patches'/'symphonia-codec-aac.strict.diff'
+    d=diff_override or root/'patches'/'symphonia-codec-aac.strict.diff'
     must(d.read_bytes()==''.join(exact).encode() and h(d)==a66['strict_diff_sha256'],'Wave66 AAC exact current diff')
     orig={f.relative_to(vendor).as_posix() for f in (vendor/'src').rglob('*') if f.is_file()}
     live={f.relative_to(patched).as_posix() for f in (patched/'src').rglob('*') if f.is_file()}

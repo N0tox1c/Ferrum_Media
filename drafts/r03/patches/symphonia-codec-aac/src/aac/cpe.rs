@@ -44,6 +44,10 @@ impl ChannelPair {
         }
     }
 
+    pub fn use_surround_pns_seed(&mut self, seed: u32) {
+        self.lcg = Lcg::new(seed);
+    }
+
     pub fn reset(&mut self) {
         self.ics0.reset();
         self.ics1.reset();
@@ -54,7 +58,7 @@ impl ChannelPair {
         Ok(())
     }
 
-    pub fn decode_ga_cpe<B: ReadBitsLtr>(&mut self, bs: &mut B, m4atype: M4AType) -> Result<()> {
+    pub fn decode_ga_cpe<B: ReadBitsLtr>(&mut self, bs: &mut B, m4atype: M4AType, surround_pns: bool) -> Result<()> {
         let common_window = bs.read_bool()?;
 
         if common_window {
@@ -128,8 +132,18 @@ impl ChannelPair {
                         }
                     }
                     else if self.ics0.is_noise(g, sfb) || self.ics1.is_noise(g, sfb) {
-                        // Perceptual noise substitution, do not do joint-stereo decoding.
-                        // Section 4.6.13.3
+                        // PNS bands bypass M/S spectral addition. For the explicit
+                        // surround-PNS profile, if both bands use PNS and the M/S
+                        // flag is set, both channels share one random vector.
+                        if surround_pns && self.ms_used[g][sfb]
+                            && self.ics0.is_noise(g,sfb) && self.ics1.is_noise(g,sfb) {
+                            let left = &self.ics0.coeffs[start..end];
+                            let right = &mut self.ics1.coeffs[start..end];
+                            let norm = left.iter().map(|x|*x * *x).sum::<f32>().sqrt();
+                            validate!(norm > 0.0 && norm.is_finite());
+                            let scale = self.ics1.scales[g][sfb] / norm;
+                            for (l,r) in left.iter().zip(right) { *r = *l * scale; }
+                        }
                     }
                     else if self.ms_used[g][sfb] {
                         // Mid-side stereo.

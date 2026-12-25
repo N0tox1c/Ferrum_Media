@@ -5,7 +5,7 @@ import difflib
 import re
 from pathlib import Path
 import tomllib
-from verify_wave66_aac_patch import verify_wave66_aac
+from verify_wave68_aac_patch import verify_wave68_aac
 
 base = Path(__file__).resolve().parent
 root = base.parent
@@ -176,7 +176,7 @@ def verify():
     must(vendor_src == patch_src,"Wave64 Dolby pristine source inventory")
     for path in patch_src - {f["path"] for f in changed}:
         must(h(vendor/path)==h(patched/path),"Wave64 unexpected Dolby source change "+path)
-    verify_wave66_aac(root, base, packages, dolby["lock_sha256"], wave65["lock_sha256"])
+    verify_wave68_aac(root, base, packages, dolby["lock_sha256"], wave65["lock_sha256"])
     patch_map = {p["name"]: p for p in wave21["local_patch_admissions"] + wave21["local_patch_updates"]}
     for patch in wave23["local_patch_updates"]:
         old = patch_map.get(patch["name"])

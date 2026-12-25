@@ -297,6 +297,7 @@ pub struct AacDecoder {
     // info: NACodecInfoRef,
     m4ainfo: M4AInfo,
     pairs: Vec<cpe::ChannelPair>,
+    surround_pns: bool,
     dsp: dsp::Dsp,
     sbinfo: GASubbandInfo,
     params: CodecParameters,
@@ -304,9 +305,22 @@ pub struct AacDecoder {
 }
 
 impl AacDecoder {
+    /// Enable the opt-in surround LC PNS profile before decoding any AU.
+    pub fn enable_surround_pns(&mut self) -> Result<()> {
+        validate!(self.m4ainfo.channels > 2 && self.pairs.is_empty());
+        self.surround_pns = true;
+        Ok(())
+    }
+
     fn set_pair(&mut self, pair_no: usize, channel: usize, pair: bool) -> Result<()> {
         if self.pairs.len() <= pair_no {
-            self.pairs.push(cpe::ChannelPair::new(pair, channel, self.sbinfo));
+            let mut cpe = cpe::ChannelPair::new(pair, channel, self.sbinfo);
+            if self.surround_pns {
+                // Unique per-element deterministic streams avoid artificial
+                // correlation across unrelated SCE/CPE noise bands.
+                cpe.use_surround_pns_seed(0x1f2e3d4cu32.wrapping_add((pair_no as u32).wrapping_mul(0x9e3779b9)));
+            }
+            self.pairs.push(cpe);
         }
         else {
             validate!(self.pairs[pair_no].channel == channel);
@@ -351,7 +365,7 @@ impl AacDecoder {
                         _ => return unsupported_error("aac: unexpected CPE layout"),
                     };
                     self.set_pair(cur_pair, channel, true)?;
-                    self.pairs[cur_pair].decode_ga_cpe(bs, self.m4ainfo.otype)?;
+                    self.pairs[cur_pair].decode_ga_cpe(bs, self.m4ainfo.otype, self.surround_pns)?;
                     cur_pair += 1;
                     cur_ch += 2;
                 }
@@ -403,7 +417,7 @@ impl AacDecoder {
         }
         let rate_idx = GASubbandInfo::find_idx(self.m4ainfo.srate);
         for pair in 0..cur_pair {
-            if self.m4ainfo.channels > 2 && self.pairs[pair].uses_noise() {return unsupported_error("aac: PNS outside qualified surround profile");}
+            if self.m4ainfo.channels > 2 && !self.surround_pns && self.pairs[pair].uses_noise() {return unsupported_error("aac: PNS outside qualified surround profile");}
             self.pairs[pair].synth_audio(&mut self.dsp, &mut self.buf, rate_idx);
         }
         Ok(())
@@ -482,6 +496,7 @@ impl Decoder for AacDecoder {
         Ok(AacDecoder {
             m4ainfo,
             pairs: Vec::new(),
+            surround_pns: false,
             dsp: dsp::Dsp::new(),
             sbinfo: GASubbandInfo::find(srate),
             params: params.clone(),

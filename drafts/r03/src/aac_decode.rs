@@ -19,7 +19,7 @@ const N:usize=1024;
 fn bad(m:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidData,m)}
 fn unsupported(m:&'static str)->MediaError{MediaError::new(ErrorKind::Unsupported,m)}
 #[derive(Clone, Copy)]
-struct Config { asc:[u8;2], rate:u32, channels:u16 }
+struct Config { asc:[u8;2], rate:u32, channels:u16, pns:bool }
 impl Config {
     fn parse(bytes:&[u8])->Option<Self>{
         // The only admitted trailing form is syncExtensionType=0x2b7,
@@ -33,12 +33,12 @@ impl Config {
         let channels=match (bits>>3)&15{12=>8,ch@ (1|2|3|4|5|6)=>ch,_=>return None};
         if bits>>11!=2 || bits&7!=0 || !matches!(channels,1|2|3|4|5|6|8){return None}
         let rate=*[96000,88200,64000,48000,44100,32000,24000,22050,16000,12000,11025,8000,7350].get(((bits>>7)&15) as usize)?;
-        Some(Self{asc,rate,channels})
+        Some(Self{asc,rate,channels,pns:false})
     }
     fn coding(self)->fm_core::params::CodingHints{
         use fm_core::params::ProfileId;
         let name=match self.channels{3=>"3.0-no-pns",4=>"4.0-no-pns",8=>"7.1-no-pns",5=>"5.0-back-no-pns",6=>"5.1-back-no-pns",_=>return Default::default()};
-        fm_core::params::CodingHints{profile:Some(ProfileId::Named(name.into())),..Default::default()}
+        fm_core::params::CodingHints{profile:Some(ProfileId::Named(if self.pns{name.replace("no-pns","pns")}else{name.into()})),..Default::default()}
     }
     fn layout(self)->ChannelLayout{use fm_core::frame::Speaker::*;match self.channels{
         1=>ChannelLayout::Mono,2=>ChannelLayout::Stereo,
@@ -52,8 +52,9 @@ impl Config {
         if cfg.direction()!=Direction::Decode || cfg.threads()!=1 || cfg.options().is_some() ||
            s.kind()!=MediaKind::Audio || s.codec_name()!="aac" || s.codec_tag().is_some() ||
            !s.metadata().is_empty() || !s.side_data().is_empty(){return None}
-        let c=Self::parse(s.extradata()?.as_slice())?;
+        let mut c=Self::parse(s.extradata()?.as_slice())?;
         let p=s.params()?;let MediaParams::Audio(a)=&p.media else{return None};
+        if c.channels>2 && matches!(c.rate,32000|44100|48000) && p.coding!=c.coding(){c.pns=true;}
         if p.coding!=c.coding() || a.sample_rate_hz!=Some(c.rate) || a.channels!=Some(c.channels) ||
            a.sample_id.is_some_and(|s|s!=SampleId::F32Le) || a.packing.is_some_and(|s|s!=SamplePacking::Interleaved) ||
            s.time_base()!=Some(TimeBase::new(1,c.rate).ok()?){return None}Some(c)
@@ -61,7 +62,9 @@ impl Config {
     fn decoder(self)->Result<AacDecoder>{
         let mut p=CodecParameters::new();
         p.for_codec(CODEC_TYPE_AAC).with_extra_data(Box::new(self.asc));
-        AacDecoder::try_new(&p,&DecoderOptions::default()).map_err(|_|unsupported("AAC-LC decoder rejected configuration"))
+        let mut d=AacDecoder::try_new(&p,&DecoderOptions::default()).map_err(|_|unsupported("AAC-LC decoder rejected configuration"))?;
+        if self.pns{d.enable_surround_pns().map_err(|_|unsupported("AAC-LC PNS decoder profile"))?;}
+        Ok(d)
     }
 }
 struct Session { c:Config, decoder:AacDecoder, out:Option<Frame>, end:bool, failed:bool, next:Option<i64>, budget:MemoryBudget }
