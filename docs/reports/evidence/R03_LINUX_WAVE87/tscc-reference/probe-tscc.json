@@ -1,0 +1,11 @@
+{
+  "profile": "unqualified external TSCC1 oracle synthetic 24bit full and temporal update smoke only; no native codec yet",
+  "ffmpeg": "8e4160cf7ccd5492037eb554a9df0b56b12cf0b207c5745c21774a9f3f1015b3",
+  "ffprobe": "ab4ebec8e706545223dcd99e4e88d0dc434e564fd1165450c6aee80028641d26",
+  "packets": [
+    "7849d029ae9f446fbb5ddcfb463d464b941e200f8d0cd24b95ad5de9726eb901",
+    "cb84b8a95f3e35cacaebc2e4e219e57a3d2fb1dabcb436b725124cba7ac19807"
+  ],
+  "raw": "fe160116845d080c91da701be26fdec4bffe2eb5d66f4c0d57f66d65d93d005b",
+  "raw_bytes": 192
+}

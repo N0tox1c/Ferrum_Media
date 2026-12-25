@@ -1,0 +1,25 @@
+FFmpeg9.1 supplemental reference solely for independent TSCC comparison; not product/runtime. UNQUALIFIED native codec (no native TSCC implementation in Wave86).
+Official source: https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz
+SHA256 1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
+Detached release signature verified VALIDSIG FCF986EA15E6E293A5644F10B4322F04D67658D8 using previously pinned official key. See signature-status.txt.
+Build from extracted signed source unmodified:
+./configure --disable-everything --disable-autodetect --disable-doc --disable-debug --disable-ffplay --disable-x86asm --enable-zlib --enable-decoder=tscc,rawvideo --enable-encoder=rawvideo --enable-demuxer=avi,rawvideo --enable-muxer=rawvideo --enable-protocol=file,pipe --enable-filter=format,scale --enable-swscale
+make -j2 ffmpeg ffprobe
+ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers
+built with gcc 14 (Debian 14.2.0-19)
+configuration: --disable-everything --disable-autodetect --disable-doc --disable-debug --disable-ffplay --disable-x86asm --enable-zlib --enable-decoder='tscc,rawvideo' --enable-encoder=rawvideo --enable-demuxer='avi,rawvideo' --enable-muxer=rawvideo --enable-protocol='file,pipe' --enable-filter='format,scale' --enable-swscale
+libavutil      61. 19.100 / 61. 19.100
+libavcodec     63. 24.100 / 63. 24.100
+libavformat    63. 16.100 / 63. 16.100
+libavdevice    63.  5.100 / 63.  5.100
+libavfilter    12.  8.100 / 12.  8.100
+libswscale     10.  5.100 / 10.  5.100
+libswresample   7.  6.100 /  7.  6.100
+
+Exiting with exit code 0
+gcc (Debian 14.2.0-19) 14.2.0
+	linux-vdso.so.1 (0x00007fd1fc52c000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007fd1fc07b000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007fd1fc05b000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fd1fbe67000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007fd1fc52e000)

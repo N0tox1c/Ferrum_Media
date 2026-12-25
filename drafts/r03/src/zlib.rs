@@ -172,6 +172,15 @@ fn coded(b:&mut Bits<'_>,out:&mut Vec<u8>,n:usize,window:usize,l:&Tree,d:&Tree)-
 
 /// Decompress exactly one zlib member. No prefix output is returned on errors.
 pub fn inflate(input:&[u8],expected:usize)->Result<Vec<u8>> {
+    inflate_member(input,expected,true)
+}
+/// Decompress one complete member of unknown plain length, bounded by the
+/// caller's maximum. Header, window, block limit, Adler-32 and trailing-byte
+/// validation are identical to the exact-length decoder.
+pub fn inflate_bounded(input:&[u8],maximum:usize)->Result<Vec<u8>> {
+    inflate_member(input,maximum,false)
+}
+fn inflate_member(input:&[u8],expected:usize,exact:bool)->Result<Vec<u8>> {
     if expected>MAX_PLAIN || input.len()>crate::MAX_CODED_VIDEO_BYTES{return Err(limit("zlib input/output size limit"));}
     if input.len()<8{return Err(bad("truncated zlib member"));}
     let cmf=input[0];let flg=input[1];
@@ -203,7 +212,7 @@ pub fn inflate(input:&[u8],expected:usize)->Result<Vec<u8>> {
         if last{
             bits.align();
             if bits.left()!=0{return Err(bad("trailing bytes in DEFLATE member"));}
-            if out.len()!=expected{return Err(bad("zlib output shorter than expected"));}
+            if exact&&out.len()!=expected{return Err(bad("zlib output shorter than expected"));}
             if adler(&out)!=check{return Err(bad("zlib Adler-32 mismatch"));}
             return Ok(out);
         }
@@ -431,4 +440,13 @@ mod tests{
         let repeated=encode(&[5;20000]).unwrap();assert_eq!((repeated[2]>>1)&3,1);assert!(repeated.len()<256);
         let uncompressible=encode(&noise).unwrap();assert_eq!((uncompressible[2]>>1)&3,0);
     }
+}
+
+#[test]
+fn bounded_member_preserves_strict_checks(){
+ let raw=b"variable length member";let stream=encode(raw).unwrap();
+ assert_eq!(inflate_bounded(&stream,raw.len()+100).unwrap(),raw);
+ assert!(inflate(&stream,raw.len()+100).is_err());assert!(inflate_bounded(&stream,raw.len()-1).is_err());
+ let mut bad=stream.clone();let last=bad.len()-1;bad[last]^=1;assert!(inflate_bounded(&bad,100).is_err());
+ let mut tail=stream;tail.push(0);assert!(inflate_bounded(&tail,100).is_err());
 }

@@ -1,0 +1,12 @@
+8e4160cf7ccd5492037eb554a9df0b56b12cf0b207c5745c21774a9f3f1015b3  ./bin/ffmpeg
+ab4ebec8e706545223dcd99e4e88d0dc434e564fd1165450c6aee80028641d26  ./bin/ffprobe
+61ef96943206b791ab0f5d6d98c04ab7cccfb448ad692b19f9f2a9d67d4f0a83  ./configure-output.txt
+246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30  ./licenses/COPYING.LGPLv2.1
+da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768  ./licenses/COPYING.LGPLv3
+e6dc72d5665a1ebd6dcc841de59278dad4ca77ecc47b03f1064a55c3e9ea8bb8  ./licenses/LICENSE.md
+8c0bf6017492434e11766c6cc841b30e4a6b31e896eaf813de0acd05757fd50e  ./licenses/ffmpeg-9.1.tar.xz.asc
+397b3becedcd5a98769967ff1ff8501ddc89f8368b8f766e4701377d7dbaabe5  ./licenses/ffmpeg-devel.asc
+700aa80977567d93ea16bb5a8a2bd3e3d6bcd794ec6aba63d784b3f363b6e26d  ./probe-tscc.json
+f6666b92b35bd7ac0de98ad1827cf174872f5fb12fea0198cef86c665be7902a  ./probe_tscc.py
+67a7e6077625dfb1a612e893e1c1e9b5f2d7c4e1f35078bb242eb1bb543e5f03  ./reference-profile.txt
+fd75e7d72225b147543c3db4f9bc809e7addd84a68a84b4db37077298f8bf1c0  ./signature-status.txt

@@ -1279,3 +1279,16 @@ each 801/801 Rust tests, 44,955/44,955 checks (17,083 groups +27,872
 expected rejects). Independent audit PASS, dependency lock and prior
 provenance unchanged. Full R03 OPEN.
 See [Wave86 report](docs/reports/R03_PREPARATION_86.md).
+
+### R03 mainstream and professional codec wave 87 (isolated)
+
+349 mapped FFmpeg codec directions / 533 native registered profiles
+(354 distinct directions including PSX, CSCD, VBLE, QOA and TSCC
+native-only E), 51 parser and 48 BSF. VIMA ADPCM D and TSCC1 temporal
+D/E (+2 mapped D), Main/Main10 HEVC weighted P-only low-delay D,
+77 lower-bitrate named DTS configurations, HEVC trace_headers extension
+and AVS3 start-code envelope parser. Core/prior Linux and Windows MP4
+clip unchanged. Linux debug/release each 808/808 Rust tests,
+47,643/47,643 checks (18,229 groups +29,414 expected rejects).
+Independent audit PASS, dependency lock and prior provenance unchanged.
+Full R03 OPEN. See [Wave87 report](docs/reports/R03_PREPARATION_87.md).

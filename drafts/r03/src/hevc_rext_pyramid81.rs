@@ -1,4 +1,4 @@
-//! HEVC Range Extensions weighted P-only low delay, or closed GOP4/GOP8 single midpoint B reference.
+//! HEVC Main/Main10/Range Extensions weighted P-only low delay, plus RExt closed GOP4/GOP8 B reference.
 //! Uses oxideav strict reconstruction at full native depth; P-only emits each AU immediately, B GOPs drain at finish.
 //! Caller-provided decode/presentation timestamps are validated against POC.
 use crate::video::{copy_tight,VideoShape};
@@ -25,14 +25,18 @@ impl Gop{
  fn reference(self,i:usize)->bool{i==0||(i-1)%self.step()<2}
 }
 
-const FORMATS:[(PixelId,u8,u8,&str,&str);3]=[
+const FORMATS:[(PixelId,u8,u8,&str,&str);5]=[
+ (PixelId::Yuv420p8,1,8,"",""),
+ (PixelId::Yuv420p10Le,1,10,"",""),
  (PixelId::Yuv420p12Le,1,12,"rext42012-weighted-pyramid4","oxideav_h265.hevc.rext42012-weighted-pyramid4.decode"),
  (PixelId::Yuv422p10Le,2,10,"rext42210-weighted-pyramid4","oxideav_h265.hevc.rext42210-weighted-pyramid4.decode"),
  (PixelId::Yuv444p12Le,3,12,"rext44412-weighted-pyramid4","oxideav_h265.hevc.rext44412-weighted-pyramid4.decode"),
 ];
 fn info(pixel:PixelId)->Option<&'static(PixelId,u8,u8,&'static str,&'static str)>{FORMATS.iter().find(|f|f.0==pixel)}
-fn hint(pixel:PixelId,gop:Gop)->&'static str{if gop==Gop::LowDelay{match pixel{PixelId::Yuv420p12Le=>"rext42012-weighted-lowdelay",PixelId::Yuv422p10Le=>"rext42210-weighted-lowdelay",PixelId::Yuv444p12Le=>"rext44412-weighted-lowdelay",_=>unreachable!()}}else if gop==Gop::Four{info(pixel).unwrap().3}else{match pixel{PixelId::Yuv420p12Le=>"rext42012-weighted-pyramid8",PixelId::Yuv422p10Le=>"rext42210-weighted-pyramid8",PixelId::Yuv444p12Le=>"rext44412-weighted-pyramid8",_=>unreachable!()}}}
-fn id(pixel:PixelId,gop:Gop)->&'static str{if gop==Gop::LowDelay{match pixel{PixelId::Yuv420p12Le=>"oxideav_h265.hevc.rext42012-weighted-lowdelay.decode",PixelId::Yuv422p10Le=>"oxideav_h265.hevc.rext42210-weighted-lowdelay.decode",PixelId::Yuv444p12Le=>"oxideav_h265.hevc.rext44412-weighted-lowdelay.decode",_=>unreachable!()}}else if gop==Gop::Four{info(pixel).unwrap().4}else{match pixel{PixelId::Yuv420p12Le=>"oxideav_h265.hevc.rext42012-weighted-pyramid8.decode",PixelId::Yuv422p10Le=>"oxideav_h265.hevc.rext42210-weighted-pyramid8.decode",PixelId::Yuv444p12Le=>"oxideav_h265.hevc.rext44412-weighted-pyramid8.decode",_=>unreachable!()}}}
+fn hint(pixel:PixelId,gop:Gop)->&'static str{if gop==Gop::LowDelay{match pixel{PixelId::Yuv420p8=>"main-weighted-lowdelay",PixelId::Yuv420p10Le=>"main10-weighted-lowdelay",PixelId::Yuv420p12Le=>"rext42012-weighted-lowdelay",PixelId::Yuv422p10Le=>"rext42210-weighted-lowdelay",PixelId::Yuv444p12Le=>"rext44412-weighted-lowdelay",_=>unreachable!()}}else if gop==Gop::Four{info(pixel).unwrap().3}else{match pixel{PixelId::Yuv420p12Le=>"rext42012-weighted-pyramid8",PixelId::Yuv422p10Le=>"rext42210-weighted-pyramid8",PixelId::Yuv444p12Le=>"rext44412-weighted-pyramid8",_=>unreachable!()}}}
+fn id(pixel:PixelId,gop:Gop)->&'static str{if gop==Gop::LowDelay{match pixel{PixelId::Yuv420p8=>"oxideav_h265.hevc.main-weighted-lowdelay.decode",PixelId::Yuv420p10Le=>"oxideav_h265.hevc.main10-weighted-lowdelay.decode",PixelId::Yuv420p12Le=>"oxideav_h265.hevc.rext42012-weighted-lowdelay.decode",PixelId::Yuv422p10Le=>"oxideav_h265.hevc.rext42210-weighted-lowdelay.decode",PixelId::Yuv444p12Le=>"oxideav_h265.hevc.rext44412-weighted-lowdelay.decode",_=>unreachable!()}}else if gop==Gop::Four{info(pixel).unwrap().4}else{match pixel{PixelId::Yuv420p12Le=>"oxideav_h265.hevc.rext42012-weighted-pyramid8.decode",PixelId::Yuv422p10Le=>"oxideav_h265.hevc.rext42210-weighted-pyramid8.decode",PixelId::Yuv444p12Le=>"oxideav_h265.hevc.rext44412-weighted-pyramid8.decode",_=>unreachable!()}}}
+fn ptl_for(pixel:PixelId)->u8{match pixel{PixelId::Yuv420p8=>1,PixelId::Yuv420p10Le=>2,_=>4}}
+fn supports(pixel:PixelId,gop:Gop)->bool{info(pixel).is_some()&&(gop==Gop::LowDelay||ptl_for(pixel)==4)}
 fn bad(m:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidData,m)}
 fn unsupported(m:&'static str)->MediaError{MediaError::new(ErrorKind::Unsupported,m)}
 fn limit(m:&'static str)->MediaError{MediaError::new(ErrorKind::ResourceLimit,m)}
@@ -42,7 +46,7 @@ fn clock()->TimeBase{TimeBase::new(1,25).unwrap()}
 fn profile(s:VideoShape)->bool{info(s.format).is_some()&&(32..=128).contains(&s.width)&&(32..=128).contains(&s.height)&&s.width%16==0&&s.height%16==0}
 fn shape_for(c:&OpenConfig,format:PixelId,gop:Gop)->Option<VideoShape>{
     let s=c.stream();
-    if c.direction()!=Direction::Decode||c.threads()!=1||c.options().is_some()||s.kind()!=MediaKind::Video||
+    if !supports(format,gop)||c.direction()!=Direction::Decode||c.threads()!=1||c.options().is_some()||s.kind()!=MediaKind::Video||
        s.codec_name()!="hevc"||s.time_base()!=Some(clock())||s.extradata().is_some()||s.codec_tag().is_some()||
        !s.metadata().is_empty()||!s.side_data().is_empty(){return None}
     let p=s.params()?;
@@ -54,7 +58,7 @@ fn shape_for(c:&OpenConfig,format:PixelId,gop:Gop)->Option<VideoShape>{
 struct Header{s:Sps,p:Pps}
 fn inspect<'a>(shape:VideoShape,input:&'a[u8],i:usize,old:Option<&Header>,gop:Gop)->Result<(Vec<&'a[u8]>,Option<Header>)>{
     let units=nals(input)?;
-    let(_,chroma,depth,_,_)=*info(shape.format).ok_or_else(||unsupported("RExt format"))?;let ptl=4;
+    let(_,chroma,depth,_,_)=*info(shape.format).ok_or_else(||unsupported("RExt format"))?;let ptl=ptl_for(shape.format);if !supports(shape.format,gop){return Err(unsupported("HEVC format/GOP"))}
     if units.iter().any(|nal|NalHeader::parse(nal).is_none_or(|x|x.layer_id!=0||x.temporal_id!=0)){return Err(unsupported("HEVC B layer or temporal-id"))}
     if i==0{
         if units.len()!=4||units.iter().map(|n|(n[0]>>1)&63).collect::<Vec<_>>()!=[32,33,34,20]{return Err(unsupported("HEVC B initial VPS/SPS/PPS/IDR_N_LP only"))}
@@ -64,13 +68,13 @@ fn inspect<'a>(shape:VideoShape,input:&'a[u8],i:usize,old:Option<&Header>,gop:Go
         let s=parse_sps(&unescape(&units[1][2..]).data).map_err(|_|bad("HEVC B SPS"))?;
         if s.vps_id!=v.id||s.ptl.profile()!=ptl||s.ptl.interlaced_source_flag||s.max_sub_layers_minus1!=0||s.chroma_format_idc!=chroma||s.bit_depth_luma!=depth||s.bit_depth_chroma!=depth||
             (s.width,s.height)!=(shape.width,shape.height)||s.conf_win!=[0;4]||s.ordering[0].max_num_reorder_pics!=gop.reorder()||s.ordering[0].max_dec_pic_buffering_minus1>5||
-            s.separate_colour_plane_flag||s.pcm_enabled||s.multilayer_extension||s.ext_3d||s.scc_extension||s.long_term_ref_pics_present||s.log2_max_poc_lsb<gop.min_poc_bits(){
+            (ptl!=4&&s.range_extension)||s.separate_colour_plane_flag||s.pcm_enabled||s.multilayer_extension||s.ext_3d||s.scc_extension||s.long_term_ref_pics_present||s.log2_max_poc_lsb<gop.min_poc_bits(){
             return Err(unsupported("HEVC B SPS scope"))
         }
         if let Some(v)=&s.vui{if v.unsupported_display||v.video_full_range_flag||!matches!(v.colour_primaries,0|2)||!matches!(v.transfer_characteristics,0|2)||!matches!(v.matrix_coeffs,0|2)||v.def_disp_win!=[0;4]||
             v.timing_info_present&&(v.num_units_in_tick==0||u64::from(v.time_scale)!=25*u64::from(v.num_units_in_tick)){return Err(unsupported("HEVC B VUI"))}}
         let p=parse_pps(&unescape(&units[2][2..]).data).map_err(|_|bad("HEVC B PPS"))?;
-        if p.sps_id!=s.id||p.dependent_slice_segments_enabled||p.tiles_enabled||p.entropy_coding_sync_enabled||p.cross_component_prediction_enabled||p.chroma_qp_offset_list_enabled||p.multilayer_extension||p.ext_3d||p.scc_extension||p.slice_segment_header_extension_present||!p.weighted_pred||p.weighted_bipred!=(gop!=Gop::LowDelay)||p.lists_modification_present{return Err(unsupported("HEVC B PPS scope"))}
+        if p.sps_id!=s.id||p.dependent_slice_segments_enabled||p.tiles_enabled||p.entropy_coding_sync_enabled||(ptl!=4&&p.range_extension)||p.cross_component_prediction_enabled||p.chroma_qp_offset_list_enabled||p.multilayer_extension||p.ext_3d||p.scc_extension||p.slice_segment_header_extension_present||!p.weighted_pred||p.weighted_bipred!=(gop!=Gop::LowDelay)||p.lists_modification_present{return Err(unsupported("HEVC B PPS scope"))}
         let h=NalHeader::parse(units[3]).ok_or_else(||bad("HEVC B IDR header"))?;
         let r=unescape(&units[3][2..]);
         let sh=parse_slice_header(&mut BitReader::new(&r.data),&h,&|id|(id==p.id).then_some((&s,&p)),None).map_err(|_|bad("HEVC B IDR syntax"))?;
@@ -120,7 +124,7 @@ impl Session{
             let p=f.output_picture();
             if p.width_luma()!=self.shape.width as usize||p.height_luma()!=self.shape.height as usize||p.chroma_array_type()!=chroma||p.bit_depth_luma()!=depth||p.bit_depth_chroma()!=depth{return Err(bad("RExt pixel layout mismatch"))}
             use oxideav_h265::picture::Plane;
-            let mut raw=Vec::new();for plane in [Plane::Luma,Plane::Cb,Plane::Cr]{for v in p.plane(plane){if *v>=1u16<<depth{return Err(bad("RExt sample range"))}raw.extend_from_slice(&v.to_le_bytes());}}
+            let mut raw=Vec::new();for plane in [Plane::Luma,Plane::Cb,Plane::Cr]{for v in p.plane(plane){if *v>=1u16<<depth{return Err(bad("RExt sample range"))}if depth==8{raw.push(*v as u8)}else{raw.extend_from_slice(&v.to_le_bytes());}}}
             if raw.len()!=self.shape.bytes()?{return Err(bad("RExt frame extent"))}
             let t=t0.checked_add(self.emitted as i64).ok_or_else(||bad("RExt PTS overflow"))?;
             self.pending.push_back(crate::video::canonical_frame(self.shape,"hevc",stream,epoch,Some(Timestamp::new(t,clock())),Some(Timestamp::new(1,clock())),SharedBytes::copy_from_slice(&self.budget,&raw)?)?);
@@ -175,7 +179,7 @@ impl CodecBackend<Packet,Frame> for Session{
     fn discard(&mut self,_:Epoch)->Result<()>{*self=Session::new(self.shape,self.budget.clone(),self.gop);Ok(())}
 }
 pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{
-    for (format,_,_,_,_) in FORMATS{for gop in [Gop::Four,Gop::Eight,Gop::LowDelay]{b.register(Capability::new(id(format,gop).into(),"hevc".into(),vec![],MediaKind::Video,Operation::Decode,Provider::NativeRust,"0.0.15".into(),0,Availability::DeclaredAvailable)?,Factory::Decode(Box::new(FactoryImpl(budget.clone(),format,gop))))?;}}
+    for (format,_,_,_,_) in FORMATS{for gop in [Gop::Four,Gop::Eight,Gop::LowDelay]{if !supports(format,gop){continue}b.register(Capability::new(id(format,gop).into(),"hevc".into(),vec![],MediaKind::Video,Operation::Decode,Provider::NativeRust,"0.0.15".into(),0,Availability::DeclaredAvailable)?,Factory::Decode(Box::new(FactoryImpl(budget.clone(),format,gop))))?;}}
     Ok(())
 }
 fn fixture_config(shape:VideoShape,gop:Gop)->Result<OpenConfig>{
@@ -189,13 +193,14 @@ fn fixture_config(shape:VideoShape,gop:Gop)->Result<OpenConfig>{
 /// Per decode-order packet record: PTS i64, DTS i64, key byte, u32 AU length,
 /// all big-endian. Output records: presentation PTS i64 + tight planar LE10/12 YUV.
 pub fn fixture_decode(name:&str,w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>{fixture_decode_mode(name,w,h,count,input,false)}
+pub fn fixture_decode_main_lowdelay(name:&str,w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>{let f=match name{"4208"=>PixelId::Yuv420p8,"42010"=>PixelId::Yuv420p10Le,_=>return Err(unsupported("HEVC Main profile"))};fixture(f,w,h,count,input,Gop::LowDelay)}
 pub fn fixture_decode_lowdelay(name:&str,w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>{let f=match name{"42012"=>PixelId::Yuv420p12Le,"42210"=>PixelId::Yuv422p10Le,"44412"=>PixelId::Yuv444p12Le,_=>return Err(unsupported("RExt profile"))};fixture(f,w,h,count,input,Gop::LowDelay)}
 pub fn fixture_decode_mode(name:&str,w:u32,h:u32,count:usize,input:&[u8],gop8:bool)->Result<Vec<u8>>{let f=match name{"42012"=>PixelId::Yuv420p12Le,"42210"=>PixelId::Yuv422p10Le,"44412"=>PixelId::Yuv444p12Le,_=>return Err(unsupported("RExt profile"))};fixture(f,w,h,count,input,if gop8{Gop::Eight}else{Gop::Four})}
 fn fixture(format:PixelId,w:u32,h:u32,count:usize,mut input:&[u8],gop:Gop)->Result<Vec<u8>>{
     use fm_core::codec::{Decoder as _,PushOutcome};
     use fm_core::provider::Instance;
     let shape=VideoShape{width:w,height:h,format};
-    if !self::profile(shape)||!(gop.step()+1..=gop.max()).contains(&count)||(count-1)%gop.step()!=0{return Err(unsupported("HEVC B fixture profile/shape/count"));}
+    if !self::profile(shape)||!supports(format,gop)||!(gop.step()+1..=gop.max()).contains(&count)||(count-1)%gop.step()!=0{return Err(unsupported("HEVC B fixture profile/shape/count"));}
     let budget=MemoryBudget::new(16*1024*1024);
     let cat=crate::catalog(&budget)?;
     let c=fixture_config(shape,gop)?;
@@ -255,6 +260,7 @@ fn fixture(format:PixelId,w:u32,h:u32,count:usize,mut input:&[u8],gop:Gop)->Resu
  }
  #[test]fn rext_profiles_and_reset(){
   for(format,_,_,_,_)in FORMATS{for gop in [Gop::Four,Gop::Eight,Gop::LowDelay]{
+   if !supports(format,gop){continue}
    let shape=VideoShape{width:64,height:48,format};
    let b=MemoryBudget::new(16<<20);
    let cfg=fixture_config(shape,gop).unwrap();

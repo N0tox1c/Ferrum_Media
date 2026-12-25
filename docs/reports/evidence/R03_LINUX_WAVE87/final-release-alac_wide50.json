@@ -1,0 +1,520 @@
+{
+  "profile": "ALAC canonical 7.1(wide) 16/24 D/E; 32 shifted CPE D",
+  "cases": [
+    {
+      "direction": "D/E",
+      "rate": 44100,
+      "bits": 16,
+      "pattern": "smooth",
+      "frames": 4255,
+      "packets": 2,
+      "sha": "8b2d66de6cd1628d585a073be77aade9dda9d64a2b4fdda9c07965b6744b8d5b"
+    },
+    {
+      "direction": "D/E",
+      "rate": 44100,
+      "bits": 16,
+      "pattern": "noise",
+      "frames": 4255,
+      "packets": 2,
+      "sha": "81719b3324ef30aa4441baf572338aeab2b7787fd19d3490e31b425df5febcb0"
+    },
+    {
+      "direction": "D/E",
+      "rate": 44100,
+      "bits": 16,
+      "pattern": "constant",
+      "frames": 4255,
+      "packets": 2,
+      "sha": "16bec5a7199e49e5423365d28708f29a28588f13b32ff64fefa12bdd2f6d5702"
+    },
+    {
+      "direction": "D/E",
+      "rate": 44100,
+      "bits": 16,
+      "pattern": "escape",
+      "frames": 64,
+      "packets": 1,
+      "sha": "872fab04975d0519b236bcf6bc196c728f2ba97b0171546de0f315d88239449b"
+    },
+    {
+      "direction": "D/E",
+      "rate": 44100,
+      "bits": 24,
+      "pattern": "smooth",
+      "frames": 4255,
+      "packets": 2,
+      "sha": "bd27f92ea0cf61403a6face6057ff9b1e36e0be53b2ab3d9c9fc2d78e53a6aba"
+    },
+    {
+      "direction": "D/E",
+      "rate": 44100,
+      "bits": 24,
+      "pattern": "noise",
+      "frames": 4255,
+      "packets": 2,
+      "sha": "f71629b8d736d523d65b4774b21f75526a2674ddb42fe1342473246b93217004"
+    },
+    {
+      "direction": "D/E",
+      "rate": 44100,
+      "bits": 24,
+      "pattern": "constant",
+      "frames": 4255,
+      "packets": 2,
+      "sha": "9119d90cbbc4dee26cff794cc6055e46f6b65538f84f86ae015875d6f37e10d9"
+    },
+    {
+      "direction": "D/E",
+      "rate": 44100,
+      "bits": 24,
+      "pattern": "escape",
+      "frames": 64,
+      "packets": 1,
+      "sha": "9c9be13c9329dc2d7b2439656776f1c680749931fdda31455f4cb0bff49c157f"
+    },
+    {
+      "direction": "D",
+      "rate": 44100,
+      "bits": 32,
+      "shift": 8,
+      "order": 0,
+      "raw_sce": false,
+      "frames": 64,
+      "packets": 1,
+      "sha": "f01849706390caa902fa002d2450032861aca2eb23a8daa55d6a8872e7ab6b5a"
+    },
+    {
+      "direction": "D",
+      "rate": 44100,
+      "bits": 32,
+      "shift": 8,
+      "order": 0,
+      "raw_sce": false,
+      "frames": 171,
+      "packets": 1,
+      "sha": "3bf60f9d8110a4d19ae16e62f5207728cd47457a54edf4e8bd0a0074acf2c914"
+    },
+    {
+      "direction": "D",
+      "rate": 44100,
+      "bits": 32,
+      "shift": 8,
+      "order": 31,
+      "raw_sce": true,
+      "frames": 64,
+      "packets": 1,
+      "sha": "f01849706390caa902fa002d2450032861aca2eb23a8daa55d6a8872e7ab6b5a"
+    },
+    {
+      "direction": "D",
+      "rate": 44100,
+      "bits": 32,
+      "shift": 8,
+      "order": 31,
+      "raw_sce": true,
+      "frames": 171,
+      "packets": 1,
+      "sha": "3bf60f9d8110a4d19ae16e62f5207728cd47457a54edf4e8bd0a0074acf2c914"
+    },
+    {
+      "direction": "D",
+      "rate": 44100,
+      "bits": 32,
+      "shift": 16,
+      "order": 0,
+      "raw_sce": true,
+      "frames": 64,
+      "packets": 1,
+      "sha": "f01849706390caa902fa002d2450032861aca2eb23a8daa55d6a8872e7ab6b5a"
+    },
+    {
+      "direction": "D",
+      "rate": 44100,
+      "bits": 32,
+      "shift": 16,
+      "order": 0,
+      "raw_sce": true,
+      "frames": 171,
+      "packets": 1,
+      "sha": "3bf60f9d8110a4d19ae16e62f5207728cd47457a54edf4e8bd0a0074acf2c914"
+    },
+    {
+      "direction": "D",
+      "rate": 44100,
+      "bits": 32,
+      "shift": 16,
+      "order": 31,
+      "raw_sce": false,
+      "frames": 64,
+      "packets": 1,
+      "sha": "f01849706390caa902fa002d2450032861aca2eb23a8daa55d6a8872e7ab6b5a"
+    },
+    {
+      "direction": "D",
+      "rate": 44100,
+      "bits": 32,
+      "shift": 16,
+      "order": 31,
+      "raw_sce": false,
+      "frames": 171,
+      "packets": 1,
+      "sha": "3bf60f9d8110a4d19ae16e62f5207728cd47457a54edf4e8bd0a0074acf2c914"
+    },
+    {
+      "direction": "D/E",
+      "rate": 48000,
+      "bits": 16,
+      "pattern": "smooth",
+      "frames": 4255,
+      "packets": 2,
+      "sha": "8b2d66de6cd1628d585a073be77aade9dda9d64a2b4fdda9c07965b6744b8d5b"
+    },
+    {
+      "direction": "D/E",
+      "rate": 48000,
+      "bits": 16,
+      "pattern": "noise",
+      "frames": 4255,
+      "packets": 2,
+      "sha": "975277a79e53d48905fdf86345e73c333bad46b0e296680ae6262dd413942fb1"
+    },
+    {
+      "direction": "D/E",
+      "rate": 48000,
+      "bits": 16,
+      "pattern": "constant",
+      "frames": 4255,
+      "packets": 2,
+      "sha": "16bec5a7199e49e5423365d28708f29a28588f13b32ff64fefa12bdd2f6d5702"
+    },
+    {
+      "direction": "D/E",
+      "rate": 48000,
+      "bits": 16,
+      "pattern": "escape",
+      "frames": 64,
+      "packets": 1,
+      "sha": "b73703d9427d39bb2bd130534a53559ac1c91ce5e52d0c22522258b94aea760a"
+    },
+    {
+      "direction": "D/E",
+      "rate": 48000,
+      "bits": 24,
+      "pattern": "smooth",
+      "frames": 4255,
+      "packets": 2,
+      "sha": "bd27f92ea0cf61403a6face6057ff9b1e36e0be53b2ab3d9c9fc2d78e53a6aba"
+    },
+    {
+      "direction": "D/E",
+      "rate": 48000,
+      "bits": 24,
+      "pattern": "noise",
+      "frames": 4255,
+      "packets": 2,
+      "sha": "3c8c96cff5204724ba56f7ab976401f9347198fa818d442acfb0a07ca3b8164e"
+    },
+    {
+      "direction": "D/E",
+      "rate": 48000,
+      "bits": 24,
+      "pattern": "constant",
+      "frames": 4255,
+      "packets": 2,
+      "sha": "9119d90cbbc4dee26cff794cc6055e46f6b65538f84f86ae015875d6f37e10d9"
+    },
+    {
+      "direction": "D/E",
+      "rate": 48000,
+      "bits": 24,
+      "pattern": "escape",
+      "frames": 64,
+      "packets": 1,
+      "sha": "752831fd05a7aad5b8a0eef2353b9e67adc42337d1515f8231ecdb3f175ba6a7"
+    },
+    {
+      "direction": "D",
+      "rate": 48000,
+      "bits": 32,
+      "shift": 8,
+      "order": 0,
+      "raw_sce": false,
+      "frames": 64,
+      "packets": 1,
+      "sha": "8d9a31dd1a508ce8ad62def3833c3e5e38d8f58662cda904ad87f857fafa4c50"
+    },
+    {
+      "direction": "D",
+      "rate": 48000,
+      "bits": 32,
+      "shift": 8,
+      "order": 0,
+      "raw_sce": false,
+      "frames": 171,
+      "packets": 1,
+      "sha": "6fecdf131789f2bf06b19227600e77129b7806b264e7c372094d0adfabb9f48c"
+    },
+    {
+      "direction": "D",
+      "rate": 48000,
+      "bits": 32,
+      "shift": 8,
+      "order": 31,
+      "raw_sce": true,
+      "frames": 64,
+      "packets": 1,
+      "sha": "8d9a31dd1a508ce8ad62def3833c3e5e38d8f58662cda904ad87f857fafa4c50"
+    },
+    {
+      "direction": "D",
+      "rate": 48000,
+      "bits": 32,
+      "shift": 8,
+      "order": 31,
+      "raw_sce": true,
+      "frames": 171,
+      "packets": 1,
+      "sha": "6fecdf131789f2bf06b19227600e77129b7806b264e7c372094d0adfabb9f48c"
+    },
+    {
+      "direction": "D",
+      "rate": 48000,
+      "bits": 32,
+      "shift": 16,
+      "order": 0,
+      "raw_sce": true,
+      "frames": 64,
+      "packets": 1,
+      "sha": "8d9a31dd1a508ce8ad62def3833c3e5e38d8f58662cda904ad87f857fafa4c50"
+    },
+    {
+      "direction": "D",
+      "rate": 48000,
+      "bits": 32,
+      "shift": 16,
+      "order": 0,
+      "raw_sce": true,
+      "frames": 171,
+      "packets": 1,
+      "sha": "6fecdf131789f2bf06b19227600e77129b7806b264e7c372094d0adfabb9f48c"
+    },
+    {
+      "direction": "D",
+      "rate": 48000,
+      "bits": 32,
+      "shift": 16,
+      "order": 31,
+      "raw_sce": false,
+      "frames": 64,
+      "packets": 1,
+      "sha": "8d9a31dd1a508ce8ad62def3833c3e5e38d8f58662cda904ad87f857fafa4c50"
+    },
+    {
+      "direction": "D",
+      "rate": 48000,
+      "bits": 32,
+      "shift": 16,
+      "order": 31,
+      "raw_sce": false,
+      "frames": 171,
+      "packets": 1,
+      "sha": "6fecdf131789f2bf06b19227600e77129b7806b264e7c372094d0adfabb9f48c"
+    }
+  ],
+  "rejected": [
+    [
+      44100,
+      16,
+      "wrong channels"
+    ],
+    [
+      44100,
+      16,
+      "wrong duration"
+    ],
+    [
+      44100,
+      16,
+      "wrong instance"
+    ],
+    [
+      44100,
+      16,
+      "trailing"
+    ],
+    [
+      44100,
+      16,
+      "truncated"
+    ],
+    [
+      44100,
+      16,
+      "partial PCM"
+    ],
+    [
+      44100,
+      24,
+      "wrong channels"
+    ],
+    [
+      44100,
+      24,
+      "wrong duration"
+    ],
+    [
+      44100,
+      24,
+      "wrong instance"
+    ],
+    [
+      44100,
+      24,
+      "trailing"
+    ],
+    [
+      44100,
+      24,
+      "truncated"
+    ],
+    [
+      44100,
+      24,
+      "partial PCM"
+    ],
+    [
+      44100,
+      32,
+      "escape-cpe"
+    ],
+    [
+      44100,
+      32,
+      "unshifted-cpe"
+    ],
+    [
+      44100,
+      32,
+      "weighted-cpe"
+    ],
+    [
+      44100,
+      32,
+      "instance"
+    ],
+    [
+      44100,
+      32,
+      "truncated"
+    ],
+    [
+      44100,
+      32,
+      "trailing"
+    ],
+    [
+      44100,
+      32,
+      "encode unsupported"
+    ],
+    [
+      48000,
+      16,
+      "wrong channels"
+    ],
+    [
+      48000,
+      16,
+      "wrong duration"
+    ],
+    [
+      48000,
+      16,
+      "wrong instance"
+    ],
+    [
+      48000,
+      16,
+      "trailing"
+    ],
+    [
+      48000,
+      16,
+      "truncated"
+    ],
+    [
+      48000,
+      16,
+      "partial PCM"
+    ],
+    [
+      48000,
+      24,
+      "wrong channels"
+    ],
+    [
+      48000,
+      24,
+      "wrong duration"
+    ],
+    [
+      48000,
+      24,
+      "wrong instance"
+    ],
+    [
+      48000,
+      24,
+      "trailing"
+    ],
+    [
+      48000,
+      24,
+      "truncated"
+    ],
+    [
+      48000,
+      24,
+      "partial PCM"
+    ],
+    [
+      48000,
+      32,
+      "escape-cpe"
+    ],
+    [
+      48000,
+      32,
+      "unshifted-cpe"
+    ],
+    [
+      48000,
+      32,
+      "weighted-cpe"
+    ],
+    [
+      48000,
+      32,
+      "instance"
+    ],
+    [
+      48000,
+      32,
+      "truncated"
+    ],
+    [
+      48000,
+      32,
+      "trailing"
+    ],
+    [
+      48000,
+      32,
+      "encode unsupported"
+    ]
+  ],
+  "candidate": "6b9a84118297644d7424b6f6667d6ccf06a100d85ab8f494ec5d6f6c47ce8994",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+}

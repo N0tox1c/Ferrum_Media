@@ -28,26 +28,36 @@ fn no(s:&'static str)->MediaError{MediaError::new(ErrorKind::Unsupported,s)}
 fn cap(s:&'static str)->MediaError{MediaError::new(ErrorKind::ResourceLimit,s)}
 fn state(s:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidState,s)}
 #[derive(Clone,Copy)]
-struct Profile{rate:u32,ch:u16,base:TimeBase,alt_lfe:bool}
+struct Profile{rate:u32,ch:u16,base:TimeBase,alt_lfe:bool,br:u32}
 impl Profile {
- fn new(rate:u32,ch:u16)->Option<Self>{if !(matches!(rate,8000|11025|12000|16000|22050|24000|32000|44100|48000)&&matches!(ch,1|2|3|4|5)||matches!(rate,22050|24000|32000|44100|48000)&&ch==6){return None}Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?,alt_lfe:false})}
- fn alt(rate:u32,ch:u16)->Option<Self>{if !matches!(rate,22050|24000|32000|44100|48000)||!matches!(ch,3|4|5){return None}Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?,alt_lfe:true})}
+ fn new(rate:u32,ch:u16)->Option<Self>{if !(matches!(rate,8000|11025|12000|16000|22050|24000|32000|44100|48000)&&matches!(ch,1|2|3|4|5)||matches!(rate,22050|24000|32000|44100|48000)&&ch==6){return None}Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?,alt_lfe:false,br:if ch>2{1536000}else{768000}})}
+ fn alt(rate:u32,ch:u16)->Option<Self>{if !matches!(rate,22050|24000|32000|44100|48000)||!matches!(ch,3|4|5){return None}Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?,alt_lfe:true,br:1536000})}
+ // Lower fixed-rate named profiles, admitted only after the unchanged
+ // independent fullband/impulse/LFE source gates passed for this geometry.
+ fn lower(rate:u32,ch:u16,br:u32)->Option<Self>{
+  if !matches!(rate,8000|11025|12000|16000|22050|24000|32000|44100|48000){return None}
+  let admitted=match (ch,br){(1,512000|640000)=>true,(2,512000)=>rate<=32000,(2,640000)=>true,
+   (3,768000)=>rate<=32000,(3,1024000)=>true,(4,768000)=>rate<=24000,(4,1024000)=>rate<=32000,
+   (5,768000)=>rate<=22050,(5,1024000)=>rate<=24000,(6,768000)=>rate==22050,(6,1024000)=>matches!(rate,22050|24000),_=>false};
+  if !admitted{return None}Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?,alt_lfe:false,br})
+ }
+ fn is_lower(self)->bool{self.br!=if self.ch>2{1536000}else{768000}}
  fn has_lfe(self)->bool{self.alt_lfe||self.ch==6}
  fn primary(self)->u16{self.ch-u16::from(self.has_lfe())}
  fn probe(cfg:&OpenConfig)->Option<Self>{
   let s=cfg.stream();
   if s.kind()!=MediaKind::Audio||s.codec_name()!="dts"||cfg.direction()!=Direction::Encode||cfg.threads()!=1||cfg.options().is_some()||s.codec_tag().is_some()||s.extradata().is_some()||!s.metadata().is_empty()||!s.side_data().is_empty(){return None}
-  let params=s.params()?;let MediaParams::Audio(a)=&params.media else{return None};let rate=a.sample_rate_hz?;let ch=a.channels?;let p=Self::alt(rate,ch).filter(|p|p.coding()==params.coding).or_else(||Self::new(rate,ch))?;
+  let params=s.params()?;let MediaParams::Audio(a)=&params.media else{return None};let rate=a.sample_rate_hz?;let ch=a.channels?;let p=[512000,640000,768000,1024000].into_iter().filter_map(|br|Self::lower(rate,ch,br)).find(|p|p.coding()==params.coding).or_else(||Self::alt(rate,ch).filter(|p|p.coding()==params.coding)).or_else(||Self::new(rate,ch))?;
   if a.sample_id!=Some(SampleId::S32Le)||a.packing!=Some(SamplePacking::Interleaved)||params.coding!=p.coding()||s.time_base()!=Some(p.base){return None}
   Some(p)
  }
- fn packet_bytes(self)->usize{((if self.ch>2{2}else{1})*48000*PACKET_BYTES/self.rate as usize)&!1}
+ fn packet_bytes(self)->usize{((u64::from(self.br)*64/u64::from(self.rate))as usize)&!1}
  fn sfreq(self)->u8{match self.rate{8000=>1,11025=>6,12000=>11,16000=>2,22050=>7,24000=>12,32000=>3,44100=>8,48000=>13,_=>unreachable!()}}
- fn coding(self)->fm_core::params::CodingHints{use fm_core::params::ProfileId;if self.alt_lfe{return fm_core::params::CodingHints{profile:Some(ProfileId::Named(match self.ch{3=>"2.1-1536kbps",4=>"3.1-1536kbps",5=>"4.1-side-1536kbps",_=>unreachable!()}.into())),..Default::default()}}match self.ch{3=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("3.0-1536kbps".into())),..Default::default()},6=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("5.1-side-1536kbps".into())),..Default::default()},4=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("quad-side-1536kbps".into())),..Default::default()},5=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("5.0-side-1536kbps".into())),..Default::default()},_=>Default::default()}}
+ fn coding(self)->fm_core::params::CodingHints{use fm_core::params::ProfileId;if self.is_lower(){let layout=match self.ch{1=>"mono",2=>"stereo",3=>"3.0",4=>"quad-side",5=>"5.0-side",6=>"5.1-side",_=>unreachable!()};return fm_core::params::CodingHints{profile:Some(ProfileId::Named(format!("{}-{}kbps",layout,self.br/1000))),..Default::default()}}if self.alt_lfe{return fm_core::params::CodingHints{profile:Some(ProfileId::Named(match self.ch{3=>"2.1-1536kbps",4=>"3.1-1536kbps",5=>"4.1-side-1536kbps",_=>unreachable!()}.into())),..Default::default()}}match self.ch{3=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("3.0-1536kbps".into())),..Default::default()},6=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("5.1-side-1536kbps".into())),..Default::default()},4=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("quad-side-1536kbps".into())),..Default::default()},5=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("5.0-side-1536kbps".into())),..Default::default()},_=>Default::default()}}
  fn layout(self)->ChannelLayout{use fm_core::frame::Speaker::*;if self.alt_lfe{return ChannelLayout::ordered(match self.ch{3=>&[FrontLeft,FrontRight,LowFrequency],4=>&[FrontLeft,FrontRight,FrontCenter,LowFrequency],5=>&[FrontLeft,FrontRight,LowFrequency,SideLeft,SideRight],_=>unreachable!()}).unwrap()}match self.ch{1=>ChannelLayout::Mono,2=>ChannelLayout::Stereo,3=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter]).unwrap(),6=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,LowFrequency,SideLeft,SideRight]).unwrap(),4=>ChannelLayout::ordered(&[FrontLeft,FrontRight,SideLeft,SideRight]).unwrap(),5=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,SideLeft,SideRight]).unwrap(),_=>unreachable!()}}
  fn amode(self)->u8{match self.primary(){1=>0,2=>2,3=>5,4=>8,5=>9,_=>unreachable!()}}
- fn rate_index(self)->u8{if self.ch>2{24}else{15}}
- fn bitrate(self)->u32{if self.ch>2{1536000}else{768000}}
+ fn rate_index(self)->u8{match self.br{512000=>12,640000=>14,768000=>15,1024000=>17,1536000=>24,_=>unreachable!()}}
+ fn bitrate(self)->u32{self.br}
  // Codec plane order for AMODE9 is C,L,R,SL,SR; API order is FL,FR,FC,SL,SR.
  fn lane(self,i:usize)->usize{if self.alt_lfe{return match self.ch{3=>i,4=>[1,2,0,3][i],5=>[0,1,4,2,3][i],_=>unreachable!()}}match self.ch{3=>[1,2,0][i],5=>[1,2,0,3,4][i],6=>[1,2,0,5,3,4][i],_=>i}}
 
@@ -151,6 +161,7 @@ pub fn fixture_clock85(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8
  if !matches!(rate,8000|11025|12000|16000|22050|44100){return Err(no("DTS indexed-clock encode profile"))}
  fixture_profile(rate,channels,pts,input)
 }
+pub fn fixture_bitrate87(rate:u32,channels:u16,br:u32,pts:i64,input:&[u8])->Result<Vec<u8>>{fixture_impl(Profile::lower(rate,channels,br).ok_or_else(||no("DTS lower-bitrate encode profile"))?,pts,input)}
 fn fixture_profile(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{fixture_impl(Profile::new(rate,channels).ok_or_else(||no("DTS encode profile"))?,pts,input)}
 fn fixture_impl(p:Profile,pts:i64,input:&[u8])->Result<Vec<u8>>{let rate=p.rate;let channels=p.ch;
  let block=4*SAMPLES*usize::from(channels);

@@ -9,16 +9,16 @@ pub struct Field{pub offset:usize,pub width:usize,pub name:&'static str,pub valu
 fn bad()->MediaError{MediaError::new(ErrorKind::InvalidData,"invalid/unsupported AVC trace header profile")}
 fn cap()->MediaError{MediaError::new(ErrorKind::ResourceLimit,"AVC trace extent")}
 fn state()->MediaError{MediaError::new(ErrorKind::InvalidState,"closed or stale AVC trace session")}
-struct Bits<'a>{b:Vec<u8>,p:usize,fields:&'a mut Vec<Field>}
+pub(crate) struct Bits<'a>{b:Vec<u8>,pub(crate) p:usize,fields:&'a mut Vec<Field>}
 impl<'a> Bits<'a>{
- fn new(nal:&[u8],fields:&'a mut Vec<Field>)->Result<Self>{
+ pub(crate) fn new(nal:&[u8],fields:&'a mut Vec<Field>)->Result<Self>{
   if nal.len()<2||nal.len()>4<<20{return Err(bad())}
   let mut b=Vec::new();b.try_reserve_exact(nal.len()).map_err(|_|cap())?;b.push(nal[0]);let mut zeros=0;
   let mut end=nal.len();while end>1&&nal[end-1]==0{end-=1}
   for i in 1..end{let v=nal[i];if zeros==2{if v==3{if nal.get(i+1).is_none_or(|&x|x>3){return Err(bad())}zeros=0;continue}if v<3{return Err(bad())}}b.push(v);zeros=if v==0{zeros+1}else{0};}
   if b.len()<2{return Err(bad())}Ok(Self{b,p:0,fields})
  }
- fn raw(&mut self,n:usize)->Result<u32>{
+ pub(crate) fn raw(&mut self,n:usize)->Result<u32>{
   let end=self.p.checked_add(n).ok_or_else(cap)?;if n>32||end>self.b.len()*8{return Err(bad())}
   let mut x=0u32;for i in self.p..end{x=(x<<1)|u32::from((self.b[i/8]>>(7-i%8))&1)}self.p=end;Ok(x)
  }
@@ -26,13 +26,13 @@ impl<'a> Bits<'a>{
   if self.fields.len()>=4096{return Err(cap())}self.fields.try_reserve(1).map_err(|_|cap())?;
   self.fields.push(Field{offset:start,width:self.p-start,name,value:v});Ok(())
  }
- fn u(&mut self,name:&'static str,n:usize)->Result<u32>{let p=self.p;let v=self.raw(n)?;self.add(p,name,i64::from(v))?;Ok(v)}
- fn expect(&mut self,name:&'static str,n:usize,v:u32)->Result<()>{if self.u(name,n)?!=v{return Err(bad())}Ok(())}
+ pub(crate) fn u(&mut self,name:&'static str,n:usize)->Result<u32>{let p=self.p;let v=self.raw(n)?;self.add(p,name,i64::from(v))?;Ok(v)}
+ pub(crate) fn expect(&mut self,name:&'static str,n:usize,v:u32)->Result<()>{if self.u(name,n)?!=v{return Err(bad())}Ok(())}
  fn exp(&mut self)->Result<u32>{let mut z=0;while self.raw(1)?==0{z+=1;if z>16{return Err(bad())}}Ok((1<<z)-1+self.raw(z)?)}
- fn ue(&mut self,name:&'static str)->Result<u32>{let p=self.p;let v=self.exp()?;self.add(p,name,i64::from(v))?;Ok(v)}
- fn se(&mut self,name:&'static str)->Result<i32>{let p=self.p;let v=self.exp()? as i32;let v=if v&1==0{-v/2}else{(v+1)/2};self.add(p,name,i64::from(v))?;Ok(v)}
- fn stop(&self)->usize{self.b.len()*8-self.b.last().unwrap().trailing_zeros()as usize-1}
- fn trailing(&mut self)->Result<()>{self.expect("rbsp_stop_one_bit",1,1)?;while self.p<self.b.len()*8{self.expect("rbsp_alignment_zero_bit",1,0)?}Ok(())}
+ pub(crate) fn ue(&mut self,name:&'static str)->Result<u32>{let p=self.p;let v=self.exp()?;self.add(p,name,i64::from(v))?;Ok(v)}
+ pub(crate) fn se(&mut self,name:&'static str)->Result<i32>{let p=self.p;let v=self.exp()? as i32;let v=if v&1==0{-v/2}else{(v+1)/2};self.add(p,name,i64::from(v))?;Ok(v)}
+ pub(crate) fn stop(&self)->usize{self.b.len()*8-self.b.last().unwrap().trailing_zeros()as usize-1}
+ pub(crate) fn trailing(&mut self)->Result<()>{self.expect("rbsp_stop_one_bit",1,1)?;while self.p<self.b.len()*8{self.expect("rbsp_alignment_zero_bit",1,0)?}Ok(())}
  fn header(&mut self)->Result<(u32,u32)>{self.expect("forbidden_zero_bit",1,0)?;let refid=self.u("nal_ref_idc",2)?;let typ=self.u("nal_unit_type",5)?;Ok((refid,typ))}
 }
 #[derive(Clone,Copy,Debug,Eq,PartialEq)]

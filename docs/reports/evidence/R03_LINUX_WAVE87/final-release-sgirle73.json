@@ -1,0 +1,178 @@
+{
+  "profile": "SGIRLE RBG323 packed runs/literals complete independent raster, tight RGB24 expanded exact FFmpeg converted output; unknown opcodes/trailing bytes rejected",
+  "positive": 24,
+  "reject_count": 144,
+  "cases": [
+    {
+      "w": 1,
+      "h": 1,
+      "mode": "repeat",
+      "wire": "f7a9e5ef9dbd90c8ced3da1e10282b63e5d5184ec95552cb7e0cba7f22ac273d",
+      "raw": "2f5a309ec12f0ad79e0bc065795196c6cbf824da4549db1da20e518bd65d46aa"
+    },
+    {
+      "w": 1,
+      "h": 1,
+      "mode": "literal",
+      "wire": "e27d01d81618d33a6ca12257f8b23a6e24ae7a2dbe05a1a8f98416efa174e35b",
+      "raw": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c"
+    },
+    {
+      "w": 1,
+      "h": 1,
+      "mode": "mixed",
+      "wire": "3145e7a95720a1db303f2198e796ea848f52b6079b5bf4f47d32fad69c2bce77",
+      "raw": "ed4a1ea98c94fc02933b2edcea6a5a0460203058b645a4be0b08cc47521f39af"
+    },
+    {
+      "w": 3,
+      "h": 5,
+      "mode": "repeat",
+      "wire": "72170d4e5e6b4a142324c43a1b1a92d4a47e8c3b8c52a2fb8aa2144acdbe4064",
+      "raw": "20ba060f54ee9338bda0cc1893e4e3ea6bbf7ca9a54612e3b060ddfd5191c859"
+    },
+    {
+      "w": 3,
+      "h": 5,
+      "mode": "literal",
+      "wire": "e806e7ac625c315758188f665e38703c534e52aea99d268e648a06a381724557",
+      "raw": "c838347258f924f67a301fb26ed250b80a6178a531fa0d5f9408a44602a8c7d3"
+    },
+    {
+      "w": 3,
+      "h": 5,
+      "mode": "mixed",
+      "wire": "917ecf9d56ee473a52887dd816852b00dce5ac7e7568da4f55cce338b706b73e",
+      "raw": "c0d7ef169fca610680d02fccea41d2121857d28b29a4754d12bb8bda5f2becd2"
+    },
+    {
+      "w": 8,
+      "h": 8,
+      "mode": "repeat",
+      "wire": "821c0775c15b973b6eeedccd873f84ccc9a6ae752bee579ca349e37241e64189",
+      "raw": "3aa93e48ec23cbca921f6bc9e32b0f9d8dedaa3dbcb33511749df93112a1c106"
+    },
+    {
+      "w": 8,
+      "h": 8,
+      "mode": "literal",
+      "wire": "e8e9864209be14ffed80d95b385fb85899d2e97d50621cea694542eb88e52a29",
+      "raw": "81d74444fc4cb7be3a4cc6c453460337b75a485f8f4f04108197ca208afa7757"
+    },
+    {
+      "w": 8,
+      "h": 8,
+      "mode": "mixed",
+      "wire": "0586c3bef135d5c4f0e14888052904adef5bd3ec9f88592baf9eb8e8344e6c5f",
+      "raw": "39895bfbd717d4e08b336e9efc3fb9efc93bee95a89630c0e513bba798566754"
+    },
+    {
+      "w": 32,
+      "h": 8,
+      "mode": "repeat",
+      "wire": "a011be40e870744a7ca04e7a621493c1e3cfb71e3e133c95c48a3e98abc4a36e",
+      "raw": "ca2cdfb6dd26b6486f803172de096b4fed5dd892a75052ad35c6c1af8de81c76"
+    },
+    {
+      "w": 32,
+      "h": 8,
+      "mode": "literal",
+      "wire": "54d266fe88f902318dbc2baace2b7929c47ee2ed3de0561a3fce4c6969f84ba8",
+      "raw": "c93198f1de515e6f26578f29ea15380ebf5ac1c62950c1af0414460496c91c7e"
+    },
+    {
+      "w": 32,
+      "h": 8,
+      "mode": "mixed",
+      "wire": "8d99bd6993bd05c15fb974a7725b79c6d1df94c185b8896db8dcb98117082223",
+      "raw": "e077122bedf7feb72a49d8f3eff5acf9dd10a6ca9ba39009dc83b51dbd5b4735"
+    },
+    {
+      "w": 63,
+      "h": 4,
+      "mode": "repeat",
+      "wire": "dd414d95753dfd92797cd4bbf35f5bdc1bda6d43c4ff9c98cfba398bc920c19b",
+      "raw": "eae331208684921a472775574382f1bfab5066ba524b0decdd8d339dc9fd3530"
+    },
+    {
+      "w": 63,
+      "h": 4,
+      "mode": "literal",
+      "wire": "70eaa85449ea120e0f2a1e60c8940819315cc16b1413d13154b4e47e39e2a21e",
+      "raw": "990329e4be774c6981e9652e4d79ac5c63d9141297521b6eb0d2002ad198ec14"
+    },
+    {
+      "w": 63,
+      "h": 4,
+      "mode": "mixed",
+      "wire": "c10f98e10e279a576af90db2114a73a06031078c77af32d7b080979c9677ecf3",
+      "raw": "136e85e5abac9f61e57ac8b73a665a15b5e57193345e440eb634ce6ed16b3e31"
+    },
+    {
+      "w": 191,
+      "h": 3,
+      "mode": "repeat",
+      "wire": "22f1b5f8d3619586810875f57e4aa42668c94be5f0653227e1163f32e4fef5a0",
+      "raw": "c5142702052e06df880a433bdea5a050b510ca9f8760b972604e327426006735"
+    },
+    {
+      "w": 191,
+      "h": 3,
+      "mode": "literal",
+      "wire": "6127f7d6c145095509b25023fd373de6e0ce56084c09527cd2f5eabeecf4ea9c",
+      "raw": "d6363f0b6163b70089c05d978e8f380c68aeb56849b7ba56d36df06582bb0708"
+    },
+    {
+      "w": 191,
+      "h": 3,
+      "mode": "mixed",
+      "wire": "b0219cbd4415733e6e97889b02db6a1abe7b4cea5d4eece0c01fe25950a44ba9",
+      "raw": "3fb2e0369cc4031a18633fce6abe5b4c741ac01762a506658675885a0a9e7fa7"
+    },
+    {
+      "w": 259,
+      "h": 13,
+      "mode": "repeat",
+      "wire": "44146b7500a166105a18f0289844df8a05a0ea3a39452fbab70e95c539275c9b",
+      "raw": "79ab42f9e3ad5206984ef0bbe98d6fc5d289a8e5aabbe6687b84b937d6fe106d"
+    },
+    {
+      "w": 259,
+      "h": 13,
+      "mode": "literal",
+      "wire": "c9818de7b811af41d0ac67e2fd66f9d7411723616403103f9ef172d1c53450f0",
+      "raw": "8a12daad0a7076e09967725cd9894f46ff0b3d98671605c26ac0affd3542af12"
+    },
+    {
+      "w": 259,
+      "h": 13,
+      "mode": "mixed",
+      "wire": "92ad30fc49bc05ace6597691ee96dd0c6662ae2bf39eff3d11c826559fe08ec8",
+      "raw": "67cc5d43802d3e1f4ac53e2289eb55d52678ef10b5552b967c2f1f75ddd5fb4a"
+    },
+    {
+      "w": 640,
+      "h": 360,
+      "mode": "repeat",
+      "wire": "b301391be7ac70d362350a20f3d89c4ab832eaa89c2333841b53f4844d4d4f9f",
+      "raw": "659bc4e700891057997bcc55992245bb094c6183223a5569140dbf08171f441f"
+    },
+    {
+      "w": 640,
+      "h": 360,
+      "mode": "literal",
+      "wire": "3685a2f49b5977f9a5c667fd2a0aea3a2b36a3ee2c123baaa20673c1d0a4ea37",
+      "raw": "7ff24825413abc3677475221ef08e8e1ff85e44aabfaedb5eb668c1140b0f0f7"
+    },
+    {
+      "w": 640,
+      "h": 360,
+      "mode": "mixed",
+      "wire": "978ffca3216ce57adc244bdf283c7f20863ef3922d5020e90952975569071c6c",
+      "raw": "b7bfa1d1ed7bd6cad963f7919b5a394fc361619a86b2f1f109dcd49134839aa6"
+    }
+  ],
+  "candidate": "6b9a84118297644d7424b6f6667d6ccf06a100d85ab8f494ec5d6f6c47ce8994",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+}
