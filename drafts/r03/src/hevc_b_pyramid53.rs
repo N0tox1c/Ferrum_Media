@@ -16,7 +16,10 @@ const MAX_PACKET:usize=512*1024;
 const MAX_FRAMES:usize=33;
 const ID:&str="rusty_h265.hevc.b-pyramid8-single-mid.decode";
 const ID10:&str="rusty_h265.hevc.main10-b-pyramid8-single-mid.decode";
-fn hint(pixel:PixelId)->&'static str{if pixel==PixelId::Yuv420p10Le{"main10-b-pyramid8-single-mid"}else{"b-pyramid8-single-mid"}}
+const IDWP:&str="rusty_h265.hevc.main-b-pyramid8-single-mid-weighted.decode";
+const IDWP10:&str="rusty_h265.hevc.main10-b-pyramid8-single-mid-weighted.decode";
+fn hint(pixel:PixelId,weighted:bool)->&'static str{match (pixel==PixelId::Yuv420p10Le,weighted){(true,true)=>"main10-b-pyramid8-single-mid-weighted",(false,true)=>"b-pyramid8-single-mid-weighted",(true,false)=>"main10-b-pyramid8-single-mid",(false,false)=>"b-pyramid8-single-mid"}}
+fn id(pixel:PixelId,weighted:bool)->&'static str{match (pixel==PixelId::Yuv420p10Le,weighted){(true,true)=>IDWP10,(false,true)=>IDWP,(true,false)=>ID10,(false,false)=>ID}}
 fn bad(m:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidData,m)}
 fn unsupported(m:&'static str)->MediaError{MediaError::new(ErrorKind::Unsupported,m)}
 fn limit(m:&'static str)->MediaError{MediaError::new(ErrorKind::ResourceLimit,m)}
@@ -24,20 +27,20 @@ fn state(m:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidState,m)}
 fn internal(m:&'static str)->MediaError{MediaError::new(ErrorKind::Internal,m)}
 fn clock()->TimeBase{TimeBase::new(1,25).unwrap()}
 fn profile(s:VideoShape)->bool{matches!(s.format,PixelId::Yuv420p8|PixelId::Yuv420p10Le)&&(32..=128).contains(&s.width)&&(32..=128).contains(&s.height)&&s.width%16==0&&s.height%16==0}
-fn shape_for(c:&OpenConfig,format:PixelId)->Option<VideoShape>{
+fn shape_for(c:&OpenConfig,format:PixelId,weighted:bool)->Option<VideoShape>{
     let s=c.stream();
     if c.direction()!=Direction::Decode||c.threads()!=1||c.options().is_some()||s.kind()!=MediaKind::Video||
        s.codec_name()!="hevc"||s.time_base()!=Some(clock())||s.extradata().is_some()||s.codec_tag().is_some()||
        !s.metadata().is_empty()||!s.side_data().is_empty(){return None}
     let p=s.params()?;
-    if p.coding!= (CodingHints{profile:Some(ProfileId::Named(hint(format).into())),..Default::default()}){return None}
+    if p.coding!= (CodingHints{profile:Some(ProfileId::Named(hint(format,weighted).into())),..Default::default()}){return None}
     let MediaParams::Video(v)=&p.media else{return None};let z=v.coded?;
     if v.nominal_fps!=FrameRate::new(25,1).ok(){return None}
     let shape=VideoShape{width:z.width,height:z.height,format:v.pixel_id?};(shape.format==format&&profile(shape)).then_some(shape)
 }
 fn rank(i:usize)->usize{if i==0{0}else{((i-1)/8)*8+[8,4,1,2,3,5,6,7][(i-1)%8]}}
 struct Header{s:Sps,p:Pps}
-fn inspect<'a>(shape:VideoShape,input:&'a[u8],i:usize,old:Option<&Header>)->Result<(Vec<&'a[u8]>,Option<Header>)>{
+fn inspect<'a>(shape:VideoShape,input:&'a[u8],i:usize,old:Option<&Header>,weighted:bool)->Result<(Vec<&'a[u8]>,Option<Header>)>{
     let units=nals(input)?;
     let (ptl,depth)=if shape.format==PixelId::Yuv420p10Le{(2,10)}else{(1,8)};
     if units.iter().any(|nal|NalHeader::parse(nal).is_none_or(|x|x.layer_id!=0||x.temporal_id!=0)){return Err(unsupported("HEVC B layer or temporal-id"))}
@@ -55,7 +58,7 @@ fn inspect<'a>(shape:VideoShape,input:&'a[u8],i:usize,old:Option<&Header>)->Resu
         if let Some(v)=&s.vui{if v.unsupported_display||v.video_full_range_flag||!matches!(v.colour_primaries,0|2)||!matches!(v.transfer_characteristics,0|2)||!matches!(v.matrix_coeffs,0|2)||v.def_disp_win!=[0;4]||
             v.timing_info_present&&(v.num_units_in_tick==0||u64::from(v.time_scale)!=25*u64::from(v.num_units_in_tick)){return Err(unsupported("HEVC B VUI"))}}
         let p=parse_pps(&unescape(&units[2][2..]).data).map_err(|_|bad("HEVC B PPS"))?;
-        if p.sps_id!=s.id||p.dependent_slice_segments_enabled||p.tiles_enabled||p.entropy_coding_sync_enabled||p.range_extension||p.multilayer_extension||p.ext_3d||p.scc_extension||p.slice_segment_header_extension_present||p.weighted_pred||p.weighted_bipred||p.lists_modification_present{return Err(unsupported("HEVC B PPS scope"))}
+        if p.sps_id!=s.id||p.dependent_slice_segments_enabled||p.tiles_enabled||p.entropy_coding_sync_enabled||p.range_extension||p.multilayer_extension||p.ext_3d||p.scc_extension||p.slice_segment_header_extension_present||p.weighted_pred!=weighted||p.weighted_bipred!=weighted||p.lists_modification_present{return Err(unsupported("HEVC B PPS scope"))}
         let h=NalHeader::parse(units[3]).ok_or_else(||bad("HEVC B IDR header"))?;
         let r=unescape(&units[3][2..]);
         let sh=parse_slice_header(&mut BitReader::new(&r.data),&h,&|id|(id==p.id).then_some((&s,&p)),None).map_err(|_|bad("HEVC B IDR syntax"))?;
@@ -84,12 +87,16 @@ fn inspect<'a>(shape:VideoShape,input:&'a[u8],i:usize,old:Option<&Header>)->Resu
     if is_p {
         if !sh.st_rps.pos.is_empty()||sh.num_ref_idx_l1_active!=0{return Err(unsupported("HEVC pyramid P active refs"))}
     }else if sh.num_ref_idx_l1_active==0||sh.num_ref_idx_l1_active>3||!sh.st_rps.pos.iter().any(|&(d,used)|d>0&&used){return Err(unsupported("HEVC pyramid B needs forward reference"))}
+    if weighted {
+        let t=sh.pred_weight.as_ref().ok_or_else(||bad("HEVC pyramid weight table absent"))?;
+        if t.l0.len()!=sh.num_ref_idx_l0_active as usize||t.l1.len()!=sh.num_ref_idx_l1_active as usize||t.luma_log2_weight_denom>7||t.chroma_log2_weight_denom>7{return Err(bad("HEVC pyramid weight table scope"));}
+    }else if sh.pred_weight.is_some(){return Err(unsupported("HEVC unweighted pyramid profile"));}
     Ok((units,None))
 }
-struct FactoryImpl(MemoryBudget,PixelId);
-struct Session{shape:VideoShape,budget:MemoryBudget,decoder:Decoder,header:Option<Header>,origin:Option<(StreamId,Epoch,i64)>,sent:usize,emitted:usize,pending:std::collections::VecDeque<Frame>,end:bool,failed:bool}
+struct FactoryImpl(MemoryBudget,PixelId,bool);
+struct Session{shape:VideoShape,weighted:bool,budget:MemoryBudget,decoder:Decoder,header:Option<Header>,origin:Option<(StreamId,Epoch,i64)>,sent:usize,emitted:usize,pending:std::collections::VecDeque<Frame>,end:bool,failed:bool}
 impl Session{
-    fn new(shape:VideoShape,budget:MemoryBudget)->Self{Self{shape,budget,decoder:Decoder::new(),header:None,origin:None,sent:0,emitted:0,pending:Default::default(),end:false,failed:false}}
+    fn new(shape:VideoShape,budget:MemoryBudget,weighted:bool)->Self{Self{shape,weighted,budget,decoder:Decoder::new(),header:None,origin:None,sent:0,emitted:0,pending:Default::default(),end:false,failed:false}}
     fn harvest(&mut self,complete:usize)->Result<()>{
         let st=self.decoder.stats;
         if st.errors!=0||st.generated_refs!=0||st.incomplete_pictures!=0||st.skipped_rasl!=0||st.sei_mismatch!=0||st.slices!=self.sent as u64||st.pictures!=complete as u64{return Err(bad("HEVC B incomplete or concealed reconstruction"))}
@@ -106,8 +113,8 @@ impl Session{
 }
 fn guarded<T>(f:impl FnOnce()->Result<T>)->Result<T>{std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)).map_err(|_|bad("HEVC B backend panic"))?}
 impl DecodeFactory for FactoryImpl{
-    fn probe(&self,c:&OpenConfig)->Result<Support>{Ok(if shape_for(c,self.1).is_some(){Support::Supported}else{Support::Unsupported})}
-    fn open(&self,c:&OpenConfig)->Result<Box<DecodeBackend>>{Ok(Box::new(Session::new(shape_for(c,self.1).ok_or_else(||unsupported("HEVC B config"))?,self.0.clone())))}
+    fn probe(&self,c:&OpenConfig)->Result<Support>{Ok(if shape_for(c,self.1,self.2).is_some(){Support::Supported}else{Support::Unsupported})}
+    fn open(&self,c:&OpenConfig)->Result<Box<DecodeBackend>>{Ok(Box::new(Session::new(shape_for(c,self.1,self.2).ok_or_else(||unsupported("HEVC B config"))?,self.0.clone(),self.2)))}
 }
 impl CodecBackend<Packet,Frame> for Session{
     fn submit(&mut self,p:&Packet)->Result<SubmitStatus>{
@@ -122,7 +129,7 @@ impl CodecBackend<Packet,Frame> for Session{
             t.checked_sub(2).and_then(|x|x.checked_add(self.sent as i64))!=Some(dts.ticks())||pts.ticks().checked_add(1).is_none(){return Err(bad("HEVC B PTS/DTS cadence contradicts POC"))}
         let input=p.payload().as_slice();if input.len()>MAX_PACKET{return Err(limit("HEVC B packet cap"))}
         if 2*input.len()+16*self.shape.bytes()?+65536>self.budget.limit().saturating_sub(self.budget.used()){return Err(limit("HEVC B quota"))}
-        let (units,update)=guarded(||inspect(self.shape,input,self.sent,self.header.as_ref()))?;
+        let (units,update)=guarded(||inspect(self.shape,input,self.sent,self.header.as_ref(),self.weighted))?;
         self.failed=true;
         guarded(||{for nal in units{self.decoder.push_nal(nal,Some(pts.ticks())).map_err(|_|bad("HEVC B decode failed"))?;}Ok(())})?;
         if let Some(h)=update{self.header=Some(h)}
@@ -142,36 +149,37 @@ impl CodecBackend<Packet,Frame> for Session{
         if self.emitted!=self.sent{return Err(bad("HEVC B missing output on drain"))}
         self.end=true;self.failed=false;Ok(())
     }
-    fn discard(&mut self,_:Epoch)->Result<()>{*self=Session::new(self.shape,self.budget.clone());Ok(())}
+    fn discard(&mut self,_:Epoch)->Result<()>{*self=Session::new(self.shape,self.budget.clone(),self.weighted);Ok(())}
 }
 pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{
-    for (id,format) in [(ID,PixelId::Yuv420p8),(ID10,PixelId::Yuv420p10Le)]{
-    b.register(Capability::new(id.into(),"hevc".into(),vec![],MediaKind::Video,Operation::Decode,Provider::NativeRust,"0.7.3".into(),0,Availability::DeclaredAvailable)?,Factory::Decode(Box::new(FactoryImpl(budget.clone(),format))))?;
+    for (id,format,weighted) in [(ID,PixelId::Yuv420p8,false),(ID10,PixelId::Yuv420p10Le,false),(IDWP,PixelId::Yuv420p8,true),(IDWP10,PixelId::Yuv420p10Le,true)]{
+    b.register(Capability::new(id.into(),"hevc".into(),vec![],MediaKind::Video,Operation::Decode,Provider::NativeRust,"0.7.3".into(),0,Availability::DeclaredAvailable)?,Factory::Decode(Box::new(FactoryImpl(budget.clone(),format,weighted))))?;
     }
     Ok(())
 }
-fn fixture_config(shape:VideoShape)->Result<OpenConfig>{
+fn fixture_config(shape:VideoShape,weighted:bool)->Result<OpenConfig>{
     use fm_core::params::{CodecParams,CodedSize,VideoParams};
     use fm_core::provider::BackendPolicy;
     use fm_core::stream::StreamOptions;
     OpenConfig::new(fm_core::StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Video,"hevc",StreamOptions{
-        time_base:Some(clock()),params:Some(CodecParams{media:MediaParams::Video(VideoParams{coded:Some(CodedSize{width:shape.width,height:shape.height}),pixel_id:Some(shape.format),nominal_fps:FrameRate::new(25,1).ok()}),coding:CodingHints{profile:Some(ProfileId::Named(hint(shape.format).into())),..Default::default()}}),..Default::default()
+        time_base:Some(clock()),params:Some(CodecParams{media:MediaParams::Video(VideoParams{coded:Some(CodedSize{width:shape.width,height:shape.height}),pixel_id:Some(shape.format),nominal_fps:FrameRate::new(25,1).ok()}),coding:CodingHints{profile:Some(ProfileId::Named(hint(shape.format,weighted).into())),..Default::default()}}),..Default::default()
     })?,Direction::Decode,BackendPolicy::Exact(Provider::NativeRust),1)
 }
 /// Per decode-order packet record: PTS i64, DTS i64, key byte, u32 AU length,
 /// all big-endian. Output records: presentation PTS i64 + tight planar YUV420 (8-bit or LE10).
-pub fn fixture_decode(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>{fixture(PixelId::Yuv420p8,w,h,count,input)}
-pub fn fixture_decode_main10(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>{fixture(PixelId::Yuv420p10Le,w,h,count,input)}
-fn fixture(format:PixelId,w:u32,h:u32,count:usize,mut input:&[u8])->Result<Vec<u8>>{
+pub fn fixture_decode(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>{fixture(PixelId::Yuv420p8,w,h,count,input,false)}
+pub fn fixture_decode_main10(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>{fixture(PixelId::Yuv420p10Le,w,h,count,input,false)}
+pub fn fixture_decode_weighted(w:u32,h:u32,count:usize,input:&[u8],main10:bool)->Result<Vec<u8>>{fixture(if main10{PixelId::Yuv420p10Le}else{PixelId::Yuv420p8},w,h,count,input,true)}
+fn fixture(format:PixelId,w:u32,h:u32,count:usize,mut input:&[u8],weighted:bool)->Result<Vec<u8>>{
     use fm_core::codec::{Decoder as _,PushOutcome};
     use fm_core::provider::Instance;
     let shape=VideoShape{width:w,height:h,format};
     if !self::profile(shape)||!(9..=MAX_FRAMES).contains(&count)||(count-1)%8!=0{return Err(unsupported("HEVC B fixture profile/shape/count"));}
     let budget=MemoryBudget::new(16*1024*1024);
     let cat=crate::catalog(&budget)?;
-    let c=fixture_config(shape)?;
+    let c=fixture_config(shape,weighted)?;
     let selected=cat.select(&c)?;
-    if selected.capability().id()!=if format==PixelId::Yuv420p10Le{ID10}else{ID}{return Err(internal("wrong HEVC B provider"));}
+    if selected.capability().id()!=id(format,weighted){return Err(internal("wrong HEVC B provider"));}
     let Instance::Decode(mut dec)=selected.open()?.instance else{return Err(internal("missing HEVC B decoder"));};
     let mut out=Vec::new();
     let mut frames=0usize;
@@ -208,14 +216,27 @@ fn fixture(format:PixelId,w:u32,h:u32,count:usize,mut input:&[u8])->Result<Vec<u
 mod pyramid_negotiation {
     use super::*;
     #[test]
+    fn weighted_gop8_pyramid_exact_provider_and_reset(){
+        for format in [PixelId::Yuv420p8,PixelId::Yuv420p10Le] {
+            let shape=VideoShape{width:64,height:48,format};
+            let cfg=fixture_config(shape,true).unwrap();
+            let budget=MemoryBudget::new(1<<20);
+            let cat=crate::catalog(&budget).unwrap();
+            assert_eq!(cat.select(&cfg).unwrap().capability().id(),id(format,true));
+            assert!(shape_for(&cfg,format,false).is_none());
+            let mut d=Session::new(shape,budget,true);
+            d.discard(Epoch(1)).unwrap();assert!(d.weighted);
+        }
+    }
+    #[test]
     fn exact_pixel_and_named_hint_select_one_b_provider() {
         for (format, expected) in [(PixelId::Yuv420p8, ID), (PixelId::Yuv420p10Le, ID10)] {
             let shape = VideoShape { width: 64, height: 48, format };
-            let cfg = fixture_config(shape).unwrap();
+            let cfg = fixture_config(shape,false).unwrap();
             let cat = crate::catalog(&MemoryBudget::new(1 << 20)).unwrap();
             assert_eq!(cat.select(&cfg).unwrap().capability().id(), expected);
             let opposite = if format == PixelId::Yuv420p8 { PixelId::Yuv420p10Le } else { PixelId::Yuv420p8 };
-            assert!(shape_for(&cfg, opposite).is_none());
+            assert!(shape_for(&cfg, opposite,false).is_none());
         }
     }
 }

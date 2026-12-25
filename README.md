@@ -1153,3 +1153,16 @@ Core/prior MP4 clip unchanged. Linux debug/release each 746/746 Rust
 tests, 34,251/34,251 checks (12,484 grouped +21,767 expected rejects).
 Independent audit PASS. Full R03 OPEN.
 See [Wave77 report](docs/reports/R03_PREPARATION_77.md).
+
+### R03 mainstream and professional codec wave 78 (isolated)
+
+327 mapped FFmpeg codec directions / 467 native registered profiles
+(331 distinct directions including PSX, CSCD, VBLE and QOA native-only E),
+44 parser and 42 BSF. Sierra VMD audio and ATI VCR1 D (+2 mapped
+directions), append-only YUV410P8 core/rawvideo, Main/Main10 weighted
+GOP8 single-midpoint HEVC pyramid D, DTS24kHz quad/5.0 D/E, VC1
+Advanced Profile parser. Linux debug/release each 751/751 Rust tests,
+34,859/34,859 checks (12,784 grouped +22,075 rejects), independent
+audit PASS. Core 238, R02 63, WAV43 and MP4 5+8 regression PASS
+in both modes; independent debug same. Full R03 OPEN.
+See [Wave78 report](docs/reports/R03_PREPARATION_78.md).

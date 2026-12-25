@@ -1,0 +1,2348 @@
+{
+  "profile": "Fraps raw v0 YUVJ420 BT709 and v1 bottom-up BGR24 D; CYUV signed/modular deltas YUV411P8 D",
+  "candidate": "ea288eac25f016ef2e5e624d550655fdeb9b6213f9344ec3468401b5f83e4510",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "positive": 54,
+  "reject_count": 243,
+  "cases": [
+    {
+      "codec": "fraps",
+      "version": 0,
+      "w": 8,
+      "h": 2,
+      "pattern": "gradient",
+      "packet_sha": "91db025074f30067440aeffb135dbe0b045c57421b37bde0ac9aeb8a46ab483e",
+      "raw_sha": "e2c2052624526e314eda0a2f21878ea07dc8e5efbf08e1f687782a51a0a17ebb"
+    },
+    {
+      "codec": "fraps",
+      "version": 0,
+      "w": 8,
+      "h": 2,
+      "pattern": "noise",
+      "packet_sha": "e95aa5c115106590b869efb40da83d7d6f061725ecc293c3f6be3c1ac50bf143",
+      "raw_sha": "bf0fc483f1b982d223b01d7fa89e7fc1c8595fbaa3d7d9c4456c3440bc6f0475"
+    },
+    {
+      "codec": "fraps",
+      "version": 0,
+      "w": 8,
+      "h": 2,
+      "pattern": "ends",
+      "packet_sha": "db93f76809a192c5b596583f459af15b6ad34cddb4c69f949d8b1914904decc8",
+      "raw_sha": "e72b690e1a819d8c482311a5c385988ec90fdf93d0ca4da39fb0aa9491052e16"
+    },
+    {
+      "codec": "fraps",
+      "version": 0,
+      "w": 16,
+      "h": 2,
+      "pattern": "gradient",
+      "packet_sha": "e74412147ece83ce8c706c39d7568ec9974fdb959557711b5bab1062288d622b",
+      "raw_sha": "bc21e88c6092fe7a286f429585a9bf24ad3d00e98229ec0b2421e334e9eeb80f"
+    },
+    {
+      "codec": "fraps",
+      "version": 0,
+      "w": 16,
+      "h": 2,
+      "pattern": "noise",
+      "packet_sha": "b4f4128eb9375366928dd9b1d75bbe037498e681a67530ee0d4c9b0255317a2b",
+      "raw_sha": "3e762633ee211dd5db5b75e1c963561c72ac30431f9d72f5a09d4cb32221935c"
+    },
+    {
+      "codec": "fraps",
+      "version": 0,
+      "w": 16,
+      "h": 2,
+      "pattern": "ends",
+      "packet_sha": "85067df1c3fcbaf8733ad02c1e4979c9ce3a26410eee8b68d575179d6964f7b1",
+      "raw_sha": "145d1195117cb1b444f72021ac42ade8cdecd411ecb3e381844c956e150f0a5e"
+    },
+    {
+      "codec": "fraps",
+      "version": 0,
+      "w": 8,
+      "h": 4,
+      "pattern": "gradient",
+      "packet_sha": "6fa33b2b78d5b7394f8301d63482977c9596c52c10f868c5fa0cadb4bfe56fa9",
+      "raw_sha": "bc21e88c6092fe7a286f429585a9bf24ad3d00e98229ec0b2421e334e9eeb80f"
+    },
+    {
+      "codec": "fraps",
+      "version": 0,
+      "w": 8,
+      "h": 4,
+      "pattern": "noise",
+      "packet_sha": "9c1a3d6e3d77cc428ad7ca56530168e3597fbf20bce888ca0c99b53c81ed1ca7",
+      "raw_sha": "3b30133b6dcad7387a3082b8568780ddc75d72f125b721b21b321746b2ac334f"
+    },
+    {
+      "codec": "fraps",
+      "version": 0,
+      "w": 8,
+      "h": 4,
+      "pattern": "ends",
+      "packet_sha": "85067df1c3fcbaf8733ad02c1e4979c9ce3a26410eee8b68d575179d6964f7b1",
+      "raw_sha": "145d1195117cb1b444f72021ac42ade8cdecd411ecb3e381844c956e150f0a5e"
+    },
+    {
+      "codec": "fraps",
+      "version": 0,
+      "w": 24,
+      "h": 6,
+      "pattern": "gradient",
+      "packet_sha": "91d48e74d1868b2bcd0e0e8cefa18cc1fbc1b3050bdf05424f923a640c8be384",
+      "raw_sha": "6fd47a70c9ba702f210656b3329258ba054d73b2c0fc9fb1e177db8e2ee27b3b"
+    },
+    {
+      "codec": "fraps",
+      "version": 0,
+      "w": 24,
+      "h": 6,
+      "pattern": "noise",
+      "packet_sha": "8d1c241ba7954929c911adcc3c601ffb44e3f70a8bfb878a28f8a796c5d03e7c",
+      "raw_sha": "1c929971f6cf31b3d620f7434f691519cfe2eaf6b23933b55f9279ed2efce6c6"
+    },
+    {
+      "codec": "fraps",
+      "version": 0,
+      "w": 24,
+      "h": 6,
+      "pattern": "ends",
+      "packet_sha": "33d1f107917ccb32382deab1c89af0ac86ea0dc513be41967c422066033d83d3",
+      "raw_sha": "a60f46c4175f0907e44b1efaca1c1807ec4da8e6c07a37f15c3c0e9973bd7ac5"
+    },
+    {
+      "codec": "fraps",
+      "version": 0,
+      "w": 320,
+      "h": 240,
+      "pattern": "gradient",
+      "packet_sha": "3f24d07238abd2028b2fc1037306cc90de56323a4d9436b3bf20fde940bc8879",
+      "raw_sha": "5c44797458701957d116bf2ca4f516fd493249295fd6ee1e4e6a39408684e486"
+    },
+    {
+      "codec": "fraps",
+      "version": 0,
+      "w": 320,
+      "h": 240,
+      "pattern": "noise",
+      "packet_sha": "0c9595916e17a2e9fa4daff12e5c305c2c7e846ac021ae7551a93e5d4b14f6ce",
+      "raw_sha": "cbfdb7d3623022febdd78918becb74d6be31a9b6bd814b9cb406eae09261425c"
+    },
+    {
+      "codec": "fraps",
+      "version": 0,
+      "w": 320,
+      "h": 240,
+      "pattern": "ends",
+      "packet_sha": "e671595b3628891360cdf9ae277faf4fe2dfcd5e25a9e314802b42c7802763e0",
+      "raw_sha": "5b14c7f7eb4d62c0c9abe07712dcadc61442a53ceee387147c7e7417df4de93b"
+    },
+    {
+      "codec": "fraps",
+      "version": 0,
+      "w": 1920,
+      "h": 4,
+      "pattern": "gradient",
+      "packet_sha": "b58a17a8efd0e4dc4e9317bc08fd817e5ca0457dead6d31615149450bd1208d5",
+      "raw_sha": "0eb97ad4aa8e7c1c6aa68cdc9b37c6d50b8233d44ad8e54b5c10c723c5eba8f5"
+    },
+    {
+      "codec": "fraps",
+      "version": 0,
+      "w": 1920,
+      "h": 4,
+      "pattern": "noise",
+      "packet_sha": "b89af68d14baf1166f0e79b1d326e8e713f5ba844bf7c22edc166ace7aae657a",
+      "raw_sha": "5154917ed2db03eb5f4cadf80cea4f9a119c5e87d87e2fd8b83d1d20ce855c5c"
+    },
+    {
+      "codec": "fraps",
+      "version": 0,
+      "w": 1920,
+      "h": 4,
+      "pattern": "ends",
+      "packet_sha": "f4e139bf10c8653051c892a90395908a7fdd448d8974e97dfb451b688873c012",
+      "raw_sha": "99603fe14aacd80af19058364abe2eea0301b7f8371fe81c58e950d2a3fdbe1f"
+    },
+    {
+      "codec": "fraps",
+      "version": 1,
+      "w": 1,
+      "h": 1,
+      "pattern": "gradient",
+      "packet_sha": "7a11e20a97e0117dfa9786956ca4087d657eecfca916a7059206a0cd898c0cb2",
+      "raw_sha": "782d07837fe8c6fc7570d2fc1d0a4ffd0a5a02dd82cc0b3b636d7e59b01818c3"
+    },
+    {
+      "codec": "fraps",
+      "version": 1,
+      "w": 1,
+      "h": 1,
+      "pattern": "noise",
+      "packet_sha": "205a03ce61f63d3b2cdc327106ace56ee6830e186ee3d6bdeb82c0832fd70533",
+      "raw_sha": "542b3f0e8bfb0df9577a0586f36c96fdb888d50977c0620840b5ad1e618c36a0"
+    },
+    {
+      "codec": "fraps",
+      "version": 1,
+      "w": 1,
+      "h": 1,
+      "pattern": "ends",
+      "packet_sha": "01023dd0e0dc6dafb910663bb42d965e19e45bc2ce1b2af5e7e246fad7f14410",
+      "raw_sha": "5a4619fe8105da7516b3f3e4e8f79e47c542b20e615aa49aab8be3dfb5990215"
+    },
+    {
+      "codec": "fraps",
+      "version": 1,
+      "w": 3,
+      "h": 7,
+      "pattern": "gradient",
+      "packet_sha": "10f81281ff8980f1a344b1190b32b07b3e143f6cfd59c63f2a259dec0ce6ed7e",
+      "raw_sha": "9d1bf94173ac3e355a1413502ff77f47e039d87bc17e3ca66b5fe6d252bf2aad"
+    },
+    {
+      "codec": "fraps",
+      "version": 1,
+      "w": 3,
+      "h": 7,
+      "pattern": "noise",
+      "packet_sha": "1dd6d92b5fd220c9c1a1f4b1e5903ed8aebd1f13a7909354c4f8a5bb21131f65",
+      "raw_sha": "25b99fc9d8d0a3286c680d3319034bb01eebf3844cf5f4cfc449f3735468168f"
+    },
+    {
+      "codec": "fraps",
+      "version": 1,
+      "w": 3,
+      "h": 7,
+      "pattern": "ends",
+      "packet_sha": "f7df7041978e54fb29f89f6d99e4cb62e2129a2af61f10fadf1192f6146e3a43",
+      "raw_sha": "a925674c1b462e63b9543be0276f36bded84e198e9a3ed54b97170614eca49a9"
+    },
+    {
+      "codec": "fraps",
+      "version": 1,
+      "w": 8,
+      "h": 1,
+      "pattern": "gradient",
+      "packet_sha": "f1f45bceb1c833125f2629c9d2abca23468953eb3b8c02e39e511099912e0d7f",
+      "raw_sha": "e2c2052624526e314eda0a2f21878ea07dc8e5efbf08e1f687782a51a0a17ebb"
+    },
+    {
+      "codec": "fraps",
+      "version": 1,
+      "w": 8,
+      "h": 1,
+      "pattern": "noise",
+      "packet_sha": "b92608b1cdefc4a573ea59754d2e9dda96d912ec84dc691bc67f0374d24ad605",
+      "raw_sha": "5ad5f76398b1e73b2c4ef10dccbc580b601b5862079b6435b51c6b0a94e26a89"
+    },
+    {
+      "codec": "fraps",
+      "version": 1,
+      "w": 8,
+      "h": 1,
+      "pattern": "ends",
+      "packet_sha": "2e79fa973be2e4335bba8f6270eb0259693143c0dd2a170c47a000a77d6dfed1",
+      "raw_sha": "e72b690e1a819d8c482311a5c385988ec90fdf93d0ca4da39fb0aa9491052e16"
+    },
+    {
+      "codec": "fraps",
+      "version": 1,
+      "w": 16,
+      "h": 6,
+      "pattern": "gradient",
+      "packet_sha": "c1b673543042d24473d2358774cfb9419e397cca8f72b322e93a180b18a618b3",
+      "raw_sha": "8910fa70b67dd61f3dfbccc4cca269b821d165e68daee1a69778dbc441a4b513"
+    },
+    {
+      "codec": "fraps",
+      "version": 1,
+      "w": 16,
+      "h": 6,
+      "pattern": "noise",
+      "packet_sha": "5907b822e86b1bc7bcaab953f9c65a907dfca09d40febd99835d8235327af306",
+      "raw_sha": "26c0ed10fc6e19bb6eb5d6a2b84d6528ff7b5d0b987156da6d2ba38406d7d083"
+    },
+    {
+      "codec": "fraps",
+      "version": 1,
+      "w": 16,
+      "h": 6,
+      "pattern": "ends",
+      "packet_sha": "0c240b4285f05717367b5e42b7d072230283147b7737a083272b42323e946a91",
+      "raw_sha": "544901c56d3c5dcc0ec0d3beed9d60c44a09d44748e45d98ad37b40e92a0c692"
+    },
+    {
+      "codec": "fraps",
+      "version": 1,
+      "w": 320,
+      "h": 240,
+      "pattern": "gradient",
+      "packet_sha": "aee75d99f6dc62a7b3546e51c693a973fe1c01b538279e3c4baa3e574c79dd18",
+      "raw_sha": "9b9dbece6427862e51376f743833d5da982a3806c82f6637db3d89977bc9c152"
+    },
+    {
+      "codec": "fraps",
+      "version": 1,
+      "w": 320,
+      "h": 240,
+      "pattern": "noise",
+      "packet_sha": "dd6ca34c02a9b59020451250f2bc6c12fea588be6ae9eb08b90036b95fa85aea",
+      "raw_sha": "718122eb1ec271e67b25990b16f4a3135deae355b5c7e0906f5fe4358b71d4dd"
+    },
+    {
+      "codec": "fraps",
+      "version": 1,
+      "w": 320,
+      "h": 240,
+      "pattern": "ends",
+      "packet_sha": "4b2ad00ee554448115b8ec5478afce1bb0b7ee283d4b9a542c11511628b2cbbb",
+      "raw_sha": "b228bd85544f4885e6e1176a791e0c5129fa88e9dbfc031712625a40cc37b852"
+    },
+    {
+      "codec": "fraps",
+      "version": 1,
+      "w": 1920,
+      "h": 4,
+      "pattern": "gradient",
+      "packet_sha": "14f885e1c30376ce2950d9fe9877025964b9becd51de109585b44baa9d45ca74",
+      "raw_sha": "91d15bd221da4f8549da4a0af5eae57309c4d69f0c72f62a11fbccbb81e72477"
+    },
+    {
+      "codec": "fraps",
+      "version": 1,
+      "w": 1920,
+      "h": 4,
+      "pattern": "noise",
+      "packet_sha": "d4e4d4651ad455d0dc45228e477a4295f755cb32ff27f289e28d58fd826eb62d",
+      "raw_sha": "b60876b5fbf68c84bf9fe306cb9d825fed08ba866af84bf29da374fa00ad90f0"
+    },
+    {
+      "codec": "fraps",
+      "version": 1,
+      "w": 1920,
+      "h": 4,
+      "pattern": "ends",
+      "packet_sha": "81fca32af5c9f859932b6fcf7ab2977b78ca2f99c585e3e8b1f50060b84e4d89",
+      "raw_sha": "384acf372f2904d5d5f33484af890032d06dd17364d12ae5c7b60143b28f7035"
+    },
+    {
+      "codec": "cyuv",
+      "w": 4,
+      "h": 1,
+      "pattern": "gradient",
+      "packet_sha": "3309847cee454b4f99dcfe8fdc5511a7ba168ce0b6e5684ef73f9030d009b8b5",
+      "raw_sha": "63217980d74d022caf80ef5b4ff13b18e24d3d6f418f2e21c2dbaf128cd3be33"
+    },
+    {
+      "codec": "cyuv",
+      "w": 4,
+      "h": 1,
+      "pattern": "noise",
+      "packet_sha": "2f59c63dfb09eee48a47534e2b5c098b8610a0599a0d48fb3658fb1a66875323",
+      "raw_sha": "c6ddba7218c52e3a28a5b4a9d0a6da1ff3ac7c15bdcca0ab89ece49dc895fd97"
+    },
+    {
+      "codec": "cyuv",
+      "w": 4,
+      "h": 1,
+      "pattern": "wrap",
+      "packet_sha": "9e29d7591e92f23e8f1c1c7d5648c92bf4ae2881068b0db477c3e642f9a41198",
+      "raw_sha": "72351280ac307bba1f4cb4d6057b8859520f52bea9cddcc4cb5d8cd6e3a73c0e"
+    },
+    {
+      "codec": "cyuv",
+      "w": 8,
+      "h": 1,
+      "pattern": "gradient",
+      "packet_sha": "675f28acc0b90a72d1c3a570fe83ac565555db358cf01826dc8eefb2bf7ca0f3",
+      "raw_sha": "4b4214f9b176d116e93e1e95a54897ab7eb2da41cd8bdea83001bb37bb0b47a2"
+    },
+    {
+      "codec": "cyuv",
+      "w": 8,
+      "h": 1,
+      "pattern": "noise",
+      "packet_sha": "9cb707cf68140addb9d7f29c3a2822745ea9e8fb576f139f4af5f7db3c98236f",
+      "raw_sha": "319c46978723d416c6f39ed5202dd9dd43b6303ab97594f9f98d9d86804fec57"
+    },
+    {
+      "codec": "cyuv",
+      "w": 8,
+      "h": 1,
+      "pattern": "wrap",
+      "packet_sha": "023fcea0894e2301dc0063fb865728046b7b4233ca9574b38a8ea19cc9732655",
+      "raw_sha": "8b5dc7a2aeffc2a5e0e1dd3cd52f7ba6279938a11c6557bc15f0e017e1fb3348"
+    },
+    {
+      "codec": "cyuv",
+      "w": 12,
+      "h": 3,
+      "pattern": "gradient",
+      "packet_sha": "182ab56f7739e43cee0b9ba1e92c4b2a81b088705516a5243910159744f21be9",
+      "raw_sha": "6262b33516050b338e0253a9a675abe15cbf03aacdd160a9f33d54aac8f155b1"
+    },
+    {
+      "codec": "cyuv",
+      "w": 12,
+      "h": 3,
+      "pattern": "noise",
+      "packet_sha": "05abf3ffc05637212711364b60a9cf8f4a6f659d2482c0f2f3e46a8586a96a84",
+      "raw_sha": "a03c50cf7192ec1f9395ca755e34ac49dd45f7dcfb3567ac677fa08771d14218"
+    },
+    {
+      "codec": "cyuv",
+      "w": 12,
+      "h": 3,
+      "pattern": "wrap",
+      "packet_sha": "682cb133abc7cce32ec515bfbbd6f8d9b36e74d8f5a9a3d93a51b105935f68da",
+      "raw_sha": "bb1a261e8b363fa18bad2e5dfd0c7cfc5ee4f97b9183355560601f42b891f8ef"
+    },
+    {
+      "codec": "cyuv",
+      "w": 16,
+      "h": 8,
+      "pattern": "gradient",
+      "packet_sha": "66f952a83339274eb287b64ef7b028d88915ac6df06a183f7c0436fa2b25107b",
+      "raw_sha": "4239563eda6fe4e9d8f0eb7e20bb48c233b955a80a9f1d9524e8d65179b8661e"
+    },
+    {
+      "codec": "cyuv",
+      "w": 16,
+      "h": 8,
+      "pattern": "noise",
+      "packet_sha": "3e4d37fff7f0370199b127eba839d80dd1b6f18565623e89d6c9a8423f99a27d",
+      "raw_sha": "bfe2bd1f103c5c26972b39ba6a8cbc0e93ce7cfcd9bc36583b1b3f9bddfd440c"
+    },
+    {
+      "codec": "cyuv",
+      "w": 16,
+      "h": 8,
+      "pattern": "wrap",
+      "packet_sha": "0abe84b2f40308eb2c4449ca634c71b66700ea6c6be7ec5e0fc3a201dd842cb8",
+      "raw_sha": "34c3625a985bdd5ed6426cbcaae8d19590665f7ffa2b9789737a6f32f5ab48fe"
+    },
+    {
+      "codec": "cyuv",
+      "w": 320,
+      "h": 240,
+      "pattern": "gradient",
+      "packet_sha": "3ece0c0ba293e2954598a0eb07e7cfa4d398d813f15ea2d97350b3914eb95006",
+      "raw_sha": "889c156dd0dfd20913c0c866f2c372c8d666d5dba67005ef20dc5454057e7865"
+    },
+    {
+      "codec": "cyuv",
+      "w": 320,
+      "h": 240,
+      "pattern": "noise",
+      "packet_sha": "dd8d6b00f7d2e0afdd1ec6ad07dc088ddcadf78a3e8fa328b5666f7b963aad5f",
+      "raw_sha": "f7f0d12802ae31d0213feabcb66bcf5a6022dc1f7fa0cf8508127726b1f6ba19"
+    },
+    {
+      "codec": "cyuv",
+      "w": 320,
+      "h": 240,
+      "pattern": "wrap",
+      "packet_sha": "6c845ad9c4ea841dc9ee74180c15366b75ebfe8ac5dd7678ccbefc7d1c7255a4",
+      "raw_sha": "cf3827653c7cb1b324e289ce0922d10e1d3e83eaff83cd86ec594c90b5487c46"
+    },
+    {
+      "codec": "cyuv",
+      "w": 1920,
+      "h": 5,
+      "pattern": "gradient",
+      "packet_sha": "55d2a4f2bd308c2fd0db748cc5774a5aa5ea462c4ca07199471b736ae43dc381",
+      "raw_sha": "ca6388d1299001a2879a1a4b3c491aef5de7a7861f939ae4f18d9b8c855bb429"
+    },
+    {
+      "codec": "cyuv",
+      "w": 1920,
+      "h": 5,
+      "pattern": "noise",
+      "packet_sha": "6d517bc64137f8a4622d853e899c6f3fa4be98a998809eddfde5e09aa6624604",
+      "raw_sha": "a8a1da02dcc77f512792654420336b42e9a340f98859100dcee7aae89d5e10c8"
+    },
+    {
+      "codec": "cyuv",
+      "w": 1920,
+      "h": 5,
+      "pattern": "wrap",
+      "packet_sha": "e62e9ebe8d61b491d9d16c0362307c842f661e0f17de7ee882b0db47a39987e1",
+      "raw_sha": "4fe0d68e716892e24d7a5a5e6d43781384ff477f9a3325fff1b2e43e2f197632"
+    }
+  ],
+  "rejected": [
+    [
+      "fraps",
+      0,
+      8,
+      2,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "fraps",
+      0,
+      8,
+      2,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "fraps",
+      0,
+      8,
+      2,
+      "gradient",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      0,
+      8,
+      2,
+      "gradient",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      0,
+      8,
+      2,
+      "gradient",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      0,
+      8,
+      2,
+      "noise",
+      "truncated"
+    ],
+    [
+      "fraps",
+      0,
+      8,
+      2,
+      "noise",
+      "trailing"
+    ],
+    [
+      "fraps",
+      0,
+      8,
+      2,
+      "noise",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      0,
+      8,
+      2,
+      "noise",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      0,
+      8,
+      2,
+      "noise",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      0,
+      8,
+      2,
+      "ends",
+      "truncated"
+    ],
+    [
+      "fraps",
+      0,
+      8,
+      2,
+      "ends",
+      "trailing"
+    ],
+    [
+      "fraps",
+      0,
+      8,
+      2,
+      "ends",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      0,
+      8,
+      2,
+      "ends",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      0,
+      8,
+      2,
+      "ends",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      0,
+      16,
+      2,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "fraps",
+      0,
+      16,
+      2,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "fraps",
+      0,
+      16,
+      2,
+      "gradient",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      0,
+      16,
+      2,
+      "gradient",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      0,
+      16,
+      2,
+      "gradient",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      0,
+      16,
+      2,
+      "noise",
+      "truncated"
+    ],
+    [
+      "fraps",
+      0,
+      16,
+      2,
+      "noise",
+      "trailing"
+    ],
+    [
+      "fraps",
+      0,
+      16,
+      2,
+      "noise",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      0,
+      16,
+      2,
+      "noise",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      0,
+      16,
+      2,
+      "noise",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      0,
+      16,
+      2,
+      "ends",
+      "truncated"
+    ],
+    [
+      "fraps",
+      0,
+      16,
+      2,
+      "ends",
+      "trailing"
+    ],
+    [
+      "fraps",
+      0,
+      16,
+      2,
+      "ends",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      0,
+      16,
+      2,
+      "ends",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      0,
+      16,
+      2,
+      "ends",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      0,
+      8,
+      4,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "fraps",
+      0,
+      8,
+      4,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "fraps",
+      0,
+      8,
+      4,
+      "gradient",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      0,
+      8,
+      4,
+      "gradient",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      0,
+      8,
+      4,
+      "gradient",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      0,
+      8,
+      4,
+      "noise",
+      "truncated"
+    ],
+    [
+      "fraps",
+      0,
+      8,
+      4,
+      "noise",
+      "trailing"
+    ],
+    [
+      "fraps",
+      0,
+      8,
+      4,
+      "noise",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      0,
+      8,
+      4,
+      "noise",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      0,
+      8,
+      4,
+      "noise",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      0,
+      8,
+      4,
+      "ends",
+      "truncated"
+    ],
+    [
+      "fraps",
+      0,
+      8,
+      4,
+      "ends",
+      "trailing"
+    ],
+    [
+      "fraps",
+      0,
+      8,
+      4,
+      "ends",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      0,
+      8,
+      4,
+      "ends",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      0,
+      8,
+      4,
+      "ends",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      0,
+      24,
+      6,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "fraps",
+      0,
+      24,
+      6,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "fraps",
+      0,
+      24,
+      6,
+      "gradient",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      0,
+      24,
+      6,
+      "gradient",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      0,
+      24,
+      6,
+      "gradient",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      0,
+      24,
+      6,
+      "noise",
+      "truncated"
+    ],
+    [
+      "fraps",
+      0,
+      24,
+      6,
+      "noise",
+      "trailing"
+    ],
+    [
+      "fraps",
+      0,
+      24,
+      6,
+      "noise",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      0,
+      24,
+      6,
+      "noise",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      0,
+      24,
+      6,
+      "noise",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      0,
+      24,
+      6,
+      "ends",
+      "truncated"
+    ],
+    [
+      "fraps",
+      0,
+      24,
+      6,
+      "ends",
+      "trailing"
+    ],
+    [
+      "fraps",
+      0,
+      24,
+      6,
+      "ends",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      0,
+      24,
+      6,
+      "ends",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      0,
+      24,
+      6,
+      "ends",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      0,
+      320,
+      240,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "fraps",
+      0,
+      320,
+      240,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "fraps",
+      0,
+      320,
+      240,
+      "gradient",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      0,
+      320,
+      240,
+      "gradient",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      0,
+      320,
+      240,
+      "gradient",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      0,
+      320,
+      240,
+      "noise",
+      "truncated"
+    ],
+    [
+      "fraps",
+      0,
+      320,
+      240,
+      "noise",
+      "trailing"
+    ],
+    [
+      "fraps",
+      0,
+      320,
+      240,
+      "noise",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      0,
+      320,
+      240,
+      "noise",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      0,
+      320,
+      240,
+      "noise",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      0,
+      320,
+      240,
+      "ends",
+      "truncated"
+    ],
+    [
+      "fraps",
+      0,
+      320,
+      240,
+      "ends",
+      "trailing"
+    ],
+    [
+      "fraps",
+      0,
+      320,
+      240,
+      "ends",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      0,
+      320,
+      240,
+      "ends",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      0,
+      320,
+      240,
+      "ends",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      0,
+      1920,
+      4,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "fraps",
+      0,
+      1920,
+      4,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "fraps",
+      0,
+      1920,
+      4,
+      "gradient",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      0,
+      1920,
+      4,
+      "gradient",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      0,
+      1920,
+      4,
+      "gradient",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      0,
+      1920,
+      4,
+      "noise",
+      "truncated"
+    ],
+    [
+      "fraps",
+      0,
+      1920,
+      4,
+      "noise",
+      "trailing"
+    ],
+    [
+      "fraps",
+      0,
+      1920,
+      4,
+      "noise",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      0,
+      1920,
+      4,
+      "noise",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      0,
+      1920,
+      4,
+      "noise",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      0,
+      1920,
+      4,
+      "ends",
+      "truncated"
+    ],
+    [
+      "fraps",
+      0,
+      1920,
+      4,
+      "ends",
+      "trailing"
+    ],
+    [
+      "fraps",
+      0,
+      1920,
+      4,
+      "ends",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      0,
+      1920,
+      4,
+      "ends",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      0,
+      1920,
+      4,
+      "ends",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      1,
+      1,
+      1,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "fraps",
+      1,
+      1,
+      1,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "fraps",
+      1,
+      1,
+      1,
+      "gradient",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      1,
+      1,
+      1,
+      "gradient",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      1,
+      1,
+      1,
+      "gradient",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      1,
+      1,
+      1,
+      "noise",
+      "truncated"
+    ],
+    [
+      "fraps",
+      1,
+      1,
+      1,
+      "noise",
+      "trailing"
+    ],
+    [
+      "fraps",
+      1,
+      1,
+      1,
+      "noise",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      1,
+      1,
+      1,
+      "noise",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      1,
+      1,
+      1,
+      "noise",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      1,
+      1,
+      1,
+      "ends",
+      "truncated"
+    ],
+    [
+      "fraps",
+      1,
+      1,
+      1,
+      "ends",
+      "trailing"
+    ],
+    [
+      "fraps",
+      1,
+      1,
+      1,
+      "ends",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      1,
+      1,
+      1,
+      "ends",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      1,
+      1,
+      1,
+      "ends",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      1,
+      3,
+      7,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "fraps",
+      1,
+      3,
+      7,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "fraps",
+      1,
+      3,
+      7,
+      "gradient",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      1,
+      3,
+      7,
+      "gradient",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      1,
+      3,
+      7,
+      "gradient",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      1,
+      3,
+      7,
+      "noise",
+      "truncated"
+    ],
+    [
+      "fraps",
+      1,
+      3,
+      7,
+      "noise",
+      "trailing"
+    ],
+    [
+      "fraps",
+      1,
+      3,
+      7,
+      "noise",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      1,
+      3,
+      7,
+      "noise",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      1,
+      3,
+      7,
+      "noise",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      1,
+      3,
+      7,
+      "ends",
+      "truncated"
+    ],
+    [
+      "fraps",
+      1,
+      3,
+      7,
+      "ends",
+      "trailing"
+    ],
+    [
+      "fraps",
+      1,
+      3,
+      7,
+      "ends",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      1,
+      3,
+      7,
+      "ends",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      1,
+      3,
+      7,
+      "ends",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      1,
+      8,
+      1,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "fraps",
+      1,
+      8,
+      1,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "fraps",
+      1,
+      8,
+      1,
+      "gradient",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      1,
+      8,
+      1,
+      "gradient",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      1,
+      8,
+      1,
+      "gradient",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      1,
+      8,
+      1,
+      "noise",
+      "truncated"
+    ],
+    [
+      "fraps",
+      1,
+      8,
+      1,
+      "noise",
+      "trailing"
+    ],
+    [
+      "fraps",
+      1,
+      8,
+      1,
+      "noise",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      1,
+      8,
+      1,
+      "noise",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      1,
+      8,
+      1,
+      "noise",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      1,
+      8,
+      1,
+      "ends",
+      "truncated"
+    ],
+    [
+      "fraps",
+      1,
+      8,
+      1,
+      "ends",
+      "trailing"
+    ],
+    [
+      "fraps",
+      1,
+      8,
+      1,
+      "ends",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      1,
+      8,
+      1,
+      "ends",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      1,
+      8,
+      1,
+      "ends",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      1,
+      16,
+      6,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "fraps",
+      1,
+      16,
+      6,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "fraps",
+      1,
+      16,
+      6,
+      "gradient",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      1,
+      16,
+      6,
+      "gradient",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      1,
+      16,
+      6,
+      "gradient",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      1,
+      16,
+      6,
+      "noise",
+      "truncated"
+    ],
+    [
+      "fraps",
+      1,
+      16,
+      6,
+      "noise",
+      "trailing"
+    ],
+    [
+      "fraps",
+      1,
+      16,
+      6,
+      "noise",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      1,
+      16,
+      6,
+      "noise",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      1,
+      16,
+      6,
+      "noise",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      1,
+      16,
+      6,
+      "ends",
+      "truncated"
+    ],
+    [
+      "fraps",
+      1,
+      16,
+      6,
+      "ends",
+      "trailing"
+    ],
+    [
+      "fraps",
+      1,
+      16,
+      6,
+      "ends",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      1,
+      16,
+      6,
+      "ends",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      1,
+      16,
+      6,
+      "ends",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      1,
+      320,
+      240,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "fraps",
+      1,
+      320,
+      240,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "fraps",
+      1,
+      320,
+      240,
+      "gradient",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      1,
+      320,
+      240,
+      "gradient",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      1,
+      320,
+      240,
+      "gradient",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      1,
+      320,
+      240,
+      "noise",
+      "truncated"
+    ],
+    [
+      "fraps",
+      1,
+      320,
+      240,
+      "noise",
+      "trailing"
+    ],
+    [
+      "fraps",
+      1,
+      320,
+      240,
+      "noise",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      1,
+      320,
+      240,
+      "noise",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      1,
+      320,
+      240,
+      "noise",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      1,
+      320,
+      240,
+      "ends",
+      "truncated"
+    ],
+    [
+      "fraps",
+      1,
+      320,
+      240,
+      "ends",
+      "trailing"
+    ],
+    [
+      "fraps",
+      1,
+      320,
+      240,
+      "ends",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      1,
+      320,
+      240,
+      "ends",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      1,
+      320,
+      240,
+      "ends",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      1,
+      1920,
+      4,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "fraps",
+      1,
+      1920,
+      4,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "fraps",
+      1,
+      1920,
+      4,
+      "gradient",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      1,
+      1920,
+      4,
+      "gradient",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      1,
+      1920,
+      4,
+      "gradient",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      1,
+      1920,
+      4,
+      "noise",
+      "truncated"
+    ],
+    [
+      "fraps",
+      1,
+      1920,
+      4,
+      "noise",
+      "trailing"
+    ],
+    [
+      "fraps",
+      1,
+      1920,
+      4,
+      "noise",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      1,
+      1920,
+      4,
+      "noise",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      1,
+      1920,
+      4,
+      "noise",
+      "reserved flags"
+    ],
+    [
+      "fraps",
+      1,
+      1920,
+      4,
+      "ends",
+      "truncated"
+    ],
+    [
+      "fraps",
+      1,
+      1920,
+      4,
+      "ends",
+      "trailing"
+    ],
+    [
+      "fraps",
+      1,
+      1920,
+      4,
+      "ends",
+      "wrong version"
+    ],
+    [
+      "fraps",
+      1,
+      1920,
+      4,
+      "ends",
+      "unsupported version"
+    ],
+    [
+      "fraps",
+      1,
+      1920,
+      4,
+      "ends",
+      "reserved flags"
+    ],
+    [
+      "cyuv",
+      4,
+      1,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "cyuv",
+      4,
+      1,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "cyuv",
+      4,
+      1,
+      "gradient",
+      "missing table"
+    ],
+    [
+      "cyuv",
+      4,
+      1,
+      "noise",
+      "truncated"
+    ],
+    [
+      "cyuv",
+      4,
+      1,
+      "noise",
+      "trailing"
+    ],
+    [
+      "cyuv",
+      4,
+      1,
+      "noise",
+      "missing table"
+    ],
+    [
+      "cyuv",
+      4,
+      1,
+      "wrap",
+      "truncated"
+    ],
+    [
+      "cyuv",
+      4,
+      1,
+      "wrap",
+      "trailing"
+    ],
+    [
+      "cyuv",
+      4,
+      1,
+      "wrap",
+      "missing table"
+    ],
+    [
+      "cyuv",
+      8,
+      1,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "cyuv",
+      8,
+      1,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "cyuv",
+      8,
+      1,
+      "gradient",
+      "missing table"
+    ],
+    [
+      "cyuv",
+      8,
+      1,
+      "noise",
+      "truncated"
+    ],
+    [
+      "cyuv",
+      8,
+      1,
+      "noise",
+      "trailing"
+    ],
+    [
+      "cyuv",
+      8,
+      1,
+      "noise",
+      "missing table"
+    ],
+    [
+      "cyuv",
+      8,
+      1,
+      "wrap",
+      "truncated"
+    ],
+    [
+      "cyuv",
+      8,
+      1,
+      "wrap",
+      "trailing"
+    ],
+    [
+      "cyuv",
+      8,
+      1,
+      "wrap",
+      "missing table"
+    ],
+    [
+      "cyuv",
+      12,
+      3,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "cyuv",
+      12,
+      3,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "cyuv",
+      12,
+      3,
+      "gradient",
+      "missing table"
+    ],
+    [
+      "cyuv",
+      12,
+      3,
+      "noise",
+      "truncated"
+    ],
+    [
+      "cyuv",
+      12,
+      3,
+      "noise",
+      "trailing"
+    ],
+    [
+      "cyuv",
+      12,
+      3,
+      "noise",
+      "missing table"
+    ],
+    [
+      "cyuv",
+      12,
+      3,
+      "wrap",
+      "truncated"
+    ],
+    [
+      "cyuv",
+      12,
+      3,
+      "wrap",
+      "trailing"
+    ],
+    [
+      "cyuv",
+      12,
+      3,
+      "wrap",
+      "missing table"
+    ],
+    [
+      "cyuv",
+      16,
+      8,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "cyuv",
+      16,
+      8,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "cyuv",
+      16,
+      8,
+      "gradient",
+      "missing table"
+    ],
+    [
+      "cyuv",
+      16,
+      8,
+      "noise",
+      "truncated"
+    ],
+    [
+      "cyuv",
+      16,
+      8,
+      "noise",
+      "trailing"
+    ],
+    [
+      "cyuv",
+      16,
+      8,
+      "noise",
+      "missing table"
+    ],
+    [
+      "cyuv",
+      16,
+      8,
+      "wrap",
+      "truncated"
+    ],
+    [
+      "cyuv",
+      16,
+      8,
+      "wrap",
+      "trailing"
+    ],
+    [
+      "cyuv",
+      16,
+      8,
+      "wrap",
+      "missing table"
+    ],
+    [
+      "cyuv",
+      320,
+      240,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "cyuv",
+      320,
+      240,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "cyuv",
+      320,
+      240,
+      "gradient",
+      "missing table"
+    ],
+    [
+      "cyuv",
+      320,
+      240,
+      "noise",
+      "truncated"
+    ],
+    [
+      "cyuv",
+      320,
+      240,
+      "noise",
+      "trailing"
+    ],
+    [
+      "cyuv",
+      320,
+      240,
+      "noise",
+      "missing table"
+    ],
+    [
+      "cyuv",
+      320,
+      240,
+      "wrap",
+      "truncated"
+    ],
+    [
+      "cyuv",
+      320,
+      240,
+      "wrap",
+      "trailing"
+    ],
+    [
+      "cyuv",
+      320,
+      240,
+      "wrap",
+      "missing table"
+    ],
+    [
+      "cyuv",
+      1920,
+      5,
+      "gradient",
+      "truncated"
+    ],
+    [
+      "cyuv",
+      1920,
+      5,
+      "gradient",
+      "trailing"
+    ],
+    [
+      "cyuv",
+      1920,
+      5,
+      "gradient",
+      "missing table"
+    ],
+    [
+      "cyuv",
+      1920,
+      5,
+      "noise",
+      "truncated"
+    ],
+    [
+      "cyuv",
+      1920,
+      5,
+      "noise",
+      "trailing"
+    ],
+    [
+      "cyuv",
+      1920,
+      5,
+      "noise",
+      "missing table"
+    ],
+    [
+      "cyuv",
+      1920,
+      5,
+      "wrap",
+      "truncated"
+    ],
+    [
+      "cyuv",
+      1920,
+      5,
+      "wrap",
+      "trailing"
+    ],
+    [
+      "cyuv",
+      1920,
+      5,
+      "wrap",
+      "missing table"
+    ],
+    [
+      "fraps",
+      4,
+      4,
+      "yuv420p"
+    ],
+    [
+      "fraps",
+      8,
+      3,
+      "yuv420p"
+    ],
+    [
+      "fraps",
+      4,
+      4,
+      "rgb24"
+    ],
+    [
+      "cyuv",
+      3,
+      2,
+      "yuv411p"
+    ],
+    [
+      "cyuv",
+      4,
+      2,
+      "yuv420p"
+    ],
+    [
+      "cyuv",
+      0,
+      1,
+      "yuv411p"
+    ],
+    [
+      "cyuv",
+      4097,
+      1,
+      "yuv411p"
+    ],
+    [
+      "fraps",
+      "no encoder claim"
+    ],
+    [
+      "cyuv",
+      "no encoder claim"
+    ]
+  ]
+}

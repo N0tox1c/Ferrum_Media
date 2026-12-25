@@ -1,0 +1,178 @@
+{
+  "profile": "ATI VCR1 independent YUV410P8 modulo-256 delta table and four-line groups; exact packet geometry, rawvideo layout regression",
+  "positive": 24,
+  "reject_count": 144,
+  "cases": [
+    {
+      "w": 8,
+      "h": 4,
+      "pattern": "zero",
+      "packet": "a71c9561854184f88ead74979514e698a85cd44172442742c9d3664a9ed8a211",
+      "raw": "3134b7a559e22c6008fd21f7801d585672374dd4fd37eff4937f657dd286bfab"
+    },
+    {
+      "w": 8,
+      "h": 4,
+      "pattern": "ramp",
+      "packet": "cccb6249119247bf7d6fadd831a92a8731162aed5ad9cbd0479354572d5f7171",
+      "raw": "0e181c5b99e238f6eea0cc84c488a624ada921296a1915c46461adaded243680"
+    },
+    {
+      "w": 8,
+      "h": 4,
+      "pattern": "wrap",
+      "packet": "de01acc1065596c14a78552c174a04289118503d93c14e232612492784e88c2c",
+      "raw": "5089d197ca636ef327a4b1160b79bb464691ac64b917c6b94c1f2ab4f63929e9"
+    },
+    {
+      "w": 8,
+      "h": 4,
+      "pattern": "noise",
+      "packet": "9cd4f7b4822b254dd5be28c0f51d72ed5380f1fa2f7f35dfff1fc97876dfe219",
+      "raw": "e6ed06dca35a65c2a6be48dad02f3de5de6d4565b7dcbdcc600a2f143923ae3d"
+    },
+    {
+      "w": 16,
+      "h": 8,
+      "pattern": "zero",
+      "packet": "83877fd22127ccbea7a763a0dfe7f3f5935b9fa10bdb933a3df97c09561e87bf",
+      "raw": "fd5c1ddb73eee9f339abd3b33dcab9ee10937ebb1f5125bde28951ea12e91ff4"
+    },
+    {
+      "w": 16,
+      "h": 8,
+      "pattern": "ramp",
+      "packet": "a2d76f61487659451689b50e1d504ce44bdb46dc3d166dcfd09a9ca03ef60ae8",
+      "raw": "e66c0e1e7a63764351249e0b30a8fb923186d156a9ceb241c5bb05753be35e4b"
+    },
+    {
+      "w": 16,
+      "h": 8,
+      "pattern": "wrap",
+      "packet": "f7017aa22996ce13b24a329b813c93696ea14c6cba2ec17ccfee76c1be4e405f",
+      "raw": "11f8ae14894895a225b5126acdacab880ef03259f86f340554e1ca3c6d170bfa"
+    },
+    {
+      "w": 16,
+      "h": 8,
+      "pattern": "noise",
+      "packet": "e2abfd2ab24c7dc45ee625da5e227ce5a54b92ddeb2c4c423abb15d024e40408",
+      "raw": "c330b979ae223c4d92ee5b297f5c880a823fa258a899dccd6b125444632af874"
+    },
+    {
+      "w": 24,
+      "h": 12,
+      "pattern": "zero",
+      "packet": "ec2d07952d107bfbe6c3daaa3ce459c3cbc220d4beb2180f52e6aca2dedfb51d",
+      "raw": "8f7b04d9ec44c2300149d24e267e9718ec2755a0791df9c688a120148db712d6"
+    },
+    {
+      "w": 24,
+      "h": 12,
+      "pattern": "ramp",
+      "packet": "fb6a336887e7e1614291ce2f830a9ec438fe83e7f1b61b3dc0190505d80da011",
+      "raw": "e4c35edf6dc5bcb0e7dc055e5cfb89afd9eb6a4ad68bd5c9be796bc0326e4181"
+    },
+    {
+      "w": 24,
+      "h": 12,
+      "pattern": "wrap",
+      "packet": "f600fd34c181ff6ca54be769e56711e99439c55fe38dccdd23fa8d2fd2e99155",
+      "raw": "f56e6c286b3766ba0817339ed07bf7c8f1d22b6e5366106b19c2fdc447ebf1db"
+    },
+    {
+      "w": 24,
+      "h": 12,
+      "pattern": "noise",
+      "packet": "eb95ff1359f83948a232f1f0b0477f5739d6e10f90fe77026acb4d8e0e09e487",
+      "raw": "670941b118e85e054fe149f4c0c81b6b6276675755408e790a689b15feb19ed0"
+    },
+    {
+      "w": 64,
+      "h": 4,
+      "pattern": "zero",
+      "packet": "0ac839831f15d43cf000cf7e91c6e12ae169188dadd1cc92623aca68ac26f01a",
+      "raw": "c46d2afbb0964a54e7f14baa4fa321b5dbf68e4ceefca815d318d29e740a364d"
+    },
+    {
+      "w": 64,
+      "h": 4,
+      "pattern": "ramp",
+      "packet": "36e37d295462d23639ebc5b91fe7a50d370d41a17aaf13cc2f0fcc9edee577b1",
+      "raw": "89010e1c97ae99e4c39157fbd473e5b8d6d1681b33b909a745d7ca1d66a9af9c"
+    },
+    {
+      "w": 64,
+      "h": 4,
+      "pattern": "wrap",
+      "packet": "8d34ee0f8597e38f70840b72400c65d6a7fef9a4540d0e88b7d4887ea716888d",
+      "raw": "5f397dae179e80887385adb834ab2ee35f0a514c703f9f3421245a2c0e4cdd85"
+    },
+    {
+      "w": 64,
+      "h": 4,
+      "pattern": "noise",
+      "packet": "f0d61b7f8c484bc30dff3a78455bb11c0e898deb08f7f31c1789bb53a805477f",
+      "raw": "cf12e640cfbf5e713332f61ea4e9c9a604a988812f13d014228cd73bbe8f5667"
+    },
+    {
+      "w": 320,
+      "h": 240,
+      "pattern": "zero",
+      "packet": "8e6abfebd09020225ef0078a4214778a9592cabe3db091659855806da304abb0",
+      "raw": "ab70b2b61931b0bb71f5dc80752e4700d41c17ecf787baf2d3ffd500d66ecba7"
+    },
+    {
+      "w": 320,
+      "h": 240,
+      "pattern": "ramp",
+      "packet": "676b01169e8509c87080088801023faa5af2718dccc254904ee8d5d18d0f1ecc",
+      "raw": "6094a15aeb6d3f446dce6edfad47fc33c51647e86076a7c59e8b28fdf3f08c4e"
+    },
+    {
+      "w": 320,
+      "h": 240,
+      "pattern": "wrap",
+      "packet": "ef21fbee304f1801dcda62ef11d22c63eb3a778b77fd19f78c7312dab40d8e94",
+      "raw": "f5a3321526451b0c96fa259a4aa712f45b1f098ca513a900b91a040894f6da11"
+    },
+    {
+      "w": 320,
+      "h": 240,
+      "pattern": "noise",
+      "packet": "81308e7dc4539e4abeb5a9c13c3ed3fc1e8ca4bb480cefc84bdc294a2e83352b",
+      "raw": "c6b87e4e345cd02a3a7c138076551ac92823382ba90f24e464ab4a992b89dbe2"
+    },
+    {
+      "w": 720,
+      "h": 480,
+      "pattern": "zero",
+      "packet": "777a258cea6da16300a00998282d469b866f5b98e278088a553f5913b4541620",
+      "raw": "054a9bb9019fead1825107fcb5ad35079d0369915ea63cf4cd45ed44916b0d1b"
+    },
+    {
+      "w": 720,
+      "h": 480,
+      "pattern": "ramp",
+      "packet": "f08ccb5b06acd7d307be88f604b5f1ffd96ca4a51df367f74b962ffbba772b1d",
+      "raw": "272a03191e4d568ddc581242e718187463df6be80c679528eb6fa81c8b9f9f3d"
+    },
+    {
+      "w": 720,
+      "h": 480,
+      "pattern": "wrap",
+      "packet": "2b081098db6822665a77b6eb45d53bdcf5519c9bfbfa67bbe0772e435156c24b",
+      "raw": "38ddb0347bb07aba02bc657070f14ca731b8d8fcc276bf1fd18630bf73ff4dcf"
+    },
+    {
+      "w": 720,
+      "h": 480,
+      "pattern": "noise",
+      "packet": "aabdb3baa45aad2e271b91293249b7a089339465d787848e4d7c9a3085d27863",
+      "raw": "0c044c16ec1579b8843341977a0fec5031a7a079f0c7a0a23fc3df506c565867"
+    }
+  ],
+  "candidate": "4037761cfc4fb7bea1e3c42e4bf4af94f4d0f5433a130a783fd9b9b0659a1456",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154"
+}
