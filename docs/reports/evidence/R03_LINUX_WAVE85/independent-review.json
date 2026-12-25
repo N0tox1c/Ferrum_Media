@@ -1,0 +1,787 @@
+{
+  "verdict": "PASS_BOUNDED_LINUX_SCOPE",
+  "release_r03": "OPEN",
+  "tests": 795,
+  "checkers": 191,
+  "counts": {
+    "aac_encode10": [
+      5,
+      4
+    ],
+    "aac_latm60": [
+      144,
+      78
+    ],
+    "aac_lfe_encode70": [
+      36,
+      42
+    ],
+    "aac_lfe_encode71": [
+      120,
+      160
+    ],
+    "aac_lowrates54": [
+      42,
+      5
+    ],
+    "aac_pns68": [
+      32,
+      105
+    ],
+    "aac_pns72": [
+      96,
+      290
+    ],
+    "aac_rates52": [
+      16,
+      5
+    ],
+    "aac_surround65": [
+      9,
+      27
+    ],
+    "aac_surround66": [
+      36,
+      96
+    ],
+    "aac_surround67": [
+      150,
+      502
+    ],
+    "aac_surround_encode69": [
+      36,
+      54
+    ],
+    "aac_surround_encode71": [
+      120,
+      210
+    ],
+    "aac_wave07_only": [
+      3,
+      0
+    ],
+    "aasc74": [
+      35,
+      210
+    ],
+    "adpcm_agm75": [
+      70,
+      15
+    ],
+    "adpcm_ima_moflex75": [
+      60,
+      17
+    ],
+    "adpcm_ima_mtf72": [
+      48,
+      8
+    ],
+    "adpcm_ima_rad74": [
+      70,
+      15
+    ],
+    "adpcm_ima_xbox77": [
+      80,
+      15
+    ],
+    "adpcm_mtaf80": [
+      24,
+      16
+    ],
+    "adpcm_xmd74": [
+      60,
+      13
+    ],
+    "adx_parser70": [
+      84,
+      60
+    ],
+    "amr_parser63": [
+      48,
+      60
+    ],
+    "anm83": [
+      48,
+      583
+    ],
+    "audio_parser84": [
+      310,
+      156
+    ],
+    "av1_hierarchical_gop16_83": [
+      9,
+      39
+    ],
+    "av1_hierarchical_gop16_84": [
+      18,
+      87
+    ],
+    "av1_hierarchical_gop32_85": [
+      8,
+      51
+    ],
+    "avs_parser79": [
+      420,
+      102
+    ],
+    "bluray_pcm62": [
+      48,
+      150
+    ],
+    "bluray_surround65": [
+      132,
+      420
+    ],
+    "bmp_parser69": [
+      312,
+      57
+    ],
+    "bmv_audio76": [
+      7,
+      14
+    ],
+    "cbd2_57": [
+      60,
+      48
+    ],
+    "cc436m65": [
+      32,
+      26
+    ],
+    "cdxl76": [
+      110,
+      1160
+    ],
+    "cljr_encode55": [
+      29,
+      60
+    ],
+    "cscd60": [
+      20,
+      104
+    ],
+    "cscd_encode62": [
+      12,
+      39
+    ],
+    "cscd_temporal61": [
+      12,
+      96
+    ],
+    "dca_core58": [
+      24,
+      78
+    ],
+    "derf_58": [
+      12,
+      8
+    ],
+    "dirac_parser64": [
+      60,
+      48
+    ],
+    "dnxhd_parser61": [
+      50,
+      26
+    ],
+    "dolby12": [
+      16,
+      2
+    ],
+    "dolby_30_40_73": [
+      48,
+      240
+    ],
+    "dolby_back76": [
+      48,
+      240
+    ],
+    "dolby_cadence64": [
+      12,
+      48
+    ],
+    "dolby_encode_rates59": [
+      24,
+      96
+    ],
+    "dolby_lfe_decode75": [
+      56,
+      284
+    ],
+    "dolby_rates58": [
+      16,
+      80
+    ],
+    "dolby_surround60": [
+      16,
+      80
+    ],
+    "dolby_surround_encode74": [
+      5,
+      35
+    ],
+    "dolby_surround_rates61": [
+      28,
+      140
+    ],
+    "dovi_split75": [
+      48,
+      26
+    ],
+    "dsd84": [
+      72,
+      12
+    ],
+    "dsicinaudio76": [
+      12,
+      11
+    ],
+    "dts28": [
+      6,
+      5
+    ],
+    "dts2pts81": [
+      27,
+      12
+    ],
+    "dts_50_decode73": [
+      4,
+      6
+    ],
+    "dts_alt_lfe81": [
+      45,
+      84
+    ],
+    "dts_clock85": [
+      156,
+      330
+    ],
+    "dts_encode29": [
+      8,
+      6
+    ],
+    "dts_lfe62": [
+      8,
+      12
+    ],
+    "dts_lfe_decode77": [
+      4,
+      6
+    ],
+    "dts_lfe_encode79": [
+      12,
+      18
+    ],
+    "dts_parser25": [
+      45,
+      8
+    ],
+    "dts_quad57": [
+      5,
+      7
+    ],
+    "dts_rates55": [
+      20,
+      28
+    ],
+    "dts_rd_encode80": [
+      12,
+      19
+    ],
+    "dts_surround56": [
+      10,
+      14
+    ],
+    "dts_surround_encode77": [
+      17,
+      35
+    ],
+    "dts_surround_encode78": [
+      10,
+      19
+    ],
+    "dv_marker68": [
+      96,
+      20
+    ],
+    "dvaudio83": [
+      25,
+      21
+    ],
+    "dvd20_pcm64": [
+      20,
+      60
+    ],
+    "dvd_pcm63": [
+      40,
+      116
+    ],
+    "dvda_pcm79": [
+      120,
+      20
+    ],
+    "eac3_core57": [
+      12,
+      72
+    ],
+    "eac3_parser13": [
+      6,
+      3
+    ],
+    "ffv1_parser74": [
+      60,
+      12
+    ],
+    "flic75": [
+      77,
+      595
+    ],
+    "fraps_huff63": [
+      60,
+      364
+    ],
+    "g723_parser70": [
+      84,
+      21
+    ],
+    "g729_parser74": [
+      112,
+      22
+    ],
+    "gif_parser66": [
+      72,
+      48
+    ],
+    "gremlin_66": [
+      12,
+      20
+    ],
+    "h264_b26": [
+      4,
+      28
+    ],
+    "h264_b2_decode60": [
+      8,
+      72
+    ],
+    "h264_b4_decode67": [
+      8,
+      80
+    ],
+    "h264_b4_implicit68": [
+      8,
+      80
+    ],
+    "h264_b4_weighted_pb69": [
+      8,
+      88
+    ],
+    "h264_b_encode56": [
+      4,
+      8
+    ],
+    "h264_bpyramid_normal74": [
+      8,
+      88
+    ],
+    "h264_bpyramid_sliding73": [
+      8,
+      104
+    ],
+    "h264_bpyramid_strict70": [
+      8,
+      80
+    ],
+    "h264_bpyramid_weighted75": [
+      8,
+      96
+    ],
+    "h264_cabac13": [
+      6,
+      0
+    ],
+    "h264_decode09": [
+      4,
+      0
+    ],
+    "h264_encode09": [
+      7,
+      4
+    ],
+    "h264_high_b2_gop58": [
+      4,
+      14
+    ],
+    "h264_high_bpyramid72": [
+      6,
+      34
+    ],
+    "h264_high_encode55": [
+      4,
+      6
+    ],
+    "h264_main_b2_encode57": [
+      4,
+      8
+    ],
+    "h264_main_b2_gop59": [
+      5,
+      25
+    ],
+    "h264_main_bpyramid71": [
+      5,
+      25
+    ],
+    "h264_pps76": [
+      21,
+      10
+    ],
+    "h264_sequence11": [
+      4,
+      6
+    ],
+    "h264_sequence_decode12": [
+      6,
+      24
+    ],
+    "hap68": [
+      32,
+      160
+    ],
+    "hap_encode69": [
+      32,
+      68
+    ],
+    "hapq_decode70": [
+      60,
+      384
+    ],
+    "hapq_encode71": [
+      60,
+      127
+    ],
+    "hapqa67": [
+      72,
+      38
+    ],
+    "hcom85": [
+      40,
+      25
+    ],
+    "hdr_jxl_parser77": [
+      175,
+      60
+    ],
+    "hevc_main10_weighted76": [
+      3,
+      33
+    ],
+    "hevc_rext64": [
+      10,
+      13
+    ],
+    "hevc_rext_decode65": [
+      15,
+      18
+    ],
+    "hevc_rext_layout66": [
+      30,
+      29
+    ],
+    "hevc_rext_pyramid81": [
+      12,
+      144
+    ],
+    "hevc_rext_pyramid82": [
+      12,
+      172
+    ],
+    "hevc_weighted_pyramid77": [
+      6,
+      60
+    ],
+    "hevc_weighted_pyramid878": [
+      8,
+      80
+    ],
+    "image_parser71": [
+      189,
+      66
+    ],
+    "imx82": [
+      60,
+      484
+    ],
+    "interplay_dpcm59": [
+      12,
+      13
+    ],
+    "jpegxs_parser80": [
+      216,
+      42
+    ],
+    "legacy_video56": [
+      54,
+      243
+    ],
+    "m10177": [
+      84,
+      504
+    ],
+    "mp3_32k53": [
+      6,
+      6
+    ],
+    "mp3_44100_63": [
+      8,
+      6
+    ],
+    "mp3_encode10": [
+      6,
+      6
+    ],
+    "msbc83": [
+      4,
+      16
+    ],
+    "noise73": [
+      73,
+      10
+    ],
+    "pcm_legacy_float73": [
+      80,
+      22
+    ],
+    "pcm_lxf67": [
+      30,
+      6
+    ],
+    "pcm_sga67": [
+      32,
+      6
+    ],
+    "pcm_vidc82": [
+      8,
+      6
+    ],
+    "png_index19": [
+      8,
+      4
+    ],
+    "png_parser59": [
+      144,
+      54
+    ],
+    "qdraw79": [
+      36,
+      252
+    ],
+    "qoa68": [
+      56,
+      13
+    ],
+    "qoa_encode69": [
+      72,
+      7
+    ],
+    "qpeg84": [
+      48,
+      535
+    ],
+    "qt8bps72": [
+      42,
+      252
+    ],
+    "qtrle_catalog58": [
+      8,
+      56
+    ],
+    "qtrle_encode59": [
+      8,
+      27
+    ],
+    "qtrle_temporal57": [
+      8,
+      56
+    ],
+    "raster_parser72": [
+      741,
+      87
+    ],
+    "roq80": [
+      40,
+      106
+    ],
+    "roq81": [
+      48,
+      207
+    ],
+    "sbc81": [
+      60,
+      18
+    ],
+    "sbc82": [
+      767,
+      270
+    ],
+    "sbc83": [
+      401,
+      145
+    ],
+    "sbc84": [
+      397,
+      145
+    ],
+    "sgirle73": [
+      24,
+      144
+    ],
+    "showinfo83": [
+      40,
+      14
+    ],
+    "side_data73": [
+      12,
+      5
+    ],
+    "sol_61": [
+      62,
+      22
+    ],
+    "trace_headers85": [
+      36,
+      21
+    ],
+    "truehd_core80": [
+      30,
+      12
+    ],
+    "vble64": [
+      24,
+      125
+    ],
+    "vc1_parser78": [
+      210,
+      51
+    ],
+    "vc2_12bit67": [
+      42,
+      180
+    ],
+    "vc2_hq65": [
+      40,
+      241
+    ],
+    "vc2_hq_encode66": [
+      24,
+      61
+    ],
+    "vcr178": [
+      24,
+      144
+    ],
+    "vmd_audio78": [
+      48,
+      14
+    ],
+    "vmnc85": [
+      50,
+      585
+    ],
+    "vp8_altref_decode63": [
+      7,
+      63
+    ],
+    "vp8_altref_encode62": [
+      7,
+      14
+    ],
+    "vp8_sequence13": [
+      5,
+      15
+    ],
+    "vp8_sequence27": [
+      4,
+      4
+    ],
+    "vp9_adaptive_altref80": [
+      10,
+      7
+    ],
+    "vp9_altref_encode61": [
+      7,
+      7
+    ],
+    "vp9_altref_group8_79": [
+      9,
+      7
+    ],
+    "vp9_raw_reorder82": [
+      10,
+      13
+    ],
+    "vp9_sequence12": [
+      9,
+      4
+    ],
+    "vp9_temporal_decode32": [
+      3,
+      9
+    ],
+    "wady_60": [
+      24,
+      16
+    ],
+    "wave03": [
+      12,
+      0
+    ],
+    "wave08_qtrle": [
+      8,
+      0
+    ],
+    "webp09": [
+      10,
+      0
+    ],
+    "webp_lossy13": [
+      6,
+      18
+    ],
+    "webp_parser62": [
+      72,
+      42
+    ],
+    "ws_snd1_71": [
+      18,
+      15
+    ],
+    "xan_dpcm70": [
+      28,
+      12
+    ],
+    "xbm_parser85": [
+      96,
+      48
+    ],
+    "y411_54": [
+      43,
+      114
+    ]
+  },
+  "positive_groups": 10258,
+  "expected_rejects": 16644,
+  "new_checkers": 6,
+  "new_counts": [
+    386,
+    1060
+  ],
+  "candidate_sha256": "c9e13b4c801146f840d1cceb5b448a931b478cfbed618f7ff955c2576783a69e",
+  "manifest_sha256": "8cb16a0d1316d2947fe7d0f24bb1fe81230467d9d52c1616052aafb32af5425d",
+  "manifest_paths": 8361,
+  "catalogs_exact": true,
+  "registered_codec_profiles": 521,
+  "registered_parser_profiles": 49,
+  "registered_bsf_profiles": 48,
+  "provenance": "124 locked registry packages, 14 pristine upstream patch admissions, 236 exclusions. No dependency/version/vendor or patch changes; exact historical lock and prior provenance chain, Windows MP4 79-path qualified manifest unchanged."
+}

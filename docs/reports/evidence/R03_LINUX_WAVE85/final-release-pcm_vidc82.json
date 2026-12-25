@@ -1,0 +1,93 @@
+{
+  "profile": "VIDC S16LE mono/stereo nearest magnitude encoder; external decoder cross-read only, FFmpeg encoder bytes not equivalent",
+  "candidate": "8350f454dde74e27f2d1725d3e9660d33233bfa9edf815a539eb1d4bf06321a6",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "cases": [
+    {
+      "rate": 8000,
+      "channels": 1,
+      "lanes": 65536,
+      "blocks": 32,
+      "max_abs": 644,
+      "encoded_sha": "dd51ee2a98761b0a39ddf4639d20347d0e4646c8343ccc6e84d30b5375db3502",
+      "decoded_sha": "67db7e02615b356ea3f0503793743131940ccd3d356aa93146757be6dda459b2"
+    },
+    {
+      "rate": 8000,
+      "channels": 2,
+      "lanes": 65536,
+      "blocks": 32,
+      "max_abs": 644,
+      "encoded_sha": "dd51ee2a98761b0a39ddf4639d20347d0e4646c8343ccc6e84d30b5375db3502",
+      "decoded_sha": "67db7e02615b356ea3f0503793743131940ccd3d356aa93146757be6dda459b2"
+    },
+    {
+      "rate": 44100,
+      "channels": 1,
+      "lanes": 65536,
+      "blocks": 32,
+      "max_abs": 644,
+      "encoded_sha": "dd51ee2a98761b0a39ddf4639d20347d0e4646c8343ccc6e84d30b5375db3502",
+      "decoded_sha": "67db7e02615b356ea3f0503793743131940ccd3d356aa93146757be6dda459b2"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "lanes": 65536,
+      "blocks": 32,
+      "max_abs": 644,
+      "encoded_sha": "dd51ee2a98761b0a39ddf4639d20347d0e4646c8343ccc6e84d30b5375db3502",
+      "decoded_sha": "67db7e02615b356ea3f0503793743131940ccd3d356aa93146757be6dda459b2"
+    },
+    {
+      "rate": 48000,
+      "channels": 1,
+      "lanes": 65536,
+      "blocks": 32,
+      "max_abs": 644,
+      "encoded_sha": "dd51ee2a98761b0a39ddf4639d20347d0e4646c8343ccc6e84d30b5375db3502",
+      "decoded_sha": "67db7e02615b356ea3f0503793743131940ccd3d356aa93146757be6dda459b2"
+    },
+    {
+      "rate": 48000,
+      "channels": 2,
+      "lanes": 65536,
+      "blocks": 32,
+      "max_abs": 644,
+      "encoded_sha": "dd51ee2a98761b0a39ddf4639d20347d0e4646c8343ccc6e84d30b5375db3502",
+      "decoded_sha": "67db7e02615b356ea3f0503793743131940ccd3d356aa93146757be6dda459b2"
+    },
+    {
+      "rate": 96000,
+      "channels": 1,
+      "lanes": 65536,
+      "blocks": 32,
+      "max_abs": 644,
+      "encoded_sha": "dd51ee2a98761b0a39ddf4639d20347d0e4646c8343ccc6e84d30b5375db3502",
+      "decoded_sha": "67db7e02615b356ea3f0503793743131940ccd3d356aa93146757be6dda459b2"
+    },
+    {
+      "rate": 96000,
+      "channels": 2,
+      "lanes": 65536,
+      "blocks": 32,
+      "max_abs": 644,
+      "encoded_sha": "dd51ee2a98761b0a39ddf4639d20347d0e4646c8343ccc6e84d30b5375db3502",
+      "decoded_sha": "67db7e02615b356ea3f0503793743131940ccd3d356aa93146757be6dda459b2"
+    }
+  ],
+  "rejected": [
+    "empty",
+    "partial",
+    "partial-stereo",
+    "bad-ch",
+    "oversize",
+    "bad-rate"
+  ],
+  "ffmpeg_encoder_sentinel_hex": "00ff80",
+  "ffmpeg_encoder_reconstruction": [
+    0,
+    -32124,
+    1980
+  ]
+}

@@ -87,6 +87,27 @@ pub fn decode(bytes:&[u8],s:VideoShape)->Result<Vec<u8>>{
     if t.next().is_some(){return Err(bad())}
     Ok(out)
 }
+/// Validate the canonical literal grammar and exact raster byte count without
+/// allocating or reconstructing decoded pixels (for the streaming parser).
+pub(crate) fn inspect_literal85(bytes:&[u8])->Result<(u32,u32)>{
+    let mut t=Tokens::new(bytes);
+    t.take(b"#")?;t.take(b"define")?;
+    let p=prefix(t.next().ok_or_else(bad)?,b"_width")?;
+    let w=decimal(t.next().ok_or_else(bad)?)?;
+    t.take(b"#")?;t.take(b"define")?;
+    if prefix(t.next().ok_or_else(bad)?,b"_height")?!=p{return Err(bad())}
+    let h=decimal(t.next().ok_or_else(bad)?)?;
+    let (_,stride)=extent(VideoShape{width:w,height:h,format:PixelId::Gray8})?;
+    let count=stride*h as usize;
+    if bytes.len()>4096+count*16{return Err(alloc())}
+    t.take(b"static")?;t.take(b"unsigned")?;t.take(b"char")?;
+    if prefix(t.next().ok_or_else(bad)?,b"_bits")?!=p{return Err(bad())}
+    for v in [b"[".as_slice(),b"]",b"=",b"{"]{t.take(v)?;}
+    for i in 0..count{hex(t.next().ok_or_else(bad)?)?;if i+1<count{t.take(b",")?;}}
+    let next=t.next();if next==Some(b","){t.take(b"}")?;}else if next!=Some(b"}"){return Err(bad())}
+    t.take(b";")?;if t.next().is_some(){return Err(bad())}
+    Ok((w,h))
+}
 #[cfg(test)]
 mod tests{
     use super::*;

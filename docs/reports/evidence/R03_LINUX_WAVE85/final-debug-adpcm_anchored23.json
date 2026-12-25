@@ -1,0 +1,310 @@
+{
+  "profile": "elementary 4XM and Acorn mono/stereo",
+  "candidate": "1a47208e5dbb84b32f086c895fa899ed8e77d4202865855b80a16fdcfc4f66b4",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "codec": "adpcm_4xm",
+      "channels": 1,
+      "rate": 8000,
+      "predictor": 0,
+      "index": 0,
+      "frames": 512,
+      "pcm_sha256": "b054f762e293f37062c477740de5f18b55737f10937d8d1456bc0aa6a0229e5e"
+    },
+    {
+      "codec": "adpcm_4xm",
+      "channels": 1,
+      "rate": 8000,
+      "predictor": -32768,
+      "index": 88,
+      "frames": 120,
+      "pcm_sha256": "4e0014cc81170729fc33192de7b8156c956bd9998e98e98e40d524e06686a9cb"
+    },
+    {
+      "codec": "adpcm_4xm",
+      "channels": 1,
+      "rate": 8000,
+      "predictor": 32767,
+      "index": 88,
+      "frames": 120,
+      "pcm_sha256": "04242e4fd12f0f08513cf77d142dd74fa7b335bd321755146ea776bba862d879"
+    },
+    {
+      "codec": "adpcm_4xm",
+      "channels": 1,
+      "rate": 8000,
+      "predictor": -12345,
+      "index": 51,
+      "frames": 240,
+      "pcm_sha256": "950e78a8f4604a5a7b5bf335344aa7284665e7b2c5e27f1480de106d265e10b8"
+    },
+    {
+      "codec": "adpcm_4xm",
+      "channels": 1,
+      "rate": 44100,
+      "predictor": 0,
+      "index": 0,
+      "frames": 512,
+      "pcm_sha256": "b054f762e293f37062c477740de5f18b55737f10937d8d1456bc0aa6a0229e5e"
+    },
+    {
+      "codec": "adpcm_4xm",
+      "channels": 1,
+      "rate": 44100,
+      "predictor": -32768,
+      "index": 88,
+      "frames": 120,
+      "pcm_sha256": "4e0014cc81170729fc33192de7b8156c956bd9998e98e98e40d524e06686a9cb"
+    },
+    {
+      "codec": "adpcm_4xm",
+      "channels": 1,
+      "rate": 44100,
+      "predictor": 32767,
+      "index": 88,
+      "frames": 120,
+      "pcm_sha256": "04242e4fd12f0f08513cf77d142dd74fa7b335bd321755146ea776bba862d879"
+    },
+    {
+      "codec": "adpcm_4xm",
+      "channels": 1,
+      "rate": 44100,
+      "predictor": -12345,
+      "index": 51,
+      "frames": 240,
+      "pcm_sha256": "950e78a8f4604a5a7b5bf335344aa7284665e7b2c5e27f1480de106d265e10b8"
+    },
+    {
+      "codec": "adpcm_4xm",
+      "channels": 2,
+      "rate": 8000,
+      "predictor": 0,
+      "index": 0,
+      "frames": 256,
+      "pcm_sha256": "44bf66f63e320e78aa48d3d19e66f80157d5f0f1ce1bfe8506610048cee00093"
+    },
+    {
+      "codec": "adpcm_4xm",
+      "channels": 2,
+      "rate": 8000,
+      "predictor": -32768,
+      "index": 88,
+      "frames": 60,
+      "pcm_sha256": "e480719fadd99453ce76d6939be75ac4d07d9f293ea5a6fe403681b34b015b48"
+    },
+    {
+      "codec": "adpcm_4xm",
+      "channels": 2,
+      "rate": 8000,
+      "predictor": 32767,
+      "index": 88,
+      "frames": 60,
+      "pcm_sha256": "791874ef622bf4e3be02864916a661342bbc031101ad5a7e7bdcca457233adec"
+    },
+    {
+      "codec": "adpcm_4xm",
+      "channels": 2,
+      "rate": 8000,
+      "predictor": -12345,
+      "index": 51,
+      "frames": 120,
+      "pcm_sha256": "0687b45ce423bf4cc8813d4b9b29fb0b8dd8b40b92b5fbfb31c1874d74bb3fb8"
+    },
+    {
+      "codec": "adpcm_4xm",
+      "channels": 2,
+      "rate": 44100,
+      "predictor": 0,
+      "index": 0,
+      "frames": 256,
+      "pcm_sha256": "44bf66f63e320e78aa48d3d19e66f80157d5f0f1ce1bfe8506610048cee00093"
+    },
+    {
+      "codec": "adpcm_4xm",
+      "channels": 2,
+      "rate": 44100,
+      "predictor": -32768,
+      "index": 88,
+      "frames": 60,
+      "pcm_sha256": "e480719fadd99453ce76d6939be75ac4d07d9f293ea5a6fe403681b34b015b48"
+    },
+    {
+      "codec": "adpcm_4xm",
+      "channels": 2,
+      "rate": 44100,
+      "predictor": 32767,
+      "index": 88,
+      "frames": 60,
+      "pcm_sha256": "791874ef622bf4e3be02864916a661342bbc031101ad5a7e7bdcca457233adec"
+    },
+    {
+      "codec": "adpcm_4xm",
+      "channels": 2,
+      "rate": 44100,
+      "predictor": -12345,
+      "index": 51,
+      "frames": 120,
+      "pcm_sha256": "0687b45ce423bf4cc8813d4b9b29fb0b8dd8b40b92b5fbfb31c1874d74bb3fb8"
+    },
+    {
+      "codec": "adpcm_ima_acorn",
+      "channels": 1,
+      "rate": 8000,
+      "predictor": 0,
+      "index": 0,
+      "frames": 512,
+      "pcm_sha256": "abdf4676726156de0f1d1ade4af92df5490f761898971be04a172e93ee447f4d"
+    },
+    {
+      "codec": "adpcm_ima_acorn",
+      "channels": 1,
+      "rate": 8000,
+      "predictor": -32768,
+      "index": 88,
+      "frames": 120,
+      "pcm_sha256": "4e0014cc81170729fc33192de7b8156c956bd9998e98e98e40d524e06686a9cb"
+    },
+    {
+      "codec": "adpcm_ima_acorn",
+      "channels": 1,
+      "rate": 8000,
+      "predictor": 32767,
+      "index": 88,
+      "frames": 120,
+      "pcm_sha256": "04242e4fd12f0f08513cf77d142dd74fa7b335bd321755146ea776bba862d879"
+    },
+    {
+      "codec": "adpcm_ima_acorn",
+      "channels": 1,
+      "rate": 8000,
+      "predictor": -12345,
+      "index": 51,
+      "frames": 240,
+      "pcm_sha256": "2b810aa20bef436b7653fc7661d3e4a3285bb65881b833e656d892bb0797728a"
+    },
+    {
+      "codec": "adpcm_ima_acorn",
+      "channels": 1,
+      "rate": 44100,
+      "predictor": 0,
+      "index": 0,
+      "frames": 512,
+      "pcm_sha256": "abdf4676726156de0f1d1ade4af92df5490f761898971be04a172e93ee447f4d"
+    },
+    {
+      "codec": "adpcm_ima_acorn",
+      "channels": 1,
+      "rate": 44100,
+      "predictor": -32768,
+      "index": 88,
+      "frames": 120,
+      "pcm_sha256": "4e0014cc81170729fc33192de7b8156c956bd9998e98e98e40d524e06686a9cb"
+    },
+    {
+      "codec": "adpcm_ima_acorn",
+      "channels": 1,
+      "rate": 44100,
+      "predictor": 32767,
+      "index": 88,
+      "frames": 120,
+      "pcm_sha256": "04242e4fd12f0f08513cf77d142dd74fa7b335bd321755146ea776bba862d879"
+    },
+    {
+      "codec": "adpcm_ima_acorn",
+      "channels": 1,
+      "rate": 44100,
+      "predictor": -12345,
+      "index": 51,
+      "frames": 240,
+      "pcm_sha256": "2b810aa20bef436b7653fc7661d3e4a3285bb65881b833e656d892bb0797728a"
+    },
+    {
+      "codec": "adpcm_ima_acorn",
+      "channels": 2,
+      "rate": 8000,
+      "predictor": 0,
+      "index": 0,
+      "frames": 256,
+      "pcm_sha256": "cdab0273968c7da98f46147a6712a5f8743d8b0cac7b3161bb26c4eec98291b8"
+    },
+    {
+      "codec": "adpcm_ima_acorn",
+      "channels": 2,
+      "rate": 8000,
+      "predictor": -32768,
+      "index": 88,
+      "frames": 60,
+      "pcm_sha256": "c372930bc5120c7d3306bc06e84a9c912c10db1cf028b8e3c81d8b2806a73002"
+    },
+    {
+      "codec": "adpcm_ima_acorn",
+      "channels": 2,
+      "rate": 8000,
+      "predictor": 32767,
+      "index": 88,
+      "frames": 60,
+      "pcm_sha256": "64a47ca4531b83a6427d5116be11ba428d47c7bd6b6ece7fe69f4c0b923cec2c"
+    },
+    {
+      "codec": "adpcm_ima_acorn",
+      "channels": 2,
+      "rate": 8000,
+      "predictor": -12345,
+      "index": 51,
+      "frames": 120,
+      "pcm_sha256": "c7ab5c36eeb90dcc3d9f7ad7fe303403dd2600c102b066d15aef0df203db2822"
+    },
+    {
+      "codec": "adpcm_ima_acorn",
+      "channels": 2,
+      "rate": 44100,
+      "predictor": 0,
+      "index": 0,
+      "frames": 256,
+      "pcm_sha256": "cdab0273968c7da98f46147a6712a5f8743d8b0cac7b3161bb26c4eec98291b8"
+    },
+    {
+      "codec": "adpcm_ima_acorn",
+      "channels": 2,
+      "rate": 44100,
+      "predictor": -32768,
+      "index": 88,
+      "frames": 60,
+      "pcm_sha256": "c372930bc5120c7d3306bc06e84a9c912c10db1cf028b8e3c81d8b2806a73002"
+    },
+    {
+      "codec": "adpcm_ima_acorn",
+      "channels": 2,
+      "rate": 44100,
+      "predictor": 32767,
+      "index": 88,
+      "frames": 60,
+      "pcm_sha256": "64a47ca4531b83a6427d5116be11ba428d47c7bd6b6ece7fe69f4c0b923cec2c"
+    },
+    {
+      "codec": "adpcm_ima_acorn",
+      "channels": 2,
+      "rate": 44100,
+      "predictor": -12345,
+      "index": 51,
+      "frames": 120,
+      "pcm_sha256": "c7ab5c36eeb90dcc3d9f7ad7fe303403dd2600c102b066d15aef0df203db2822"
+    }
+  ],
+  "rejected": [
+    "adpcm_4xm:invalid_index",
+    "adpcm_4xm:high_index_byte",
+    "adpcm_4xm:no_nibbles",
+    "adpcm_4xm:packet_cap",
+    "adpcm_4xm:incomplete_stereo",
+    "adpcm_4xm:odd_stereo_payload",
+    "adpcm_ima_acorn:invalid_index",
+    "adpcm_ima_acorn:high_index_byte",
+    "adpcm_ima_acorn:no_nibbles",
+    "adpcm_ima_acorn:packet_cap",
+    "adpcm_ima_acorn:incomplete_stereo",
+    "adpcm_ima_acorn:odd_stereo_payload"
+  ]
+}

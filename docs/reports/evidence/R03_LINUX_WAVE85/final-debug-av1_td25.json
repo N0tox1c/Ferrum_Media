@@ -1,0 +1,274 @@
+{
+  "status": "PASS_BOUNDED",
+  "candidate_sha256": "1a47208e5dbb84b32f086c895fa899ed8e77d4202865855b80a16fdcfc4f66b4",
+  "reference_sha256": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "fixture_generator_sha256": "51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983",
+  "reference_version": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "passed": 24,
+  "cases": [
+    {
+      "size": [
+        16,
+        16
+      ],
+      "crf": 20,
+      "input_has_td": false,
+      "mode": "pass",
+      "output_bytes": 178,
+      "sha256": "1a607f620de9c5d4748f8ab47b66bdde74e3805cc063479700d298f469a7bada"
+    },
+    {
+      "size": [
+        16,
+        16
+      ],
+      "crf": 20,
+      "input_has_td": false,
+      "mode": "insert",
+      "output_bytes": 180,
+      "sha256": "faaa2c52c8528818c2484bdd526e477dd943f0dc1b96c3730c314c419791d94d"
+    },
+    {
+      "size": [
+        16,
+        16
+      ],
+      "crf": 20,
+      "input_has_td": false,
+      "mode": "remove",
+      "output_bytes": 178,
+      "sha256": "1a607f620de9c5d4748f8ab47b66bdde74e3805cc063479700d298f469a7bada"
+    },
+    {
+      "size": [
+        16,
+        16
+      ],
+      "crf": 20,
+      "input_has_td": true,
+      "mode": "pass",
+      "output_bytes": 180,
+      "sha256": "faaa2c52c8528818c2484bdd526e477dd943f0dc1b96c3730c314c419791d94d"
+    },
+    {
+      "size": [
+        16,
+        16
+      ],
+      "crf": 20,
+      "input_has_td": true,
+      "mode": "insert",
+      "output_bytes": 180,
+      "sha256": "faaa2c52c8528818c2484bdd526e477dd943f0dc1b96c3730c314c419791d94d"
+    },
+    {
+      "size": [
+        16,
+        16
+      ],
+      "crf": 20,
+      "input_has_td": true,
+      "mode": "remove",
+      "output_bytes": 178,
+      "sha256": "1a607f620de9c5d4748f8ab47b66bdde74e3805cc063479700d298f469a7bada"
+    },
+    {
+      "size": [
+        32,
+        32
+      ],
+      "crf": 28,
+      "input_has_td": false,
+      "mode": "pass",
+      "output_bytes": 201,
+      "sha256": "cc7f8cb6705a3cfc8eb49c9335b541e037704a80fc152d73b35f79b8f17ff227"
+    },
+    {
+      "size": [
+        32,
+        32
+      ],
+      "crf": 28,
+      "input_has_td": false,
+      "mode": "insert",
+      "output_bytes": 203,
+      "sha256": "080097d44c29e6c19b8fb445c644ffa7b7665418d2f96a1781a7e2ac815d00bf"
+    },
+    {
+      "size": [
+        32,
+        32
+      ],
+      "crf": 28,
+      "input_has_td": false,
+      "mode": "remove",
+      "output_bytes": 201,
+      "sha256": "cc7f8cb6705a3cfc8eb49c9335b541e037704a80fc152d73b35f79b8f17ff227"
+    },
+    {
+      "size": [
+        32,
+        32
+      ],
+      "crf": 28,
+      "input_has_td": true,
+      "mode": "pass",
+      "output_bytes": 203,
+      "sha256": "080097d44c29e6c19b8fb445c644ffa7b7665418d2f96a1781a7e2ac815d00bf"
+    },
+    {
+      "size": [
+        32,
+        32
+      ],
+      "crf": 28,
+      "input_has_td": true,
+      "mode": "insert",
+      "output_bytes": 203,
+      "sha256": "080097d44c29e6c19b8fb445c644ffa7b7665418d2f96a1781a7e2ac815d00bf"
+    },
+    {
+      "size": [
+        32,
+        32
+      ],
+      "crf": 28,
+      "input_has_td": true,
+      "mode": "remove",
+      "output_bytes": 201,
+      "sha256": "cc7f8cb6705a3cfc8eb49c9335b541e037704a80fc152d73b35f79b8f17ff227"
+    },
+    {
+      "size": [
+        64,
+        48
+      ],
+      "crf": 35,
+      "input_has_td": false,
+      "mode": "pass",
+      "output_bytes": 341,
+      "sha256": "388932dcc84729d7fee45e7afa2b4a92c78af67557fd0caee0288dcdb699ccfa"
+    },
+    {
+      "size": [
+        64,
+        48
+      ],
+      "crf": 35,
+      "input_has_td": false,
+      "mode": "insert",
+      "output_bytes": 343,
+      "sha256": "69fac93d1015853d231c004b66e2f7c61c2433a64494542b9972b991f076d9b4"
+    },
+    {
+      "size": [
+        64,
+        48
+      ],
+      "crf": 35,
+      "input_has_td": false,
+      "mode": "remove",
+      "output_bytes": 341,
+      "sha256": "388932dcc84729d7fee45e7afa2b4a92c78af67557fd0caee0288dcdb699ccfa"
+    },
+    {
+      "size": [
+        64,
+        48
+      ],
+      "crf": 35,
+      "input_has_td": true,
+      "mode": "pass",
+      "output_bytes": 343,
+      "sha256": "69fac93d1015853d231c004b66e2f7c61c2433a64494542b9972b991f076d9b4"
+    },
+    {
+      "size": [
+        64,
+        48
+      ],
+      "crf": 35,
+      "input_has_td": true,
+      "mode": "insert",
+      "output_bytes": 343,
+      "sha256": "69fac93d1015853d231c004b66e2f7c61c2433a64494542b9972b991f076d9b4"
+    },
+    {
+      "size": [
+        64,
+        48
+      ],
+      "crf": 35,
+      "input_has_td": true,
+      "mode": "remove",
+      "output_bytes": 341,
+      "sha256": "388932dcc84729d7fee45e7afa2b4a92c78af67557fd0caee0288dcdb699ccfa"
+    },
+    {
+      "size": [
+        128,
+        96
+      ],
+      "crf": 24,
+      "input_has_td": false,
+      "mode": "pass",
+      "output_bytes": 1063,
+      "sha256": "46567ded847c49e38c6a5e82bfb61932886d0dfbeb15add26441fb4eb1999e92"
+    },
+    {
+      "size": [
+        128,
+        96
+      ],
+      "crf": 24,
+      "input_has_td": false,
+      "mode": "insert",
+      "output_bytes": 1065,
+      "sha256": "bb01d558a75be4915a750137bd6f5dd8d0588c12a2325dae2d7a76aa981080bc"
+    },
+    {
+      "size": [
+        128,
+        96
+      ],
+      "crf": 24,
+      "input_has_td": false,
+      "mode": "remove",
+      "output_bytes": 1063,
+      "sha256": "46567ded847c49e38c6a5e82bfb61932886d0dfbeb15add26441fb4eb1999e92"
+    },
+    {
+      "size": [
+        128,
+        96
+      ],
+      "crf": 24,
+      "input_has_td": true,
+      "mode": "pass",
+      "output_bytes": 1065,
+      "sha256": "bb01d558a75be4915a750137bd6f5dd8d0588c12a2325dae2d7a76aa981080bc"
+    },
+    {
+      "size": [
+        128,
+        96
+      ],
+      "crf": 24,
+      "input_has_td": true,
+      "mode": "insert",
+      "output_bytes": 1065,
+      "sha256": "bb01d558a75be4915a750137bd6f5dd8d0588c12a2325dae2d7a76aa981080bc"
+    },
+    {
+      "size": [
+        128,
+        96
+      ],
+      "crf": 24,
+      "input_has_td": true,
+      "mode": "remove",
+      "output_bytes": 1063,
+      "sha256": "46567ded847c49e38c6a5e82bfb61932886d0dfbeb15add26441fb4eb1999e92"
+    }
+  ]
+}

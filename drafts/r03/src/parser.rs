@@ -327,7 +327,7 @@ impl ParserCatalog {
             ("h264",MediaKind::Video,vec![]),("hevc",MediaKind::Video,vec![]),
             ("av1",MediaKind::Video,vec![]),("mpeg4video",MediaKind::Video,vec!["mpeg4"]),
             ("dca",MediaKind::Audio,vec!["dts"]),("h263",MediaKind::Video,vec![]),
-            ("vp8",MediaKind::Video,vec![]),("vp9",MediaKind::Video,vec![]),("opus",MediaKind::Audio,vec![]),("mlp",MediaKind::Audio,vec!["truehd"]),("vvc",MediaKind::Video,vec![]),("vorbis",MediaKind::Audio,vec![]),("flac",MediaKind::Audio,vec![]),("prores",MediaKind::Video,vec![]),("jpeg2000",MediaKind::Video,vec![]),("mjpeg",MediaKind::Video,vec![]),("png",MediaKind::Video,vec![]),("webp",MediaKind::Video,vec![]),("gif",MediaKind::Video,vec![]),("bmp",MediaKind::Video,vec![]),("hdr",MediaKind::Video,vec![]),("jpegxl",MediaKind::Video,vec![]),("jpegxs",MediaKind::Video,vec![]),("dpx",MediaKind::Video,vec![]),("xwd",MediaKind::Video,vec![]),("qoi",MediaKind::Video,vec![]),("pnm",MediaKind::Video,vec!["pbm","pgm","ppm"]),("dnxhd",MediaKind::Video,vec![]),("dirac",MediaKind::Video,vec![]),("h261",MediaKind::Video,vec![]),("gsm",MediaKind::Audio,vec![]),("sbc",MediaKind::Audio,vec![]),("dvaudio",MediaKind::Audio,vec![]),("dvdsub",MediaKind::Subtitle,vec!["dvd_subtitle"]),("dvbsub",MediaKind::Subtitle,vec!["dvb_subtitle"]),
+            ("vp8",MediaKind::Video,vec![]),("vp9",MediaKind::Video,vec![]),("opus",MediaKind::Audio,vec![]),("mlp",MediaKind::Audio,vec!["truehd"]),("vvc",MediaKind::Video,vec![]),("vorbis",MediaKind::Audio,vec![]),("flac",MediaKind::Audio,vec![]),("prores",MediaKind::Video,vec![]),("jpeg2000",MediaKind::Video,vec![]),("mjpeg",MediaKind::Video,vec![]),("png",MediaKind::Video,vec![]),("webp",MediaKind::Video,vec![]),("gif",MediaKind::Video,vec![]),("bmp",MediaKind::Video,vec![]),("hdr",MediaKind::Video,vec![]),("jpegxl",MediaKind::Video,vec![]),("jpegxs",MediaKind::Video,vec![]),("dpx",MediaKind::Video,vec![]),("xwd",MediaKind::Video,vec![]),("xbm",MediaKind::Video,vec![]),("qoi",MediaKind::Video,vec![]),("pnm",MediaKind::Video,vec!["pbm","pgm","ppm"]),("dnxhd",MediaKind::Video,vec![]),("dirac",MediaKind::Video,vec![]),("h261",MediaKind::Video,vec![]),("gsm",MediaKind::Audio,vec![]),("sbc",MediaKind::Audio,vec![]),("dvaudio",MediaKind::Audio,vec![]),("dvdsub",MediaKind::Subtitle,vec!["dvd_subtitle"]),("dvbsub",MediaKind::Subtitle,vec!["dvb_subtitle"]),
         ]{
             b.register(Capability::new(format!("native.parser.{name}"),name.into(),aliases.into_iter().map(str::to_owned).collect(),
                 media,Operation::Parse,Provider::NativeRust,env!("CARGO_PKG_VERSION").into(),0,Availability::DeclaredAvailable)?)?;
@@ -441,6 +441,10 @@ impl ParserCatalog {
         self.check(name,fm_core::registry::MediaKind::Video,"h261")?;
         Ok(crate::h261_parser33::Parser::new(s,e,b))
     }
+    pub fn open_xbm85(&self,name:&str,s:StreamId,e:Epoch,b:MemoryBudget)->Result<crate::xbm_parser85::Parser>{
+        self.check(name,fm_core::registry::MediaKind::Video,"xbm")?;
+        Ok(crate::xbm_parser85::Parser::new(s,e,b))
+    }
     pub fn open_image71(&self,name:&str,kind:crate::image_parser71::Kind,s:StreamId,e:Epoch,b:MemoryBudget)->Result<crate::image_parser71::Parser>{
         let canonical=match kind{crate::image_parser71::Kind::Qoi=>"qoi",crate::image_parser71::Kind::Pnm=>"pnm"};
         self.check(name,fm_core::registry::MediaKind::Video,canonical)?;
@@ -532,7 +536,8 @@ mod registry_tests{
     use super::*;
     #[test]fn parser_catalog_is_typed_and_separate(){
         let c=ParserCatalog::new().unwrap();
-        assert_eq!(c.descriptors().len(),48);
+        assert_eq!(c.descriptors().len(),49);
+        assert!(c.descriptors().iter().any(|d|d.id()=="native.parser.xbm"));
         assert!(c.descriptors().iter().any(|d|d.id()=="native.parser.dvaudio"));
         assert!(c.descriptors().iter().any(|d|d.id()=="native.parser.jpegxs"));
         assert!(c.descriptors().iter().any(|d|d.id()=="native.parser.cavsvideo"));

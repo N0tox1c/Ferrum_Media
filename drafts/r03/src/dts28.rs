@@ -2,6 +2,7 @@
 //! 24/32/48 kHz 3.0 and 5.1(side), 24/32/48 kHz quad(side), 5.0(side) explicitly named, 1536 kbit/s;
 //! one normal 512-sample frame per packet. No CRC/extension; LFE only mode 2 in named profiles.
 //! Alternate named 2.1 / 3.1 / 4.1-side at 24/32/48 kHz, mode-2 LFE, 1536 kbit/s.
+//! Additional six indexed clocks for non-LFE modes; 22.05/44.1 kHz 5.1.
 use fm_core::{Epoch, ErrorKind, Frame, MediaError, MemoryBudget, Packet, Result, SharedBytes, StreamDesc, StreamId, TimeBase, Timestamp};
 use fm_core::codec::{PullOutcome,SubmitStatus,PushOutcome,Decoder};
 use fm_core::frame::{AudioDesc,AudioFrame,ChannelLayout,FrameAnnotations,PcmLayout};
@@ -14,7 +15,12 @@ use fm_core::session::{CodecBackend,DecodeBackend};
 use fm_core::stream::StreamOptions;
 use oxideav_dts as dts;
 pub const PACKET_BYTES:usize=1024;
-fn packet_bytes(rate:u32,ch:u16)->usize { (if ch>2{2}else{1})*48_000*PACKET_BYTES/rate as usize }
+fn packet_bytes(rate:u32,ch:u16)->usize { ((if ch>2{2}else{1})*48_000*PACKET_BYTES/rate as usize)&!1 }
+// Fixed nominal RATE can legitimately round encoded frame extent differently.
+// Admit exactly the native floor-to-even and independently verified FFmpeg
+// ceiling-to-four-byte sizes for these indexed clocks, never arbitrary FSIZE.
+fn reference_packet_bytes(rate:u32,ch:u16)->usize{let bits=if ch>2{1536000u64}else{768000u64};let d=u64::from(rate)*4;(((bits*64+d-1)/d)*4)as usize}
+fn permitted_extent(rate:u32,ch:u16,n:usize)->bool{n==packet_bytes(rate,ch)||matches!(rate,8000|11025|12000|16000|22050|44100)&&n==reference_packet_bytes(rate,ch)}
 pub const MAX_CODED:usize=1024*1024;
 const SAMPLES:usize=512;
 fn bad(s:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidData,s)}
@@ -24,12 +30,12 @@ fn state(s:&'static str)->MediaError{MediaError::new(ErrorKind::InvalidState,s)}
 #[derive(Clone,Copy)]
 struct Profile{rate:u32,ch:u16,base:TimeBase,alt_lfe:bool}
 impl Profile{
- fn new(rate:u32,ch:u16)->Option<Self>{if !(matches!(rate,24000|32000|48000)&&matches!(ch,1|2)||matches!(rate,24000|32000|48000)&&ch==3||matches!(rate,24000|32000|48000)&&ch==4||matches!(rate,24000|32000|48000)&&ch==5||matches!(rate,24000|32000|48000)&&ch==6){return None}Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?,alt_lfe:false})}
+ fn new(rate:u32,ch:u16)->Option<Self>{if !(matches!(rate,8000|11025|12000|16000|22050|24000|32000|44100|48000)&&matches!(ch,1|2|3|4|5)||matches!(rate,22050|24000|32000|44100|48000)&&ch==6){return None}Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?,alt_lfe:false})}
  fn alt(rate:u32,ch:u16)->Option<Self>{if !matches!(rate,24000|32000|48000)||!matches!(ch,3|4|5){return None}Some(Self{rate,ch,base:TimeBase::new(1,rate).ok()?,alt_lfe:true})}
  fn has_lfe(self)->bool{self.alt_lfe||self.ch==6}
  fn primary(self)->u16{self.ch-u16::from(self.has_lfe())}
  fn probe(cfg:&OpenConfig)->Option<Self>{let s=cfg.stream();if s.kind()!=MediaKind::Audio||s.codec_name()!="dts"||cfg.direction()!=Direction::Decode||cfg.threads()!=1||cfg.options().is_some()||s.codec_tag().is_some()||s.extradata().is_some()||!s.metadata().is_empty()||!s.side_data().is_empty(){return None}let params=s.params()?;let MediaParams::Audio(a)=&params.media else{return None};let rate=a.sample_rate_hz?;let ch=a.channels?;let p=Self::alt(rate,ch).filter(|p|p.coding()==params.coding).or_else(||Self::new(rate,ch))?;if a.sample_id!=Some(SampleId::S32Le)||a.packing!=Some(SamplePacking::Interleaved)||params.coding!=p.coding()||s.time_base()!=Some(p.base){return None}Some(p)}
- fn sfreq(self)->u8{match self.rate{24000=>12,32000=>3,48000=>13,_=>unreachable!()}}
+ fn sfreq(self)->u8{match self.rate{8000=>1,11025=>6,12000=>11,16000=>2,22050=>7,24000=>12,32000=>3,44100=>8,48000=>13,_=>unreachable!()}}
  fn coding(self)->fm_core::params::CodingHints{use fm_core::params::ProfileId;if self.alt_lfe{return fm_core::params::CodingHints{profile:Some(ProfileId::Named(match self.ch{3=>"2.1-1536kbps",4=>"3.1-1536kbps",5=>"4.1-side-1536kbps",_=>unreachable!()}.into())),..Default::default()}}match self.ch{3=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("3.0-1536kbps".into())),..Default::default()},4=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("quad-side-1536kbps".into())),..Default::default()},6=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("5.1-side-1536kbps".into())),..Default::default()},5=>fm_core::params::CodingHints{profile:Some(ProfileId::Named("5.0-side-1536kbps".into())),..Default::default()},_=>Default::default()}}
  fn layout(self)->ChannelLayout{use fm_core::frame::Speaker::*;if self.alt_lfe{return ChannelLayout::ordered(match self.ch{3=>&[FrontLeft,FrontRight,LowFrequency],4=>&[FrontLeft,FrontRight,FrontCenter,LowFrequency],5=>&[FrontLeft,FrontRight,LowFrequency,SideLeft,SideRight],_=>unreachable!()}).unwrap()}match self.ch{1=>ChannelLayout::Mono,2=>ChannelLayout::Stereo,3=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter]).unwrap(),4=>ChannelLayout::ordered(&[FrontLeft,FrontRight,SideLeft,SideRight]).unwrap(),6=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,LowFrequency,SideLeft,SideRight]).unwrap(),5=>ChannelLayout::ordered(&[FrontLeft,FrontRight,FrontCenter,SideLeft,SideRight]).unwrap(),_=>unreachable!()}}
  fn amode(self)->u8{match self.primary(){1=>0,2=>2,3=>5,4=>8,5=>9,_=>unreachable!()}}
@@ -45,9 +51,9 @@ impl DecodeSlot{
   let pts=p.pts().ok_or_else(||bad("DTS PTS required"))?;let dur=p.duration().ok_or_else(||bad("DTS duration required"))?;
   if pts.base()!=self.profile.base||dur.base()!=self.profile.base||dur.ticks()!=SAMPLES as i64||self.next.is_some_and(|x|x!=pts.ticks()){return Err(bad("DTS packet sample clock discontinuity"))}
   let next=pts.ticks().checked_add(dur.ticks()).ok_or_else(||MediaError::new(ErrorKind::Overflow,"DTS clock overflow"))?;
-  let x=p.payload().as_slice();if x.len()!=packet_bytes(self.profile.rate,self.profile.ch){return Err(bad("DTS frame extent"))}
+  let x=p.payload().as_slice();if !permitted_extent(self.profile.rate,self.profile.ch,x.len()){return Err(bad("DTS frame extent"))}
   let h=dts::parse_frame_header(x).map_err(|_|bad("DTS frame header"))?;
-  if h.sync_word_encoding!=dts::SyncWordEncoding::RawBigEndian||h.frame_type!=dts::FrameType::Normal||h.sample_count_per_block!=32||h.blocks_per_frame!=15||h.frame_size_bytes!=packet_bytes(self.profile.rate,self.profile.ch) as u16||h.amode!=self.profile.amode()||h.sfreq_index!=self.profile.sfreq()||h.rate_index!=self.profile.rate_index()||h.crc_present||h.downmix||h.dynamic_range||h.time_stamp||h.aux_data||h.hdcd||h.ext_descr!=0||h.ext_coding||h.aspf||h.lfe!=if self.profile.has_lfe(){dts::LfeMode::Mode2}else{dts::LfeMode::None}||!h.predictor_history||h.multirate_inter||h.version!=7||h.copy_history!=0||h.source_pcm_resolution_index!=0||h.front_sum||h.surround_sum||h.dialog_normalization!=0{return Err(no("DTS unsupported Core header profile"))}
+  if h.sync_word_encoding!=dts::SyncWordEncoding::RawBigEndian||h.frame_type!=dts::FrameType::Normal||h.sample_count_per_block!=32||h.blocks_per_frame!=15||usize::from(h.frame_size_bytes)!=x.len()||h.amode!=self.profile.amode()||h.sfreq_index!=self.profile.sfreq()||h.rate_index!=self.profile.rate_index()||h.crc_present||h.downmix||h.dynamic_range||h.time_stamp||h.aux_data||h.hdcd||h.ext_descr!=0||h.ext_coding||h.aspf||h.lfe!=if self.profile.has_lfe(){dts::LfeMode::Mode2}else{dts::LfeMode::None}||!h.predictor_history||h.multirate_inter||h.version!=7||h.copy_history!=0||h.source_pcm_resolution_index!=0||h.front_sum||h.surround_sum||h.dialog_normalization!=0{return Err(no("DTS unsupported Core header profile"))}
   let extent=SAMPLES*self.profile.ch as usize*4;if extent>self.budget.limit().saturating_sub(self.budget.used()){return Err(cap("DTS PCM quota"))}
   // Decode into an isolated copy; no history/clock changes if payload fails.
   let mut trial=self.decoder.clone();let mut pcm=std::panic::catch_unwind(std::panic::AssertUnwindSafe(||trial.decode_frame(x,&h))).map_err(|_|bad("DTS backend bounded failure"))?.map_err(|_|bad("DTS invalid coded frame"))?;
@@ -71,12 +77,25 @@ impl DecodeFactory for Native{
 pub fn register(b:&mut CatalogBuilder,budget:&MemoryBudget)->Result<()>{b.register(Capability::new("rust.oxideav-dts.dts.decode".into(),"dts".into(),vec![],MediaKind::Audio,Operation::Decode,Provider::NativeRust,"0.0.2".into(),0,Availability::DeclaredAvailable)?,Factory::Decode(Box::new(Native(budget.clone()))))?;Ok(())}
 /// Fixture splits a raw stream into exactly-sized coded packets and exercises the registry SPI.
 pub fn fixture(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{
+ if !matches!(rate,24000|32000|48000){return Err(no("DTS previous clock profile"))}
  fixture_impl(Profile::new(rate,channels).ok_or_else(||no("DTS profile"))?,pts,input)
 }
 pub fn fixture_alt81(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{fixture_impl(Profile::alt(rate,channels).ok_or_else(||no("DTS alternate LFE decode profile"))?,pts,input)}
-fn fixture_impl(p:Profile,pts:i64,input:&[u8])->Result<Vec<u8>>{let rate=p.rate;let channels=p.ch;let bytes=packet_bytes(rate,channels);if input.is_empty()||input.len()>MAX_CODED||input.len()%bytes!=0{return Err(bad("DTS fixture extent"))}let budget=MemoryBudget::new(MAX_CODED*4);
+pub fn fixture_clock85(rate:u32,channels:u16,pts:i64,input:&[u8])->Result<Vec<u8>>{if !matches!(rate,8000|11025|12000|16000|22050|44100){return Err(no("DTS indexed-clock decode profile"))}fixture_impl(Profile::new(rate,channels).ok_or_else(||no("DTS indexed-clock decode profile"))?,pts,input)}
+fn fixture_impl(p:Profile,pts:i64,input:&[u8])->Result<Vec<u8>>{let rate=p.rate;let channels=p.ch;if input.is_empty()||input.len()>MAX_CODED{return Err(bad("DTS fixture extent"))}let budget=MemoryBudget::new(MAX_CODED*4);
  let s=StreamDesc::new(StreamId(0),Epoch(0),MediaKind::Audio,"dts",StreamOptions{time_base:Some(p.base),params:Some(CodecParams{media:MediaParams::Audio(AudioParams{sample_rate_hz:Some(rate),channels:Some(channels),sample_id:Some(SampleId::S32Le),packing:Some(SamplePacking::Interleaved)}),coding:p.coding()}),..Default::default()})?;
  let cfg=OpenConfig::new(s,Direction::Decode,BackendPolicy::Exact(Provider::NativeRust),1)?;let mut b=CatalogBuilder::new();register(&mut b,&budget)?;let cat=b.freeze();let Instance::Decode(mut dec)=cat.select(&cfg)?.open()?.instance else{return Err(state("DTS decoder unavailable"))};let mut raw=Vec::new();let d=Some(Timestamp::new(SAMPLES as i64,p.base));let mut t=pts;
- for x in input.chunks_exact(bytes){let ts=Some(Timestamp::new(t,p.base));let pkt=Packet::new(StreamId(0),Epoch(0),SharedBytes::copy_from_slice(&budget,x)?,PacketHeader{pts:ts,duration:d,..Default::default()},Default::default())?;match dec.push(pkt){Ok(PushOutcome::Accepted)=>{},Ok(_)=>return Err(state("DTS fixture backpressure")),Err(e)=>return Err(e.error)}let PullOutcome::Item(f)=dec.pull()? else{return Err(state("DTS frame missing"))};fm_core::stream_contract::validate_frame_against_stream(cfg.stream(),&f)?;if f.pts()!=ts||f.duration()!=d{return Err(state("DTS output clock"))}let Frame::Audio(a)=f else{return Err(state("DTS audio missing"))};raw.extend_from_slice(a.bytes());t=t.checked_add(SAMPLES as i64).ok_or_else(||bad("DTS fixture clock"))?;}
+ let mut left=input;while !left.is_empty(){let h=dts::parse_frame_header(left).map_err(|_|bad("DTS fixture header"))?;let n=usize::from(h.frame_size_bytes);if !permitted_extent(rate,channels,n)||left.len()<n{return Err(bad("DTS fixture extent"))}let (x,rest)=left.split_at(n);left=rest;let ts=Some(Timestamp::new(t,p.base));let pkt=Packet::new(StreamId(0),Epoch(0),SharedBytes::copy_from_slice(&budget,x)?,PacketHeader{pts:ts,duration:d,..Default::default()},Default::default())?;match dec.push(pkt){Ok(PushOutcome::Accepted)=>{},Ok(_)=>return Err(state("DTS fixture backpressure")),Err(e)=>return Err(e.error)}let PullOutcome::Item(f)=dec.pull()? else{return Err(state("DTS frame missing"))};fm_core::stream_contract::validate_frame_against_stream(cfg.stream(),&f)?;if f.pts()!=ts||f.duration()!=d{return Err(state("DTS output clock"))}let Frame::Audio(a)=f else{return Err(state("DTS audio missing"))};raw.extend_from_slice(a.bytes());t=t.checked_add(SAMPLES as i64).ok_or_else(||bad("DTS fixture clock"))?;}
  dec.finish()?;if !matches!(dec.pull()?,PullOutcome::Eof){return Err(state("DTS fixture drain"))}Ok(raw)
+}
+#[cfg(test)]
+mod clock85_tests{
+ use super::*;
+ #[test]fn indexed_clock_two_exact_word_extents(){
+  for (rate,ch,native,reference) in [(11025,1,4458,4460),(11025,5,8916,8920),(22050,2,2228,2232),(22050,6,4458,4460),(44100,1,1114,1116),(44100,5,2228,2232)]{
+   assert_eq!(packet_bytes(rate,ch),native);assert_eq!(reference_packet_bytes(rate,ch),reference);assert!(permitted_extent(rate,ch,native));assert!(permitted_extent(rate,ch,reference));assert!(!permitted_extent(rate,ch,reference+2));
+  }
+  assert!(permitted_extent(48000,2,1024));assert!(!permitted_extent(48000,2,1028));
+  for rate in [8000,11025,12000,16000]{assert!(Profile::new(rate,6).is_none());}assert!(Profile::new(22050,6).is_some());assert!(Profile::new(44100,6).is_some());
+ }
 }

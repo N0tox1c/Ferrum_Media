@@ -233,6 +233,7 @@ fn run_audio_sequence(codec:&str,rate:u32,channels:u16)->Result<Vec<u8>> {
     Ok(output)
 }
 fn run(args:&[String])->Result<Vec<u8>> {
+    if args.len()==1&&args[0]=="trace-mpeg2-85"{return fm_r03_draft::trace_headers85::fixture(&read_bound(16<<20)?);}
     if args.len()==4&&args[0]=="diagnostic83"{
         let num=args[2].parse::<u32>().map_err(|_|invalid("bad clock numerator"))?;
         let den=args[3].parse::<u32>().map_err(|_|invalid("bad clock denominator"))?;
@@ -276,19 +277,19 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let input=read_bound(fm_r03_draft::vorbis_encode29::MAX_INPUT)?;
         return fm_r03_draft::vorbis_encode29::fixture_encode(rate,channels,pts,&input);
     }
-    if args.len()==4&&matches!(args[0].as_str(),"dts-core-encode"|"dts-core-surround-encode"|"dts-core-extension-encode"|"dts-core-lfe-encode"|"dts-core-rd-encode"|"dts-core-alt-lfe-encode"){
+    if args.len()==4&&matches!(args[0].as_str(),"dts-core-encode"|"dts-core-surround-encode"|"dts-core-extension-encode"|"dts-core-lfe-encode"|"dts-core-rd-encode"|"dts-core-alt-lfe-encode"|"dts-core-clock-encode"){
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad DTS rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad DTS channels"))?;
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad DTS PTS"))?;
         let input=read_bound(4*1024*1024)?;
-        return if args[0]=="dts-core-alt-lfe-encode"{fm_r03_draft::dts_encode29::fixture_alt81(rate,channels,pts,&input)}else if args[0]=="dts-core-rd-encode"{fm_r03_draft::dts_encode29::fixture_rd80(rate,channels,pts,&input)}else if args[0]=="dts-core-lfe-encode"{fm_r03_draft::dts_encode29::fixture_lfe79(rate,channels,pts,&input)}else if args[0]=="dts-core-extension-encode"{fm_r03_draft::dts_encode29::fixture_extension(rate,channels,pts,&input)}else if args[0]=="dts-core-surround-encode"{fm_r03_draft::dts_encode29::fixture_new(rate,channels,pts,&input)}else{fm_r03_draft::dts_encode29::fixture(rate,channels,pts,&input)};
+        return if args[0]=="dts-core-clock-encode"{fm_r03_draft::dts_encode29::fixture_clock85(rate,channels,pts,&input)}else if args[0]=="dts-core-alt-lfe-encode"{fm_r03_draft::dts_encode29::fixture_alt81(rate,channels,pts,&input)}else if args[0]=="dts-core-rd-encode"{fm_r03_draft::dts_encode29::fixture_rd80(rate,channels,pts,&input)}else if args[0]=="dts-core-lfe-encode"{fm_r03_draft::dts_encode29::fixture_lfe79(rate,channels,pts,&input)}else if args[0]=="dts-core-extension-encode"{fm_r03_draft::dts_encode29::fixture_extension(rate,channels,pts,&input)}else if args[0]=="dts-core-surround-encode"{fm_r03_draft::dts_encode29::fixture_new(rate,channels,pts,&input)}else{fm_r03_draft::dts_encode29::fixture(rate,channels,pts,&input)};
     }
-    if args.len()==4&&matches!(args[0].as_str(),"dts-decode"|"dts-alt-lfe-decode"){
+    if args.len()==4&&matches!(args[0].as_str(),"dts-decode"|"dts-alt-lfe-decode"|"dts-clock-decode"){
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad DTS rate"))?;
         let channels=args[2].parse::<u16>().map_err(|_|invalid("bad DTS channels"))?;
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad DTS PTS"))?;
         let input=read_bound(fm_r03_draft::dts28::MAX_CODED)?;
-        return if args[0]=="dts-alt-lfe-decode"{fm_r03_draft::dts28::fixture_alt81(rate,channels,pts,&input)}else{fm_r03_draft::dts28::fixture(rate,channels,pts,&input)};
+        return if args[0]=="dts-clock-decode"{fm_r03_draft::dts28::fixture_clock85(rate,channels,pts,&input)}else if args[0]=="dts-alt-lfe-decode"{fm_r03_draft::dts28::fixture_alt81(rate,channels,pts,&input)}else{fm_r03_draft::dts28::fixture(rate,channels,pts,&input)};
     }
     if args.len()==6&&args[0]=="ape-profile49-decode"{
         let rate=args[1].parse::<u32>().map_err(|_|invalid("bad APE rate"))?;
@@ -881,6 +882,12 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let pts=args[3].parse::<i64>().map_err(|_|invalid("bad RoQ PTS"))?;
         return fm_r03_draft::roq_dpcm52::fixture(rate,channels,pts,&read_bound(fm_r03_draft::roq_dpcm52::MAX_FIXTURE_BYTES)?);
     }
+    if args.len()==4&&args[0]=="hcom-decode85"{
+        let rate=args[1].parse::<u32>().map_err(|_|invalid("bad HCOM rate"))?;
+        let ch=args[2].parse::<u16>().map_err(|_|invalid("bad HCOM channels"))?;
+        let pts=args[3].parse::<i64>().map_err(|_|invalid("bad HCOM PTS"))?;
+        return fm_r03_draft::hcom85::fixture(rate,ch,pts,&read_bound(fm_r03_draft::hcom85::MAX_FIXTURE_BYTES)?);
+    }
     if args.len()==5&&args[0]=="dsd-decode84"{
         let rate=args[2].parse::<u32>().map_err(|_|invalid("bad DSD rate"))?;
         let ch=args[3].parse::<u16>().map_err(|_|invalid("bad DSD channels"))?;
@@ -1275,6 +1282,10 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad parser chunk"))?;
         return fm_r03_draft::dvdsub_parser41::fixture_parser(chunk,&read_bound(16*1024*1024)?);
     }
+    if args.len()==2&&args[0]=="xbm-parse85"{
+        let chunk=args[1].parse::<usize>().map_err(|_|invalid("bad parser chunk"))?;
+        return fm_r03_draft::xbm_parser85::fixture(chunk,&read_bound(32<<20)?);
+    }
     if args.len()==3&&args[0]=="audio-parse84"{
         let chunk=args[2].parse::<usize>().map_err(|_|invalid("bad parser chunk"))?;
         return fm_r03_draft::audio_parser84::fixture(&args[1],chunk,&read_bound(16<<20)?);
@@ -1399,6 +1410,14 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let n=args[3].parse::<usize>().map_err(|_|invalid("bad count"))?;
         let input=read_bound(16*1024*1024)?;
         return if args[0]=="av1-hierarchicalgray12-encode40"{fm_r03_draft::av1_hierarchical30::fixture_encodegray12(w,h,n,&input)}else{fm_r03_draft::av1_hierarchical_decode31::fixture_decodegray12(w,h,n,&input)};
+    }
+    if args.len()==5&&matches!(args[0].as_str(),"av1-hierarchical-gop32-encode85"|"av1-hierarchical-gop32-decode85"){
+        let fmt=match args[1].as_str(){"42010"=>fm_core::layout::PixelId::Yuv420p10Le,"42012"=>fm_core::layout::PixelId::Yuv420p12Le,"4208"=>fm_core::layout::PixelId::Yuv420p8,"42210"=>fm_core::layout::PixelId::Yuv422p10Le,_=>return Err(invalid("AV1 GOP32 profile"))};
+        let w=args[2].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[3].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let n=args[4].parse::<usize>().map_err(|_|invalid("bad count"))?;
+        let input=read_bound(16*1024*1024)?;
+        return if args[0]=="av1-hierarchical-gop32-encode85"{fm_r03_draft::av1_hierarchical30::fixture_encode_gop32(w,h,n,&input,fmt)}else{fm_r03_draft::av1_hierarchical_decode31::fixture_decode_gop32(w,h,n,&input,fmt)};
     }
     if args.len()==5&&matches!(args[0].as_str(),"av1-hierarchical-gop16-encode83"|"av1-hierarchical-gop16-decode83"){
         let fmt=match args[1].as_str(){"42010"=>fm_core::layout::PixelId::Yuv420p10Le,"42012"=>fm_core::layout::PixelId::Yuv420p12Le,"44412"=>fm_core::layout::PixelId::Yuv444p12Le,"4208"=>fm_core::layout::PixelId::Yuv420p8,"4448"=>fm_core::layout::PixelId::Yuv444p8,"42210"=>fm_core::layout::PixelId::Yuv422p10Le,"gray8"=>fm_core::layout::PixelId::Gray8,"gray10"=>fm_core::layout::PixelId::Gray10Le,"gray12"=>fm_core::layout::PixelId::Gray12Le,_=>return Err(invalid("AV1 GOP16 profile"))};
@@ -1948,6 +1967,13 @@ fn run(args:&[String])->Result<Vec<u8>> {
         let w=args[2].parse::<u32>().map_err(|_|invalid("bad video width"))?;
         let h=args[3].parse::<u32>().map_err(|_|invalid("bad video height"))?;
         return fm_r03_draft::ffvhuff44::fixture(args[0]=="ffvhuff-encode44",format,w,h,&read_bound(1544+4+6*512*288)?)
+    }
+    if args.len()==5 && args[0]=="vmnc-decode85"{
+        let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;
+        let h=args[2].parse::<u32>().map_err(|_|invalid("bad video height"))?;
+        let fps=args[3].parse::<u32>().map_err(|_|invalid("bad video rate"))?;
+        let n=args[4].parse::<usize>().map_err(|_|invalid("bad video count"))?;
+        return fm_r03_draft::vmnc85::fixture(w,h,fps,n,&read_bound(64*1024*1024)?)
     }
     if args.len()==5 && args[0]=="qpeg-decode84"{
         let w=args[1].parse::<u32>().map_err(|_|invalid("bad video width"))?;

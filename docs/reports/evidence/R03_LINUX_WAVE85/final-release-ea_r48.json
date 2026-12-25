@@ -1,0 +1,4618 @@
+{
+  "profile": "EA R1/R2/R3 mono/stereo canonical channel offsets, R1 anchor, R2/R3 persistent, no PCM escape/container",
+  "candidate": "8350f454dde74e27f2d1725d3e9660d33233bfa9edf815a539eb1d4bf06321a6",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "rate": 8000,
+      "mode": 1,
+      "channels": 1,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 28,
+      "wire_sha": "d9db11c48434a8edce8fb1735f74a4a0979e5b4064ebed347895957215314329",
+      "pcm_sha": "28cf9a662f3dc6e1ac66c9a2d10129bebe319974b0d83823e42a70e4790c7a7a"
+    },
+    {
+      "rate": 8000,
+      "mode": 1,
+      "channels": 1,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 1792,
+      "wire_sha": "263534e5bf94edc331b40d9cc32b12829eaf8d8865e7c5eb166274a0a50c56d8",
+      "pcm_sha": "c86eb447b8542187a8d5e1d80bfce3e6a8bec79738b14e94c3ef4a8c25976b21"
+    },
+    {
+      "rate": 8000,
+      "mode": 1,
+      "channels": 1,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 3584,
+      "wire_sha": "2da5eb5cc98be5d1ec4b3562ad7107a9eeed067582f800b09858028b89efde60",
+      "pcm_sha": "f8d65ea63b6b47492814cad66ecf508a138d1db3271e88f34c7b24df94dc60a6"
+    },
+    {
+      "rate": 8000,
+      "mode": 1,
+      "channels": 1,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 272,
+      "scalar_samples": 15232,
+      "wire_sha": "39b2a78f0cf7d2ae559ebb584031116f08bdd8f3d6d50665e0c7b61b13b6fa31",
+      "pcm_sha": "05b94236d5a738a9a6b190d0d7cfe2bf351016141cb9e115e8de9b1d045776a1"
+    },
+    {
+      "rate": 8000,
+      "mode": 1,
+      "channels": 2,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 56,
+      "wire_sha": "903ecc26bf267e0c36df2b3ed138706eca0a992140a25a06429aeb1d509b01f8",
+      "pcm_sha": "0437ef660b2a640353c8ab8aa2bc7bb2252f450f8af918a14afc0179ca031be8"
+    },
+    {
+      "rate": 8000,
+      "mode": 1,
+      "channels": 2,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 3584,
+      "wire_sha": "1e791c9bb81bfe3929bd7560003ddd2bfbb3274dff80dc138bf0aa5dabd7f4b4",
+      "pcm_sha": "24beb0aa72ba34a8af213e3e9d0df46acbaabea38ee9d2e69860e910e7e35e71"
+    },
+    {
+      "rate": 8000,
+      "mode": 1,
+      "channels": 2,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 7168,
+      "wire_sha": "de6b373a4933f84c1512716e95dffd5863eeb66e7b8988d1afc01ee57487f08e",
+      "pcm_sha": "9637913d9083931d26c2513d06e44a6550edd3a851aa746793136d84560e06ee"
+    },
+    {
+      "rate": 8000,
+      "mode": 1,
+      "channels": 2,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 135,
+      "scalar_samples": 15120,
+      "wire_sha": "0eade882a07ca559f41eedc95cf28dcc848b90c3c35aa0d614eb27dce2d757d4",
+      "pcm_sha": "f477e60a559b2f268d84e67824b46882b5d7688aa2ed6aa6686d52ec16644544"
+    },
+    {
+      "rate": 8000,
+      "mode": 2,
+      "channels": 1,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 28,
+      "wire_sha": "db6a5f5b46540e2116ae65294221aab39437171c83ffaab8f4b5c82bb59fd359",
+      "pcm_sha": "747395a464c38a93b62e1357f11cb60333efaae61a9860c52e83f74edc101e17"
+    },
+    {
+      "rate": 8000,
+      "mode": 2,
+      "channels": 1,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 1792,
+      "wire_sha": "63e646c0def1c171645fe6fc184ab7713d34cd9a8a0b8d0ae35e0ebbb7191fd1",
+      "pcm_sha": "41d3504ec8435dc864aa1966bab1214946dd4d889b3326b95c56c1b6ebcca2fa"
+    },
+    {
+      "rate": 8000,
+      "mode": 2,
+      "channels": 1,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 3584,
+      "wire_sha": "4cfd8c45f8a923e4df38da3df2b08d1ed104025cdf139537aabf764fc816a392",
+      "pcm_sha": "f8d65ea63b6b47492814cad66ecf508a138d1db3271e88f34c7b24df94dc60a6"
+    },
+    {
+      "rate": 8000,
+      "mode": 2,
+      "channels": 1,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 272,
+      "scalar_samples": 15232,
+      "wire_sha": "e6e29b23364e10b37ec77f81f6b097acf541e428c19d19feb454f84975243222",
+      "pcm_sha": "f94f26182ad004899126f8084622850717b63c8400ae4fde12603c1985a2429b"
+    },
+    {
+      "rate": 8000,
+      "mode": 2,
+      "channels": 2,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 56,
+      "wire_sha": "d62f1b8f5ce19e35c5c70ade9d7eeb077c8b622d4bdf2768f1dcdd3bc0f0f785",
+      "pcm_sha": "9a324cfcfd0c2ba5912c2fa75a72f77501d667eb22eeac966ab14af08e92c3bd"
+    },
+    {
+      "rate": 8000,
+      "mode": 2,
+      "channels": 2,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 3584,
+      "wire_sha": "c7751d88e1d7bd2ba6583cdf029292eb328d0221ef7f76defdcb293708a09676",
+      "pcm_sha": "bb646cb63e3f906da374f2810cafd36cc8be678693e810743c8a751079d50195"
+    },
+    {
+      "rate": 8000,
+      "mode": 2,
+      "channels": 2,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 7168,
+      "wire_sha": "90da843ffca33bae2c8f04f2b01559fd78e50767d38cf718be3b36a66d538624",
+      "pcm_sha": "8fa590b252fabfd0c681d49958702783d8ffbfb2599a6cc5c5f91d453c51ddda"
+    },
+    {
+      "rate": 8000,
+      "mode": 2,
+      "channels": 2,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 136,
+      "scalar_samples": 15232,
+      "wire_sha": "c4a5991fed7bf6b8c7901716f9de1ba5687c139e4dc033fbae2f8880afa4967f",
+      "pcm_sha": "35fc83c3eed6d2dc32ab643cf2306cbb38231abec908d4fd502736639f90f337"
+    },
+    {
+      "rate": 8000,
+      "mode": 3,
+      "channels": 1,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 28,
+      "wire_sha": "5e8cdb51e5ac0d9a0d18fdd40b3deca8b6da901952304500c487e067ffd51e64",
+      "pcm_sha": "667773be8e35758d16f7b51862573892cbb8fccd4fcacfd512a5016f632eec8b"
+    },
+    {
+      "rate": 8000,
+      "mode": 3,
+      "channels": 1,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 1792,
+      "wire_sha": "f565f259b8887661ef564ddadcabbd4ef9423dd377e09dd9b955dfe76387147b",
+      "pcm_sha": "ad54fba73fb3afdbb7c42c91be9dda9fbc6c14631167d6db344934368c94f670"
+    },
+    {
+      "rate": 8000,
+      "mode": 3,
+      "channels": 1,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 3584,
+      "wire_sha": "9ec8a80744574f209ce72fe3b0fd69780afe080e0669b00a9acc61d6903b9173",
+      "pcm_sha": "f8d65ea63b6b47492814cad66ecf508a138d1db3271e88f34c7b24df94dc60a6"
+    },
+    {
+      "rate": 8000,
+      "mode": 3,
+      "channels": 1,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 272,
+      "scalar_samples": 15232,
+      "wire_sha": "ed1a77842d54be8bcfac3638016e459aa1d857f1b09f3ae83af6d276fb977576",
+      "pcm_sha": "f94f26182ad004899126f8084622850717b63c8400ae4fde12603c1985a2429b"
+    },
+    {
+      "rate": 8000,
+      "mode": 3,
+      "channels": 2,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 56,
+      "wire_sha": "bf351ddf8f6dad9d86617e861d4b07dab8519de2466c061b15295d1a8aa04f25",
+      "pcm_sha": "7863ce6e78850afbb0648c7c2c6118bcec0c749351112d4aa9a7e210f6f79bf4"
+    },
+    {
+      "rate": 8000,
+      "mode": 3,
+      "channels": 2,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 3584,
+      "wire_sha": "9ea908023ed0cf7951323cb3dbe32f4c08b1c7ae99463d7b063d45486fd996c1",
+      "pcm_sha": "14ffbeb28c47a329ce9e250a6ba56b3148dc7a3be6f9912a22cbf3ff949145f7"
+    },
+    {
+      "rate": 8000,
+      "mode": 3,
+      "channels": 2,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 7168,
+      "wire_sha": "ee83608839b1fb0391bbefd3f25ea020c61506cb7ebc3279adc846c65ee248af",
+      "pcm_sha": "8fa590b252fabfd0c681d49958702783d8ffbfb2599a6cc5c5f91d453c51ddda"
+    },
+    {
+      "rate": 8000,
+      "mode": 3,
+      "channels": 2,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 136,
+      "scalar_samples": 15232,
+      "wire_sha": "8244aa16d4f342d644a0066c878185f80cd38721ddac9e14e91bad8da38f0c80",
+      "pcm_sha": "35fc83c3eed6d2dc32ab643cf2306cbb38231abec908d4fd502736639f90f337"
+    },
+    {
+      "rate": 16000,
+      "mode": 1,
+      "channels": 1,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 28,
+      "wire_sha": "d7222c6cf294f3e35840a805c66666f4234d9eb7583f42e686708c20abd11e59",
+      "pcm_sha": "edae1bc9d87fe2197e3f3507f3f9e32437187b5acbf436643b43d7e661546cd9"
+    },
+    {
+      "rate": 16000,
+      "mode": 1,
+      "channels": 1,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 1792,
+      "wire_sha": "916b6ef55d6450030b5e5ed316a53477c52b971eb5acc0458502f0d973be7e1b",
+      "pcm_sha": "361d089cc03173b7d809bbf1e3ef6ca098bf75d53467972da883acc66cca30d8"
+    },
+    {
+      "rate": 16000,
+      "mode": 1,
+      "channels": 1,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 3584,
+      "wire_sha": "cfc66a5b6bf9541148144c4ef493769c8ccf77488b73d225200a23d5006e4dba",
+      "pcm_sha": "f8d65ea63b6b47492814cad66ecf508a138d1db3271e88f34c7b24df94dc60a6"
+    },
+    {
+      "rate": 16000,
+      "mode": 1,
+      "channels": 1,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 272,
+      "scalar_samples": 15232,
+      "wire_sha": "06e749d138211d863fa54e501be50a07a5f62b6b6005b1a395e40b4ead10bd7e",
+      "pcm_sha": "7d5157005b2526434ed60c17d28ee0df38e5244d5a6ab47e53e844f6f3a4272d"
+    },
+    {
+      "rate": 16000,
+      "mode": 1,
+      "channels": 2,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 56,
+      "wire_sha": "29494e7d38779691bb8218d2a1a6fafe284423b07c159fb579c15a0d755d2dd5",
+      "pcm_sha": "07c45c92cc9b0103754238fda2a091cd27faef115764776d8264d9fb55aa7dfb"
+    },
+    {
+      "rate": 16000,
+      "mode": 1,
+      "channels": 2,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 3584,
+      "wire_sha": "a02a132f64483de1719bbadf5e337be2f0a8fbfe05f884aad10c3db382268719",
+      "pcm_sha": "c975d9284cc1e1d281f7644298720d507f5d9320f3908366de3a4d5f85d18817"
+    },
+    {
+      "rate": 16000,
+      "mode": 1,
+      "channels": 2,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 7168,
+      "wire_sha": "33d426ac07b01a65f5f81b473b851ae7908293aa81662d80847bb2dc24526f74",
+      "pcm_sha": "29b4d9abff0ae70bf204159417b4d7f4f8738857de1cc51075ce54fbb9d3cc8f"
+    },
+    {
+      "rate": 16000,
+      "mode": 1,
+      "channels": 2,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 135,
+      "scalar_samples": 15120,
+      "wire_sha": "84a2aeebbda10e583d40331fdedaff7a2cc42a905c79c4f7991b8dcc9771a171",
+      "pcm_sha": "fdd9d80f8b72371e3f5f84322644aa8c3807b13e1bf3fc5a4b2a416cd92b548f"
+    },
+    {
+      "rate": 16000,
+      "mode": 2,
+      "channels": 1,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 28,
+      "wire_sha": "910632897a99ffadbcf81f860ed0e557d9f7cc3560a0e8d79979307e494fa408",
+      "pcm_sha": "d0f2eef5d54656364adef759df3fd1f21876a31b3c81bfc654842af6d47dc65f"
+    },
+    {
+      "rate": 16000,
+      "mode": 2,
+      "channels": 1,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 1792,
+      "wire_sha": "32891d5f595045344b78bd9ea3cae5a1b24ef543090d4663a5d05595326e0a08",
+      "pcm_sha": "d35a18e049013a8d2bc77936a2afe82b481c70decb725c1537a69d3576984421"
+    },
+    {
+      "rate": 16000,
+      "mode": 2,
+      "channels": 1,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 3584,
+      "wire_sha": "4cfd8c45f8a923e4df38da3df2b08d1ed104025cdf139537aabf764fc816a392",
+      "pcm_sha": "f8d65ea63b6b47492814cad66ecf508a138d1db3271e88f34c7b24df94dc60a6"
+    },
+    {
+      "rate": 16000,
+      "mode": 2,
+      "channels": 1,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 272,
+      "scalar_samples": 15232,
+      "wire_sha": "e6e29b23364e10b37ec77f81f6b097acf541e428c19d19feb454f84975243222",
+      "pcm_sha": "f94f26182ad004899126f8084622850717b63c8400ae4fde12603c1985a2429b"
+    },
+    {
+      "rate": 16000,
+      "mode": 2,
+      "channels": 2,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 56,
+      "wire_sha": "d041f77bae217cb7943a28e001ade2c09a522e6a5159aaa4fcd60cd55cc3d762",
+      "pcm_sha": "6a542f34f4388d160abd640f4cd918aa8d55c712e3626afc6351b37205fc89cf"
+    },
+    {
+      "rate": 16000,
+      "mode": 2,
+      "channels": 2,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 3584,
+      "wire_sha": "e0b2d97ca975d69185edd1b36d3839e1d3352350f8dfb72cf93738179050b330",
+      "pcm_sha": "1c7bcb6d4ed975ff7a00fa0b609b3f4aa25d1e2fd7d4f7a4fb10b5b074a2c2d9"
+    },
+    {
+      "rate": 16000,
+      "mode": 2,
+      "channels": 2,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 7168,
+      "wire_sha": "90da843ffca33bae2c8f04f2b01559fd78e50767d38cf718be3b36a66d538624",
+      "pcm_sha": "8fa590b252fabfd0c681d49958702783d8ffbfb2599a6cc5c5f91d453c51ddda"
+    },
+    {
+      "rate": 16000,
+      "mode": 2,
+      "channels": 2,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 136,
+      "scalar_samples": 15232,
+      "wire_sha": "c4a5991fed7bf6b8c7901716f9de1ba5687c139e4dc033fbae2f8880afa4967f",
+      "pcm_sha": "35fc83c3eed6d2dc32ab643cf2306cbb38231abec908d4fd502736639f90f337"
+    },
+    {
+      "rate": 16000,
+      "mode": 3,
+      "channels": 1,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 28,
+      "wire_sha": "3a0a61908a2de5bc349206a526e9a01a4b191a49aa15c2a19f78f2dedcaaabc6",
+      "pcm_sha": "ec04ec54ecf676e2e8aac7a0042b04b2f949d95625c3e26cc356384162ec4ad3"
+    },
+    {
+      "rate": 16000,
+      "mode": 3,
+      "channels": 1,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 1792,
+      "wire_sha": "1912b0796835edde78bd6c9fee3d43d8221ae2d51467f1172a6073d937f89fb5",
+      "pcm_sha": "8dfcbcf5223047fb51e87de13d7e3a058cbd5edcf9dfe9c968eb8d9242a406fc"
+    },
+    {
+      "rate": 16000,
+      "mode": 3,
+      "channels": 1,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 3584,
+      "wire_sha": "9ec8a80744574f209ce72fe3b0fd69780afe080e0669b00a9acc61d6903b9173",
+      "pcm_sha": "f8d65ea63b6b47492814cad66ecf508a138d1db3271e88f34c7b24df94dc60a6"
+    },
+    {
+      "rate": 16000,
+      "mode": 3,
+      "channels": 1,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 272,
+      "scalar_samples": 15232,
+      "wire_sha": "ed1a77842d54be8bcfac3638016e459aa1d857f1b09f3ae83af6d276fb977576",
+      "pcm_sha": "f94f26182ad004899126f8084622850717b63c8400ae4fde12603c1985a2429b"
+    },
+    {
+      "rate": 16000,
+      "mode": 3,
+      "channels": 2,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 56,
+      "wire_sha": "aaa62ad5392f8a0ed03393d9ccf44c62636f28330c914c58c3535b9eab9e38e3",
+      "pcm_sha": "5813b4a90c588089d647a61197127db25624e4390cf0b5f4d6811edabd59ade8"
+    },
+    {
+      "rate": 16000,
+      "mode": 3,
+      "channels": 2,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 3584,
+      "wire_sha": "885f47b9655c17748fee4a7a4a210e73d131943b322bc276b0fc9b8b9b531e1d",
+      "pcm_sha": "52a0b9a6b33a0d294cfc10089d22560bd702bc2cd1f14084a2ff0e62e1f1dcdb"
+    },
+    {
+      "rate": 16000,
+      "mode": 3,
+      "channels": 2,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 7168,
+      "wire_sha": "ee83608839b1fb0391bbefd3f25ea020c61506cb7ebc3279adc846c65ee248af",
+      "pcm_sha": "8fa590b252fabfd0c681d49958702783d8ffbfb2599a6cc5c5f91d453c51ddda"
+    },
+    {
+      "rate": 16000,
+      "mode": 3,
+      "channels": 2,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 136,
+      "scalar_samples": 15232,
+      "wire_sha": "8244aa16d4f342d644a0066c878185f80cd38721ddac9e14e91bad8da38f0c80",
+      "pcm_sha": "35fc83c3eed6d2dc32ab643cf2306cbb38231abec908d4fd502736639f90f337"
+    },
+    {
+      "rate": 22050,
+      "mode": 1,
+      "channels": 1,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 28,
+      "wire_sha": "1115c0d5cffc91bc321d6190b8059745ddeab84a04370299bd79bd926d5ee5a2",
+      "pcm_sha": "baf87be1b933838aa45b1f7d9b694bfbf834fd3e3b0796dde764da94b719067f"
+    },
+    {
+      "rate": 22050,
+      "mode": 1,
+      "channels": 1,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 1792,
+      "wire_sha": "5745a5ea7723a55cbab395b3a165076dd851f0789120a40382fc14a8b33780f5",
+      "pcm_sha": "61975f91544d0fbd45b54093a4431cebe98ef0e1fc0a3bf07fcd9ee395e08768"
+    },
+    {
+      "rate": 22050,
+      "mode": 1,
+      "channels": 1,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 3584,
+      "wire_sha": "de7684387050c5c75d9522b8a57665e1fe8939c6ad732fcaf8632a2284e9ebf4",
+      "pcm_sha": "f8d65ea63b6b47492814cad66ecf508a138d1db3271e88f34c7b24df94dc60a6"
+    },
+    {
+      "rate": 22050,
+      "mode": 1,
+      "channels": 1,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 272,
+      "scalar_samples": 15232,
+      "wire_sha": "eee65b1af47a5b947b7de4150aca33f2aa1386194a573792a85d56e9b3c1e5af",
+      "pcm_sha": "aede19d812c178f30e37da80156c71cd809af529329a67f26081e80af0d86c5b"
+    },
+    {
+      "rate": 22050,
+      "mode": 1,
+      "channels": 2,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 56,
+      "wire_sha": "33c3645ec5ae30923fc13526121fa4c83d9d202f3c21a69dcde779f585484edb",
+      "pcm_sha": "e4d609e41220aca01d396c90d4ba2d6376937f4d1db776a1a18b6aee42ccd76c"
+    },
+    {
+      "rate": 22050,
+      "mode": 1,
+      "channels": 2,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 3584,
+      "wire_sha": "b6e90cdf86125528c392d30c4443f9e84b3b0c98d0f61c6b3b0e0352fcc54ec3",
+      "pcm_sha": "4fc5bc15af6be1a3c69ecf9f32b024cfc15623f51863cecaf6ac513656dcde06"
+    },
+    {
+      "rate": 22050,
+      "mode": 1,
+      "channels": 2,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 7168,
+      "wire_sha": "607b93dfc1e3b80db6830b7112f147d5df0bb07a62b41c8dcd1b19d177368e8a",
+      "pcm_sha": "8fa590b252fabfd0c681d49958702783d8ffbfb2599a6cc5c5f91d453c51ddda"
+    },
+    {
+      "rate": 22050,
+      "mode": 1,
+      "channels": 2,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 135,
+      "scalar_samples": 15120,
+      "wire_sha": "6a11d5947d03f72cb6fd0cddbe877c3da6406f0b794dfa67dc90dc35f12a5d72",
+      "pcm_sha": "4f684a9392fb4f50a115b288dca3c72cbd689e1e3def37904d65baa372cedcae"
+    },
+    {
+      "rate": 22050,
+      "mode": 2,
+      "channels": 1,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 28,
+      "wire_sha": "4c49eea13562abcf17ca0f0acd2b129ea0e12327161fff9ae56be6e105e21698",
+      "pcm_sha": "cb644862b6516a3effe85eb31a1d8deedc3f9eb385697eb49683ed257f66ca77"
+    },
+    {
+      "rate": 22050,
+      "mode": 2,
+      "channels": 1,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 1792,
+      "wire_sha": "f00b0d27bd3a755566c3dc0c00da2bf491ec4950eabd9cec131a5b48187c18a6",
+      "pcm_sha": "4f4c19f8bb36d70386394ef37c0ae8addd1b1bc927f7ca45b26d4fd03dfe0e71"
+    },
+    {
+      "rate": 22050,
+      "mode": 2,
+      "channels": 1,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 3584,
+      "wire_sha": "4cfd8c45f8a923e4df38da3df2b08d1ed104025cdf139537aabf764fc816a392",
+      "pcm_sha": "f8d65ea63b6b47492814cad66ecf508a138d1db3271e88f34c7b24df94dc60a6"
+    },
+    {
+      "rate": 22050,
+      "mode": 2,
+      "channels": 1,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 272,
+      "scalar_samples": 15232,
+      "wire_sha": "e6e29b23364e10b37ec77f81f6b097acf541e428c19d19feb454f84975243222",
+      "pcm_sha": "f94f26182ad004899126f8084622850717b63c8400ae4fde12603c1985a2429b"
+    },
+    {
+      "rate": 22050,
+      "mode": 2,
+      "channels": 2,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 56,
+      "wire_sha": "84b2d836063592d87718c40c5dd96a7c7285f8086957236132257e59e9961f14",
+      "pcm_sha": "ba335b04a6567210b239b1d8742bfa84556f697fa594ef4e3456a89a89a15623"
+    },
+    {
+      "rate": 22050,
+      "mode": 2,
+      "channels": 2,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 3584,
+      "wire_sha": "7a25baaa4e23e03943edc5fe5ff3543f2654286257795685b3b9ec267bd130f3",
+      "pcm_sha": "6d74e85c7f906b1a492c15b13ed9c686cfc1494995a9d5091f4444f3504e06f3"
+    },
+    {
+      "rate": 22050,
+      "mode": 2,
+      "channels": 2,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 7168,
+      "wire_sha": "90da843ffca33bae2c8f04f2b01559fd78e50767d38cf718be3b36a66d538624",
+      "pcm_sha": "8fa590b252fabfd0c681d49958702783d8ffbfb2599a6cc5c5f91d453c51ddda"
+    },
+    {
+      "rate": 22050,
+      "mode": 2,
+      "channels": 2,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 136,
+      "scalar_samples": 15232,
+      "wire_sha": "c4a5991fed7bf6b8c7901716f9de1ba5687c139e4dc033fbae2f8880afa4967f",
+      "pcm_sha": "35fc83c3eed6d2dc32ab643cf2306cbb38231abec908d4fd502736639f90f337"
+    },
+    {
+      "rate": 22050,
+      "mode": 3,
+      "channels": 1,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 28,
+      "wire_sha": "95e6a78e41d67f220797305714b8acc2e8384ad728f1091b85f7dd2f17c71fb3",
+      "pcm_sha": "058f91438d8d7faf9817329cf89b537c8bde2dec00ce23d2ce3271dcfc2678a4"
+    },
+    {
+      "rate": 22050,
+      "mode": 3,
+      "channels": 1,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 1792,
+      "wire_sha": "6a52f81692966322875ed4d52dd548e8addaa91fc5a4310165aafc9993ce081f",
+      "pcm_sha": "364dc400052d4468ef17d3dbc70663b365f508922053d13900d3eb32460a997b"
+    },
+    {
+      "rate": 22050,
+      "mode": 3,
+      "channels": 1,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 3584,
+      "wire_sha": "9ec8a80744574f209ce72fe3b0fd69780afe080e0669b00a9acc61d6903b9173",
+      "pcm_sha": "f8d65ea63b6b47492814cad66ecf508a138d1db3271e88f34c7b24df94dc60a6"
+    },
+    {
+      "rate": 22050,
+      "mode": 3,
+      "channels": 1,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 272,
+      "scalar_samples": 15232,
+      "wire_sha": "ed1a77842d54be8bcfac3638016e459aa1d857f1b09f3ae83af6d276fb977576",
+      "pcm_sha": "f94f26182ad004899126f8084622850717b63c8400ae4fde12603c1985a2429b"
+    },
+    {
+      "rate": 22050,
+      "mode": 3,
+      "channels": 2,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 56,
+      "wire_sha": "b285e003d49ab091d504e01f6dc6a2f080d58a33a6eda594ec47560eb7f5e58e",
+      "pcm_sha": "351af9937383734bdcff936a3eac1efc9dca778033dbf4be04450791359de83e"
+    },
+    {
+      "rate": 22050,
+      "mode": 3,
+      "channels": 2,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 3584,
+      "wire_sha": "1af66d1e5ff5c0f04e05506fa290b2053724eb49a734c8df6ef6d75f7d22b7e1",
+      "pcm_sha": "c7ae75aa747a38f8e3b213e6d31a518b30214b7ea336be4f3d4fef2e69e54913"
+    },
+    {
+      "rate": 22050,
+      "mode": 3,
+      "channels": 2,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 7168,
+      "wire_sha": "ee83608839b1fb0391bbefd3f25ea020c61506cb7ebc3279adc846c65ee248af",
+      "pcm_sha": "8fa590b252fabfd0c681d49958702783d8ffbfb2599a6cc5c5f91d453c51ddda"
+    },
+    {
+      "rate": 22050,
+      "mode": 3,
+      "channels": 2,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 136,
+      "scalar_samples": 15232,
+      "wire_sha": "8244aa16d4f342d644a0066c878185f80cd38721ddac9e14e91bad8da38f0c80",
+      "pcm_sha": "35fc83c3eed6d2dc32ab643cf2306cbb38231abec908d4fd502736639f90f337"
+    },
+    {
+      "rate": 32000,
+      "mode": 1,
+      "channels": 1,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 28,
+      "wire_sha": "1c5312fef2d03d3f9cbbe0edc372c95f00cc92e82a341efd8bc9aa6c9c1de740",
+      "pcm_sha": "2a116c3d25714800752a0f808f24bbbfd73692f308160811eb60231dcb7a3c00"
+    },
+    {
+      "rate": 32000,
+      "mode": 1,
+      "channels": 1,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 1792,
+      "wire_sha": "e38a015f6a5c67a4d3e7be8cc66c041bf772f7602890cf467cb76d00c8cdfb6b",
+      "pcm_sha": "da72f4ddf1360c66beb79bb173d83a9b99bb15f4684e22c1e128bc647c830cc3"
+    },
+    {
+      "rate": 32000,
+      "mode": 1,
+      "channels": 1,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 3584,
+      "wire_sha": "7f93520255be03403140445772e62020617ad6fdb4ad29117d3fb49ce6560f55",
+      "pcm_sha": "f8d65ea63b6b47492814cad66ecf508a138d1db3271e88f34c7b24df94dc60a6"
+    },
+    {
+      "rate": 32000,
+      "mode": 1,
+      "channels": 1,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 272,
+      "scalar_samples": 15232,
+      "wire_sha": "d6da4630cc1868c30a1e57028ff8547c185aa7e81aecc7079a2b53bd9f330e2d",
+      "pcm_sha": "5df0ac3df1784cd43774fd959f053c31d01d1c5288768f9abc5d29b1aa5fbf0b"
+    },
+    {
+      "rate": 32000,
+      "mode": 1,
+      "channels": 2,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 56,
+      "wire_sha": "f7ebd905cacbe3cfe6f97705202137b9c530a41236f60cacb3042e3eb8d918bd",
+      "pcm_sha": "f2eaad09868ad709f02ef38e722a00ade5a995ebe710ef394423b0b5989184ed"
+    },
+    {
+      "rate": 32000,
+      "mode": 1,
+      "channels": 2,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 3584,
+      "wire_sha": "ad9d0e9d6087ffb228fa1391a87a94a1268c579c9ea9ad1a59912ba3f01de503",
+      "pcm_sha": "4361dc192a5eeb339c6102ef51931d50e10d98a5cdfa64ac9983b8d85b3ecc55"
+    },
+    {
+      "rate": 32000,
+      "mode": 1,
+      "channels": 2,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 7168,
+      "wire_sha": "98fd28ba386efdeb2a2480a983fc52225cb462a56edfe6011f74bcbcf81ed018",
+      "pcm_sha": "8fa590b252fabfd0c681d49958702783d8ffbfb2599a6cc5c5f91d453c51ddda"
+    },
+    {
+      "rate": 32000,
+      "mode": 1,
+      "channels": 2,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 135,
+      "scalar_samples": 15120,
+      "wire_sha": "f682f91c6ed76234c0358d2c05c0b4f5062c3d5845b19be6956b8b125e28c4fd",
+      "pcm_sha": "2e91bc419391fb816d322ec1a3bbbb6df1436bc3ef8ee81b64996e47417fdfdd"
+    },
+    {
+      "rate": 32000,
+      "mode": 2,
+      "channels": 1,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 28,
+      "wire_sha": "1ba2535a2643af03da4baec449888cb5bb60f61b5f807fd512d4609304f765d6",
+      "pcm_sha": "217492a5c077bcbf8663bd85ab855967729de22f57c9f4b33e7b9600c9331ca7"
+    },
+    {
+      "rate": 32000,
+      "mode": 2,
+      "channels": 1,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 1792,
+      "wire_sha": "908c1510e971c74fb1d4e64b57340d6697903fcdd3123e65c735e72a63088f52",
+      "pcm_sha": "cf96904e696f847f71fa46cdadfb695c4e8e25410d7e79f34d0883cb31b7e659"
+    },
+    {
+      "rate": 32000,
+      "mode": 2,
+      "channels": 1,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 3584,
+      "wire_sha": "4cfd8c45f8a923e4df38da3df2b08d1ed104025cdf139537aabf764fc816a392",
+      "pcm_sha": "f8d65ea63b6b47492814cad66ecf508a138d1db3271e88f34c7b24df94dc60a6"
+    },
+    {
+      "rate": 32000,
+      "mode": 2,
+      "channels": 1,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 272,
+      "scalar_samples": 15232,
+      "wire_sha": "e6e29b23364e10b37ec77f81f6b097acf541e428c19d19feb454f84975243222",
+      "pcm_sha": "f94f26182ad004899126f8084622850717b63c8400ae4fde12603c1985a2429b"
+    },
+    {
+      "rate": 32000,
+      "mode": 2,
+      "channels": 2,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 56,
+      "wire_sha": "9d10d88850ae60a8801d27a98611c30ee2d9d4b90bec2285d40f105434543fd5",
+      "pcm_sha": "169117607513f2a97f5e80a6100a6b8770a487f98eb227609da94cf58137b9a4"
+    },
+    {
+      "rate": 32000,
+      "mode": 2,
+      "channels": 2,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 3584,
+      "wire_sha": "e085b98a5ffb2d1641489b85e6cf4717958885a275d7bf34b94daa47c0eeb85c",
+      "pcm_sha": "bb6a5b0a69bda8ba99ffab83a2d2d44aade39946ecb6d82fc376f903378ec930"
+    },
+    {
+      "rate": 32000,
+      "mode": 2,
+      "channels": 2,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 7168,
+      "wire_sha": "90da843ffca33bae2c8f04f2b01559fd78e50767d38cf718be3b36a66d538624",
+      "pcm_sha": "8fa590b252fabfd0c681d49958702783d8ffbfb2599a6cc5c5f91d453c51ddda"
+    },
+    {
+      "rate": 32000,
+      "mode": 2,
+      "channels": 2,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 136,
+      "scalar_samples": 15232,
+      "wire_sha": "c4a5991fed7bf6b8c7901716f9de1ba5687c139e4dc033fbae2f8880afa4967f",
+      "pcm_sha": "35fc83c3eed6d2dc32ab643cf2306cbb38231abec908d4fd502736639f90f337"
+    },
+    {
+      "rate": 32000,
+      "mode": 3,
+      "channels": 1,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 28,
+      "wire_sha": "800f536f707130ca331fb46ce0e2ee70944792b7cd4a3a8853239ab4ea646cea",
+      "pcm_sha": "89f4ba606084e28a4e533f7f088b4d27d3b40d43f3f1f3c8f1ca5107c86c1527"
+    },
+    {
+      "rate": 32000,
+      "mode": 3,
+      "channels": 1,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 1792,
+      "wire_sha": "d08a458e9336a2ca6b4f3006a5432819ac1dbccccf6aa348ef6fe02bf5e185f8",
+      "pcm_sha": "fed124069e38d84d4afb34cd96eb43ddd6168df8f3025cddcb6d586da319d30e"
+    },
+    {
+      "rate": 32000,
+      "mode": 3,
+      "channels": 1,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 3584,
+      "wire_sha": "9ec8a80744574f209ce72fe3b0fd69780afe080e0669b00a9acc61d6903b9173",
+      "pcm_sha": "f8d65ea63b6b47492814cad66ecf508a138d1db3271e88f34c7b24df94dc60a6"
+    },
+    {
+      "rate": 32000,
+      "mode": 3,
+      "channels": 1,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 272,
+      "scalar_samples": 15232,
+      "wire_sha": "ed1a77842d54be8bcfac3638016e459aa1d857f1b09f3ae83af6d276fb977576",
+      "pcm_sha": "f94f26182ad004899126f8084622850717b63c8400ae4fde12603c1985a2429b"
+    },
+    {
+      "rate": 32000,
+      "mode": 3,
+      "channels": 2,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 56,
+      "wire_sha": "39156a5f6f39790aa7dbd99c30a104ca2afbc297dcccc29cf2df1ce2bb97be6f",
+      "pcm_sha": "4377486d6d7ab72509d6cd161389298e781fbbe7a7c3e176173b49ed8e5a562d"
+    },
+    {
+      "rate": 32000,
+      "mode": 3,
+      "channels": 2,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 3584,
+      "wire_sha": "6cafd15a316448c8edaee05ca01877b60b29b8d9b39eefab3b8ad250606835ea",
+      "pcm_sha": "698564fc3c5f55615ef06f52da8341990b76f9d88eb3c229448b4d4323396e97"
+    },
+    {
+      "rate": 32000,
+      "mode": 3,
+      "channels": 2,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 7168,
+      "wire_sha": "ee83608839b1fb0391bbefd3f25ea020c61506cb7ebc3279adc846c65ee248af",
+      "pcm_sha": "8fa590b252fabfd0c681d49958702783d8ffbfb2599a6cc5c5f91d453c51ddda"
+    },
+    {
+      "rate": 32000,
+      "mode": 3,
+      "channels": 2,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 136,
+      "scalar_samples": 15232,
+      "wire_sha": "8244aa16d4f342d644a0066c878185f80cd38721ddac9e14e91bad8da38f0c80",
+      "pcm_sha": "35fc83c3eed6d2dc32ab643cf2306cbb38231abec908d4fd502736639f90f337"
+    },
+    {
+      "rate": 44100,
+      "mode": 1,
+      "channels": 1,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 28,
+      "wire_sha": "99c0a440d4a77b7321766c90d7238c921ad469fcb4794a5d5823628d8b4d7b8e",
+      "pcm_sha": "76dcf664d1cedc530ed89a3804fc76a43dae07a84e9bad7e5465159800d25d6a"
+    },
+    {
+      "rate": 44100,
+      "mode": 1,
+      "channels": 1,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 1792,
+      "wire_sha": "9ca411465729f55b16538a675a6ddc0b8697761fa282ff592a79ac67cb020cc5",
+      "pcm_sha": "a144e674eebd1d5f5aa3295bab43c0ef8d26c56069765cffed4c817fb363a3c8"
+    },
+    {
+      "rate": 44100,
+      "mode": 1,
+      "channels": 1,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 3584,
+      "wire_sha": "f4418e2e7ff439c7f949c8bf277ba344b92fcd68aaa0e972e2b31de9ae588bb3",
+      "pcm_sha": "f8d65ea63b6b47492814cad66ecf508a138d1db3271e88f34c7b24df94dc60a6"
+    },
+    {
+      "rate": 44100,
+      "mode": 1,
+      "channels": 1,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 272,
+      "scalar_samples": 15232,
+      "wire_sha": "33b346bba7039e63be09a93e94a79bea88522ebad194c7c2c7894f9729e206e8",
+      "pcm_sha": "b12ae8299e4f0f3faf5926d5dec49ce94f6b362de15ce70e4ff8a5f2dab84acc"
+    },
+    {
+      "rate": 44100,
+      "mode": 1,
+      "channels": 2,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 56,
+      "wire_sha": "b3edf4b6f9f109bb2007ccffc1386f2b2ae27bc14d52ec4b75ae0e4171787da8",
+      "pcm_sha": "79701cabf57416971381ef30f01e24deb5de742f4705cecf5a3f6a8b51ec0bd1"
+    },
+    {
+      "rate": 44100,
+      "mode": 1,
+      "channels": 2,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 3584,
+      "wire_sha": "0cae81de9fdcb8ed7fbcef378f9dc7f1363bd3f93b09c9e45e9eb94dce2c9a09",
+      "pcm_sha": "727734af0da49347e65600412d905b23bd674e288ebc3149c7ca5f9bd6ed888e"
+    },
+    {
+      "rate": 44100,
+      "mode": 1,
+      "channels": 2,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 7168,
+      "wire_sha": "766a71c0a86b706f122fb4b9cd38895a34f41aa9779a9f7f057b57b006fa3595",
+      "pcm_sha": "a6c708ce4985ea15495797454a8d750dcf60516c6a35b712ae8b37086e8dae16"
+    },
+    {
+      "rate": 44100,
+      "mode": 1,
+      "channels": 2,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 135,
+      "scalar_samples": 15120,
+      "wire_sha": "7651f0414ef017726a73b93d3cdeb8c31ea982924b2c5aedad60a975880f0f61",
+      "pcm_sha": "b7176cf330183736959284109cab9090f91bd47ce03a0bea155aa9869b6ed1d4"
+    },
+    {
+      "rate": 44100,
+      "mode": 2,
+      "channels": 1,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 28,
+      "wire_sha": "64ac98a7943f98fb55a23fcaf807148a77268f14a21dd5ef5d162d91acc0dcb2",
+      "pcm_sha": "478ab6dc76ae3d99af80c90eacdbb08bd559b43d5d0b48191f06534ca1841cdf"
+    },
+    {
+      "rate": 44100,
+      "mode": 2,
+      "channels": 1,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 1792,
+      "wire_sha": "70e0f0234cd71437297cdd1adaa554abda768fdb8d81ff4a1d713ef7583f409c",
+      "pcm_sha": "88fc52a983b81e1d9f28380daf136136d765e5d43682cbf2daf13c0f03128d50"
+    },
+    {
+      "rate": 44100,
+      "mode": 2,
+      "channels": 1,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 3584,
+      "wire_sha": "4cfd8c45f8a923e4df38da3df2b08d1ed104025cdf139537aabf764fc816a392",
+      "pcm_sha": "f8d65ea63b6b47492814cad66ecf508a138d1db3271e88f34c7b24df94dc60a6"
+    },
+    {
+      "rate": 44100,
+      "mode": 2,
+      "channels": 1,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 272,
+      "scalar_samples": 15232,
+      "wire_sha": "e6e29b23364e10b37ec77f81f6b097acf541e428c19d19feb454f84975243222",
+      "pcm_sha": "f94f26182ad004899126f8084622850717b63c8400ae4fde12603c1985a2429b"
+    },
+    {
+      "rate": 44100,
+      "mode": 2,
+      "channels": 2,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 56,
+      "wire_sha": "61ea440b06f33419683cc41a20b58639867229f3199db048441581b7c50f9b3a",
+      "pcm_sha": "f4880a951d91d361a2f5b58b1883cb8020163c52972756149cf125eecaf7191f"
+    },
+    {
+      "rate": 44100,
+      "mode": 2,
+      "channels": 2,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 3584,
+      "wire_sha": "26bc51ab563075c0f1f87881b9a448aa3151d33dc9764ec3da25ada7ded88303",
+      "pcm_sha": "8f21e35311da90d74335d1450eeb0d338027013a907a7fc8353001e58d3f05f5"
+    },
+    {
+      "rate": 44100,
+      "mode": 2,
+      "channels": 2,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 7168,
+      "wire_sha": "90da843ffca33bae2c8f04f2b01559fd78e50767d38cf718be3b36a66d538624",
+      "pcm_sha": "8fa590b252fabfd0c681d49958702783d8ffbfb2599a6cc5c5f91d453c51ddda"
+    },
+    {
+      "rate": 44100,
+      "mode": 2,
+      "channels": 2,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 136,
+      "scalar_samples": 15232,
+      "wire_sha": "c4a5991fed7bf6b8c7901716f9de1ba5687c139e4dc033fbae2f8880afa4967f",
+      "pcm_sha": "35fc83c3eed6d2dc32ab643cf2306cbb38231abec908d4fd502736639f90f337"
+    },
+    {
+      "rate": 44100,
+      "mode": 3,
+      "channels": 1,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 28,
+      "wire_sha": "60d2fa87e7e408cb052fc856a8d9057cb0f255090571316ce8fa076f6008ceed",
+      "pcm_sha": "287b414599c6c281e8fb23d1c73c961d554133d53c2bf72bb61f73d99f9cc356"
+    },
+    {
+      "rate": 44100,
+      "mode": 3,
+      "channels": 1,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 1792,
+      "wire_sha": "b051b76ac967a2030ae13170e550a67d026f6145f9db0613972ac23e90c02c90",
+      "pcm_sha": "fc18b12412a4bb0bc631ae305a022a53f658b29d9b3ee6a11c2ee35829e946e7"
+    },
+    {
+      "rate": 44100,
+      "mode": 3,
+      "channels": 1,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 3584,
+      "wire_sha": "9ec8a80744574f209ce72fe3b0fd69780afe080e0669b00a9acc61d6903b9173",
+      "pcm_sha": "f8d65ea63b6b47492814cad66ecf508a138d1db3271e88f34c7b24df94dc60a6"
+    },
+    {
+      "rate": 44100,
+      "mode": 3,
+      "channels": 1,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 272,
+      "scalar_samples": 15232,
+      "wire_sha": "ed1a77842d54be8bcfac3638016e459aa1d857f1b09f3ae83af6d276fb977576",
+      "pcm_sha": "f94f26182ad004899126f8084622850717b63c8400ae4fde12603c1985a2429b"
+    },
+    {
+      "rate": 44100,
+      "mode": 3,
+      "channels": 2,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 56,
+      "wire_sha": "e466048125631443437bd5e4d819aae0fa06336a9b5422e32178df09b82c08f5",
+      "pcm_sha": "05becd7d92a17a924f3673c19ebfcdccb78a73ba19554859fef5a8939e802eed"
+    },
+    {
+      "rate": 44100,
+      "mode": 3,
+      "channels": 2,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 3584,
+      "wire_sha": "041f9f05054b6b4cd66838ad345003acab3c431c315f3b0c2ddfe2cf6ee08dc0",
+      "pcm_sha": "ab915776c0991b6cdf538f993133f2491b95993c2f9b5409ec5629ff7edc99a1"
+    },
+    {
+      "rate": 44100,
+      "mode": 3,
+      "channels": 2,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 7168,
+      "wire_sha": "ee83608839b1fb0391bbefd3f25ea020c61506cb7ebc3279adc846c65ee248af",
+      "pcm_sha": "8fa590b252fabfd0c681d49958702783d8ffbfb2599a6cc5c5f91d453c51ddda"
+    },
+    {
+      "rate": 44100,
+      "mode": 3,
+      "channels": 2,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 136,
+      "scalar_samples": 15232,
+      "wire_sha": "8244aa16d4f342d644a0066c878185f80cd38721ddac9e14e91bad8da38f0c80",
+      "pcm_sha": "35fc83c3eed6d2dc32ab643cf2306cbb38231abec908d4fd502736639f90f337"
+    },
+    {
+      "rate": 48000,
+      "mode": 1,
+      "channels": 1,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 28,
+      "wire_sha": "07d51636ef2b4375e97642126d02884c6c24a5a805956216b269daa0bf75300a",
+      "pcm_sha": "7756310e061fd160e0d2e261bff3e9821ee8ef588c960e80dbc2b437e096b011"
+    },
+    {
+      "rate": 48000,
+      "mode": 1,
+      "channels": 1,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 1792,
+      "wire_sha": "3b70491281525b74e4c734fbef4abd54ff6492f634713d390fa9f7d0df9682cc",
+      "pcm_sha": "affa16f06894f76bff10a0a9d48a44924769b5db699392c749c4798c16d90844"
+    },
+    {
+      "rate": 48000,
+      "mode": 1,
+      "channels": 1,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 3584,
+      "wire_sha": "1a7651b2fda77824c9a020a44a07683c87379fee61b588086be39a7483a58337",
+      "pcm_sha": "f8d65ea63b6b47492814cad66ecf508a138d1db3271e88f34c7b24df94dc60a6"
+    },
+    {
+      "rate": 48000,
+      "mode": 1,
+      "channels": 1,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 272,
+      "scalar_samples": 15232,
+      "wire_sha": "297cb583dbe98f19335742c539e2dba989eaa252b186713136f3281ba67c850c",
+      "pcm_sha": "eda7938c755a43b960a49bb83b86acaea91298033802de8c816723a7e4435191"
+    },
+    {
+      "rate": 48000,
+      "mode": 1,
+      "channels": 2,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 56,
+      "wire_sha": "545d27156d976b27276e901c7dfcba86a51f2868c7eb6d8fd03795d7c5d9e31e",
+      "pcm_sha": "23e02cfbfabab17741b7b82dfd494faa8e7af71e5ecb8aee07a4d0c3468dce00"
+    },
+    {
+      "rate": 48000,
+      "mode": 1,
+      "channels": 2,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 3584,
+      "wire_sha": "7848d11c5038550be070550b2213b390ccb3a58be0a3580156cd60fc5835a952",
+      "pcm_sha": "089b9aaa2910cb0a8bb6369f569fda72a41fe3ba229c7f00f3c10466fc6789a0"
+    },
+    {
+      "rate": 48000,
+      "mode": 1,
+      "channels": 2,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 7168,
+      "wire_sha": "b5cc59d0fc7f880fa3b459d57c88f1a4f430eed75649cd5e848dc7d6d7ad4142",
+      "pcm_sha": "38999546520867c6fe06359a04f4e9706b32c3b8a591da92f932ecfea2249b85"
+    },
+    {
+      "rate": 48000,
+      "mode": 1,
+      "channels": 2,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 135,
+      "scalar_samples": 15120,
+      "wire_sha": "d6cb50cb7ad6c274c857a6a5112d0e8ca7a90240cc3c06f2b5360fc1b96db893",
+      "pcm_sha": "1ad610d5d886e2d36afdb350dd779634c9c1a91e03894e0f99db3fd38493b76d"
+    },
+    {
+      "rate": 48000,
+      "mode": 2,
+      "channels": 1,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 28,
+      "wire_sha": "11d68fc6d47917a711da7fb38b1bc46203a2ae37c6f5b3b6992c400d6e42c8fc",
+      "pcm_sha": "b9511014df0ff3c4d7e04f6f011a1f08a509d4777ef2c914ee5cb06faa97fbc0"
+    },
+    {
+      "rate": 48000,
+      "mode": 2,
+      "channels": 1,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 1792,
+      "wire_sha": "31e340cc619e8960b848c244b93c69415c4bb370179c058eee402bb4c2bb904d",
+      "pcm_sha": "75be1d7e3e47224eca59d8e8a4b7951d34f382dd5c2f373b46799eeea724a2ab"
+    },
+    {
+      "rate": 48000,
+      "mode": 2,
+      "channels": 1,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 3584,
+      "wire_sha": "4cfd8c45f8a923e4df38da3df2b08d1ed104025cdf139537aabf764fc816a392",
+      "pcm_sha": "f8d65ea63b6b47492814cad66ecf508a138d1db3271e88f34c7b24df94dc60a6"
+    },
+    {
+      "rate": 48000,
+      "mode": 2,
+      "channels": 1,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 272,
+      "scalar_samples": 15232,
+      "wire_sha": "e6e29b23364e10b37ec77f81f6b097acf541e428c19d19feb454f84975243222",
+      "pcm_sha": "f94f26182ad004899126f8084622850717b63c8400ae4fde12603c1985a2429b"
+    },
+    {
+      "rate": 48000,
+      "mode": 2,
+      "channels": 2,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 56,
+      "wire_sha": "f11757012bb06c40cd064364baf85a73b767496e747577fa9fc408b22a219be4",
+      "pcm_sha": "9feb94ded9710789670688aed4d7b1fe11b6892985f31b4239c584fbf217eebf"
+    },
+    {
+      "rate": 48000,
+      "mode": 2,
+      "channels": 2,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 3584,
+      "wire_sha": "2220807a297edea46e9d6633e903f77e42de082f1c539bea0373e927d6a48cc6",
+      "pcm_sha": "740e630dd27d51dd296061ed836ce6043858b209c2bcdaedc7e1326a630c7d76"
+    },
+    {
+      "rate": 48000,
+      "mode": 2,
+      "channels": 2,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 7168,
+      "wire_sha": "90da843ffca33bae2c8f04f2b01559fd78e50767d38cf718be3b36a66d538624",
+      "pcm_sha": "8fa590b252fabfd0c681d49958702783d8ffbfb2599a6cc5c5f91d453c51ddda"
+    },
+    {
+      "rate": 48000,
+      "mode": 2,
+      "channels": 2,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 136,
+      "scalar_samples": 15232,
+      "wire_sha": "c4a5991fed7bf6b8c7901716f9de1ba5687c139e4dc033fbae2f8880afa4967f",
+      "pcm_sha": "35fc83c3eed6d2dc32ab643cf2306cbb38231abec908d4fd502736639f90f337"
+    },
+    {
+      "rate": 48000,
+      "mode": 3,
+      "channels": 1,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 28,
+      "wire_sha": "6adcb2346431893fb869b78f9c5350e27584528f23d90b3564c8be27f69217bb",
+      "pcm_sha": "0298470324e960788cebbec6fd0a086f1913aec520aff52f33ab987650382787"
+    },
+    {
+      "rate": 48000,
+      "mode": 3,
+      "channels": 1,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 1792,
+      "wire_sha": "4d44f88c2040d5964d2f9ba01a9710bfb0ba2f262299aa5a30f97a56a0cfa54a",
+      "pcm_sha": "1d2b4f3c83514459ee46b6f38a7f944201a9ccad91dbf772b563450b80336f04"
+    },
+    {
+      "rate": 48000,
+      "mode": 3,
+      "channels": 1,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 3584,
+      "wire_sha": "9ec8a80744574f209ce72fe3b0fd69780afe080e0669b00a9acc61d6903b9173",
+      "pcm_sha": "f8d65ea63b6b47492814cad66ecf508a138d1db3271e88f34c7b24df94dc60a6"
+    },
+    {
+      "rate": 48000,
+      "mode": 3,
+      "channels": 1,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 272,
+      "scalar_samples": 15232,
+      "wire_sha": "ed1a77842d54be8bcfac3638016e459aa1d857f1b09f3ae83af6d276fb977576",
+      "pcm_sha": "f94f26182ad004899126f8084622850717b63c8400ae4fde12603c1985a2429b"
+    },
+    {
+      "rate": 48000,
+      "mode": 3,
+      "channels": 2,
+      "pattern": "one",
+      "reference_packets": 1,
+      "groups": 1,
+      "scalar_samples": 56,
+      "wire_sha": "08cf983f4f3021a45655b6f52c59c0b77c330485ff5c46d06aacebe87f5ce507",
+      "pcm_sha": "58a47f42a33452d6b07024275a9facafa840fa90537867b70156e10a68e1104c"
+    },
+    {
+      "rate": 48000,
+      "mode": 3,
+      "channels": 2,
+      "pattern": "sweep",
+      "reference_packets": 1,
+      "groups": 64,
+      "scalar_samples": 3584,
+      "wire_sha": "1c6dc1f3c3d28e823dfe83a7182331ef4a6f4adf46318eedd9f4274a648a6aee",
+      "pcm_sha": "9b52bd29e479aca7665ebb4812ec8fcccd45be14de245b0ddadc9ab66171edbe"
+    },
+    {
+      "rate": 48000,
+      "mode": 3,
+      "channels": 2,
+      "pattern": "edges",
+      "reference_packets": 1,
+      "groups": 128,
+      "scalar_samples": 7168,
+      "wire_sha": "ee83608839b1fb0391bbefd3f25ea020c61506cb7ebc3279adc846c65ee248af",
+      "pcm_sha": "8fa590b252fabfd0c681d49958702783d8ffbfb2599a6cc5c5f91d453c51ddda"
+    },
+    {
+      "rate": 48000,
+      "mode": 3,
+      "channels": 2,
+      "pattern": "persist",
+      "reference_packets": 2,
+      "groups": 136,
+      "scalar_samples": 15232,
+      "wire_sha": "8244aa16d4f342d644a0066c878185f80cd38721ddac9e14e91bad8da38f0c80",
+      "pcm_sha": "35fc83c3eed6d2dc32ab643cf2306cbb38231abec908d4fd502736639f90f337"
+    }
+  ],
+  "rejected": [
+    [
+      8000,
+      1,
+      1,
+      "wrong-mode"
+    ],
+    [
+      8000,
+      1,
+      1,
+      "wrong-channels"
+    ],
+    [
+      8000,
+      1,
+      1,
+      "unsupported-rate"
+    ],
+    [
+      8000,
+      1,
+      1,
+      "clock-overflow"
+    ],
+    [
+      8000,
+      1,
+      1,
+      "packet-zero"
+    ],
+    [
+      8000,
+      1,
+      1,
+      "packet-oversized"
+    ],
+    [
+      8000,
+      1,
+      1,
+      "fixture-oversized"
+    ],
+    [
+      8000,
+      1,
+      1,
+      "empty"
+    ],
+    [
+      8000,
+      1,
+      1,
+      "truncated"
+    ],
+    [
+      8000,
+      1,
+      1,
+      "bad-count"
+    ],
+    [
+      8000,
+      1,
+      1,
+      "bad-offset"
+    ],
+    [
+      8000,
+      1,
+      1,
+      "bad-filter"
+    ],
+    [
+      8000,
+      1,
+      1,
+      "bad-padding"
+    ],
+    [
+      8000,
+      1,
+      1,
+      "trailing-byte"
+    ],
+    [
+      8000,
+      1,
+      2,
+      "wrong-mode"
+    ],
+    [
+      8000,
+      1,
+      2,
+      "wrong-channels"
+    ],
+    [
+      8000,
+      1,
+      2,
+      "unsupported-rate"
+    ],
+    [
+      8000,
+      1,
+      2,
+      "clock-overflow"
+    ],
+    [
+      8000,
+      1,
+      2,
+      "packet-zero"
+    ],
+    [
+      8000,
+      1,
+      2,
+      "packet-oversized"
+    ],
+    [
+      8000,
+      1,
+      2,
+      "fixture-oversized"
+    ],
+    [
+      8000,
+      1,
+      2,
+      "empty"
+    ],
+    [
+      8000,
+      1,
+      2,
+      "truncated"
+    ],
+    [
+      8000,
+      1,
+      2,
+      "bad-count"
+    ],
+    [
+      8000,
+      1,
+      2,
+      "bad-offset"
+    ],
+    [
+      8000,
+      1,
+      2,
+      "bad-filter"
+    ],
+    [
+      8000,
+      1,
+      2,
+      "bad-padding"
+    ],
+    [
+      8000,
+      1,
+      2,
+      "trailing-byte"
+    ],
+    [
+      8000,
+      2,
+      1,
+      "wrong-mode"
+    ],
+    [
+      8000,
+      2,
+      1,
+      "wrong-channels"
+    ],
+    [
+      8000,
+      2,
+      1,
+      "unsupported-rate"
+    ],
+    [
+      8000,
+      2,
+      1,
+      "clock-overflow"
+    ],
+    [
+      8000,
+      2,
+      1,
+      "packet-zero"
+    ],
+    [
+      8000,
+      2,
+      1,
+      "packet-oversized"
+    ],
+    [
+      8000,
+      2,
+      1,
+      "fixture-oversized"
+    ],
+    [
+      8000,
+      2,
+      1,
+      "empty"
+    ],
+    [
+      8000,
+      2,
+      1,
+      "truncated"
+    ],
+    [
+      8000,
+      2,
+      1,
+      "bad-count"
+    ],
+    [
+      8000,
+      2,
+      1,
+      "bad-offset"
+    ],
+    [
+      8000,
+      2,
+      1,
+      "bad-filter"
+    ],
+    [
+      8000,
+      2,
+      1,
+      "bad-padding"
+    ],
+    [
+      8000,
+      2,
+      1,
+      "trailing-byte"
+    ],
+    [
+      8000,
+      2,
+      2,
+      "wrong-mode"
+    ],
+    [
+      8000,
+      2,
+      2,
+      "wrong-channels"
+    ],
+    [
+      8000,
+      2,
+      2,
+      "unsupported-rate"
+    ],
+    [
+      8000,
+      2,
+      2,
+      "clock-overflow"
+    ],
+    [
+      8000,
+      2,
+      2,
+      "packet-zero"
+    ],
+    [
+      8000,
+      2,
+      2,
+      "packet-oversized"
+    ],
+    [
+      8000,
+      2,
+      2,
+      "fixture-oversized"
+    ],
+    [
+      8000,
+      2,
+      2,
+      "empty"
+    ],
+    [
+      8000,
+      2,
+      2,
+      "truncated"
+    ],
+    [
+      8000,
+      2,
+      2,
+      "bad-count"
+    ],
+    [
+      8000,
+      2,
+      2,
+      "bad-offset"
+    ],
+    [
+      8000,
+      2,
+      2,
+      "bad-filter"
+    ],
+    [
+      8000,
+      2,
+      2,
+      "bad-padding"
+    ],
+    [
+      8000,
+      2,
+      2,
+      "trailing-byte"
+    ],
+    [
+      8000,
+      3,
+      1,
+      "wrong-mode"
+    ],
+    [
+      8000,
+      3,
+      1,
+      "wrong-channels"
+    ],
+    [
+      8000,
+      3,
+      1,
+      "unsupported-rate"
+    ],
+    [
+      8000,
+      3,
+      1,
+      "clock-overflow"
+    ],
+    [
+      8000,
+      3,
+      1,
+      "packet-zero"
+    ],
+    [
+      8000,
+      3,
+      1,
+      "packet-oversized"
+    ],
+    [
+      8000,
+      3,
+      1,
+      "fixture-oversized"
+    ],
+    [
+      8000,
+      3,
+      1,
+      "empty"
+    ],
+    [
+      8000,
+      3,
+      1,
+      "truncated"
+    ],
+    [
+      8000,
+      3,
+      1,
+      "bad-count"
+    ],
+    [
+      8000,
+      3,
+      1,
+      "bad-offset"
+    ],
+    [
+      8000,
+      3,
+      1,
+      "bad-filter"
+    ],
+    [
+      8000,
+      3,
+      1,
+      "bad-padding"
+    ],
+    [
+      8000,
+      3,
+      1,
+      "trailing-byte"
+    ],
+    [
+      8000,
+      3,
+      2,
+      "wrong-mode"
+    ],
+    [
+      8000,
+      3,
+      2,
+      "wrong-channels"
+    ],
+    [
+      8000,
+      3,
+      2,
+      "unsupported-rate"
+    ],
+    [
+      8000,
+      3,
+      2,
+      "clock-overflow"
+    ],
+    [
+      8000,
+      3,
+      2,
+      "packet-zero"
+    ],
+    [
+      8000,
+      3,
+      2,
+      "packet-oversized"
+    ],
+    [
+      8000,
+      3,
+      2,
+      "fixture-oversized"
+    ],
+    [
+      8000,
+      3,
+      2,
+      "empty"
+    ],
+    [
+      8000,
+      3,
+      2,
+      "truncated"
+    ],
+    [
+      8000,
+      3,
+      2,
+      "bad-count"
+    ],
+    [
+      8000,
+      3,
+      2,
+      "bad-offset"
+    ],
+    [
+      8000,
+      3,
+      2,
+      "bad-filter"
+    ],
+    [
+      8000,
+      3,
+      2,
+      "bad-padding"
+    ],
+    [
+      8000,
+      3,
+      2,
+      "trailing-byte"
+    ],
+    [
+      16000,
+      1,
+      1,
+      "wrong-mode"
+    ],
+    [
+      16000,
+      1,
+      1,
+      "wrong-channels"
+    ],
+    [
+      16000,
+      1,
+      1,
+      "unsupported-rate"
+    ],
+    [
+      16000,
+      1,
+      1,
+      "clock-overflow"
+    ],
+    [
+      16000,
+      1,
+      1,
+      "packet-zero"
+    ],
+    [
+      16000,
+      1,
+      1,
+      "packet-oversized"
+    ],
+    [
+      16000,
+      1,
+      1,
+      "fixture-oversized"
+    ],
+    [
+      16000,
+      1,
+      1,
+      "empty"
+    ],
+    [
+      16000,
+      1,
+      1,
+      "truncated"
+    ],
+    [
+      16000,
+      1,
+      1,
+      "bad-count"
+    ],
+    [
+      16000,
+      1,
+      1,
+      "bad-offset"
+    ],
+    [
+      16000,
+      1,
+      1,
+      "bad-filter"
+    ],
+    [
+      16000,
+      1,
+      1,
+      "bad-padding"
+    ],
+    [
+      16000,
+      1,
+      1,
+      "trailing-byte"
+    ],
+    [
+      16000,
+      1,
+      2,
+      "wrong-mode"
+    ],
+    [
+      16000,
+      1,
+      2,
+      "wrong-channels"
+    ],
+    [
+      16000,
+      1,
+      2,
+      "unsupported-rate"
+    ],
+    [
+      16000,
+      1,
+      2,
+      "clock-overflow"
+    ],
+    [
+      16000,
+      1,
+      2,
+      "packet-zero"
+    ],
+    [
+      16000,
+      1,
+      2,
+      "packet-oversized"
+    ],
+    [
+      16000,
+      1,
+      2,
+      "fixture-oversized"
+    ],
+    [
+      16000,
+      1,
+      2,
+      "empty"
+    ],
+    [
+      16000,
+      1,
+      2,
+      "truncated"
+    ],
+    [
+      16000,
+      1,
+      2,
+      "bad-count"
+    ],
+    [
+      16000,
+      1,
+      2,
+      "bad-offset"
+    ],
+    [
+      16000,
+      1,
+      2,
+      "bad-filter"
+    ],
+    [
+      16000,
+      1,
+      2,
+      "bad-padding"
+    ],
+    [
+      16000,
+      1,
+      2,
+      "trailing-byte"
+    ],
+    [
+      16000,
+      2,
+      1,
+      "wrong-mode"
+    ],
+    [
+      16000,
+      2,
+      1,
+      "wrong-channels"
+    ],
+    [
+      16000,
+      2,
+      1,
+      "unsupported-rate"
+    ],
+    [
+      16000,
+      2,
+      1,
+      "clock-overflow"
+    ],
+    [
+      16000,
+      2,
+      1,
+      "packet-zero"
+    ],
+    [
+      16000,
+      2,
+      1,
+      "packet-oversized"
+    ],
+    [
+      16000,
+      2,
+      1,
+      "fixture-oversized"
+    ],
+    [
+      16000,
+      2,
+      1,
+      "empty"
+    ],
+    [
+      16000,
+      2,
+      1,
+      "truncated"
+    ],
+    [
+      16000,
+      2,
+      1,
+      "bad-count"
+    ],
+    [
+      16000,
+      2,
+      1,
+      "bad-offset"
+    ],
+    [
+      16000,
+      2,
+      1,
+      "bad-filter"
+    ],
+    [
+      16000,
+      2,
+      1,
+      "bad-padding"
+    ],
+    [
+      16000,
+      2,
+      1,
+      "trailing-byte"
+    ],
+    [
+      16000,
+      2,
+      2,
+      "wrong-mode"
+    ],
+    [
+      16000,
+      2,
+      2,
+      "wrong-channels"
+    ],
+    [
+      16000,
+      2,
+      2,
+      "unsupported-rate"
+    ],
+    [
+      16000,
+      2,
+      2,
+      "clock-overflow"
+    ],
+    [
+      16000,
+      2,
+      2,
+      "packet-zero"
+    ],
+    [
+      16000,
+      2,
+      2,
+      "packet-oversized"
+    ],
+    [
+      16000,
+      2,
+      2,
+      "fixture-oversized"
+    ],
+    [
+      16000,
+      2,
+      2,
+      "empty"
+    ],
+    [
+      16000,
+      2,
+      2,
+      "truncated"
+    ],
+    [
+      16000,
+      2,
+      2,
+      "bad-count"
+    ],
+    [
+      16000,
+      2,
+      2,
+      "bad-offset"
+    ],
+    [
+      16000,
+      2,
+      2,
+      "bad-filter"
+    ],
+    [
+      16000,
+      2,
+      2,
+      "bad-padding"
+    ],
+    [
+      16000,
+      2,
+      2,
+      "trailing-byte"
+    ],
+    [
+      16000,
+      3,
+      1,
+      "wrong-mode"
+    ],
+    [
+      16000,
+      3,
+      1,
+      "wrong-channels"
+    ],
+    [
+      16000,
+      3,
+      1,
+      "unsupported-rate"
+    ],
+    [
+      16000,
+      3,
+      1,
+      "clock-overflow"
+    ],
+    [
+      16000,
+      3,
+      1,
+      "packet-zero"
+    ],
+    [
+      16000,
+      3,
+      1,
+      "packet-oversized"
+    ],
+    [
+      16000,
+      3,
+      1,
+      "fixture-oversized"
+    ],
+    [
+      16000,
+      3,
+      1,
+      "empty"
+    ],
+    [
+      16000,
+      3,
+      1,
+      "truncated"
+    ],
+    [
+      16000,
+      3,
+      1,
+      "bad-count"
+    ],
+    [
+      16000,
+      3,
+      1,
+      "bad-offset"
+    ],
+    [
+      16000,
+      3,
+      1,
+      "bad-filter"
+    ],
+    [
+      16000,
+      3,
+      1,
+      "bad-padding"
+    ],
+    [
+      16000,
+      3,
+      1,
+      "trailing-byte"
+    ],
+    [
+      16000,
+      3,
+      2,
+      "wrong-mode"
+    ],
+    [
+      16000,
+      3,
+      2,
+      "wrong-channels"
+    ],
+    [
+      16000,
+      3,
+      2,
+      "unsupported-rate"
+    ],
+    [
+      16000,
+      3,
+      2,
+      "clock-overflow"
+    ],
+    [
+      16000,
+      3,
+      2,
+      "packet-zero"
+    ],
+    [
+      16000,
+      3,
+      2,
+      "packet-oversized"
+    ],
+    [
+      16000,
+      3,
+      2,
+      "fixture-oversized"
+    ],
+    [
+      16000,
+      3,
+      2,
+      "empty"
+    ],
+    [
+      16000,
+      3,
+      2,
+      "truncated"
+    ],
+    [
+      16000,
+      3,
+      2,
+      "bad-count"
+    ],
+    [
+      16000,
+      3,
+      2,
+      "bad-offset"
+    ],
+    [
+      16000,
+      3,
+      2,
+      "bad-filter"
+    ],
+    [
+      16000,
+      3,
+      2,
+      "bad-padding"
+    ],
+    [
+      16000,
+      3,
+      2,
+      "trailing-byte"
+    ],
+    [
+      22050,
+      1,
+      1,
+      "wrong-mode"
+    ],
+    [
+      22050,
+      1,
+      1,
+      "wrong-channels"
+    ],
+    [
+      22050,
+      1,
+      1,
+      "unsupported-rate"
+    ],
+    [
+      22050,
+      1,
+      1,
+      "clock-overflow"
+    ],
+    [
+      22050,
+      1,
+      1,
+      "packet-zero"
+    ],
+    [
+      22050,
+      1,
+      1,
+      "packet-oversized"
+    ],
+    [
+      22050,
+      1,
+      1,
+      "fixture-oversized"
+    ],
+    [
+      22050,
+      1,
+      1,
+      "empty"
+    ],
+    [
+      22050,
+      1,
+      1,
+      "truncated"
+    ],
+    [
+      22050,
+      1,
+      1,
+      "bad-count"
+    ],
+    [
+      22050,
+      1,
+      1,
+      "bad-offset"
+    ],
+    [
+      22050,
+      1,
+      1,
+      "bad-filter"
+    ],
+    [
+      22050,
+      1,
+      1,
+      "bad-padding"
+    ],
+    [
+      22050,
+      1,
+      1,
+      "trailing-byte"
+    ],
+    [
+      22050,
+      1,
+      2,
+      "wrong-mode"
+    ],
+    [
+      22050,
+      1,
+      2,
+      "wrong-channels"
+    ],
+    [
+      22050,
+      1,
+      2,
+      "unsupported-rate"
+    ],
+    [
+      22050,
+      1,
+      2,
+      "clock-overflow"
+    ],
+    [
+      22050,
+      1,
+      2,
+      "packet-zero"
+    ],
+    [
+      22050,
+      1,
+      2,
+      "packet-oversized"
+    ],
+    [
+      22050,
+      1,
+      2,
+      "fixture-oversized"
+    ],
+    [
+      22050,
+      1,
+      2,
+      "empty"
+    ],
+    [
+      22050,
+      1,
+      2,
+      "truncated"
+    ],
+    [
+      22050,
+      1,
+      2,
+      "bad-count"
+    ],
+    [
+      22050,
+      1,
+      2,
+      "bad-offset"
+    ],
+    [
+      22050,
+      1,
+      2,
+      "bad-filter"
+    ],
+    [
+      22050,
+      1,
+      2,
+      "bad-padding"
+    ],
+    [
+      22050,
+      1,
+      2,
+      "trailing-byte"
+    ],
+    [
+      22050,
+      2,
+      1,
+      "wrong-mode"
+    ],
+    [
+      22050,
+      2,
+      1,
+      "wrong-channels"
+    ],
+    [
+      22050,
+      2,
+      1,
+      "unsupported-rate"
+    ],
+    [
+      22050,
+      2,
+      1,
+      "clock-overflow"
+    ],
+    [
+      22050,
+      2,
+      1,
+      "packet-zero"
+    ],
+    [
+      22050,
+      2,
+      1,
+      "packet-oversized"
+    ],
+    [
+      22050,
+      2,
+      1,
+      "fixture-oversized"
+    ],
+    [
+      22050,
+      2,
+      1,
+      "empty"
+    ],
+    [
+      22050,
+      2,
+      1,
+      "truncated"
+    ],
+    [
+      22050,
+      2,
+      1,
+      "bad-count"
+    ],
+    [
+      22050,
+      2,
+      1,
+      "bad-offset"
+    ],
+    [
+      22050,
+      2,
+      1,
+      "bad-filter"
+    ],
+    [
+      22050,
+      2,
+      1,
+      "bad-padding"
+    ],
+    [
+      22050,
+      2,
+      1,
+      "trailing-byte"
+    ],
+    [
+      22050,
+      2,
+      2,
+      "wrong-mode"
+    ],
+    [
+      22050,
+      2,
+      2,
+      "wrong-channels"
+    ],
+    [
+      22050,
+      2,
+      2,
+      "unsupported-rate"
+    ],
+    [
+      22050,
+      2,
+      2,
+      "clock-overflow"
+    ],
+    [
+      22050,
+      2,
+      2,
+      "packet-zero"
+    ],
+    [
+      22050,
+      2,
+      2,
+      "packet-oversized"
+    ],
+    [
+      22050,
+      2,
+      2,
+      "fixture-oversized"
+    ],
+    [
+      22050,
+      2,
+      2,
+      "empty"
+    ],
+    [
+      22050,
+      2,
+      2,
+      "truncated"
+    ],
+    [
+      22050,
+      2,
+      2,
+      "bad-count"
+    ],
+    [
+      22050,
+      2,
+      2,
+      "bad-offset"
+    ],
+    [
+      22050,
+      2,
+      2,
+      "bad-filter"
+    ],
+    [
+      22050,
+      2,
+      2,
+      "bad-padding"
+    ],
+    [
+      22050,
+      2,
+      2,
+      "trailing-byte"
+    ],
+    [
+      22050,
+      3,
+      1,
+      "wrong-mode"
+    ],
+    [
+      22050,
+      3,
+      1,
+      "wrong-channels"
+    ],
+    [
+      22050,
+      3,
+      1,
+      "unsupported-rate"
+    ],
+    [
+      22050,
+      3,
+      1,
+      "clock-overflow"
+    ],
+    [
+      22050,
+      3,
+      1,
+      "packet-zero"
+    ],
+    [
+      22050,
+      3,
+      1,
+      "packet-oversized"
+    ],
+    [
+      22050,
+      3,
+      1,
+      "fixture-oversized"
+    ],
+    [
+      22050,
+      3,
+      1,
+      "empty"
+    ],
+    [
+      22050,
+      3,
+      1,
+      "truncated"
+    ],
+    [
+      22050,
+      3,
+      1,
+      "bad-count"
+    ],
+    [
+      22050,
+      3,
+      1,
+      "bad-offset"
+    ],
+    [
+      22050,
+      3,
+      1,
+      "bad-filter"
+    ],
+    [
+      22050,
+      3,
+      1,
+      "bad-padding"
+    ],
+    [
+      22050,
+      3,
+      1,
+      "trailing-byte"
+    ],
+    [
+      22050,
+      3,
+      2,
+      "wrong-mode"
+    ],
+    [
+      22050,
+      3,
+      2,
+      "wrong-channels"
+    ],
+    [
+      22050,
+      3,
+      2,
+      "unsupported-rate"
+    ],
+    [
+      22050,
+      3,
+      2,
+      "clock-overflow"
+    ],
+    [
+      22050,
+      3,
+      2,
+      "packet-zero"
+    ],
+    [
+      22050,
+      3,
+      2,
+      "packet-oversized"
+    ],
+    [
+      22050,
+      3,
+      2,
+      "fixture-oversized"
+    ],
+    [
+      22050,
+      3,
+      2,
+      "empty"
+    ],
+    [
+      22050,
+      3,
+      2,
+      "truncated"
+    ],
+    [
+      22050,
+      3,
+      2,
+      "bad-count"
+    ],
+    [
+      22050,
+      3,
+      2,
+      "bad-offset"
+    ],
+    [
+      22050,
+      3,
+      2,
+      "bad-filter"
+    ],
+    [
+      22050,
+      3,
+      2,
+      "bad-padding"
+    ],
+    [
+      22050,
+      3,
+      2,
+      "trailing-byte"
+    ],
+    [
+      32000,
+      1,
+      1,
+      "wrong-mode"
+    ],
+    [
+      32000,
+      1,
+      1,
+      "wrong-channels"
+    ],
+    [
+      32000,
+      1,
+      1,
+      "unsupported-rate"
+    ],
+    [
+      32000,
+      1,
+      1,
+      "clock-overflow"
+    ],
+    [
+      32000,
+      1,
+      1,
+      "packet-zero"
+    ],
+    [
+      32000,
+      1,
+      1,
+      "packet-oversized"
+    ],
+    [
+      32000,
+      1,
+      1,
+      "fixture-oversized"
+    ],
+    [
+      32000,
+      1,
+      1,
+      "empty"
+    ],
+    [
+      32000,
+      1,
+      1,
+      "truncated"
+    ],
+    [
+      32000,
+      1,
+      1,
+      "bad-count"
+    ],
+    [
+      32000,
+      1,
+      1,
+      "bad-offset"
+    ],
+    [
+      32000,
+      1,
+      1,
+      "bad-filter"
+    ],
+    [
+      32000,
+      1,
+      1,
+      "bad-padding"
+    ],
+    [
+      32000,
+      1,
+      1,
+      "trailing-byte"
+    ],
+    [
+      32000,
+      1,
+      2,
+      "wrong-mode"
+    ],
+    [
+      32000,
+      1,
+      2,
+      "wrong-channels"
+    ],
+    [
+      32000,
+      1,
+      2,
+      "unsupported-rate"
+    ],
+    [
+      32000,
+      1,
+      2,
+      "clock-overflow"
+    ],
+    [
+      32000,
+      1,
+      2,
+      "packet-zero"
+    ],
+    [
+      32000,
+      1,
+      2,
+      "packet-oversized"
+    ],
+    [
+      32000,
+      1,
+      2,
+      "fixture-oversized"
+    ],
+    [
+      32000,
+      1,
+      2,
+      "empty"
+    ],
+    [
+      32000,
+      1,
+      2,
+      "truncated"
+    ],
+    [
+      32000,
+      1,
+      2,
+      "bad-count"
+    ],
+    [
+      32000,
+      1,
+      2,
+      "bad-offset"
+    ],
+    [
+      32000,
+      1,
+      2,
+      "bad-filter"
+    ],
+    [
+      32000,
+      1,
+      2,
+      "bad-padding"
+    ],
+    [
+      32000,
+      1,
+      2,
+      "trailing-byte"
+    ],
+    [
+      32000,
+      2,
+      1,
+      "wrong-mode"
+    ],
+    [
+      32000,
+      2,
+      1,
+      "wrong-channels"
+    ],
+    [
+      32000,
+      2,
+      1,
+      "unsupported-rate"
+    ],
+    [
+      32000,
+      2,
+      1,
+      "clock-overflow"
+    ],
+    [
+      32000,
+      2,
+      1,
+      "packet-zero"
+    ],
+    [
+      32000,
+      2,
+      1,
+      "packet-oversized"
+    ],
+    [
+      32000,
+      2,
+      1,
+      "fixture-oversized"
+    ],
+    [
+      32000,
+      2,
+      1,
+      "empty"
+    ],
+    [
+      32000,
+      2,
+      1,
+      "truncated"
+    ],
+    [
+      32000,
+      2,
+      1,
+      "bad-count"
+    ],
+    [
+      32000,
+      2,
+      1,
+      "bad-offset"
+    ],
+    [
+      32000,
+      2,
+      1,
+      "bad-filter"
+    ],
+    [
+      32000,
+      2,
+      1,
+      "bad-padding"
+    ],
+    [
+      32000,
+      2,
+      1,
+      "trailing-byte"
+    ],
+    [
+      32000,
+      2,
+      2,
+      "wrong-mode"
+    ],
+    [
+      32000,
+      2,
+      2,
+      "wrong-channels"
+    ],
+    [
+      32000,
+      2,
+      2,
+      "unsupported-rate"
+    ],
+    [
+      32000,
+      2,
+      2,
+      "clock-overflow"
+    ],
+    [
+      32000,
+      2,
+      2,
+      "packet-zero"
+    ],
+    [
+      32000,
+      2,
+      2,
+      "packet-oversized"
+    ],
+    [
+      32000,
+      2,
+      2,
+      "fixture-oversized"
+    ],
+    [
+      32000,
+      2,
+      2,
+      "empty"
+    ],
+    [
+      32000,
+      2,
+      2,
+      "truncated"
+    ],
+    [
+      32000,
+      2,
+      2,
+      "bad-count"
+    ],
+    [
+      32000,
+      2,
+      2,
+      "bad-offset"
+    ],
+    [
+      32000,
+      2,
+      2,
+      "bad-filter"
+    ],
+    [
+      32000,
+      2,
+      2,
+      "bad-padding"
+    ],
+    [
+      32000,
+      2,
+      2,
+      "trailing-byte"
+    ],
+    [
+      32000,
+      3,
+      1,
+      "wrong-mode"
+    ],
+    [
+      32000,
+      3,
+      1,
+      "wrong-channels"
+    ],
+    [
+      32000,
+      3,
+      1,
+      "unsupported-rate"
+    ],
+    [
+      32000,
+      3,
+      1,
+      "clock-overflow"
+    ],
+    [
+      32000,
+      3,
+      1,
+      "packet-zero"
+    ],
+    [
+      32000,
+      3,
+      1,
+      "packet-oversized"
+    ],
+    [
+      32000,
+      3,
+      1,
+      "fixture-oversized"
+    ],
+    [
+      32000,
+      3,
+      1,
+      "empty"
+    ],
+    [
+      32000,
+      3,
+      1,
+      "truncated"
+    ],
+    [
+      32000,
+      3,
+      1,
+      "bad-count"
+    ],
+    [
+      32000,
+      3,
+      1,
+      "bad-offset"
+    ],
+    [
+      32000,
+      3,
+      1,
+      "bad-filter"
+    ],
+    [
+      32000,
+      3,
+      1,
+      "bad-padding"
+    ],
+    [
+      32000,
+      3,
+      1,
+      "trailing-byte"
+    ],
+    [
+      32000,
+      3,
+      2,
+      "wrong-mode"
+    ],
+    [
+      32000,
+      3,
+      2,
+      "wrong-channels"
+    ],
+    [
+      32000,
+      3,
+      2,
+      "unsupported-rate"
+    ],
+    [
+      32000,
+      3,
+      2,
+      "clock-overflow"
+    ],
+    [
+      32000,
+      3,
+      2,
+      "packet-zero"
+    ],
+    [
+      32000,
+      3,
+      2,
+      "packet-oversized"
+    ],
+    [
+      32000,
+      3,
+      2,
+      "fixture-oversized"
+    ],
+    [
+      32000,
+      3,
+      2,
+      "empty"
+    ],
+    [
+      32000,
+      3,
+      2,
+      "truncated"
+    ],
+    [
+      32000,
+      3,
+      2,
+      "bad-count"
+    ],
+    [
+      32000,
+      3,
+      2,
+      "bad-offset"
+    ],
+    [
+      32000,
+      3,
+      2,
+      "bad-filter"
+    ],
+    [
+      32000,
+      3,
+      2,
+      "bad-padding"
+    ],
+    [
+      32000,
+      3,
+      2,
+      "trailing-byte"
+    ],
+    [
+      44100,
+      1,
+      1,
+      "wrong-mode"
+    ],
+    [
+      44100,
+      1,
+      1,
+      "wrong-channels"
+    ],
+    [
+      44100,
+      1,
+      1,
+      "unsupported-rate"
+    ],
+    [
+      44100,
+      1,
+      1,
+      "clock-overflow"
+    ],
+    [
+      44100,
+      1,
+      1,
+      "packet-zero"
+    ],
+    [
+      44100,
+      1,
+      1,
+      "packet-oversized"
+    ],
+    [
+      44100,
+      1,
+      1,
+      "fixture-oversized"
+    ],
+    [
+      44100,
+      1,
+      1,
+      "empty"
+    ],
+    [
+      44100,
+      1,
+      1,
+      "truncated"
+    ],
+    [
+      44100,
+      1,
+      1,
+      "bad-count"
+    ],
+    [
+      44100,
+      1,
+      1,
+      "bad-offset"
+    ],
+    [
+      44100,
+      1,
+      1,
+      "bad-filter"
+    ],
+    [
+      44100,
+      1,
+      1,
+      "bad-padding"
+    ],
+    [
+      44100,
+      1,
+      1,
+      "trailing-byte"
+    ],
+    [
+      44100,
+      1,
+      2,
+      "wrong-mode"
+    ],
+    [
+      44100,
+      1,
+      2,
+      "wrong-channels"
+    ],
+    [
+      44100,
+      1,
+      2,
+      "unsupported-rate"
+    ],
+    [
+      44100,
+      1,
+      2,
+      "clock-overflow"
+    ],
+    [
+      44100,
+      1,
+      2,
+      "packet-zero"
+    ],
+    [
+      44100,
+      1,
+      2,
+      "packet-oversized"
+    ],
+    [
+      44100,
+      1,
+      2,
+      "fixture-oversized"
+    ],
+    [
+      44100,
+      1,
+      2,
+      "empty"
+    ],
+    [
+      44100,
+      1,
+      2,
+      "truncated"
+    ],
+    [
+      44100,
+      1,
+      2,
+      "bad-count"
+    ],
+    [
+      44100,
+      1,
+      2,
+      "bad-offset"
+    ],
+    [
+      44100,
+      1,
+      2,
+      "bad-filter"
+    ],
+    [
+      44100,
+      1,
+      2,
+      "bad-padding"
+    ],
+    [
+      44100,
+      1,
+      2,
+      "trailing-byte"
+    ],
+    [
+      44100,
+      2,
+      1,
+      "wrong-mode"
+    ],
+    [
+      44100,
+      2,
+      1,
+      "wrong-channels"
+    ],
+    [
+      44100,
+      2,
+      1,
+      "unsupported-rate"
+    ],
+    [
+      44100,
+      2,
+      1,
+      "clock-overflow"
+    ],
+    [
+      44100,
+      2,
+      1,
+      "packet-zero"
+    ],
+    [
+      44100,
+      2,
+      1,
+      "packet-oversized"
+    ],
+    [
+      44100,
+      2,
+      1,
+      "fixture-oversized"
+    ],
+    [
+      44100,
+      2,
+      1,
+      "empty"
+    ],
+    [
+      44100,
+      2,
+      1,
+      "truncated"
+    ],
+    [
+      44100,
+      2,
+      1,
+      "bad-count"
+    ],
+    [
+      44100,
+      2,
+      1,
+      "bad-offset"
+    ],
+    [
+      44100,
+      2,
+      1,
+      "bad-filter"
+    ],
+    [
+      44100,
+      2,
+      1,
+      "bad-padding"
+    ],
+    [
+      44100,
+      2,
+      1,
+      "trailing-byte"
+    ],
+    [
+      44100,
+      2,
+      2,
+      "wrong-mode"
+    ],
+    [
+      44100,
+      2,
+      2,
+      "wrong-channels"
+    ],
+    [
+      44100,
+      2,
+      2,
+      "unsupported-rate"
+    ],
+    [
+      44100,
+      2,
+      2,
+      "clock-overflow"
+    ],
+    [
+      44100,
+      2,
+      2,
+      "packet-zero"
+    ],
+    [
+      44100,
+      2,
+      2,
+      "packet-oversized"
+    ],
+    [
+      44100,
+      2,
+      2,
+      "fixture-oversized"
+    ],
+    [
+      44100,
+      2,
+      2,
+      "empty"
+    ],
+    [
+      44100,
+      2,
+      2,
+      "truncated"
+    ],
+    [
+      44100,
+      2,
+      2,
+      "bad-count"
+    ],
+    [
+      44100,
+      2,
+      2,
+      "bad-offset"
+    ],
+    [
+      44100,
+      2,
+      2,
+      "bad-filter"
+    ],
+    [
+      44100,
+      2,
+      2,
+      "bad-padding"
+    ],
+    [
+      44100,
+      2,
+      2,
+      "trailing-byte"
+    ],
+    [
+      44100,
+      3,
+      1,
+      "wrong-mode"
+    ],
+    [
+      44100,
+      3,
+      1,
+      "wrong-channels"
+    ],
+    [
+      44100,
+      3,
+      1,
+      "unsupported-rate"
+    ],
+    [
+      44100,
+      3,
+      1,
+      "clock-overflow"
+    ],
+    [
+      44100,
+      3,
+      1,
+      "packet-zero"
+    ],
+    [
+      44100,
+      3,
+      1,
+      "packet-oversized"
+    ],
+    [
+      44100,
+      3,
+      1,
+      "fixture-oversized"
+    ],
+    [
+      44100,
+      3,
+      1,
+      "empty"
+    ],
+    [
+      44100,
+      3,
+      1,
+      "truncated"
+    ],
+    [
+      44100,
+      3,
+      1,
+      "bad-count"
+    ],
+    [
+      44100,
+      3,
+      1,
+      "bad-offset"
+    ],
+    [
+      44100,
+      3,
+      1,
+      "bad-filter"
+    ],
+    [
+      44100,
+      3,
+      1,
+      "bad-padding"
+    ],
+    [
+      44100,
+      3,
+      1,
+      "trailing-byte"
+    ],
+    [
+      44100,
+      3,
+      2,
+      "wrong-mode"
+    ],
+    [
+      44100,
+      3,
+      2,
+      "wrong-channels"
+    ],
+    [
+      44100,
+      3,
+      2,
+      "unsupported-rate"
+    ],
+    [
+      44100,
+      3,
+      2,
+      "clock-overflow"
+    ],
+    [
+      44100,
+      3,
+      2,
+      "packet-zero"
+    ],
+    [
+      44100,
+      3,
+      2,
+      "packet-oversized"
+    ],
+    [
+      44100,
+      3,
+      2,
+      "fixture-oversized"
+    ],
+    [
+      44100,
+      3,
+      2,
+      "empty"
+    ],
+    [
+      44100,
+      3,
+      2,
+      "truncated"
+    ],
+    [
+      44100,
+      3,
+      2,
+      "bad-count"
+    ],
+    [
+      44100,
+      3,
+      2,
+      "bad-offset"
+    ],
+    [
+      44100,
+      3,
+      2,
+      "bad-filter"
+    ],
+    [
+      44100,
+      3,
+      2,
+      "bad-padding"
+    ],
+    [
+      44100,
+      3,
+      2,
+      "trailing-byte"
+    ],
+    [
+      48000,
+      1,
+      1,
+      "wrong-mode"
+    ],
+    [
+      48000,
+      1,
+      1,
+      "wrong-channels"
+    ],
+    [
+      48000,
+      1,
+      1,
+      "unsupported-rate"
+    ],
+    [
+      48000,
+      1,
+      1,
+      "clock-overflow"
+    ],
+    [
+      48000,
+      1,
+      1,
+      "packet-zero"
+    ],
+    [
+      48000,
+      1,
+      1,
+      "packet-oversized"
+    ],
+    [
+      48000,
+      1,
+      1,
+      "fixture-oversized"
+    ],
+    [
+      48000,
+      1,
+      1,
+      "empty"
+    ],
+    [
+      48000,
+      1,
+      1,
+      "truncated"
+    ],
+    [
+      48000,
+      1,
+      1,
+      "bad-count"
+    ],
+    [
+      48000,
+      1,
+      1,
+      "bad-offset"
+    ],
+    [
+      48000,
+      1,
+      1,
+      "bad-filter"
+    ],
+    [
+      48000,
+      1,
+      1,
+      "bad-padding"
+    ],
+    [
+      48000,
+      1,
+      1,
+      "trailing-byte"
+    ],
+    [
+      48000,
+      1,
+      2,
+      "wrong-mode"
+    ],
+    [
+      48000,
+      1,
+      2,
+      "wrong-channels"
+    ],
+    [
+      48000,
+      1,
+      2,
+      "unsupported-rate"
+    ],
+    [
+      48000,
+      1,
+      2,
+      "clock-overflow"
+    ],
+    [
+      48000,
+      1,
+      2,
+      "packet-zero"
+    ],
+    [
+      48000,
+      1,
+      2,
+      "packet-oversized"
+    ],
+    [
+      48000,
+      1,
+      2,
+      "fixture-oversized"
+    ],
+    [
+      48000,
+      1,
+      2,
+      "empty"
+    ],
+    [
+      48000,
+      1,
+      2,
+      "truncated"
+    ],
+    [
+      48000,
+      1,
+      2,
+      "bad-count"
+    ],
+    [
+      48000,
+      1,
+      2,
+      "bad-offset"
+    ],
+    [
+      48000,
+      1,
+      2,
+      "bad-filter"
+    ],
+    [
+      48000,
+      1,
+      2,
+      "bad-padding"
+    ],
+    [
+      48000,
+      1,
+      2,
+      "trailing-byte"
+    ],
+    [
+      48000,
+      2,
+      1,
+      "wrong-mode"
+    ],
+    [
+      48000,
+      2,
+      1,
+      "wrong-channels"
+    ],
+    [
+      48000,
+      2,
+      1,
+      "unsupported-rate"
+    ],
+    [
+      48000,
+      2,
+      1,
+      "clock-overflow"
+    ],
+    [
+      48000,
+      2,
+      1,
+      "packet-zero"
+    ],
+    [
+      48000,
+      2,
+      1,
+      "packet-oversized"
+    ],
+    [
+      48000,
+      2,
+      1,
+      "fixture-oversized"
+    ],
+    [
+      48000,
+      2,
+      1,
+      "empty"
+    ],
+    [
+      48000,
+      2,
+      1,
+      "truncated"
+    ],
+    [
+      48000,
+      2,
+      1,
+      "bad-count"
+    ],
+    [
+      48000,
+      2,
+      1,
+      "bad-offset"
+    ],
+    [
+      48000,
+      2,
+      1,
+      "bad-filter"
+    ],
+    [
+      48000,
+      2,
+      1,
+      "bad-padding"
+    ],
+    [
+      48000,
+      2,
+      1,
+      "trailing-byte"
+    ],
+    [
+      48000,
+      2,
+      2,
+      "wrong-mode"
+    ],
+    [
+      48000,
+      2,
+      2,
+      "wrong-channels"
+    ],
+    [
+      48000,
+      2,
+      2,
+      "unsupported-rate"
+    ],
+    [
+      48000,
+      2,
+      2,
+      "clock-overflow"
+    ],
+    [
+      48000,
+      2,
+      2,
+      "packet-zero"
+    ],
+    [
+      48000,
+      2,
+      2,
+      "packet-oversized"
+    ],
+    [
+      48000,
+      2,
+      2,
+      "fixture-oversized"
+    ],
+    [
+      48000,
+      2,
+      2,
+      "empty"
+    ],
+    [
+      48000,
+      2,
+      2,
+      "truncated"
+    ],
+    [
+      48000,
+      2,
+      2,
+      "bad-count"
+    ],
+    [
+      48000,
+      2,
+      2,
+      "bad-offset"
+    ],
+    [
+      48000,
+      2,
+      2,
+      "bad-filter"
+    ],
+    [
+      48000,
+      2,
+      2,
+      "bad-padding"
+    ],
+    [
+      48000,
+      2,
+      2,
+      "trailing-byte"
+    ],
+    [
+      48000,
+      3,
+      1,
+      "wrong-mode"
+    ],
+    [
+      48000,
+      3,
+      1,
+      "wrong-channels"
+    ],
+    [
+      48000,
+      3,
+      1,
+      "unsupported-rate"
+    ],
+    [
+      48000,
+      3,
+      1,
+      "clock-overflow"
+    ],
+    [
+      48000,
+      3,
+      1,
+      "packet-zero"
+    ],
+    [
+      48000,
+      3,
+      1,
+      "packet-oversized"
+    ],
+    [
+      48000,
+      3,
+      1,
+      "fixture-oversized"
+    ],
+    [
+      48000,
+      3,
+      1,
+      "empty"
+    ],
+    [
+      48000,
+      3,
+      1,
+      "truncated"
+    ],
+    [
+      48000,
+      3,
+      1,
+      "bad-count"
+    ],
+    [
+      48000,
+      3,
+      1,
+      "bad-offset"
+    ],
+    [
+      48000,
+      3,
+      1,
+      "bad-filter"
+    ],
+    [
+      48000,
+      3,
+      1,
+      "bad-padding"
+    ],
+    [
+      48000,
+      3,
+      1,
+      "trailing-byte"
+    ],
+    [
+      48000,
+      3,
+      2,
+      "wrong-mode"
+    ],
+    [
+      48000,
+      3,
+      2,
+      "wrong-channels"
+    ],
+    [
+      48000,
+      3,
+      2,
+      "unsupported-rate"
+    ],
+    [
+      48000,
+      3,
+      2,
+      "clock-overflow"
+    ],
+    [
+      48000,
+      3,
+      2,
+      "packet-zero"
+    ],
+    [
+      48000,
+      3,
+      2,
+      "packet-oversized"
+    ],
+    [
+      48000,
+      3,
+      2,
+      "fixture-oversized"
+    ],
+    [
+      48000,
+      3,
+      2,
+      "empty"
+    ],
+    [
+      48000,
+      3,
+      2,
+      "truncated"
+    ],
+    [
+      48000,
+      3,
+      2,
+      "bad-count"
+    ],
+    [
+      48000,
+      3,
+      2,
+      "bad-offset"
+    ],
+    [
+      48000,
+      3,
+      2,
+      "bad-filter"
+    ],
+    [
+      48000,
+      3,
+      2,
+      "bad-padding"
+    ],
+    [
+      48000,
+      3,
+      2,
+      "trailing-byte"
+    ]
+  ]
+}

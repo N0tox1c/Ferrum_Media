@@ -1,0 +1,210 @@
+{
+  "profile": "Gremlin DPCM stereo 22050/44100, persistent two wrapping i16 predictors; forced packet oracle only, no GDV demux/encoder/mono claim",
+  "candidate": "c9e13b4c801146f840d1cceb5b448a931b478cfbed618f7ff955c2576783a69e",
+  "ffmpeg": "fa56dcc7542a9926271548d41c536f5579ddbd108549691042ae981e5ff02651",
+  "ffprobe": "4449b09ba82a531f50534f712261f196a4afa20f6ccd3d73e34b642d93268154",
+  "cases": [
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "one",
+      "reference_packets": 1,
+      "native_partitions": 3,
+      "scalar_samples": 2,
+      "wire_sha": "15cc44da5e294721a0fc16c8fb952382d4dc51dbaa28950d9903acfbac0ccee5",
+      "pcm_sha": "dc9724ccafeff3a18cde1f397f7f6d40683fe454a924ec1b59e24687aa7bb8f6"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "byte-sweep",
+      "reference_packets": 1,
+      "native_partitions": 3,
+      "scalar_samples": 512,
+      "wire_sha": "f00f8feccc6cc99e0a5ed265f4335d2dde4455af410d719009e05b6360ba3938",
+      "pcm_sha": "501f6f7cca66026b7ba7487c8744e3fd8a4d12f7e4ab5e6bbf50d697c9b3f0e1"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "paired-deltas",
+      "reference_packets": 1,
+      "native_partitions": 3,
+      "scalar_samples": 508,
+      "wire_sha": "c8709dd3fcb4102e694a973be2cf20505b825e3e30fb6bd1ce30bc187d442643",
+      "pcm_sha": "45cb21acf151131d91cdc858e8c0855b6727e43a65ef2bc27b7e7b0a7d3de83b"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "noise",
+      "reference_packets": 3,
+      "native_partitions": 3,
+      "scalar_samples": 8448,
+      "wire_sha": "7bb0052b80ef893b73badbec29587160db9f753b8ac3445575721dd1384e7f27",
+      "pcm_sha": "2f706046c2189c437ba07d1015def90852b8385f80e750741d110154ff49ad85"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "wrap-positive-negative",
+      "reference_packets": 3,
+      "native_partitions": 3,
+      "scalar_samples": 8382,
+      "wire_sha": "7fcaef50876fe1eca82c78b24d6d6f78e52908b3635052b666f101a74d17fbb2",
+      "pcm_sha": "83f3aa68e7086b1982015da073d1bf7254c71455f4b93bbd70295257f3d47c49"
+    },
+    {
+      "rate": 22050,
+      "channels": 2,
+      "pattern": "lane-isolation",
+      "reference_packets": 1,
+      "native_partitions": 3,
+      "scalar_samples": 3072,
+      "wire_sha": "150236e5f580118963fd5032119524df8f9fc1b4b8962469e0a5a334d3438306",
+      "pcm_sha": "bcf659a5b848d52ed3d6fdc1e1e7ec86f76a7ce7473a816f5a9f4e4edc6bfd2e"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "one",
+      "reference_packets": 1,
+      "native_partitions": 3,
+      "scalar_samples": 2,
+      "wire_sha": "15cc44da5e294721a0fc16c8fb952382d4dc51dbaa28950d9903acfbac0ccee5",
+      "pcm_sha": "dc9724ccafeff3a18cde1f397f7f6d40683fe454a924ec1b59e24687aa7bb8f6"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "byte-sweep",
+      "reference_packets": 1,
+      "native_partitions": 3,
+      "scalar_samples": 512,
+      "wire_sha": "f00f8feccc6cc99e0a5ed265f4335d2dde4455af410d719009e05b6360ba3938",
+      "pcm_sha": "501f6f7cca66026b7ba7487c8744e3fd8a4d12f7e4ab5e6bbf50d697c9b3f0e1"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "paired-deltas",
+      "reference_packets": 1,
+      "native_partitions": 3,
+      "scalar_samples": 508,
+      "wire_sha": "c8709dd3fcb4102e694a973be2cf20505b825e3e30fb6bd1ce30bc187d442643",
+      "pcm_sha": "45cb21acf151131d91cdc858e8c0855b6727e43a65ef2bc27b7e7b0a7d3de83b"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "noise",
+      "reference_packets": 2,
+      "native_partitions": 3,
+      "scalar_samples": 8448,
+      "wire_sha": "cea899387036c21d9e85d73488b5029afc0968413f6bbd9517f7467864f738b1",
+      "pcm_sha": "5684831f2f710d75a991606341e85277018c2be4741c0c835345c19dfcdf6210"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "wrap-positive-negative",
+      "reference_packets": 2,
+      "native_partitions": 3,
+      "scalar_samples": 8382,
+      "wire_sha": "7fcaef50876fe1eca82c78b24d6d6f78e52908b3635052b666f101a74d17fbb2",
+      "pcm_sha": "83f3aa68e7086b1982015da073d1bf7254c71455f4b93bbd70295257f3d47c49"
+    },
+    {
+      "rate": 44100,
+      "channels": 2,
+      "pattern": "lane-isolation",
+      "reference_packets": 1,
+      "native_partitions": 3,
+      "scalar_samples": 3072,
+      "wire_sha": "150236e5f580118963fd5032119524df8f9fc1b4b8962469e0a5a334d3438306",
+      "pcm_sha": "bcf659a5b848d52ed3d6fdc1e1e7ec86f76a7ce7473a816f5a9f4e4edc6bfd2e"
+    }
+  ],
+  "rejected": [
+    [
+      22050,
+      "partial-stereo"
+    ],
+    [
+      22050,
+      "mono-unqualified"
+    ],
+    [
+      22050,
+      "wrong-channels"
+    ],
+    [
+      22050,
+      "unsupported-rate"
+    ],
+    [
+      22050,
+      "clock-overflow"
+    ],
+    [
+      22050,
+      "packet-zero"
+    ],
+    [
+      22050,
+      "packet-odd"
+    ],
+    [
+      22050,
+      "packet-oversized"
+    ],
+    [
+      22050,
+      "fixture-oversized"
+    ],
+    [
+      22050,
+      "empty"
+    ],
+    [
+      44100,
+      "partial-stereo"
+    ],
+    [
+      44100,
+      "mono-unqualified"
+    ],
+    [
+      44100,
+      "wrong-channels"
+    ],
+    [
+      44100,
+      "unsupported-rate"
+    ],
+    [
+      44100,
+      "clock-overflow"
+    ],
+    [
+      44100,
+      "packet-zero"
+    ],
+    [
+      44100,
+      "packet-odd"
+    ],
+    [
+      44100,
+      "packet-oversized"
+    ],
+    [
+      44100,
+      "fixture-oversized"
+    ],
+    [
+      44100,
+      "empty"
+    ]
+  ]
+}

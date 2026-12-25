@@ -29,8 +29,9 @@ fn clock() -> TimeBase {
     TimeBase::new(1, 25).expect("fixed positive clock")
 }
 const GOP:usize=8;
-use crate::av1_hierarchical30::{GOP16,gop16_profile};
-fn frame_cap(gop:usize)->usize{if gop==GOP16{64}else{MAX_FRAMES}}
+use crate::av1_hierarchical30::{GOP16,GOP32,GOP32_FORMATS,gop16_profile,gop32_profile,frame_cap};
+fn gop32_id(pixel:PixelId)->Option<&'static str>{match pixel{PixelId::Yuv420p8=>Some("rust.fabric_av1.av1.hierarchical-gop32-4208.decode"),PixelId::Yuv420p10Le=>Some("rust.fabric_av1.av1.hierarchical-gop32-42010.decode"),PixelId::Yuv420p12Le=>Some("rust.fabric_av1.av1.hierarchical-gop32-42012.decode"),PixelId::Yuv422p10Le=>Some("rust.fabric_av1.av1.hierarchical-gop32-42210.decode"),_=>None}}
+
 fn gop16_id(pixel:PixelId)->Option<&'static str>{match pixel{PixelId::Yuv420p10Le=>Some("rust.fabric_av1.av1.hierarchical-gop16-10bit.decode"),PixelId::Yuv420p12Le=>Some("rust.fabric_av1.av1.hierarchical-gop16-42012.decode"),PixelId::Yuv444p12Le=>Some("rust.fabric_av1.av1.hierarchical-gop16-44412.decode"),PixelId::Yuv420p8=>Some("rust.fabric_av1.av1.hierarchical-gop16-4208.decode"),PixelId::Yuv444p8=>Some("rust.fabric_av1.av1.hierarchical-gop16-4448.decode"),PixelId::Yuv422p10Le=>Some("rust.fabric_av1.av1.hierarchical-gop16-42210.decode"),PixelId::Gray8=>Some("rust.fabric_av1.av1.hierarchical-gop16-gray8.decode"),PixelId::Gray10Le=>Some("rust.fabric_av1.av1.hierarchical-gop16-gray10.decode"),PixelId::Gray12Le=>Some("rust.fabric_av1.av1.hierarchical-gop16-gray12.decode"),_=>None}}
 const PROFILE:&str="hierarchical-gop8";
 const PROFILE10:&str="hierarchical-gop8-10bit";
@@ -83,7 +84,7 @@ fn shape_for_gop(c: &OpenConfig,gop:usize) -> Option<VideoShape> {
         height: z.height,
         format: v.pixel_id?,
     };
-    (profile(shape)&&matches!(&p.coding.profile,Some(ProfileId::Named(x)) if Some(x.as_str())==if gop==GOP16{gop16_profile(shape.format)}else{Some(match shape.format{PixelId::Yuv420p10Le=>PROFILE10,PixelId::Yuv444p8=>PROFILE444,PixelId::Yuv422p10Le=>PROFILE42210,PixelId::Gray12Le=>PROFILEGRAY12,PixelId::Gray10Le=>PROFILEGRAY10,PixelId::Gray8=>PROFILEGRAY8,PixelId::Yuv444p12Le=>PROFILE44412,PixelId::Yuv420p12Le=>PROFILE42012,_=>PROFILE})})).then_some(shape)
+    (profile(shape)&&matches!(&p.coding.profile,Some(ProfileId::Named(x)) if Some(x.as_str())==if gop==GOP32{gop32_profile(shape.format)}else if gop==GOP16{gop16_profile(shape.format)}else{Some(match shape.format{PixelId::Yuv420p10Le=>PROFILE10,PixelId::Yuv444p8=>PROFILE444,PixelId::Yuv422p10Le=>PROFILE42210,PixelId::Gray12Le=>PROFILEGRAY12,PixelId::Gray10Le=>PROFILEGRAY10,PixelId::Gray8=>PROFILEGRAY8,PixelId::Yuv444p12Le=>PROFILE44412,PixelId::Yuv420p12Le=>PROFILE42012,_=>PROFILE})})).then_some(shape)
 }
 fn bad(s: &'static str) -> MediaError {
     MediaError::new(ErrorKind::InvalidData, s)
@@ -398,6 +399,7 @@ pub fn register(b: &mut CatalogBuilder, budget: &MemoryBudget) -> Result<()> {
         Factory::Decode(Box::new(FactoryImpl(budget.clone(),fmt,GOP))),
     )?; }
     for fmt in [PixelId::Yuv420p10Le,PixelId::Yuv420p12Le,PixelId::Yuv444p12Le,PixelId::Yuv420p8,PixelId::Yuv444p8,PixelId::Yuv422p10Le,PixelId::Gray8,PixelId::Gray10Le,PixelId::Gray12Le]{b.register(Capability::new(gop16_id(fmt).unwrap().into(),"av1".into(),vec![],MediaKind::Video,Operation::Decode,Provider::NativeRust,"0.1.1".into(),1,Availability::DeclaredAvailable)?,Factory::Decode(Box::new(FactoryImpl(budget.clone(),fmt,GOP16))))?;}
+    for fmt in GOP32_FORMATS{b.register(Capability::new(gop32_id(fmt).unwrap().into(),"av1".into(),vec![],MediaKind::Video,Operation::Decode,Provider::NativeRust,"0.1.1".into(),1,Availability::DeclaredAvailable)?,Factory::Decode(Box::new(FactoryImpl(budget.clone(),fmt,GOP32))))?;}
     Ok(())
 }
 
@@ -423,7 +425,7 @@ fn fixture_config_gop(s: VideoShape, rate: Option<FrameRate>,gop:usize) -> Resul
                         pixel_id: Some(s.format),
                         nominal_fps: rate,
                     }),
-                    coding: fm_core::params::CodingHints{profile:Some(ProfileId::Named((if gop==GOP16{gop16_profile(s.format).ok_or_else(||unsupported("AV1 GOP16 profile"))?}else{match s.format{PixelId::Yuv420p10Le=>PROFILE10,PixelId::Yuv444p8=>PROFILE444,PixelId::Yuv422p10Le=>PROFILE42210,PixelId::Gray12Le=>PROFILEGRAY12,PixelId::Gray10Le=>PROFILEGRAY10,PixelId::Gray8=>PROFILEGRAY8,PixelId::Yuv444p12Le=>PROFILE44412,PixelId::Yuv420p12Le=>PROFILE42012,_=>PROFILE}}).into())),..Default::default()},
+                    coding: fm_core::params::CodingHints{profile:Some(ProfileId::Named((if gop==GOP32{gop32_profile(s.format).ok_or_else(||unsupported("AV1 GOP32 profile"))?}else if gop==GOP16{gop16_profile(s.format).ok_or_else(||unsupported("AV1 GOP16 profile"))?}else{match s.format{PixelId::Yuv420p10Le=>PROFILE10,PixelId::Yuv444p8=>PROFILE444,PixelId::Yuv422p10Le=>PROFILE42210,PixelId::Gray12Le=>PROFILEGRAY12,PixelId::Gray10Le=>PROFILEGRAY10,PixelId::Gray8=>PROFILEGRAY8,PixelId::Yuv444p12Le=>PROFILE44412,PixelId::Yuv420p12Le=>PROFILE42012,_=>PROFILE}}).into())),..Default::default()},
                 }),
                 ..Default::default()
             },
@@ -448,6 +450,7 @@ pub fn fixture_decode44412(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>
 pub fn fixture_decodegray8(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>{fixture(w,h,count,input,PixelId::Gray8,DECGRAY8)}
 pub fn fixture_decodegray10(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>{fixture(w,h,count,input,PixelId::Gray10Le,DECGRAY10)}
 pub fn fixture_decodegray12(w:u32,h:u32,count:usize,input:&[u8])->Result<Vec<u8>>{fixture(w,h,count,input,PixelId::Gray12Le,DECGRAY12)}
+pub fn fixture_decode_gop32(w:u32,h:u32,count:usize,input:&[u8],format:PixelId)->Result<Vec<u8>>{fixture_gop(w,h,count,input,format,gop32_id(format).ok_or_else(||unsupported("AV1 GOP32 profile"))?,GOP32)}
 pub fn fixture_decode_gop16(w:u32,h:u32,count:usize,input:&[u8],format:PixelId)->Result<Vec<u8>>{fixture_gop(w,h,count,input,format,gop16_id(format).ok_or_else(||unsupported("AV1 GOP16 profile"))?,GOP16)}
 fn fixture(w:u32,h:u32,count:usize,input:&[u8],format:PixelId,id:&str)->Result<Vec<u8>>{fixture_gop(w,h,count,input,format,id,GOP)}
 fn fixture_gop(w:u32,h:u32,count:usize,mut input:&[u8],format:PixelId,id:&str,gop:usize)->Result<Vec<u8>> {
@@ -535,6 +538,15 @@ fn fixture_gop(w:u32,h:u32,count:usize,mut input:&[u8],format:PixelId,id:&str,go
 #[cfg(test)]
 mod tests{
  use super::*;
+ #[test]fn gop32_exact_provider_and_reset(){
+  for format in GOP32_FORMATS{
+   let shape=VideoShape{width:32,height:32,format};let b=MemoryBudget::new(16<<20);
+   let c=fixture_config_gop(shape,FrameRate::new(25,1).ok(),GOP32).unwrap();
+   assert_eq!(shape_for_gop(&c,GOP32),Some(shape));assert!(shape_for_gop(&c,GOP16).is_none());assert!(shape_for(&c).is_none());
+   assert_eq!(crate::catalog(&b).unwrap().select(&c).unwrap().capability().id(),gop32_id(format).unwrap());
+   let mut d=Session::new_gop(shape,b,GOP32);d.discard(Epoch(3)).unwrap();assert_eq!(d.gop,GOP32);assert_eq!(d.sent,0);
+  }
+ }
  #[test]fn gop16_exact_provider_and_reset(){
   for format in [PixelId::Yuv420p10Le,PixelId::Yuv420p12Le,PixelId::Yuv444p12Le,PixelId::Yuv420p8,PixelId::Yuv444p8,PixelId::Yuv422p10Le,PixelId::Gray8,PixelId::Gray10Le,PixelId::Gray12Le]{
    let shape=VideoShape{width:32,height:32,format};let b=MemoryBudget::new(16<<20);
